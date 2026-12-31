@@ -1,3 +1,4 @@
+import {selected,selectedApps,guestPanel} from '../src/playground.mjs';
 import {collections,collectionFor} from '../src/series.mjs';
 import {readFileSync,readdirSync} from 'node:fs';
 import {deflateRawSync,crc32} from 'node:zlib';
@@ -63,12 +64,24 @@ async function bundle(key,portable){
   const result=await build({stdin:{contents:code,resolveDir:process.cwd()},bundle:true,write:false,target:'es2022',format:'iife',minify:true,loader:{'.wasm':'binary'},define:{'import.meta.url':'document.baseURI'}});
   return result.outputFiles[0].contents;
 }
-async function pack([key,title,description]){
+async function pack([key,title,description],study=null){
+  let javascript,css=portableCss,html;
+  if(study){
+    const result=await build({stdin:{contents:`import {mount} from './src/guest-${study.id}.mjs';mount();`,resolveDir:process.cwd()},
+      bundle:true,write:false,target:'es2022',format:'iife',minify:true});
+    javascript=result.outputFiles[0].contents;
+    html=guestPanel(study);
+    css+=readFileSync('public/lab.css','utf8')+readFileSync('src/guest.css','utf8');
+  }else{
+    javascript=await bundle(key,true);
+    html=instrument(key,true);
+    css+=readFileSync('public/trials.css','utf8')+(key==='recall'?readFileSync('public/recall.css','utf8'):'');
+  }
   const manifest={engine:2,id:'com.neuralautomata.'+key,name:title,version:'1.2.0',description,main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
     files:{ui:['index.html'],logic:['trial.js'],assets:['trial.css','icon.svg','geist.woff2','geist-LICENSE.txt']}};
-  const body=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="stylesheet" href="trial.css"></head><body>${instrument(key,true)}<script src="trial.js"></script></body></html>`;
+  const body=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="stylesheet" href="trial.css"></head><body>${html}<script src="trial.js"></script></body></html>`;
   return archive({'manifest.json':JSON.stringify(manifest),'permission.json':'{"permissions":{}}','index.html':body,
-    'trial.css':portableCss+readFileSync('public/trials.css','utf8')+(key==='recall'?readFileSync('public/recall.css','utf8'):''),'trial.js':await bundle(key,true),'icon.svg':readFileSync('site/mark.svg'),
+    'trial.css':css,'trial.js':javascript,'icon.svg':readFileSync('site/mark.svg'),
     'geist.woff2':readFileSync('public/fonts/geist.woff2'),'geist-LICENSE.txt':readFileSync('public/fonts/geist-LICENSE.txt')});
 }
 // Include the exact measurements, rules and runnable checks with the guests.
@@ -100,6 +113,9 @@ function researchArchive(collection,guide,trained,folder){
 }
 
 export async function buildTrials(write){
+  for(const [i,study] of selected.entries()){
+    write('downloads/'+study.slug+'.softn',await pack(selectedApps[i],study));
+  }
   await rulesPreviews(write);
   await newPreviews(write);
   await emergencePreviews(write);

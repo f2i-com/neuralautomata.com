@@ -4,7 +4,7 @@ export const nativeLab = repo + '/tree/3393d4abbfe59ef89b786730f778e49dbd27bf7d'
 export const native = nativeLab + '/research/fast_memory_language';
 export const studies = [
   {
-    slug:'cellular-memory', id:'memory', name:'Cellular memory', type:'Memory',
+    slug:'cellular-memory', id:'memory', tab:'Memory', name:'Cellular memory', type:'Memory',
     summary:'Can eight cells remember a new value without changing the weights they learnt in training?',
     intro:'We gave eight cells a set of keys and values, then asked one cell to recall a value written at another. The cells could change their private memories. Their shared weights stayed fixed.',
     result:'The model recalled every bit in the main test. When we erased the cell that received the value, exact recall fell to 0.39%.',
@@ -17,7 +17,7 @@ export const studies = [
     files:[['Baseline results','baseline-results.md'],['Training code',native]]
   },
   {
-    slug:'causal-language', id:'language', name:'Byte-level language',type:'Language',
+    slug:'causal-language', id:'language', tab:'Language', name:'Byte-level language',type:'Language',
     summary:'How much text can a small model see when each cell only reads two positions back?',
     intro:'We trained a small model to predict the next byte of a sentence. Every position runs the same rule eight times. Going beyond the eight training steps let the model look further back, but its predictions got worse.',
     result:'The model made its best predictions at the eight steps it trained with. Going to 32 steps expanded the window to 65 bytes and more than tripled the loss.',
@@ -30,7 +30,7 @@ export const studies = [
     files:[['Baseline results','baseline-results.md'],['Training code',native]]
   },
   {
-    slug:'texture-editing',id:'texture',name:'Local texture editing',type:'Patterns',
+    slug:'texture-editing',id:'texture',tab:'Texture',name:'Local texture editing',type:'Patterns',
     summary:'If we replace one patch of noise, how far does the change spread through the final texture?',
     intro:'A small learned rule turns noise into a texture. We changed a square of the starting noise and ran the whole model again, leaving the rest of its input alone.',
     result:'Allowing eight extra cells around the brush captured 99.99793% of the total squared change. One cell outside that margin still shifted by 0.310 on a scale from −1 to 1.',

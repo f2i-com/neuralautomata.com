@@ -32,8 +32,33 @@ if(chooser){
     if(details.open&&list.getBoundingClientRect().bottom>innerHeight-8)
       chooser.scrollIntoView({block:'start',behavior:'instant'});
   }
+  const quick=details.querySelector('.quick-search');
+  const empty=details.querySelector('.no-quick');
+  quick.hidden=false;
+  const normalize=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  quick.oninput=()=>{
+    const terms=normalize(quick.value).split(' ').filter(Boolean);
+    if(!terms.length){activeShelf();return}
+    shelves.hidden=true;
+    for(const a of items){
+      const title=normalize(a.textContent+' '+a.dataset.key);
+      a.hidden=!terms.every(term=>title.includes(term));
+    }
+    for(const group of list.querySelectorAll('[data-shelf]'))group.hidden=!group.querySelector('a:not([hidden])');
+    empty.hidden=items.some(a=>!a.hidden);
+    list.scrollTop=0;
+    fit();
+  };
+  quick.onkeydown=e=>{
+    if(e.key==='Enter'){
+      e.preventDefault();
+      list.querySelector('[data-shelf]:not([hidden]) a:not([hidden])')?.click();
+    }
+  };
   function showShelf(which){
     if(!shelves)return;
+    quick.value="";empty.hidden=true;
+    for(const a of items)a.hidden=false;
     shelves.hidden=false;
     for(const section of list.querySelectorAll('[data-shelf]'))section.hidden=section.dataset.shelf!==which;
     for(const button of shelves.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.show===which));

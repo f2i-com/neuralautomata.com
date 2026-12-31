@@ -14,7 +14,7 @@ async def trial(b,app,w):
   nav=p.locator('.lab-nav')
   entries=await nav.locator('a[data-key]').evaluate_all('(items)=>items.map(a=>[a.dataset.key,a.href,a.textContent])')
   total=len(entries)
-  assert total==len(set(a[0] for a in entries)) and total==34,entries
+  assert total==len(set(a[0] for a in entries)) and total==(37 if app else 34),entries
   async def reveal(key):
    link=nav.locator('a[data-key="'+key+'"]')
    if not await link.is_visible():
@@ -45,7 +45,7 @@ async def trial(b,app,w):
     await p.set_viewport_size({'width':width,'height':height})
     await p.evaluate('window.scrollTo({top:0,behavior:"instant"})')
     await nav.locator('summary').tap()
-    for shelf in ('0','1'):
+    for shelf in (('0','1','2') if app else ('0','1')):
      await nav.locator('[data-show="'+shelf+'"]').tap()
      await p.wait_for_function("""()=>{
       const l=document.querySelector('.lab-list'), r=l.getBoundingClientRect();
@@ -57,7 +57,13 @@ async def trial(b,app,w):
    await nav.locator('summary').focus()
    await p.keyboard.press('Enter')
    await p.keyboard.press('Tab')
-   for _ in range(2):await p.keyboard.press('Tab')
+   assert await p.evaluate("document.activeElement.matches('.quick-search')")
+   await p.keyboard.type('recaLL')
+   assert await nav.locator('.lab-list a:visible').count()==1
+   await nav.locator('.quick-search').fill('nonexistent')
+   assert await nav.locator('.no-quick').is_visible()
+   await nav.locator('.quick-search').fill('')
+   for _ in range(4 if app else 3):await p.keyboard.press('Tab')
    focus=await p.evaluate("document.activeElement.outerHTML.slice(0,165)")
    assert await p.evaluate("document.activeElement.dataset.key")=='selective',focus
    await p.keyboard.press('Escape')

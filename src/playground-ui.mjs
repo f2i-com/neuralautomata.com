@@ -27,7 +27,8 @@ function saveButton(id,engine,data){
 const models={};
 let active;
 async function choose(){
-  active=['language','texture'].includes(location.hash.slice(1))?location.hash.slice(1):'memory';
+  const tabs=Array.from(document.querySelectorAll('[data-tab]'),a=>a.dataset.tab);
+  active=tabs.includes(location.hash.slice(1))?location.hash.slice(1):tabs[0];
   const id=active;
   document.querySelectorAll('[data-tab]').forEach(a=>{
     if(a.dataset.tab===id)a.setAttribute('aria-current','true');

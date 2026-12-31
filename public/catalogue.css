@@ -1,0 +1,36 @@
+[data-catalogue]{scroll-margin-top:22px}
+.catalogue-tools,.catalogue-pages,.catalogue-pages span,.lookup{display:flex;align-items:center;gap:12px}
+.catalogue-tools select,.lookup,.catalogue-tools button,.catalogue-pages button{border:1px solid #cdd6e4;border-radius:9px;background:#fff;min-height:46px;font-size:15px;padding-inline:15px}
+.lookup{flex:1;color:#596682;min-width:0}
+.lookup svg{flex:none}
+.lookup:focus-within{outline:2px solid var(--blue)}
+.lookup input{width:100%;min-width:0;padding:0;border:none;color:var(--ink);background:transparent;outline:none}
+.catalogue-tools select{max-width:100%;min-width:235px;cursor:pointer}
+.catalogue-count{font-size:14px;margin:14px 0 21px;outline:0}
+.catalogue-pages{margin:28px 0 0;justify-content:center}
+.catalogue-pages button{width:44px;min-height:42px;padding:0;font-size:15px}
+.catalogue-pages>button{font-size:20px}
+.catalogue-pages button:hover:enabled,.catalogue-tools button:hover:enabled{background:#edf2ff;color:var(--blue);border-color:var(--blue)}
+.catalogue-pages button[aria-current]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.catalogue-pages button:disabled{opacity:.36}
+[data-catalogue] .cardtext>span{display:block;color:var(--blue);font:500 11px/1.4 var(--mono);letter-spacing:.045em;text-transform:uppercase;margin-bottom:10px}
+[data-catalogue] .cardtext h3{font-size:clamp(21px,1.95vw,28px)}
+[data-catalogue] .art{aspect-ratio:2/1}
+[data-catalogue] .art img{height:100%;object-fit:contain}
+.back-apps{margin-bottom:20px}
+@media(max-width:750px){
+  .catalogue-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .lookup{grid-column:1/-1}
+  .lookup input,.catalogue-tools select{font-size:16px}
+  .catalogue-tools select{min-width:0;padding-inline:10px}
+  .catalogue-pages,.catalogue-pages span{gap:5px}
+  .catalogue-pages button{width:min(9vw,42px)}
+  .catalogue-pages>button{font-size:17px}
+}
+@media(max-width:460px){
+  .catalogue-pages{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .catalogue-pages span{grid-column:1/-1;grid-row:1}
+  .catalogue-pages button{flex:1;width:100%}
+  .catalogue-pages button[data-prev]:after{content:' Previous';font-size:14px}
+  .catalogue-pages button[data-next]:before{content:'Next ';font-size:14px}
+}

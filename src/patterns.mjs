@@ -1,3 +1,4 @@
+import {catalogue} from './catalogue.mjs';
 import {labNav} from './lab-nav.mjs';
 import {trials} from './trials.mjs';
 import {followups} from './followups.mjs';
@@ -19,10 +20,8 @@ export function patternHeader(current=''){
 }
 export function gallery(icon){
   return `<section class="pattern-gallery"><div class="sectionhead"><h2>Pattern lab</h2><a href="@/research/roadmap/index.html" class="more">Research programme ${icon('right')}</a></div>
-    <div class="cards">${[...trials,...experiments].map(([id,title,description],i)=>`<a class="pattern-card" href="@/experiments/${i<trials.length?id+'/index.html':'index.html#'+id}">
-      <div class="pattern-image"><img loading="lazy" src="@/figures/${id}.${previewType(id)}" alt=""></div>
-      <div class="cardtext"><h3>${title} ${icon('right',20)}</h3><p>${description}</p></div></a>`).join('')}</div>
-    <div class="extra-studies"><a href="@/softn/index.html#reach">Signal reach · SoftN ${icon('right',17)}</a><a href="@/softn/index.html#relay">Relay brain · SoftN ${icon('right',17)}</a></div></section>`;
+    ${catalogue(icon,[...trials,...experiments].map(([key,name,description],i)=>[key,name,description,'@/experiments/'+(i<trials.length?key+'/index.html':'index.html#'+key)]))}
+    <div class="extra-studies"><a href="@/softn/index.html">Browse all SoftN apps ${icon('right',17)}</a><a href="@/softn/index.html#reach">Signal reach · SoftN ${icon('right',17)}</a><a href="@/softn/index.html#relay">Relay brain · SoftN ${icon('right',17)}</a></div></section>`;
 }
 const notes={
   bloom:`<h3>What survives a cut?</h3>

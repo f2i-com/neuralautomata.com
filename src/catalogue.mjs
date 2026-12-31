@@ -1,0 +1,51 @@
+import {selected} from './playground.mjs';
+import {collections} from './series.mjs';
+import {followups} from './followups.mjs';
+
+export function topics(app){
+  const groups=collections.map(([,title,items])=>[title,items.map(s=>s.id)]);
+  groups[0][1].push('recall');
+  return [...groups,
+    ['Growth & patterns',app?['copy','snow','ink','pile','freeze','pulse']:['copy','snow','ink','bloom','pile','freeze']],
+    ['Memory & order',app?['sort','vote','swap','clock','reach','influence']:['sort','vote','swap','afterimage','clock','influence']],
+    ['Signals & motion',app?['chase','sync','jam','maze','traffic','relay']:['chase','sync','jam','maze','traffic','pulse']],
+    ...(app?[['Selected research',selected.map(s=>s.slug)]]:[])
+  ];
+}
+
+function image(id){
+  const study=selected.find(s=>s.slug===id);
+  if(study||id==='relay'||id==='reach')return '<div class="art"><img loading="lazy" src="@/figures/'+(study?.id||(id==='relay'?'relay':'stories'))+'.svg" alt=""></div>';
+  const type=followups.some(([key])=>key===id)?'svg':'png';
+  return `<div class="pattern-image"><img loading="lazy" src="@/figures/${id}.${type}" alt=""></div>`;
+}
+
+export function catalogue(icon,items,app=false){
+  const groups=topics(app);
+  const slug=name=>name.toLowerCase().replace(/[^a-z]+/g,'-');
+  const categories=new Map(groups.flatMap(([title,ids])=>ids.map(id=>[id,title])));
+  if(categories.size!==items.length||new Set(items.map(row=>row[0])).size!==items.length)
+    throw Error('Every app must appear in the directory exactly once');
+  const title=app?'SoftN apps':'experiments';
+  return `<div data-catalogue id="catalogue">
+    <div class="catalogue-tools" hidden>
+      <label class="lookup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" aria-label="Search ${title}" placeholder="Search ${items.length} ${title}" autocomplete="off" maxlength="100">
+      </label>
+      <select aria-label="Filter by category"><option value="">All categories</option>${[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([name,ids])=>`<option value="${slug(name)}">${name}</option>`).join('')}</select>
+      <button type="button" data-clear>Clear</button>
+    </div>
+    <p class="catalogue-count" role="status"></p>
+    <div class="cards">${items.map(([id,title,description,href])=>{
+      if(!categories.has(id))throw Error('Missing category for '+id);
+      return `<a class="pattern-card" data-category="${slug(categories.get(id))}" data-id="${id}" href="${app?'#'+id:href}">
+        ${image(id)}
+        <div class="cardtext"><span>${categories.get(id)}</span><h3>${title} ${icon('right',18)}</h3><p>${description}</p></div></a>`;
+    }).join('')}</div>
+    <div class="catalogue-pages" hidden role="group" aria-label="Result pages">
+      <button type="button" data-prev aria-label="Previous page">←</button>
+      <span></span>
+      <button type="button" data-next aria-label="Next page">→</button>
+    </div>
+  </div>`;
+}

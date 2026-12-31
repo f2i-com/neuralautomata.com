@@ -1,0 +1,15 @@
+.selected-guest{--blue:#174ef6;--ink:#101116;--line:#dce0e7;--soft:#f1f5ff;--mono:monospace;color:var(--ink);max-width:1150px;margin:auto}
+h2,h3,h4,p{margin:0}
+[hidden]{display:none!important}
+p{color:#545964;line-height:1.55}
+.actions,.button{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.button{justify-content:center;border:1px solid #cfd3db;border-radius:8px;min-height:44px;font-size:14px;font-weight:540;background:#fff}
+.button.primary{background:#174ef6;color:#fff}
+#answer span.miss{background:#ffdfcf;color:#83270a;border-bottom:2px solid #a13714}
+.tiles canvas{image-rendering:pixelated}
+.patch-centre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.labnote p{max-width:100%;font-size:14px;padding-bottom:12px}
+.labbox .pair{flex-wrap:wrap}
+.controlpanel,.readout{overflow-wrap:anywhere}
+.controlpanel select{max-width:100%}
+@media(max-width:480px){.controlpanel,.readout{padding:16px}.actions .button{font-size:13px}}

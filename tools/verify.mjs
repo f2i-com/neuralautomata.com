@@ -6,6 +6,8 @@ import {dirname, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {studies} from '../src/content.mjs';
+import {selected} from '../src/playground.mjs';
+import {apps} from '../src/softn.mjs';
 
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const root=resolve('site');
@@ -36,6 +38,20 @@ for (const page of html) {
   }
 }
 const sitemap=read('site/sitemap.xml');
+const player=read('site/softn/index.html');
+const playground=read('site/playground/index.html');
+assert.equal(new Set(apps.map(([id])=>id)).size,apps.length);
+for(const [key] of apps){
+  assert.ok(player.includes('data-app="'+key+'"')&&player.includes('data-id="'+key+'"'));
+  const name=key==='pulse'?'pulse-garden':key;
+  assert.ok(statSync(resolve(root,'downloads',name+'.softn')).size);
+}
+for(const study of selected){
+  assert.ok(playground.includes('downloads/'+study.slug+'.softn')&&playground.includes('data-tab="'+study.id+'"'));
+  for(const html of [playground,read('site/research/'+study.slug+'/index.html')]){
+    assert.ok(html.includes('softn/index.html#'+study.slug));
+  }
+}
 for(const s of studies){
   assert.ok(sitemap.includes('https://neuralautomata.com/research/'+s.slug+'/'));
   assert.ok(s.files.length);
