@@ -1,5 +1,6 @@
 import {roadmap} from './roadmap.mjs';
 import {paper} from './chat-paper.mjs';
+import {hasSixTwo} from './recall-writers.mjs';
 import {studies, repo, nativeLab, f2i} from './content.mjs';
 import {trials,trialPage} from './trials.mjs';
 import {softn,apps} from './softn.mjs';
@@ -100,6 +101,10 @@ function home(){
   </div>`,'automaton');
 }
 function chatFeature(){
+  if(hasSixTwo)return `<section class="strip"><div><span class="eyebrow">Recall 6.2 · 50M</span><h2>Who lives where?</h2></div>
+      <div><p>Tell Recall “I live in Perth. Nora lives in Cairns.” Ask where Nora lives, then “What about me?” See which facts it uses and choose what to keep. The model runs on your device with ZIPP in SoftN.</p>
+      <div class="study-links"><a class="more" href="@/softn/index.html#recall-six-two">Try Recall 6.2 ${icon('right')}</a><a class="more" href="@/softn/index.html#recall-chat">Original chat ${icon('right')}</a><a class="more" href="@/research/recall-chat/index.html">Technical paper ${icon('right')}</a></div></div>
+    </section>`;
   return `<section class="strip"><div><span class="eyebrow">Recall Chat · 50M</span><h2>Can it follow a<br>change of plan?</h2></div>
       <div><p>Chat with our language model trained from scratch. Hide the earlier messages and ask again. The whole model runs on your device in SoftN.</p>
       <div class="study-links"><a class="more" href="@/softn/index.html#recall-chat">Open chat ${icon('right')}</a><a class="more" href="@/research/recall-chat/index.html">Technical paper ${icon('right')}</a></div></div>

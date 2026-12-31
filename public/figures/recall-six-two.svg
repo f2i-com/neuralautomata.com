@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#b9cbed"/></pattern>
+    <linearGradient id="blue" x2=".6" y2="1"><stop stop-color="#457cff"/><stop offset="1" stop-color="#174ef6"/></linearGradient>
+    <g id="profile"><circle cy="-12" r="16"/><path d="M-27 28a27 22 0 0 1 54 0Z"/></g>
+    <path id="bubble" d="M0 30Q0 0 30 0h90q30 0 30 30v60q0 30-30 30H62l-33 26v-26Q0 120 0 90Z"/>
+  </defs>
+  <path fill="#f2f6ff" d="M0 0h520v300H0z"/><path fill="url(#dots)" d="M0 0h520v300H0z"/>
+  <path d="M160 105h104v78h103" fill="none" stroke="#174ef6" stroke-width="5" stroke-dasharray="7 7"/>
+  <g stroke="#174ef6" fill="#fff" stroke-width="5"><circle cx="264" cy="105" r="9"/><circle cx="264" cy="183" r="9"/></g>
+  <g transform="translate(76 48) rotate(-6 75 60)"><use href="#bubble" fill="#fff" stroke="#c0d2fb" stroke-width="3"/><use href="#profile" fill="#174ef6" x="75" y="57"/></g>
+  <g transform="translate(298 105) rotate(6 75 60)"><use href="#bubble" transform="translate(150 0) scale(-1 1)" fill="url(#blue)"/><use href="#profile" fill="white" x="75" y="57"/></g>
+</svg>

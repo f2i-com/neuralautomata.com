@@ -1,5 +1,9 @@
 """Check both experiment menus on desktop, touch, and landscape screens."""
 import sys,asyncio
+from pathlib import Path
+six_one=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v61/recall.bin').is_file()
+six_two=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v62/recall.bin').is_file()
+writer_titles=['Recall Chat']+(['Recall 6.2'] if six_two else [])+(['Recall 6.1'] if six_one else [])+['Recall 6']
 from playwright.async_api import async_playwright
 base=(sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:4190").rstrip("/")+"/"
 async def trial(b,app,w):
@@ -14,12 +18,12 @@ async def trial(b,app,w):
   nav=p.locator('.lab-nav')
   entries=await nav.locator('a[data-key]').evaluate_all('(items)=>items.map(a=>[a.dataset.key,a.href,a.textContent])')
   total=len(entries)
-  assert total==len(set(a[0] for a in entries)) and total==(44 if app else 40),entries
+  assert total==len(set(a[0] for a in entries)) and total==(43+len(writer_titles) if app else 40),entries
   assert entries[0][0]=='selective'
   labels=await nav.locator('.shelves button').all_text_contents()
-  assert labels==['Studies · 16','Original lab · 18']+(['Research · 3','Recall · 7'] if app else ['Recall · 6']),labels
+  assert labels==['Studies · 16','Original lab · 18']+(['Research · 3',f'Recall · {6+len(writer_titles)}'] if app else ['Recall · 6']),labels
   labs=await nav.locator('[data-shelf="3"] a').all_text_contents()
-  assert labs==(['Recall Chat'] if app else [])+['Recall Conversation']+['Recall · '+name for name in ('Sleep','Contradiction','Forgetting','Association','Dreaming')],labs
+  assert labs==(writer_titles if app else [])+['Recall Conversation']+['Recall · '+name for name in ('Sleep','Contradiction','Forgetting','Association','Dreaming')],labs
   async def reveal(key):
    link=nav.locator('a[data-key="'+key+'"]')
    if not await link.is_visible():

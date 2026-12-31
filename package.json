@@ -5,7 +5,17 @@
   "scripts":{
     "build":"node tools/build.mjs",
     "start":"node tools/preview.mjs",
-    "test":"node tools/verify.mjs"
+    "test":"node tools/verify.mjs",
+    "test:recall-six":"node experiments/recall-six/test.mjs",
+    "eval:recall-six":"node experiments/recall-six/eval/run.mjs",
+    "train:recall-six":"python -B experiments/recall-six/selector/train.py",
+    "test:recall-six-one":"node experiments/recall-six/v61/test.mjs",
+    "eval:recall-six-one":"node experiments/recall-six/v61/eval/run.mjs",
+    "train:recall-six-one":"python -B experiments/recall-six/v61/train.py",
+    "refine:recall-six-one":"python -B experiments/recall-six/v61/refine.py",
+    "train:recall-six-two":"python -B experiments/recall-six/v62/adapt.py",
+    "test:recall-six-two":"node experiments/recall-six/v62/test.mjs",
+    "eval:recall-six-two":"node experiments/recall-six/v62/benchmark.mjs"
   },
   "devDependencies":{"esbuild":"0.28.2"}
 }

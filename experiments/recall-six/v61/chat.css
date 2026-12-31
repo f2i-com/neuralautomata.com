@@ -1,0 +1,54 @@
+/* Extends the shared Recall 6 layout packaged ahead of this file. */
+#online{color:#126753;font-weight:550}
+#online::before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:6px}
+#reset{border-radius:24px}
+#feed{min-height:266px;padding:9px 10px}
+#welcome{text-align:center;max-width:465px;margin:32px auto 8px}
+#welcome h2{font-weight:580;letter-spacing:-1.4px}
+#welcome p{max-width:none}
+.ideas{justify-content:center}
+.ideas button{border:1px solid #d6e1f9;border-radius:22px;background:#f5f8ff}
+.ideas button:not(:disabled):hover{border-color:#87abff;background:#eff3ff}
+.lessons{border-top:1px solid #dae1ee;margin-top:18px;padding-top:14px}
+.lessons h3{font-size:15px;margin-bottom:5px}
+.lessons button{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:6px;border-color:#dce4f1}
+.lessons button::after{content:"→";color:#174ef6;font-weight:600}
+#sleep{margin-top:0}
+#guide{padding:9px 12px;font-size:13px}
+#guide button{margin-top:4px}
+.suggested,.byline{display:block;font-size:12px;color:#3f587e;font-weight:550;margin-bottom:3px}
+.suggested{text-align:right}
+.question{background:#174ef6;color:white;margin-top:6px;border-radius:18px 18px 3px 18px}
+.raw,.checked{line-height:1.48}
+#feed:not(.compare) .answer{padding:0;border:0}
+#feed:not(.compare) .answer .checked{font-size:16px}
+#feed:not(.compare) .question:not(:first-child){margin-top:19px}
+#feed:not(.compare) .answer details{border-top:none;margin:3px 0 8px;padding:0}
+.answer summary{font-size:12px;color:#1347d3;line-height:26px}
+.answer details[open]{padding-bottom:8px}
+.answer details p{margin-top:5px}
+.compare .answer details{order:3}
+.compare .answer .raw{font-size:15px}
+#actions button{font-size:13px;padding:8px 11px}
+#actions .primary{padding-left:21px;padding-right:21px}
+textarea{border-radius:12px}
+@media(max-width:960px){
+  #actions{display:grid;grid-template-columns:1fr 1fr}
+  #retry{margin:0}
+  #actions button{font-size:12px;padding:7px 6px}
+  .lessons button{min-height:40px}
+}
+@media(max-width:795px){
+  #feed{padding:6px 4px;height:268px}
+  #welcome{margin:20px auto 8px}
+  #welcome h2{font-size:24px;letter-spacing:-1px}
+  .ideas button{padding:6px 9px;min-height:38px}
+  .compare .answer{padding:11px}
+}
+@media(max-width:360px){
+  #feed{height:286px}
+  #welcome{margin:8px auto}
+  #welcome h2{font-size:22px}
+  .ideas{gap:5px}
+  .ideas button{min-height:36px}
+}

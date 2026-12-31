@@ -1,0 +1,31 @@
+/* The package includes the 6 and 6.1 layout rules first. */
+#welcome{max-width:460px;margin:29px auto 10px}
+#welcome p{max-width:365px;margin:auto}
+.ideas button[data-example=profile],.ideas button[data-example=people]{background:#edf3ff;border-color:#c2d6ff}
+#suggestions{margin-top:8px;justify-content:flex-start}
+#suggestions button{padding:7px 11px;min-height:36px}
+#feed{scroll-padding-bottom:10px}
+#feed:not(.compare){max-height:440px}
+#pending:not(:empty){max-height:560px;padding-bottom:0}
+#pending .fact{margin:5px 0 0;padding:7px 0 0}
+#pending .source{line-height:1.35}
+#pending input{flex-shrink:0}
+#pending .approval{margin-top:5px;padding:9px 0 12px;border-top:1px solid #d9e1f0}
+#pending .approval button{font-size:12px;padding:7px 9px}
+#facts .fact{display:flex;flex-direction:column;gap:3px}
+#facts .fact>div:first-child{color:#17305c;font-weight:550}
+#facts .fact .row{margin-top:0}
+#facts .fact small{font-size:11px}
+#guide{color:#183979}
+#entry{scroll-margin:12px;min-height:72px}
+@media(max-width:795px){
+  #welcome{margin:18px auto 8px}
+  #feed:not(.compare){height:254px;min-height:230px}
+  #pending:not(:empty){max-height:620px}
+}
+@media(max-width:360px){
+  #welcome{margin:6px auto 8px}
+  #feed:not(.compare){height:284px}
+  #suggestions{gap:5px}
+  #suggestions button{font-size:12px;padding:5px 8px}
+}

@@ -46,7 +46,11 @@ Run `python tools/pattern-check.py` to test the controls, touch and keyboard inp
 
 ## Portable projects
 
-The [SoftN directory](https://neuralautomata.com/softn/) lists 44 local projects in eight categories. Search by title or description, choose a category and browse six apps per page. The URL keeps filters and page number. The compact Pattern lab and player menus also search by title.
+The [SoftN directory](https://neuralautomata.com/softn/) lists 47 projects in eight categories. Search by title or description, choose a category and browse six apps per page. The URL keeps filters and page number. The compact Pattern lab and player menus also search by title.
+
+**[Chat with Recall 6.2](https://neuralautomata.com/softn/#recall-six-two)** · Try “hey”, then teach Recall a few fictional details and ask a follow-up. [Download the offline SoftN app](https://neuralautomata.com/downloads/recall-six-two.softn) or read the [training and benchmark notes](experiments/recall-six/v62/README.md). Each version has separate on-device storage.
+
+[Recall 6.1](https://neuralautomata.com/softn/#recall-six-one) fine-tunes the scratch-trained writer on conversation and evidence. [Recall 6](https://neuralautomata.com/softn/#recall-six) compares the frozen Recall Chat writer with approved memory, a temporary graph, and both capabilities. See the [6.1 results](experiments/recall-six/v61/REPORT.md) and [6.0 study](experiments/recall-six/REPORT.md). The repository includes the packed inference models. Source corpora, training checkpoints and local review records stay outside the website.
 
 [Recall Chat](https://neuralautomata.com/softn/#recall-chat) isolates a scratch-trained 49.75M-parameter writer. The [download](https://neuralautomata.com/downloads/recall-chat.softn) includes the weights and ZIPP inference code. See the [technical paper](https://neuralautomata.com/research/recall-chat/) and [build notes](experiments/recall-chat/README.md). The two additional SoftN runtime chunks for web-app WASM come from the same 0.0.70 source revision as the player.
 

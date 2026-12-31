@@ -1,5 +1,6 @@
 """Run python tools/catalogue-check.py [preview-or-live-base-URL] in a built site."""
 from sys import argv
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
@@ -12,6 +13,9 @@ studies = [
     ('texture', 'texture-editing', 'Local texture editing'),
 ]
 selected = [title for _, _, title in studies]
+six_one = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v61/recall.bin').is_file()
+six_two = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v62/recall.bin').is_file()
+writer_titles = ['Recall Chat'] + (['Recall 6.2'] if six_two else []) + (['Recall 6.1'] if six_one else []) + ['Recall 6']
 labs = ['Recall Conversation'] + ['Recall · ' + name for name in ('Sleep', 'Contradiction', 'Forgetting', 'Association', 'Dreaming')]
 
 
@@ -122,19 +126,27 @@ def check(browser, width):
         find('chat from scratch', writers)
         if path == 'softn/':
             find('50M offline', ['Recall Chat'])
+            find('Recall six graph', ['Recall 6'])
+            if six_one:
+                find('Recall 6.1', ['Recall 6.1'])
+                find('casual greetings', ['Recall 6.1'])
+            if six_two:
+                find('Recall 6.2', ['Recall 6.2'])
+                find('personal details', ['Recall 6.2'])
         find('continual reasoning', ['Recall Conversation'])
         click(clear)
         category.select_option(label='Recall labs')
-        first_labs = (['Recall Chat'] + labs)[:6] if path == 'softn/' else labs
+        first_labs = (writer_titles + labs)[:6] if path == 'softn/' else labs
         expect(cards.locator('h3')).to_have_text(first_labs)
         images = cards.locator('img').evaluate_all('images => images.map(img => new URL(img.src).pathname)')
         assert len(images) == len(labs)
         for image, lab in zip(images, first_labs):
-            assert image.endswith('/figures/recall-' + lab.split()[-1].lower() + '.svg'), image
+            suffix = {'Recall 6':'six','Recall 6.1':'six-one','Recall 6.2':'six-two'}.get(lab, lab.split()[-1].lower())
+            assert image.endswith('/figures/recall-' + suffix + '.svg'), image
         find('reCall', first_labs)
         if path == 'softn/':
             click(next_page)
-            expect(cards.locator('h3')).to_have_text([labs[-1]])
+            expect(cards.locator('h3')).to_have_text(labs[-len(writer_titles):])
         find('Recall-Dreaming', [labs[-1]])
         click(clear)
         expect(cards.locator('h3')).to_have_text(seen[:6])
@@ -182,7 +194,7 @@ def check(browser, width):
     try:
         home = catalogue('', 40)
         assert catalogue('research/', 40) == home
-        catalogue('softn/', 44)
+        catalogue('softn/', 43 + len(writer_titles))
         for panel, slug, _ in studies:
             page.goto(base + 'playground/#' + panel)
             demo = page.locator('[data-demo="' + panel + '"]')

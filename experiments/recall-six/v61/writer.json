@@ -1,0 +1,114 @@
+{
+  "recipe": {
+    "data": {
+      "counts": {
+        "replay": 24000,
+        "train/correction": 4049,
+        "train/path": 43255,
+        "train/boolean": 7002,
+        "train/update": 12182,
+        "train/reference": 12123,
+        "train/scope": 3039,
+        "train/history": 5071,
+        "train/roles": 10157,
+        "train/uncertain": 5106,
+        "train/casual": 14479,
+        "train/acknowledge": 2889,
+        "train/introduction": 3432,
+        "train/action": 2331,
+        "train/interests": 2869,
+        "dev/roles": 245,
+        "dev/path": 1130,
+        "dev/correction": 91,
+        "dev/history": 144,
+        "dev/boolean": 177,
+        "dev/update": 283,
+        "dev/reference": 340,
+        "dev/scope": 72,
+        "dev/uncertain": 118,
+        "dev/acknowledge": 62,
+        "dev/interests": 46,
+        "dev/casual": 219,
+        "dev/action": 35,
+        "dev/introduction": 38
+      },
+      "train": 151984,
+      "dev": 3000,
+      "removed": 0,
+      "training": "a438026c298bcf35477d9f98064d6b2f653d212ddead102e53428a0dc6658295",
+      "development": "34b83b8346be769908d06b59bbeb5a28a5583abb9e18e7735ccb07a83855116d",
+      "replyTokens": 1797404,
+      "inputs": 9984363,
+      "replay": "badd87d9a36778e218acaf95961d4bb97c0de00c114bf6ba34586bb71e9ab681"
+    },
+    "parent": "84355990bf18ed17a20943e08cb50b655c534bf9d04f2d2e7c3ca340e59c9f2f",
+    "base": "5fb0e1eb2b8bdd6d4a503fdc8ca72d39365792e17a65ce2db2a556afa475c691",
+    "tokenizer": "82a4f75e0e840492f5e168b23b9c8a40d80febdcce8d40c0209f6fd06ace7089",
+    "seed": 610019,
+    "batch": 120,
+    "epochs": 2,
+    "lr": 6.5e-05,
+    "version": "2.11.0+cu128",
+    "device": "cuda:0",
+    "source": {
+      "train.py": "f74c7047310e36639baeb41dfc258220ab6d0727e353b4844c3744f186d25a20",
+      "lessons.py": "d13678859aad6b4c482e01c6c90f990c5235ac34bed3bd6389d45f966728ae37"
+    }
+  },
+  "curve": [
+    {
+      "epoch": 1,
+      "updates": 1267,
+      "trainNLL": 0.30148936327058357,
+      "devNLL": 0.02725012282194824
+    },
+    {
+      "epoch": 2,
+      "updates": 2534,
+      "trainNLL": 0.20683549024036887,
+      "devNLL": 0.025393134451848706
+    }
+  ],
+  "chosen": {
+    "epoch": 2,
+    "updates": 2534,
+    "trainNLL": 0.20683549024036887,
+    "devNLL": 0.025393134451848706
+  },
+  "parameters": 49750400,
+  "sha256": "cbdb9becb6e4e5f01f8fe75fa3d166d9e2e6d3981a7762775da68d282ac43ad0",
+  "refinement": {
+    "seed": 612877,
+    "parent": "f35a9d3b9317b876f2002f7d83a99db28eec420f763e153a11e5d7bb4c20375d",
+    "rehearsal": "9eea0682a4a0a677dbdb38d926cafaede60b7d3b306df85d903f200ffd24dc1d",
+    "source": "6ce461a3a18b78848e11bf1893c0672bea8992f3dd4dbf5d6f2a1da839ca02de",
+    "rows": 105493,
+    "replyTokens": 1423063,
+    "counts": {
+      "boolean": 3952,
+      "path": 23762,
+      "roles": 5618,
+      "update": 6920,
+      "reference": 6809,
+      "correction": 2199,
+      "uncertain": 2743,
+      "scope": 1708,
+      "history": 2782,
+      "denial": 9500,
+      "casual": 5351,
+      "interests": 1080,
+      "acknowledge": 1014,
+      "introduction": 1246,
+      "action": 809,
+      "topic": 13000,
+      "rehearsal": 17000
+    },
+    "epochs": 1,
+    "batch": 112,
+    "rate": 4.2e-05,
+    "device": "cuda:0",
+    "data": "c7094ad5116044a3be4563f127a377a786260cc1c3f64b25d649a7533e8fa0c4",
+    "steps": 942,
+    "trainNLL": 0.6526217128124334
+  }
+}

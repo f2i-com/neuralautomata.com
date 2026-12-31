@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recall 6.1</title>
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><img src="icon.svg" width="37" height="37" alt="">
+      <div><h1>Recall 6.1</h1><p id="online" role="status">Opening writer…</p></div>
+    </div>
+    <button id="reset" title="Clear drafts and chats, keep approved facts">New chat</button>
+  </header>
+  <div class="layout">
+    <section class="chat" aria-label="Chat and compare">
+      <div class="modes" role="group" aria-label="Writer configuration">
+        <button data-mode="A" aria-pressed="false"><b>A</b> Transformer</button>
+        <button data-mode="B" aria-pressed="false"><b>B</b> Memory</button>
+        <button data-mode="C" aria-pressed="false"><b>C</b> Graph</button>
+        <button data-mode="D" aria-pressed="true"><b>D</b> Combined</button>
+      </div>
+      <p id="mode" role="status"></p>
+      <div class="row" id="progress" hidden>
+        <span id="step" role="status"></span>
+        <button id="stop" class="danger">Stop</button>
+      </div>
+      <div id="feed" tabindex="0" role="region" aria-label="Replies and evidence">
+        <div id="welcome">
+          <h2>What’s on your mind?</h2>
+          <p>Start with a quick hello or tell me about your day.</p>
+          <div class="row ideas" aria-label="Conversation starters">
+            <button data-example="hello">hey</button>
+            <button data-example="day">How’s it going?</button>
+            <button data-example="joke">Tell me a joke</button>
+            <button data-example="listen">I've had a rough day</button>
+            <button data-example="walk">I went for a walk today</button>
+          </div>
+        </div>
+      </div>
+      <div id="guide" hidden></div>
+      <div class="composer">
+        <div class="row"><label for="entry" id="label">Your message</label><span id="limit"></span></div>
+        <textarea id="entry" rows="2" maxlength="1600" placeholder="Message Recall…" aria-describedby="hint"></textarea>
+        <div class="row" id="actions">
+          <button id="send" class="primary" disabled>Send</button>
+          <button id="review" title="Review a fact in this draft or your most recent message" disabled>Review facts</button>
+          <button id="compare" title="Run every mode without changing your chat" disabled>Compare all 4</button>
+          <button id="retry" title="Repeat the previous run" disabled>Replay</button>
+        </div>
+        <p id="state" role="status"></p>
+        <p id="hint">Enter to send · Shift + Enter for a new line</p>
+      </div>
+    </section>
+    <aside aria-label="Review memory">
+      <div class="row"><h2>Memory</h2><span id="count"></span></div>
+      <p id="scope" role="status">Checking local storage…</p>
+      <p>Only facts you approve survive a new chat. B and D can use them.</p>
+      <div id="pending"></div>
+      <div id="facts"></div>
+      <p id="notice" role="status"></p>
+      <div class="lessons">
+        <h3>Try a memory test</h3>
+        <button data-example="friend">Follow a friend</button>
+        <button data-example="plan">Change a plan</button>
+        <button data-example="dispute">Dispute a fact</button>
+      </div>
+      <details>
+        <summary>Local snapshot</summary>
+        <label for="snapshot">Copy or paste approved memory as JSON.</label>
+        <textarea id="snapshot" rows="3" maxlength="262144" spellcheck="false"></textarea>
+        <div class="row"><button id="export">Export</button><button id="import">Check import</button></div>
+        <div id="restore"></div>
+      </details>
+      <div class="row">
+        <button id="sleep" title="Refresh cells without adding facts" disabled>Run sleep</button>
+        <button id="clear" class="danger" disabled>Clear workspace</button>
+      </div>
+      <div id="confirm"></div>
+    </aside>
+  </div>
+  <footer>Local research model · 49.75M parameters · 160 input tokens · 96 reply tokens. Use fictional names. Generated replies can be wrong.</footer>
+</main>
+<script src="chat.js"></script>
+</body>
+</html>

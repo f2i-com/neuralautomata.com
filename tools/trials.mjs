@@ -5,6 +5,7 @@ import {deflateRawSync,crc32} from 'node:zlib';
 import {build} from 'esbuild';
 import {buildConversation} from './conversation.mjs';
 import {buildChat} from './chat.mjs';
+import {buildSix} from './six.mjs';
 import {png} from './previews.mjs';
 import {rules} from '../src/local-rules.mjs';
 import {rulesPreviews} from './rules-previews.mjs';
@@ -220,5 +221,6 @@ export async function buildTrials(write){
   write('figures/maze.png',png(...routes(m,'lag',true)));
   m.dispose();
   await buildChat(write,archive);
+  await buildSix(write,archive);
   return buildConversation(write,archive);
 }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recall 6</title>
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><img src="icon.svg" width="37" height="37" alt="">
+      <div><h1>Recall 6</h1><p id="online" role="status">Opening writer…</p></div>
+    </div>
+    <button id="reset" title="Clear every chat and draft. Keep approved facts.">New chat</button>
+  </header>
+  <div class="layout">
+    <section class="chat" aria-label="Chat and compare">
+      <div class="modes" role="group" aria-label="Writer configuration">
+        <button data-mode="A" aria-pressed="true"><b>A</b> Transformer</button>
+        <button data-mode="B" aria-pressed="false"><b>B</b> Memory</button>
+        <button data-mode="C" aria-pressed="false"><b>C</b> Graph</button>
+        <button data-mode="D" aria-pressed="false"><b>D</b> Combined</button>
+      </div>
+      <p id="mode" role="status"></p>
+      <div class="row" id="progress" hidden>
+        <span id="step" role="status"></span>
+        <button id="stop" class="danger">Stop</button>
+      </div>
+      <div id="feed" tabindex="0" role="region" aria-label="Replies and evidence">
+        <div id="welcome">
+          <span class="eyebrow">One question · Four modes</span>
+          <h2>What does the writer know?</h2>
+          <p>Ask a question or try a fictional scenario. Compare what the writer says with what you can check.</p>
+          <div class="row ideas" aria-label="Prepared scenarios">
+            <button data-example="plan">Change a plan</button>
+            <button data-example="friend">Follow a friend</button>
+            <button data-example="dispute">Dispute a fact</button>
+          </div>
+        </div>
+      </div>
+      <div id="guide" hidden></div>
+      <div class="composer">
+        <div class="row"><label for="entry" id="label">Your message</label>
+          <span id="limit"></span></div>
+        <textarea id="entry" rows="2" maxlength="1600" placeholder="Write a message…" aria-describedby="hint"></textarea>
+        <div class="row" id="actions">
+          <button id="send" class="primary" disabled>Send</button>
+          <button id="compare" disabled>Compare all 4</button>
+          <button id="review" disabled>Review facts</button>
+          <button id="retry" disabled>Replay</button>
+        </div>
+        <p id="state" role="status"></p>
+        <p id="hint">Enter sends · Shift + Enter adds a line</p>
+      </div>
+    </section>
+    <aside aria-label="Review memory">
+      <div class="row"><h2>Memory</h2><span id="count"></span></div>
+      <p id="scope" role="status">Checking local storage…</p>
+      <p>Only B and D can read approved facts. New chat keeps them and clears all four chats.</p>
+      <div id="pending"></div>
+      <div id="facts"></div>
+      <p id="notice" role="status"></p>
+      <button id="sleep" disabled>Run sleep</button>
+      <p id="sleep-note">Sleep refreshes live cells without adding facts.</p>
+      <details>
+        <summary>Local snapshot</summary>
+        <label for="snapshot">Copy or paste approved memory as JSON.</label>
+        <textarea id="snapshot" rows="3" maxlength="262144" spellcheck="false"></textarea>
+        <div class="row"><button id="export">Export</button><button id="import">Check import</button></div>
+        <div id="restore"></div>
+      </details>
+      <button id="clear" class="danger" disabled>Clear workspace</button>
+      <div id="confirm"></div>
+    </aside>
+  </div>
+  <footer>Research preview · 49.75M parameters · Greedy decoding · 160 input tokens · 96 reply tokens. Use fictional names. Generated text can be wrong.</footer>
+</main>
+<script src="chat.js"></script>
+</body>
+</html>

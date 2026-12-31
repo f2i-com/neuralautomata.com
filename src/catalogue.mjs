@@ -2,12 +2,13 @@ import {selected} from './playground.mjs';
 import {collections} from './series.mjs';
 import {followups} from './followups.mjs';
 import {recallApps,conversation,isRecallStudy} from './recall-lab-index.mjs';
+import {writerIds} from './recall-writers.mjs';
 
 export function topics(app){
   const groups=collections.map(([,title,items])=>[title,items.map(s=>s.id)]);
   groups[0][1].push('recall');
   return [...groups,
-    ['Recall labs',[...(app?['recall-chat']:[]),...[conversation,...recallApps].map(([id])=>id)]],
+    ['Recall labs',[...(app?writerIds:[]),...[conversation,...recallApps].map(([id])=>id)]],
     ['Growth & patterns',app?['copy','snow','ink','pile','freeze','pulse']:['copy','snow','ink','bloom','pile','freeze']],
     ['Memory & order',app?['sort','vote','swap','clock','reach','influence']:['sort','vote','swap','afterimage','clock','influence']],
     ['Signals & motion',app?['chase','sync','jam','maze','traffic','relay']:['chase','sync','jam','maze','traffic','pulse']],
@@ -16,7 +17,7 @@ export function topics(app){
 }
 
 function image(id){
-  if(id==='recall-chat')return '<div class="art"><img loading="lazy" src="@/figures/recall-chat.svg" alt=""></div>';
+  if(writerIds.includes(id))return `<div class="art"><img loading="lazy" src="@/figures/${id}.svg" alt=""></div>`;
   const study=selected.find(s=>s.slug===id);
   if(study||id==='relay'||id==='reach')return '<div class="art"><img loading="lazy" src="@/figures/'+(study?.id||(id==='relay'?'relay':'stories'))+'.svg" alt=""></div>';
   const type=isRecallStudy(id)||followups.some(([key])=>key===id)?'svg':'png';
@@ -42,7 +43,10 @@ export function catalogue(icon,items,app=false){
     <div class="cards">${items.map(([id,title,description,href])=>{
       if(!categories.has(id))throw Error('Missing category for '+id);
       const aliases=id===conversation[0]?' data-keywords="sleep repair transformer custom fields guided chat relationship hypothesis concepts GRU write training text discovery patterns predictions recurrent persistent cellular memory prose correction train chit chat dialogue reasoning extraction multi-step continual learning"':
-        id==='recall-chat'?' data-keywords="50M language model transformer dialogue fineweb corrections context offline local AI"':'';
+        id==='recall-chat'?' data-keywords="50M language model transformer dialogue fineweb corrections context offline local AI"':
+        id==='recall-six-two'?' data-keywords="personal details city hobby continuity topics follow up chat 6.2 evidence offline cellular memory local 49.75M"':
+        id==='recall-six-one'?' data-keywords="casual greetings evidence corrections chat dialogue 6.1 local 49.75M"':
+        id==='recall-six'?' data-keywords="recall six transformer evidence reasoning corrections local comparison"':'';
       return `<a class="pattern-card"${aliases} data-category="${slug(categories.get(id))}" data-id="${id}" href="${app?'#'+id:href}">
         ${image(id)}
         <div class="cardtext"><span>${categories.get(id)}</span><h3>${title} ${icon('right',18)}</h3><p>${description}</p></div></a>`;

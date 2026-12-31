@@ -1,0 +1,483 @@
+{
+  "recipe": {
+    "base": "cbdb9becb6e4e5f01f8fe75fa3d166d9e2e6d3981a7762775da68d282ac43ad0",
+    "tokenizer": "82a4f75e0e840492f5e168b23b9c8a40d80febdcce8d40c0209f6fd06ace7089",
+    "device": "cuda:0",
+    "python": "3.11.6",
+    "torch": "2.11.0+cu128",
+    "batch": 112,
+    "epochs": 2,
+    "seed": 622734,
+    "rate": 4.9e-05,
+    "data": {
+      "train": {
+        "rows": 170516,
+        "counts": {
+          "person": 30287,
+          "person_history": 20141,
+          "link": 16500,
+          "change_subject": 3969,
+          "reference": 7241,
+          "field": 4023,
+          "updated": 3884,
+          "personal": 20208,
+          "personal_ack": 3392,
+          "missing": 3251,
+          "clarify": 2749,
+          "scope": 802,
+          "path": 10868,
+          "correction": 1092,
+          "roles": 2606,
+          "update": 3004,
+          "history": 1289,
+          "boolean": 1756,
+          "uncertain": 1257,
+          "casual": 6909,
+          "interests": 1288,
+          "introduction": 1596,
+          "action": 1103,
+          "acknowledge": 1304,
+          "switch": 1666,
+          "new_topic": 6722,
+          "return": 1691,
+          "beginner": 1636,
+          "signoff": 1614,
+          "recap": 1700,
+          "listen": 1719,
+          "origin": 1642,
+          "interest": 1607
+        },
+        "sha256": "42f4d518de74f4eae4806405a55566a784df8facbe647c30304e208d4e7e90a1",
+        "excluded": 3,
+        "cropped": 941,
+        "replyTokens": 1902860
+      },
+      "dev": {
+        "rows": 3361,
+        "counts": {
+          "person": 597,
+          "person_history": 362,
+          "link": 330,
+          "change_subject": 80,
+          "field": 84,
+          "updated": 78,
+          "reference": 147,
+          "personal": 408,
+          "personal_ack": 64,
+          "clarify": 58,
+          "missing": 62,
+          "history": 24,
+          "uncertain": 26,
+          "path": 211,
+          "correction": 21,
+          "scope": 19,
+          "boolean": 35,
+          "update": 60,
+          "roles": 51,
+          "action": 28,
+          "interests": 21,
+          "casual": 137,
+          "introduction": 31,
+          "acknowledge": 27,
+          "new_topic": 138,
+          "listen": 32,
+          "signoff": 34,
+          "beginner": 29,
+          "recap": 30,
+          "origin": 46,
+          "switch": 30,
+          "interest": 27,
+          "return": 34
+        },
+        "sha256": "64c08666a050ecf2a6b34d8e0c4af3f787d39065204765921b3df225ee063428",
+        "excluded": 0,
+        "cropped": 26,
+        "replyTokens": 40855
+      }
+    },
+    "source": {
+      "adapt.py": "4da2d7cfb29f93b2128c7f1ab0c32ec48560b5ce3d2ad2753bf8633a6d3d9341",
+      "dialogues.py": "0e504b3c4455676e4ec20b05ef0d362b40a8e95a0a04e129f92116b863cb2884",
+      "../v61/train.py": "f74c7047310e36639baeb41dfc258220ab6d0727e353b4844c3744f186d25a20",
+      "../v61/lessons.py": "d13678859aad6b4c482e01c6c90f990c5235ac34bed3bd6389d45f966728ae37",
+      "../v61/eval/backend.py": "0bfeb4bfceb5a65aad9d2c95350dd338556ab6a1e7db0ea9690d010514f645e5",
+      "../../recall-chat/export.py": "9075cccd8588fb1ac7ce1a9c0f437c1651f099c73540b5b363e148c04d085a96"
+    }
+  },
+  "baselineDevNLL": 0.5088953520961789,
+  "curve": [
+    {
+      "epoch": 1,
+      "updates": 1523,
+      "trainNLL": 0.04251868733117518,
+      "devNLL": 0.12344936163269193
+    },
+    {
+      "epoch": 2,
+      "updates": 3046,
+      "trainNLL": 0.01608865138364094,
+      "devNLL": 0.1497919615571027
+    }
+  ],
+  "chosen": {
+    "epoch": 1,
+    "updates": 1523,
+    "trainNLL": 0.04251868733117518,
+    "devNLL": 0.12344936163269193
+  },
+  "parameters": 49750400,
+  "sha256": "7ddd27a2b6a72ffa2f205cf02668ec0d9526b04140321496f30175ed5ecb4345",
+  "interpolation": {
+    "parent": "5588896fc2aff0c017f13ce9d96ecbb5ea908e7f65e0a769c5293d794bfe0e6f",
+    "source": "d689c8215076f80023bc20220dc795c3c41bae0bb1b3dd9b8647c526de69b7ee",
+    "scores": [
+      {
+        "alpha": 0.3,
+        "sha256": "bcf7f4344cffcafc032d50359121ece5e5684f45d2bfe18aa2ad9ca9838833e1",
+        "prior": 0.9701046614137236,
+        "new": 0.7377998842049504,
+        "balanced": 0.8539522728093369,
+        "counts": {
+          "new/person": [
+            308,
+            597
+          ],
+          "new/person_history": [
+            191,
+            362
+          ],
+          "new/link": [
+            265,
+            330
+          ],
+          "new/change_subject": [
+            62,
+            80
+          ],
+          "new/field": [
+            55,
+            84
+          ],
+          "new/updated": [
+            76,
+            78
+          ],
+          "new/reference": [
+            143,
+            147
+          ],
+          "new/personal": [
+            277,
+            408
+          ],
+          "prior/boolean": [
+            262,
+            263
+          ],
+          "prior/path": [
+            1342,
+            1491
+          ],
+          "prior/correction": [
+            155,
+            157
+          ],
+          "prior/roles": [
+            347,
+            363
+          ],
+          "prior/reference": [
+            381,
+            393
+          ],
+          "prior/update": [
+            382,
+            382
+          ],
+          "prior/scope": [
+            108,
+            110
+          ]
+        }
+      },
+      {
+        "alpha": 0.45,
+        "sha256": "42cf552e20087c2197949c97bceb91637b299475a46be328c3c4afa76f7a3881",
+        "prior": 0.9622411857219844,
+        "new": 0.7485071582606353,
+        "balanced": 0.8553741719913098,
+        "counts": {
+          "new/person": [
+            310,
+            597
+          ],
+          "new/person_history": [
+            200,
+            362
+          ],
+          "new/link": [
+            261,
+            330
+          ],
+          "new/change_subject": [
+            61,
+            80
+          ],
+          "new/field": [
+            57,
+            84
+          ],
+          "new/updated": [
+            75,
+            78
+          ],
+          "new/reference": [
+            143,
+            147
+          ],
+          "new/personal": [
+            306,
+            408
+          ],
+          "prior/boolean": [
+            260,
+            263
+          ],
+          "prior/path": [
+            1332,
+            1491
+          ],
+          "prior/correction": [
+            154,
+            157
+          ],
+          "prior/roles": [
+            343,
+            363
+          ],
+          "prior/reference": [
+            380,
+            393
+          ],
+          "prior/update": [
+            381,
+            382
+          ],
+          "prior/scope": [
+            106,
+            110
+          ]
+        }
+      },
+      {
+        "alpha": 0.6,
+        "sha256": "7ddd27a2b6a72ffa2f205cf02668ec0d9526b04140321496f30175ed5ecb4345",
+        "prior": 0.9473388999058289,
+        "new": 0.815760409176259,
+        "balanced": 0.881549654541044,
+        "counts": {
+          "new/person": [
+            390,
+            597
+          ],
+          "new/person_history": [
+            252,
+            362
+          ],
+          "new/link": [
+            268,
+            330
+          ],
+          "new/change_subject": [
+            65,
+            80
+          ],
+          "new/field": [
+            61,
+            84
+          ],
+          "new/updated": [
+            71,
+            78
+          ],
+          "new/reference": [
+            140,
+            147
+          ],
+          "new/personal": [
+            393,
+            408
+          ],
+          "prior/boolean": [
+            260,
+            263
+          ],
+          "prior/path": [
+            1338,
+            1491
+          ],
+          "prior/correction": [
+            155,
+            157
+          ],
+          "prior/roles": [
+            313,
+            363
+          ],
+          "prior/reference": [
+            372,
+            393
+          ],
+          "prior/update": [
+            380,
+            382
+          ],
+          "prior/scope": [
+            105,
+            110
+          ]
+        }
+      },
+      {
+        "alpha": 0.75,
+        "sha256": "e9367d2657f0c0c274a445e6d95c1b652dbdd252419dfde1305439fd7a83dc42",
+        "prior": 0.9159635083172193,
+        "new": 0.8001513824285229,
+        "balanced": 0.8580574453728711,
+        "counts": {
+          "new/person": [
+            405,
+            597
+          ],
+          "new/person_history": [
+            256,
+            362
+          ],
+          "new/link": [
+            252,
+            330
+          ],
+          "new/change_subject": [
+            67,
+            80
+          ],
+          "new/field": [
+            60,
+            84
+          ],
+          "new/updated": [
+            64,
+            78
+          ],
+          "new/reference": [
+            134,
+            147
+          ],
+          "new/personal": [
+            395,
+            408
+          ],
+          "prior/boolean": [
+            260,
+            263
+          ],
+          "prior/path": [
+            1276,
+            1491
+          ],
+          "prior/correction": [
+            154,
+            157
+          ],
+          "prior/roles": [
+            287,
+            363
+          ],
+          "prior/reference": [
+            348,
+            393
+          ],
+          "prior/update": [
+            379,
+            382
+          ],
+          "prior/scope": [
+            101,
+            110
+          ]
+        }
+      },
+      {
+        "alpha": 1.0,
+        "sha256": "5588896fc2aff0c017f13ce9d96ecbb5ea908e7f65e0a769c5293d794bfe0e6f",
+        "prior": 0.8404058064274419,
+        "new": 0.6720804758293386,
+        "balanced": 0.7562431411283903,
+        "counts": {
+          "new/person": [
+            359,
+            597
+          ],
+          "new/person_history": [
+            240,
+            362
+          ],
+          "new/link": [
+            206,
+            330
+          ],
+          "new/change_subject": [
+            55,
+            80
+          ],
+          "new/field": [
+            51,
+            84
+          ],
+          "new/updated": [
+            46,
+            78
+          ],
+          "new/reference": [
+            110,
+            147
+          ],
+          "new/personal": [
+            349,
+            408
+          ],
+          "prior/boolean": [
+            260,
+            263
+          ],
+          "prior/path": [
+            1083,
+            1491
+          ],
+          "prior/correction": [
+            148,
+            157
+          ],
+          "prior/roles": [
+            244,
+            363
+          ],
+          "prior/reference": [
+            296,
+            393
+          ],
+          "prior/update": [
+            375,
+            382
+          ],
+          "prior/scope": [
+            90,
+            110
+          ]
+        }
+      }
+    ],
+    "selected": 0.6,
+    "criterion": "Equal average of prior and new exact greedy reply rates. Macro by generated development task. Ties prefer less update."
+  }
+}

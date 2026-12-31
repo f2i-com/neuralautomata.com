@@ -11,12 +11,14 @@ if(current){
   current.hidden=false;
   document.querySelector('[data-demo="'+current.dataset.app+'"]').setAttribute('aria-current','page');
   const loading=document.getElementById('loading');
-  if(current.dataset.app==='recall-chat'){
-    loading.textContent='Opening Recall Chat in SoftN. The download includes the 50 MB model…';
+  const writer=['recall-chat','recall-six','recall-six-one','recall-six-two'].includes(current.dataset.app);
+  if(writer){
+    const title=current.querySelector('h2').textContent;
+    loading.textContent='Opening '+title+' in SoftN. The download includes the 50 MB model…';
     const paper=current.querySelector('.app-links a').cloneNode(true);
     const head=document.querySelector('.player .sectionhead');
     head.classList.add('chat-head');
-    head.querySelector('h1').textContent='Recall Chat';
+    head.querySelector('h1').textContent=title;
     head.querySelector('a').replaceWith(paper);
     head.append(back,paper);
     document.querySelector('.player').classList.add('chat-player');
@@ -29,7 +31,7 @@ if(current){
     const {mountSoftNContainer}=await import('./softn/runtime/softn.js');
     const host=document.getElementById('guest');
     const source=current.querySelector('[download]').href;
-    const app=await mountSoftNContainer(host,{source,...(current.dataset.app==='recall-chat'?{appId:'com.neuralautomata.recall-chat'}:
+    const app=await mountSoftNContainer(host,{source,...(writer?{appId:'com.neuralautomata.'+current.dataset.app}:
       current.dataset.app==='recall'?{appId:'com.neuralautomata.recall'}:
       current.dataset.app==='recall-conversation'?{appId:'com.neuralautomata.recall-conversation'}:{}),runtimeUrl:new URL('runtime/',location.href).href});
     // Use the guest content's measured height so the page has one scrollbar.
