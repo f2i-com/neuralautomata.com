@@ -1,0 +1,39 @@
+// The source comes only from the six build-time download links.
+const options=Array.from(document.querySelectorAll('[data-app]'));
+const current=options.find(el=>el.dataset.app===location.hash.slice(1))||options[0];
+current.hidden=false;
+document.querySelector('[data-demo="'+current.dataset.app+'"]').setAttribute('aria-current','page');
+const loading=document.getElementById('loading');
+window.addEventListener('hashchange',()=>location.reload());
+async function openProject(){
+  if(location.protocol==='file:'){
+    loading.textContent='Download the file below for the SoftN player, or use the hosted page to run it here.';
+    return;
+  }
+  const {mountSoftNContainer}=await import('./softn/runtime/softn.js');
+  const host=document.getElementById('guest');
+  const source=current.querySelector('[download]').href;
+  const app=await mountSoftNContainer(host,{source,runtimeUrl:new URL('runtime/',location.href).href});
+  // Use the guest content's measured height so the page has one scrollbar.
+  const root=app.shadowRoot;
+  const content=root.querySelector('main, .trial');
+  if(content){
+    const note=root.querySelector('.portable-note');
+    const fit=()=>{
+      const top=host.getBoundingClientRect().top;
+      const bottom=(note||content).getBoundingClientRect().bottom;
+      if(bottom>top)host.style.height=Math.ceil(bottom-top+(note?26:2))+'px';
+    };
+    const observer=new ResizeObserver(fit);
+    observer.observe(content);
+    if(note)observer.observe(note);
+    fit();
+  }
+  loading.hidden=true;
+  host.setAttribute('data-running',current.dataset.app);
+  host.setAttribute('data-tier',app.engineTier);
+}
+openProject().catch(error=>{
+  console.error(error);
+  loading.textContent='The container could not start. Download the project below to use it in the SoftN player.';
+});

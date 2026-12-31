@@ -1,0 +1,81 @@
+import {notes} from './trial-notes.mjs';
+
+export const trials=[
+  ['swap','Memory swap','Exchange two addresses. Do the memories move with them?'],
+  ['freeze','Freeze frame','Stop cells outside a wound and measure how quickly a flower repairs.'],
+  ['maze','Wave maze','A path fits through the shortcut. Will a wave take the same route?']
+];
+const labels={
+  swap:['01','Four memory tiles','The symbols start on the left. Swap two read addresses and see which symbols come back on the right.'],
+  freeze:['02','Neural repair','Both flowers lose their centres. Freeze the outer cells on the left and the same number of scattered cells on the right.'],
+  maze:['03','Neural prediction','Compare the shortest route with a wave that needs two neighbours to fire. Widen the opening and watch the arrival times change.']
+};
+const dropdown=(id,label,values)=>`<label class="trial-select">${label}<select id="${id}">${values.map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>`;
+const toggle=(id,label,checked=false)=>`<label class="trial-toggle"><input type="checkbox" id="${id}"${checked?' checked':''}>${label}</label>`;
+const buttons=(id,items)=>`<div class="pick" aria-label="${id}" role="group">${items.map(([name,title])=>`<button type="button" id="${name}">${title}</button>`).join('')}</div>`;
+const group={
+  swap:`${dropdown('bank','Memory',[['local','One per tile'],['shared','Shared code'],['fixed','Single address'],['none','No memory']])}
+    ${dropdown('addresses','Read pair',[['01','Top two'],['23','Bottom two'],['02','Left two'],['13','Right two'],['03','Diagonal ↘'],['12','Diagonal ↗']])}
+    ${toggle('noise','Noisy relays')}
+    <span class="trial-label">Read after</span>${buttons('Delay in steps',[1,8,32,128].map(t=>['d'+t,t]))}
+    <div class="trial-actions"><button type="button" id="exchange">Swap pair</button><button type="button" id="fresh">New cues</button></div>`,
+  freeze:`${dropdown('radius','Outer radius',[16,15,22,28,36,46].map(n=>[n,n===15?'15 · all':n===46?'46 · none':n+' cells']))}
+    ${dropdown('schedule','Update seed',[1,7,13,29,43].map(n=>[n,n]))}
+    ${toggle('showmask','Tint frozen cells blue',true)}
+    ${toggle('block','Silence frozen cells',true)}
+    <span class="trial-label">Jump to step</span>${buttons('Repair step',[0,10,30,60].map(t=>['f'+t,t]))}`,
+  maze:`${dropdown('gap','Opening',[1,2,3,4,5,6,0].map(n=>[n,n===0?'Closed':n===1?'1 cell':n+' cells']))}
+    ${dropdown('source','Start from',[['left','Left'],['right','Right']])}
+    ${dropdown('layout','Maze',Array.from({length:12},(_,i)=>[i+1,'Layout '+(i+1)]))}
+    <span class="trial-label">Arrival map</span>${buttons('Layer',[['wave','Wave'],['bfs','Path'],['lag','Delay'],['neural','Model']])}
+    ${toggle('path','Trace shortest route',true)}`
+};
+const headlines={
+  swap:['Written cues','Readout'],
+  freeze:['Outside','Random'],
+  maze:['Wave arrival','Goal · amber']
+};
+const metrics={
+  swap:['Cues','Readout','Exact recall'],
+  freeze:['Outside','Random','Unfrozen'],
+  maze:['Shortest path','Wave arrival','Model arrival']
+};
+export function instrument(id,portable=false){
+  const title=trials.find(t=>t[0]===id)[1];
+  const [number,type,intro]=labels[id];
+  return `<div class="trial trial-${id}" id="trial">
+    <div class="display">
+      <div class="hud"><span id="left">${headlines[id][0]}</span><span id="right">${headlines[id][1]}</span></div>
+      <div class="readings"><canvas id="plot" width="172" height="78" aria-label="${title} experiment. Measurements appear below."></canvas><span id="startup" role="status">Preparing grid…</span></div>
+      <div id="legend" class="key"></div>
+      <div class="scrub">
+        <button type="button" id="play">Run</button><button type="button" id="step">Step</button><button type="button" id="reset">Reset</button>
+        <span id="counter">Step 0</span>
+      </div>
+    </div>
+    <div class="config">
+      <div class="experiment-tag">${number} &nbsp; / &nbsp; ${type}</div>
+      <h2>${title}</h2><p>${intro}</p>
+      ${portable?group[id].replace('id="schedule"','id="schedule" disabled'):group[id]}
+    </div>
+    <div class="results">${metrics[id].map((title,i)=>`<div><span>${title}</span><strong id="value${i}">–</strong><small id="note${i}"></small></div>`).join('')}</div>
+    <p class="finding" id="finding" role="status"></p>
+  </div>
+  ${portable?`<p class="portable-note">${id==='freeze'?'Recorded ZIPP trials · Seed 1 · Replay paired simulations with the original masks and measurements.':'Local simulation · SoftN'} </p>`:''}`;
+}
+export function trialPage(key,icon,header){
+  const title=trials.find(t=>t[0]===key)[1];
+  return `<div class="wrap patterns">${header}
+    ${instrument(key)}
+    <div class="lab-credit"><a href="@/softn/index.html#${key}">Run in SoftN ${icon('right',15)}</a><a download href="@/downloads/${key}.softn">Download for SoftN ${icon('download',15)}</a><a href="https://www.zipp.org/">Powered by ZIPP <span id="processor"></span> ${icon('external',14)}</a></div>
+    <section class="observations" aria-label="${title} research">
+      <div class="experiment-text">${notes[key].body}
+        <a class="more" href="@/data/${key}.csv" download>Download measurements · CSV ${icon('download',16)}</a>
+        <a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">See source and tests ${icon('external',16)}</a>
+      </div>
+      <div class="sources"><div class="eyebrow">Related research</div>
+        ${notes[key].refs.map(([url,t,d])=>`<a href="${url}"><strong>${t} ${icon('external',15)}</strong><p>${d}</p></a>`).join('')}
+      </div>
+    </section>
+  </div>`;
+}

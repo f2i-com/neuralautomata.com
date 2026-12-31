@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Signal reach · Neural Automata</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="reach.css">
+</head>
+<body>
+<main class="reach">
+  <header>
+    <h1>Signal reach</h1>
+    <div class="modes" role="group" aria-label="Communication">
+      <button id="local" aria-pressed="false">Local only</button>
+      <button id="prefix" aria-pressed="true">Prefix every 3 steps</button>
+    </div>
+  </header>
+  <p class="intro">Tap a column to select an output. Each row shows which inputs could reach it after that many steps.</p>
+  <section class="box" aria-label="Causal sequence">
+    <div class="screen">
+      <div class="numbers">
+        <div><span class="label"><i class="mint"></i>Local</span><b id="near">21</b></div>
+        <div><span class="label"><i class="lilac"></i>Prefix adds</span><b id="more">43</b></div>
+        <div><span class="label">Total reach</span><b id="total">64 / 64</b></div>
+      </div>
+      <div class="graph">
+        <div class="scale"><span>1</span><span>16</span><span>32</span><span>48</span><span>64</span></div>
+        <div class="depth"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+        <canvas width="1536" height="440" id="matrix" tabindex="0" title="Tap a column or use the arrow keys to select an output" aria-keyshortcuts="ArrowLeft ArrowRight Home End" role="slider" aria-label="Output position" aria-valuemin="1" aria-valuemax="64" aria-valuenow="64" aria-describedby="result"></canvas>
+      </div>
+      <div class="timeline">
+        <div class="buttons"><button id="play">Play</button><button id="step">Step</button><button id="reset">Reset</button></div>
+        <label for="time">Step <span id="clock">10</span></label>
+        <input id="time" type="range" min="0" max="10" value="10">
+      </div>
+    </div>
+    <div class="adjust">
+      <div><label for="output">Output position <b id="position">64</b></label>
+        <input id="output" type="range" min="1" max="64" value="64"></div>
+      <div><label for="radius">Left neighbours <b id="distance">2</b></label>
+        <input id="radius" type="range" min="0" max="6" value="2"></div>
+    </div>
+  </section>
+  <p id="result" aria-live="polite"></p>
+  <p class="note">A prefix step connects every position to all earlier positions. Reach measures possible paths. It cannot tell us which inputs a model remembers.</p>
+</main>
+<script src="reach.js"></script>
+</body>
+</html>

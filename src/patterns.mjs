@@ -1,13 +1,24 @@
+import {trials} from './trials.mjs';
 const experiments=[
   ['bloom','Bloom','Cut a petal away and watch a flower rebuild from the surviving cells.'],
   ['afterimage','Afterimage','Erase the same image twice. Only one grid gets to see the original again.'],
   ['pulse','Pulse Garden','Draw walls, send a wave through a gate and find the smallest opening that lets it pass.']
 ];
+export function patternHeader(current=''){
+  const choices=[...trials,...experiments];
+  return `<div class="pattern-head"><h1>Pattern lab</h1>
+    <a class="more" href="@/softn/index.html">SoftN projects →</a></div>
+    <div class="switcher" aria-label="Choose an experiment">${choices.map(([key,title],i)=>{
+      const link=i<3?'@/experiments/'+key+'/index.html':(current?'@/experiments/index.html':'')+'#'+key;
+      return `<a ${i<3?'':'data-demo="'+key+'"'} ${current===key?'aria-current="page"':''} href="${link}"><img src="@/figures/${key}.png" alt="">${title}</a>`;
+    }).join('')}</div>`;
+}
 export function gallery(icon){
   return `<section class="pattern-gallery"><div class="sectionhead"><h2>Pattern lab</h2><a href="@/experiments/index.html" class="more">Run experiments ${icon('right')}</a></div>
-    <div class="cards">${experiments.map(([id,title,description])=>`<a class="pattern-card" href="@/experiments/index.html#${id}">
+    <div class="cards">${[...trials,...experiments].map(([id,title,description],i)=>`<a class="pattern-card" href="@/experiments/${i<3?id+'/index.html':'index.html#'+id}">
       <div class="pattern-image"><img loading="lazy" src="@/figures/${id}.png" alt=""></div>
-      <div class="cardtext"><h3>${title} ${icon('right',20)}</h3><p>${description}</p></div></a>`).join('')}</div></section>`;
+      <div class="cardtext"><h3>${title} ${icon('right',20)}</h3><p>${description}</p></div></a>`).join('')}</div>
+    <div class="extra-studies"><a href="@/softn/index.html#reach">Signal reach · SoftN ${icon('right',17)}</a><a href="@/softn/index.html#relay">Relay brain · SoftN ${icon('right',17)}</a></div></section>`;
 }
 const notes={
   bloom:`<h3>What survives a cut?</h3>
@@ -70,12 +81,10 @@ export function lab(icon){
       <div id="gap-box" hidden><label class="selector" for="gap">First opening <output id="gap-value">9 cells</output></label><input type="range" min="0" max="9" id="gap" value="9"></div>
       ${tools('Brush',[['pulse','Pulse'],['wall','Wall'],['erase','Erase']])}
       ${check('paced','Fire sources every 34 steps')}
-      <a class="softn" href="@/downloads/pulse-garden.softn" download>Download for SoftN ${icon('download',16)}</a>`
+      <a class="softn" href="@/softn/index.html#pulse">Run in SoftN ${icon('right',16)}</a><a class="softn" href="@/downloads/pulse-garden.softn" download>Download for SoftN ${icon('download',16)}</a>`
   };
   return `<div class="wrap patterns">
-    <div class="pattern-head"><h1>Pattern lab</h1>
-      <div class="switcher" aria-label="Choose an experiment">${experiments.map(([key,title])=>`<a data-demo="${key}" href="#${key}"><img src="@/figures/${key}.png" alt="">${title}</a>`).join('')}</div>
-    </div>
+    ${patternHeader()}
     <noscript>Enable JavaScript for the live experiments. The measurements are available below.</noscript>
     <div id="pattern-error" role="alert" hidden></div>
     <div class="bench">

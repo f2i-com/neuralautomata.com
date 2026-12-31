@@ -90,7 +90,7 @@ footer{border-top:1px solid var(--line)}
 .foot{justify-content:space-between;min-height:124px;gap:24px;flex-wrap:wrap;font-size:14px}
 .foot .brand{font-size:17px;gap:9px}
 .foot .brand svg{width:26px;height:26px}
-.footlinks{gap:26px}
+.footlinks{gap:14px 24px;flex-wrap:wrap;max-width:100%}
 .foot>a:last-child{gap:8px;color:var(--muted)}
 .intro{padding:76px 0 58px}
 .intro p{margin-top:18px;max-width:34em}
@@ -174,3 +174,7 @@ td{font:500 14px var(--mono);color:#1946df}
 .pattern-next{margin-top:44px}
 @media(min-width:751px) and (max-width:890px){#nav{gap:16px;font-size:14px}.github:before{margin-right:3px}}
 @media(max-width:750px){.pattern-gallery{padding-block:36px}.pattern-gallery .sectionhead{flex-wrap:wrap}}
+.extra-studies{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}
+.extra-studies a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:18px;color:var(--blue);background:var(--soft);padding:18px 22px;border-radius:10px;font-weight:530}
+.extra-studies a:hover{text-decoration:underline}
+@media(max-width:750px){.extra-studies{display:grid;grid-template-columns:1fr;gap:10px}.extra-studies a{font-size:14px}}

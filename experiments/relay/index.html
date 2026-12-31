@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Relay brain · Neural Automata</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="relay.css">
+</head>
+<body>
+  <main class="relay">
+    <section class="screen" aria-label="Three-layer relay circuit">
+      <div class="scopebar"><span id="phase">Even phase</span><span id="buffer"></span><span id="count">Step 0</span></div>
+      <canvas id="field" width="1280" height="1000" tabindex="0" aria-label="Wired cells from sensor to motor. Use arrow keys to choose a relay, Enter to disconnect or reconnect it."></canvas>
+      <div class="key"><span><i></i>Signal</span><span><i></i>Waiting</span><span><i></i>Cut</span><span id="active">1 / 102</span></div>
+    </section>
+    <section class="controls" aria-label="Relay controls">
+      <div>
+        <div class="eyebrow">3D routing · 11 × 7 × 3</div>
+        <h1>Relay brain</h1>
+        <p>Follow a pulse from the sensor to the motor. Cut the direct bridge or tap a dot to reroute the signal.</p>
+      </div>
+      <div class="settings">
+        <button class="switch" id="direct" aria-pressed="true"><i class="tag">A</i>Direct bridge<span></span></button>
+        <button class="switch" id="outer" aria-pressed="true"><i class="tag">B</i>Outer bridge<span></span></button>
+        <button class="switch" id="phases" aria-pressed="true">Alternate phases<span></span></button>
+      </div>
+      <div class="outcome" aria-live="polite">
+        <div>First arrival <strong id="arrival">In transit</strong></div>
+        <p id="hint">Only one checkerboard colour can fire at each step. Watch for a waiting signal between layers.</p>
+      </div>
+      <div class="transport">
+        <button id="play">Pause</button>
+        <button id="step">Step</button>
+        <button id="reset">Reset</button>
+      </div>
+    </section>
+  </main>
+  <script src="relay.js"></script>
+</body>
+</html>

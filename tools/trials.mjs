@@ -1,0 +1,73 @@
+import {readFileSync} from 'node:fs';
+import {deflateRawSync,crc32} from 'node:zlib';
+import {build} from 'esbuild';
+import {png} from './previews.mjs';
+import {trials,instrument} from '../src/trials.mjs';
+import {tiles,flowers,routes} from '../src/trial-pixels.mjs';
+import {swap,glyph} from '../experiments/swap/index.mjs';
+import {freeze} from '../experiments/freeze/portable.mjs';
+import {maze} from '../experiments/maze/index.mjs';
+
+// Conventional ZIP 2.0 records, with a fixed date and no external packer.
+function archive(files){
+  const blocks=[],directory=[];
+  const u16=n=>{const b=Buffer.alloc(2);b.writeUInt16LE(n);return b};
+  const u32=n=>{const b=Buffer.alloc(4);b.writeUInt32LE(n);return b};
+  let offset=0;
+  for(const [name,data] of Object.entries(files)){
+    const file=Buffer.from(name),input=Buffer.from(data),z=deflateRawSync(input,{level:9});
+    const common=Buffer.concat([u16(20),u16(0),u16(8),u16(0),u16(0x5c21),u32(crc32(input)),u32(z.length),u32(input.length),u16(file.length),u16(0)]);
+    const bytes=Buffer.concat([u32(0x04034b50),common,file,z]);
+    blocks.push(bytes);
+    directory.push(Buffer.concat([u32(0x02014b50),u16(20),common,Buffer.alloc(10),u32(offset),file]));
+    offset+=bytes.length;
+  }
+  const dir=Buffer.concat(directory), count=u16(directory.length);
+  return Buffer.concat([...blocks,dir,u32(0x06054b50),u32(0),count,count,u32(dir.length),u32(offset),u16(0)]);
+}
+const portableCss=`@font-face{font-family:Geist;src:url(geist.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#101116;font:400 16px/1.5 Geist,Arial,sans-serif;padding:clamp(8px,2vw,26px)}button,input,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0}button:disabled{opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #769df8;outline-offset:2px}.trial{max-width:1150px;margin:auto}`;
+async function bundle(key,portable){
+  const file=portable&&key==='freeze'?'portable':'index';
+  const imports=key==='swap'?'swap,glyph':key;
+  const code=`import {mount} from './src/trial-ui.mjs';
+    import {${imports}} from './experiments/${key}/${file}.mjs';
+    ${portable?'':"import {runtime} from './src/runtime.mjs';"}
+    async function start(){await mount('${key}',${key},${key==='swap'?'glyph':'null'},${portable?'null':'await runtime()'});}
+    start().catch(error=>{document.getElementById('startup').textContent='Unable to prepare this experiment.';console.error(error)});`;
+  const result=await build({stdin:{contents:code,resolveDir:process.cwd()},bundle:true,write:false,target:'es2022',format:'iife',minify:true,loader:{'.wasm':'binary'},define:{'import.meta.url':'document.baseURI'}});
+  return result.outputFiles[0].contents;
+}
+async function pack([key,title,description]){
+  const manifest={engine:2,id:'com.neuralautomata.'+key,name:title,version:'1.0.0',description,main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
+    files:{ui:['index.html'],logic:['trial.js'],assets:['trial.css','icon.svg','geist.woff2','geist-LICENSE.txt']}};
+  const body=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="stylesheet" href="trial.css"></head><body>${instrument(key,true)}<script src="trial.js"></script></body></html>`;
+  return archive({'manifest.json':JSON.stringify(manifest),'permission.json':'{"permissions":{}}','index.html':body,
+    'trial.css':portableCss+readFileSync('public/trials.css','utf8'),'trial.js':await bundle(key,true),'icon.svg':readFileSync('site/mark.svg'),
+    'geist.woff2':readFileSync('public/fonts/geist.woff2'),'geist-LICENSE.txt':readFileSync('public/fonts/geist-LICENSE.txt')});
+}
+export async function buildTrials(write){
+  for(const item of trials){
+    const key=item[0];
+    write(key+'.js',Buffer.concat([Buffer.from('/*! Includes ZIPP GPU Lab, Apache-2.0. See zipp-NOTICE.txt and zipp-LICENSE.txt. */\n'),await bundle(key,false)]));
+    write('downloads/'+key+'.softn',await pack(item));
+    write('data/'+key+'.csv',readFileSync('experiments/'+key+'/measurements.csv'));
+  }
+  for(const key of ['relay','reach']){
+    write('downloads/'+key+'.softn',readFileSync('experiments/'+key+'/'+key+'.softn'));
+    write('data/'+key+'.csv',readFileSync('experiments/'+key+'/measurements.csv'));
+  }
+  const a=await swap();
+  await a.read([0,1]);
+  write('figures/swap.png',png(...tiles(a,glyph)));
+  a.dispose();
+  const f=await freeze();
+  await f.reset({radius:16,seed:1,block:true});
+  for(let i=0;i<16;i++)await f.step();
+  write('figures/freeze.png',png(...flowers(f,false)));
+  f.dispose();
+  const m=await maze();
+  for(let i=0;i<116;i++)await m.step();
+  write('figures/maze.png',png(...routes(m,'lag',true)));
+  m.dispose();
+}

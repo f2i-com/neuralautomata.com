@@ -7,7 +7,7 @@ import {seed,WIDTH,HEIGHT} from '../experiments/pulse/shared.mjs';
 import {mothPixels,wavePixels} from '../src/pixels.mjs';
 
 // Lossless previews from the same initial frames as the interactive lab.
-function png(w,h,pixels){
+export function png(w,h,pixels){
   const int=n=>{const b=Buffer.alloc(4);b.writeUInt32BE(n);return b};
   const chunk=(type,data)=>{
     const bytes=Buffer.concat([Buffer.from(type),data]);

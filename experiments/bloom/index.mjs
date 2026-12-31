@@ -90,14 +90,14 @@ export async function bloom(runtime) {
     }
   }
 
-  function gather(i, start) {
+  function gather(i, start, silent) {
     const x = i%size, y = Math.floor(i/size), end = start + channels;
     rows.fill(0, start, start+features);
     let count = 0;
     for (const {dx, dy, offset, rotation} of neighbours) {
       if (x-dx<0 || x-dx>=size || y-dy<0 || y-dy>=size) continue;
       const source = i - offset;
-      if (!active[source]) continue;
+      if (!active[source] || silent?.[source]) continue;
       count++;
       for (let c = 0; c < 4; c++) rows[end+4+c] += .25*rgba[source*4+c];
       if (active[i]) continue;
@@ -118,12 +118,29 @@ export async function bloom(runtime) {
     return true;
   }
 
-  async function step() {
+  // Paired interventions can branch from the same mature grid, including
+  // the exact state of its random update schedule.
+  function snapshot() {
+    return {random, active:active.slice(), phase:phase.slice(), rgba:rgba.slice()};
+  }
+
+  function restore(state) {
+    revision++;
+    random = state.random;
+    active.set(state.active);
+    phase.set(state.phase);
+    rgba.set(state.rgba);
+  }
+
+  async function step(frozen = null, block = false) {
     const current = revision;
     let n = 0;
     for (let i = 0; i < cells; i++) {
       random = (Math.imul(random, 1664525) + 1013904223) >>> 0;
-      if (random < 0x80000000 && gather(i, n*features)) firing[n++] = i;
+      // A frozen cell stays readable unless outgoing messages are blocked.
+      // Always consume its draw so the rest keep their original firing times.
+      if (random < 0x80000000 && !frozen?.[i] &&
+          gather(i, n*features, block ? frozen : null)) firing[n++] = i;
     }
     for (let off = 0; off < n; off += batch) {
       const output = await network.run(rows.subarray(off*features, (off+batch)*features));
@@ -167,7 +184,8 @@ export async function bloom(runtime) {
 
   reset();
   return {
-    size, reset, step, erase, score, signalFrame,
+    size, reset, step, erase, score, signalFrame, snapshot, restore,
+    readColours: () => rgba.slice(),
     frame: () => composite(rgba, 1),
     target: () => composite(targetBytes, 1/255),
     coverage: () => active.reduce((a,b) => a+b, 0) / cells,

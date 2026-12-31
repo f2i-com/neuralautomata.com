@@ -3,6 +3,7 @@ import {fileURLToPath} from 'node:url';
 import {dirname} from 'node:path';
 import {build} from 'esbuild';
 import {pages,mark} from '../src/pages.mjs';
+import {buildTrials} from './trials.mjs';
 import {previews} from './previews.mjs';
 import {art} from '../src/illustrations.mjs';
 
@@ -17,6 +18,7 @@ for(const f of ['LICENSE','NOTICE'])cpSync('zipp/'+f,'site/zipp-'+f+'.txt');
 write('mark.svg',mark);
 for(const [name,svg] of Object.entries(art))write('figures/'+name+'.svg',svg);
 await previews(write);
+await buildTrials(write);
 write('downloads/pulse-garden.softn',readFileSync('experiments/pulse/pulse-garden.softn'));
 for(const demo of ['afterimage','pulse','bloom'])write(`data/${demo}.csv`,readFileSync(`experiments/${demo}/measurements.csv`));
 const docs=pages();

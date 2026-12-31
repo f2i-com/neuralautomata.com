@@ -1,0 +1,82 @@
+@font-face {
+  font-family: Geist;
+  src: url(assets/geist.woff2) format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+* {box-sizing:border-box}
+body,html {margin:0;background:#fcfcfd}
+.reach {max-width:960px;margin:0 auto;padding:22px;color:#101116;font:400 15px/1.48 Geist,Arial,sans-serif;letter-spacing:-.012em}
+.reach header,.reach .modes,.reach .buttons,.timeline,.numbers,.numbers>div,.numbers .label,.adjust label,.scale {display:flex;align-items:center}
+.reach header,.numbers,.adjust label,.scale {justify-content:space-between}
+.reach header {gap:12px}
+.reach h1 {font-size:clamp(32px,4vw,40px);font-weight:580;letter-spacing:-.055em;line-height:1.12;margin:0}
+.reach p {margin:0;color:#545964}
+.reach .intro {margin:12px 0 18px}
+.reach .modes {border-radius:10px;background:#ebeff7;padding:4px;gap:3px}
+.reach button {font:540 14px/1.15 Geist,Arial,sans-serif;letter-spacing:-.014em;color:#41485a;background:transparent;border:1px solid transparent;padding:9px 14px;cursor:pointer;border-radius:7px;min-height:36px;touch-action:manipulation}
+.reach button:hover {color:#174ef6}
+.reach .modes button[aria-pressed=true] {background:white;color:#174ef6;box-shadow:0 1px 4px #15265222}
+.reach button:focus-visible,.reach input:focus-visible,.reach canvas:focus-visible {outline:3px solid #4b8bff;outline-offset:2px}
+.reach .box {border-radius:16px;background:white;overflow:hidden;box-shadow:inset 0 0 0 1px #dce0e7}
+.screen {background:#050c24;color:white;font-variant-numeric:tabular-nums}
+.numbers {gap:10px;padding:16px 24px;border-bottom:1px solid #ffffff20}
+.numbers>div {gap:10px}
+.numbers b {font-size:22px;font-weight:570;letter-spacing:-.045em;line-height:1.25}
+.label {gap:7px;color:#c7d4ef;font-size:14px}
+.label i {width:10px;height:10px;border-radius:3px;display:inline-block}
+.mint {background:#63ffe0}
+.lilac {background:#a780ff}
+.graph {position:relative;padding:35px 22px 18px 54px}
+#matrix {display:block;width:100%;height:clamp(207px,27vw,250px);touch-action:none;cursor:crosshair;user-select:none}
+.depth,.scale {position:absolute;color:#acbada;font:500 12px/1 ui-monospace,monospace}
+.scale {left:56px;right:24px;top:16px}
+.depth {display:grid;grid-template-rows:repeat(11,1fr);align-items:center;top:35px;left:10px;bottom:18px;width:28px;text-align:right}
+.depth .on {color:#fff;font-weight:bold}
+.timeline {border-top:1px solid #ffffff20;padding:13px 23px;gap:15px}
+.timeline label {min-width:55px;white-space:nowrap;font-weight:520;font-size:14px}
+.timeline .buttons {gap:7px;margin-right:12px}
+.reach .buttons button {background:#16213f;color:white;border-color:#354261;min-height:38px}
+.reach .buttons button:hover {background:#273861}
+.reach #play {min-width:74px;background:white;color:#0c1b37;border-color:transparent}
+.reach #play:hover {background:#dcecff}
+.reach input {display:block;accent-color:#174ef6;min-width:0;cursor:pointer;margin:0;width:100%;height:25px}
+.reach #time {accent-color:#73ffe5}
+.adjust {display:grid;grid-template-columns:1fr 1fr;padding:17px 24px;gap:40px}
+.adjust label {font-size:14px;font-weight:530;margin-bottom:6px}
+.adjust b {font-weight:570;color:#174ef6;font-variant-numeric:tabular-nums}
+.reach #result {color:#141d31;margin:15px 0 4px;font-weight:520}
+.reach .note {font-size:14px}
+@media(max-width:670px) {
+  .reach {padding:15px 12px;font-size:14px}
+  .reach header {align-items:start;flex-direction:column}
+  .reach .modes {width:100%}
+  .reach .modes button {flex:1 auto;padding:8px 6px;font-size:13px}
+  .reach .intro {margin:11px 0 14px}
+  .graph {padding:31px 11px 12px 31px}
+  .depth,.scale {font-size:11px}
+  .depth {top:31px;bottom:12px;left:2px;width:21px}
+  .scale {top:13px;left:31px;right:12px}
+  #matrix {height:188px}
+  .numbers {padding:13px 15px}
+  .numbers>div {flex-direction:column;align-items:flex-start;gap:4px}
+  .numbers b {font-size:20px}
+  .label {font-size:12px;gap:5px}
+  .label i {height:8px;width:8px}
+  .timeline {display:grid;grid-template-columns:auto 1fr;gap:8px 12px;padding:12px 14px}
+  .timeline .buttons {grid-column:1 / -1;margin:0}
+  .buttons button {flex:1}
+  .adjust {gap:19px;padding:14px}
+  .adjust label {font-size:13px}
+  .reach #result {margin:13px 0 4px}
+  .reach .note {font-size:13px}
+}
+@media(max-width:375px) {
+  .adjust {gap:12px;padding:11px}
+  .adjust label {font-size:12px}
+  .numbers {padding:12px}
+  .label {font-size:11px}
+  .reach button {padding-inline:9px}
+  .reach .modes button {font-size:12px;padding-inline:3px}
+}

@@ -1,0 +1,29 @@
+export const apps=[
+  ['reach','Signal reach','How much of a sequence can one output see? Compare two local inputs per step with communication across the whole prefix.'],
+  ['relay','Relay brain','Send a signal through three stacked circuits. Cut a bridge or change the update clock and measure arrival at the motor.'],
+  ['swap','Memory swap','Four rings store four bytes. Change the read addresses or add noise to the relays.'],
+  ['freeze','Freeze frame','Replay measured ZIPP trials for seed 1. Silence frozen cells or leave their messages available.'],
+  ['maze','Wave maze','Compare an exact wave with a learned local rule and a shortest-path search.'],
+  ['pulse','Pulse Garden','Draw barriers, trigger waves and test the minimum opening for a pulse.']
+];
+const detail={
+  reach:`<h3>What counts as reaching an output?</h3><p>Select output 64. With two left neighbours, each local step extends its possible inputs by two. Ten steps therefore reach 21 positions including the output itself. Turn on prefix communication and a direct route from every earlier position opens at step 3. Future inputs stay excluded. We checked every input and output pair for seven radii and eleven depths under both settings.</p><p>A path tells us that a position could matter. Measuring its actual influence would require a trained model and an intervention on that input. Luo and colleagues discuss this distinction in <a href="https://arxiv.org/abs/1701.04128">Understanding the Effective Receptive Field</a>.</p>`,
+  relay:`<h3>What does the clock cost?</h3><p>A sensor launches a pulse into 102 wired cells across three layers. A cell can fire once per pulse. Updates read the preceding step, so a signal cannot travel an entire wire in a single tick. Alternating phases let only one colour of a checkerboard accept a signal at each step.</p><p>With both bridges available the first arrival takes 34 steps. Turn off the direct bridge and the alternative takes 56. Disabling the alternating clock saves two steps in both cases. Removing both bridges disconnects the motor. We also cut each of the 100 intermediate relays in turn. With both bridges available, 19 cuts broke the connection. With only the direct bridge, 29 cuts broke it. These are fixed routes. No learning or intelligence is implied.</p><p>For an example of trained local updates with asynchronous timing, see <a href="https://arxiv.org/abs/2609.36126">Reasoning with Neural Cellular Automata</a>.</p>`
+};
+export function softn(icon){
+  return `<div class="wrap player">
+    <div class="sectionhead"><h1>SoftN projects</h1><a class="more" href="@/experiments/index.html">Pattern lab ${icon('right')}</a></div>
+    <div class="app-menu" aria-label="Choose a SoftN project">${apps.map(([key,title])=>`<a href="#${key}" data-demo="${key}">${title}</a>`).join('')}</div>
+    <div class="app-area"><div id="guest"></div><div id="loading" role="status">Opening the local SoftN container…</div></div>
+    ${apps.map(([key,title,description])=>`<section data-app="${key}" hidden>
+      <div class="app-details"><div><h2>${title}</h2><p>${description}</p></div>
+        <a class="button primary" download href="@/downloads/${key==='pulse'?'pulse-garden':key}.softn">Download .softn ${icon('download',17)}</a>
+      </div>
+      <div class="app-links"><a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">View source ${icon('external',15)}</a>
+      <a class="more" download href="@/data/${key}.csv">Measurements · CSV ${icon('download',15)}</a>
+      ${!['reach','relay'].includes(key)?`<a class="more" href="@/experiments/${key==='pulse'?'index.html#pulse':key+'/index.html'}">Read the experiment ${icon('right',15)}</a>`:''}</div>
+      ${detail[key]?'<div class="app-study">'+detail[key]+'</div>':''}
+    </section>`).join('')}
+    <p class="app-about">These apps run in a <a href="https://softn.com/">SoftN</a> container on this device, using ZIPP. Download a project to open it again in a SoftN player. <a href="@/softn/NOTICE.txt">Runtime notice</a> · <a href="@/softn/LICENSE.txt">Licence</a></p>
+  </div>`;
+}

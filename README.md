@@ -14,13 +14,27 @@ The research index also has three shorter studies about wording, message passing
 
 ## Pattern lab
 
-[Open the Pattern lab](https://neuralautomata.com/experiments/). The three experiments use ZIPP in the browser and link directly to their methods, papers and downloadable measurements.
+[Open the Pattern lab](https://neuralautomata.com/experiments/). The six experiments use ZIPP in the browser and link to their methods, papers and downloadable measurements.
+
+* [Memory swap](experiments/swap/README.md) tests spatial recall with 32 bits, address swaps, paired noisy relays and four storage policies.
+* [Freeze frame](experiments/freeze/README.md) compares an active ring and scattered survivors. Stop their neighbours from updating or block outgoing messages as well.
+* [Wave maze](experiments/maze/README.md) compares breadth-first search, an excitable wave and a trained local firing rule on 12 held-out layouts.
 
 * [Bloom](experiments/bloom/README.md) combines hand-written position transport with a trained, recurrent colour update. Compare a complete wipe with leaving four dark corner cells. The latter can repair one trained flower from the surviving signals.
 * [Afterimage](experiments/afterimage/README.md) compares hidden neighbour copies with local filling and frame replay. Clearing just the visible layer and clearing all state produce different outcomes after the input is cut.
 * [Pulse Garden](experiments/pulse/SOFTN.md) is a hand-written excitable automaton. Change the gap in a three-cell wall to see when a pulse crosses. The [SoftN app](experiments/pulse/pulse-garden.softn) runs the same rule in a portable container. Run `python experiments/pulse/pack.py` after editing its sources. The web lab uses a ZIPP graph tested against that rule.
 
 Run `python tools/pattern-check.py` to test the controls, touch and keyboard input, CSV and SoftN downloads, and both ZIPP backends. Supply an optional preview or production base URL as for the playground checks below.
+
+## Portable projects
+
+[The SoftN player](https://neuralautomata.com/softn/) mounts six local files. [Signal reach](experiments/reach/README.md) diagrams which inputs can potentially reach a sequence output. [Relay brain](experiments/relay/README.md) shows a pulse crossing three clocked layers. Both run hand-written rules. The other apps are Memory swap, Freeze frame, Wave maze and Pulse Garden.
+
+* The build creates the three follow-up packages from shared components in `src/` with `tools/trials.mjs`. Each has a local icon, font, licence and permission-free manifest. Memory swap and Wave maze use equivalent portable rules. Freeze frame reproduces precomputed ZIPP frames, masks and metrics for seed 1. The browser runs all five schedules live.
+* To rebuild the other apps run the `pack.py` script in each of `experiments/pulse`, `experiments/reach` and `experiments/relay`. They also have standalone HTML entry points.
+* Serve the player over HTTP or HTTPS. When the website is opened directly from disk, download the corresponding file for a SoftN player. The live ZIPP graphs can run directly from disk.
+* Run `python tools/trial-check.py http://127.0.0.1:4190` with the preview running. This uses Chrome with Playwright to test desktop and phone-sized layouts, browser graphs, container interactions and the bytes of the six downloads.
+* The runtime under `public/softn/runtime` is the JavaScript lite subset of the public [SoftN container](https://github.com/f2i-com/softn.com/tree/2307d4a52d8e00dbfddbfb17793689eb2e3dfc15/packages/%40softn/container), version 0.0.70, from its built `dist/runtime`. It includes the worker, JavaScript lite engine and the modules loaded by these apps. The Apache licence and notice are alongside it. Only the player directory uses the separate policy for sandboxed guest styles, workers and local resources.
 
 ## Build and preview
 

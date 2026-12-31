@@ -6,7 +6,8 @@ import {statSync,readFileSync} from 'node:fs';
 const root=fileURLToPath(new URL('../site/',import.meta.url));
 const port=Number(process.argv[2]||4190);
 const policy=readFileSync(root+'.htaccess','utf8').match(/Content-Security-Policy "([^"]+)"/)[1];
-const types={'.html':'text/html; charset=UTF-8','.js':'text/javascript','.woff2':'font/woff2','.css':'text/css','.svg':'image/svg+xml','.txt':'text/plain','.json':'application/json','.md':'text/markdown','.csv':'text/csv','.xml':'application/xml','.jpg':'image/jpeg','.png':'image/png','.softn':'application/octet-stream'};
+const softn=readFileSync(root+'softn/.htaccess','utf8').match(/Content-Security-Policy "([^"]+)"/)[1];
+const types={'.wasm':'application/wasm','.html':'text/html; charset=UTF-8','.js':'text/javascript','.woff2':'font/woff2','.css':'text/css','.svg':'image/svg+xml','.txt':'text/plain','.json':'application/json','.md':'text/markdown','.csv':'text/csv','.xml':'application/xml','.jpg':'image/jpeg','.png':'image/png','.softn':'application/octet-stream'};
 createServer((req,res)=>{
   try{
     const url=new URL(req.url,'http://localhost');
@@ -22,7 +23,7 @@ createServer((req,res)=>{
     const type=types[extname(path)];
     if(!type)throw Error('Unsupported type');
     const data=readFileSync(path);
-    res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache','Content-Security-Policy':policy});
+    res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache','Content-Security-Policy':url.pathname.startsWith('/softn/')?softn:policy});
     res.end(data);
   }catch{
     res.writeHead(404,{'Content-Type':'text/html; charset=UTF-8'});
