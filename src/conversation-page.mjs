@@ -25,6 +25,13 @@ export function conversationPage(icon,header){
     </div>
     <section class="observations" aria-label="Recall Conversation research">
       <div class="experiment-text">
+        <h3>What happens when a fact changes?</h3>
+        <p>Start in <strong>Story</strong>. Read the four suggested facts and save them. Ask where Mira lives. Now choose <strong>Try a correction</strong>. Her new city is Darwin. Tick the replacement, save it and ask again. The chat still contains both cities. Only the approved one is current in memory.</p>
+        <p>Choose <strong>Earlier value</strong> to send the old record to the writer. The checker reads memory again before displaying the answer. Choose <strong>New chat</strong> to clear the model’s recent context while keeping approved facts. The two drafts now show what the stored record contributes.</p>
+        <h3>Which parts were learned?</h3>
+        <p>Rules find candidate facts in short English passages. You decide what to save. A 16 × 16 cellular map learns where to put the approved details. A small recurrent network trained on 50,000 fictional episodes reads the recent facts, a possible lookup and the question, then predicts the words and copy markers of an answer. Its weights stay fixed during a chat.</p>
+        <p>The network answered 30 of 72 corrected stories from recent context alone. With the current record it answered all 72 correctly. Replacing that record with the old value misled it every time. A separate check caught those stale lookups. It cannot detect a false detail you approved. These are controlled tests with six kinds of facts.</p>
+        <p><a href="@/experiments/recall-conversation/study.html">Compare the nine Story tests</a> or choose <strong>Write</strong> to train a separate, smaller network on your own text.</p>
         <h3>Can Recall discover a relationship?</h3>
         <p>In <strong>Discover</strong>, Mira brings a cello. Ask what would happen if she brought a roller instead. Recall predicts a different partner because it has grouped objects that appeared together on earlier visits. It learns which people meet in each setting. A repeated pairing by itself tells us nothing about friendship.</p>
         <p>Choose <strong>Reveal next visit</strong> four times. Watch Recall confirm its first guess, get the second wrong, wait for more evidence and try a new partner. Then restart and change the partner on visit 7. Check how one correction changes the forecast.</p>
@@ -54,7 +61,7 @@ export function conversationPage(icon,header){
         <a href="@/experiments/recall-association/index.html"><strong>Association ${icon('right',15)}</strong><p>Change one connection between people and see which suggestions move with it.</p></a>
         <a href="@/experiments/recall-sleep/index.html"><strong>Sleep ${icon('right',15)}</strong><p>Test how a pause before damage affects the answer.</p></a>
         <a href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/recall-conversation"><strong>Source and replication guide ${icon('external',15)}</strong></a>
-        <p>Use fictional details. This browser can save facts and source scores locally. The ZIPP page, SoftN app and original Recall experiment keep separate memories.</p>
+        <p>Use fictional details. This browser can save facts and source scores locally. Story, Open memory and Guided chat each have their own saved data. The Zipp and SoftN versions also save separately.</p>
       </div>
     </section>
   </div>`;

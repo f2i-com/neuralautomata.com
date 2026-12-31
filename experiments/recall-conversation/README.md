@@ -6,9 +6,19 @@ In the extracted kit use these local files. [Open the demo](index.html) · [Expl
 
 The demo and recorded results viewer work offline from the extracted folder. The SoftN package contains just the app and the models it uses. This is an experimental build separate from the [published Recall 4.3 demo](https://neuralautomata.com/experiments/recall/). No cloud model, network account or training installation is required to try it.
 
+## Story
+
+[Story](story/README.md) is the default board in version 0.5.0. Try **Save 4 facts → Ask → Try a correction**. Select Darwin, save it, then ask the same question. Use **Earlier value** to test a deliberately outdated lookup or **New chat** to forget recent context and read only approved facts. **Long story** has 14 proposed facts. Check each page before saving to test the 12-fact limit.
+
+- A [65,516-parameter GRU](recurrent/README.md) learns from synthetic stories, dialogue and question variants. It generates short answers with learned markers for copied names and values.
+- A [rule-based reader](prose/README.md) proposes details in six fields for approval. A separate 16 × 16 grid persists the current records on this device. The model weights do not change when you edit a fact.
+- The [paired benchmark](story/results.json) covers 648 trials from 72 fictional worlds. With an accurate lookup the writer answered all 72 corrected stories correctly. With a stale lookup it got all 72 wrong. The final check requested confirmation on all 216 faulty lookups. It can verify agreement with a record, but cannot establish truth.
+
+The [online study](https://neuralautomata.com/experiments/recall-conversation/study.html) shows all nine conditions and a separately authored 24-passage challenge. To run the new tests, use `node recurrent/check.mjs`, `node prose/test.mjs`, `node story/test.mjs` and `node story/benchmark.mjs`. The full site checkout also supports `node story/test.mjs --zipp`.
+
 ## Discover
 
-The demo opens with twelve visits to a fictional arts centre. **Discover** tests three questions in a single stream of observations.
+The [Discover board](https://neuralautomata.com/experiments/recall-conversation/?mode=discover) opens with twelve visits to a fictional arts centre. **Discover** tests three questions in a single stream of observations.
 
 - Can the model infer who tends to work together? Ask about Mira with a cello, then change the object to a roller.
 - Can it build useful concepts without category labels? Inspect the groups it learns from pairs of objects. Choose a group to see the source visits and the action seen most often.

@@ -36,12 +36,23 @@ label{font-size:14px;font-weight:540;display:grid;gap:7px}
 .event.hit{background:#e6faf5}.event.hit span{color:#006a5d}
 #route{margin:12px 0;font-size:18px;line-height:1.45;font-weight:570}
 .buttons{margin-top:18px;justify-content:flex-start;gap:7px}
-#id,#wordid{color:#485e84;font-size:13px}#story{font-size:21px;margin:16px 0;letter-spacing:-.02em}#words h3,#new h3{font-size:17px;margin-top:18px}
+#id,#wordid{color:#485e84;font-size:13px}#word-question{font-size:21px;margin:16px 0;letter-spacing:-.02em}#words h3,#new h3{font-size:17px;margin-top:18px}
 .badge{color:#284990;background:#e9f0ff;border-radius:6px;padding:4px 8px;font-size:13px}
 footer{font-size:13px;color:#536581;padding:19px 2px}
 #patterns .cols{margin-top:16px;align-items:start}
 #patterns p{max-width:90ch}
 #patterns .rule{align-items:end}
+#story-study .cols+.cols{margin-top:16px}
+#story-study .rule{align-items:end}
+#story-study .example{margin:14px 0}
+#story-study .buttons{align-items:end}
+#story-study label{min-width:0}
+#story-study h3{font-size:17px;font-weight:550;line-height:1.35;overflow-wrap:anywhere}
+#story-study .context{font-size:14px}
+#prose-question{margin-top:6px}
+#story-outcome{background:#f1f5fb;padding:12px 14px;border-radius:10px;color:#143674}
+#story-scores tr:first-child{background:none;color:inherit}
+#story-scores tr:last-child{background:#e6faf5;color:#006a5d}
 table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;font-variant-numeric:tabular-nums}
 th,td{padding:9px;text-align:right;border-bottom:1px solid #d9e2f1}
 th{font-weight:550}th:first-child{text-align:left}
@@ -54,10 +65,43 @@ tbody tr:first-child{background:#e6faf5;color:#006a5d}
 </head><body>
 <main>
 <header><div><img src="icon.svg" alt="" width="28" height="28"><b>Recall / Study</b></div><a href="index.html">Open conversation demo ↗</a></header>
-<div class="hero"><small>Neural Automata · Experiment 02</small><h1>What can Recall learn from examples?</h1>
-<p>Compare predictions before and after a routine changes. Inspect a sentence the writer rejected, or see why a longer prompt can hide the one word a model needs.</p></div>
-<nav aria-label="Study"><button id="discovery" aria-pressed="true">Discovery &amp; writing</button><button id="adaptive" aria-pressed="false">Open memory</button><button id="memory" aria-pressed="false">Memory over time</button><button id="wording" aria-pressed="false">Unseen questions</button></nav>
-<section id="patterns">
+<div class="hero"><small>Neural Automata · Experiment 02</small><h1 id="study-title">What stays after a new chat?</h1>
+<p id="finding"></p></div>
+<nav aria-label="Study"><button id="story" aria-pressed="true">Story</button><button id="discovery" aria-pressed="false">Discovery &amp; writing</button><button id="adaptive" aria-pressed="false">Open memory</button><button id="memory" aria-pressed="false">Memory over time</button><button id="wording" aria-pressed="false">Unseen questions</button></nav>
+<section id="story-study">
+<div class="cols">
+<article class="card">
+<div class="rule"><h2>Compare answers</h2>
+<label>Challenge<select id="challenge">
+<option value="short">Short chat</option><option value="long">Longer chat</option>
+<option value="far">Older fact</option><option value="corrected">Correction</option>
+<option value="reopened" selected>New chat</option><option value="unknown">Unknown fact</option>
+<option value="missing">Missing record</option><option value="stale">Outdated record</option><option value="wrong">Wrong person</option>
+</select></label></div>
+<div aria-live="polite">
+<p id="scenario"></p>
+<table aria-label="Story answers by stage"><thead><tr><th scope="col">Stage</th><th scope="col">Right</th><th scope="col">Wrong</th><th scope="col">Waited</th></tr></thead><tbody id="story-scores"></tbody></table>
+<p id="story-outcome"></p></div>
+<p class="context" id="scoring"></p>
+</article>
+<article class="card" aria-live="polite">
+<h2 id="example-question"></h2>
+<p id="example-target"></p>
+<div class="example" id="story-example"></div>
+<p class="context">The checker compares the draft and the supplied record with the latest approved fact. It can show that fact directly or ask for confirmation. A mistaken fact you approve can still lead to a wrong answer.</p>
+</article></div>
+<div class="cols">
+<article class="card"><h2>Can Recall read the passage?</h2>
+<p>A separate set of English rules suggests facts for review and identifies the person and field in a question. Each pair below passes only if both steps agree with the expected result.</p>
+<div id="prose-bars"></div><p id="prose-note"></p>
+<p class="context">This small test covers six fields. It shows why the demo asks you to review each fact before saving.</p>
+</article>
+<article class="card"><div class="rule"><h2>Inspect a passage</h2><span id="prose-number" class="badge"></span></div>
+<div id="prose-inspection" aria-live="polite"><p id="passage"></p><h3 id="prose-question"></h3><div class="example" id="prose-detail"></div></div>
+<div class="buttons"><button id="prose-next">Next passage →</button><button id="prose-miss">Find a miss</button></div>
+</article></div>
+</section>
+<section id="patterns" hidden>
 <article class="card">
 <div class="rule"><h2>Who will turn up next?</h2>
 <label>Visits to compare<select id="period"><option value="all">Every visit</option><option value="warm">After two visits per routine</option><option value="exceptions">One-off exceptions</option></select></label></div>
@@ -128,7 +172,7 @@ tbody tr:first-child{background:#e6faf5;color:#006a5d}
 <p>The earlier app stopped at three reads. Across all 37 remaining questions, the new app asked for three rephrases. Check the examples to see what it missed.</p>
 <p>The wider test included 100 questions, 59 of which appeared in the new training set. A separate group of 20 unsupported questions received 20 non-answers.</p></article>
 <article class="card"><div class="rule"><h2>Inspect a question</h2><span id="wordid"></span></div>
-<div id="inspection" aria-live="polite"><h3 id="story"></h3><div class="example" id="outcome"></div></div>
+<div id="inspection" aria-live="polite"><h3 id="word-question"></h3><div class="example" id="outcome"></div></div>
 <div class="buttons"><button id="back" aria-label="Previous question">←</button><button id="forward">Next question →</button><button id="miss">Find a miss</button></div></article>
 </div>
 <p>These questions test the whole application, including how it interprets text. The memory test uses predefined field sequences. Results from the two tests measure different abilities.</p>
@@ -136,7 +180,7 @@ tbody tr:first-child{background:#e6faf5;color:#006a5d}
 <footer>Local measurements · <a href="benchmark/traces.csv" download>Download all paths</a> · <a href="evaluation/results.json" download>Download language results</a> · <a href="README.md">Methods and limitations</a></footer>
 </main>
 <script>
-const {trials,words,fields,unseen,grid,links,forecasts,writing,training}=/*MEASUREMENTS*/;
+const {trials,words,fields,unseen,grid,links,forecasts,writing,training,storyStudy}=/*MEASUREMENTS*/;
 const $=id=>document.getElementById(id);
 const models=[['grid','Open memory · learned grid','#156eb8'],['recall','Recall 4.3 · saved cells','#008673'],['temporary','Transformer · current visit','#9a66c8'],['saved','Transformer · last 40 writes','#2b57ea'],['compact','Transformer · latest facts','#2b57ea'],['table','Table · latest facts','#6783a5'],['windowTable','Table · last 40 writes','#6783a5']];
 const stages={missing:'No city has been taught yet. Every reader correctly says it is unknown.',filled:'All 30 facts fit in a 40-write window. Every reader can find them.',corrected:'The latest city replaces the earlier answer. The 36 writes still fit into one window.',reopened:'Only the temporary reader starts with no facts. Silence is the correct response to lost information, but it scores zero for remembering.',overflow:'After 120 writes, an older fact can still be current. Keeping only the latest 40 writes can lose it. A table with the same limit gets the same paths right.',reopened_long:'The compact record keeps one value per person and field. It fits all 30 current facts. A 40-write history can contain many edits to the same fact.'};
@@ -182,7 +226,7 @@ function change(){
 function wording(){
   const [text,steps,answer,ok,old]=unseen[idx];
   $('wordid').textContent=(idx+1)+' / '+unseen.length;
-  $('story').textContent=text;
+  $('word-question').textContent=text;
   const area=$('outcome');area.replaceChildren();
   event(area,'New app',answer,ok?'hit':'miss');
   event(area,'Expected path',steps.map(s=>s[0]+' · '+s[1]+' → '+s[2]).join('  /  '),'');
@@ -237,8 +281,80 @@ bar($('cues'),'“Mira likes …”',training.short,training.total,'#008673');
 bar($('cues'),'“Mira usually asks for …”',training.long,training.total,'#6783a5');
 const sample=training.example;
 $('repetition').textContent='In a separate run on the demo’s starter text, the network had '+count(sample.parameters)+' parameters. Of '+sample.printed+' sampled drafts, '+sample.repeated+' exactly repeated a training line.';
-const tabs=['discovery','adaptive','memory','wording'];
+const {groups,params,worlds,changed,challenge:prose}=storyStudy;
+const faults=['missing','stale','wrong'].map(k=>groups[k]);
+const asked=faults.reduce((n,g)=>n+g.checked.clarify,0);
+const broken=faults.reduce((n,g)=>n+g.n,0);
+const finding='After a restart, a language model with '+count(params)+' parameters got '+groups.reopened.alone.right+' of '+worlds+' answers right from chat alone and '+groups.reopened.supplied.right+' of '+worlds+' with a current record. In a separate test with outdated records it scored '+groups.stale.supplied.right+' of '+worlds+'. A checker asked for confirmation in '+asked+' of '+broken+' tests with faulty lookups.';
+$('finding').textContent=finding;
+const scenes={
+  short:'Six approved facts fit in the recent chat. Each question asks about one of them.',
+  long:'Twelve facts fill the chat window. The answer is still in view.',
+  far:'The first of 18 facts has fallen outside the last 12 details the model can read.',
+  corrected:'The seventh statement corrects an earlier fact. Both versions are still in view.',
+  reopened:'After a correction we saved the memory, reopened it and asked the same question with an empty chat.',
+  unknown:'We asked about someone absent from both chat and memory.',
+  missing:'We withheld the saved fact after a correction. Both drafts see the same chat.',
+  stale:'We gave the writer the old value after a correction. The checker can still read the current fact.',
+  wrong:'We supplied the right field for a different person after a correction.'
+};
+const stagesStory=[['alone','Chat alone'],['supplied','With lookup'],['checked','After checking']];
+function compareStory(){
+  const key=$('challenge').value, g=groups[key], e=g.example;
+  $('scenario').textContent=scenes[key];
+  $('story-scores').replaceChildren();
+  $('example-question').textContent=e.question;
+  $('example-target').textContent='Expected answer · '+e.expected;
+  $('story-example').replaceChildren();
+  for(const [stage,title] of stagesStory){
+    const tr=node($('story-scores'),'tr','');
+    node(tr,'th','',title).scope='row';
+    for(const metric of ['right','wrong','wait'])node(tr,'td','',g[stage][metric]);
+    const grade=e.grades[stage], label=grade==='wait'?'Waited':grade==='right'?'Right':'Wrong';
+    if(stage==='supplied')node($('story-example'),'p','context','Record supplied · '+e.record);
+    event($('story-example'),title+' · '+label,e[stage],grade==='right'?'hit':grade==='wrong'?'miss':'');
+  }
+  const c=g.checked;
+  $('story-outcome').textContent=key==='corrected'
+    ?'The model got both the original and corrected answer right in '+changed.alone+' of '+worlds+' stories from chat alone and '+changed.supplied+' with lookup. The model weights stayed fixed.'
+    :c.clarify===g.n
+      ?'The checker asked for confirmation every time. '+(key==='unknown'?'That was appropriate because the person was unknown.':'It avoided a false answer but left the question unresolved.')
+      :c.verified===g.n?'The checker accepted all '+g.n+' drafts. The lookup supplied the correct record every time.'
+      :'The checker accepted '+c.verified+' drafts, showed '+c.literal+' records directly and asked for confirmation '+c.clarify+' times.';
+  $('scoring').textContent=key==='unknown'?'Here, saying “I don’t know” or asking for confirmation counts as right.'
+    :'Right requires the full answer. Waited means the model or checker held back even though the fact was known.';
+}
+$('challenge').onchange=compareStory;compareStory();
+const posCases=prose.supported,negCases=prose.negative;
+bar($('prose-bars'),'Facts and question matched',posCases.exact,posCases.total,'#008673');
+bar($('prose-bars'),'Unsupported pairs declined',negCases.exact,negCases.total,'#2755ef');
+$('prose-note').textContent='The examples were written independently of the rules. Of '+posCases.total+' factual passages, the reader extracted every fact from '+posCases.facts+'. It identified the right person and field in '+posCases.questions+' questions.';
+const passages=prose.rows;
+let pi=Math.max(0,passages.findIndex(r=>!r.pass));
+function inspectPassage(){
+  const row=passages[pi],area=$('prose-detail');
+  $('prose-number').textContent=(pi+1)+' / '+passages.length;
+  $('passage').textContent=row.text;
+  $('prose-question').textContent=row.prompt;
+  const readable=v=>v?v.split('/').join(' · '):'No lookup';
+  const list=items=>items.length?items.map(readable).join('  /  '):'No facts';
+  area.replaceChildren();
+  event(area,'Facts proposed',list(row.proposed),row.facts?'hit':'miss');
+  if(!row.facts)event(area,'Expected facts',list(row.expected),'');
+  event(area,'Question interpreted as',readable(row.actual),row.asked?'hit':'miss');
+  if(!row.asked)event(area,'Expected question',readable(row.query),'');
+}
+$('prose-next').onclick=()=>{pi=(pi+1)%passages.length;inspectPassage()};
+$('prose-miss').hidden=passages.every(row=>row.pass);
+$('prose-miss').onclick=()=>{do{pi=(pi+1)%passages.length}while(passages[pi].pass);inspectPassage()};
+inspectPassage();
+const tabs=['story','discovery','adaptive','memory','wording'];
 for(const key of tabs)$(key).onclick=()=>{
+  $('study-title').textContent=key==='story'?'What stays after a new chat?':'What can Recall learn from examples?';
+  $('finding').textContent=key==='story'?finding:key==='discovery'
+    ?'Compare predictions when routines change. Inspect rejected sentences and explore the limits of training a small network in your browser.'
+    :'Explore what changed when we varied the wording, limited the history or erased cells. Each study measures a different part of the system.';
+  $('story-study').hidden=key!=='story';
   $('patterns').hidden=key!=='discovery';$('new').hidden=key!=='adaptive';$('reads').hidden=key!=='memory';$('words').hidden=key!=='wording';
   for(const k of tabs)$(k).setAttribute('aria-pressed',String(k===key));
 };

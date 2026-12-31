@@ -70,9 +70,15 @@ async def exercise(page, mode, width, errors, capacity):
             const el = id => root.querySelector('#'+id);
             const visible = id => !!el(id)?.getClientRects().length;
             const text = id => visible(id) ? el(id).textContent.trim() : '';
+            const selected = id => visible(id) ? el(id).getAttribute('aria-pressed') : null;
             const overflow = [];
             if (document.documentElement.scrollWidth > innerWidth+1) overflow.push('page');
             for (const id of ['app','answer','evidence','entry','send','two','meet','five','dispute',
+                              'story-open','story-lab','story-long','focus-panel','focus-list','story-text','story-review','story-save','story-ask',
+                              'story-question','story-answer','story-change','story-new','story-forget','forget-yes',
+                              'pick0','pick1','pick2','pick3','story-count','story-message','story-panel',
+                              'story-why','story-candidates','story-map','story-comparison','story-draft','story-alone',
+                              'story-source','lookup-missing','lookup-old','lookup-current','story-records',
                               'discover-open','write-open','classic-open','discover-lab','write-lab','visit-reset',
                               'forecast','visitor-partner','prediction-line','reveal','proof','outcome-flag',
                               'try-who','try-what','try-cue','try-result','discovered','notebook','notes-pages',
@@ -82,7 +88,7 @@ async def exercise(page, mode, width, errors, capacity):
                               'edit-form-0','edit-form-1','correct','samples','transcript','lab-answer','lab-input','cell-map','open-lab','lab-test','loss-report','lab-rows','lab-open']) {
                 const e = el(id);
                 if (!e?.getClientRects().length || (id==='rows' && text('blank')) ||
-                    (id==='outcome-flag' && !text(id))) continue;
+                    (['outcome-flag','story-message','story-source','story-records'].includes(id) && !text(id))) continue;
                 const b = e.getBoundingClientRect();
                 if (b.left < -1 || b.right > innerWidth+1 || b.width<=0 || b.height<=0 ||
                     (e.clientWidth && e.scrollWidth>e.clientWidth+1)) overflow.push(id);
@@ -90,6 +96,13 @@ async def exercise(page, mode, width, errors, capacity):
             const steps = [0,1,2,3,4].filter(i=>text('step-'+i))
                 .map(i=>[text('who-'+i),text('field-'+i),text('value-'+i)]);
             return {ready:app.matches('[data-ready=yes][aria-busy=false]'), steps,
+                    story:visible('story-lab'), storyText:el('story-text')?.value,
+                    storyQuestion:el('story-question')?.value, storyAnswer:text('story-answer'),
+                    storyWhy:text('story-why'), storyOld:visible('lookup-old'),
+                    picks:['pick0','pick1','pick2','pick3'].map(selected),
+                    storyCount:text('story-count'), storyMessage:text('story-message'),
+                    storyReview:text('review-page'), storyAlone:text('story-alone'), storyFocus:text('focus-list'),
+                    canSave:visible('story-save') && !el('story-save').disabled,
                     discover:visible('discover-lab'), write:visible('write-lab'), open:visible('open-lab'),
                     partner:text('visitor-partner'), visit:text('visit-total'),
                     flag:text('outcome-flag'), tally:['v-yes','v-no','v-wait'].map(text),
@@ -168,10 +181,83 @@ async def exercise(page, mode, width, errors, capacity):
             assert actual == list(zip(path, path[1:])), (tag, phase, state, path)
         observations.append((phase, answer, state['steps']))
 
+    async def story_ready():
+        state = await wait('Story ready', lambda s: s['story'] and s['storyQuestion']=='Where does Mira live?')
+        assert not any(state[k] for k in ('discover','write','open')), (tag,state)
+        return state
+
+    async def story():
+        start = await story_ready()
+        expected = 'Mira lives in Perth. She plays the cello. Leo is a baker. He lives in Hobart.'
+        assert ' '.join(start['storyText'].split())==expected and start['storyCount']=='0 / 64 facts', (tag,start)
+
+        async def approve(phase):
+            await press('story-save')
+            state = await wait(phase, lambda s: 'Saved' in s['storyMessage'] and s['storyCount']=='4 / 64 facts')
+            observations.append((phase,state['storyCount']))
+
+        async def ask(phase,city):
+            await press('story-ask')
+            state = await wait(phase, lambda s: city in s['storyAnswer'])
+            assert state['storyCount']=='4 / 64 facts' and state['storyQuestion']=='Where does Mira live?', (tag,state)
+            observations.append((phase,state['storyAnswer']))
+
+        await press('pick0')
+        await wait('deselect the city', lambda s: s['picks']==['false','true','true','true'])
+        await press('story-review')
+        pending = await wait('review four facts', lambda s: s['picks']==['true']*4 and s['canSave'])
+        assert pending['storyCount']==start['storyCount'], (tag,pending)
+        await approve('store reviewed facts')
+        await ask('first city from story','Perth')
+        await press('story-change')
+        conflict = await wait('review correction', lambda s: 'Darwin' in s['storyText'] and s['picks'][0]=='false')
+        assert conflict['storyCount']=='4 / 64 facts', (tag,conflict)
+        await press('pick0')
+        await wait('approve correction', lambda s: s['picks'][0]=='true' and s['canSave'])
+        await approve('replace one fact')
+        await ask('corrected city from story','Darwin')
+        for button, reason in [('lookup-old','out of date'), ('lookup-missing','no record')]:
+            await press(button)
+            held = await wait('reject '+button, lambda s: 'Please confirm' in s['storyAnswer']
+                              and reason in s['storyWhy'])
+            assert held['storyCount']=='4 / 64 facts', (tag,held)
+            observations.append((button,held['storyAnswer'],held['storyWhy']))
+            await press('lookup-current')
+            restored = await wait('recover from '+button, lambda s: 'Darwin' in s['storyAnswer'])
+            assert restored['storyCount']=='4 / 64 facts', (tag,restored)
+            observations.append((button,'current',restored['storyAnswer']))
+        await press('story-new')
+        await wait('short-term context cleared', lambda s: 'Darwin' not in s['storyAnswer'] and not s['storyOld'])
+        await ask('city in a new conversation','Darwin')
+        assert not (await snapshot())['storyOld'], tag
+        await page.reload()
+        restored = await story_ready()
+        assert restored['storyCount']=='4 / 64 facts', (tag,restored)
+        await ask('city restored after reload','Darwin')
+        await press('story-forget')
+        await press('forget-yes')
+        await wait('cleared story', lambda s: s['storyCount']=='0 / 64 facts')
+        await press('story-long')
+        for i in range(1,4):
+            page_state=await wait('long story page',lambda s:s['storyReview']==str(i)+' / 3')
+            assert page_state['canSave']==(i==3),(tag,page_state)
+            if i<3: await press('review-next')
+        await press('story-save')
+        await wait('long story saved',lambda s:s['storyCount']=='14 / 64 facts')
+        await press('story-ask')
+        long=await wait('retrieve distant clue',lambda s:'Perth' in s['storyAnswer'] and 'Saved' in s['storyFocus'])
+        assert 'Perth' not in long['storyAlone'],(tag,long)
+        observations.append(('long story',long['storyAlone'],long['storyAnswer']))
+        await press('story-forget')
+        await press('forget-yes')
+        await wait('cleared story',lambda s:s['storyCount']=='0 / 64 facts')
+
     async def initial_scene():
+        await story_ready()
+        await press('discover-open')
         state = await wait('Discover ready', lambda s: s['discover'] and s['partner']=='Leo'
                            and s['visit'].startswith('12 '))
-        assert not state['write'] and not state['open'], (tag, state)
+        assert not state['story'] and not state['write'] and not state['open'], (tag, state)
         return state
 
     async def open_memory():
@@ -232,6 +318,7 @@ async def exercise(page, mode, width, errors, capacity):
         observations.append(('second ending',test['quiz']))
 
     await page.goto(OFFLINE if mode=='file' else BASE+('/softn/#recall-conversation' if guest else '/experiments/recall-conversation/'))
+    await story()
     await discover()
     await writer()
     await open_memory()
@@ -246,6 +333,10 @@ async def exercise(page, mode, width, errors, capacity):
         await wait('type',lambda s:s['query']==text)
         await press('lab-send')
         return await check_open(expected)
+    # The Story persistence check reloaded the app. Ask the example again
+    # on the independently restored Open memory board.
+    await wait('initial open reload', lambda s: s['active']=='Memory restored')
+    await press('example-assoc')
     s=await check_open('cello')
     if mode in ('JavaScript','WebAssembly'):
         assert mode in s['processor'],s

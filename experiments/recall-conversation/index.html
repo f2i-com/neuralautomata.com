@@ -17,13 +17,99 @@
   </header>
   <div class="switcher">
     <div class="mode" aria-label="Memory mode">
-      <button type="button" id="discover-open" aria-pressed="true">Discover</button>
+      <button type="button" id="story-open" aria-pressed="true">Story</button>
+      <button type="button" id="discover-open" aria-pressed="false">Discover</button>
       <button type="button" id="write-open" aria-pressed="false">Write</button>
       <button type="button" id="lab-open" aria-pressed="false">Open memory</button>
       <button type="button" id="classic-open" aria-pressed="false">Guided chat</button>
     </div>
     <span id="mode-hint"></span>
   </div>
+  <section id="story-lab" hidden aria-label="Story memory">
+    <div class="scene-lead">
+      <div><h2>What stays after the story ends?</h2><p>Teach Recall a few facts, then start a new chat. Can it still answer when the story is gone?</p></div>
+      <button id="story-new" class="quiet-action">New chat ↗</button>
+    </div>
+    <div class="scene-grid story-layout">
+      <div class="scene-col">
+        <section class="scene-card">
+          <div class="lab-top"><h3>Read a passage</h3><span class="quiet-count">Step 1</span></div>
+          <p>Use fictional names. Try a city, job, instrument, pet, hobby or friend. Select only the facts you want to keep.</p>
+          <div class="mini-actions"><button id="story-sample">Example</button><button id="story-change">Try a correction</button><button id="story-long">Long story</button><button id="story-blank">Clear text</button></div>
+          <textarea id="story-text" maxlength="4096" rows="4" aria-label="Passage to learn from" spellcheck="false"></textarea>
+          <div class="lab-top"><button id="story-review" class="quiet-action">Review facts ↓</button><span class="quiet-count" id="story-found"></span></div>
+          <div id="story-candidates" hidden>
+            <p id="story-conflict" hidden></p>
+            <button class="choose-fact" type="button" id="pick0" aria-pressed="false" hidden><span id="box0" aria-hidden="true"></span><span><b id="proposal0"></b><small id="prior0"></small></span></button>
+            <button class="choose-fact" type="button" id="pick1" aria-pressed="false" hidden><span id="box1" aria-hidden="true"></span><span><b id="proposal1"></b><small id="prior1"></small></span></button>
+            <button class="choose-fact" type="button" id="pick2" aria-pressed="false" hidden><span id="box2" aria-hidden="true"></span><span><b id="proposal2"></b><small id="prior2"></small></span></button>
+            <button class="choose-fact" type="button" id="pick3" aria-pressed="false" hidden><span id="box3" aria-hidden="true"></span><span><b id="proposal3"></b><small id="prior3"></small></span></button>
+            <button class="choose-fact" type="button" id="pick4" aria-pressed="false" hidden><span id="box4" aria-hidden="true"></span><span><b id="proposal4"></b><small id="prior4"></small></span></button>
+            <div class="pages" id="review-pages" hidden><button id="review-prev">← Previous</button><span id="review-page"></span><button id="review-next">Next →</button></div>
+            <p id="story-skipped" class="minor" hidden></p>
+            <button id="story-save" class="send">Save selected facts</button>
+          </div>
+          <p id="story-message" role="status" class="minor"></p>
+        </section>
+        <section class="scene-card" id="focus-panel" hidden>
+          <div class="lab-top"><h3>Where did the model look?</h3><span class="quiet-count">Attention</span></div>
+          <p id="focus-note">Ask a question to compare how much weight the model gives each clue.</p>
+          <div id="focus-list" hidden>
+            <div class="focus-row focus-header"><span>Source</span><span>Chat</span><span>Lookup</span></div>
+            <div id="focus-row0" class="focus-row" hidden><span id="clue0"></span><b id="solo0"></b><b id="given0"></b></div>
+            <div id="focus-row1" class="focus-row" hidden><span id="clue1"></span><b id="solo1"></b><b id="given1"></b></div>
+            <div id="focus-row2" class="focus-row" hidden><span id="clue2"></span><b id="solo2"></b><b id="given2"></b></div>
+            <div id="focus-row3" class="focus-row" hidden><span id="clue3"></span><b id="solo3"></b><b id="given3"></b></div>
+            <div id="focus-row4" class="focus-row" hidden><span id="clue4"></span><b id="solo4"></b><b id="given4"></b></div>
+            <div id="focus-row5" class="focus-row" hidden><span id="clue5"></span><b id="solo5"></b><b id="given5"></b></div>
+            <div id="focus-row6" class="focus-row" hidden><span id="clue6"></span><b id="solo6"></b><b id="given6"></b></div>
+            <div id="focus-row7" class="focus-row" hidden><span id="clue7"></span><b id="solo7"></b><b id="given7"></b></div>
+            <div id="focus-row8" class="focus-row" hidden><span id="clue8"></span><b id="solo8"></b><b id="given8"></b></div>
+            <div id="focus-row9" class="focus-row" hidden><span id="clue9"></span><b id="solo9"></b><b id="given9"></b></div>
+            <div id="focus-row10" class="focus-row" hidden><span id="clue10"></span><b id="solo10"></b><b id="given10"></b></div>
+            <div id="focus-row11" class="focus-row" hidden><span id="clue11"></span><b id="solo11"></b><b id="given11"></b></div>
+            <div id="focus-row12" class="focus-row" hidden><span id="clue12"></span><b id="solo12"></b><b id="given12"></b></div>
+            <div id="focus-row13" class="focus-row" hidden><span id="clue13"></span><b id="solo13"></b><b id="given13"></b></div>
+            <p class="minor">The strongest weight in each column is highlighted. The question itself is also an option. High attention can still lead to a wrong answer.</p>
+          </div>
+        </section>
+      </div>
+      <div class="scene-col">
+        <article id="story-panel" class="board">
+          <div class="lab-top"><span class="eyebrow">Ask the model</span><span id="story-size">Step 2</span></div>
+          <div class="story-askbar"><input id="story-question" aria-label="Question about a named person" value="Where does Mira live?" maxlength="160"><button id="story-ask">Ask →</button></div>
+          <div class="shortcuts"><button id="ask-city">Mira’s city</button><button id="ask-item">Instrument</button><button id="ask-job">Leo’s job</button><button id="ask-pet">Pet</button></div>
+          <div id="story-output" aria-live="polite">
+            <span id="story-badge">Ready to learn</span>
+            <h3 id="story-answer">Save the facts, then ask.</h3>
+            <p id="story-why">The model reads up to 12 accepted details in this chat. Its cellular memory can keep 64 facts across chats.</p>
+          </div>
+        </article>
+        <section class="scene-card">
+          <div class="lab-top"><h3>With and without memory</h3><span class="quiet-count" id="story-window"></span></div>
+          <p id="compare-intro">Ask the same question before and after <strong>New chat</strong>. Only the saved facts survive.</p>
+          <div id="story-comparison" hidden>
+            <div class="draft-line"><span>Chat alone</span><b id="story-alone"></b></div>
+            <div class="draft-line"><span>With lookup</span><b id="story-draft"></b></div>
+            <p class="minor" id="story-source"></p>
+            <div class="mini-actions" aria-label="Lookup experiment"><button id="lookup-current" aria-pressed="true">Current</button><button id="lookup-missing" aria-pressed="false">Hide fact</button><button id="lookup-old" aria-pressed="false" hidden>Earlier value</button></div>
+            <p id="test-note" class="minor">These experiments change only the input to the writer.</p>
+            <button id="story-details" class="quiet-action" aria-expanded="false">See the model’s words ↓</button>
+            <div id="trace-body" class="inset" hidden><h4>Words and copy slots</h4><p id="story-trace"></p><p id="story-copy" class="minor"></p></div>
+          </div>
+        </section>
+        <section class="scene-card">
+          <div class="lab-top"><h3>Cellular memory</h3><span id="story-count" class="quiet-count"></span></div>
+          <div class="store-row"><canvas width="160" height="160" id="story-map" role="img" aria-label="16 by 16 memory cells"></canvas><p class="minor" id="story-cells"></p></div>
+          <div id="story-records"><button id="saved-row0" class="story-record" hidden><span id="saved-key0"></span><b id="saved-val0"></b></button><button id="saved-row1" class="story-record" hidden><span id="saved-key1"></span><b id="saved-val1"></b></button><button id="saved-row2" class="story-record" hidden><span id="saved-key2"></span><b id="saved-val2"></b></button><button id="saved-row3" class="story-record" hidden><span id="saved-key3"></span><b id="saved-val3"></b></button><button id="saved-row4" class="story-record" hidden><span id="saved-key4"></span><b id="saved-val4"></b></button></div>
+          <div class="pages" id="saved-pages" hidden><button id="saved-prev">← Previous</button><span id="saved-page"></span><button id="saved-next">Next →</button></div>
+          <button id="story-forget" class="quiet-action">Forget saved facts</button>
+          <div id="forget-prompt" class="inset" hidden><p>Clear this chat and all Story facts on this device?</p><div class="mini-actions"><button id="forget-yes">Yes, forget</button><button id="forget-no">Cancel</button></div></div>
+        </section>
+      </div>
+    </div>
+    <p class="open-foot">Story is a small trained language model with a separate memory. It reads a limited set of English sentences through rules. Answers are checked against approved facts. A saved fact can still be wrong. The passage and chat clear on reload.</p>
+  </section>
   <section id="discover-lab" hidden aria-label="Discover patterns">
     <div class="scene-lead">
       <div><h2>Who will turn up next?</h2><p>Visitors meet at an arts centre. Recall sees names, objects and actions. Can it discover which people work together?</p></div>

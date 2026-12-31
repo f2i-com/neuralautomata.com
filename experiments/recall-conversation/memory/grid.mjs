@@ -98,10 +98,21 @@ export function createGrid({mode='learned',seed=47821}={}){
   function probe(s,r){
     const id=find(s,r);
     if(id<0)return {value:null,rank:null,index:null};
+    return select(id);
+  }
+  async function rankedProbe(s,r,score){
+    const id=find(s,r);
+    if(id<0||!score)return probe(s,r);
+    const input=labels[id].x,atRevision=revision,board=sites;
+    const distances=await score(input,prototypes);
+    if(board!==sites||atRevision!==revision)throw Error('The board changed. Please ask again.');
+    return select(id,distances);
+  }
+  function select(id,distances=null){
     const input=labels[id].x;
     // A competitive read ranks all surviving cells. A near miss must never
     // substitute a semantically similar key for an erased or corrected fact.
-    const cells=occupied().map(i=>[i,distance(input,prototypes[i])]);
+    const cells=occupied().map(i=>[i,distances?distances[i]:distance(input,prototypes[i])]);
     cells.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
     for(let k=0;k<cells.length;k++){
       const i=cells[k][0],record=sites[i];
@@ -280,6 +291,6 @@ export function createGrid({mode='learned',seed=47821}={}){
     }
     labels=restored;prototypes=matrix;sites=data;revision=v;sleeps=z;pending=ps.slice();
   }
-  return {teach,read,probe,keys,locate,entries,sleep,damage,save,load,reset,stats,
+  return {teach,read,probe,rankedProbe,keys,locate,entries,sleep,damage,save,load,reset,stats,
     cells:()=>sites.map(x=>x===null?0:x===-1?-1:x.id+1)};
 }

@@ -39,9 +39,22 @@ def report():
     assert text['total']==8*len(text['rows'])
     text['fits']=len(text.pop('rows'))
     text['example'].pop('summaries')
+    story=json.loads((ROOT/'story/results.json').read_text(encoding='utf8'))
+    story_rows=story.pop('rows')
+    assert len(story_rows)==story['worlds']*len(story['groups'])
+    for key,group in story['groups'].items():
+        trials=[r for r in story_rows if r['id']==key]
+        assert len(trials)==group['n']==story['worlds']
+        for stage in ('alone','supplied','checked'):
+            for grade in ('right','wrong','wait'):
+                assert sum(r['grades'][stage]==grade for r in trials)==group[stage][grade]
+        # Keep just one example per challenge, prioritising a draft that needed checking.
+        example=next((r for r in trials if r['grades']['supplied']=='wrong'),
+                     next((r for r in trials if r['grades']['alone']!='right'),trials[0]))
+        group['example']=example
     assert all(row['grid']==row['target'] for row in rows)
     data = dict(grid=grid,links=links,words=WORDS+['Unknown'],fields=FIELDS,trials=rows,unseen=unseen,
-                forecasts=discovery,writing=writing,training=text)
+                forecasts=discovery,writing=writing,training=text,storyStudy=story)
     payload = json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     source = (ROOT/'tools/study.html').read_text(encoding='utf8')
     return source.replace('/*MEASUREMENTS*/',payload).encode('utf8')
@@ -52,4 +65,4 @@ if __name__=='__main__':
     if '--check' not in sys.argv:
         filename.write_bytes(report())
     assert filename.read_bytes()==report(), "Run python -B tools/report.py"
-    print('Viewer matches discovery, writer, browser training, 2,880 paths and 37 new phrasings.')
+    print('Viewer matches Story, discovery, writer, browser training, 2,880 paths and 37 new phrasings.')
