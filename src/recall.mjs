@@ -5,7 +5,7 @@ import {benchmark as third} from './discourse-results.mjs';
 import {benchmark} from './conversation-results.mjs';
 import {benchmark as original} from './recall-results.mjs';
 
-export const entry=['recall','Recall 4','Tell Recall several facts about a person. Change the wording, resolve conflicting reports and remember corrections.'];
+export const entry=['recall','Recall 4','Change the wording, resolve conflicting reports and teach Recall which sources to trust on each topic.'];
 const select=(id,label,choices)=>`<label class="trial-select">${label}<select id="${id}">${choices.map(value=>{
   const [v,title]=Array.isArray(value)?value:[value,value];
   return `<option value="${v}">${title}</option>`;
@@ -37,6 +37,15 @@ export function recallLab(portable=false){
           ${button('later','I’m not sure · Ask me later')}
         </div>
         <div class="question-actions">${button('disagree','Try a disagreement')}${button('review','Review open questions')}</div>
+        <section id="trust-panel" aria-label="Source history">
+          <div class="trust-head"><strong id="trust-title">Learning from you</strong>${button('forget-trust','Reset scores')}</div>
+          <div id="trust-status" aria-live="polite">
+            ${[0,1].map(i=>`<div id="trust-card-${i}"><strong id="trust-name-${i}"></strong><b id="trust-score-${i}"></b><span id="trust-count-${i}"></span></div>`).join('')}
+          </div>
+          <p id="trust-detail"></p>
+          ${button('more-sources','More sources')}
+          ${button('new-group','Next group · keep scores')}
+        </section>
         <div id="open-tools">
           <div class="usage"><span id="limits">0/8 people · 0/12 values</span>${button('example-next','Fill example')}</div>
           <p>Names and facts stay on this device. Use fictional details.</p>
@@ -67,6 +76,8 @@ export function recallLab(portable=false){
 }
 
 const sources=[
+  ['https://www.mn.uio.no/ifi/english/people/aca/josang/publications/ji2002-bled.pdf','The Beta Reputation System','Jøsang and Ismail describe how positive and negative feedback can update a reputation estimate. Recall uses a discounted count for each source and topic.'],
+  ['https://proceedings.mlr.press/v80/cortes18a.html','Online Learning with Abstention','Cortes and colleagues study the cost of declining a prediction. In Recall we count how often you have to settle a disagreement and how many tentative answers are wrong.'],
   ['https://arxiv.org/abs/1612.03969','Tracking the World State with Recurrent Entity Networks','Henaff and colleagues investigated how recurrent memory updates can track entities as a story changes. Recall adds a second address for each topic.'],
   ['https://arxiv.org/abs/2410.10813','LongMemEval','Wu and colleagues include updates and abstention in their assessment of long-term chat memory. We test those abilities on a smaller synthetic task.'],
   ['https://arxiv.org/abs/2402.17753','Evaluating Very Long-Term Conversational Memory of LLM Agents','Maharana and colleagues studied long conversations over multiple sessions. Our controlled stories leave real-world conversation length and complexity open.'],
@@ -97,7 +108,8 @@ export function recallPage(icon,header){
         <div class="recall-tip"><strong>Talk about yourself</strong><p>Try “I live in Sydney and work as a chef. My hobby is chess.” Then ask “What do you remember about me?” The player labels this person You. Use fictional details.</p></div>
         <div class="recall-tip"><strong>Add a topic</strong><p>Send “Mira’s favourite book is Dune.” Ask “What’s her favourite book?” You can name a short custom topic with this pattern. General likes, favourite colour and favourite food are separate topics.</p></div>
         <div class="recall-tip"><strong>Keep a conversation going</strong><p>Ask a question by name before using a pronoun if several people are in focus. Try “What about Niko?” to change person or “And her job?” to change topic. A greeting or “help” shows a fixed suggestion without changing the cells.</p></div>
-        <div class="recall-tip"><strong>When two people disagree</strong><p>Choose Try a disagreement. You can reply “the second one”, “Sam is right” or “I’m not sure”. Review open questions brings back unresolved topics, even on a later visit. To supply a new answer, try “Actually, Ivy likes pears.”</p></div>
+        <div class="recall-tip"><strong>Teach Recall who to trust</strong><p>Choose Try a disagreement. Pick Sam’s answer, then repeat for two more people. On the fourth disagreement, look for a tentative answer. Override it by typing “Zoe is right”. See how the scores change. The first disagreement about a city still needs your help.</p></div>
+        <div class="recall-tip"><strong>Leave a question open</strong><p>Say “I’m not sure” or try the next example without confirming a suggestion. Review open questions brings the choices back. To supply a different answer, try “Actually, Ivy likes pears.” Reset scores clears source history across all topics and leaves your facts intact.</p></div>
         <div class="recall-tip"><strong>Try damaging a correction</strong><p>Change Mira’s city. Press Damage, then ask where she lives. Recall 3 and 4 copy each edit through the five cells before you can erase any. Ask with repair works on a temporary copy. Repair saves the changes. If every current copy is gone, you’ll see “Unavailable” until you teach that fact again.</p></div>
         <div class="recall-tip"><strong>Know the limits</strong><p>Use positive statements. Each person and topic can hold one settled answer or two competing claims. Join facts with “and” and finish with one question. The player supports up to eight people, eight shared topics including preference and 64 distinct values including old ones. Names and topics can use four words, values six. Dates, past states, multiple questions and unrestricted conversation are outside this test.</p></div>
         <div class="recall-tip"><strong>Leave and come back</strong><p>New visit and reload clear short context and recent replies. This device keeps readable spelling lists, cells, damage and counters when storage works. Clear memory removes the active version’s data. Zipp and SoftN keep separate memories.</p></div>

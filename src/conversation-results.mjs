@@ -19,6 +19,16 @@ const old=csv('discourse/measurements',330),damage=csv('conversation/robustness'
 const cost=csv('conversation/costs',60),demo=csv('conversation/probes',8),rule=csv('conversation/lookup',20);
 const quiet=csv('conversation/quiet',seeds.length*23);
 const [clarification]=csv('conversation/clarifications',33);
+const trust=csv('conversation/trust',19);
+const timeline=csv('conversation/trust-recovery',80).filter(r=>r.warmup==='all');
+const labels={stable:'One dependable source',noisy:'One right 85% of the time',coinflip:'Random winner',
+  reversal:'Roles switch halfway',topic:'Different experts by topic',both_wrong:'Both sometimes wrong'};
+const score=trust[0];
+const conditions=trust.filter(r=>r.phase==='all'&&r.regime!=='all');
+const after=trust.find(r=>r.regime==='reversal'&&r.phase==='late');
+if(score.regime!=='all'||conditions.length!==6||trust.some(r=>+r.offered+ +r.asked!==+r.disputes||
+  +r.correct+ +r.errors!==+r.offered)||timeline.length!==16||timeline.some((r,i)=>+r.step!==i+1||
+  +r.asked+ +r.stale+ +r.correct!==+r.streams))throw Error('Inconsistent trust results');
 if(['topic','layout','first_style'].some(k=>clarification[k]!=='all'))
   throw Error('Missing pooled clarification results');
 const sum=(rows,k)=>rows.reduce((s,r)=>s+Number(r[k]),0);
@@ -55,11 +65,46 @@ function recovery(step,pattern='scatter',percent=50){
 }
 const shifts=[0,1,2,3,4].map(step=>recovery(step)),full=shifts[4];
 const limits=[0,25,50,75,100].map(p=>[p+'%',recovery(4,'scatter',p),recovery(4,'banks',p)]);
+const recovered=timeline.find(r=>r.streams===r.recovered);
+const averageChecks=sum(timeline,'checks_before_first')/sum(timeline,'first_correct');
+function stepsChart(){
+  return timeline.map((row,i)=>{
+    let top=0;
+    const bars=['asked','stale','correct'].map(k=>{
+      const height=128*row[k]/row.streams;
+      const bar='<rect class="'+k+'" x="0" y="'+top+'" width="23" height="'+height+'"/>';
+      top+=height;
+      return bar;
+    }).join('');
+    return '<g transform="translate('+(i*30+3)+',2)"><title>Step '+row.step+' · '+row.asked+' asked, '+
+      row.stale+' wrong, '+row.correct+' right</title>'+bars+'<text text-anchor="middle" x="11.5" y="152">'+row.step+'</text></g>';
+  }).join('');
+}
 export const benchmark=`<div id="benchmark" class="experiment-text">
+  <h3 id="trust">When should Recall ask you?</h3>
+  <p>Choose <strong>Try a disagreement</strong> and pick Sam’s answer. Do that for three people, then try a fourth. Recall now suggests Sam’s answer. Type “Zoe is right” to correct it. Each person’s confirmed facts stay put as the scores change.</p>
+  <p>In ${count(score.sessions)} scripted sessions, Recall asked for help with <strong>${count(score.asked)} of ${count(score.disputes)} disagreements</strong>. It volunteered ${count(score.offered)} tentative answers and got ${count(score.correct)} right (${pct(score.correct/score.offered)}). The test only supplied the correct answer when Recall asked. It read back ${count(score.feedback_correct)} of those corrections correctly.</p>
+  ${table(['Who was right?','Asked you','Correct suggestions','Wrong'],conditions.map(r=>[
+    labels[r.regime],count(r.asked),count(r.correct)+' / '+count(r.offered),count(r.errors)]))}
+  <p>Always asking would take ${count(score.disputes)} replies. Always choosing the latest report would make ${count(score.disputes-score.arrival_correct)} errors without asking. Recall saved ${count(score.offered)} questions at the cost of ${count(score.errors)} wrong suggestions. On random reports, a lucky streak could mislead it.</p>
+  <h3>What if the reliable speaker changes?</h3>
+  <p>In the short reversal test, all ${count(after.errors)} suggestions after the switch were wrong. Recall kept trusting the previous leader once per topic. Then it asked for help on the remaining disagreements.</p>
+  <figure class="switch-chart">
+    <figcaption>After the switch · ${timeline[0].streams} topic histories per step</figcaption>
+    <div><span>Asked you</span><span>Wrong suggestion</span><span>Correct suggestion</span></div>
+    <svg viewBox="0 0 480 162" role="img" aria-label="Sixteen disagreements after the switch. Wrong suggestions only appeared at steps one and two. Recall asked on every case at steps three and four. Correct suggestions began at step five.">${stepsChart()}</svg>
+    <small>Disagreements since the switch</small>
+  </figure>
+  <p>We repeated the switch with different amounts of prior feedback, then followed each topic for 16 more disagreements. All ${recovered.streams} histories produced a correct suggestion by step ${recovered.step}, after an average of ${averageChecks.toFixed(1)} replies. There were ${sum(timeline,'stale')} wrong suggestions, all in the first two steps. The new leader stayed reliable for the rest of this test.</p>
+  <h3>How source scores change</h3>
+  <p>Only your resolution of a disagreement between two named sources counts. Both can be wrong. Older checks keep 65% of their previous weight at each update. A source starts at 50 out of 100. The score measures agreement with you. Recall cannot verify who is telling the truth.</p>
+  <p>Recall needs three checks on this topic for each speaker, a lead of 30 points and a score of at least 68. The cutoff rises after a leading source fails a check. After two unverified suggestions from the same pair on that topic, Recall asks again. A suggestion leaves both reports open. You can correct either one later.</p>
+  <p>Recall 4.2 keeps the neural network fixed. Its cells supply the competing answers. A separate learning rule updates the scores and the decision to ask. The scripted tests use short statements with two reports and one correct value per topic. They do not establish reliability in open conversation.</p>
+  <p>Download the <a download href="@/data/conversation-trust.csv">source results</a>, <a download href="@/data/conversation-trust-trials.csv">individual decisions</a> or <a download href="@/data/conversation-trust-recovery.csv">switch and recovery data</a>.</p>
   <h3 id="clarification">What happens when two people disagree?</h3>
   <p>Start a fresh conversation. Send “Zoe says Mira lives in Hobart.” Then send “Sam says Mira lives in Perth.” Try <strong>“I’m not sure”</strong> and ask “Where does Mira live?” Both options should return. Reply “the second one” or give a new answer such as “Actually, Mira lives in Darwin.” Repeat Zoe’s report and ask again.</p>
   <p>Recall keeps up to two competing answers for the same person and topic. The network reads each answer from cells. A rule from the <a href="@/experiments/recall-contradiction/index.html">Contradiction lab</a> flags the disagreement. You decide which answer to keep. Later reports cannot overwrite your choice, but you can correct it again.</p>
-  <p>In ${count(clarification.dialogs)} scripted conversations, Recall asked about <strong>${count(clarification.asked)} of ${count(clarification.disputes)} disagreements</strong>. Across ${count(clarification.controls)} first reports and agreements, it asked ${+clarification.false_prompts===0?'no':count(clarification.false_prompts)} unnecessary questions. Each conversation had two open questions, either about one person or about two different people.</p>
+  <p>In the earlier test of ${count(clarification.dialogs)} short conversations with fresh source histories, Recall asked about <strong>${count(clarification.asked)} of ${count(clarification.disputes)} disagreements</strong>. Across ${count(clarification.controls)} first reports and agreements, it asked ${+clarification.false_prompts===0?'no':count(clarification.false_prompts)} unnecessary questions. Each conversation had two open questions, either about one person or about two different people.</p>
   ${table(['What we checked','Count'],[
     ['Both answers matched their reporters',replies('correct_sources')],
     ['“I’m not sure” left both options open',replies('uncertainty_preserved','dialogs')],

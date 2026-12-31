@@ -17,7 +17,7 @@ import {picture,conversationPicture} from './recall-pixels.mjs';
 const $=key=>document.getElementById(key);
 const put=(id,v)=>{$(id).textContent=String(v)};
 const decisionKeys=['choice-a','choice-b','later','review','disagree'];
-const actions=[...decisionKeys,'teach','ask','erase','visit','sample','damage','repair','think','send','version','profile','adopt'];
+const actions=[...decisionKeys,'forget-trust','new-group','more-sources','teach','ask','erase','visit','sample','damage','repair','think','send','version','profile','adopt'];
 const best=a=>a.indexOf(Math.max(...a));
 const tok=s=>vocab.indexOf(s);
 const pct=x=>(x*100).toFixed(1)+'%';
@@ -26,7 +26,7 @@ export async function mountRecall(runtime=null){
   const dialog=await createSession(runtime);
   const models={4:dialog.model},sessions=new Map();
   const sync=()=>{({guard:ledger,lex,mask,turns,tokens,round}=dialog.state)};
-  let cursor=0;
+  let cursor=0,sourcePage=0,changingGroup=false;
   let version=4,legacy=false,m=models[4],savedKey='na-recall-71-v4-protected',custom=null;
   let ledger=createLedger(64),offer=false;
   const oldKey='na-recall-71-v3';
@@ -70,7 +70,7 @@ export async function mountRecall(runtime=null){
   function save(clearing=false){
     try{
       if(clearing&&version===3)localStorage.removeItem(oldKey);
-      if(!turns&&!tokens&&!lex.names.length){
+      if(!turns&&!tokens&&!lex.names.length&&(!chat()||!dialog.state.trust.events.length)){
         localStorage.removeItem(savedKey);
         put('saved','Empty memory');
       }else{
@@ -80,6 +80,34 @@ export async function mountRecall(runtime=null){
         put('saved','Saved on this device');
       }
     }catch{put('saved',turns||tokens?'This visit only':'Storage unavailable')}
+  }
+  function drawTrust(current){
+    $('trust-panel').hidden=!chat();
+    if(!chat())return;
+    const rows=dialog.ratings;
+    const topic=current?.topic||lex.topic||dialog.state.trust.events.at(-1)?.topic||'preference';
+    const priority=r=>Number(r.topic===topic)*(1+Number(!!current?.choices.some(c=>c.source.toLowerCase()===r.name.toLowerCase())));
+    rows.sort((a,b)=>priority(b)-priority(a)||(a.topic<b.topic?-1:a.topic>b.topic?1:0)||b.rate-a.rate);
+    const pages=Math.ceil(rows.length/2);
+    if(sourcePage>=pages)sourcePage=0;
+    const shown=rows.slice(sourcePage*2,sourcePage*2+2);
+    const shared=shown[0]&&shown.every(r=>r.topic===shown[0].topic);
+    $('trust-status').hidden=$('forget-trust').hidden=!rows.length;
+    $('more-sources').hidden=pages<=1;
+    put('more-sources','More scores · '+(sourcePage+1)+' of '+pages);
+    put('trust-title',shared?'Source scores · '+shown[0].topic:rows.length?'Source scores':'Learning from you');
+    for(let i=0;i<2;i++){
+      const row=shown[i];
+      $('trust-card-'+i).hidden=!row;
+      put('trust-name-'+i,row?row.name:'');
+      put('trust-score-'+i,row?Math.round(100*row.rate)+'/100':'');
+      put('trust-count-'+i,row?(shared?'':row.topic+' · ')+row.hits+' of '+row.checks+' matched':'');
+    }
+    $('new-group').hidden=!rows.length||lex.names.length<8;
+    put('new-group',changingGroup?'Confirm clearing facts and keeping scores':'Next group · keep scores');
+    put('trust-detail',changingGroup?'This clears facts and open questions for all eight people. Any other action cancels.':
+      !rows.length?'Try three disagreements. Choose the same speaker each time, then try a fourth to see what Recall learned.':
+      'Recent checks count more. Scores reflect your feedback on each topic. Only confirming an answer changes them.');
   }
   function draw(note){
     const [w,h,data]=chat()?conversationPicture(m.cells,mask,mark,lex):picture(m.cells,mask,mark,legacy,version===3?lex:null);
@@ -107,12 +135,17 @@ export async function mountRecall(runtime=null){
     $('sample').disabled=!!turns;
     const current=chat()?dialog.pending:null;
     const open=chat()?dialog.open:[];
+    drawTrust(current);
     $('clarify').hidden=!current;
     $('review').hidden=!open.length||!!current&&open.length===1;
-    $('disagree').hidden=!chat()||!!current;
+    $('disagree').hidden=!chat()||!!current&&!current.provisional||lex.names.length>=8;
+    put('disagree',chat()&&dialog.ratings.length?'Next disagreement':'Try a disagreement');
     put('review','Review open questions ('+open.length+')');
     if(current){
-      put('clarify-title','Which '+current.topic+' should I keep for '+(current.name==='You'?'you':current.name)+'?');
+      put('clarify-title',current.provisional?'Tentative · '+current.choices[current.leader].word:
+        'Which '+current.topic+' should I keep for '+(current.name==='You'?'you':current.name)+'?');
+      $('clarify').setAttribute('data-tentative',current.provisional?'yes':'no');
+      put('later',current.provisional?'Leave unconfirmed':'I’m not sure · Ask me later');
       current.choices.forEach(({word,source},i)=>put(i?'choice-b':'choice-a',word+' · '+source));
     }
     if(chat())put('note1',turns===1?'statement':'statements');
@@ -253,6 +286,12 @@ export async function mountRecall(runtime=null){
     let note='';
     try{
       let parsed=null;
+      if(key!=='new-group')changingGroup=false;
+      if(key==='more-sources'){sourcePage++;draw($('finding').textContent);return}
+      sourcePage=0;
+      if(key==='new-group'&&!changingGroup){
+        changingGroup=true;draw('Press again to clear the current group and keep source scores.');return;
+      }
       if(chat()&&['send','teach','ask','profile','think','sample',...decisionKeys].includes(key)){
         const pending=dialog.pending;
         const review=dialog.open;
@@ -283,7 +322,8 @@ export async function mountRecall(runtime=null){
         put('question',text.trim());put('left',r.left||'Conversation');
         put('answer',r.answer);put('note0',r.score||'Ask a question');
         put('focus-words',r.detail||'No memory change');
-        put('input-help',dialog.pending?'Choose below, type a value or say “I’m not sure”. For a new answer, start with “Actually”.':
+        put('input-help',dialog.pending?.provisional?'You can move on without answering. To confirm or correct, pick a report below.':
+          dialog.pending?'Choose below, type a value or say “I’m not sure”. For a new answer, start with “Actually”.':
           !turns?hint:lex.focus?'Try “'+profile(lex.focus)+'” or ask about one detail.':'Use a name before asking with a pronoun.');
         if(key==='send'||key==='sample')$('turn').value='';
         if(!r.greeting)save();
@@ -305,6 +345,17 @@ export async function mountRecall(runtime=null){
       put('input-help',chat()?hint:version===3?intro:'One person and one colour per statement. Ask without the answer.');
       put('focus-words',legacy?'Recall 1 · Two positions back':version===3?'Name someone to set the focus.':'Word weights appear after each turn.');
       put('answer','—');put('note0','Ask a question');put('left','Memory cells');
+      if(key==='forget-trust'){
+        dialog.forgetTrust();
+        put('question','Source scores reset');
+        note='I kept your facts and open questions. I’ll start learning about sources again.';
+      }
+      if(key==='new-group'){
+        changingGroup=false;cursor=0;$('turn').value='';
+        dialog.newGroup();sync();menus();
+        put('question','New group');
+        note='I cleared the previous facts and kept source scores. Try another disagreement.';
+      }
       if(key==='version'){
         if(chat())dialog.dismiss();
         const next=legacy?4:version-1;

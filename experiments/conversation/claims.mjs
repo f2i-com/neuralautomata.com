@@ -1,6 +1,7 @@
 import {claimStatus} from '../recall-labs/contradiction-policy.mjs';
 import {protectedTurn,copyLedger,repairCurrent,quietStep} from '../discourse/protect.mjs';
 import {applyTurn} from './turns.mjs';
+import {adjudicate} from './trust.mjs';
 
 const banks=64,dim=48,rows=5;
 const equal=(a,b)=>a.toLowerCase()===b.toLowerCase();
@@ -22,7 +23,9 @@ export function restoreClaims(raw,lex,g,mask){
       (alternate===null?other!==null:locked||!label(other)||!Array.isArray(alternate)||alternate.length!==rows*dim||
         alternate.some((x,i)=>!number(x)||mask[bank+banks*Math.floor(i/dim)]&&x!==0)))
       throw Error('Invalid report state');
-    book.set(bank,{person,topic,source,locked,alternate:alternate&&Float32Array.from(alternate),other});
+    const review=item.review??null;
+    if(review!==null&&(!alternate||!['offer','ask','audit','defer'].includes(review)))throw Error('Invalid review');
+    book.set(bank,{person,topic,source,locked,alternate:alternate&&Float32Array.from(alternate),other,review});
   }
   return book;
 }
@@ -98,6 +101,17 @@ export async function writeClaim(model,s,turn,final){
   if(bank!==topic*8+person)throw Error('I could not identify that memory. Try using a full name.');
   let take=true,record={person,topic,source,locked:correction,alternate:null,other:null};
   const q=question(turn.name,turn.topic,s.lex);
+  if(old?.alternate&&correction&&!turn.source){
+    // Check the two old values before committing the human correction.
+    // A self-report attributed to a speaker cannot grade that speaker.
+    const after=model.snapshot();
+    model.restore(before);
+    const first=await inspect(model,s,q,bank);
+    const second=await inspect(model,s,q,bank,old.alternate);
+    model.restore(after);
+    if(first&&second)adjudicate(s.trust,turn.topic,
+      [item(first.word,old.source),item(second.word,old.other)],turn.value);
+  }
   if(s.guard.current[bank]&&!correction){
     const after=model.snapshot();
     // Rejected writes may update short-term focus but cannot nudge even
