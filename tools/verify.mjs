@@ -36,11 +36,11 @@ for(const s of studies){
 for(const file of ['share.jpg','fonts/plex.woff2','fonts/geist.woff2','.htaccess','zipp-NOTICE.txt','zipp-LICENSE.txt']){
   assert.ok(statSync(resolve(root,file)).size);
 }
-for(const name of ['automaton.js','playground.js']){
+for(const name of ['automaton.js','playground.js','patterns.js']){
   assert.ok(read(resolve(root,name)).includes('ZIPP GPU Lab'));
 }
 console.log('Checked '+html.length+' HTML files and '+links+' local links.');
-for(const file of ['engine/tools/test.mjs','engine/tools/test-zipp.mjs','texture/tools/verify.mjs','texture/tools/verify-zipp.mjs']){
-  const result=spawnSync(process.execPath,[file],{stdio:'inherit'});
+for(const file of ['engine/tools/test.mjs','engine/tools/test-zipp.mjs','texture/tools/verify.mjs','texture/tools/verify-zipp.mjs','experiments/bloom/verify.mjs','experiments/afterimage/test.mjs','experiments/pulse/test-zipp.mjs','experiments/pulse/measure.mjs']){
+  const result=spawnSync(process.execPath,file.endsWith('/measure.mjs')?[file,'--check']:[file],{stdio:'inherit'});
   assert.equal(result.status,0,file+' failed');
 }

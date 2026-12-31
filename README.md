@@ -12,6 +12,16 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Pattern lab
+
+[Open the Pattern lab](https://neuralautomata.com/experiments/). The three experiments use ZIPP in the browser and link directly to their methods, papers and downloadable measurements.
+
+* [Bloom](experiments/bloom/README.md) combines hand-written position transport with a trained, recurrent colour update. Compare a complete wipe with leaving four dark corner cells. The latter can repair one trained flower from the surviving signals.
+* [Afterimage](experiments/afterimage/README.md) compares hidden neighbour copies with local filling and frame replay. Clearing just the visible layer and clearing all state produce different outcomes after the input is cut.
+* [Pulse Garden](experiments/pulse/SOFTN.md) is a hand-written excitable automaton. Change the gap in a three-cell wall to see when a pulse crosses. The [SoftN app](experiments/pulse/pulse-garden.softn) runs the same rule in a portable container. Run `python experiments/pulse/pack.py` after editing its sources. The web lab uses a ZIPP graph tested against that rule.
+
+Run `python tools/pattern-check.py` to test the controls, touch and keyboard input, CSV and SoftN downloads, and both ZIPP backends. Supply an optional preview or production base URL as for the playground checks below.
+
 ## Build and preview
 
 Use Node.js 22 or newer. The production server only serves static files.
@@ -40,13 +50,14 @@ Run `python tools/package.py` after a clean build to produce separate source and
 - `src/automaton.mjs` draws the homepage. `src/lattice.mjs` calculates a generation on a 27 × 27 × 27 lattice with a ZIPP graph.
 - `src/playground.mjs` and `src/playground-ui.mjs` provide controls and visualisations. Each experiment can save the displayed run, its settings and the underlying numerical state to JSON. This includes any text entered in the language demo.
 - `public/` contains the styles, downloaded evidence, local fonts and hosting settings. Edit the sources, then build to refresh `site/`.
-- `engine/zipp.mjs` runs the two baseline models and `texture/zipp.mjs` implements the local denoiser. The ordinary JavaScript reference ports serve as test oracles. The frontend uses ZIPP for all three live experiments.
+- `engine/zipp.mjs` runs the two baseline models and `texture/zipp.mjs` implements the local denoiser. The ordinary JavaScript reference ports serve as test oracles. The original playground uses ZIPP for all three live experiments.
+- `src/patterns.mjs` contains Pattern lab research notes and links, `src/patterns-ui.mjs` coordinates the three grids, and `tools/previews.mjs` renders their initial states for the gallery. Model and measurement scripts live in `experiments/`.
 
 ## Provenance
 
 The active browser runtime is [ZIPP GPU Lab at f229409](https://github.com/f2i-com/zipp.org/tree/f229409374e4beab961f139ebf79d2262b1ae05c/crates/zipp-wasm/gpu-lab), pinned to the same revision used by the Studio. The unmodified files in `zipp/` match the Git objects in the project's local upstream checkout. The site includes the ZIPP Apache licence and notice. It runs the prepared tensor graphs with WebAssembly kernels, falling back to ZIPP’s JavaScript CPU backend. No GPU is required. Sampling, interaction and drawing happen in the browser.
 
-The original [native PyTorch lab](https://github.com/f2i-com/neuralautomata.com/tree/3393d4abbfe59ef89b786730f778e49dbd27bf7d) supplies the memory and language experiments. Details and hashes are in `engine/tools/README.md` and `engine/weights.js`. Browser tests compare outputs against the archived fixtures. The sampling generator matches the original browser code, so generated passages can differ from Python. The tables report the project’s prior experiments. No training or full benchmark rerun was performed for this site.
+The original [native PyTorch lab](https://github.com/f2i-com/neuralautomata.com/tree/3393d4abbfe59ef89b786730f778e49dbd27bf7d) supplies the memory and language experiments. Details and hashes are in `engine/tools/README.md` and `engine/weights.js`. Browser tests compare outputs against the archived fixtures. The sampling generator matches the original browser code, so generated passages can differ from Python. The tables report the project’s prior experiments. Those earlier studies use archived data. The Pattern lab has separate training scripts for Bloom and Afterimage and new measured results for all three experiments.
 
 | Study | Evidence from the NeuralAutomata workspace |
 | --- | --- |

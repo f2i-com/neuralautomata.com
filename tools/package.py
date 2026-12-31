@@ -13,7 +13,10 @@ def archive(name,base,inputs):
         entry=base/item
         if not entry.exists():
             raise FileNotFoundError(entry)
-        files.extend([entry] if entry.is_file() else sorted(p for p in entry.rglob('*') if p.is_file()))
+        files.extend([entry] if entry.is_file() else sorted(
+            p for p in entry.rglob('*') if p.is_file()
+            and not {'checks', '__pycache__'}.intersection(p.relative_to(base).parts)
+        ))
     with ZipFile(path,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
         for file in files:
             z.write(file,file.relative_to(base).as_posix())
@@ -24,4 +27,4 @@ def archive(name,base,inputs):
 
 assert (root/'site'/'index.html').is_file()
 archive('upload-ready',root/'site',['.'])
-archive('source',root,['README.md','LICENSE','.gitattributes','.gitignore','package.json','package-lock.json','src','public','engine','texture','zipp','tools'])
+archive('source',root,['README.md','LICENSE','.gitattributes','.gitignore','package.json','package-lock.json','src','public','engine','texture','zipp','tools','experiments'])

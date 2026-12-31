@@ -1,0 +1,93 @@
+@font-face {
+  font-family: Geist;
+  src: url("assets/geist.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; color: #101116; background: #fcfcfd; }
+.garden {
+  width: min(100%, 884px);
+  margin: 0 auto;
+  padding: 32px 22px;
+  color: #101116;
+  font: 400 15px/1.5 Geist, Arial, sans-serif;
+}
+.garden header, .toolbar, .key, .group, .transport { display: flex; align-items: center; gap: 8px; }
+.garden header { justify-content: space-between; align-items: flex-end; margin-bottom: 21px; flex-wrap: wrap; gap: 16px; }
+.eyebrow { font: 600 11px/1.4 Geist, Arial, sans-serif; color: #174ef6; text-transform: uppercase; letter-spacing: .105em; }
+.garden h1, .garden h2 { margin: 0; font-weight: 575; line-height: 1.1; letter-spacing: -.045em; }
+.garden h1 { margin-top: 5px; font-size: clamp(34px, 5vw, 44px); }
+.garden h2 { font-size: 23px; }
+.instrument { border: 1px solid #dce0e7; border-radius: 17px; overflow: hidden; background: white; }
+#field {
+  display: block;
+  background: #08132c;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  image-rendering: pixelated;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.toolbar { padding: 14px; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.group { padding: 3px; background: #edf0f6; border-radius: 10px; gap: 2px; }
+.garden button {
+  cursor: pointer;
+  background: white;
+  border: 1px solid #dce0e7;
+  color: #151826;
+  letter-spacing: -.015em;
+  font: 525 14px/1.2 Geist, Arial, sans-serif;
+  padding: 10px 16px;
+  border-radius: 8px;
+  min-height: 40px;
+  touch-action: manipulation;
+}
+.garden .group button { color: #505768; background: transparent; border-color: transparent; min-height: 34px; padding: 8px 16px; }
+.garden button:hover { background: #e4e9f5; }
+.garden .group button[aria-pressed="true"] { color: #174ef6; background: white; box-shadow: 0 1px 4px #182a5e17; }
+.garden #play { background: #174ef6; color: white; border-color: #174ef6; min-width: 76px; }
+.garden #play:hover { background: #143fca; }
+#options, #gate-options, .garden #pace { display: flex; align-items: center; gap: 9px; }
+#options[hidden], #gate-options[hidden] { display: none; }
+#options { border-top: 1px solid #ecedf2; padding: 10px 14px; flex-wrap: wrap; font-size: 14px; }
+#gate-options { margin-left: 8px; }
+#gap { border-radius: 8px; color: #174ef6; font: inherit; font-weight: 550; background: white; padding: 6px 8px; border: 1px solid #dce0e7; }
+.garden #pace { padding: 7px 12px; min-height: 36px; }
+#pace .source { width: 10px; height: 10px; border-radius: 50%; background: #cfd3db; }
+#pace[aria-pressed="true"] .source { background: #ffbe58; }
+#readout { color: #545964; font-size: 13px; margin-left: auto; }
+.garden button:focus-visible, #gap:focus-visible, #field:focus-visible { outline: 3px solid #83a3fc; outline-offset: -3px; }
+#counter { font-size: 13px; color: #545964; font-variant-numeric: tabular-nums; }
+#hint { margin: 15px 0; }
+.key { flex-wrap: wrap; gap: 9px 17px; font-size: 13px; color: #545964; }
+.key span { display: inline-flex; gap: 6px; align-items: center; }
+.key i { display: block; width: 11px; height: 11px; border-radius: 3px; }
+.front { background: #21efcb; }
+.tail { background: linear-gradient(120deg,#03a4e9, #433ef5, #7732c8); }
+.rest { background: #08132c; }
+.stone { background: #e7eafa; border: 1px solid #c4cbe0; }
+.notes h2 + p + p + h2 { margin-top: 23px; }
+.notes { margin-top: 24px; padding-top: 23px; border-top: 1px solid #dce0e7; }
+.notes p { margin: 9px 0 0; max-width: 74ch; color: #545964; }
+@media (max-width: 660px) {
+  .garden { padding: 22px 14px; }
+  .toolbar { padding: 10px; gap: 8px; }
+  .transport { width: 100%; }
+  .transport button { flex: 1; }
+  .garden .group button { padding: 8px 11px; }
+  #counter { font-size: 12px; }
+  #options { padding: 10px; gap: 8px; }
+  .garden #pace { font-size: 13px; padding: 8px; }
+  #gate-options { font-size: 13px; margin-left: auto; gap: 6px; }
+  #gap { padding: 7px 2px; }
+  #readout { font-size: 12px; }
+  .key { gap: 9px 14px; }
+}
+@media (max-width: 345px) {
+  .garden .group button { padding: 7px 8px; }
+  .garden .transport button { padding: 8px 5px; }
+}

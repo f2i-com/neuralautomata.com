@@ -1,0 +1,106 @@
+const experiments=[
+  ['bloom','Bloom','Cut a petal away and watch a flower rebuild from the surviving cells.'],
+  ['afterimage','Afterimage','Erase the same image twice. Only one grid gets to see the original again.'],
+  ['pulse','Pulse Garden','Draw walls, send a wave through a gate and find the smallest opening that lets it pass.']
+];
+export function gallery(icon){
+  return `<section class="pattern-gallery"><div class="sectionhead"><h2>Pattern lab</h2><a href="@/experiments/index.html" class="more">Run experiments ${icon('right')}</a></div>
+    <div class="cards">${experiments.map(([id,title,description])=>`<a class="pattern-card" href="@/experiments/index.html#${id}">
+      <div class="pattern-image"><img loading="lazy" src="@/figures/${id}.png" alt=""></div>
+      <div class="cardtext"><h3>${title} ${icon('right',20)}</h3><p>${description}</p></div></a>`).join('')}</div></section>`;
+}
+const notes={
+  bloom:`<h3>What survives a cut?</h3>
+    <p>One cell carries a starting signal. Each new cell shifts the signal it receives by a small angle in the direction of travel. These shifts give the growing tissue a sense of position. A trained network uses this signal, the cell’s colour and the average colour of its four neighbours to predict the next colour and opacity.</p>
+    <p>The position rule is hand-written. Even a dark corner can hold a signal that helps rebuild a petal. Switch to <strong>Signal</strong> to see where it has reached, then erase the entire board. With no surviving signal the grid stays dark until you reseed it.</p>
+    <h3>Measuring repair</h3>
+    <p>We trained on one flower. The target stays outside the update rule. At each location we take the smaller of predicted and target opacity, sum over the board and divide by the sum of the larger values. This measures shape and opacity. Colour error is reported separately in the data.</p>
+    <p>We grew a flower for 90 steps with each of five update schedules. A centre cut of radius 15 reduced mean overlap to 64.75%. It passed 95% after 16–17 steps. Leaving only four dark corners reduced visible overlap to zero, yet those four surviving signals restored 95% overlap in 68–71 steps. Erasing all cells left the grid empty for the full 90-step follow-up.</p>`,
+  afterimage:`<h3>Can a picture remember itself?</h3>
+    <p>An early camera experiment kept showing the model its last frame after capture stopped. That makes persistence hard to interpret. Here two grids start with the same picture and receive identical damage. The left grid loses its input. On the right, replay writes one eighth of the stored picture back each step.</p>
+    <p>Each cell stores a sign for foreground or background and four hidden copies of adjacent signs. A small network learns an explicit priority rule. Keep a known sign, otherwise consult copies returned by neighbours, then try a local majority. A tie leaves the cell unknown. Colour is added for display.</p>
+    <h3>Where the copies help</h3>
+    <p>We measured foreground intersection divided by union after eight steps. Scattering damage across 35% of cells leaves many copies nearby. A hole of radius 14 removes whole clusters of copies. Try both on the fine lines of the lace pattern.</p>
+    <div class="scrolltable" role="region" tabindex="0" aria-label="Mean foreground overlap">
+    <table><thead><tr><th>Damage</th><th>Hold</th><th>No copies</th><th>Copies</th><th>Replay</th></tr></thead>
+    <tbody><tr><th>Scattered</th><td>64.72%</td><td>88.13%</td><td>99.86%</td><td>100%</td></tr>
+    <tr><th>One hole</th><td>69.71%</td><td>80.07%</td><td>82.91%</td><td>100%</td></tr>
+    <tr><th>Visible layer</th><td>0%</td><td>0%</td><td>100%</td><td>100%</td></tr>
+    <tr><th>All state</th><td>0%</td><td>0%</td><td>0%</td><td>100%</td></tr></tbody></table></div>
+    <p>Hold leaves the damaged frame untouched. The two middle columns cut the input. We used three drawings and ten random masks per drawing for scattered damage. The other cuts are fixed. Replay is exact by design. The network reproduces its teacher on all 243 possible input triples, so this test measures the value of redundancy. It gives no evidence of an advantage over the hand-written rule.</p>`,
+  pulse:`<h3>How wide must the gate be?</h3>
+    <p>A resting cell fires when at least two of its eight neighbours are firing. It stays bright for two steps, then spends fourteen steps recovering before it can respond again. An open wave tip can curl back into cells that have just recovered. No weights are trained here.</p>
+    <p>In <strong>Gates</strong>, a single pulse enters a one-cell opening at step 25 and stalls. A two-cell opening provides enough neighbouring activity to carry it through the three-cell wall. It emerges on step 28 and reaches the right edge on step 132. We tested the closed wall and widths one through nine. Every wider opening gave the same arrival time for this approach angle and starting pulse.</p>
+    <h3>Which waves need a source?</h3>
+    <p>Turn off pacing and reset. In Gates, the last cells finish recovering on step 169 with the original nine-cell opening. In Spirals, the entire board at step 37 matches step 20. That exact repeat makes the next 17 steps predictable indefinitely while the rule and surroundings stay fixed.</p>
+    <p>Download the portable version and open it in the <a href="https://softn.com/web/">SoftN player</a>. It uses the same cell rule and starting patterns, with drawing tools and pacing. Both versions let you adjust the first opening and check when the wave reaches the other side.</p>`
+};
+const readings={
+  bloom:[
+    ['https://distill.pub/2020/growing-ca/','Growing Neural Cellular Automata','Mordvintsev and colleagues separate initial growth, persistence and recovery after damage. Try the centre cut after the flower has grown.'],
+    ['https://arxiv.org/abs/2604.12720','Stability and geometry of attractors','Kvalsund and Stovold find oscillations beneath a stable-looking gecko. A high overlap score alone cannot tell us if every hidden value has settled.'],
+    ['https://arxiv.org/abs/2607.12403','Fluctuations during self-maintenance','Masumori and colleagues report impaired repair when they suppress small updates away from a wound. A next test for Bloom would freeze cells at different distances from a cut.']
+  ],
+  afterimage:[
+    ['https://arxiv.org/abs/2609.29281','Online task adaptation through learned local plasticity','Proroković studies cells with associative memory alongside recurrent state. Here we can isolate a simpler mechanism by removing just the hidden copies.'],
+    ['https://arxiv.org/abs/2604.12720','Stability and geometry of attractors','A pattern that looks stable may conceal changing internal dynamics. Clearing only the visible layer tests what the hidden state still carries.']
+  ],
+  pulse:[
+    ['https://arxiv.org/abs/patt-sol/9304001','Threshold-range scaling of excitable cellular automata','Fisch, Gravner and Griffeath study threshold rules with automatic recovery cycles. Our variation lets two consecutive states excite resting neighbours.'],
+    ['https://arxiv.org/abs/2301.06820','Pathfinding neural cellular automata','Earle and colleagues compare learned and hand-coded approaches to pathfinding. An open gate can admit a path even when our wave fails to propagate.']
+  ]
+};
+export function lab(icon){
+  const button=(id,name)=>`<button id="${id}" type="button">${name}</button>`;
+  const select=(id,label,options)=>`<label class="selector">${label}<select id="${id}">${options.map(([value,title])=>`<option value="${value}">${title}</option>`).join('')}</select></label>`;
+  const check=(id,label)=>`<label class="switch"><input type="checkbox" id="${id}" checked>${label}</label>`;
+  const tools=(id,choices)=>`<div class="choice" role="group" aria-label="${id}">${choices.map(([key,title],i)=>`<button type="button" data-choice="${key}" aria-pressed="${i===0}">${title}</button>`).join('')}</div>`;
+  const instructions={
+    bloom:`<span class="mono">Hybrid NCA · 65 × 65</span><h2>Bloom</h2><p>Drag across a petal to erase it. How much of the flower can you remove before it stops growing back?</p>
+      ${tools('Display',[['live','Live'],['signal','Signal'],['target','Target']])}
+      <label class="selector" for="radius">Cut radius <output id="radius-value">9 cells</output></label>
+      <input id="radius" aria-label="Cut radius in cells" type="range" min="2" max="24" value="9">
+      <div class="choices">${button('corners','Keep corners')}${button('centre','Cut centre')}${button('empty','Erase all')}${button('grow','Grow from seed')}</div>`,
+    afterimage:`<span class="mono">Local memory · 2 × 64 × 64</span><h2>Afterimage</h2><p>Drag to damage both images. The right grid sees the original again over eight steps. Can the left recover on its own?</p>
+      ${select('motif','Picture',[['moth','Moon moth'],['orbit','Orbit'],['lace','Lace']])}
+      ${check('copies','Store neighbour copies')}
+      <div class="choices">${button('scatter','Scatter 35%')}${button('hole','Cut a hole')}${button('surface','Clear visible')}${button('wipe','Clear all')}</div>`,
+    pulse:`<span class="mono">Excitable CA · 128 × 80</span><h2>Pulse Garden</h2><p>Draw a wall or start a wave. Switch to Gates and narrow the first opening until a wave can no longer get through.</p>
+      ${select('preset','Starting pattern',[['spirals','Spirals'],['gates','Gates'],['blank','Blank']])}
+      <div id="gap-box" hidden><label class="selector" for="gap">First opening <output id="gap-value">9 cells</output></label><input type="range" min="0" max="9" id="gap" value="9"></div>
+      ${tools('Brush',[['pulse','Pulse'],['wall','Wall'],['erase','Erase']])}
+      ${check('paced','Fire sources every 34 steps')}
+      <a class="softn" href="@/downloads/pulse-garden.softn" download>Download for SoftN ${icon('download',16)}</a>`
+  };
+  return `<div class="wrap patterns">
+    <div class="pattern-head"><h1>Pattern lab</h1>
+      <div class="switcher" aria-label="Choose an experiment">${experiments.map(([key,title])=>`<a data-demo="${key}" href="#${key}"><img src="@/figures/${key}.png" alt="">${title}</a>`).join('')}</div>
+    </div>
+    <noscript>Enable JavaScript for the live experiments. The measurements are available below.</noscript>
+    <div id="pattern-error" role="alert" hidden></div>
+    <div class="bench">
+      <div class="scope">
+        <div class="meters"><span id="left-meter"></span><span id="right-meter"></span></div>
+        <div class="surface">
+          <canvas id="board" tabindex="0" aria-label="Cell grid. Arrow keys move the brush, Space applies it."></canvas>
+          <canvas id="twin" hidden aria-label="Comparison with the original image replayed"></canvas>
+        </div>
+        <div class="transport">
+          <button id="run" aria-label="Pause">${icon('pause')}${icon('play')}</button>
+          <button id="forward" aria-label="Step forward" title="Step forward">${icon('step')}</button>
+          <button id="reset-pattern" aria-label="Reset pattern" title="Reset pattern">${icon('restart')}</button>
+          <span id="ticks"></span>
+          <select id="speed" aria-label="Simulation speed"><option value=".25">¼×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+        </div>
+      </div>
+      <div class="instruments">${experiments.map(([key])=>`<div data-controls="${key}" hidden>${instructions[key]}</div>`).join('')}
+        <p id="message" role="status"></p>
+      </div>
+    </div>
+    <div class="lab-credit"><span>Arrow keys move the brush. Space applies it.</span><a href="https://www.zipp.org/">Powered by ZIPP <span id="processor"></span> ${icon('external',14)}</a></div>
+    ${experiments.map(([key,title])=>`<section class="observations" data-notes="${key}" aria-label="${title} research">
+      <div class="experiment-text">${notes[key]}<a class="more" href="@/data/${key}.csv" download>Download measurements · CSV ${icon('download',16)}</a><a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">Explore the source ${icon('external',16)}</a></div>
+      <div class="sources"><div class="eyebrow">Related research</div>${readings[key].map(([url,t,d])=>`<a href="${url}"><strong>${t} ${icon('external',15)}</strong><p>${d}</p>${url.includes('/abs/26')?'<small>2026 preprint</small>':''}</a>`).join('')}</div>
+    </section>`).join('')}
+  </div>`;
+}

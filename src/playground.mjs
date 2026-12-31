@@ -64,5 +64,6 @@ export function playground(icon,studies,zipp){
     <div id="lab-error" role="alert" hidden></div>
     <noscript>Enable JavaScript to run ZIPP in your browser. The research pages include the recorded measurements.</noscript>
     ${memory}${language}${texture}
+    <a class="more pattern-next" href="@/experiments/index.html">Explore growth, memory and waves in the Pattern lab ${icon('right')}</a>
     </div>`;
 }

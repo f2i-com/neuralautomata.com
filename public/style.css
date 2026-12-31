@@ -164,3 +164,13 @@ td{font:500 14px var(--mono);color:#1946df}
 @media(max-width:345px){.sectionhead{align-items:start;flex-direction:column}.actions .button svg{display:none}.actions .button{padding-inline:13px}.herocopy p{font-size:16px}}
 @media(pointer:coarse){.stage canvas{touch-action:pan-y pinch-zoom}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.pattern-gallery{border-top:1px solid var(--line);padding-block:48px 70px}
+.indexpage .pattern-gallery{padding-bottom:0}
+.pattern-card{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:white}
+.pattern-image{position:relative;aspect-ratio:2/1;background:#050c24;overflow:hidden}
+.pattern-image img{position:absolute;inset:0;display:block;height:100%;width:100%;object-fit:contain;image-rendering:pixelated}
+.pattern-card:last-child img{object-fit:cover}
+.pattern-card:hover{border-color:var(--blue);color:var(--blue)}
+.pattern-next{margin-top:44px}
+@media(min-width:751px) and (max-width:890px){#nav{gap:16px;font-size:14px}.github:before{margin-right:3px}}
+@media(max-width:750px){.pattern-gallery{padding-block:36px}.pattern-gallery .sectionhead{flex-wrap:wrap}}

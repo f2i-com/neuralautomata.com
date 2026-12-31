@@ -1,8 +1,9 @@
-import {cpSync,mkdirSync,writeFileSync} from 'node:fs';
+import {cpSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {dirname} from 'node:path';
 import {build} from 'esbuild';
 import {pages,mark} from '../src/pages.mjs';
+import {previews} from './previews.mjs';
 import {art} from '../src/illustrations.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -15,6 +16,9 @@ cpSync('public','site',{recursive:true});
 for(const f of ['LICENSE','NOTICE'])cpSync('zipp/'+f,'site/zipp-'+f+'.txt');
 write('mark.svg',mark);
 for(const [name,svg] of Object.entries(art))write('figures/'+name+'.svg',svg);
+await previews(write);
+write('downloads/pulse-garden.softn',readFileSync('experiments/pulse/pulse-garden.softn'));
+for(const demo of ['afterimage','pulse','bloom'])write(`data/${demo}.csv`,readFileSync(`experiments/${demo}/measurements.csv`));
 const docs=pages();
 for(const [path,html] of docs){
   write(path,path==='404.html'?html.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">'):html);
@@ -29,7 +33,7 @@ for(const [from,to] of Object.entries(aliases)){
 }
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: https://neuralautomata.com/sitemap.xml\n');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+docs.filter(([path])=>path!=='404.html').map(([path])=>`  <url><loc>https://neuralautomata.com/${path.replace('index.html','')}</loc></url>`).join('\n')+'\n</urlset>\n');
-for(const name of ['automaton','playground']){
-  await build({entryPoints:['src/'+(name==='playground'?'playground-ui':name)+'.mjs'],outfile:'site/'+name+'.js',bundle:true,minify:true,format:'iife',loader:{'.wasm':'binary'},target:'es2022',banner:{js:'/*! Includes ZIPP GPU Lab (Apache-2.0). See zipp-NOTICE.txt and zipp-LICENSE.txt. */'},define:{'import.meta.url':'document.baseURI'}});
+for(const name of ['automaton','playground','patterns']){
+  await build({entryPoints:['src/'+(name==='automaton'?name:name+'-ui')+'.mjs'],outfile:'site/'+name+'.js',bundle:true,minify:true,format:'iife',loader:{'.wasm':'binary'},target:'es2022',banner:{js:'/*! Includes ZIPP GPU Lab (Apache-2.0). See zipp-NOTICE.txt and zipp-LICENSE.txt. */'},define:{'import.meta.url':'document.baseURI'}});
 }
 console.log('Built '+docs.length+' pages in site/.');
