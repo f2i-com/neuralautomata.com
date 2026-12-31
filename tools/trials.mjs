@@ -2,6 +2,8 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {deflateRawSync,crc32} from 'node:zlib';
 import {build} from 'esbuild';
 import {png} from './previews.mjs';
+import {rules} from '../src/local-rules.mjs';
+import {rulesPreviews} from './rules-previews.mjs';
 import {neighbours} from '../src/neighbours.mjs';
 import {newPreviews} from './neighbour-previews.mjs';
 import {experiments} from '../src/emergence.mjs';
@@ -36,7 +38,7 @@ const portableCss=`@font-face{font-family:Geist;src:url(geist.woff2) format('wof
 async function bundle(key,portable){
   const file=portable&&key==='freeze'?'portable':'index';
   const imports=key==='swap'?'swap,glyph':key;
-  const ui=neighbours.some(([id])=>id===key)?'neighbour-ui':experiments.some(([id])=>id===key)?'emergence-ui':followups.some(([id])=>id===key)?'followup-ui':'trial-ui';
+  const ui=rules.some(([id])=>id===key)?'rules-ui':neighbours.some(([id])=>id===key)?'neighbour-ui':experiments.some(([id])=>id===key)?'emergence-ui':followups.some(([id])=>id===key)?'followup-ui':'trial-ui';
   const code=`import {mount} from './src/${ui}.mjs';
     import {${imports}} from './experiments/${key}/${file}.mjs';
     ${portable?'':"import {runtime} from './src/runtime.mjs';"}
@@ -46,7 +48,7 @@ async function bundle(key,portable){
   return result.outputFiles[0].contents;
 }
 async function pack([key,title,description]){
-  const manifest={engine:2,id:'com.neuralautomata.'+key,name:title,version:'1.1.0',description,main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
+  const manifest={engine:2,id:'com.neuralautomata.'+key,name:title,version:'1.2.0',description,main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
     files:{ui:['index.html'],logic:['trial.js'],assets:['trial.css','icon.svg','geist.woff2','geist-LICENSE.txt']}};
   const body=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="stylesheet" href="trial.css"></head><body>${instrument(key,true)}<script src="trial.js"></script></body></html>`;
   return archive({'manifest.json':JSON.stringify(manifest),'permission.json':'{"permissions":{}}','index.html':body,
@@ -75,6 +77,7 @@ function researchArchive(collection,guide,trained){
 }
 
 export async function buildTrials(write){
+  await rulesPreviews(write);
   await newPreviews(write);
   await emergencePreviews(write);
   await followupPreviews(write);
@@ -84,6 +87,7 @@ export async function buildTrials(write){
     write('downloads/'+key+'.softn',await pack(item));
     write('data/'+key+'.csv',readFileSync('experiments/'+key+'/measurements.csv'));
   }
+  write('downloads/rules.zip',researchArchive(rules,'LocalRules',['sort','copy']));
   write('downloads/emergence.zip',researchArchive(experiments,'Emergence',['jam']));
   write('downloads/neighbours.zip',researchArchive(neighbours,'Neighbours',['snow','vote']));
   for(const key of ['relay','reach']){

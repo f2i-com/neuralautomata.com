@@ -9,21 +9,21 @@ async def trial(b,app,w):
   p.on('pageerror',lambda err:errors.append(str(err)))
   p.on('console',lambda m:errors.append(m.text[:160]) if m.type=='error' else None)
   p.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
-  start=base+('softn/#snow' if app else 'experiments/snow/')
+  start=base+('softn/#copy' if app else 'experiments/copy/')
   await p.goto(start)
   nav=p.locator('.lab-nav')
   entries=await nav.locator('a[data-key]').evaluate_all('(items)=>items.map(a=>[a.dataset.key,a.href,a.textContent])')
-  assert len(entries)==len(set(a[0] for a in entries))==15,entries
+  assert len(entries)==len(set(a[0] for a in entries))==18,entries
   async def verify(idx):
-   key,url,name=entries[idx%15]
+   key,url,name=entries[idx%18]
    sel='#guest[data-running="'+key+'"]' if app else ('.bench.'+key+':not(.loading)' if key in ['bloom','afterimage','pulse'] else '#trial[data-ready=yes]')
    await p.wait_for_url(url)
    await p.wait_for_selector(sel)
    cur=await nav.locator('a[aria-current]').evaluate_all('as=>as.map(a=>a.dataset.key)')
    assert cur==[key],(p.url,cur,key)
    assert await nav.locator('.current-name').text_content()==name
-   assert await nav.locator('.previous').get_attribute('href')==entries[(idx-1)%15][1]
-   assert await nav.locator('.next-lab').get_attribute('href')==entries[(idx+1)%15][1]
+   assert await nav.locator('.previous').get_attribute('href')==entries[(idx-1)%18][1]
+   assert await nav.locator('.next-lab').get_attribute('href')==entries[(idx+1)%18][1]
    assert not await nav.locator('details').evaluate('e=>e.open')
    assert await p.evaluate('document.documentElement.scrollWidth<=innerWidth'),p.url
   try:
@@ -48,20 +48,20 @@ async def trial(b,app,w):
    await nav.locator('summary').focus()
    await p.keyboard.press('Enter')
    await p.keyboard.press('Tab')
-   assert await p.evaluate("document.activeElement.dataset.key")=='snow'
+   assert await p.evaluate("document.activeElement.dataset.key")=='copy'
    await p.keyboard.press('Escape')
    assert await p.evaluate("document.activeElement.matches('.lab-nav summary')")
-   for i in range(1,16):
+   for i in range(1,19):
     if w>500:
      await nav.locator('.next-lab').focus()
      await p.keyboard.press('Enter')
     else:
      await nav.locator('summary').tap()
      assert await nav.locator('.lab-list').evaluate('a=>a.scrollWidth<=a.clientWidth+1')
-     await nav.locator('a[data-key="'+entries[i%15][0]+'"]').tap()
+     await nav.locator('a[data-key="'+entries[i%18][0]+'"]').tap()
     await verify(i)
    print('Passed',app,w,'forward' if w>500 else 'touch menu',flush=True)
-   for i in range(14,-1,-1):
+   for i in range(17,-1,-1):
     if w>500:
      await nav.locator('summary').click()
      await nav.locator('a[data-key="'+entries[i][0]+'"]').click()

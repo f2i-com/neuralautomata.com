@@ -18,9 +18,9 @@ function showInk(m,baseline,ref){
   write('legend','Seed '+m.seed+'   /   Bright cells hold ink   /   Edges wrap');
   metric(0,percent(baseline.coverage),baseline.edges+' boundaries');
   metric(1,percent(m.coverage),m.edges+' boundaries');
-  metric(2,m.islands,'Right grid · '+m.changed+' changed');
+  metric(2,m.islands,m.tick?'Right grid · '+m.changed+' cells changed':'Right grid · before growth');
   write('finding',ref==='fixed'
-    ?'Both grids have the same bias. The left uses a fixed threshold. The right uses the ring around each cell. Count the boundaries between ink and empty space.'
+    ?'Both grids have the same bias. The left uses a fixed threshold. The right uses the ring around each cell. More boundaries mean more places where ink touches empty space.'
     :ref==='noise'?'The left holds the original noise. On the right each cell compares its immediate neighbourhood with the ring around it.'
       :m.bias===0?'The rules and starting cells match. Change the bias on the right to separate the two patterns.'
         :'The left keeps zero bias. The right '+(m.bias>0?'raises':'lowers')+' its inner reading by '+Math.abs(m.bias)+' percentage '+(Math.abs(m.bias)===1?'point':'points')+'. A boundary separates an ink cell from an empty neighbour.');
@@ -39,7 +39,7 @@ function showJam(m){
   metric(0,m.moving+' / '+m.cars,'Limit · '+Math.round(100*m.peak)+' moves');
   metric(1,m.stopped,'Next step');
   metric(2,travel+(travel===1?' site':' sites'),'Since the start');
-  let note='The top strip is the road now. Each row below records one step. ';
+  let note='The top strip is the road now. Follow the gold car down the rows. At the right edge it reappears on the left. ';
   if(m.settled===null)note+='The queue is still dispersing. The number of moves cannot exceed either the car count or the number of gaps.';
   else if(m.cars>50)note+='From step '+m.settled+', every gap moves one site left per step. The gold car can only wait or move right.';
   else note+='From step '+m.settled+', every car has a free space ahead. '+(m.cars===50?'An alternating row gives the highest possible flow.':'Add cars to approach the peak of 50 moves per step.');
@@ -58,7 +58,7 @@ function showPile(m){
     :view==='work'?'Brighter cells have toppled more often'
     :'0 dark · 1 blue · 2 mint · 3 gold · 4+ pink');
   for(const [i,a] of [m.parallel,m.checker].entries())metric(i,a.topples,a.lost+' grains lost');
-  metric(2,m.diff,'Out of 1,089');
+  metric(2,m.diff,'Different heights out of 1,089');
   write('finding',m.done?'Both piles are stable. Each kept '+(m.mass-m.parallel.lost)+' grains. Their final heights and total topplings agree even if their schedules took different paths.'
     :m.layout==='point'?'A single source starts on the first checkerboard colour. Each wave lands on the next colour, so the two schedules stay together.'
       :'The left updates every unstable cell. The right updates one checkerboard colour per round. Choose Settle to compare the final heights.');
@@ -94,7 +94,7 @@ export async function mount(id,create,unused,runtime){
   }
   function slider(){
     if(ink)write('bias-value',signed(Number(value('bias')))+' pp');
-    else if(!pile)write('cars-value',value('cars')+'%');
+    else if(!pile)write('cars-value',value('cars'));
   }
   function restart(){
     slider();
@@ -163,7 +163,6 @@ export async function mount(id,create,unused,runtime){
       seek(m.done?32:Infinity);
     }else{
       $('cars').value=m.cars>50?'35':'65';
-      $('start').value='packed';$('view').value='motion';
       seek(100);
     }
   });

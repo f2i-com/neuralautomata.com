@@ -1,4 +1,4 @@
-"""Chrome checks for live graphs and the fifteen locally hosted SoftN containers."""
+"""Chrome checks for live graphs and the eighteen locally hosted SoftN containers."""
 from pathlib import Path
 from sys import argv
 from time import monotonic
@@ -8,15 +8,17 @@ from playwright.sync_api import sync_playwright, expect
 
 root=Path(__file__).resolve().parent.parent
 base=(argv[1] if len(argv)>1 else 'http://127.0.0.1:4190').rstrip('/')+'/'
-new=['snow','sync','vote']
-previous=['ink','jam','pile']
-trials=new+([] if '--new' in argv else previous+['influence','traffic','clock'])
+new=['copy','sort','chase']
+neighbours=['snow','sync','vote']
+emergence=['ink','jam','pile']
+kits={'copy':('rules',new),'snow':('neighbours',neighbours),'ink':('emergence',emergence)}
+trials=new+([] if '--new' in argv else neighbours+emergence+['influence','traffic','clock'])
 apps=trials+([] if '--new' in argv else ['reach','relay','swap','freeze','maze','pulse'])
 errors=[]
 # Expected example outcomes after the manual controls below.
 examples={'ink':('left','Neutral bias'),'jam':('value0','35 / 35'),'pile':('counter','Round 32'),
           'swap':('value2','4 / 4'),'freeze':('counter','Step 60'),'maze':('value1','Step 115'),
-          'traffic':('note2','2 failed'),'clock':('note1','629 correct'),'influence':('right','2 of 2 correct')}
+          'traffic':('note2','2 failed'),'clock':('note1','1024 correct'),'influence':('right','2 of 2 correct')}
 
 def create(width):
     page=browser.new_page(viewport={'width':width,'height':940},has_touch=True,reduced_motion='reduce')
@@ -38,6 +40,76 @@ def site(width,cpu=False):
         p.goto(base+'experiments/'+key+'/')
         p.wait_for_selector('#trial[data-ready=yes]')
         expect(p.locator('#processor')).to_contain_text('JavaScript' if cpu else 'WebAssembly')
+        if key=='copy':
+            expect(p.locator('#counter')).to_have_text('Step 16')
+            expect(p.locator('#value0')).to_have_text('34')
+            expect(p.locator('#value1')).to_have_text('8 / 8')
+            expect(p.locator('#value2')).to_have_text('0')
+            p.tap('#example')
+            expect(p.locator('#counter')).to_have_text('Step 15')
+            expect(p.locator('#value1')).to_have_text('0 / 8')
+            expect(p.locator('#value2')).to_have_text('598')
+            p.tap('#example')
+            expect(p.locator('#counter')).to_have_text('Step 16')
+            expect(p.locator('#value1')).to_have_text('8 / 8')
+            p.tap('#pixel0')
+            expect(p.locator('#pixel0')).to_have_attribute('aria-pressed','true')
+            expect(p.locator('#value0')).to_have_text('35')
+            p.tap('#clearstamp')
+            expect(p.locator('#pixel0')).to_have_attribute('aria-pressed','false')
+            expect(p.locator('#value0')).to_have_text('0')
+            p.tap('#pixel0')
+            expect(p.locator('#value0')).to_have_text('1')
+            p.tap('#t32')
+            expect(p.locator('#counter')).to_have_text('Step 32')
+            expect(p.locator('#value1')).to_have_text('8 / 8')
+            expect(p.locator('#value2')).to_have_text('0')
+            for design,count in [('boat','26'),('rocket','17'),('heart','34')]:
+                p.tap('#'+design)
+                expect(p.locator('#value0')).to_have_text(count)
+            p.select_option('#sides','4')
+            expect(p.locator('#value1')).to_have_text('4 / 4')
+            expect(p.locator('#value2')).to_have_text('0')
+        if key=='sort':
+            expect(p.locator('#counter')).to_have_text('Step 32')
+            expect(p.locator('#value0')).to_have_text('0')
+            expect(p.locator('#value2')).to_have_text('Step 31')
+            p.tap('#example')
+            expect(p.locator('#mode')).to_have_value('cut')
+            expect(p.locator('#value0')).to_have_text('105')
+            p.tap('#example')
+            expect(p.locator('#mode')).to_have_value('alternate')
+            expect(p.locator('#value0')).to_have_text('0')
+            p.select_option('#values','raw')
+            expect(p.locator('#value0')).to_have_text('28')
+            p.select_option('#values','centred')
+            p.select_option('#order','near')
+            expect(p.locator('#value1')).to_have_text('31')
+            p.select_option('#order','reverse')
+            expect(p.locator('#value1')).to_have_text('496')
+            p.select_option('#size','64')
+            p.tap('#t64')
+            expect(p.locator('#value2')).to_have_text('Step 64')
+            expect(p.locator('#play')).to_have_text('Replay')
+        if key=='chase':
+            expect(p.locator('#counter')).to_have_text('Step 96')
+            expect(p.locator('#value0')).to_have_text('461')
+            expect(p.locator('#value1')).to_have_text('1766')
+            p.tap('#example')
+            expect(p.locator('#start')).to_have_value('random')
+            expect(p.locator('#value0')).to_have_text('4096')
+            expect(p.locator('#value1')).to_have_text('0')
+            p.tap('#need4')
+            expect(p.locator('#value0')).to_have_text('0')
+            p.tap('#need3')
+            expect(p.locator('#value0')).to_have_text('450')
+            p.select_option('#seed','17')
+            p.tap('#need4')
+            expect(p.locator('#value0')).to_have_text('7')
+            expect(p.locator('#value1')).to_have_text('28')
+            p.tap('#need2')
+            expect(p.locator('#value0')).to_have_text('4096')
+            expect(p.locator('#value1')).to_have_text('0')
         if key=='snow':
             expect(p.locator('#value2')).to_have_text('1661')
             p.tap('#example')
@@ -48,6 +120,9 @@ def site(width,cpu=False):
             expect(p.locator('#value1')).to_have_text('5002')
             p.tap('#t1')
             expect(p.locator('#value0')).to_have_text('7')
+            p.tap('#example')
+            expect(p.locator('#growth')).to_have_value('solid')
+            expect(p.locator('#counter')).to_have_text('Step 1')
         if key=='sync':
             expect(p.locator('#value0')).to_have_text('122 / 144')
             p.tap('#example')
@@ -170,15 +245,15 @@ def site(width,cpu=False):
             with p.expect_download() as dl:
                 p.locator('.experiment-text a[download][href$=".csv"]').click()
             assert Path(dl.value.path()).read_bytes()==(root/f'site/data/{key}.csv').read_bytes()
-        if key in ['ink','snow']:
+        if key in kits:
             with p.expect_download() as dl:
                 p.locator('.experiment-text a[download][href$=".zip"]').click()
             kit=Path(dl.value.path()).read_bytes()
-            name='neighbours' if key=='snow' else 'emergence'
+            name,members=kits[key]
             assert kit==(root/f'site/downloads/{name}.zip').read_bytes()
             with ZipFile(BytesIO(kit)) as z:
                 assert z.testzip() is None
-                for app in (new if key=='snow' else previous):
+                for app in members:
                     assert z.read(app+'.softn')==(root/'site/downloads'/(app+'.softn')).read_bytes()
         if key=='swap':
             expect(p.locator('#value2')).to_have_text('4 / 4')
@@ -224,6 +299,12 @@ def site(width,cpu=False):
         expect(p.locator('#counter')).to_have_text('Tick 0' if key=='clock' else 'Round 0' if key=='pile' else 'Step 0')
         p.click('#step')
         expect(p.locator('#counter')).to_have_text('Tick 1' if key=='clock' else 'Round 1' if key=='pile' else 'Step 1')
+        if key in new:
+            p.tap('#play')
+            expect(p.locator('#play')).to_have_text('Pause')
+            expect(p.locator('#counter')).not_to_have_text('Step 1')
+            p.tap('#play')
+            expect(p.locator('#play')).to_have_text('Run')
         print(key,width,'CPU' if cpu else 'WASM','passed',flush=True)
     p.close()
 
@@ -244,7 +325,7 @@ def portable(width):
         limit=monotonic()+8
         while monotonic()<limit:
             actual=p.evaluate('id=>window.testRoot?.querySelector("#"+id)?.textContent',name)
-            if actual and text in actual:return
+            if actual and (actual.strip()==text if key in new else text in actual):return
             p.wait_for_timeout(70)
         raise AssertionError((key,name,actual,text,errors))
     def press(name):
@@ -260,6 +341,55 @@ def portable(width):
         p.wait_for_selector('#guest[data-running="'+key+'"]')
         p.wait_for_timeout(220)
         layout(p)
+        if key=='copy':
+            check('counter','Step 16')
+            check('value1','8 / 8')
+            check('value2','0')
+            press('example')
+            check('counter','Step 15')
+            check('value1','0 / 8')
+            check('value2','598')
+            press('example')
+            check('value1','8 / 8')
+            press('clearstamp')
+            check('value0','0')
+            press('pixel0')
+            check('value0','1')
+            press('t32')
+            check('counter','Step 32')
+            check('value1','8 / 8')
+            check('value2','0')
+            for design,count in [('boat','26'),('rocket','17'),('heart','34')]:
+                press(design)
+                check('value0',count)
+        if key=='sort':
+            check('counter','Step 32')
+            check('value0','0')
+            check('value2','Step 31')
+            press('example')
+            check('value0','105')
+            press('example')
+            check('value0','0')
+            check('value2','Step 31')
+        if key=='chase':
+            check('counter','Step 96')
+            check('value0','461')
+            check('value1','1766')
+            press('example')
+            check('value0','4096')
+            check('value1','0')
+            press('need4')
+            check('value0','0')
+            press('need3')
+            check('value0','450')
+            press('need2')
+            check('value0','4096')
+            check('value1','0')
+        if key in new:
+            press('reset')
+            check('counter','Step 0')
+            press('step')
+            check('counter','Step 1')
         if key=='snow':
             check('value2','1661')
             press('example')

@@ -24,7 +24,7 @@ function trace(m,p){
   }
   result(2,pct(m.tv),'0% means no change');
   const k=3*Math.floor(m.tick/3);
-  let insight='At this step, the last position can only see '+(1+2*m.tick)+' inputs through local updates. The changed cue is outside that range.';
+  let insight='Local updates can reach only '+(2*m.tick)+' positions back so far. The changed letter is '+m.distance+' positions back.';
   if(m.mode!=='off'&&k){
     const weight=m.history[k].weight;
     insight='At step '+k+', the final position gave the cue '+pct(weight)+' of its direct attention. ';
@@ -45,12 +45,12 @@ function traffic(m,p,opts){
   text('right','B · '+status(1));
   text('legend','Amber · recovering      Pink × · blocked');
   result(0,status(0),'Sent at step 0');
-  result(1,status(1),'Sent at step '+opts.delay);
+  result(1,status(1),(m.tick<opts.delay?'Launches':'Sent')+' at step '+opts.delay);
   result(2,m.delivered+' per 44 steps',m.delivered+' delivered · '+(m.done?m.failed+' failed':'in progress'));
   let note='Relay firings '+m.fires+'  ·  Collisions '+m.collisions+'  ·  Recovery losses '+m.rejections+'. ';
   if(m.done)note+=m.failed?'Try a separate route or increase the delay.':'A second copy never counts as a second delivery.';
   else note+='Throughput counts unique deliveries per 44-step window.';
-  text('example',opts.a==='direct'&&opts.b==='direct'?'Send B around the outside':'Try both on the shortcut');
+  text('example',opts.a==='direct'&&opts.b==='direct'?'Send B around the outside':'Send both together on the shortcut');
   const why=m.done&&m.failed?(m.collisions?'Two signals met at the same cell. ':'A cell was still recovering when the next signal arrived. '):m.delivered===2?'Both signals arrived. ':'';
   text('finding',why+note);
 }
@@ -70,11 +70,11 @@ function memory(m,p,opts){
   result(2,(gap>0?'+':'')+gap.toFixed(2),'Percentage points');
   let note='Each fast bit had '+m.fast.exposures+' chances to flip. Each slow bit had '+m.slow.exposures+'. ';
   if(opts.denominator===0)note='Noise is off. Both clocks can recover the starting bytes by undoing the ring rotation.';
-  else if(m.fast.exposures===m.slow.exposures)note+='Equal exposure gives the same errors here because the fault sequence is paired.';
+  else if(m.fast.exposures===m.slow.exposures)note+='The same faults hit the same bits in both rings.';
   else note+=opts.match==='time'?'The slow ring made fewer moves in the same time.':'The slow ring took longer to make the same number of moves.';
   text('example',opts.match==='time'?'Compare the same number of moves':'Compare the same amount of time');
   const difference=m.slow.correct-m.fast.correct;
-  text('finding',(difference===0?'Both rings read back the same number correctly. ':'The '+(difference>0?'slow':'fast')+' ring recovered '+Math.abs(difference)+' more of the 1,024 numbers. ')+note);
+  text('finding',(difference===0?'Both rings recovered '+m.fast.correct+' of 1,024 numbers. ':'The '+(difference>0?'slow':'fast')+' ring recovered '+Math.abs(difference)+' more of the 1,024 numbers. ')+note);
 }
 
 // A queued seek always starts from the same initial state. If a control is
@@ -175,13 +175,12 @@ export async function mount(id,create,unused,runtime){
   on('example',()=>{
     if(id==='traffic'){
       selected=selected===0?1:0;
-      $('delay').value='0';$('recovery').value='3';
+      if(selected===0)$('delay').value='0';
     }else if(id==='influence'){
       $('links').value=value('links')==='off'?'full':'off';
-      $('distance').value='63';seed=1;
     }else{
       $('match').value=value('match')==='time'?'transfer':'time';
-      $('period').value='4';$('denominator').value='512';$('noise').value='transfer';
+      return jump(m.tick||max);
     }
     jump(max);
   });

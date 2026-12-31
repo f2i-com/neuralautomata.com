@@ -1,5 +1,5 @@
 const night=[5,12,36],dark=[17,34,66],mint=[95,242,212],gold=[255,194,85],rose=[255,102,139],purple=[180,150,255];
-function raster(w,h){
+export function raster(w,h){
   const data=new Uint8ClampedArray(w*h*4);
   function box(x,y,dx,dy,c){
     for(let j=0;j<dy;j++){

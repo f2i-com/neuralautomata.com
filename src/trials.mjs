@@ -1,9 +1,11 @@
+import * as fresh from './local-rules.mjs';
 import * as local from './neighbours.mjs';
 import * as emergent from './emergence.mjs';
 import * as next from './followups.mjs';
 import {notes} from './trial-notes.mjs';
 
 export const trials=[
+  ...fresh.rules,
   ...local.neighbours,
   ...emergent.experiments,
   ...next.followups,
@@ -12,6 +14,7 @@ export const trials=[
   ['maze','Wave maze','A path fits through the shortcut. Will a wave take the same route?']
 ];
 const labels={
+  ...fresh.labels,
   ...local.labels,
   ...emergent.labels,
   ...next.labels,
@@ -23,6 +26,7 @@ const dropdown=(id,label,values)=>`<label class="trial-select">${label}<select i
 const toggle=(id,label,checked=false)=>`<label class="trial-toggle"><input type="checkbox" id="${id}"${checked?' checked':''}>${label}</label>`;
 const buttons=(id,items)=>`<div class="pick" aria-label="${id}" role="group">${items.map(([name,title])=>`<button type="button" id="${name}">${title}</button>`).join('')}</div>`;
 const group={
+  ...fresh.controls(dropdown,buttons,toggle),
   ...local.controls(dropdown,buttons,toggle),
   ...emergent.controls(dropdown,buttons),
   ...next.instruments(dropdown,buttons),
@@ -31,7 +35,7 @@ const group={
     ${toggle('noise','Noisy relays')}
     <span class="trial-label">Read after</span>${buttons('Delay in steps',[1,8,32,128].map(t=>['d'+t,t]))}
     <div class="trial-actions"><button type="button" id="exchange">Swap pair</button><button type="button" id="fresh">New cues</button></div>`,
-  freeze:`${dropdown('radius','Active radius',[16,15,22,28,36,46].map(n=>[n,n===15?'15 · all':n===46?'46 · none':n+' cells']))}
+  freeze:`${dropdown('radius','Freeze outside',[16,15,22,28,36,46].map(n=>[n,n===15?'15 · freeze all':n===46?'46 · freeze none':n+' cells']))}
     ${dropdown('schedule','Update order',[1,7,13,29,43].map(n=>[n,n]))}
     ${toggle('showmask','Tint frozen cells blue',true)}
     ${toggle('block','Silence frozen cells',true)}
@@ -43,6 +47,7 @@ const group={
     ${toggle('path','Trace shortest route',true)}`
 };
 const headlines={
+  ...fresh.headlines,
   ...local.headlines,
   ...emergent.headlines,
   ...next.headlines,
@@ -51,6 +56,7 @@ const headlines={
   maze:['Wave arrival','Goal · amber']
 };
 const metrics={
+  ...fresh.metrics,
   ...local.metrics,
   ...emergent.metrics,
   ...next.metrics,
@@ -84,7 +90,7 @@ export function instrument(id,portable=false){
 }
 export function trialPage(key,icon,header){
   const title=trials.find(t=>t[0]===key)[1];
-  const kit=emergent.experiments.some(([id])=>id===key)?'emergence':local.neighbours.some(([id])=>id===key)?'neighbours':'';
+  const kit=fresh.rules.some(([id])=>id===key)?'rules':emergent.experiments.some(([id])=>id===key)?'emergence':local.neighbours.some(([id])=>id===key)?'neighbours':'';
   return `<div class="wrap patterns">${header}
     ${instrument(key)}
     <div class="lab-credit"><a href="@/softn/index.html#${key}">Run in SoftN ${icon('right',15)}</a><a download href="@/downloads/${key}.softn">Download for SoftN ${icon('download',15)}</a><a href="https://www.zipp.org/">Powered by ZIPP <span id="processor"></span> ${icon('external',14)}</a></div>

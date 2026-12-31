@@ -1,16 +1,16 @@
 // Keep a direct link to each experiment, even if the scripts are disabled.
 const groups=[
-  ['Growth & patterns',['snow','ink','bloom','pile','freeze']],
-  ['Memory & repair',['vote','swap','afterimage','clock','influence']],
-  ['Signals & motion',['sync','jam','maze','traffic','pulse']]
+  ['Growth & patterns',['copy','snow','ink','bloom','pile','freeze']],
+  ['Memory & order',['sort','vote','swap','afterimage','clock','influence']],
+  ['Signals & motion',['chase','sync','jam','maze','traffic','pulse']]
 ];
 export function labNav(items,current,app=false){
   const directory=new Map(items.map(([key,title,link,image])=>[key,{title,link,image}]));
   const selected=directory.get(current);
   const portable=[
-    ['Growth & patterns',['snow','ink','pile','freeze','pulse']],
-    ['Memory & messages',['vote','swap','clock','reach','influence']],
-    ['Signals & motion',['sync','jam','maze','traffic','relay']]
+    ['Growth & patterns',['copy','snow','ink','pile','freeze','pulse']],
+    ['Memory & order',['sort','vote','swap','clock','reach','influence']],
+    ['Signals & motion',['chase','sync','jam','maze','traffic','relay']]
   ];
   const options=(app?portable:groups).map(([title,entries])=>{
     return `<div><h2>${title}</h2>${entries.map(key=>{

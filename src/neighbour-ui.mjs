@@ -11,11 +11,11 @@ function showSnow(a,b){
   let count=0;
   for(let i=0;i<a.cells.length;i++)count+=a.cells[i]^b.cells[i];
   write('right',({lace:'Lace',star:'Star',solid:'Solid'})[b.rule]+' · '+(b.extra?'2 seeds':'1 seed'));
-  write('legend',$('diff').checked?'Gold · ice on just one side':'Pale · oldest ice     Violet · newest ice');
-  write('example',b.extra?'Grow both from one seed':'Add a second seed on the right');
+  write('legend',$('diff').checked?'Gold · ice on just one side':'Pale · earlier ice     Violet · later ice');
+  write('example',b.extra?'Remove the second seed on the right':'Add a second seed on the right');
   result(0,a.count,'Frozen cells');
   result(1,b.count,pct(b.symmetry)+' match at 60°');
-  result(2,count,'Across both grids');
+  result(2,count,'Ice on one side only');
   let note=count?'Ice differs at '+count+' locations. ':'Both shapes match exactly. ';
   if(b.tick===0)note='Press Run to grow both crystals. ';
   note+=b.mismatch?'Turn the right crystal by 60° around the first seed and '+b.mismatch+' ice cells land on empty space.':'Turn the right crystal by 60° around the first seed and every ice cell lines up.';
@@ -25,10 +25,10 @@ function showSnow(a,b){
 function showSync(m){
   write('left','Set '+m.seed+' · 144 lights');
   write('right','In sync · '+pct(m.agreement));
-  write('legend','Same colour = same beat    /    Line = largest group');
+  write('legend','Same colour = same beat    /    Dashes = starting level');
   write('example',m.mode==='gate'?'Close the last opening':'Try one opening in the wall');
   result(0,m.largest+' / 144','Largest group');
-  result(1,m.paused,'Paused this step');
+  result(1,m.paused,m.tick?'Paused this step':'Before the first step');
   result(2,m.locked===null?'—':'Step '+m.locked,m.locked===null?'Still apart':'All 144 together');
   const first=m.locked!==null?'All lights have kept the same beat since step '+m.locked+'. ':
     m.mode==='off'?'Without neighbours the groups stay the same size. ':
@@ -48,7 +48,7 @@ function showVote(m){
   const a=m.five.errors,b=m.three.errors;
   const status=m.tick===0?'Both sides start with the same errors. ':a===b?(a===0?'Both rules fixed every error. ':'The two grids have the same number of errors. '):
     (a>b?'Three':'Five')+' votes leave '+Math.abs(a-b)+' fewer errors. ';
-  write('finding',status+({square:'Even a corner keeps three of five votes. Using only self, north and east lets the top right corner change first.',
+  write('finding',status+({square:'Even a corner keeps three of five votes. Counting just the cell itself and its neighbours above and to the right lets the top right corner change first.',
     band:'The band wraps around the grid, so it has no end for either rule to start peeling away.',
     cut:'A gap gives the three-vote rule a corner to work from. The total starting damage stays the same.',
     scatter:'Clumps left behind can support each other. Scatter again to change only the positions.'})[m.shape]);
@@ -132,16 +132,14 @@ export async function mount(id,create,unused,runtime){
     $('growth').onchange=$('extra').onchange=update;
     $('diff').onchange=()=>{if(!busy)draw()};
     $('example').onclick=()=>{
-      $('growth').value='lace';
       $('extra').checked=!$('extra').checked;
-      $('diff').checked=$('extra').checked;
-      jump(40);
+      jump(m.tick||40);
     };
   }else if(sync){
     $('links').onchange=$('seed').onchange=update;
     $('example').onclick=()=>{
       $('links').value=value('links')==='gate'?'wall':'gate';
-      jump(48);
+      jump(m.tick||48);
     };
   }else{
     $('shape').onchange=$('side').onchange=update;

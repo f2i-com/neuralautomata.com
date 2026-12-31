@@ -1,7 +1,9 @@
+import {ruleNotes} from './rules-notes.mjs';
 import {studies} from './neighbour-notes.mjs';
 import {emergence} from './emergence-notes.mjs';
 import {research} from './followup-notes.mjs';
 export const notes={
+  ...ruleNotes,
   ...studies,
   ...emergence,
   ...research,

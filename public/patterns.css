@@ -124,3 +124,25 @@
 .pattern-head{flex-direction:row;align-items:center;margin-bottom:20px}
 @media(max-width:570px){.pattern-head h1{font-size:34px}.pattern-head .more{font-size:13px}.pattern-head{gap:10px}}
 @media(max-width:380px){.pattern-head h1{font-size:29px}}
+
+.compare{margin-top:16px;padding:12px;border:1px solid #dce0e7;border-radius:14px;background:#fff}
+.compare-tools{display:flex;gap:12px;align-items:center;font-size:14px;flex-wrap:wrap;color:#45526b}
+.compare-tools button{background:#eff4ff;color:#1042ca;min-height:40px;font-weight:550;border-radius:8px;padding:7px 14px}
+.compare-tools button:disabled{opacity:.55}
+.compare-tools button:hover{background:#dfebff}
+.compare-tools span{flex:1}
+.compare #discard{background:#f3f5f8;color:#38445a}
+#frames:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.compare figure{margin:0;background:#050c24;color:white;overflow:hidden;border-radius:10px}
+.compare figcaption{position:static;transform:none;display:flex;justify-content:space-between;gap:5px;padding:12px 14px;color:#70efdb;font:500 14px var(--mono)}
+.compare figcaption strong{font-weight:550}
+.compare canvas{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;image-rendering:pixelated}
+.compare figure p,.compare figure small{display:block;color:#eef4ff;margin:0;padding:10px 14px;line-height:1.5;font-size:14px}
+.compare figure small{padding-top:0;font-size:13px;color:#bdcbee}
+@media(max-width:700px){
+  .compare-tools{gap:8px;font-size:13px}
+  .compare-tools span{order:1;flex:0 0 100%}
+  .compare-tools button{padding-inline:10px}
+  #frames:not([hidden]){grid-template-columns:minmax(0,1fr)}
+  .compare figure p,.compare figure small{font-size:12px}
+}

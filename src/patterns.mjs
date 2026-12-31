@@ -4,7 +4,7 @@ import {followups} from './followups.mjs';
 const previewType=id=>followups.some(([name])=>name===id)?'svg':'png';
 const experiments=[
   ['bloom','Bloom','Cut a petal away and watch a flower rebuild from the surviving cells.'],
-  ['afterimage','Afterimage','Erase the same image twice. Only one grid gets to see the original again.'],
+  ['afterimage','Afterimage','Erase two copies of a picture at once. Can the one that loses its input still recover?'],
   ['pulse','Pulse Garden','Draw walls, send a wave through a gate and find the smallest opening that lets it pass.']
 ];
 export function patternHeader(current=''){
@@ -26,28 +26,30 @@ export function gallery(icon){
 }
 const notes={
   bloom:`<h3>What survives a cut?</h3>
-    <p>One cell carries a starting signal. Each new cell shifts the signal it receives by a small angle in the direction of travel. These shifts give the growing tissue a sense of position. A trained network uses this signal, the cell’s colour and the average colour of its four neighbours to predict the next colour and opacity.</p>
-    <p>The position rule is hand-written. Even a dark corner can hold a signal that helps rebuild a petal. Switch to <strong>Signal</strong> to see where it has reached, then erase the entire board. With no surviving signal the grid stays dark until you reseed it.</p>
+    <p>Choose <strong>Reset</strong> to start with a flower that has grown for 90 steps. Try <strong>Keep corners</strong>. The flower disappears, but four dark cells still carry clues about their position. Watch those clues spread in <strong>Signal</strong>, then switch back to <strong>Live</strong>. Try <strong>Erase all</strong> to see what happens when those last four clues disappear too.</p>
+    <p>One seed starts the signal. Each new cell shifts the signal slightly according to the direction it travelled. This hand-written rule gives cells a sense of position. A trained network uses the signal, the cell’s colour and opacity, and averages from its four neighbours to predict the next colour and opacity. At each step, about half the cells get a chance to update.</p>
     <h3>Measuring repair</h3>
     <p>We trained on one flower. The target stays outside the update rule. At each location we take the smaller of predicted and target opacity, sum over the board and divide by the sum of the larger values. This measures shape and opacity. Colour error is reported separately in the data.</p>
     <p>We grew a flower for 90 steps with each of five update schedules. A centre cut of radius 15 reduced mean overlap to 64.75%. It passed 95% after 16–17 steps. Leaving only four dark corners reduced visible overlap to zero, yet those four surviving signals restored 95% overlap in 68–71 steps. Erasing all cells left the grid empty for the full 90-step follow-up.</p>`,
   afterimage:`<h3>Can a picture remember itself?</h3>
-    <p>An early camera experiment kept showing the model its last frame after capture stopped. That makes persistence hard to interpret. Here two grids start with the same picture and receive identical damage. The left grid loses its input. On the right, replay writes one eighth of the stored picture back each step.</p>
-    <p>Each cell stores a sign for foreground or background and four hidden copies of adjacent signs. A small network learns an explicit priority rule. Keep a known sign, otherwise consult copies returned by neighbours, then try a local majority. A tie leaves the cell unknown. Colour is added for display.</p>
+    <p>Try <strong>Clear picture</strong> with hidden copies on, then press <strong>Step</strong> if paused. The left picture can return in one step. Turn off hidden copies to reset both grids and try the same cut again. What changed on the left?</p>
+    <p>Each cell knows whether it is part of the drawing, part of the background or still undecided. Its four neighbours can each keep a copy of that answer. A small trained network keeps known answers, then uses returning copies to fill gaps. If those give no answer, it tries a local majority. A tie leaves the cell undecided.</p>
+    <p>An early camera experiment kept showing the model its last frame after capture stopped. Here only the right grid gets that help. Every step, replay writes the original values back into a different eighth of the grid. After eight steps it has covered every cell, even after a complete wipe.</p>
     <h3>Where the copies help</h3>
-    <p>We measured foreground intersection divided by union after eight steps. Scattering damage across 35% of cells leaves many copies nearby. A hole of radius 14 removes whole clusters of copies. Try both on the fine lines of the lace pattern.</p>
+    <p>The score counts cells in both drawings divided by cells in either drawing. Missing lines and extra marks both lower it. Each trial starts fresh and runs for eight steps. Compare <strong>Scatter 35%</strong> and <strong>Cut a hole</strong> on Lace, pressing Reset between trials. A hole wipes out whole clusters of nearby copies.</p>
     <div class="scrolltable" role="region" tabindex="0" aria-label="Mean foreground overlap">
     <table><thead><tr><th>Damage</th><th>Hold</th><th>No copies</th><th>Copies</th><th>Replay</th></tr></thead>
     <tbody><tr><th>Scattered</th><td>64.72%</td><td>88.13%</td><td>99.86%</td><td>100%</td></tr>
     <tr><th>One hole</th><td>69.71%</td><td>80.07%</td><td>82.91%</td><td>100%</td></tr>
     <tr><th>Visible layer</th><td>0%</td><td>0%</td><td>100%</td><td>100%</td></tr>
     <tr><th>All state</th><td>0%</td><td>0%</td><td>0%</td><td>100%</td></tr></tbody></table></div>
-    <p>Hold leaves the damaged frame untouched. The two middle columns cut the input. We used three drawings and ten random masks per drawing for scattered damage. The other cuts are fixed. Replay is exact by design. The network reproduces its teacher on all 243 possible input triples, so this test measures the value of redundancy. It gives no evidence of an advantage over the hand-written rule.</p>`,
+    <p>Hold leaves the damaged frame untouched. The two middle columns show the left grid with copies off or on. Replay shows the right grid. We averaged three drawings, with ten random masks per drawing for scattered damage. The other cuts are fixed. The network matches the hand-written rule on all 243 possible inputs, so the gains here show the value of keeping spare copies.</p>`,
   pulse:`<h3>How wide must the gate be?</h3>
-    <p>A resting cell fires when at least two of its eight neighbours are firing. It stays bright for two steps, then spends fourteen steps recovering before it can respond again. An open wave tip can curl back into cells that have just recovered. No weights are trained here.</p>
+    <p>Choose <strong>Try 1 cell</strong>, then <strong>Try 2 cells</strong>. Each run sends the same single wave and pauses at step 32. Look just to the right of the first wall. Can you see a mint wave on the other side?</p>
+    <p>A resting cell fires when at least two of its eight neighbours are firing. It stays bright for two steps, then spends fourteen steps recovering before it can respond again. A wave tip can curl back into cells that have just recovered. These rules are hand-written.</p>
     <p>In <strong>Gates</strong>, a single pulse enters a one-cell opening at step 25 and stalls. A two-cell opening provides enough neighbouring activity to carry it through the three-cell wall. It emerges on step 28 and reaches the right edge on step 132. We tested the closed wall and widths one through nine. Every wider opening gave the same arrival time for this approach angle and starting pulse.</p>
     <h3>Which waves need a source?</h3>
-    <p>Turn off pacing and reset. In Gates, the last cells finish recovering on step 169 with the original nine-cell opening. In Spirals, the entire board at step 37 matches step 20. That exact repeat makes the next 17 steps predictable indefinitely while the rule and surroundings stay fixed.</p>
+    <p>Untick <strong>Send a new pulse every 34 steps</strong> and press Reset. In Gates, the last cells finish recovering on step 169 with the original nine-cell opening. In Spirals, the entire board at step 37 matches step 20. The same 17 steps will repeat indefinitely if the board stays undisturbed.</p>
     <p>Download the portable version and open it in the <a href="https://softn.com/web/">SoftN player</a>. It uses the same cell rule and starting patterns, with drawing tools and pacing. Both versions let you adjust the first opening and check when the wave reaches the other side.</p>`
 };
 const readings={
@@ -71,10 +73,10 @@ export function lab(icon){
   const check=(id,label)=>`<label class="switch"><input type="checkbox" id="${id}" checked>${label}</label>`;
   const tools=(id,choices)=>`<div class="choice" role="group" aria-label="${id}">${choices.map(([key,title],i)=>`<button type="button" data-choice="${key}" aria-pressed="${i===0}">${title}</button>`).join('')}</div>`;
   const instructions={
-    bloom:`<span class="mono">Repair · 65 × 65 cells</span><h2>Bloom</h2><p>Can a flower grow back from a few clues? Try a cut and watch how long the shape takes to match 95% of the original.</p>
+    bloom:`<span class="mono">Repair · 65 × 65 cells</span><h2>Bloom</h2><p>How fast can the flower grow back? The guided cut pauses when the shape reaches 95% overlap with the original.</p>
       <div class="guided">${button('try-bloom','Cut the centre and watch it heal')}</div>
       ${tools('Display',[['live','Live'],['signal','Signal'],['target','Target']])}
-      <label class="selector" for="radius">Eraser radius <output id="radius-value">9 cells</output></label>
+      <label class="selector" for="radius">Brush radius <output id="radius-value">9 cells</output></label>
       <input id="radius" aria-label="Cut radius in cells" type="range" min="2" max="24" value="9">
       <div class="choices">${button('corners','Keep corners')}${button('centre','Cut centre')}${button('empty','Erase all')}${button('grow','Grow from seed')}</div>`,
     afterimage:`<span class="mono">Picture memory · Two grids</span><h2>Afterimage</h2><p>The left grid must remember the picture on its own. The right gets the original back in eight pieces. What survives a wipe?</p>
@@ -82,7 +84,7 @@ export function lab(icon){
       ${select('motif','Picture',[['moth','Moon moth'],['orbit','Orbit'],['lace','Lace']])}
       ${check('copies','Keep hidden copies next door')}
       <div class="choices">${button('scatter','Scatter 35%')}${button('hole','Cut a hole')}${button('surface','Clear picture')}${button('wipe','Clear all')}</div>`,
-    pulse:`<span class="mono">Travelling waves · 128 × 80</span><h2>Pulse Garden</h2><p>A cell needs two active neighbours to fire. Try each opening. Can one extra space let a wave through the wall?</p>
+    pulse:`<span class="mono">Travelling waves · 128 × 80</span><h2>Pulse Garden</h2><p>A resting cell needs two firing neighbours to join a wave. Can one extra space let the wave through the first wall?</p>
       <div class="guided">${button('try-narrow','Try 1 cell')}${button('try-wide','Try 2 cells')}</div>
       ${select('preset','Starting pattern',[['spirals','Spirals'],['gates','Gates'],['blank','Blank']])}
       <div id="gap-box" hidden><label class="selector" for="gap">First opening <output id="gap-value">9 cells</output></label><input type="range" min="0" max="9" id="gap" value="9"></div>
@@ -113,7 +115,7 @@ export function lab(icon){
       <div class="instruments">${experiments.map(([key])=>`<div data-controls="${key}" hidden>${instructions[key]}</div>`).join('')}</div>
       <p id="message" role="status"></p>
     </div>
-    <div class="lab-credit"><span>Arrow keys move the brush. Space applies it.</span><a href="https://www.zipp.org/">Powered by ZIPP <span id="processor"></span> ${icon('external',14)}</a></div>
+    <div class="lab-credit"><span>Arrow keys move the brush. Hold Shift for bigger steps. Space applies it.</span><a href="https://www.zipp.org/">Powered by ZIPP <span id="processor"></span> ${icon('external',14)}</a></div>
     ${experiments.map(([key,title])=>`<section class="observations" data-notes="${key}" aria-label="${title} research">
       <div class="experiment-text">${notes[key]}<a class="more" href="@/data/${key}.csv" download>Download measurements · CSV ${icon('download',16)}</a><a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">Explore the source ${icon('external',16)}</a></div>
       <div class="sources"><div class="eyebrow">Related research</div>${readings[key].map(([url,t,d])=>`<a href="${url}"><strong>${t} ${icon('external',15)}</strong><p>${d}</p>${url.includes('/abs/26')?'<small>2026 preprint</small>':''}</a>`).join('')}</div>

@@ -92,7 +92,7 @@
 .trial-select select{max-width:64%;min-width:min(51%,155px);text-overflow:ellipsis}
 .trial .hud{white-space:normal;line-height:1.35}
 .trial .hud span:last-child{text-align:right}
-.trial .key{white-space:normal;padding-block:5px}
+.trial .key{white-space:pre-wrap;padding-block:5px}
 .trial .finding{background:#f5f8ff;color:#233857;border:1px solid #dce0e7;border-radius:0 0 18px 18px}
 .trial .finding::before{content:'What happened?  ';color:#153fac;font-weight:600}
 .trial .results small{margin-top:3px}
@@ -112,4 +112,23 @@
   .trial .results strong{font-size:12px}
   .trial .results small,.trial .results span{font-size:11px}
   .trial-swap .results strong{font-size:11px}
+}
+
+.stamp-editor{display:flex;align-items:stretch;gap:12px;justify-content:center}
+.stamp-pixels{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;width:min(70%,194px);aspect-ratio:1;align-self:center}
+.stamp-pixels button{border:1px solid #cdd8eb;border-radius:4px;background:#eef3fc;touch-action:manipulation;min-width:0}
+.stamp-pixels button[aria-pressed=true]{background:#1557ec;border-color:#1042ca}
+.stamp-pixels button:hover{box-shadow:inset 0 0 0 2px #78a6ff}
+.stamp-editor .pick{flex-direction:column;flex:1;margin-top:0;max-width:120px}
+.stamp-editor .pick button{min-height:33px}
+.stamp-editor .pick button:hover{background:white}
+.trial-copy .config{padding-block:20px}
+.trial-copy .pick button{min-width:0}
+.trial-copy .readings canvas{max-width:950px}
+.trial select:disabled{opacity:.65}
+@media(max-width:370px){
+  .stamp-editor{gap:6px}
+  .stamp-editor .pick{gap:2px}
+  .stamp-editor .pick button{min-height:32px;font-size:12px}
+  .stamp-pixels{gap:1px}
 }
