@@ -5,7 +5,7 @@ for(const root of document.querySelectorAll('[data-catalogue]')){
   const prev=find('[data-prev]'),next=find('[data-next]');
   const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   const cards=[...root.querySelectorAll('.pattern-card')].map(link=>({
-    link,words:normalize([...link.querySelectorAll('.cardtext>*')].map(e=>e.textContent).join(' ')+' '+link.dataset.id)
+    link,words:normalize([...link.querySelectorAll('.cardtext>*')].map(e=>e.textContent).join(' ')+' '+link.dataset.id+' '+(link.dataset.keywords||''))
   }));
   const perPage=6;
   let page=1;

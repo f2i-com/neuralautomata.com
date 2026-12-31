@@ -115,6 +115,8 @@ def check(browser, width):
         find('change the wording', ['Recall 4'])
         find('Recall-conversation', ['Recall Conversation'])
         find('sleep repair transformer', ['Recall Conversation'])
+        find('train language model', ['Recall Conversation'])
+        find('concepts write GRU', ['Recall Conversation'])
         click(clear)
         category.select_option(label='Recall labs')
         expect(cards.locator('h3')).to_have_text(labs)

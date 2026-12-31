@@ -40,7 +40,8 @@ export function catalogue(icon,items,app=false){
     <p class="catalogue-count" role="status"></p>
     <div class="cards">${items.map(([id,title,description,href])=>{
       if(!categories.has(id))throw Error('Missing category for '+id);
-      return `<a class="pattern-card" data-category="${slug(categories.get(id))}" data-id="${id}" href="${app?'#'+id:href}">
+      const aliases=id===conversation[0]?' data-keywords="sleep repair transformer custom fields guided chat relationship hypothesis concepts GRU write training text"':'';
+      return `<a class="pattern-card"${aliases} data-category="${slug(categories.get(id))}" data-id="${id}" href="${app?'#'+id:href}">
         ${image(id)}
         <div class="cardtext"><span>${categories.get(id)}</span><h3>${title} ${icon('right',18)}</h3><p>${description}</p></div></a>`;
     }).join('')}</div>
