@@ -1,0 +1,1104 @@
+{
+  "signature": "1e51d61a0ff46bbe98bcb1868596e4be66febb3c4fd0eb1babc6b0980d6423df",
+  "trainSize": 47439,
+  "validationSize": 768,
+  "counts": {
+    "all": {
+      "total": 100,
+      "priorExact": 38,
+      "currentExact": 97
+    },
+    "training": {
+      "total": 59,
+      "priorExact": 31,
+      "currentExact": 59
+    },
+    "validation": {
+      "total": 2,
+      "priorExact": 2,
+      "currentExact": 2
+    },
+    "previousStudy": {
+      "total": 1,
+      "priorExact": 1,
+      "currentExact": 1
+    },
+    "outsideTraining": {
+      "total": 41,
+      "priorExact": 7,
+      "currentExact": 38
+    },
+    "outsideAll": {
+      "total": 39,
+      "priorExact": 5,
+      "currentExact": 36
+    },
+    "outsideShared": {
+      "total": 21,
+      "priorExact": 5,
+      "currentExact": 18
+    },
+    "outsideLong": {
+      "total": 18,
+      "priorExact": 0,
+      "currentExact": 18
+    },
+    "outsideBothModels": {
+      "total": 37,
+      "priorExact": 3,
+      "currentExact": 34
+    },
+    "outsideBothShared": {
+      "total": 19,
+      "priorExact": 3,
+      "currentExact": 16
+    },
+    "outsideBothLong": {
+      "total": 18,
+      "priorExact": 0,
+      "currentExact": 18
+    }
+  },
+  "priorModelPrompts": [
+    "can you tell me the name of $ 's mentor",
+    "what does $ 's friend 's friend 's mentor like",
+    "what does $ 's friend 's mentor 's friend like",
+    "what does $ 's friend 's mentor do",
+    "what does $ 's friend 's mentor prefer",
+    "what does $ 's friend like",
+    "what does $ 's mentor 's friend do",
+    "what does $ 's mentor 's friend prefer",
+    "what does $ 's mentor like",
+    "what does $ do for work",
+    "what does $ like",
+    "what is $ 's friend 's job",
+    "what is $ 's job",
+    "what is $ 's mentor 's friend 's mentor 's job",
+    "what is $ 's mentor 's job",
+    "what is $ 's mentor 's mentor 's friend 's job",
+    "what is $ 's mentor called",
+    "what is the name of $ 's friend",
+    "where does $ 's friend 's mentor 's friend live",
+    "where does $ 's friend live",
+    "where does $ 's mentor 's friend 's friend live",
+    "where does $ 's mentor live",
+    "where does $ live",
+    "who is $ 's friend",
+    "who is $ 's friend 's friend",
+    "who is $ 's friend 's friend 's mentor 's friend",
+    "who is $ 's friend 's mentor",
+    "who is $ 's friend 's mentor 's friend",
+    "who is $ 's friend 's mentor 's mentor",
+    "who is $ 's friend 's mentor 's mentor 's mentor",
+    "who is $ 's mentor",
+    "who is $ 's mentor 's friend",
+    "who is $ 's mentor 's friend 's friend",
+    "who is $ 's mentor 's friend 's friend 's friend",
+    "who is $ 's mentor 's friend 's mentor",
+    "who is $ 's mentor 's friend 's mentor 's mentor",
+    "who is $ 's mentor 's mentor",
+    "who is a friend of $"
+  ],
+  "rows": [
+    {
+      "question": "Where does Nola live?",
+      "prompt": "where does $ live",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Do you know what city Dara lives in?",
+      "prompt": "do you know what city $ lives in",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Can you remind me where Jules is based?",
+      "prompt": "can you remind me where $ is based",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Which city is home to Suri?",
+      "prompt": "which city is home to $",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What's Emil's job?",
+      "prompt": "what is $ 's job",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What does Farah do for work?",
+      "prompt": "what does $ do for work",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Could you tell me what Quinn does for a living?",
+      "prompt": "could you tell me what $ does for a living",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What is Bryn's line of work?",
+      "prompt": "what is $ 's line of work",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": false,
+      "passNow": false
+    },
+    {
+      "question": "What does Nola like?",
+      "prompt": "what does $ like",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What does Dara enjoy the most?",
+      "prompt": "what does $ enjoy the most",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Tell me what Jules likes best.",
+      "prompt": "tell me what $ likes best",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Do you remember what Suri prefers?",
+      "prompt": "do you remember what $ prefers",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": false,
+      "passNow": false
+    },
+    {
+      "question": "Who is Emil's friend?",
+      "prompt": "who is $ 's friend",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Can you name Farah's friend?",
+      "prompt": "can you name $ 's friend",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What is the name of Quinn's friend?",
+      "prompt": "what is the name of $ 's friend",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Who's a friend of Bryn?",
+      "prompt": "who is a friend of $",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Who's Nola's mentor?",
+      "prompt": "who is $ 's mentor",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What is Dara's mentor called?",
+      "prompt": "what is $ 's mentor called",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Can you tell me the name of Jules's mentor?",
+      "prompt": "can you tell me the name of $ 's mentor",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Who is the person who mentors Suri?",
+      "prompt": "who is the person who mentors $",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 1,
+      "baselinePass": false,
+      "passNow": false
+    },
+    {
+      "question": "Where does Farah's friend live?",
+      "prompt": "where does $ 's friend live",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Where does Farah's mentor live?",
+      "prompt": "where does $ 's mentor live",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What is Quinn's friend\u2019s job?",
+      "prompt": "what is $ 's friend 's job",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What is Quinn's mentor\u2019s job?",
+      "prompt": "what is $ 's mentor 's job",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What does Bryn's mentor like?",
+      "prompt": "what does $ 's mentor like",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What does Bryn's friend like?",
+      "prompt": "what does $ 's friend like",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Who is Nola's mentor\u2019s friend?",
+      "prompt": "who is $ 's mentor 's friend",
+      "training": false,
+      "validation": true,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Who is Nola's friend\u2019s friend?",
+      "prompt": "who is $ 's friend 's friend",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Who is Dara's friend\u2019s mentor?",
+      "prompt": "who is $ 's friend 's mentor",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Who is Dara's mentor\u2019s mentor?",
+      "prompt": "who is $ 's mentor 's mentor",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Please tell me where the mentor of Jules lives.",
+      "prompt": "please tell me where the mentor of $ lives",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Please tell me where the friend of Jules lives.",
+      "prompt": "please tell me where the friend of $ lives",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What does the mentor of Suri do for a living?",
+      "prompt": "what does the mentor of $ do for a living",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What does the friend of Suri do for a living?",
+      "prompt": "what does the friend of $ do for a living",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What does the friend of Emil like best?",
+      "prompt": "what does the friend of $ like best",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What does the mentor of Emil like best?",
+      "prompt": "what does the mentor of $ like best",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Can you tell me who the friend of the friend of Farah is?",
+      "prompt": "can you tell me who the friend of the friend of $ is",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Can you tell me who the friend of the mentor of Farah is?",
+      "prompt": "can you tell me who the friend of the mentor of $ is",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What is the name of the mentor of Quinn's mentor?",
+      "prompt": "what is the name of the mentor of $ 's mentor",
+      "training": true,
+      "validation": false,
+      "previousStudy": true,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What is the name of the mentor of Quinn's friend?",
+      "prompt": "what is the name of the mentor of $ 's friend",
+      "training": false,
+      "validation": true,
+      "previousStudy": false,
+      "depth": 2,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Which city does Bryn's friend's mentor live in?",
+      "prompt": "which city does $ 's friend 's mentor live in",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Which city does Bryn's mentor's friend live in?",
+      "prompt": "which city does $ 's mentor 's friend live in",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What does Nola's mentor's friend do?",
+      "prompt": "what does $ 's mentor 's friend do",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What does Nola's friend's mentor do?",
+      "prompt": "what does $ 's friend 's mentor do",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What does Dara's friend's mentor prefer?",
+      "prompt": "what does $ 's friend 's mentor prefer",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "What does Dara's mentor's friend prefer?",
+      "prompt": "what does $ 's mentor 's friend prefer",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Who is Jules's mentor's friend\u2019s friend?",
+      "prompt": "who is $ 's mentor 's friend 's friend",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Who is Jules's friend's mentor\u2019s friend?",
+      "prompt": "who is $ 's friend 's mentor 's friend",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Who is Emil's friend's mentor\u2019s mentor?",
+      "prompt": "who is $ 's friend 's mentor 's mentor",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Who is Emil's mentor's friend\u2019s mentor?",
+      "prompt": "who is $ 's mentor 's friend 's mentor",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": true,
+      "passNow": true
+    },
+    {
+      "question": "Can you tell me where the friend of Emil's mentor lives?",
+      "prompt": "can you tell me where the friend of $ 's mentor lives",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Can you tell me where the mentor of Emil's friend lives?",
+      "prompt": "can you tell me where the mentor of $ 's friend lives",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What job does the mentor of the friend of Farah have?",
+      "prompt": "what job does the mentor of the friend of $ have",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What job does the friend of the mentor of Farah have?",
+      "prompt": "what job does the friend of the mentor of $ have",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Can you tell me what the friend of the mentor of Quinn likes?",
+      "prompt": "can you tell me what the friend of the mentor of $ likes",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Can you tell me what the mentor of the friend of Quinn likes?",
+      "prompt": "can you tell me what the mentor of the friend of $ likes",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is the friend of the mentor of Dara's friend?",
+      "prompt": "who is the friend of the mentor of $ 's friend",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is the friend of the friend of Dara's mentor?",
+      "prompt": "who is the friend of the friend of $ 's mentor",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What is the name of the mentor of the friend of the mentor of Nola?",
+      "prompt": "what is the name of the mentor of the friend of the mentor of $",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What is the name of the mentor of the mentor of the friend of Nola?",
+      "prompt": "what is the name of the mentor of the mentor of the friend of $",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 3,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Where does Dara's friend's mentor's friend live?",
+      "prompt": "where does $ 's friend 's mentor 's friend live",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Where does Dara's mentor's friend's friend live?",
+      "prompt": "where does $ 's mentor 's friend 's friend live",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What is Emil's mentor's mentor's friend\u2019s job?",
+      "prompt": "what is $ 's mentor 's mentor 's friend 's job",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What is Emil's mentor's friend's mentor\u2019s job?",
+      "prompt": "what is $ 's mentor 's friend 's mentor 's job",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What does Emil's friend's friend's mentor like?",
+      "prompt": "what does $ 's friend 's friend 's mentor like",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What does Emil's friend's mentor's friend like?",
+      "prompt": "what does $ 's friend 's mentor 's friend like",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is Farah's mentor's friend's friend\u2019s friend?",
+      "prompt": "who is $ 's mentor 's friend 's friend 's friend",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is Farah's friend's friend's mentor\u2019s friend?",
+      "prompt": "who is $ 's friend 's friend 's mentor 's friend",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is Quinn's friend's mentor's mentor\u2019s mentor?",
+      "prompt": "who is $ 's friend 's mentor 's mentor 's mentor",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is Quinn's mentor's friend's mentor\u2019s mentor?",
+      "prompt": "who is $ 's mentor 's friend 's mentor 's mentor",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What city is the friend of Bryn's mentor's mentor based in?",
+      "prompt": "what city is the friend of $ 's mentor 's mentor based in",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What city is the mentor of Bryn's friend's mentor based in?",
+      "prompt": "what city is the mentor of $ 's friend 's mentor based in",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Can you tell me what the mentor of Bryn's friend's friend does for work?",
+      "prompt": "can you tell me what the mentor of $ 's friend 's friend does for work",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Can you tell me what the friend of Bryn's mentor's friend does for work?",
+      "prompt": "can you tell me what the friend of $ 's mentor 's friend does for work",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What does the mentor of the friend of the mentor of Nola enjoy?",
+      "prompt": "what does the mentor of the friend of the mentor of $ enjoy",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What does the mentor of the mentor of the friend of Nola enjoy?",
+      "prompt": "what does the mentor of the mentor of the friend of $ enjoy",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Can you name the friend of the mentor of Suri's friend's mentor?",
+      "prompt": "can you name the friend of the mentor of $ 's friend 's mentor",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Can you name the friend of the friend of Suri's mentor's mentor?",
+      "prompt": "can you name the friend of the friend of $ 's mentor 's mentor",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is the mentor of the friend of the mentor of the friend of Farah?",
+      "prompt": "who is the mentor of the friend of the mentor of the friend of $",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is the mentor of the mentor of the friend of the friend of Farah?",
+      "prompt": "who is the mentor of the mentor of the friend of the friend of $",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 4,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Where does Farah's friend's friend's mentor's mentor live?",
+      "prompt": "where does $ 's friend 's friend 's mentor 's mentor live",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Where does Farah's friend's mentor's friend's mentor live?",
+      "prompt": "where does $ 's friend 's mentor 's friend 's mentor live",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What does Farah's friend's mentor's friend's mentor do for work?",
+      "prompt": "what does $ 's friend 's mentor 's friend 's mentor do for work",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What does Farah's mentor's friend's friend's mentor do for work?",
+      "prompt": "what does $ 's mentor 's friend 's friend 's mentor do for work",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What does Farah's mentor's friend's mentor's mentor like?",
+      "prompt": "what does $ 's mentor 's friend 's mentor 's mentor like",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What does Farah's mentor's mentor's friend's mentor like?",
+      "prompt": "what does $ 's mentor 's mentor 's friend 's mentor like",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is Quinn's mentor's friend's friend's mentor\u2019s friend?",
+      "prompt": "who is $ 's mentor 's friend 's friend 's mentor 's friend",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is Quinn's friend's mentor's friend's mentor\u2019s friend?",
+      "prompt": "who is $ 's friend 's mentor 's friend 's mentor 's friend",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is Bryn's friend's mentor's mentor's friend\u2019s mentor?",
+      "prompt": "who is $ 's friend 's mentor 's mentor 's friend 's mentor",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is Bryn's friend's mentor's friend's mentor\u2019s mentor?",
+      "prompt": "who is $ 's friend 's mentor 's friend 's mentor 's mentor",
+      "training": true,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Do you know where the friend of Nola's mentor's friend's mentor lives?",
+      "prompt": "do you know where the friend of $ 's mentor 's friend 's mentor lives",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Do you know where the friend of Nola's friend's mentor's mentor lives?",
+      "prompt": "do you know where the friend of $ 's friend 's mentor 's mentor lives",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What is the job of the friend of the mentor of the friend of the friend of Dara?",
+      "prompt": "what is the job of the friend of the mentor of the friend of the friend of $",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What is the job of the friend of the friend of the mentor of the friend of Dara?",
+      "prompt": "what is the job of the friend of the friend of the mentor of the friend of $",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What does the friend of Emil's mentor's mentor's friend prefer?",
+      "prompt": "what does the friend of $ 's mentor 's mentor 's friend prefer",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "What does the friend of Emil's mentor's friend's mentor prefer?",
+      "prompt": "what does the friend of $ 's mentor 's friend 's mentor prefer",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is the friend of the mentor of the friend of the friend of the mentor of Suri?",
+      "prompt": "who is the friend of the mentor of the friend of the friend of the mentor of $",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Who is the friend of the friend of the friend of the mentor of the mentor of Suri?",
+      "prompt": "who is the friend of the friend of the friend of the mentor of the mentor of $",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Tell me the name of the mentor of the friend of Emil's friend's mentor's mentor.",
+      "prompt": "tell me the name of the mentor of the friend of $ 's friend 's mentor 's mentor",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    },
+    {
+      "question": "Tell me the name of the mentor of the friend of Emil's mentor's friend's mentor.",
+      "prompt": "tell me the name of the mentor of the friend of $ 's mentor 's friend 's mentor",
+      "training": false,
+      "validation": false,
+      "previousStudy": false,
+      "depth": 5,
+      "baselinePass": false,
+      "passNow": true
+    }
+  ]
+}

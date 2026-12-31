@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recall · Conversation</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="trial.css">
+</head>
+<body>
+<main id="app" aria-busy="true">
+  <header class="head">
+    <div class="brand"><img src="icon.svg" width="30" height="30" alt=""><h1>Recall <span>/ Conversation</span></h1></div>
+    <div class="save" id="classic-status" hidden><i id="dot"></i><span id="saved">Loading locally</span></div>
+    <div id="lab-save" class="save">Loading locally</div>
+  </header>
+  <div class="switcher">
+    <div class="mode" aria-label="Memory mode">
+      <button type="button" id="lab-open" aria-pressed="true">Open memory</button>
+      <button type="button" id="classic-open" aria-pressed="false">Guided conversation</button>
+    </div>
+    <span id="mode-hint">Each mode keeps its own facts on this device.</span>
+  </div>
+  <section id="open-lab" aria-label="Open memory">
+    <div class="layout">
+      <div class="primary">
+        <section class="board" id="open-board" aria-label="Active memory">
+          <div class="lab-top"><span class="eyebrow" id="lab-tag">Associative recall</span><span id="lab-state"></span></div>
+          <h2 id="lab-question">Placing facts…</h2>
+          <div aria-live="polite"><strong id="lab-answer">…</strong><p id="lab-note"></p></div>
+          <div id="lab-path" hidden><div class="path-title"><span class="eyebrow">Memory path</span><span id="lab-count"></span></div>
+          <div class="step" id="hop0" hidden><span class="num">01</span><b id="origin0"></b><span class="field" id="relation0"></span><span class="arrow" aria-hidden="true">→</span><strong id="target0"></strong></div>
+          <div class="step" id="hop1" hidden><span class="num">02</span><b id="origin1"></b><span class="field" id="relation1"></span><span class="arrow" aria-hidden="true">→</span><strong id="target1"></strong></div>
+          <div class="step" id="hop2" hidden><span class="num">03</span><b id="origin2"></b><span class="field" id="relation2"></span><span class="arrow" aria-hidden="true">→</span><strong id="target2"></strong></div>
+          <div class="step" id="hop3" hidden><span class="num">04</span><b id="origin3"></b><span class="field" id="relation3"></span><span class="arrow" aria-hidden="true">→</span><strong id="target3"></strong></div>
+          <div class="step" id="hop4" hidden><span class="num">05</span><b id="origin4"></b><span class="field" id="relation4"></span><span class="arrow" aria-hidden="true">→</span><strong id="target4"></strong></div>
+          </div>
+          <div class="alt" id="lab-choices" hidden><button id="match-a"></button><button id="match-b"></button></div>
+        </section>
+        <section class="compose">
+          <label for="lab-input">Ask a question or add a field</label>
+          <div class="input"><textarea id="lab-input" rows="2" maxlength="260" aria-describedby="lab-guide" placeholder="Mira’s constellation is Lyra."></textarea><button id="lab-send" class="send">Send ↑</button></div>
+          <p class="small" id="lab-guide">Make up a field using “Name’s field is value”. Start a correction with “Actually”.</p>
+          <p class="inline-result" id="lab-reply" hidden></p>
+          <div id="open-samples" class="samples">
+            <button id="example-field"><span>Teach</span><b id="field-label">Mira’s constellation is Lyra.</b></button>
+            <button id="example-assoc"><span>Connect</span><b>What does Mira’s tutor play?</b></button>
+            <button id="example-chain"><span>Follow</span><b>What is Mira’s friend’s mentor’s occupation?</b></button>
+            <button id="example-both"><span>Clarify</span><b id="both-label">Add a sport for Leo and ask what he plays</b></button>
+          </div>
+        </section>
+      </div>
+      <aside class="lab-side">
+        <section class="memory" id="map-panel">
+          <div class="subhead"><h2>Cell map</h2><span class="eyebrow" id="map-stat">16 × 16</span></div>
+          <div class="map-row">
+            <canvas id="cell-map" width="320" height="320" role="img" aria-label="Live map of 256 cells. Coloured squares hold facts."></canvas>
+            <div class="metrics"><div><b id="open-total">0</b> facts</div><div><b id="open-copies">0</b> copies</div><div><b id="open-queue">0</b> pending writes</div></div>
+          </div>
+          <p class="small" id="map-guide">Each colour marks a fact. Outlines show the cells behind your answer.</p>
+          <div class="mode-actions"><button id="lab-sleep">Sleep now</button><button id="lab-auto" aria-pressed="false">Idle sleep off</button></div>
+          <p id="sleep-info" role="status">Sleep replays recent writes and spreads surviving facts to nearby cells.</p>
+          <div class="stress">
+            <div class="subhead"><h3>Test cell loss</h3><button id="lab-test">Compare</button></div>
+            <div id="intensities" aria-label="Cell loss"><button id="lose25" aria-pressed="false">25%</button><button id="lose40" aria-pressed="false">40%</button><button id="lose60" aria-pressed="true">60%</button><button id="lose80" aria-pressed="false">80%</button><button id="lose100" aria-pressed="false">100%</button></div>
+            <p id="test-hint">Apply identical damage to two temporary copies, one with an extra sleep. Your saved facts stay safe.</p>
+            <div id="loss-report" aria-live="polite" hidden>
+              <div class="survival"><div>Current<b id="wake-score"></b></div><div>After sleep<b id="sleep-score"></b></div></div>
+              <p id="loss-explain"></p>
+              <button id="lab-repair">Repair surviving copies</button>
+              <button id="lab-return">Back to my map</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <section class="memory open-list">
+      <div class="subhead"><h2>Stored facts</h2><span class="small">Select a fact to see where it lives.</span></div>
+      <div id="lab-rows"><button id="fact0" hidden><i id="swatch0"></i><span id="key0"></span><b id="val0"></b></button>
+      <button id="fact1" hidden><i id="swatch1"></i><span id="key1"></span><b id="val1"></b></button>
+      <button id="fact2" hidden><i id="swatch2"></i><span id="key2"></span><b id="val2"></b></button>
+      <button id="fact3" hidden><i id="swatch3"></i><span id="key3"></span><b id="val3"></b></button>
+      <button id="fact4" hidden><i id="swatch4"></i><span id="key4"></span><b id="val4"></b></button>
+      <button id="fact5" hidden><i id="swatch5"></i><span id="key5"></span><b id="val5"></b></button>
+      <button id="fact6" hidden><i id="swatch6"></i><span id="key6"></span><b id="val6"></b></button>
+      <button id="fact7" hidden><i id="swatch7"></i><span id="key7"></span><b id="val7"></b></button></div>
+      <div class="pages" id="open-pages"><button id="older">← Previous</button><span id="open-page"></span><button id="newer">Next →</button></div>
+      <div class="actions"><button id="lab-example">Restore example</button><button id="lab-clear">Clear open memory</button></div>
+      <div class="confirm" id="open-confirm" hidden><p id="open-warning"></p><button id="open-yes">Continue</button><button id="open-no">Cancel</button></div>
+    </section>
+    <p class="open-foot">Open memory learns where to place your facts. It uses a small trained vocabulary to connect related fields. You can always ask for a field by its exact name. Check the steps for mistakes. Use fictional details.</p>
+  </section>
+  <div id="classic-lab" hidden>
+  <div class="layout">
+    <section class="primary" aria-label="Conversation">
+      <article class="board" id="board" aria-label="Latest turn">
+        <div class="pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="kicker" class="eyebrow">Question</div>
+        <h2 id="question">Opening your memory…</h2>
+        <div aria-live="polite">
+          <strong id="answer">—</strong>
+          <p id="note"></p>
+        </div>
+        <div id="evidence" hidden>
+          <div class="path-title"><span class="eyebrow">Memory path</span><span id="count"></span></div>
+          <div class="step" id="step-0" hidden>
+            <span class="num">01</span><b id="who-0"></b><span class="field" id="field-0"></span><span class="arrow" aria-hidden="true">→</span><strong id="value-0"></strong>
+          </div>
+          <div class="step" id="step-1" hidden>
+            <span class="num">02</span><b id="who-1"></b><span class="field" id="field-1"></span><span class="arrow" aria-hidden="true">→</span><strong id="value-1"></strong>
+          </div>
+          <div class="step" id="step-2" hidden>
+            <span class="num">03</span><b id="who-2"></b><span class="field" id="field-2"></span><span class="arrow" aria-hidden="true">→</span><strong id="value-2"></strong>
+          </div>
+          <div class="step" id="step-3" hidden>
+            <span class="num">04</span><b id="who-3"></b><span class="field" id="field-3"></span><span class="arrow" aria-hidden="true">→</span><strong id="value-3"></strong>
+          </div>
+          <div class="step" id="step-4" hidden>
+            <span class="num">05</span><b id="who-4"></b><span class="field" id="field-4"></span><span class="arrow" aria-hidden="true">→</span><strong id="value-4"></strong>
+          </div>
+        </div>
+        <div id="choices" hidden>
+          <button id="choice-a"></button><button id="choice-b"></button><button id="later">Leave open</button>
+        </div>
+      </article>
+      <div class="session" id="session" hidden>
+        <button id="history" aria-controls="transcript" aria-expanded="false"><span id="history-title"></span><span id="history-toggle"></span></button>
+        <div id="transcript" hidden>
+          <div class="turn" id="turn-0" hidden><span id="prompt-0"></span><strong id="reply-0"></strong></div>
+          <div class="turn" id="turn-1" hidden><span id="prompt-1"></span><strong id="reply-1"></strong></div>
+          <div class="turn" id="turn-2" hidden><span id="prompt-2"></span><strong id="reply-2"></strong></div>
+          <div class="turn" id="turn-3" hidden><span id="prompt-3"></span><strong id="reply-3"></strong></div>
+          <div class="turn" id="turn-4" hidden><span id="prompt-4"></span><strong id="reply-4"></strong></div>
+        </div>
+      </div>
+      <section class="compose">
+        <label for="entry">Ask a question or teach a fact</label>
+        <div class="input"><textarea maxlength="480" rows="2" id="entry" aria-describedby="hint" placeholder="Try “Mira lives in Kyoto.”"></textarea><button id="send" class="send">Send <span aria-hidden="true">↑</span></button></div>
+        <p id="hint">Use one sentence. To change a fact, start with “Actually”.</p>
+        <p id="reply-input" class="inline-result" hidden></p>
+        <div id="samples" class="samples">
+          <button id="meet"><span id="meet-label">Meet Leo</span><b id="meet-text"></b></button>
+          <button id="five"><span>5 steps</span><b id="five-text"></b></button>
+          <button id="correct"><span>Correct</span><b id="correct-text"></b></button>
+          <button id="dispute"><span>Disagree</span><b id="dispute-text"></b></button>
+          <button id="two"><span>2 steps</span><b id="two-text"></b></button>
+        </div>
+      </section>
+    </section>
+    <aside>
+      <section class="memory">
+        <div class="subhead"><h2>Stored facts</h2><span id="total">0 facts</span></div>
+        <p id="row-hint">Pick a row to ask about it or a pencil to edit it.</p>
+        <div id="rows">
+          <div id="fact-0" class="fact" hidden>
+            <div class="line">
+              <button id="row-0" class="row"><span id="mark-0" class="mark"></span><span id="person-0"></span><span id="topic-0"></span><strong id="word-0"></strong></button>
+              <button id="edit-0" class="pen" aria-label="Edit fact"><i aria-hidden="true"></i></button>
+            </div>
+            <div id="edit-form-0" class="edit" hidden>
+              <label for="change-0" id="label-0">New value</label>
+              <div><input id="change-0" maxlength="64" type="text"><button id="apply-0">Save</button><button class="close" id="close-0">Cancel</button></div>
+              <p id="error-0" role="status" hidden></p>
+            </div>
+            <p id="reply-row-0" class="inline-result" hidden></p>
+          </div>
+          <div id="fact-1" class="fact" hidden>
+            <div class="line">
+              <button id="row-1" class="row"><span id="mark-1" class="mark"></span><span id="person-1"></span><span id="topic-1"></span><strong id="word-1"></strong></button>
+              <button id="edit-1" class="pen" aria-label="Edit fact"><i aria-hidden="true"></i></button>
+            </div>
+            <div id="edit-form-1" class="edit" hidden>
+              <label for="change-1" id="label-1">New value</label>
+              <div><input id="change-1" maxlength="64" type="text"><button id="apply-1">Save</button><button class="close" id="close-1">Cancel</button></div>
+              <p id="error-1" role="status" hidden></p>
+            </div>
+            <p id="reply-row-1" class="inline-result" hidden></p>
+          </div>
+          <div id="fact-2" class="fact" hidden>
+            <div class="line">
+              <button id="row-2" class="row"><span id="mark-2" class="mark"></span><span id="person-2"></span><span id="topic-2"></span><strong id="word-2"></strong></button>
+              <button id="edit-2" class="pen" aria-label="Edit fact"><i aria-hidden="true"></i></button>
+            </div>
+            <div id="edit-form-2" class="edit" hidden>
+              <label for="change-2" id="label-2">New value</label>
+              <div><input id="change-2" maxlength="64" type="text"><button id="apply-2">Save</button><button class="close" id="close-2">Cancel</button></div>
+              <p id="error-2" role="status" hidden></p>
+            </div>
+            <p id="reply-row-2" class="inline-result" hidden></p>
+          </div>
+          <div id="fact-3" class="fact" hidden>
+            <div class="line">
+              <button id="row-3" class="row"><span id="mark-3" class="mark"></span><span id="person-3"></span><span id="topic-3"></span><strong id="word-3"></strong></button>
+              <button id="edit-3" class="pen" aria-label="Edit fact"><i aria-hidden="true"></i></button>
+            </div>
+            <div id="edit-form-3" class="edit" hidden>
+              <label for="change-3" id="label-3">New value</label>
+              <div><input id="change-3" maxlength="64" type="text"><button id="apply-3">Save</button><button class="close" id="close-3">Cancel</button></div>
+              <p id="error-3" role="status" hidden></p>
+            </div>
+            <p id="reply-row-3" class="inline-result" hidden></p>
+          </div>
+          <div id="fact-4" class="fact" hidden>
+            <div class="line">
+              <button id="row-4" class="row"><span id="mark-4" class="mark"></span><span id="person-4"></span><span id="topic-4"></span><strong id="word-4"></strong></button>
+              <button id="edit-4" class="pen" aria-label="Edit fact"><i aria-hidden="true"></i></button>
+            </div>
+            <div id="edit-form-4" class="edit" hidden>
+              <label for="change-4" id="label-4">New value</label>
+              <div><input id="change-4" maxlength="64" type="text"><button id="apply-4">Save</button><button class="close" id="close-4">Cancel</button></div>
+              <p id="error-4" role="status" hidden></p>
+            </div>
+            <p id="reply-row-4" class="inline-result" hidden></p>
+          </div>
+          <div id="fact-5" class="fact" hidden>
+            <div class="line">
+              <button id="row-5" class="row"><span id="mark-5" class="mark"></span><span id="person-5"></span><span id="topic-5"></span><strong id="word-5"></strong></button>
+              <button id="edit-5" class="pen" aria-label="Edit fact"><i aria-hidden="true"></i></button>
+            </div>
+            <div id="edit-form-5" class="edit" hidden>
+              <label for="change-5" id="label-5">New value</label>
+              <div><input id="change-5" maxlength="64" type="text"><button id="apply-5">Save</button><button class="close" id="close-5">Cancel</button></div>
+              <p id="error-5" role="status" hidden></p>
+            </div>
+            <p id="reply-row-5" class="inline-result" hidden></p>
+          </div>
+          <div id="fact-6" class="fact" hidden>
+            <div class="line">
+              <button id="row-6" class="row"><span id="mark-6" class="mark"></span><span id="person-6"></span><span id="topic-6"></span><strong id="word-6"></strong></button>
+              <button id="edit-6" class="pen" aria-label="Edit fact"><i aria-hidden="true"></i></button>
+            </div>
+            <div id="edit-form-6" class="edit" hidden>
+              <label for="change-6" id="label-6">New value</label>
+              <div><input id="change-6" maxlength="64" type="text"><button id="apply-6">Save</button><button class="close" id="close-6">Cancel</button></div>
+              <p id="error-6" role="status" hidden></p>
+            </div>
+            <p id="reply-row-6" class="inline-result" hidden></p>
+          </div>
+          <div id="fact-7" class="fact" hidden>
+            <div class="line">
+              <button id="row-7" class="row"><span id="mark-7" class="mark"></span><span id="person-7"></span><span id="topic-7"></span><strong id="word-7"></strong></button>
+              <button id="edit-7" class="pen" aria-label="Edit fact"><i aria-hidden="true"></i></button>
+            </div>
+            <div id="edit-form-7" class="edit" hidden>
+              <label for="change-7" id="label-7">New value</label>
+              <div><input id="change-7" maxlength="64" type="text"><button id="apply-7">Save</button><button class="close" id="close-7">Cancel</button></div>
+              <p id="error-7" role="status" hidden></p>
+            </div>
+            <p id="reply-row-7" class="inline-result" hidden></p>
+          </div>
+        </div>
+        <p id="blank" hidden>Try “Mira’s friend is Leo” and then “Leo lives in Perth”.</p>
+        <div class="pages" id="pages" hidden><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+        <div id="sources" hidden><h3>Checked sources</h3><p id="ratings"></p></div>
+        <div class="actions"><button id="example">Restore example</button><button id="clear">Clear memory</button></div>
+        <p id="reply-reset" class="inline-result" hidden></p>
+        <div class="confirm" id="confirm" hidden><p id="warning"></p><button id="proceed">Continue</button><button id="cancel">Cancel</button></div>
+      </section>
+      <section class="guide">
+        <h2>How it works</h2>
+        <p>A small Transformer chooses whether to read, write or correct a fact. Recall follows up to five steps in memory. Changing a fact needs no retraining.</p>
+        <p>Ask about a friend, mentor, city, job or preference. Try a follow-up with “they”. Check the numbered steps, since the model can misread a question.</p>
+        <div class="stats"><strong id="params"></strong> planner parameters <span>·</span> <strong>8</strong> people</div>
+      </section>
+    </aside>
+  </div>
+  <footer>Local research prototype <span>·</span> Use fictional details. This player saves facts and source scores on this device.</footer>
+  </div>
+</main>
+<script src="trial.js"></script>
+</body>
+</html>

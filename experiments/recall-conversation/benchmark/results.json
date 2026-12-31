@@ -1,0 +1,717 @@
+{
+  "worldSeed": 295017,
+  "worlds": 48,
+  "queries": 2880,
+  "weights": {
+    "Transformer": 140633,
+    "Recall": 19026,
+    "table": 0
+  },
+  "runtime": {
+    "torch": "2.11.0+cu128",
+    "node": "v24.19.0"
+  },
+  "training": {
+    "seed": 432901,
+    "steps": 4500,
+    "batch": 192,
+    "parameters": 140633,
+    "development": [
+      {
+        "step": 100,
+        "correct": 776,
+        "total": 3840
+      },
+      {
+        "step": 500,
+        "correct": 3824,
+        "total": 3840
+      },
+      {
+        "step": 1000,
+        "correct": 3833,
+        "total": 3840
+      },
+      {
+        "step": 1500,
+        "correct": 3839,
+        "total": 3840
+      },
+      {
+        "step": 2000,
+        "correct": 3838,
+        "total": 3840
+      },
+      {
+        "step": 2500,
+        "correct": 3840,
+        "total": 3840
+      },
+      {
+        "step": 3000,
+        "correct": 3840,
+        "total": 3840
+      },
+      {
+        "step": 3500,
+        "correct": 3840,
+        "total": 3840
+      },
+      {
+        "step": 4000,
+        "correct": 3840,
+        "total": 3840
+      },
+      {
+        "step": 4500,
+        "correct": 3840,
+        "total": 3840
+      }
+    ]
+  },
+  "state": {
+    "cellBytes": 61440,
+    "meanSnapshotBytes": 332766,
+    "minSnapshotBytes": 330561,
+    "maxSnapshotBytes": 334946,
+    "rollingRecordLimit": 40,
+    "compactRecordLimit": 30,
+    "meanRecordBytes": {
+      "saved": 322,
+      "compact": 255
+    },
+    "grid": {
+      "meanSnapshotBytes": 45697,
+      "minSnapshotBytes": 44562,
+      "maxSnapshotBytes": 46700,
+      "prototypeScalars": 16384
+    }
+  },
+  "timing": {
+    "recall": {
+      "n": 460,
+      "medianMs": 2.386,
+      "p95Ms": 4.544
+    },
+    "temporary": {
+      "n": 460,
+      "medianMs": 1.4623,
+      "p95Ms": 2.5096
+    },
+    "saved": {
+      "n": 460,
+      "medianMs": 1.4621,
+      "p95Ms": 2.5103
+    },
+    "compact": {
+      "n": 460,
+      "medianMs": 1.46005,
+      "p95Ms": 2.5094
+    },
+    "table": {
+      "n": 460,
+      "medianMs": 0.0007,
+      "p95Ms": 0.0019
+    },
+    "windowTable": {
+      "n": 460,
+      "medianMs": 0.0003,
+      "p95Ms": 0.0006
+    },
+    "grid": {
+      "n": 460,
+      "medianMs": 0.0463,
+      "p95Ms": 0.0888
+    }
+  },
+  "results": {
+    "recall": {
+      "phases": {
+        "missing": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "filled": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "corrected": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "reopened": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "overflow": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "reopened_long": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        }
+      },
+      "byDepth": {
+        "1": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "2": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "3": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "4": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "5": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        }
+      }
+    },
+    "temporary": {
+      "phases": {
+        "missing": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "filled": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "corrected": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "reopened": {
+          "n": 480,
+          "answer": 0,
+          "trace": 0,
+          "wrong": 0,
+          "withheld": 480
+        },
+        "overflow": {
+          "n": 480,
+          "answer": 225,
+          "trace": 225,
+          "wrong": 0,
+          "withheld": 255
+        },
+        "reopened_long": {
+          "n": 480,
+          "answer": 0,
+          "trace": 0,
+          "wrong": 0,
+          "withheld": 480
+        }
+      },
+      "byDepth": {
+        "1": {
+          "n": 480,
+          "answer": 273,
+          "trace": 273,
+          "wrong": 0,
+          "withheld": 207
+        },
+        "2": {
+          "n": 480,
+          "answer": 242,
+          "trace": 242,
+          "wrong": 0,
+          "withheld": 238
+        },
+        "3": {
+          "n": 480,
+          "answer": 228,
+          "trace": 228,
+          "wrong": 0,
+          "withheld": 252
+        },
+        "4": {
+          "n": 480,
+          "answer": 220,
+          "trace": 220,
+          "wrong": 0,
+          "withheld": 260
+        },
+        "5": {
+          "n": 480,
+          "answer": 222,
+          "trace": 222,
+          "wrong": 0,
+          "withheld": 258
+        }
+      }
+    },
+    "saved": {
+      "phases": {
+        "missing": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "filled": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "corrected": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "reopened": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "overflow": {
+          "n": 480,
+          "answer": 225,
+          "trace": 225,
+          "wrong": 0,
+          "withheld": 255
+        },
+        "reopened_long": {
+          "n": 480,
+          "answer": 225,
+          "trace": 225,
+          "wrong": 0,
+          "withheld": 255
+        }
+      },
+      "byDepth": {
+        "1": {
+          "n": 480,
+          "answer": 450,
+          "trace": 450,
+          "wrong": 0,
+          "withheld": 30
+        },
+        "2": {
+          "n": 480,
+          "answer": 388,
+          "trace": 388,
+          "wrong": 0,
+          "withheld": 92
+        },
+        "3": {
+          "n": 480,
+          "answer": 360,
+          "trace": 360,
+          "wrong": 0,
+          "withheld": 120
+        },
+        "4": {
+          "n": 480,
+          "answer": 344,
+          "trace": 344,
+          "wrong": 0,
+          "withheld": 136
+        },
+        "5": {
+          "n": 480,
+          "answer": 348,
+          "trace": 348,
+          "wrong": 0,
+          "withheld": 132
+        }
+      }
+    },
+    "compact": {
+      "phases": {
+        "missing": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "filled": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "corrected": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "reopened": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "overflow": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "reopened_long": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        }
+      },
+      "byDepth": {
+        "1": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "2": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "3": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "4": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "5": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        }
+      }
+    },
+    "table": {
+      "phases": {
+        "missing": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "filled": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "corrected": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "reopened": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "overflow": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "reopened_long": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        }
+      },
+      "byDepth": {
+        "1": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "2": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "3": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "4": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "5": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        }
+      }
+    },
+    "windowTable": {
+      "phases": {
+        "missing": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "filled": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "corrected": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "reopened": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "overflow": {
+          "n": 480,
+          "answer": 225,
+          "trace": 225,
+          "wrong": 0,
+          "withheld": 255
+        },
+        "reopened_long": {
+          "n": 480,
+          "answer": 225,
+          "trace": 225,
+          "wrong": 0,
+          "withheld": 255
+        }
+      },
+      "byDepth": {
+        "1": {
+          "n": 480,
+          "answer": 450,
+          "trace": 450,
+          "wrong": 0,
+          "withheld": 30
+        },
+        "2": {
+          "n": 480,
+          "answer": 388,
+          "trace": 388,
+          "wrong": 0,
+          "withheld": 92
+        },
+        "3": {
+          "n": 480,
+          "answer": 360,
+          "trace": 360,
+          "wrong": 0,
+          "withheld": 120
+        },
+        "4": {
+          "n": 480,
+          "answer": 344,
+          "trace": 344,
+          "wrong": 0,
+          "withheld": 136
+        },
+        "5": {
+          "n": 480,
+          "answer": 348,
+          "trace": 348,
+          "wrong": 0,
+          "withheld": 132
+        }
+      }
+    },
+    "grid": {
+      "phases": {
+        "missing": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "filled": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "corrected": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "reopened": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "overflow": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "reopened_long": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        }
+      },
+      "byDepth": {
+        "1": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "2": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "3": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "4": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        },
+        "5": {
+          "n": 480,
+          "answer": 480,
+          "trace": 480,
+          "wrong": 0,
+          "withheld": 0
+        }
+      }
+    }
+  },
+  "grid": {
+    "sleeps": 288,
+    "reloads": 96,
+    "reads": 8640,
+    "missing": 480,
+    "first": 8160
+  }
+}

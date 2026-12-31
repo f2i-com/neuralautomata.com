@@ -1,0 +1,15 @@
+{
+  "name": "recall-conversation",
+  "private": true,
+  "version": "0.3.0",
+  "description": "Conversational Transformer and Recall 4.3 memory demo",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild portable.mjs --bundle --minify --platform=browser --target=es2022 --outfile=trial.js && python -B tools/package.py && python -B tools/report.py",
+    "test": "node model/evaluate.mjs && node tools/verify.mjs && node tools/open-check.mjs && node association/check.mjs && node association/followup.mjs && node memory/test.mjs && node memory/benchmark.mjs && node evaluation/run.mjs && python -B evaluation/overlap.py && python -B benchmark/verify.py --replay-grid && python -B tools/report.py --check && python -B tools/package.py --check",
+    "kit": "npm run build && npm test && python -B tools/kit.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

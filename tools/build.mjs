@@ -19,7 +19,7 @@ for(const f of ['LICENSE','NOTICE'])cpSync('zipp/'+f,'site/zipp-'+f+'.txt');
 write('mark.svg',mark);
 for(const [name,svg] of Object.entries(art))write('figures/'+name+'.svg',svg);
 await previews(write);
-await buildTrials(write);
+const conversationStudy=await buildTrials(write);
 write('downloads/pulse-garden.softn',readFileSync('experiments/pulse/pulse-garden.softn'));
 for(const demo of ['afterimage','pulse','bloom'])write(`data/${demo}.csv`,readFileSync(`experiments/${demo}/measurements.csv`));
 for(const name of ['automaton','playground','patterns']){
@@ -36,7 +36,7 @@ function versioned(html){
     return attr+'="'+base+file+'?v='+revisions.get(file)+'"';
   });
 }
-const docs=pages();
+const docs=[...pages(),conversationStudy];
 for(const [path,html] of docs){
   write(path,versioned(path==='404.html'?html.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">'):html));
 }

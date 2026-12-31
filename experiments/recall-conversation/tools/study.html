@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Recall · Conversation study</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fb;color:#102349;font:16px/1.5 Geist,Arial,sans-serif}
+main{max-width:1080px;margin:auto;padding:28px clamp(14px,3vw,34px) 54px}
+h1,h2,h3,p{margin:0}h1,h2,h3,b,strong{font-weight:610}
+h1{font-size:clamp(28px,3.7vw,44px);line-height:1.18;margin-top:9px;letter-spacing:-.04em}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.025em}
+header,header>div,nav,.buttons,.rule{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{margin-bottom:22px}header b{font-size:20px;letter-spacing:-.03em}a{color:#154dcd;text-decoration:none}a:hover{text-decoration:underline}
+.hero{background:linear-gradient(115deg,#091538,#12326f);color:white;padding:clamp(20px,3vw,34px);border-radius:19px}
+.hero p{margin-top:13px;max-width:730px;color:#d6e5ff}
+small,.mono,output{font:13px/1.5 ui-monospace,Consolas,monospace}small{letter-spacing:.08em;color:#79efd7;text-transform:uppercase}
+nav{justify-content:flex-start;margin:18px 0;gap:7px}
+button,select{font:530 14px/1.4 Geist,Arial,sans-serif;border-radius:10px;cursor:pointer;border:1px solid #d6dfed;padding:10px 14px;background:white;color:#183976;max-width:100%}
+select{padding-right:8px}button:hover,select:hover{border-color:#6a8def}
+button[aria-pressed=true]{background:#154efa;border-color:#154efa;color:white}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #789ff8}
+.card{padding:clamp(17px,2.4vw,26px);background:white;border:1px solid #d9e2f1;border-radius:16px;min-width:0}
+p,.blurb{color:#455c7b;font-size:15px;max-width:80ch}p{margin:9px 0 0}
+.cols{display:grid;grid-template-columns:1.16fr 1fr;gap:16px}
+label{font-size:14px;font-weight:540;display:grid;gap:7px}
+.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:0 0 16px}
+.bar{margin-top:21px}.bar b{font-size:15px}.bar .rule{align-items:baseline}
+.track{height:11px;background:#edf2fa;border-radius:5px;overflow:hidden;margin-top:6px}.track div{height:100%;background:#2755ef;border-radius:5px;transition:width .15s}
+.series{color:#647593;font:12px ui-monospace,monospace;margin-right:5px}
+#context{margin-top:20px;border-top:1px solid #e4e9f0;padding-top:14px}
+#events,.example{margin-top:14px;display:grid;gap:10px}
+.event{padding:12px 14px;border-radius:10px;background:#f1f5fb}
+.event b{display:block;font-size:14px;margin-bottom:5px}
+.event span{display:block;overflow-wrap:anywhere;font-size:15px;color:#243f73}
+.event.miss{background:#fff4e4}.event.miss span{color:#834601}
+.event.hit{background:#e6faf5}.event.hit span{color:#006a5d}
+#route{margin:12px 0;font-size:18px;line-height:1.45;font-weight:570}
+.buttons{margin-top:18px;justify-content:flex-start;gap:7px}
+#id,#wordid{color:#485e84;font-size:13px}#story{font-size:21px;margin:16px 0;letter-spacing:-.02em}#words h3,#new h3{font-size:17px;margin-top:18px}
+.badge{color:#284990;background:#e9f0ff;border-radius:6px;padding:4px 8px;font-size:13px}
+footer{font-size:13px;color:#536581;padding:19px 2px}
+@media(max-width:790px){.cols{grid-template-columns:1fr}.filters{gap:9px}main{padding-top:16px}header b{font-size:18px}header a{font-size:14px}button,select{padding:10px}nav button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+<main>
+<header><div><img src="icon.svg" alt="" width="28" height="28"><b>Recall / Study</b></div><a href="index.html">Open conversation demo ↗</a></header>
+<div class="hero"><small>Neural Automata · Experiment 02</small><h1>Which facts survive a new conversation?</h1>
+<p>The new grid, Recall 4.3, a table and a Transformer with current facts all followed 2,880 paths. Explore what changed when we varied the wording, limited the history or erased cells.</p></div>
+<nav aria-label="Study"><button id="adaptive" aria-pressed="true">Open memory</button><button id="memory" aria-pressed="false">Memory over time</button><button id="wording" aria-pressed="false">Unseen questions</button></nav>
+<section id="new">
+<div class="cols">
+<article class="card"><h2>Can sleep protect an answer?</h2>
+<p>We taught 48 different facts to each of 64 maps. Choose how many cells to erase. The two conditions use identical random damage within each map.</p>
+<div class="buttons"><label>Cells erased<select id="damage"></select></label></div>
+<div id="retained" aria-live="polite"></div>
+<p id="difference"></p>
+<p>Sleep rehearses recent keys and creates additional copies of each value. The extra copies account for the survival advantage here. If every copy disappears, the value is lost.</p>
+
+<h3>Two rounds of damage</h3><div id="twice"></div>
+<p>After a first 50% erasure, replay can restore missing copies of facts that still have surviving neighbours. We then erased a second random half of the cells.</p>
+</article>
+<article class="card"><h2>Where do new facts go?</h2>
+<p>For every pair of occupied neighbouring tiles, we checked whether they share a name or a field. Learning grouped related facts together more often.</p>
+<div id="placement"></div>
+<p>After edits, copying alone picked the right cell first on 2,891 of 3,072 lookups. Adding replay reached 3,072. With exact label checks and a longer search, every undamaged method found all the facts.</p>
+<h3>Which field did the question mean?</h3>
+<p>On a follow-up test, the encoder picked the right field for 24 of 24 new combinations of familiar words. It declined 10 of 12 unsupported or ambiguous prompts. Use the examples below to inspect the two errors.</p>
+<div class="example" id="semantic" aria-live="polite"></div>
+<div class="buttons"><button id="nextCue">Next example</button><button id="wrongCue">Find an error</button></div>
+</article></div>
+<p>Each test isolates one component. The field test presents two named candidates at a time. The grid experiment receives facts that have already been parsed. Its retention scores describe random erasure. An entire local cluster can also be lost at once.</p>
+</section>
+<section id="reads" hidden>
+<div class="filters"><label>When to ask<select id="phase"><option value="missing">Before cities are known</option><option value="filled">After 30 facts</option><option value="corrected">After six corrections</option><option value="reopened">Reopen after corrections</option><option value="overflow">After 120 writes</option><option value="reopened_long" selected>Reopen after 120 writes</option></select></label>
+<label>Path length<select id="length"><option value="0">All lengths</option><option value="1">1 read</option><option value="2">2 reads</option><option value="3">3 reads</option><option value="4">4 reads</option><option value="5">5 reads</option></select></label>
+</div>
+<div class="cols">
+<article class="card"><h2>Correct paths</h2><p>Each reader gets the same starting person and list of fields. Every intermediate step must match. A correct stop on a missing fact counts.</p>
+<div id="bars" aria-live="polite"></div>
+<p id="context"></p></article>
+<article class="card"><div class="rule"><h2>Follow one path</h2><span id="id"></span></div>
+<div id="route"></div><div id="events" aria-live="polite"></div>
+<div class="buttons"><button id="prev" aria-label="Previous example">←</button><button id="next">Next example →</button><button id="loss">Find a lost fact</button></div>
+</article></div>
+<p>These are 48 simulated groups of six people. Within a group, the first four stages repeat the same city questions. The last two use another set of questions. Readers with stored facts reload them when a new visit begins. Only the current visit is available to the temporary reader.</p>
+</section>
+<section id="words" hidden>
+<div class="cols">
+<article class="card"><h2>What changed with new wording?</h2><p>We excluded phrases that appeared in either model’s training, development sets or the earlier wording study. Names were masked before checking for matches.</p>
+<h3>One to three reads</h3><div id="shared"></div>
+<h3>Four or five reads</h3><div id="deep"></div>
+<p>The earlier app stopped at three reads. Across all 37 remaining questions, the new app asked for three rephrases. Check the examples to see what it missed.</p>
+<p>The wider test included 100 questions, 59 of which appeared in the new training set. A separate group of 20 unsupported questions received 20 non-answers.</p></article>
+<article class="card"><div class="rule"><h2>Inspect a question</h2><span id="wordid"></span></div>
+<div id="inspection" aria-live="polite"><h3 id="story"></h3><div class="example" id="outcome"></div></div>
+<div class="buttons"><button id="back" aria-label="Previous question">←</button><button id="forward">Next question →</button><button id="miss">Find a miss</button></div></article>
+</div>
+<p>These questions test the whole application, including how it interprets text. The memory test uses predefined field sequences. Results from the two tests measure different abilities.</p>
+</section>
+<footer>Local measurements · <a href="benchmark/traces.csv" download>Download all paths</a> · <a href="evaluation/results.json" download>Download language results</a> · <a href="README.md">Methods and limitations</a></footer>
+</main>
+<script>
+const {trials,words,fields,unseen,grid,links}=/*MEASUREMENTS*/;
+const $=id=>document.getElementById(id);
+const models=[['grid','Open memory · learned grid','#156eb8'],['recall','Recall 4.3 · saved cells','#008673'],['temporary','Transformer · current visit','#9a66c8'],['saved','Transformer · last 40 writes','#2b57ea'],['compact','Transformer · latest facts','#2b57ea'],['table','Table · latest facts','#6783a5'],['windowTable','Table · last 40 writes','#6783a5']];
+const stages={missing:'No city has been taught yet. Every reader correctly says it is unknown.',filled:'All 30 facts fit in a 40-write window. Every reader can find them.',corrected:'The latest city replaces the earlier answer. The 36 writes still fit into one window.',reopened:'Only the temporary reader starts with no facts. Silence is the correct response to lost information, but it scores zero for remembering.',overflow:'After 120 writes, an older fact can still be current. Keeping only the latest 40 writes can lose it. A table with the same limit gets the same paths right.',reopened_long:'The compact record keeps one value per person and field. It fits all 30 current facts. A 40-write history can contain many edits to the same fact.'};
+let examples=[],pos=0,idx=unseen.findIndex(r=>!r[3]);
+function node(parent,tag,cls,text){
+  const e=document.createElement(tag);e.className=cls;if(text!==undefined)e.textContent=text;parent.append(e);return e;
+}
+function bar(parent,name,n,total,color){
+  const wrap=node(parent,'div','bar'),rule=node(wrap,'div','rule');
+  node(rule,'b','',name);node(rule,'output','mono',n+' / '+total);
+  const b=node(node(wrap,'div','track'),'div','');b.style.width=100*n/total+'%';b.style.background=color;
+}
+function event(parent,name,result,cls){
+  const e=node(parent,'div','event '+cls);node(e,'b','',name);node(e,'span','',result);
+}
+function render(){
+  const row=examples[pos];
+  $('id').textContent=(pos+1)+' / '+examples.length;
+  $('route').textContent=words[row.person]+' → '+row.path.split(' ').map(n=>fields[n]).join(' → ');
+  $('events').replaceChildren();
+  for(const [k,name] of models.slice(0,5)){
+    event($('events'),name,row[k].split(' ').map(n=>words[n]).join(' → '),row[k]===row.target?'hit':'miss');
+  }
+}
+function jump(){
+  for(let i=1;i<=examples.length;i++){
+    const j=(pos+i)%examples.length;
+    if(examples[j].saved!==examples[j].target){pos=j;break}
+  }
+  render();
+}
+function change(){
+  const phase=$('phase').value, depth=Number($('length').value);
+  examples=trials.filter(r=>r.phase===phase&&(!depth||r.path.split(' ').length===depth));
+  $('bars').replaceChildren();
+  for(const [k,name,c] of models)bar($('bars'),name,examples.filter(r=>r[k]===r.target).length,examples.length,c);
+  $('context').textContent=stages[phase];
+  $('loss').hidden=!examples.some(r=>r.saved!==r.target);
+  pos=0;
+  if(!$('loss').hidden){pos=examples.findIndex(r=>r.saved!==r.target&&r.saved.includes(' 24'));if(pos<0)pos=examples.findIndex(r=>r.saved!==r.target)}
+  render();
+}
+function wording(){
+  const [text,steps,answer,ok,old]=unseen[idx];
+  $('wordid').textContent=(idx+1)+' / '+unseen.length;
+  $('story').textContent=text;
+  const area=$('outcome');area.replaceChildren();
+  event(area,'New app',answer,ok?'hit':'miss');
+  event(area,'Expected path',steps.map(s=>s[0]+' · '+s[1]+' → '+s[2]).join('  /  '),'');
+  event(area,'Earlier app',steps.length>3?'Beyond its three-read limit':old?'Correct path':'Missed the expected path','');
+}
+$('phase').onchange=$('length').onchange=change;
+$('prev').onclick=()=>{pos=(pos+examples.length-1)%examples.length;render()};
+$('next').onclick=()=>{pos=(pos+1)%examples.length;render()};
+$('loss').onclick=jump;
+$('forward').onclick=()=>{idx=(idx+1)%unseen.length;wording()};
+$('back').onclick=()=>{idx=(idx+unseen.length-1)%unseen.length;wording()};
+$('miss').onclick=()=>{do{idx=(idx+1)%unseen.length}while(unseen[idx][3]);wording()};
+const tabs=['adaptive','memory','wording'];
+for(const key of tabs)$(key).onclick=()=>{
+  $('new').hidden=key!=='adaptive';$('reads').hidden=key!=='memory';$('words').hidden=key==='memory';
+  for(const k of tabs)$(k).setAttribute('aria-pressed',String(k===key));
+};
+const shared=unseen.filter(r=>r[1].length<=3),deep=unseen.filter(r=>r[1].length>3);
+bar($('shared'),'Earlier app',shared.filter(r=>r[4]).length,shared.length,'#6783a5');
+bar($('shared'),'New app',shared.filter(r=>r[3]).length,shared.length,'#008673');
+bar($('deep'),'New app',deep.filter(r=>r[3]).length,deep.length,'#008673');
+for(const row of grid.survival)node($('damage'),'option','',row.percent+'%').value=row.percent;
+$('damage').value='50';
+function damage(){
+  const d=grid.survival.find(r=>r.percent===Number($('damage').value));
+  $('retained').replaceChildren();
+  bar($('retained'),'Awake · two copies',d.two,grid.keys,'#6783a5');
+  bar($('retained'),'After sleep · four copies',d.four,grid.keys,'#008673');
+  $('difference').textContent=(d.four-d.two)+' additional facts survived with four copies.';
+}
+$('damage').onchange=damage;
+bar($('twice'),'No repair',grid.twice.withoutSleep,grid.keys,'#6783a5');
+bar($('twice'),'Sleep between hits',grid.twice.withSleep,grid.keys,'#008673');
+for(const [title,key] of [['Random placement','random'],['Frozen weights','frozen'],['Learned placement','learned']])
+  bar($('placement'),title,(100*grid.routing[key].placement.rate).toFixed(1),100,key==='learned'?'#008673':'#6783a5');
+let ci=0;
+function cue(){
+  const r=links.rows[ci],area=$('semantic');area.replaceChildren();
+  event(area,'“'+r.q+'” · '+r.labels.join(' or '),'Expected '+(r.expected||'a clarification')+' · Model chose '+(r.got||'to defer'),r.expected===r.got?'hit':'miss');
+}
+$('nextCue').onclick=()=>{ci=(ci+1)%links.rows.length;cue()};
+$('wrongCue').onclick=()=>{do{ci=(ci+1)%links.rows.length}while(links.rows[ci].got===links.rows[ci].expected);cue()};
+damage();cue();change();wording();
+</script></body></html>

@@ -15,7 +15,9 @@ def archive(name,base,inputs):
             raise FileNotFoundError(entry)
         files.extend([entry] if entry.is_file() else sorted(
             p for p in entry.rglob('*') if p.is_file()
-            and not {'checks', '__pycache__'}.intersection(p.relative_to(base).parts)
+            and not {'checks', '__pycache__', 'node_modules', '.venv'}.intersection(p.relative_to(base).parts)
+            and not (p.is_relative_to(root/'experiments'/'recall-conversation')
+                     and ('dist' in p.parts or p.suffix=='.pt' or p.name in {'trial.js','cells-local.json'}))
         ))
     with ZipFile(path,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
         for file in files:

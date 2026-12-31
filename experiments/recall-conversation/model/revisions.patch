@@ -1,0 +1,75 @@
+--- a/reasoner.mjs
++++ b/reasoner.mjs
+@@ -7,4 +7,5 @@
+ const link=key=>key==='friend'||key==='mentor';
+ const supported=key=>link(key)||['preference','city','job'].includes(key);
++const uncertain=/\b(?:if|maybe|perhaps|probably|possibly|apparently|supposedly|allegedly|suppose|imagine|guess|whether|unsure|doubt|might|may have|likely|hypothetically|today|tomorrow|yesterday|previously|formerly)\b/i;
+ const query=/^(?:who|what|where|which|tell|can|could|would|do|does|how|why|is|are|when|remind|please tell|i want|i would|and|so|did|will)\b/i;
+ const badQuestion='Ask about one person’s friend, mentor, city, job or preference. Try “Where does Mira’s friend live?”';
+@@ -25,4 +26,8 @@
+   const [t]=turns;
+   if(t.kind!=='teach'||!supported(t.topic)||t.ref||t.name==='You'||/^(?:maybe|suppose|if|perhaps|imagine|tell|is|a|an|the|are|according|remember|whose|actually|now|that|sure|heard|wonder)\b/i.test(t.name))return;
++  // "A is a friend of B" is ambiguous in the generic "is a job" grammar.
++  // Require the unambiguous possessive form for named relationships.
++  if(t.topic==='job'&&/^(?:friend|mentor)\b/i.test(t.value))
++    throw Error('Use a possessive to describe a link, for example “Leo’s friend is Mira.”');
+   let prompt=strip(raw);
+   if(t.source)prompt=mask(prompt,t.source,'^');
+@@ -53,11 +58,14 @@
+   if((line.match(/\b(?:he|she|they|their|her|his|them|him)\b/gi)||[]).length!==1)
+     throw Error('Please use a name to keep the reference clear.');
+-  return line.replace(/\bdo they\b/i,'does they').replace(/\bare they\b/i,'is they')
+-    .replace(/\bthey live\b/i,'they lives').replace(/\bthey like\b/i,'they likes')
++  // After an auxiliary the verb stays in its base form ("do they live").
++  if(/\b(?:do|are) they\b/i.test(line))
++    return line.replace(/\b(do|are) they\b/i,(_,aux)=>(aux.toLowerCase()==='do'?'does ':'is ')+focus);
++  return line
++    .replace(/\bthey (live|like|work|prefer|enjoy|love)\b/i,(_,verb)=>'they '+verb+'s')
+     .replace(/\b(?:he|she|they|their|her|his|them|him)\b/i,m=>focus+(/^(?:their|his|her)$/i.test(m)?"'s":''));
+ }
+
+-export async function createReasoner(){
+-  const session=await createSession();
++export async function createReasoner(runtime=null){
++  const session=await createSession(runtime);
+   let resume=null,last=null,working=false,focus=null;
+   function conflict(r,steps=[],confidence,operation='read'){
+@@ -85,5 +93,9 @@
+     try{p=plan(who.input)}catch{return issue('Try rephrasing',badQuestion)}
+     const {fields,confidence}=p;
+-    if(!accepts('read',p)||/^(?:is|are|has|have|does|did|do (?!you know)|was|were|why|when)\b/i.test(line))
++    // Count missing and invented relationship mentions independently of the
++    // planner. This veto never chooses the order or adds a new instruction.
++    const linksAgree=['friend','mentor'].every(link=>
++      fields.filter(f=>f===link).length===(who.input.match(new RegExp('\\b'+link+'\\b','ig'))||[]).length);
++    if(!linksAgree||!accepts('read',p)||/\b(?:old|previous|before|food|birthday|born)\b/i.test(who.input)||/^(?:is|are|has|have|does|did|do (?!you know)|was|were|why|when)\b/i.test(line))
+       return issue('Try rephrasing',badQuestion,confidence);
+     const steps=[];
+@@ -121,9 +133,10 @@
+     if(!choice){
+       if(option!==null)throw Error('Ask about a disputed fact first.');
++      if(uncertain.test(text))return issue('Try rephrasing','Use a single current fact you want me to remember, or ask a direct question.');
+       text=inContext(text,focus);
+       if(text.includes('?')||query.test(text))return lookup(text);
+       let entry;
+       try{entry=draft(text,session.state.lex)}catch(e){
+-        if(/holds |slots|Clear memory/.test(e.message))throw e;
++        if(/holds |slots|Clear memory|Use a possessive/.test(e.message))throw e;
+       }
+       if(!entry)return lookup(text);
+@@ -157,6 +170,13 @@
+     if(working)throw Error('One entry at a time.');
+     working=true;
+-    try{return await act(text,option)}
+-    catch(e){return issue('Try rephrasing',e.message||badQuestion)}
++    try{
++      const result=await act(text,option);
++      if(result.kind==='error')last=resume=focus=null;
++      return result;
++    }
++    catch(e){
++      last=resume=focus=null;
++      return issue('Try rephrasing',e.message||badQuestion);
++    }
+     finally{working=false}
+   }

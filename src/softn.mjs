@@ -1,4 +1,4 @@
-import {recallApps,isLab} from './recall-lab-index.mjs';
+import {recallApps,isLab,conversation} from './recall-lab-index.mjs';
 import {catalogue} from './catalogue.mjs';
 import {selected,selectedApps} from './playground.mjs';
 import {series,collectionFor} from './series.mjs';
@@ -11,6 +11,7 @@ import {entry} from './recall.mjs';
 export const apps=[
   ...selectedApps,
   entry,
+  conversation,
   ...recallApps,
   ...series,
   ...rules,
@@ -29,6 +30,9 @@ const detail={
   relay:`<h3>What does the clock cost?</h3><p>A sensor launches a pulse into 102 wired cells across three layers. A cell can fire once per pulse. Updates read the preceding step, so a signal cannot travel an entire wire in a single tick. Alternating phases let only one colour of a checkerboard accept a signal at each step.</p><p>With both bridges available the first arrival takes 34 steps. Turn off the direct bridge and the alternative takes 56. Disabling the alternating clock saves two steps in both cases. Removing both bridges disconnects the motor. We also cut each of the 100 intermediate relays in turn. With both bridges available, 19 cuts broke the connection. With only the direct bridge, 29 cuts broke it. These are fixed routes. No learning or intelligence is implied.</p><p>For an example of trained local updates with asynchronous timing, see <a href="https://arxiv.org/abs/2609.36126">Reasoning with Neural Cellular Automata</a>.</p>`
 };
 function links(key,icon){
+  if(key===conversation[0])return `<a class="more" href="@/experiments/recall-conversation/index.html">Open ZIPP demo ${icon('right',15)}</a>
+    <a class="more" href="@/experiments/recall-conversation/study.html">Explore the results ${icon('right',15)}</a>
+    <a class="more" download href="@/downloads/recall-conversation.zip">Models, data and tests ${icon('download',15)}</a>`;
   const research=selected.find(s=>s.slug===key);
   if(research)return `<a class="more" href="@/playground/index.html#${research.id}">Open ZIPP playground ${icon('right',15)}</a>
     <a class="more" href="@/research/${key}/index.html">Read the study ${icon('right',15)}</a>`;

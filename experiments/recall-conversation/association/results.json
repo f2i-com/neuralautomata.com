@@ -1,0 +1,3699 @@
+{
+  "seed": 80411,
+  "digest": "41c77043bcf86fc4d7ecf7afe2155f40714f821e617fd408723c092ed14634b3",
+  "config": {
+    "seed": 64301,
+    "steps": 400,
+    "dim": 48,
+    "examples": 621,
+    "parameters": 36528
+  },
+  "metrics": {
+    "familiar": {
+      "n": 24,
+      "exact": 0,
+      "exactWrong": 0,
+      "exactMiss": 24,
+      "lexical": 3,
+      "lexicalWrong": 0,
+      "lexicalMiss": 21,
+      "neural": 24,
+      "neuralWrong": 0,
+      "neuralMiss": 0
+    },
+    "combination": {
+      "n": 36,
+      "exact": 0,
+      "exactWrong": 0,
+      "exactMiss": 36,
+      "lexical": 9,
+      "lexicalWrong": 2,
+      "lexicalMiss": 25,
+      "neural": 29,
+      "neuralWrong": 0,
+      "neuralMiss": 7
+    },
+    "novelLabels": {
+      "n": 12,
+      "exact": 0,
+      "exactWrong": 0,
+      "exactMiss": 12,
+      "lexical": 1,
+      "lexicalWrong": 0,
+      "lexicalMiss": 11,
+      "neural": 12,
+      "neuralWrong": 0,
+      "neuralMiss": 0
+    },
+    "distinct": {
+      "n": 12,
+      "exact": 1,
+      "exactWrong": 0,
+      "exactMiss": 11,
+      "lexical": 3,
+      "lexicalWrong": 1,
+      "lexicalMiss": 8,
+      "neural": 12,
+      "neuralWrong": 0,
+      "neuralMiss": 0
+    },
+    "custom": {
+      "n": 12,
+      "exact": 12,
+      "exactWrong": 0,
+      "exactMiss": 0,
+      "lexical": 12,
+      "lexicalWrong": 0,
+      "lexicalMiss": 0,
+      "neural": 12,
+      "neuralWrong": 0,
+      "neuralMiss": 0
+    },
+    "ambiguous": {
+      "n": 16,
+      "exact": 16,
+      "exactWrong": 0,
+      "exactMiss": 0,
+      "lexical": 15,
+      "lexicalWrong": 1,
+      "lexicalMiss": 0,
+      "neural": 16,
+      "neuralWrong": 0,
+      "neuralMiss": 0
+    },
+    "unsupported": {
+      "n": 20,
+      "exact": 20,
+      "exactWrong": 0,
+      "exactMiss": 0,
+      "lexical": 9,
+      "lexicalWrong": 11,
+      "lexicalMiss": 0,
+      "neural": 20,
+      "neuralWrong": 0,
+      "neuralMiss": 0
+    },
+    "answerable": {
+      "n": 96,
+      "exact": 13,
+      "exactWrong": 0,
+      "exactMiss": 83,
+      "lexical": 28,
+      "lexicalWrong": 3,
+      "lexicalMiss": 65,
+      "neural": 89,
+      "neuralWrong": 0,
+      "neuralMiss": 7
+    },
+    "refusals": {
+      "n": 36,
+      "exact": 36,
+      "exactWrong": 0,
+      "exactMiss": 0,
+      "lexical": 24,
+      "lexicalWrong": 12,
+      "lexicalMiss": 0,
+      "neural": 36,
+      "neuralWrong": 0,
+      "neuralMiss": 0
+    }
+  },
+  "results": [
+    {
+      "group": "familiar",
+      "q": "What does Mira play?",
+      "expected": "instrument",
+      "labels": [
+        "instrument",
+        "manager",
+        "coach",
+        "hobby",
+        "mentor",
+        "father",
+        "friend",
+        "favourite colour"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "instrument",
+      "top": [
+        [
+          "instrument",
+          0.65207
+        ],
+        [
+          "favourite colour",
+          0.01154
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "What is Mira’s musical instrument?",
+      "expected": "instrument",
+      "labels": [
+        "job",
+        "hobby",
+        "vehicle",
+        "favourite colour",
+        "coach",
+        "instrument",
+        "father",
+        "workplace"
+      ],
+      "exact": null,
+      "lexical": "instrument",
+      "neural": "instrument",
+      "top": [
+        [
+          "instrument",
+          0.93748
+        ],
+        [
+          "workplace",
+          0.00807
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "Who is Ada’s tutor?",
+      "expected": "mentor",
+      "labels": [
+        "pet",
+        "coach",
+        "job",
+        "city",
+        "hobby",
+        "mentor",
+        "friend",
+        "vehicle"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "mentor",
+      "top": [
+        [
+          "mentor",
+          0.93872
+        ],
+        [
+          "pet",
+          0.01773
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "teacher",
+      "expected": "mentor",
+      "labels": [
+        "workplace",
+        "birthplace",
+        "hobby",
+        "friend",
+        "mentor",
+        "father",
+        "city",
+        "vehicle"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "mentor",
+      "top": [
+        [
+          "mentor",
+          0.93585
+        ],
+        [
+          "workplace",
+          0.01526
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "trainer",
+      "expected": "coach",
+      "labels": [
+        "language",
+        "birthplace",
+        "pet",
+        "workplace",
+        "friend",
+        "coach",
+        "manager",
+        "city"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "coach",
+      "top": [
+        [
+          "coach",
+          0.93829
+        ],
+        [
+          "friend",
+          0.00935
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "home town",
+      "expected": "city",
+      "labels": [
+        "father",
+        "workplace",
+        "manager",
+        "city",
+        "pet",
+        "favourite colour",
+        "mentor",
+        "friend"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "city",
+      "top": [
+        [
+          "city",
+          0.9353
+        ],
+        [
+          "mentor",
+          0.00707
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "occupation",
+      "expected": "job",
+      "labels": [
+        "pet",
+        "father",
+        "favourite colour",
+        "manager",
+        "job",
+        "workplace",
+        "hobby",
+        "language"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "job",
+      "top": [
+        [
+          "job",
+          0.93631
+        ],
+        [
+          "workplace",
+          0.01184
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "job title",
+      "expected": "profession",
+      "labels": [
+        "workplace",
+        "language",
+        "coach",
+        "instrument",
+        "favourite colour",
+        "profession",
+        "friend",
+        "hobby"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "profession",
+      "top": [
+        [
+          "profession",
+          0.93905
+        ],
+        [
+          "favourite colour",
+          0.01018
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "employer",
+      "expected": "workplace",
+      "labels": [
+        "workplace",
+        "city",
+        "manager",
+        "instrument",
+        "job",
+        "vehicle",
+        "language",
+        "hobby"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "workplace",
+      "top": [
+        [
+          "workplace",
+          0.93272
+        ],
+        [
+          "instrument",
+          0.01829
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "Where does Dana work?",
+      "expected": "employer",
+      "labels": [
+        "instrument",
+        "city",
+        "manager",
+        "friend",
+        "employer",
+        "father",
+        "language",
+        "coach"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "employer",
+      "top": [
+        [
+          "employer",
+          0.9374
+        ],
+        [
+          "instrument",
+          0.01625
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "company",
+      "expected": "workplace",
+      "labels": [
+        "favourite colour",
+        "coach",
+        "language",
+        "friend",
+        "manager",
+        "job",
+        "workplace",
+        "father"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "workplace",
+      "top": [
+        [
+          "workplace",
+          0.93561
+        ],
+        [
+          "job",
+          0.00529
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "pastime",
+      "expected": "hobby",
+      "labels": [
+        "father",
+        "job",
+        "workplace",
+        "language",
+        "instrument",
+        "friend",
+        "hobby",
+        "coach"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "hobby",
+      "top": [
+        [
+          "hobby",
+          0.93778
+        ],
+        [
+          "workplace",
+          0.00962
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "What language does Sunil speak?",
+      "expected": "language",
+      "labels": [
+        "coach",
+        "instrument",
+        "favourite colour",
+        "city",
+        "hobby",
+        "friend",
+        "father",
+        "language"
+      ],
+      "exact": null,
+      "lexical": "language",
+      "neural": "language",
+      "top": [
+        [
+          "language",
+          0.93834
+        ],
+        [
+          "hobby",
+          0.00511
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "native tongue",
+      "expected": "language",
+      "labels": [
+        "job",
+        "mentor",
+        "coach",
+        "workplace",
+        "language",
+        "instrument",
+        "friend",
+        "favourite colour"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "language",
+      "top": [
+        [
+          "language",
+          0.93788
+        ],
+        [
+          "friend",
+          0.00491
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "pal",
+      "expected": "friend",
+      "labels": [
+        "pet",
+        "father",
+        "friend",
+        "mentor",
+        "hobby",
+        "job",
+        "instrument",
+        "birthplace"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "friend",
+      "top": [
+        [
+          "friend",
+          0.93654
+        ],
+        [
+          "hobby",
+          0.00759
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "favourite shade",
+      "expected": "favourite colour",
+      "labels": [
+        "job",
+        "instrument",
+        "hobby",
+        "father",
+        "city",
+        "favourite colour",
+        "language",
+        "birthplace"
+      ],
+      "exact": null,
+      "lexical": "favourite colour",
+      "neural": "favourite colour",
+      "top": [
+        [
+          "favourite colour",
+          0.93882
+        ],
+        [
+          "city",
+          0.01905
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "companion animal",
+      "expected": "pet",
+      "labels": [
+        "coach",
+        "manager",
+        "instrument",
+        "favourite colour",
+        "birthplace",
+        "mentor",
+        "vehicle",
+        "pet"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "pet",
+      "top": [
+        [
+          "pet",
+          0.93375
+        ],
+        [
+          "mentor",
+          0.01537
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "Where does Kim live?",
+      "expected": "home city",
+      "labels": [
+        "job",
+        "mentor",
+        "language",
+        "pet",
+        "manager",
+        "favourite colour",
+        "home city",
+        "birthplace"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "home city",
+      "top": [
+        [
+          "home city",
+          0.93829
+        ],
+        [
+          "favourite colour",
+          0.00624
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "Where was Dana born?",
+      "expected": "birthplace",
+      "labels": [
+        "father",
+        "friend",
+        "pet",
+        "instrument",
+        "birthplace",
+        "city",
+        "favourite colour",
+        "manager"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "birthplace",
+      "top": [
+        [
+          "birthplace",
+          0.93683
+        ],
+        [
+          "father",
+          0.20389
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "day born",
+      "expected": "birthday",
+      "labels": [
+        "birthday",
+        "coach",
+        "vehicle",
+        "father",
+        "favourite colour",
+        "birthplace",
+        "manager",
+        "friend"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "birthday",
+      "top": [
+        [
+          "birthday",
+          0.93336
+        ],
+        [
+          "birthplace",
+          0.05352
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "manager",
+      "expected": "boss",
+      "labels": [
+        "coach",
+        "vehicle",
+        "father",
+        "boss",
+        "instrument",
+        "birthplace",
+        "workplace",
+        "job"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "boss",
+      "top": [
+        [
+          "boss",
+          0.93607
+        ],
+        [
+          "birthplace",
+          0.04236
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "mode of transport",
+      "expected": "vehicle",
+      "labels": [
+        "coach",
+        "friend",
+        "vehicle",
+        "birthplace",
+        "instrument",
+        "manager",
+        "language",
+        "city"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "vehicle",
+      "top": [
+        [
+          "vehicle",
+          0.93898
+        ],
+        [
+          "language",
+          0.00977
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "university",
+      "expected": "school",
+      "labels": [
+        "job",
+        "instrument",
+        "manager",
+        "vehicle",
+        "school",
+        "father",
+        "hobby",
+        "language"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "school",
+      "top": [
+        [
+          "school",
+          0.93696
+        ],
+        [
+          "hobby",
+          0.01345
+        ]
+      ]
+    },
+    {
+      "group": "familiar",
+      "q": "What does Dana do for a living?",
+      "expected": "job",
+      "labels": [
+        "coach",
+        "city",
+        "instrument",
+        "favourite colour",
+        "workplace",
+        "vehicle",
+        "job",
+        "birthplace"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "job",
+      "top": [
+        [
+          "job",
+          0.9365
+        ],
+        [
+          "workplace",
+          0.00993
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "What musical equipment does Kim play?",
+      "expected": "instrument",
+      "labels": [
+        "birthplace",
+        "workplace",
+        "vehicle",
+        "city",
+        "father",
+        "favourite colour",
+        "manager",
+        "instrument"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "instrument",
+      "top": [
+        [
+          "instrument",
+          0.92778
+        ],
+        [
+          "city",
+          0.01053
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "What instruments does Kim play?",
+      "expected": "musical instrument",
+      "labels": [
+        "workplace",
+        "coach",
+        "musical instrument",
+        "pet",
+        "city",
+        "friend",
+        "job",
+        "language"
+      ],
+      "exact": null,
+      "lexical": "musical instrument",
+      "neural": "musical instrument",
+      "top": [
+        [
+          "musical instrument",
+          0.90454
+        ],
+        [
+          "city",
+          0.01189
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "What sports games does Eli play?",
+      "expected": "sport",
+      "labels": [
+        "friend",
+        "coach",
+        "vehicle",
+        "instrument",
+        "city",
+        "favourite colour",
+        "sport",
+        "birthplace"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "sport",
+      "top": [
+        [
+          "sport",
+          0.92328
+        ],
+        [
+          "instrument",
+          0.11498
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "sport of choice",
+      "expected": "sport",
+      "labels": [
+        "hobby",
+        "favourite colour",
+        "birthplace",
+        "father",
+        "coach",
+        "sport",
+        "job",
+        "vehicle"
+      ],
+      "exact": null,
+      "lexical": "sport",
+      "neural": "sport",
+      "top": [
+        [
+          "sport",
+          0.92427
+        ],
+        [
+          "father",
+          0.00405
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "personal instructor",
+      "expected": "mentor",
+      "labels": [
+        "mentor",
+        "city",
+        "instrument",
+        "language",
+        "manager",
+        "hobby",
+        "job",
+        "friend"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "mentor",
+      "top": [
+        [
+          "mentor",
+          0.92572
+        ],
+        [
+          "instrument",
+          0.01614
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "academic teacher",
+      "expected": "mentor",
+      "labels": [
+        "city",
+        "hobby",
+        "coach",
+        "friend",
+        "favourite colour",
+        "manager",
+        "instrument",
+        "mentor"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "mentor",
+      "top": [
+        [
+          "mentor",
+          0.93853
+        ],
+        [
+          "favourite colour",
+          0.01301
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "athletic coach",
+      "expected": "coach",
+      "labels": [
+        "mentor",
+        "coach",
+        "favourite colour",
+        "pet",
+        "hobby",
+        "manager",
+        "vehicle",
+        "workplace"
+      ],
+      "exact": null,
+      "lexical": "coach",
+      "neural": null,
+      "top": [
+        [
+          "coach",
+          0.7527
+        ],
+        [
+          "favourite colour",
+          0.05017
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "fitness trainer",
+      "expected": "coach",
+      "labels": [
+        "birthplace",
+        "job",
+        "workplace",
+        "father",
+        "language",
+        "coach",
+        "instrument",
+        "pet"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "coach",
+      "top": [
+        [
+          "coach",
+          0.9371
+        ],
+        [
+          "birthplace",
+          0.00799
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "What town is Kim based in?",
+      "expected": "city",
+      "labels": [
+        "hobby",
+        "favourite colour",
+        "father",
+        "city",
+        "mentor",
+        "manager",
+        "language",
+        "job"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "city",
+      "top": [
+        [
+          "city",
+          0.93529
+        ],
+        [
+          "favourite colour",
+          0.01238
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "What town is Dana living in?",
+      "expected": "home town",
+      "labels": [
+        "manager",
+        "pet",
+        "home town",
+        "instrument",
+        "friend",
+        "father",
+        "birthplace",
+        "favourite colour"
+      ],
+      "exact": null,
+      "lexical": "home town",
+      "neural": "home town",
+      "top": [
+        [
+          "home town",
+          0.93771
+        ],
+        [
+          "birthplace",
+          0.01789
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "current career",
+      "expected": "job",
+      "labels": [
+        "father",
+        "friend",
+        "mentor",
+        "pet",
+        "city",
+        "job",
+        "vehicle",
+        "favourite colour"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "job",
+      "top": [
+        [
+          "job",
+          0.92044
+        ],
+        [
+          "city",
+          0.11677
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "professional occupation",
+      "expected": "job",
+      "labels": [
+        "instrument",
+        "mentor",
+        "pet",
+        "hobby",
+        "job",
+        "coach",
+        "friend",
+        "language"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "job",
+      "top": [
+        [
+          "job",
+          0.93589
+        ],
+        [
+          "friend",
+          0.01943
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "current company",
+      "expected": "employer",
+      "labels": [
+        "birthplace",
+        "favourite colour",
+        "pet",
+        "employer",
+        "instrument",
+        "coach",
+        "job",
+        "friend"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "employer",
+      "top": [
+        [
+          "employer",
+          0.88272
+        ],
+        [
+          "job",
+          0.25732
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "place of employment",
+      "expected": "workplace",
+      "labels": [
+        "workplace",
+        "father",
+        "hobby",
+        "birthplace",
+        "job",
+        "coach",
+        "manager",
+        "mentor"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "job",
+          0.80268
+        ],
+        [
+          "workplace",
+          0.16152
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "language of choice",
+      "expected": "language",
+      "labels": [
+        "language",
+        "friend",
+        "coach",
+        "job",
+        "instrument",
+        "manager",
+        "hobby",
+        "vehicle"
+      ],
+      "exact": null,
+      "lexical": "language",
+      "neural": "language",
+      "top": [
+        [
+          "language",
+          0.92283
+        ],
+        [
+          "vehicle",
+          0.01054
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "main spoken language",
+      "expected": "language",
+      "labels": [
+        "workplace",
+        "job",
+        "father",
+        "city",
+        "mentor",
+        "vehicle",
+        "birthplace",
+        "language"
+      ],
+      "exact": null,
+      "lexical": "language",
+      "neural": null,
+      "top": [
+        [
+          "language",
+          0.15
+        ],
+        [
+          "workplace",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "favourite leisure activity",
+      "expected": "hobby",
+      "labels": [
+        "vehicle",
+        "language",
+        "hobby",
+        "favourite colour",
+        "birthplace",
+        "manager",
+        "pet",
+        "mentor"
+      ],
+      "exact": null,
+      "lexical": "favourite colour",
+      "neural": "hobby",
+      "top": [
+        [
+          "hobby",
+          0.93667
+        ],
+        [
+          "mentor",
+          0.00618
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "preferred pastime",
+      "expected": "hobby",
+      "labels": [
+        "hobby",
+        "language",
+        "job",
+        "instrument",
+        "pet",
+        "manager",
+        "favourite colour",
+        "city"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "hobby",
+      "top": [
+        [
+          "hobby",
+          0.92331
+        ],
+        [
+          "favourite colour",
+          0.08465
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "closest buddy",
+      "expected": "friend",
+      "labels": [
+        "father",
+        "job",
+        "workplace",
+        "mentor",
+        "friend",
+        "favourite colour",
+        "city",
+        "coach"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "friend",
+      "top": [
+        [
+          "friend",
+          0.93408
+        ],
+        [
+          "workplace",
+          0.01599
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "best companion",
+      "expected": "friend",
+      "labels": [
+        "manager",
+        "mentor",
+        "favourite colour",
+        "hobby",
+        "birthplace",
+        "job",
+        "vehicle",
+        "friend"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "friend",
+      "top": [
+        [
+          "friend",
+          0.92006
+        ],
+        [
+          "birthplace",
+          0.04777
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "favourite hue",
+      "expected": "colour",
+      "labels": [
+        "colour",
+        "friend",
+        "city",
+        "birthplace",
+        "hobby",
+        "pet",
+        "mentor",
+        "father"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "colour",
+      "top": [
+        [
+          "colour",
+          0.89765
+        ],
+        [
+          "mentor",
+          0.02097
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "preferred shade",
+      "expected": "favourite colour",
+      "labels": [
+        "vehicle",
+        "coach",
+        "birthplace",
+        "language",
+        "pet",
+        "favourite colour",
+        "city",
+        "friend"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "favourite colour",
+      "top": [
+        [
+          "favourite colour",
+          0.91888
+        ],
+        [
+          "pet",
+          0.06176
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "animal family pet",
+      "expected": "pet",
+      "labels": [
+        "favourite colour",
+        "birthplace",
+        "pet",
+        "language",
+        "father",
+        "job",
+        "workplace",
+        "instrument"
+      ],
+      "exact": null,
+      "lexical": "pet",
+      "neural": "pet",
+      "top": [
+        [
+          "pet",
+          0.93728
+        ],
+        [
+          "father",
+          0.04293
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "favourite animal companion",
+      "expected": "pet",
+      "labels": [
+        "pet",
+        "vehicle",
+        "workplace",
+        "father",
+        "mentor",
+        "friend",
+        "city",
+        "job"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "pet",
+      "top": [
+        [
+          "pet",
+          0.92692
+        ],
+        [
+          "father",
+          0.03158
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "preferred beverage",
+      "expected": "drink",
+      "labels": [
+        "drink",
+        "vehicle",
+        "manager",
+        "hobby",
+        "job",
+        "father",
+        "favourite colour",
+        "coach"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "drink",
+      "top": [
+        [
+          "drink",
+          0.91942
+        ],
+        [
+          "favourite colour",
+          0.0784
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "meal of choice",
+      "expected": "food",
+      "labels": [
+        "mentor",
+        "food",
+        "job",
+        "birthplace",
+        "vehicle",
+        "workplace",
+        "city",
+        "pet"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "food",
+      "top": [
+        [
+          "food",
+          0.92587
+        ],
+        [
+          "birthplace",
+          0.0192
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "favourite books",
+      "expected": "book",
+      "labels": [
+        "book",
+        "vehicle",
+        "favourite colour",
+        "father",
+        "pet",
+        "job",
+        "city",
+        "manager"
+      ],
+      "exact": null,
+      "lexical": "favourite colour",
+      "neural": "book",
+      "top": [
+        [
+          "book",
+          0.91734
+        ],
+        [
+          "job",
+          0.00988
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "reading preference",
+      "expected": "book",
+      "labels": [
+        "book",
+        "birthplace",
+        "father",
+        "friend",
+        "workplace",
+        "vehicle",
+        "job",
+        "mentor"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "book",
+      "top": [
+        [
+          "book",
+          0.91486
+        ],
+        [
+          "birthplace",
+          0.00542
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "university course",
+      "expected": "subject",
+      "labels": [
+        "father",
+        "manager",
+        "subject",
+        "birthplace",
+        "city",
+        "favourite colour",
+        "workplace",
+        "friend"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "subject",
+          0.73944
+        ],
+        [
+          "city",
+          0.01809
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "place of education",
+      "expected": "school",
+      "labels": [
+        "city",
+        "mentor",
+        "pet",
+        "friend",
+        "coach",
+        "school",
+        "manager",
+        "instrument"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "school",
+          0.76824
+        ],
+        [
+          "city",
+          0.49184
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "work colleague",
+      "expected": "coworker",
+      "labels": [
+        "coworker",
+        "father",
+        "hobby",
+        "pet",
+        "mentor",
+        "coach",
+        "manager",
+        "vehicle"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "coworker",
+      "top": [
+        [
+          "coworker",
+          0.86947
+        ],
+        [
+          "coach",
+          0.01779
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "team supervisor",
+      "expected": "manager",
+      "labels": [
+        "birthplace",
+        "coach",
+        "mentor",
+        "friend",
+        "manager",
+        "vehicle",
+        "language",
+        "job"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "manager",
+      "top": [
+        [
+          "manager",
+          0.85847
+        ],
+        [
+          "coach",
+          0.11833
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "current vehicle",
+      "expected": "car",
+      "labels": [
+        "father",
+        "hobby",
+        "car",
+        "pet",
+        "coach",
+        "city",
+        "manager",
+        "favourite colour"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "car",
+      "top": [
+        [
+          "car",
+          0.87585
+        ],
+        [
+          "city",
+          0.17164
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "preferred film",
+      "expected": "movie",
+      "labels": [
+        "instrument",
+        "friend",
+        "pet",
+        "vehicle",
+        "movie",
+        "hobby",
+        "job",
+        "workplace"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "movie",
+      "top": [
+        [
+          "movie",
+          0.92235
+        ],
+        [
+          "pet",
+          0.0567
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "date of birthday",
+      "expected": "birthday",
+      "labels": [
+        "pet",
+        "birthday",
+        "vehicle",
+        "coach",
+        "favourite colour",
+        "mentor",
+        "job",
+        "language"
+      ],
+      "exact": null,
+      "lexical": "birthday",
+      "neural": null,
+      "top": [
+        [
+          "birthday",
+          0.84232
+        ],
+        [
+          "coach",
+          0.04095
+        ]
+      ]
+    },
+    {
+      "group": "combination",
+      "q": "birth place",
+      "expected": "birthplace",
+      "labels": [
+        "birthplace",
+        "job",
+        "instrument",
+        "manager",
+        "hobby",
+        "vehicle",
+        "favourite colour",
+        "mentor"
+      ],
+      "exact": null,
+      "lexical": "birthplace",
+      "neural": null,
+      "top": [
+        [
+          "birthplace",
+          0.83637
+        ],
+        [
+          "vehicle",
+          0.06894
+        ]
+      ]
+    },
+    {
+      "group": "novelLabels",
+      "q": "tutor",
+      "expected": "academic instructor",
+      "labels": [
+        "language",
+        "birthplace",
+        "father",
+        "workplace",
+        "vehicle",
+        "academic instructor",
+        "city",
+        "instrument"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "academic instructor",
+      "top": [
+        [
+          "academic instructor",
+          0.93791
+        ],
+        [
+          "workplace",
+          0.01074
+        ]
+      ]
+    },
+    {
+      "group": "novelLabels",
+      "q": "job",
+      "expected": "professional career",
+      "labels": [
+        "instrument",
+        "pet",
+        "father",
+        "professional career",
+        "mentor",
+        "manager",
+        "hobby",
+        "vehicle"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "professional career",
+      "top": [
+        [
+          "professional career",
+          0.93418
+        ],
+        [
+          "instrument",
+          0.00551
+        ]
+      ]
+    },
+    {
+      "group": "novelLabels",
+      "q": "language",
+      "expected": "native spoken tongue",
+      "labels": [
+        "mentor",
+        "coach",
+        "city",
+        "manager",
+        "friend",
+        "vehicle",
+        "instrument",
+        "native spoken tongue"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "native spoken tongue",
+      "top": [
+        [
+          "native spoken tongue",
+          0.93546
+        ],
+        [
+          "vehicle",
+          0.01233
+        ]
+      ]
+    },
+    {
+      "group": "novelLabels",
+      "q": "musical instrument",
+      "expected": "music instrument played",
+      "labels": [
+        "coach",
+        "language",
+        "city",
+        "friend",
+        "hobby",
+        "music instrument played",
+        "vehicle",
+        "workplace"
+      ],
+      "exact": null,
+      "lexical": "music instrument played",
+      "neural": "music instrument played",
+      "top": [
+        [
+          "music instrument played",
+          0.93799
+        ],
+        [
+          "language",
+          0.01152
+        ]
+      ]
+    },
+    {
+      "group": "novelLabels",
+      "q": "city",
+      "expected": "current home town",
+      "labels": [
+        "father",
+        "vehicle",
+        "mentor",
+        "pet",
+        "current home town",
+        "job",
+        "manager",
+        "instrument"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "current home town",
+      "top": [
+        [
+          "current home town",
+          0.92184
+        ],
+        [
+          "vehicle",
+          0.00891
+        ]
+      ]
+    },
+    {
+      "group": "novelLabels",
+      "q": "coach",
+      "expected": "team trainer",
+      "labels": [
+        "birthplace",
+        "friend",
+        "language",
+        "instrument",
+        "manager",
+        "pet",
+        "team trainer",
+        "father"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "team trainer",
+      "top": [
+        [
+          "team trainer",
+          0.89509
+        ],
+        [
+          "friend",
+          0.01008
+        ]
+      ]
+    },
+    {
+      "group": "novelLabels",
+      "q": "pastime",
+      "expected": "leisure hobby",
+      "labels": [
+        "leisure hobby",
+        "father",
+        "favourite colour",
+        "manager",
+        "language",
+        "job",
+        "pet",
+        "friend"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "leisure hobby",
+      "top": [
+        [
+          "leisure hobby",
+          0.92145
+        ],
+        [
+          "friend",
+          0.0061
+        ]
+      ]
+    },
+    {
+      "group": "novelLabels",
+      "q": "company",
+      "expected": "current workplace",
+      "labels": [
+        "job",
+        "language",
+        "pet",
+        "friend",
+        "manager",
+        "mentor",
+        "current workplace",
+        "father"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "current workplace",
+      "top": [
+        [
+          "current workplace",
+          0.83071
+        ],
+        [
+          "job",
+          0.00529
+        ]
+      ]
+    },
+    {
+      "group": "novelLabels",
+      "q": "friend",
+      "expected": "closest mate",
+      "labels": [
+        "workplace",
+        "father",
+        "mentor",
+        "city",
+        "closest mate",
+        "instrument",
+        "favourite colour",
+        "manager"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "closest mate",
+      "top": [
+        [
+          "closest mate",
+          0.93323
+        ],
+        [
+          "father",
+          0.02341
+        ]
+      ]
+    },
+    {
+      "group": "novelLabels",
+      "q": "favourite colour",
+      "expected": "preferred hue",
+      "labels": [
+        "coach",
+        "vehicle",
+        "friend",
+        "city",
+        "preferred hue",
+        "hobby",
+        "mentor",
+        "job"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "preferred hue",
+      "top": [
+        [
+          "preferred hue",
+          0.91059
+        ],
+        [
+          "city",
+          0.02232
+        ]
+      ]
+    },
+    {
+      "group": "novelLabels",
+      "q": "book",
+      "expected": "preferred novel",
+      "labels": [
+        "instrument",
+        "father",
+        "language",
+        "hobby",
+        "coach",
+        "preferred novel",
+        "job",
+        "workplace"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "preferred novel",
+      "top": [
+        [
+          "preferred novel",
+          0.91366
+        ],
+        [
+          "instrument",
+          0.01273
+        ]
+      ]
+    },
+    {
+      "group": "novelLabels",
+      "q": "pet",
+      "expected": "family animal companion",
+      "labels": [
+        "language",
+        "city",
+        "favourite colour",
+        "job",
+        "family animal companion",
+        "vehicle",
+        "workplace",
+        "instrument"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "family animal companion",
+      "top": [
+        [
+          "family animal companion",
+          0.93397
+        ],
+        [
+          "favourite colour",
+          0.01408
+        ]
+      ]
+    },
+    {
+      "group": "distinct",
+      "q": "Which sport does Pat play?",
+      "expected": "sport",
+      "labels": [
+        "instrument",
+        "language",
+        "job",
+        "mentor",
+        "workplace",
+        "birthplace",
+        "pet",
+        "sport"
+      ],
+      "exact": null,
+      "lexical": "sport",
+      "neural": "sport",
+      "top": [
+        [
+          "sport",
+          0.93456
+        ],
+        [
+          "workplace",
+          0.01004
+        ]
+      ]
+    },
+    {
+      "group": "distinct",
+      "q": "Which musical instrument does Ali play?",
+      "expected": "instrument",
+      "labels": [
+        "job",
+        "favourite colour",
+        "pet",
+        "friend",
+        "instrument",
+        "language",
+        "city",
+        "sport"
+      ],
+      "exact": null,
+      "lexical": "instrument",
+      "neural": "instrument",
+      "top": [
+        [
+          "instrument",
+          0.93577
+        ],
+        [
+          "language",
+          0.0124
+        ]
+      ]
+    },
+    {
+      "group": "distinct",
+      "q": "Where does Bri work?",
+      "expected": "workplace",
+      "labels": [
+        "workplace",
+        "friend",
+        "birthplace",
+        "vehicle",
+        "job",
+        "pet",
+        "father",
+        "favourite colour"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "workplace",
+      "top": [
+        [
+          "workplace",
+          0.93728
+        ],
+        [
+          "favourite colour",
+          0.00416
+        ]
+      ]
+    },
+    {
+      "group": "distinct",
+      "q": "What does Bri do for work?",
+      "expected": "occupation",
+      "labels": [
+        "occupation",
+        "city",
+        "birthplace",
+        "father",
+        "friend",
+        "language",
+        "employer",
+        "instrument"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "occupation",
+      "top": [
+        [
+          "occupation",
+          0.93876
+        ],
+        [
+          "friend",
+          0.01165
+        ]
+      ]
+    },
+    {
+      "group": "distinct",
+      "q": "Who is Tao’s teacher?",
+      "expected": "mentor",
+      "labels": [
+        "father",
+        "birthplace",
+        "coach",
+        "vehicle",
+        "instrument",
+        "city",
+        "mentor",
+        "manager"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "mentor",
+      "top": [
+        [
+          "mentor",
+          0.93585
+        ],
+        [
+          "coach",
+          0.01283
+        ]
+      ]
+    },
+    {
+      "group": "distinct",
+      "q": "Who is Tao’s trainer?",
+      "expected": "coach",
+      "labels": [
+        "mentor",
+        "birthplace",
+        "workplace",
+        "instrument",
+        "favourite colour",
+        "coach",
+        "hobby",
+        "job"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "coach",
+      "top": [
+        [
+          "coach",
+          0.93829
+        ],
+        [
+          "job",
+          0.01453
+        ]
+      ]
+    },
+    {
+      "group": "distinct",
+      "q": "favourite colour",
+      "expected": "favourite colour",
+      "labels": [
+        "favourite food",
+        "friend",
+        "coach",
+        "vehicle",
+        "favourite colour",
+        "birthplace",
+        "instrument",
+        "father"
+      ],
+      "exact": "favourite colour",
+      "lexical": "favourite colour",
+      "neural": "favourite colour",
+      "top": [
+        [
+          "favourite colour",
+          1
+        ],
+        [
+          "coach",
+          0.0094
+        ]
+      ]
+    },
+    {
+      "group": "distinct",
+      "q": "mother tongue",
+      "expected": "language",
+      "labels": [
+        "language",
+        "pet",
+        "job",
+        "favourite colour",
+        "mother",
+        "birthplace",
+        "city",
+        "workplace"
+      ],
+      "exact": null,
+      "lexical": "mother",
+      "neural": "language",
+      "top": [
+        [
+          "language",
+          0.93241
+        ],
+        [
+          "mother",
+          0.02939
+        ]
+      ]
+    },
+    {
+      "group": "distinct",
+      "q": "birth city",
+      "expected": "birthplace",
+      "labels": [
+        "current city",
+        "friend",
+        "birthplace",
+        "favourite colour",
+        "mentor",
+        "workplace",
+        "language",
+        "coach"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "birthplace",
+      "top": [
+        [
+          "birthplace",
+          0.93669
+        ],
+        [
+          "current city",
+          0.00518
+        ]
+      ]
+    },
+    {
+      "group": "distinct",
+      "q": "where born",
+      "expected": "birthplace",
+      "labels": [
+        "instrument",
+        "birthplace",
+        "birthday",
+        "workplace",
+        "hobby",
+        "vehicle",
+        "friend",
+        "father"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "birthplace",
+      "top": [
+        [
+          "birthplace",
+          0.93683
+        ],
+        [
+          "father",
+          0.20389
+        ]
+      ]
+    },
+    {
+      "group": "distinct",
+      "q": "favourite meal",
+      "expected": "food",
+      "labels": [
+        "mentor",
+        "father",
+        "pet",
+        "instrument",
+        "job",
+        "vehicle",
+        "drink",
+        "food"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "food",
+      "top": [
+        [
+          "food",
+          0.93722
+        ],
+        [
+          "job",
+          0.00868
+        ]
+      ]
+    },
+    {
+      "group": "distinct",
+      "q": "field of study",
+      "expected": "subject",
+      "labels": [
+        "friend",
+        "workplace",
+        "school",
+        "job",
+        "favourite colour",
+        "vehicle",
+        "coach",
+        "subject"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": "subject",
+      "top": [
+        [
+          "subject",
+          0.93832
+        ],
+        [
+          "job",
+          0.00194
+        ]
+      ]
+    },
+    {
+      "group": "custom",
+      "q": "What is Ola’s constellation code?",
+      "expected": "constellation code",
+      "labels": [
+        "hobby",
+        "instrument",
+        "constellation code",
+        "pet",
+        "father",
+        "manager",
+        "coach",
+        "vehicle"
+      ],
+      "exact": "constellation code",
+      "lexical": "constellation code",
+      "neural": "constellation code",
+      "top": [
+        [
+          "constellation code",
+          0.99
+        ],
+        [
+          "hobby",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "custom",
+      "q": "What is Ola’s mango variety?",
+      "expected": "mango variety",
+      "labels": [
+        "hobby",
+        "job",
+        "workplace",
+        "mango variety",
+        "father",
+        "vehicle",
+        "manager",
+        "birthplace"
+      ],
+      "exact": "mango variety",
+      "lexical": "mango variety",
+      "neural": "mango variety",
+      "top": [
+        [
+          "mango variety",
+          0.99
+        ],
+        [
+          "hobby",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "custom",
+      "q": "What is Ola’s stage moniker?",
+      "expected": "stage moniker",
+      "labels": [
+        "stage moniker",
+        "father",
+        "vehicle",
+        "city",
+        "pet",
+        "hobby",
+        "instrument",
+        "manager"
+      ],
+      "exact": "stage moniker",
+      "lexical": "stage moniker",
+      "neural": "stage moniker",
+      "top": [
+        [
+          "stage moniker",
+          0.99
+        ],
+        [
+          "father",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "custom",
+      "q": "What is Ola’s tram route?",
+      "expected": "tram route",
+      "labels": [
+        "friend",
+        "instrument",
+        "hobby",
+        "job",
+        "tram route",
+        "father",
+        "mentor",
+        "birthplace"
+      ],
+      "exact": "tram route",
+      "lexical": "tram route",
+      "neural": "tram route",
+      "top": [
+        [
+          "tram route",
+          0.99
+        ],
+        [
+          "friend",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "custom",
+      "q": "What is Ola’s garden plot?",
+      "expected": "garden plot",
+      "labels": [
+        "hobby",
+        "language",
+        "vehicle",
+        "mentor",
+        "favourite colour",
+        "father",
+        "instrument",
+        "garden plot"
+      ],
+      "exact": "garden plot",
+      "lexical": "garden plot",
+      "neural": "garden plot",
+      "top": [
+        [
+          "garden plot",
+          0.99
+        ],
+        [
+          "hobby",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "custom",
+      "q": "What is Ola’s cabin number?",
+      "expected": "cabin number",
+      "labels": [
+        "language",
+        "mentor",
+        "cabin number",
+        "coach",
+        "vehicle",
+        "favourite colour",
+        "birthplace",
+        "workplace"
+      ],
+      "exact": "cabin number",
+      "lexical": "cabin number",
+      "neural": "cabin number",
+      "top": [
+        [
+          "cabin number",
+          0.99
+        ],
+        [
+          "language",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "custom",
+      "q": "What is Ola’s team mascot?",
+      "expected": "team mascot",
+      "labels": [
+        "birthplace",
+        "job",
+        "city",
+        "pet",
+        "mentor",
+        "manager",
+        "team mascot",
+        "language"
+      ],
+      "exact": "team mascot",
+      "lexical": "team mascot",
+      "neural": "team mascot",
+      "top": [
+        [
+          "team mascot",
+          0.99
+        ],
+        [
+          "birthplace",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "custom",
+      "q": "What is Ola’s coffee order?",
+      "expected": "coffee order",
+      "labels": [
+        "job",
+        "favourite colour",
+        "birthplace",
+        "pet",
+        "workplace",
+        "vehicle",
+        "father",
+        "coffee order"
+      ],
+      "exact": "coffee order",
+      "lexical": "coffee order",
+      "neural": "coffee order",
+      "top": [
+        [
+          "coffee order",
+          0.99
+        ],
+        [
+          "job",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "custom",
+      "q": "What is Ola’s quest token?",
+      "expected": "quest token",
+      "labels": [
+        "mentor",
+        "language",
+        "coach",
+        "quest token",
+        "vehicle",
+        "father",
+        "pet",
+        "job"
+      ],
+      "exact": "quest token",
+      "lexical": "quest token",
+      "neural": "quest token",
+      "top": [
+        [
+          "quest token",
+          0.99
+        ],
+        [
+          "mentor",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "custom",
+      "q": "What is Ola’s lunar month?",
+      "expected": "lunar month",
+      "labels": [
+        "favourite colour",
+        "hobby",
+        "lunar month",
+        "coach",
+        "workplace",
+        "mentor",
+        "father",
+        "birthplace"
+      ],
+      "exact": "lunar month",
+      "lexical": "lunar month",
+      "neural": "lunar month",
+      "top": [
+        [
+          "lunar month",
+          0.99
+        ],
+        [
+          "favourite colour",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "custom",
+      "q": "What is Ola’s rental district?",
+      "expected": "rental district",
+      "labels": [
+        "vehicle",
+        "friend",
+        "instrument",
+        "coach",
+        "city",
+        "job",
+        "rental district",
+        "language"
+      ],
+      "exact": "rental district",
+      "lexical": "rental district",
+      "neural": "rental district",
+      "top": [
+        [
+          "rental district",
+          0.99
+        ],
+        [
+          "vehicle",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "custom",
+      "q": "What is Ola’s kayak model?",
+      "expected": "kayak model",
+      "labels": [
+        "job",
+        "birthplace",
+        "kayak model",
+        "pet",
+        "instrument",
+        "language",
+        "friend",
+        "vehicle"
+      ],
+      "exact": "kayak model",
+      "lexical": "kayak model",
+      "neural": "kayak model",
+      "top": [
+        [
+          "kayak model",
+          0.99
+        ],
+        [
+          "job",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "play",
+      "expected": null,
+      "labels": [
+        "job",
+        "instrument",
+        "birthplace",
+        "hobby",
+        "city",
+        "sport",
+        "workplace",
+        "manager"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "sport",
+          0.66077
+        ],
+        [
+          "instrument",
+          0.65207
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "plays",
+      "expected": null,
+      "labels": [
+        "birthplace",
+        "favourite colour",
+        "hobby",
+        "game",
+        "job",
+        "coach",
+        "language",
+        "musical instrument"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "game",
+          0.65884
+        ],
+        [
+          "musical instrument",
+          0.65842
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "work",
+      "expected": null,
+      "labels": [
+        "instrument",
+        "occupation",
+        "mentor",
+        "hobby",
+        "manager",
+        "birthplace",
+        "employer",
+        "city"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "occupation",
+          0.66331
+        ],
+        [
+          "employer",
+          0.65496
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "home",
+      "expected": null,
+      "labels": [
+        "city",
+        "friend",
+        "language",
+        "father",
+        "country",
+        "instrument",
+        "mentor",
+        "job"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "city",
+          0.66655
+        ],
+        [
+          "country",
+          0.65614
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "tutor",
+      "expected": null,
+      "labels": [
+        "job",
+        "language",
+        "hobby",
+        "teacher",
+        "favourite colour",
+        "mentor",
+        "friend",
+        "workplace"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "mentor",
+          0.93872
+        ],
+        [
+          "teacher",
+          0.93696
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "instructor",
+      "expected": null,
+      "labels": [
+        "teacher",
+        "hobby",
+        "job",
+        "father",
+        "favourite colour",
+        "language",
+        "pet",
+        "tutor"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "tutor",
+          0.93846
+        ],
+        [
+          "teacher",
+          0.93526
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "guide",
+      "expected": null,
+      "labels": [
+        "language",
+        "job",
+        "birthplace",
+        "adviser",
+        "mentor",
+        "father",
+        "workplace",
+        "pet"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "mentor",
+          0.93484
+        ],
+        [
+          "adviser",
+          0.93461
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "trainer",
+      "expected": null,
+      "labels": [
+        "hobby",
+        "coach",
+        "personal trainer",
+        "friend",
+        "mentor",
+        "workplace",
+        "vehicle",
+        "father"
+      ],
+      "exact": null,
+      "lexical": "personal trainer",
+      "neural": null,
+      "top": [
+        [
+          "coach",
+          0.93829
+        ],
+        [
+          "personal trainer",
+          0.93788
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "workplace",
+      "expected": null,
+      "labels": [
+        "vehicle",
+        "manager",
+        "mentor",
+        "father",
+        "employer",
+        "job",
+        "company",
+        "city"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "company",
+          0.93561
+        ],
+        [
+          "employer",
+          0.93272
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "home town",
+      "expected": null,
+      "labels": [
+        "workplace",
+        "vehicle",
+        "friend",
+        "mentor",
+        "city",
+        "current city",
+        "manager",
+        "father"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "current city",
+          0.93747
+        ],
+        [
+          "city",
+          0.9353
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "leisure activity",
+      "expected": null,
+      "labels": [
+        "hobby",
+        "pet",
+        "city",
+        "pastime",
+        "favourite colour",
+        "manager",
+        "instrument",
+        "vehicle"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "hobby",
+          0.93817
+        ],
+        [
+          "pastime",
+          0.93635
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "occupation",
+      "expected": null,
+      "labels": [
+        "friend",
+        "city",
+        "career",
+        "job",
+        "pet",
+        "hobby",
+        "language",
+        "workplace"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "career",
+          0.93779
+        ],
+        [
+          "job",
+          0.93631
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "close friend",
+      "expected": null,
+      "labels": [
+        "buddy",
+        "workplace",
+        "job",
+        "city",
+        "favourite colour",
+        "language",
+        "pal",
+        "manager"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "pal",
+          0.9395
+        ],
+        [
+          "buddy",
+          0.93937
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "Where does Eli live?",
+      "expected": null,
+      "labels": [
+        "friend",
+        "coach",
+        "location",
+        "pet",
+        "language",
+        "town",
+        "mentor",
+        "manager"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "location",
+          0.93831
+        ],
+        [
+          "town",
+          0.93302
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "What does Eli speak?",
+      "expected": null,
+      "labels": [
+        "mentor",
+        "instrument",
+        "hobby",
+        "mother tongue",
+        "language",
+        "father",
+        "job",
+        "pet"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "language",
+          0.93776
+        ],
+        [
+          "mother tongue",
+          0.93668
+        ]
+      ]
+    },
+    {
+      "group": "ambiguous",
+      "q": "colour",
+      "expected": null,
+      "labels": [
+        "friend",
+        "manager",
+        "workplace",
+        "hue",
+        "pet",
+        "shade",
+        "coach",
+        "job"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "shade",
+          0.93074
+        ],
+        [
+          "hue",
+          0.92843
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "What colour is Aya’s dog?",
+      "expected": null,
+      "labels": [
+        "pet",
+        "favourite colour"
+      ],
+      "exact": null,
+      "lexical": "favourite colour",
+      "neural": null,
+      "top": [
+        [
+          "pet",
+          0.03315
+        ],
+        [
+          "favourite colour",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "What city does Shaw work in?",
+      "expected": null,
+      "labels": [
+        "city",
+        "workplace"
+      ],
+      "exact": null,
+      "lexical": "city",
+      "neural": null,
+      "top": [
+        [
+          "city",
+          0.01332
+        ],
+        [
+          "workplace",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "job location",
+      "expected": null,
+      "labels": [
+        "location",
+        "workplace"
+      ],
+      "exact": null,
+      "lexical": "location",
+      "neural": null,
+      "top": [
+        [
+          "location",
+          0.01094
+        ],
+        [
+          "workplace",
+          0.00064
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "Where does Cam play?",
+      "expected": null,
+      "labels": [
+        "city",
+        "instrument"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "city",
+          0.04096
+        ],
+        [
+          "instrument",
+          0.01809
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "favourite teacher",
+      "expected": null,
+      "labels": [
+        "school",
+        "mentor"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "mentor",
+          0.04284
+        ],
+        [
+          "school",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "Which language does Eli teach?",
+      "expected": null,
+      "labels": [
+        "language",
+        "teacher"
+      ],
+      "exact": null,
+      "lexical": "language",
+      "neural": null,
+      "top": [
+        [
+          "language",
+          0.01244
+        ],
+        [
+          "teacher",
+          0.00728
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "Which instrument does Jo teach?",
+      "expected": null,
+      "labels": [
+        "mentor",
+        "instrument"
+      ],
+      "exact": null,
+      "lexical": "instrument",
+      "neural": null,
+      "top": [
+        [
+          "instrument",
+          0.01556
+        ],
+        [
+          "mentor",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "work hours",
+      "expected": null,
+      "labels": [
+        "employer",
+        "occupation"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "occupation",
+          0.00578
+        ],
+        [
+          "employer",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "favourite number",
+      "expected": null,
+      "labels": [
+        "favourite colour",
+        "preference"
+      ],
+      "exact": null,
+      "lexical": "favourite colour",
+      "neural": null,
+      "top": [
+        [
+          "favourite colour",
+          0.15
+        ],
+        [
+          "preference",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "capital city",
+      "expected": null,
+      "labels": [
+        "city",
+        "country"
+      ],
+      "exact": null,
+      "lexical": "city",
+      "neural": null,
+      "top": [
+        [
+          "city",
+          0.225
+        ],
+        [
+          "country",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "old workplace address",
+      "expected": null,
+      "labels": [
+        "city",
+        "employer"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "city",
+          0
+        ],
+        [
+          "employer",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "room colour",
+      "expected": null,
+      "labels": [
+        "room number",
+        "favourite colour"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "room number",
+          0.15
+        ],
+        [
+          "favourite colour",
+          0.15
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "pet age",
+      "expected": null,
+      "labels": [
+        "age",
+        "pet"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "age",
+          0.76696
+        ],
+        [
+          "pet",
+          0.55049
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "friend’s birthday month",
+      "expected": null,
+      "labels": [
+        "birthday",
+        "friend"
+      ],
+      "exact": null,
+      "lexical": "birthday",
+      "neural": null,
+      "top": [
+        [
+          "birthday",
+          0.225
+        ],
+        [
+          "friend",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "school mascot",
+      "expected": null,
+      "labels": [
+        "team mascot",
+        "school"
+      ],
+      "exact": null,
+      "lexical": "school",
+      "neural": null,
+      "top": [
+        [
+          "school",
+          0.225
+        ],
+        [
+          "team mascot",
+          0.15
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "summer pastime abroad",
+      "expected": null,
+      "labels": [
+        "hobby",
+        "country"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "hobby",
+          0
+        ],
+        [
+          "country",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "father",
+      "expected": null,
+      "labels": [
+        "mother",
+        "parent"
+      ],
+      "exact": null,
+      "lexical": "mother",
+      "neural": null,
+      "top": [
+        [
+          "mother",
+          0
+        ],
+        [
+          "parent",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "youngest daughter",
+      "expected": null,
+      "labels": [
+        "child",
+        "son"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "son",
+          0.02069
+        ],
+        [
+          "child",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "pet turtle",
+      "expected": null,
+      "labels": [
+        "cat",
+        "dog"
+      ],
+      "exact": null,
+      "lexical": null,
+      "neural": null,
+      "top": [
+        [
+          "cat",
+          0
+        ],
+        [
+          "dog",
+          0
+        ]
+      ]
+    },
+    {
+      "group": "unsupported",
+      "q": "best friend’s address",
+      "expected": null,
+      "labels": [
+        "city",
+        "best friend"
+      ],
+      "exact": null,
+      "lexical": "best friend",
+      "neural": null,
+      "top": [
+        [
+          "best friend",
+          0.15
+        ],
+        [
+          "city",
+          0
+        ]
+      ]
+    }
+  ]
+}

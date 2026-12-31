@@ -3,6 +3,7 @@ import {collections,collectionFor} from '../src/series.mjs';
 import {readFileSync,readdirSync} from 'node:fs';
 import {deflateRawSync,crc32} from 'node:zlib';
 import {build} from 'esbuild';
+import {buildConversation} from './conversation.mjs';
 import {png} from './previews.mjs';
 import {rules} from '../src/local-rules.mjs';
 import {rulesPreviews} from './rules-previews.mjs';
@@ -144,6 +145,7 @@ export async function buildTrials(write){
   await followupPreviews(write);
   for(const item of trials){
     const key=item[0];
+    if(key==='recall-conversation')continue;
     write(key+'.js',Buffer.concat([Buffer.from('/*! Includes ZIPP GPU Lab, Apache-2.0. See zipp-NOTICE.txt and zipp-LICENSE.txt. */\n'),await bundle(key,false)]));
     write('downloads/'+key+'.softn',await pack(item));
     if(isLab(key)){
@@ -216,4 +218,5 @@ export async function buildTrials(write){
   for(let i=0;i<116;i++)await m.step();
   write('figures/maze.png',png(...routes(m,'lag',true)));
   m.dispose();
+  return buildConversation(write,archive);
 }

@@ -6,11 +6,13 @@ export const labs=[
   ['dreaming','Dreaming','Can replay help memory without inventing facts? Watch five copies of the same story diverge.']
 ];
 export const recallApps=labs.map(([part,title,about])=>['recall-'+part,'Recall · '+title,about]);
+export const conversation=['recall-conversation','Recall Conversation','Teach custom facts and test sleep and repair. Then follow a small Transformer through five memory reads.'];
 export const isLab=id=>recallApps.some(([key])=>key===id);
+export const isRecallStudy=id=>id===conversation[0]||isLab(id);
 export const part=id=>id.slice(7);
 export function labLinks(active=''){
   return '<nav class="memory-links" aria-label="Recall experiments">'+
-    [['','Recall 4'],...labs].map(([name,label])=>'<a '+(name===active?'aria-current="page" ':'')+
+    [['','Recall 4'],['conversation','Conversation'],...labs].map(([name,label])=>'<a '+(name===active?'aria-current="page" ':'')+
     'href="@/experiments/recall'+(name?'-'+name:'')+'/index.html">'+label+'</a>').join('')+'</nav>';
 }
 

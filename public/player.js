@@ -19,10 +19,11 @@ if(current){
     const {mountSoftNContainer}=await import('./softn/runtime/softn.js');
     const host=document.getElementById('guest');
     const source=current.querySelector('[download]').href;
-    const app=await mountSoftNContainer(host,{source,...(current.dataset.app==='recall'?{appId:'com.neuralautomata.recall'}:{}),runtimeUrl:new URL('runtime/',location.href).href});
+    const app=await mountSoftNContainer(host,{source,...(current.dataset.app==='recall'?{appId:'com.neuralautomata.recall'}:
+      current.dataset.app==='recall-conversation'?{appId:'com.neuralautomata.recall-conversation'}:{}),runtimeUrl:new URL('runtime/',location.href).href});
     // Use the guest content's measured height so the page has one scrollbar.
     const root=app.shadowRoot;
-    if(current.dataset.app.startsWith('recall-')){
+    if(current.dataset.app.startsWith('recall-')&&current.dataset.app!=='recall-conversation'){
       document.addEventListener('visibilitychange',()=>{
         const play=root.querySelector('#play');
         if(document.hidden&&play?.textContent==='Pause')play.click();

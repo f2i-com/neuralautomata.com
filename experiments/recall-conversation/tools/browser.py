@@ -1,0 +1,388 @@
+"""Exercise the offline app, both ZIPP backends and the actual SoftN player."""
+
+import asyncio
+from argparse import ArgumentParser
+from contextlib import contextmanager
+import socket
+import subprocess
+import sys
+from time import monotonic, sleep
+
+from playwright.async_api import async_playwright
+
+from package import APP_ID, APP_NAME, ROOT, verify
+
+
+BASE = 'http://127.0.0.1:4190'
+SITE = ROOT.parents[1] if ROOT.parent.name=='experiments' else ROOT.parent / 'neuralautomata.com'
+OFFLINE = (ROOT / 'index.html').as_uri()
+FIVE = "What is Mira's friend's mentor's friend's mentor's job?"
+
+
+@contextmanager
+def preview():
+    """Reuse the preview or run its loopback-only server for this test."""
+    def running():
+        try:
+            with socket.create_connection(('127.0.0.1', 4190), timeout=0.3):
+                return True
+        except OSError:
+            return False
+
+    if not BASE.startswith("http://127.0.0.1:4190") or running():
+        yield
+        return
+    server = subprocess.Popen(['node', 'tools/preview.mjs', '4190'], cwd=SITE,
+                              creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    try:
+        deadline = monotonic() + 10
+        while not running():
+            if server.poll() is not None or monotonic() > deadline:
+                raise RuntimeError('Could not start the local Neural Automata preview')
+            sleep(0.05)
+        yield
+    finally:
+        server.terminate()
+        server.wait(timeout=5)
+
+
+async def expose(route):
+    # Expose the closed guest root for read-only assertions in this test context.
+    response = await route.fetch()
+    source = await response.text()
+    source = source.replace('loading.hidden=true;', '''
+        window.testRoot = app.shadowRoot;
+        window.testGuest = [app.appId, app.manifest.id, app.manifest.name, app.engineTier];
+        loading.hidden=true;''', 1)
+    await route.fulfill(response=response, body=source)
+
+
+async def exercise(page, mode, width, errors, capacity):
+    guest = mode=='SoftN'
+    tag = (mode, width)
+    observations = []
+
+    async def snapshot():
+        return await page.evaluate("""guest => {
+            const root = guest ? window.testRoot : document.getElementById('conversation-host')?.shadowRoot || document;
+            const app = root?.querySelector('#app');
+            if (!app) return {loading:document.querySelector('#loading')?.textContent};
+            const el = id => root.querySelector('#'+id);
+            const text = id => el(id)?.getClientRects().length ? el(id).textContent.trim() : '';
+            const overflow = [];
+            if (document.documentElement.scrollWidth > innerWidth+1) overflow.push('page');
+            for (const id of ['app','answer','evidence','entry','send','two','meet','five','dispute',
+                              'choice-a','choice-b','step-0','step-1','step-2','step-3','step-4','rows','pages','confirm','session',
+                              'edit-form-0','edit-form-1','correct','samples','transcript','lab-answer','lab-input','cell-map','open-lab','lab-test','loss-report','lab-rows','lab-open']) {
+                const e = el(id);
+                if (!e?.getClientRects().length || (id==='rows' && text('blank'))) continue;
+                const b = e.getBoundingClientRect();
+                if (b.left < -1 || b.right > innerWidth+1 || b.width<=0 || b.height<=0 ||
+                    (e.clientWidth && e.scrollWidth>e.clientWidth+1)) overflow.push(id);
+            }
+            const steps = [0,1,2,3,4].filter(i=>text('step-'+i))
+                .map(i=>[text('who-'+i),text('field-'+i),text('value-'+i)]);
+            return {ready:app.matches('[data-ready=yes][aria-busy=false]'), steps,
+                    input:el('entry')?.value, answer:text('answer'), prompt:text('question'),
+                    sample:text('meet-text'), transcript:text('transcript'),
+                    edit1:!!text('edit-form-1'), change1:el('change-1')?.value,
+                    error1:text('error-1'), other:text('word-1'), total:text('total'),
+                    evidence:text('evidence'), choice:text('choice-b'), first:text('choice-a'),
+                    page:text('page'), firstPerson:text('person-0'), confirm:text('warning'),
+                    empty:!!text('blank'), ratings:text('ratings'),
+                    guest:window.testGuest, overflow, processor:document.querySelector('#processor')?.textContent,
+                    active:text('lab-answer'), map:text('open-total'), writes:text('open-queue'), copies:text('open-copies'),
+                    research:text('lab-note'), status:text('sleep-info'), loss:text('loss-explain'), saved:text('lab-save'),
+                    control:text('wake-score'), treated:text('sleep-score'), option:text('match-a'), otherOption:text('match-b'),
+                    query:el('lab-input')?.value, prompt2:text('lab-question'), path:text('lab-path'),
+                    settled:el('open-lab')?.getAttribute('aria-busy')==='false'};
+        }""", guest)
+
+    async def wait(phase, matches=lambda s: True):
+        # An event sent to a guest can leave the previous ready frame visible
+        # for a moment. Check the specific result of each interaction.
+        deadline = monotonic() + 25
+        while True:
+            state = await snapshot()
+            if errors or monotonic() > deadline:
+                raise AssertionError((tag, phase, state, errors[:5]))
+            if state.get('ready') and matches(state):
+                assert not state['overflow'], (tag, phase, state)
+                if guest:
+                    assert state['guest'] == [APP_ID, APP_ID, APP_NAME, 'lite'], (tag, state)
+                return state
+            await page.wait_for_timeout(40)
+
+    async def press(key):
+        if guest:
+            deadline = monotonic() + 15
+            while not await page.evaluate("""id => {
+                const el = window.testRoot.querySelector('#'+id);
+                return el && !el.disabled && el.getClientRects().length;
+            }""", key):
+                if errors or monotonic() > deadline:
+                    raise AssertionError((tag, key, await snapshot(), errors[:4]))
+                await page.wait_for_timeout(40)
+            point = await page.evaluate("""async id => {
+                const el = window.testRoot.querySelector('#'+id);
+                el.scrollIntoView({behavior:'instant', block:'center'});
+                await new Promise(requestAnimationFrame);
+                const b = el.getBoundingClientRect();
+                return [b.left+b.width/2, b.top+b.height/2];
+            }""", key)
+            if width < 500:
+                await page.touchscreen.tap(*point)
+            else:
+                await page.mouse.click(*point)
+        elif width < 500:
+            await page.tap('#' + key)
+        else:
+            await page.click('#' + key)
+
+    async def send(text):
+        await press('entry')
+        await page.keyboard.press('Control+A')
+        await page.keyboard.insert_text(text)
+        before = await wait('enter ' + text, lambda s: s['input'] == text)
+        await press('send')
+        await wait('send ' + text, lambda s: any(s[k] != before[k] for k in ('input', 'answer', 'evidence')))
+
+    async def result(phase, answer, *path):
+        state = await wait(phase, lambda s: s['answer'] == answer and not s['choice'])
+        if path:
+            assert state['evidence'] and path[-1] == answer, (tag, phase, state)
+            actual = [(who, value) for who, field, value in state['steps'] if field]
+            assert actual == list(zip(path, path[1:])), (tag, phase, state, path)
+        observations.append((phase, answer, state['steps']))
+
+    await page.goto(OFFLINE if mode=='file' else BASE+('/softn/#recall-conversation' if guest else '/experiments/recall-conversation/'))
+    async def check_open(value):
+        s=await wait(value,lambda s:s['settled'] and s['active']==value)
+        observations.append((s['prompt2'], s['active'], s['path']))
+        return s
+    async def type_open(text,expected):
+        await press('lab-input')
+        await page.keyboard.press('Control+A')
+        await page.keyboard.insert_text(text)
+        await wait('type',lambda s:s['query']==text)
+        await press('lab-send')
+        return await check_open(expected)
+    s=await check_open('cello')
+    if mode in ('JavaScript','WebAssembly'):
+        assert mode in s['processor'],s
+    assert 'mentor' in s['path'] and 'instrument' in s['path'] and s['map']=='12'
+    await press('lab-test')
+    await wait('paired trial',lambda s:s['control']=='9 / 12' and s['treated']=='11 / 12')
+    await press('lab-repair')
+    await wait('repair',lambda s:s['loss'].startswith('Repaired'))
+    await press('lose100')
+    await wait('total erasure',lambda s:s['control']=='0 / 12' and s['treated']=='0 / 12')
+    await press('lab-return')
+    await wait('original',lambda s:s['map']=='12' and not s['loss'])
+    await press('example-chain')
+    await check_open('baker')
+    await press('example-field')
+    await check_open('Remembered')
+    await press('example-field')
+    await check_open('Lyra')
+    await press('example-both')
+    s=await check_open('Which field?')
+    assert sorted([s['option'],s['otherOption']])==['instrument','sport'],s
+    await press('match-a' if s['option']=='sport' else 'match-b')
+    await check_open('tennis')
+    await type_open('Mira’s constellation is Orion.','Try rephrasing')
+    await type_open('Actually, Mira’s constellation is Orion.','Updated')
+    await type_open('What is Mira’s constellation?','Orion')
+    await press('lab-sleep')
+    await wait('consolidation',lambda s:s['copies']=='56' and s['writes']=='0')
+    await page.reload()
+    await check_open('Memory restored')
+    await type_open('What is Mira’s constellation?','Orion')
+    if capacity:
+        await press('lab-auto')
+        await type_open('Iva’s tree is pine.','Remembered')
+        await wait('idle',lambda s:s['copies']=='60' and s['writes']=='0')
+        await press('lab-auto')
+    await press('classic-open')
+    await result('initial two steps', 'Perth', 'Mira', 'Leo', 'Perth')
+    await press('meet')
+    await result('introduce a person', 'Leo', 'Mira', 'Leo')
+    await wait('follow-up offered', lambda s: s['sample'] == 'What does he do?')
+    await press('meet')
+    await result('pronoun', 'chef', 'Leo', 'chef')
+    await wait('repeat offered', lambda s: s['sample'] == 'What about Eva?')
+    await press('meet')
+    await result('repeat previous question for another person', 'pilot', 'Eva', 'pilot')
+    await press('history')
+    await wait('history', lambda s: 'Perth' in s['transcript'] and 'Leo' in s['transcript'])
+    await press('history')
+    await wait('hidden history', lambda s: not s['transcript'])
+    await send(FIVE)
+    await result('five steps', 'pilot', 'Mira', 'Leo', 'Nia', 'Finn', 'Eva', 'pilot')
+    await press('correct')
+    await result('sample correction', 'Confirmed')
+    await press('five')
+    await result('corrected five steps', 'baker', 'Mira', 'Leo', 'Nia', 'Finn', 'Eva', 'baker')
+    await press('two')
+    await result('back to city', 'Perth', 'Mira', 'Leo', 'Perth')
+    await press('dispute')
+    await wait('clarification', lambda s: 'Hobart' in s['choice'] and 'Perth' in s['first']
+               and s['answer'] == 'Needs a check')
+    await press('choice-b')
+    await result('resolved', 'Hobart', 'Mira', 'Leo', 'Hobart')
+
+    await page.reload()
+
+    await wait('open restored', lambda s: s['active']=='Memory restored')
+
+    await press('classic-open')
+    await wait('restore', lambda s: s['answer']=='Memory restored')
+    await press('five')
+    await result('unaffected job after reload', 'baker', 'Mira', 'Leo', 'Nia', 'Finn', 'Eva', 'baker')
+    await press('two')
+    await result('saved clarification', 'Hobart', 'Mira', 'Leo', 'Hobart')
+    await press('edit-1')
+    await wait('edit open', lambda s: s['edit1'] and s['change1'] == 'Hobart')
+    await press('change-1')
+    await page.keyboard.press('Control+A')
+    await page.keyboard.press('Backspace')
+    await wait('empty editor', lambda s: s['change1'] == '')
+    await press('apply-1')
+    await wait('no empty values allowed', lambda s: s['error1'] and s['other'] == 'Hobart')
+    await press('close-1')
+    await wait('cancel edit', lambda s: not s['edit1'] and s['other']=='Hobart')
+    await press('edit-1')
+    await wait('edit again', lambda s: s['edit1'] and s['change1']=='Hobart')
+    await press('change-1')
+    await page.keyboard.press('Control+A')
+    await page.keyboard.insert_text('Darwin')
+    await wait('typing in editor', lambda s: s['change1'] == 'Darwin')
+    await press('apply-1')
+    await result('correction', 'Confirmed')
+    await press('two')
+    await result('corrected city', 'Darwin', 'Mira', 'Leo', 'Darwin')
+    await send('Ivy lives in Milan.')
+    await result('teach a new person', 'Remembered')
+    await send('Where does Ivy live?')
+    await result('new person', 'Milan', 'Ivy', 'Milan')
+    await send("Who is Ivy's mentor?")
+    await result('missing mentor', 'Unknown', 'Ivy', 'Unknown')
+    await send('Zoe says Leo lives in Perth.')
+    await result('late report', 'Kept earlier answer')
+    await press('two')
+    await result('unaffected city', 'Darwin', 'Mira', 'Leo', 'Darwin')
+    await send('Where was Leo born?')
+    await result('unsupported question', 'Try rephrasing')
+    await wait('no stale steps', lambda s: not s['evidence'] and not s['steps'])
+
+    # The ninth and tenth facts belong on the inspector’s second page.
+    await send("Ivy's mentor is Mira.")
+    await result('new mentor', 'Remembered')
+    await wait('first page', lambda s: s['page'] == '1 / 2' and s['total']=='10 facts')
+    await press('next')
+    await wait('second page', lambda s: s['page'] == '2 / 2' and s['firstPerson'] == 'Ivy')
+    await press('row-1')
+    await result('inspect mentor', 'Mira', 'Ivy', 'Mira')
+    await press('prev')
+    await wait('back to first page', lambda s: s['page'] == '1 / 2')
+
+    # All tests run in fresh browser storage. Check cancellation, persistence
+    # of an intentionally empty board and restoration of the example.
+    await press('clear')
+    await wait('confirm clear', lambda s: s['confirm'])
+    await press('cancel')
+    await wait('cancel clear', lambda s: not s['confirm'] and s['page'] == '1 / 2')
+    await press('clear')
+    await wait('confirm again', lambda s: s['confirm'])
+    await press('proceed')
+    await result('clear', 'Empty memory')
+    await page.reload()
+    await wait('open restored', lambda s: s['active']=='Memory restored')
+    await press('classic-open')
+    await wait('still empty', lambda s: s['empty'] and not s['firstPerson'] and not s['ratings'])
+    await press('example')
+    await wait('restore example', lambda s: s['confirm'])
+    await press('proceed')
+    await result('restored example', 'Perth', 'Mira', 'Leo', 'Perth')
+    if capacity:
+        await press('clear')
+        await wait('confirm capacity reset', lambda s: s['confirm'])
+        await press('proceed')
+        await result('capacity reset', 'Empty memory')
+        people = 'Mira Leo Nia Finn Eva Ivy Lina Ada'.split()
+        for i, name in enumerate(people):
+            for line in [name+" lives in Perth.", name+" likes tea.", name+" works as a pilot.",
+                         name+"'s friend is "+people[(i+1)%8]+".",
+                         name+"'s mentor is "+people[(i+2)%8]+"."]:
+                await send(line)
+                await result(line, 'Remembered')
+        await wait('40 facts', lambda s: s['total']=='40 facts')
+        await send(FIVE)
+        await result('five reads with all slots occupied', 'pilot', 'Mira', 'Leo', 'Finn', 'Eva', 'Lina', 'pilot')
+        await page.reload()
+        await wait('open restored', lambda s: s['active']=='Memory restored')
+        await press('classic-open')
+        await wait('restore all slots', lambda s: s['total']=='40 facts')
+        await send('Where does Mira live?')
+        await result('read after restoring all slots', 'Perth', 'Mira', 'Perth')
+    return observations
+
+
+async def session(browser, mode, width, capacity):
+    guest=mode=="SoftN"
+    context = await browser.new_context(viewport={'width': width, 'height': 920},
+                                        has_touch=width < 500, reduced_motion='reduce',
+                                        offline=mode=="file", service_workers='block')
+    errors = []
+    try:
+        if guest:
+            await context.route(BASE + '/player.js*', expose)
+        if mode=='JavaScript':
+            await context.add_init_script('Object.defineProperty(window,"WebAssembly",{value:undefined})')
+        page = await context.new_page()
+        page.set_default_timeout(20000)
+        page.on('pageerror', lambda e: errors.append(str(e)[:360]))
+        page.on('console', lambda m: errors.append(m.text[:360]) if m.type == 'error' else None)
+        page.on('response', lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
+        observations = await exercise(page, mode, width, errors, capacity)
+        assert not errors,errors
+        print(mode, width, 'passed', len(observations), 'answers', flush=True)
+        return observations
+    except Exception as exc:
+        print('Failed', mode, width, errors[:4], str(exc)[:750], flush=True)
+        raise
+    finally:
+        await context.close()
+
+
+async def main(widths, capacity, modes):
+    if 'file' in modes: verify()
+    async with async_playwright() as api:
+        browser = await api.chromium.launch(channel='chrome', headless=True)
+        try:
+            runs = await asyncio.gather(*(session(browser, mode, width, capacity)
+                                          for width in widths for mode in modes),
+                                        return_exceptions=True)
+            for run in runs:
+                if isinstance(run, BaseException):
+                    raise run
+                for actual, expected in zip(run, runs[0], strict=True):
+                    assert actual == expected, (actual, expected)
+            print('Answers and evidence matched in', *modes, 'at', *widths)
+        finally:
+            await browser.close()
+
+
+if __name__ == '__main__':
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(errors='backslashreplace')
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--capacity', action='store_true', help='Also fill all 40 slots and reload')
+    parser.add_argument('--widths', type=int, nargs='+', default=[1366,390])
+    parser.add_argument('--modes', nargs='+', default=['WebAssembly','JavaScript','SoftN'])
+    parser.add_argument('--base',default=BASE)
+    args = parser.parse_args()
+    BASE=args.base.rstrip('/')
+    with preview():
+        asyncio.run(main(args.widths, args.capacity, args.modes))

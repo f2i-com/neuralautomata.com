@@ -14,12 +14,12 @@ async def trial(b,app,w):
   nav=p.locator('.lab-nav')
   entries=await nav.locator('a[data-key]').evaluate_all('(items)=>items.map(a=>[a.dataset.key,a.href,a.textContent])')
   total=len(entries)
-  assert total==len(set(a[0] for a in entries)) and total==(42 if app else 39),entries
+  assert total==len(set(a[0] for a in entries)) and total==(43 if app else 40),entries
   assert entries[0][0]=='selective'
   labels=await nav.locator('.shelves button').all_text_contents()
-  assert labels==['Studies · 16','Original lab · 18']+(['Research · 3'] if app else [])+['Recall · 5'],labels
+  assert labels==['Studies · 16','Original lab · 18']+(['Research · 3'] if app else [])+['Recall · 6'],labels
   labs=await nav.locator('[data-shelf="3"] a').all_text_contents()
-  assert labs==['Recall · '+name for name in ('Sleep','Contradiction','Forgetting','Association','Dreaming')],labs
+  assert labs==['Recall Conversation']+['Recall · '+name for name in ('Sleep','Contradiction','Forgetting','Association','Dreaming')],labs
   async def reveal(key):
    link=nav.locator('a[data-key="'+key+'"]')
    if not await link.is_visible():
@@ -29,6 +29,8 @@ async def trial(b,app,w):
   async def verify(idx):
    key,url,name=entries[idx%total]
    sel='#guest[data-running="'+key+'"]' if app else ('.bench.'+key+':not(.loading)' if key in ['bloom','afterimage','pulse'] else '#trial[data-ready=yes]')
+   if not app and key=='recall-conversation':
+    sel='#conversation-host[data-ready=yes]'
    await p.wait_for_url(url)
    await p.wait_for_selector(sel)
    cur=await nav.locator('a[aria-current]').evaluate_all('as=>as.map(a=>a.dataset.key)')

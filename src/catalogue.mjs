@@ -1,13 +1,13 @@
 import {selected} from './playground.mjs';
 import {collections} from './series.mjs';
 import {followups} from './followups.mjs';
-import {recallApps,isLab} from './recall-lab-index.mjs';
+import {recallApps,conversation,isRecallStudy} from './recall-lab-index.mjs';
 
 export function topics(app){
   const groups=collections.map(([,title,items])=>[title,items.map(s=>s.id)]);
   groups[0][1].push('recall');
   return [...groups,
-    ['Recall labs',recallApps.map(([id])=>id)],
+    ['Recall labs',[conversation,...recallApps].map(([id])=>id)],
     ['Growth & patterns',app?['copy','snow','ink','pile','freeze','pulse']:['copy','snow','ink','bloom','pile','freeze']],
     ['Memory & order',app?['sort','vote','swap','clock','reach','influence']:['sort','vote','swap','afterimage','clock','influence']],
     ['Signals & motion',app?['chase','sync','jam','maze','traffic','relay']:['chase','sync','jam','maze','traffic','pulse']],
@@ -18,7 +18,7 @@ export function topics(app){
 function image(id){
   const study=selected.find(s=>s.slug===id);
   if(study||id==='relay'||id==='reach')return '<div class="art"><img loading="lazy" src="@/figures/'+(study?.id||(id==='relay'?'relay':'stories'))+'.svg" alt=""></div>';
-  const type=isLab(id)||followups.some(([key])=>key===id)?'svg':'png';
+  const type=isRecallStudy(id)||followups.some(([key])=>key===id)?'svg':'png';
   return `<div class="pattern-image"><img loading="lazy" src="@/figures/${id}.${type}" alt=""></div>`;
 }
 

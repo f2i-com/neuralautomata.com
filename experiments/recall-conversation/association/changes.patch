@@ -1,0 +1,26 @@
+--- a/tokens.mjs
++++ b/tokens.mjs
+@@ -19,2 +19,3 @@
+       .replace(/\b(?:does|did|do)\s+(?:[\p{L}\p{M}-]+'s\s+)*[\p{L}\p{M}-]+(?=\s)/iu,' ')
++      .replace(/\b((?:[Ww]hat|[Ww]hich)\s+[\p{L}\p{M}-]+\s+(?:is|was|are|were))\s+[\p{Lu}][\p{L}\p{M}-]+(?=\s)/gu,'$1')
+       .replace(/\bwho\s+([a-z]+s|taught)\s+(?:[\p{L}\p{M}-]+'s\s+)*[\p{L}\p{M}-]+\s*[?.!]?$/iu,
+--- a/rank.mjs
++++ b/rank.mjs
+@@ -6,3 +6,3 @@
+ const lookup=new Map(vocabulary.map((word,i)=>[word,i]));
+-const cut=.55, gap=.12;
++const cut=.55, unfamiliarCut=.85, gap=.12;
+ const epsilon=1e-6;
+@@ -74,2 +74,7 @@
+   const q=phrase(query,true), candidates=input.map(x=>phrase(x));
++  // If every adjacent word combination is unfamiliar, require stronger
++  // evidence to avoid confusing one modifier with the whole field.
++  const unfamiliar=q.words.length>1&&!q.words.some((word,i)=>
++    i>0&&lookup.has(q.words[i-1]+'_'+word));
++  const minimum=unfamiliar?unfamiliarCut:cut;
+   function finish(scores){
+@@ -80,3 +85,3 @@
+     const [best,second]=entries;
+-    const match=best&&best.score>=cut+epsilon&&(!second||best.tier>second.tier||
++    const match=best&&best.score>=minimum+epsilon&&(!second||best.tier>second.tier||
+       best.score-second.score>=gap+epsilon)?best.label:null;

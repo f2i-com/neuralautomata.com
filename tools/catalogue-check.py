@@ -12,7 +12,7 @@ studies = [
     ('texture', 'texture-editing', 'Local texture editing'),
 ]
 selected = [title for _, _, title in studies]
-labs = ['Recall · ' + name for name in ('Sleep', 'Contradiction', 'Forgetting', 'Association', 'Dreaming')]
+labs = ['Recall Conversation'] + ['Recall · ' + name for name in ('Sleep', 'Contradiction', 'Forgetting', 'Association', 'Dreaming')]
 
 
 def check(browser, width):
@@ -113,6 +113,8 @@ def check(browser, width):
         find('cloud of PIXELS', ['Stamp echo'])
         find('Stamp-echo', ['Stamp echo'])
         find('change the wording', ['Recall 4'])
+        find('Recall-conversation', ['Recall Conversation'])
+        find('sleep repair transformer', ['Recall Conversation'])
         click(clear)
         category.select_option(label='Recall labs')
         expect(cards.locator('h3')).to_have_text(labs)
@@ -166,9 +168,9 @@ def check(browser, width):
         return seen
 
     try:
-        home = catalogue('', 39)
-        assert catalogue('research/', 39) == home
-        catalogue('softn/', 42)
+        home = catalogue('', 40)
+        assert catalogue('research/', 40) == home
+        catalogue('softn/', 43)
         for panel, slug, _ in studies:
             page.goto(base + 'playground/#' + panel)
             demo = page.locator('[data-demo="' + panel + '"]')

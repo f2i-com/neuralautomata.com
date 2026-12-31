@@ -1,9 +1,9 @@
-import {isLab} from './recall-lab-index.mjs';
+import {isRecallStudy} from './recall-lab-index.mjs';
 import {catalogue} from './catalogue.mjs';
 import {labNav} from './lab-nav.mjs';
 import {trials} from './trials.mjs';
 import {followups} from './followups.mjs';
-const previewType=id=>isLab(id)||followups.some(([name])=>name===id)?'svg':'png';
+const previewType=id=>isRecallStudy(id)||followups.some(([name])=>name===id)?'svg':'png';
 const experiments=[
   ['bloom','Bloom','Cut a petal away and watch a flower rebuild from the surviving cells.'],
   ['afterimage','Afterimage','Erase two copies of a picture at once. Can the one that loses its input still recover?'],

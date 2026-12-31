@@ -52,7 +52,7 @@ ${script==="patterns"||trials.some(([key])=>key===script)?'<link rel="stylesheet
 ${script==="player"?'<link rel="stylesheet" href="@/player.css">':''}
 ${['patterns','player'].includes(script)||trials.some(([key])=>key===script)?'<link rel="stylesheet" href="@/lab-nav.css">':''}
 ${main.includes('data-catalogue')?'<link rel="stylesheet" href="@/catalogue.css"><script defer src="@/catalogue.js"></script>':''}
-<script defer src="@/site.js"></script>${script==='patterns'||trials.some(([key])=>key===script)?'<script defer src="@/compare.js"></script>':''}${script?`<script defer src="@/${script}.js"></script>`:''}
+<script defer src="@/site.js"></script>${script!=='recall-conversation'&&(script==='patterns'||trials.some(([key])=>key===script))?'<script defer src="@/compare.js"></script>':''}${script?`<script defer src="@/${script}.js"></script>`:''}
 </head><body>${header(path)}<main id="main">${main}</main>${footer()}</body></html>`.replaceAll('@/',base)];
 };
 function cards(list){
