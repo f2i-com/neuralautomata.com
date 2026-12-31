@@ -2,6 +2,8 @@ import {readFileSync} from 'node:fs';
 import {deflateRawSync,crc32} from 'node:zlib';
 import {build} from 'esbuild';
 import {png} from './previews.mjs';
+import {followups} from '../src/followups.mjs';
+import {followupPreviews} from './followup-previews.mjs';
 import {trials,instrument} from '../src/trials.mjs';
 import {tiles,flowers,routes} from '../src/trial-pixels.mjs';
 import {swap,glyph} from '../experiments/swap/index.mjs';
@@ -30,7 +32,8 @@ const portableCss=`@font-face{font-family:Geist;src:url(geist.woff2) format('wof
 async function bundle(key,portable){
   const file=portable&&key==='freeze'?'portable':'index';
   const imports=key==='swap'?'swap,glyph':key;
-  const code=`import {mount} from './src/trial-ui.mjs';
+  const ui=followups.some(([id])=>id===key)?'followup-ui':'trial-ui';
+  const code=`import {mount} from './src/${ui}.mjs';
     import {${imports}} from './experiments/${key}/${file}.mjs';
     ${portable?'':"import {runtime} from './src/runtime.mjs';"}
     async function start(){await mount('${key}',${key},${key==='swap'?'glyph':'null'},${portable?'null':'await runtime()'});}
@@ -47,6 +50,7 @@ async function pack([key,title,description]){
     'geist.woff2':readFileSync('public/fonts/geist.woff2'),'geist-LICENSE.txt':readFileSync('public/fonts/geist-LICENSE.txt')});
 }
 export async function buildTrials(write){
+  await followupPreviews(write);
   for(const item of trials){
     const key=item[0];
     write(key+'.js',Buffer.concat([Buffer.from('/*! Includes ZIPP GPU Lab, Apache-2.0. See zipp-NOTICE.txt and zipp-LICENSE.txt. */\n'),await bundle(key,false)]));

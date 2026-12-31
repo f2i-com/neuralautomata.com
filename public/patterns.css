@@ -117,9 +117,9 @@
   .transport button{width:33px;height:33px}
 }
 .pattern-head{flex-direction:row;align-items:center;margin-bottom:20px}
-.switcher{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:23px}
-.switcher a{padding:7px 5px;font-size:14px;justify-content:center;white-space:nowrap}
-.switcher img{width:30px;height:30px}
-@media(max-width:1100px){.switcher{grid-template-columns:repeat(3,1fr);gap:6px}}
+.switcher{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-bottom:23px}
+.switcher a{flex-direction:column;gap:4px;padding:7px 3px;font-size:14px;justify-content:center;white-space:nowrap}
+.switcher img{width:45px;height:28px;object-fit:contain}
+@media(max-width:1150px){.switcher{grid-template-columns:repeat(3,1fr);gap:6px}.switcher a{flex-direction:row;gap:7px}.switcher img{width:32px;height:24px}}
 @media(max-width:570px){.switcher a{flex-direction:row;font-size:12px;padding:9px 3px}.switcher img{display:none}.pattern-head h1{font-size:34px}.pattern-head .more{font-size:13px}.pattern-head{gap:10px}}
 @media(max-width:380px){.switcher a{font-size:11px}.pattern-head h1{font-size:29px}}

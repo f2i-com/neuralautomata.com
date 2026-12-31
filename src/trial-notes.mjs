@@ -1,4 +1,6 @@
+import {research} from './followup-notes.mjs';
 export const notes={
+  ...research,
   swap:{
     body:`<h3>Where does a memory live?</h3>
       <p>Four different bytes appear as symbols on the left. Each of four rings holds eight bits. At every step a bit moves to the next cell around its ring. The readout knows how many steps have elapsed. Once the trial starts, the pictures are references only. The rings receive no more input from them.</p>
@@ -10,7 +12,7 @@ export const notes={
       ${[[1,'98.14','94.82'],[8,'87.89','67.58'],[32,'61.43','26.17'],[128,'15.92','1.27']].map(([d,a,b])=>`<tr><th>${d} steps</th><td>${a}%</td><td>${b}%</td></tr>`).join('')}</tbody></table></div>
       <p>These are hand-written storage rules with a common 32-bit budget. The shared decoder has access to cue identity. Its immunity to address swaps follows from that design.</p>`,
     refs:[
-      ['https://arxiv.org/abs/2508.15726','Non-equilibrium memories','Lake and Pajouheshgar investigate local rules that preserve information under noise. These little rings give a baseline without error correction.'],
+      ['https://arxiv.org/abs/2508.15726','Non-equilibrium memories','Pajouheshgar and colleagues investigate local rules that preserve information under noise. These little rings give a baseline without error correction.'],
       ['https://arxiv.org/abs/2609.29281','Online task adaptation','Proroković separates recurrent state and associative memory. Our swap changes the read request while leaving stored bits alone.'],
       ['@/experiments/index.html#afterimage','Afterimage','Clear the visible layer of a picture and test whether its neighbours have stored a copy.']
     ]

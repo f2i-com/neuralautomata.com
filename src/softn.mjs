@@ -1,4 +1,6 @@
+import {followups} from './followups.mjs';
 export const apps=[
+  ...followups,
   ['reach','Signal reach','How much of a sequence can one output see? Compare two local inputs per step with communication across the whole prefix.'],
   ['relay','Relay brain','Send a signal through three stacked circuits. Cut a bridge or change the update clock and measure arrival at the motor.'],
   ['swap','Memory swap','Four rings store four bytes. Change the read addresses or add noise to the relays.'],

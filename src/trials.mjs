@@ -1,11 +1,14 @@
+import * as next from './followups.mjs';
 import {notes} from './trial-notes.mjs';
 
 export const trials=[
+  ...next.followups,
   ['swap','Memory swap','Exchange two addresses. Do the memories move with them?'],
   ['freeze','Freeze frame','Stop cells outside a wound and measure how quickly a flower repairs.'],
   ['maze','Wave maze','A path fits through the shortcut. Will a wave take the same route?']
 ];
 const labels={
+  ...next.labels,
   swap:['01','Four memory tiles','The symbols start on the left. Swap two read addresses and see which symbols come back on the right.'],
   freeze:['02','Neural repair','Both flowers lose their centres. Freeze the outer cells on the left and the same number of scattered cells on the right.'],
   maze:['03','Neural prediction','Compare the shortest route with a wave that needs two neighbours to fire. Widen the opening and watch the arrival times change.']
@@ -14,6 +17,7 @@ const dropdown=(id,label,values)=>`<label class="trial-select">${label}<select i
 const toggle=(id,label,checked=false)=>`<label class="trial-toggle"><input type="checkbox" id="${id}"${checked?' checked':''}>${label}</label>`;
 const buttons=(id,items)=>`<div class="pick" aria-label="${id}" role="group">${items.map(([name,title])=>`<button type="button" id="${name}">${title}</button>`).join('')}</div>`;
 const group={
+  ...next.instruments(dropdown,buttons),
   swap:`${dropdown('bank','Memory',[['local','One per tile'],['shared','Shared code'],['fixed','Single address'],['none','No memory']])}
     ${dropdown('addresses','Read pair',[['01','Top two'],['23','Bottom two'],['02','Left two'],['13','Right two'],['03','Diagonal ↘'],['12','Diagonal ↗']])}
     ${toggle('noise','Noisy relays')}
@@ -31,11 +35,13 @@ const group={
     ${toggle('path','Trace shortest route',true)}`
 };
 const headlines={
+  ...next.headlines,
   swap:['Written cues','Readout'],
   freeze:['Outside','Random'],
   maze:['Wave arrival','Goal · amber']
 };
 const metrics={
+  ...next.metrics,
   swap:['Cues','Readout','Exact recall'],
   freeze:['Outside','Random','Unfrozen'],
   maze:['Shortest path','Wave arrival','Model arrival']

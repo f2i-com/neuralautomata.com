@@ -14,12 +14,14 @@ The research index also has three shorter studies about wording, message passing
 
 ## Pattern lab
 
-[Open the Pattern lab](https://neuralautomata.com/experiments/). The six experiments use ZIPP in the browser and link to their methods, papers and downloadable measurements.
+[Open the Pattern lab](https://neuralautomata.com/experiments/). The nine experiments use ZIPP in the browser and link to their methods, papers and downloadable measurements.
 
+* [Cue trace](experiments/influence/README.md) tests a trained model on 33,024 pairs of sequences. Change one distant symbol and compare the final predictions with local updates, full prefix communication or only four selected inputs.
+* [Pulse traffic](experiments/traffic/README.md) routes two signals through recovering relays. Compare delivery, delay and the number of firings across 1,053 combinations of paths and timing.
+* [Memory clock](experiments/clock/README.md) compares two noisy 32-bit stores at equal elapsed time or equal transfers. A slower clock changes how often the bits face errors.
 * [Memory swap](experiments/swap/README.md) tests spatial recall with 32 bits, address swaps, paired noisy relays and four storage policies.
 * [Freeze frame](experiments/freeze/README.md) compares an active ring and scattered survivors. Stop their neighbours from updating or block outgoing messages as well.
 * [Wave maze](experiments/maze/README.md) compares breadth-first search, an excitable wave and a trained local firing rule on 12 held-out layouts.
-
 * [Bloom](experiments/bloom/README.md) combines hand-written position transport with a trained, recurrent colour update. Compare a complete wipe with leaving four dark corner cells. The latter can repair one trained flower from the surviving signals.
 * [Afterimage](experiments/afterimage/README.md) compares hidden neighbour copies with local filling and frame replay. Clearing just the visible layer and clearing all state produce different outcomes after the input is cut.
 * [Pulse Garden](experiments/pulse/SOFTN.md) is a hand-written excitable automaton. Change the gap in a three-cell wall to see when a pulse crosses. The [SoftN app](experiments/pulse/pulse-garden.softn) runs the same rule in a portable container. Run `python experiments/pulse/pack.py` after editing its sources. The web lab uses a ZIPP graph tested against that rule.
@@ -28,12 +30,12 @@ Run `python tools/pattern-check.py` to test the controls, touch and keyboard inp
 
 ## Portable projects
 
-[The SoftN player](https://neuralautomata.com/softn/) mounts six local files. [Signal reach](experiments/reach/README.md) diagrams which inputs can potentially reach a sequence output. [Relay brain](experiments/relay/README.md) shows a pulse crossing three clocked layers. Both run hand-written rules. The other apps are Memory swap, Freeze frame, Wave maze and Pulse Garden.
+[The SoftN player](https://neuralautomata.com/softn/) can open any of nine local projects. [Signal reach](experiments/reach/README.md) diagrams which inputs can potentially reach a sequence output. [Relay brain](experiments/relay/README.md) shows a pulse crossing three clocked layers. Both run hand-written rules. The player also includes Cue trace, Pulse traffic, Memory clock, Memory swap, Freeze frame, Wave maze and Pulse Garden.
 
-* The build creates the three follow-up packages from shared components in `src/` with `tools/trials.mjs`. Each has a local icon, font, licence and permission-free manifest. Memory swap and Wave maze use equivalent portable rules. Freeze frame reproduces precomputed ZIPP frames, masks and metrics for seed 1. The browser runs all five schedules live.
+* The build creates six packages from shared components in `src/` with `tools/trials.mjs`. Each has a local icon, font, licence and permission-free manifest. Cue trace runs the same learned checkpoint in portable JavaScript. Pulse traffic, Memory clock, Memory swap and Wave maze use equivalent portable rules. Freeze frame reproduces precomputed ZIPP frames, masks and metrics for seed 1. The browser runs all five schedules live.
 * To rebuild the other apps run the `pack.py` script in each of `experiments/pulse`, `experiments/reach` and `experiments/relay`. They also have standalone HTML entry points.
 * Serve the player over HTTP or HTTPS. When the website is opened directly from disk, download the corresponding file for a SoftN player. The live ZIPP graphs can run directly from disk.
-* Run `python tools/trial-check.py http://127.0.0.1:4190` with the preview running. This uses Chrome with Playwright to test desktop and phone-sized layouts, browser graphs, container interactions and the bytes of the six downloads.
+* Run `python tools/trial-check.py http://127.0.0.1:4190` with the preview running. This uses Chrome with Playwright to test desktop and phone-sized layouts, browser graphs, container interactions and the bytes of all nine downloads. Append `--new` to test only Cue trace, Pulse traffic and Memory clock.
 * The runtime under `public/softn/runtime` is the JavaScript lite subset of the public [SoftN container](https://github.com/f2i-com/softn.com/tree/2307d4a52d8e00dbfddbfb17793689eb2e3dfc15/packages/%40softn/container), version 0.0.70, from its built `dist/runtime`. It includes the worker, JavaScript lite engine and the modules loaded by these apps. The Apache licence and notice are alongside it. Only the player directory uses the separate policy for sandboxed guest styles, workers and local resources.
 
 ## Build and preview
@@ -65,13 +67,14 @@ Run `python tools/package.py` after a clean build to produce separate source and
 - `src/playground.mjs` and `src/playground-ui.mjs` provide controls and visualisations. Each experiment can save the displayed run, its settings and the underlying numerical state to JSON. This includes any text entered in the language demo.
 - `public/` contains the styles, downloaded evidence, local fonts and hosting settings. Edit the sources, then build to refresh `site/`.
 - `engine/zipp.mjs` runs the two baseline models and `texture/zipp.mjs` implements the local denoiser. The ordinary JavaScript reference ports serve as test oracles. The original playground uses ZIPP for all three live experiments.
+- `src/followup-notes.mjs` holds the results for Cue trace, Pulse traffic and Memory clock. Their web and portable builds share `src/followups.mjs`, `src/followup-ui.mjs` and `src/followup-plots.mjs`. Use `node experiments/influence/measure.mjs --check` to repeat the full paired evaluation.
 - `src/patterns.mjs` contains Pattern lab research notes and links, `src/patterns-ui.mjs` coordinates the three grids, and `tools/previews.mjs` renders their initial states for the gallery. Model and measurement scripts live in `experiments/`.
 
 ## Provenance
 
 The active browser runtime is [ZIPP GPU Lab at f229409](https://github.com/f2i-com/zipp.org/tree/f229409374e4beab961f139ebf79d2262b1ae05c/crates/zipp-wasm/gpu-lab), pinned to the same revision used by the Studio. The unmodified files in `zipp/` match the Git objects in the project's local upstream checkout. The site includes the ZIPP Apache licence and notice. It runs the prepared tensor graphs with WebAssembly kernels, falling back to ZIPP’s JavaScript CPU backend. No GPU is required. Sampling, interaction and drawing happen in the browser.
 
-The original [native PyTorch lab](https://github.com/f2i-com/neuralautomata.com/tree/3393d4abbfe59ef89b786730f778e49dbd27bf7d) supplies the memory and language experiments. Details and hashes are in `engine/tools/README.md` and `engine/weights.js`. Browser tests compare outputs against the archived fixtures. The sampling generator matches the original browser code, so generated passages can differ from Python. The tables report the project’s prior experiments. Those earlier studies use archived data. The Pattern lab has separate training scripts for Bloom and Afterimage and new measured results for all three experiments.
+The original [native PyTorch lab](https://github.com/f2i-com/neuralautomata.com/tree/3393d4abbfe59ef89b786730f778e49dbd27bf7d) supplies the memory and language experiments. Details and hashes are in `engine/tools/README.md` and `engine/weights.js`. Browser tests compare outputs against the archived fixtures. The sampling generator matches the original browser code, so generated passages can differ from Python. The tables report the project’s prior experiments. Those earlier studies use archived data. The Pattern lab has separate training scripts for Bloom, Afterimage, Wave maze and Cue trace. Each experiment documents its own rules and measurements.
 
 | Study | Evidence from the NeuralAutomata workspace |
 | --- | --- |

@@ -1,4 +1,4 @@
-"""Chrome checks for live graphs and the six locally hosted SoftN containers."""
+"""Chrome checks for live graphs and the nine locally hosted SoftN containers."""
 from pathlib import Path
 from sys import argv
 from time import monotonic
@@ -8,7 +8,8 @@ from playwright.sync_api import sync_playwright, expect
 
 root=Path(__file__).resolve().parent.parent
 base=(argv[1] if len(argv)>1 else 'http://127.0.0.1:4190').rstrip('/')+'/'
-apps=['reach','relay','swap','freeze','maze','pulse']
+new=['influence','traffic','clock']
+apps=new+([] if '--new' in argv else ['reach','relay','swap','freeze','maze','pulse'])
 errors=[]
 
 def create(width):
@@ -27,10 +28,57 @@ def site(width,cpu=False):
     p=create(width)
     if cpu:
         p.add_init_script('Object.defineProperty(window,"WebAssembly",{value:undefined})')
-    for key in ['swap','freeze','maze']:
+    for key in new+([] if '--new' in argv else ['swap','freeze','maze']):
         p.goto(base+'experiments/'+key+'/')
         p.wait_for_selector('#trial[data-ready=yes]')
         expect(p.locator('#processor')).to_contain_text('JavaScript' if cpu else 'WebAssembly')
+        if key=='influence':
+            expect(p.locator('#right')).to_have_text('2 of 2 correct')
+            p.tap('#i2')
+            expect(p.locator('#value2')).to_have_text('0.00%')
+            p.tap('#i3')
+            expect(p.locator('#value2')).to_have_text('23.49%')
+            p.select_option('#links','topk')
+            expect(p.locator('#value2')).to_have_text('0.00%')
+            p.tap('#i10')
+            expect(p.locator('#value2')).to_have_text('0.57%')
+            p.select_option('#links','off')
+            expect(p.locator('#value2')).to_have_text('0.00%')
+            p.tap('#pair')
+            expect(p.locator('#left')).to_contain_text('Pair 2')
+            p.focus('#distance')
+            p.keyboard.press('Home')
+            expect(p.locator('#left')).to_contain_text('position 43')
+        if key=='traffic':
+            expect(p.locator('#value0')).to_have_text('Step 24')
+            expect(p.locator('#value1')).to_have_text('Step 32')
+            p.tap('#route0')
+            expect(p.locator('#note2')).to_contain_text('2 failed')
+            p.focus('#delay')
+            for k in range(3): p.keyboard.press('ArrowRight')
+            expect(p.locator('#value1')).to_have_text('Lost')
+            p.keyboard.press('ArrowRight')
+            expect(p.locator('#value1')).to_have_text('Step 28')
+            expect(p.locator('#route0')).to_have_text('2')
+            p.tap('#route8')
+            expect(p.locator('#note2')).to_contain_text('2 delivered')
+        if key=='clock':
+            expect(p.locator('#note0')).to_contain_text('163 correct')
+            expect(p.locator('#note1')).to_contain_text('629 correct')
+            p.select_option('#noise','time')
+            expect(p.locator('#note1')).to_contain_text('163 correct')
+            p.select_option('#match','transfer')
+            expect(p.locator('#note1')).to_contain_text('11 correct')
+            p.select_option('#noise','transfer')
+            expect(p.locator('#note1')).to_contain_text('163 correct')
+            p.select_option('#denominator','0')
+            expect(p.locator('#note1')).to_contain_text('1024 correct')
+            p.tap('#c32')
+            expect(p.locator('#counter')).to_have_text('Move 32')
+        if key in new:
+            with p.expect_download() as dl:
+                p.locator('.experiment-text a[download]').click()
+            assert Path(dl.value.path()).read_bytes()==(root/f'site/data/{key}.csv').read_bytes()
         if key=='swap':
             expect(p.locator('#value2')).to_have_text('4 / 4')
             p.tap('#exchange')
@@ -68,9 +116,9 @@ def site(width,cpu=False):
             p.set_viewport_size({'width':w,'height':940})
             layout(p)
         p.click('#reset')
-        expect(p.locator('#counter')).to_have_text('Step 0')
+        expect(p.locator('#counter')).to_have_text('Move 0' if key=='clock' else 'Step 0')
         p.click('#step')
-        expect(p.locator('#counter')).to_have_text('Step 1')
+        expect(p.locator('#counter')).to_have_text('Move 1' if key=='clock' else 'Step 1')
         print(key,width,'CPU' if cpu else 'WASM','passed',flush=True)
     p.close()
 
@@ -103,6 +151,27 @@ def portable(width):
         p.wait_for_selector('#guest[data-running="'+key+'"]')
         p.wait_for_timeout(220)
         layout(p)
+        if key=='influence':
+            check('right','2 of 2 correct')
+            press('i2')
+            check('value2','0.00%')
+            press('i3')
+            check('value2','23.49%')
+            press('pair')
+            check('left','Pair 2')
+        if key=='traffic':
+            check('value1','Step 32')
+            press('route0')
+            check('note2','2 failed')
+            press('route8')
+            check('value0','Step 32')
+            check('value1','Step 32')
+        if key=='clock':
+            check('note1','629 correct')
+            press('c32')
+            check('note0','629 correct')
+            press('c128')
+            check('note0','163 correct')
         if key=='reach':
             check('total','64 / 64')
             press('local')

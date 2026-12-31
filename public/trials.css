@@ -63,3 +63,24 @@
  .key{min-height:40px;font-size:10px}
  .lab-credit{flex-wrap:wrap}
 }
+.trial-influence .hud span+span::before{background:#ba9cff}
+.slider{margin-top:15px}
+.slider label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:535}
+.slider output{font:500 12px var(--mono,monospace);color:#174ef6}
+.slider input{margin:3px 0 0;accent-color:#174ef6;width:100%;height:20px;cursor:pointer}
+.pair-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-items:center}
+.pair-grid span{font-size:12px;font-weight:540;text-align:center;line-height:1.5;color:#3d4960}
+.pair-grid span:nth-child(4n+1){text-align:left}
+.pair-grid button{min-height:34px;border:1px solid transparent;border-radius:6px;line-height:1;font-size:14px;font-weight:570;color:#394b69;background:#eef1f8}
+.pair-grid button[data-hits="2"]{background:#def8f3;color:#05655b}
+.pair-grid button[data-hits="1"]{background:#fff1d6;color:#7e4d12}
+.pair-grid button[data-hits="0"]{background:#ffeaed;color:#942340}
+.pair-grid button:hover{border-color:#174ef6}
+.pair-grid button[aria-pressed=true]{background:#174ef6;color:white}
+.config .small-help{font-size:13px;margin:9px 0 0}
+.trial-influence .results strong,.trial-clock .results strong{font-size:clamp(16px,1.55vw,23px)}
+.trial[aria-busy=true] .scrub{opacity:.65}
+@media(max-width:480px){
+  .trial-influence .results strong,.trial-clock .results strong{font-size:13px}
+  .trial-traffic .config .small-help{font-size:12px}
+}
