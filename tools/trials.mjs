@@ -1,3 +1,4 @@
+import {collections,collectionFor} from '../src/series.mjs';
 import {readFileSync,readdirSync} from 'node:fs';
 import {deflateRawSync,crc32} from 'node:zlib';
 import {build} from 'esbuild';
@@ -39,7 +40,14 @@ async function bundle(key,portable){
   const file=portable&&key==='freeze'?'portable':'index';
   const imports=key==='swap'?'swap,glyph':key;
   const ui=rules.some(([id])=>id===key)?'rules-ui':neighbours.some(([id])=>id===key)?'neighbour-ui':experiments.some(([id])=>id===key)?'emergence-ui':followups.some(([id])=>id===key)?'followup-ui':'trial-ui';
-  const code=`import {mount} from './src/${ui}.mjs';
+  const collection=collectionFor(key);
+  const code=collection?`import {mount} from './src/studio-ui.mjs';
+    import {study} from './experiments/${collection}/${key}.mjs';
+    ${portable?'':"import {runtime} from './src/runtime.mjs';"}
+    (async()=>mount(study,${portable?'null':'await runtime()'}))().catch(error=>{
+      document.getElementById('startup').textContent='Unable to prepare this experiment.';
+      console.error(error);
+    });`:`import {mount} from './src/${ui}.mjs';
     import {${imports}} from './experiments/${key}/${file}.mjs';
     ${portable?'':"import {runtime} from './src/runtime.mjs';"}
     async function start(){await mount('${key}',${key},${key==='swap'?'glyph':'null'},${portable?'null':'await runtime()'});}
@@ -56,12 +64,19 @@ async function pack([key,title,description]){
     'geist.woff2':readFileSync('public/fonts/geist.woff2'),'geist-LICENSE.txt':readFileSync('public/fonts/geist-LICENSE.txt')});
 }
 // Include the exact measurements, rules and runnable checks with the guests.
-function researchArchive(collection,guide,trained){
+function researchArchive(collection,guide,trained,folder){
   const files={};
   const include=path=>{files[path]=readFileSync(path)};
-  for(const path of ['LICENSE','experiments/'+guide+'.md','zipp/LICENSE','zipp/NOTICE','zipp/wasm/kernels.wasm'])include(path);
+  for(const path of ['LICENSE',folder?'experiments/studio.mjs':'experiments/'+guide+'.md','zipp/LICENSE','zipp/NOTICE','zipp/wasm/kernels.wasm'])include(path);
   for(const path of readdirSync('zipp/src',{recursive:true}).map(p=>p.replaceAll('\\','/')).sort()){
     if(path.endsWith('.mjs'))include('zipp/src/'+path);
+  }
+  if(folder){
+    for(const path of readdirSync('experiments/'+folder).sort()){
+      if(/\.(mjs|csv|md|py|json|txt)$|^LICENSE$/.test(path))include('experiments/'+folder+'/'+path);
+    }
+    for(const {id} of collection)files[id+'.softn']=readFileSync('site/downloads/'+id+'.softn');
+    return archive(files);
   }
   for(const [name] of collection){
     for(const source of ['README.md','measurements.csv','test.mjs','index.mjs']){
@@ -85,7 +100,19 @@ export async function buildTrials(write){
     const key=item[0];
     write(key+'.js',Buffer.concat([Buffer.from('/*! Includes ZIPP GPU Lab, Apache-2.0. See zipp-NOTICE.txt and zipp-LICENSE.txt. */\n'),await bundle(key,false)]));
     write('downloads/'+key+'.softn',await pack(item));
-    write('data/'+key+'.csv',readFileSync('experiments/'+key+'/measurements.csv'));
+    const folder=collectionFor(key);
+    write('data/'+key+'.csv',readFileSync('experiments/'+(folder?folder+'/'+key+'.csv':key+'/measurements.csv')));
+  }
+  for(const [folder,,items] of collections){
+    for(const study of items){
+      const m=await study.create();
+      const defaults=Object.fromEntries(study.controls.map(([key,,values])=>[key,String(values[0][0])]));
+      await m.reset(defaults);
+      for(let step=0;step<(study.preview??study.initial);step++)await m.step();
+      write('figures/'+study.id+'.png',png(...study.view(m).pixels));
+      m.dispose();
+    }
+    write('downloads/'+folder+'.zip',researchArchive(items,null,null,folder));
   }
   write('downloads/rules.zip',researchArchive(rules,'LocalRules',['sort','copy']));
   write('downloads/emergence.zip',researchArchive(experiments,'Emergence',['jam']));

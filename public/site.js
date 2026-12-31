@@ -26,6 +26,23 @@ if(chooser){
   const details=chooser.querySelector('details');
   const summary=details.querySelector('summary');
   const items=Array.from(details.querySelectorAll('[data-key]'));
+  const shelves=details.querySelector('.shelves');
+  const list=details.querySelector('.lab-list');
+  function fit(){
+    if(details.open&&list.getBoundingClientRect().bottom>innerHeight-8)
+      chooser.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function showShelf(which){
+    if(!shelves)return;
+    shelves.hidden=false;
+    for(const section of list.querySelectorAll('[data-shelf]'))section.hidden=section.dataset.shelf!==which;
+    for(const button of shelves.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.show===which));
+    fit();
+  }
+  for(const b of shelves?.querySelectorAll('button')||[])b.onclick=()=>showShelf(b.dataset.show);
+  function activeShelf(){
+    showShelf(details.querySelector('a[aria-current]')?.closest('[data-shelf]')?.dataset.shelf||'0');
+  }
   function updateChoice(){
     const hash=location.hash.slice(1);
     const index=items.findIndex(a=>a.dataset.demo===hash&&a.pathname===location.pathname);
@@ -45,13 +62,12 @@ if(chooser){
       a.setAttribute('aria-label',name+' experiment, '+dest.textContent);
     }
     chooser.querySelector('.paging').hidden=false;
+    activeShelf();
   }
+  summary.addEventListener('click',()=>{if(!details.open)activeShelf()});
   details.addEventListener('toggle',()=>{
     if(!details.open)return;
-    const list=details.querySelector('.lab-list');
-    if(list.getBoundingClientRect().bottom>innerHeight-8){
-      chooser.scrollIntoView({block:'start',behavior:'instant'});
-    }
+    fit();
   });
   updateChoice();
   window.addEventListener('hashchange',updateChoice);

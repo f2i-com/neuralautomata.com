@@ -18,7 +18,7 @@ export function patternHeader(current=''){
     ${labNav(links,current||'bloom')}`;
 }
 export function gallery(icon){
-  return `<section class="pattern-gallery"><div class="sectionhead"><h2>Pattern lab</h2><a href="@/experiments/index.html" class="more">Run experiments ${icon('right')}</a></div>
+  return `<section class="pattern-gallery"><div class="sectionhead"><h2>Pattern lab</h2><a href="@/research/roadmap/index.html" class="more">Research programme ${icon('right')}</a></div>
     <div class="cards">${[...trials,...experiments].map(([id,title,description],i)=>`<a class="pattern-card" href="@/experiments/${i<trials.length?id+'/index.html':'index.html#'+id}">
       <div class="pattern-image"><img loading="lazy" src="@/figures/${id}.${previewType(id)}" alt=""></div>
       <div class="cardtext"><h3>${title} ${icon('right',20)}</h3><p>${description}</p></div></a>`).join('')}</div>

@@ -41,7 +41,7 @@ for(const [path,html] of docs){
   write(path,versioned(path==='404.html'?html.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">'):html));
 }
 const aliases={
-  'research/results/':'research/', 'research/roadmap/':'research/',
+  'research/results/':'research/',
   'research/methodology/':'about/', 'learn/neural-cellular-automata/':'about/'
 };
 for(const [from,to] of Object.entries(aliases)){

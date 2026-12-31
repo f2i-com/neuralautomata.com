@@ -1,3 +1,4 @@
+import * as studio from './series.mjs';
 import * as fresh from './local-rules.mjs';
 import * as local from './neighbours.mjs';
 import * as emergent from './emergence.mjs';
@@ -5,6 +6,7 @@ import * as next from './followups.mjs';
 import {notes} from './trial-notes.mjs';
 
 export const trials=[
+  ...studio.series,
   ...fresh.rules,
   ...local.neighbours,
   ...emergent.experiments,
@@ -14,6 +16,7 @@ export const trials=[
   ['maze','Wave maze','A path fits through the shortcut. Will a wave take the same route?']
 ];
 const labels={
+  ...studio.labels,
   ...fresh.labels,
   ...local.labels,
   ...emergent.labels,
@@ -26,6 +29,7 @@ const dropdown=(id,label,values)=>`<label class="trial-select">${label}<select i
 const toggle=(id,label,checked=false)=>`<label class="trial-toggle"><input type="checkbox" id="${id}"${checked?' checked':''}>${label}</label>`;
 const buttons=(id,items)=>`<div class="pick" aria-label="${id}" role="group">${items.map(([name,title])=>`<button type="button" id="${name}">${title}</button>`).join('')}</div>`;
 const group={
+  ...studio.controls(dropdown,buttons,toggle),
   ...fresh.controls(dropdown,buttons,toggle),
   ...local.controls(dropdown,buttons,toggle),
   ...emergent.controls(dropdown,buttons),
@@ -47,6 +51,7 @@ const group={
     ${toggle('path','Trace shortest route',true)}`
 };
 const headlines={
+  ...studio.headlines,
   ...fresh.headlines,
   ...local.headlines,
   ...emergent.headlines,
@@ -56,6 +61,7 @@ const headlines={
   maze:['Wave arrival','Goal · amber']
 };
 const metrics={
+  ...studio.metrics,
   ...fresh.metrics,
   ...local.metrics,
   ...emergent.metrics,
@@ -90,14 +96,16 @@ export function instrument(id,portable=false){
 }
 export function trialPage(key,icon,header){
   const title=trials.find(t=>t[0]===key)[1];
-  const kit=fresh.rules.some(([id])=>id===key)?'rules':emergent.experiments.some(([id])=>id===key)?'emergence':local.neighbours.some(([id])=>id===key)?'neighbours':'';
+  const series=studio.collectionFor(key);
+  const kit=series||(fresh.rules.some(([id])=>id===key)?'rules':emergent.experiments.some(([id])=>id===key)?'emergence':local.neighbours.some(([id])=>id===key)?'neighbours':'');
   return `<div class="wrap patterns">${header}
     ${instrument(key)}
+    ${series?'<div class="share-settings"><button id="share-run" type="button" disabled>Share this run</button><span>Link includes the settings and step.</span><input type="url" readonly aria-label="Link to these settings" id="share-url" hidden></div>':''}
     <div class="lab-credit"><a href="@/softn/index.html#${key}">Run in SoftN ${icon('right',15)}</a><a download href="@/downloads/${key}.softn">Download for SoftN ${icon('download',15)}</a><a href="https://www.zipp.org/">Powered by ZIPP <span id="processor"></span> ${icon('external',14)}</a></div>
     <section class="observations" aria-label="${title} research">
       <div class="experiment-text">${notes[key].body}
         <a class="more" href="@/data/${key}.csv" download>Download measurements · CSV ${icon('download',16)}</a>
-        ${kit?`<a class="more" href="@/downloads/${kit}.zip" download>Download all three projects, rules and tests ${icon('download',16)}</a>`
+        ${kit?`<a class="more" href="@/downloads/${kit}.zip" download>Download all ${series?'five':'three'} projects, rules and tests ${icon('download',16)}</a>`
           :`<a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">See source and tests ${icon('external',16)}</a>`}
       </div>
       <div class="sources"><div class="eyebrow">Related research</div>

@@ -20,7 +20,7 @@ with sync_playwright() as api:
     page.route('**/patterns.css',previous)
     page.goto(base)
     items=page.locator('.lab-nav [data-key]').evaluate_all('a=>a.map(e=>[e.dataset.key,e.href])')
-    assert len(items)==18
+    assert len(items)==len(list((Path(__file__).resolve().parents[1]/'site/experiments').glob('*/index.html')))+3
     saved='#frames figure:first-child'
     live='#frames figure:last-child'
     def capture(sel):

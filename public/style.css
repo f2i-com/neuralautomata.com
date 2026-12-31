@@ -178,3 +178,35 @@ td{font:500 14px var(--mono);color:#1946df}
 .extra-studies a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:18px;color:var(--blue);background:var(--soft);padding:18px 22px;border-radius:10px;font-weight:530}
 .extra-studies a:hover{text-decoration:underline}
 @media(max-width:750px){.extra-studies{display:grid;grid-template-columns:1fr;gap:10px}.extra-studies a{font-size:14px}}
+
+.roadmap .eyebrow{margin-bottom:15px}
+.roadmap .sectionhead{flex-wrap:wrap}
+.roadmap h2{max-width:26em}
+.roadmap section{padding-bottom:52px;scroll-margin-top:20px}
+.map-jumps{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.map-jumps a{padding:9px 14px;border:1px solid #c6d8ff;border-radius:9px;font-size:15px;color:#1042ca}
+.map-jumps a:hover{background:var(--soft)}
+.map-row{display:grid;align-items:center;grid-template-columns:28px 130px 1fr 205px;gap:23px;padding:20px 0;border-top:1px solid var(--line)}
+.map-row>span{font:500 14px var(--mono);color:var(--blue)}
+.map-row img{width:100%;aspect-ratio:2;object-fit:contain;background:#050c24;border-radius:7px;image-rendering:pixelated}
+.map-row h3{font-size:21px}
+.map-row p{margin-top:4px;font-size:16px}
+.map-row a:last-child{font-size:14px;color:#45526b;display:block;margin-top:7px}
+.map-row a:hover,.roadmap #beyond a{color:var(--blue);text-decoration:underline}
+.roadmap #beyond p{max-width:72ch;line-height:1.6;margin-top:22px}
+@media(max-width:820px){
+ .map-row{grid-template-columns:25px 1fr 118px;gap:10px}
+ .map-row img{grid-column:3;grid-row:1}
+ .map-row>div:nth-child(3){grid-column:2;grid-row:1}
+ .map-row>div:nth-child(4){grid-column:2/-1;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+ .map-row a:last-child{margin:0}
+}
+@media(max-width:530px){
+ .map-row{grid-template-columns:1fr 98px;gap:12px}
+ .map-row>span{display:none}
+ .map-row>div:nth-child(3){grid-column:1/-1;grid-row:1}
+ .map-row img{grid-column:2;grid-row:2}
+ .map-row>div:nth-child(4){grid-column:1;gap:6px}
+ .map-row h3{font-size:19px}
+ .map-row p{font-size:15px}
+}

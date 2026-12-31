@@ -9,21 +9,28 @@ async def trial(b,app,w):
   p.on('pageerror',lambda err:errors.append(str(err)))
   p.on('console',lambda m:errors.append(m.text[:160]) if m.type=='error' else None)
   p.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
-  start=base+('softn/#copy' if app else 'experiments/copy/')
+  start=base+('softn/#selective' if app else 'experiments/selective/')
   await p.goto(start)
   nav=p.locator('.lab-nav')
   entries=await nav.locator('a[data-key]').evaluate_all('(items)=>items.map(a=>[a.dataset.key,a.href,a.textContent])')
-  assert len(entries)==len(set(a[0] for a in entries))==18,entries
+  total=len(entries)
+  assert total==len(set(a[0] for a in entries)) and total in (23,28,33),entries
+  async def reveal(key):
+   link=nav.locator('a[data-key="'+key+'"]')
+   if not await link.is_visible():
+    shelf=await link.evaluate('a=>a.parentElement.dataset.shelf')
+    await nav.locator('[data-show="'+shelf+'"]').tap()
+   return link
   async def verify(idx):
-   key,url,name=entries[idx%18]
+   key,url,name=entries[idx%total]
    sel='#guest[data-running="'+key+'"]' if app else ('.bench.'+key+':not(.loading)' if key in ['bloom','afterimage','pulse'] else '#trial[data-ready=yes]')
    await p.wait_for_url(url)
    await p.wait_for_selector(sel)
    cur=await nav.locator('a[aria-current]').evaluate_all('as=>as.map(a=>a.dataset.key)')
    assert cur==[key],(p.url,cur,key)
    assert await nav.locator('.current-name').text_content()==name
-   assert await nav.locator('.previous').get_attribute('href')==entries[(idx-1)%18][1]
-   assert await nav.locator('.next-lab').get_attribute('href')==entries[(idx+1)%18][1]
+   assert await nav.locator('.previous').get_attribute('href')==entries[(idx-1)%total][1]
+   assert await nav.locator('.next-lab').get_attribute('href')==entries[(idx+1)%total][1]
    assert not await nav.locator('details').evaluate('e=>e.open')
    assert await p.evaluate('document.documentElement.scrollWidth<=innerWidth'),p.url
   try:
@@ -38,7 +45,9 @@ async def trial(b,app,w):
     await p.set_viewport_size({'width':width,'height':height})
     await p.evaluate('window.scrollTo({top:0,behavior:"instant"})')
     await nav.locator('summary').tap()
-    await p.wait_for_function("""()=>{
+    for shelf in ('0','1'):
+     await nav.locator('[data-show="'+shelf+'"]').tap()
+     await p.wait_for_function("""()=>{
       const l=document.querySelector('.lab-list'), r=l.getBoundingClientRect();
       return l.clientHeight>0 && l.scrollHeight<=l.clientHeight && r.top>=0 && r.bottom<=innerHeight &&
         [...l.querySelectorAll('a')].every(a=>{const b=a.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight&&b.left>=0&&b.right<=innerWidth})
@@ -48,23 +57,25 @@ async def trial(b,app,w):
    await nav.locator('summary').focus()
    await p.keyboard.press('Enter')
    await p.keyboard.press('Tab')
-   assert await p.evaluate("document.activeElement.dataset.key")=='copy'
+   for _ in range(2):await p.keyboard.press('Tab')
+   focus=await p.evaluate("document.activeElement.outerHTML.slice(0,165)")
+   assert await p.evaluate("document.activeElement.dataset.key")=='selective',focus
    await p.keyboard.press('Escape')
    assert await p.evaluate("document.activeElement.matches('.lab-nav summary')")
-   for i in range(1,19):
+   for i in range(1,total+1):
     if w>500:
      await nav.locator('.next-lab').focus()
      await p.keyboard.press('Enter')
     else:
      await nav.locator('summary').tap()
      assert await nav.locator('.lab-list').evaluate('a=>a.scrollWidth<=a.clientWidth+1')
-     await nav.locator('a[data-key="'+entries[i%18][0]+'"]').tap()
+     await (await reveal(entries[i%total][0])).tap()
     await verify(i)
    print('Passed',app,w,'forward' if w>500 else 'touch menu',flush=True)
-   for i in range(17,-1,-1):
+   for i in range(total-1,-1,-1):
     if w>500:
      await nav.locator('summary').click()
-     await nav.locator('a[data-key="'+entries[i][0]+'"]').click()
+     await (await reveal(entries[i][0])).click()
     else:
      await nav.locator('.previous').tap()
     await verify(i)
