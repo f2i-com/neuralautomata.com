@@ -215,5 +215,11 @@ export async function storyUI(root,runtime,tick){
     if(!rows.some(r=>r.subject==='Mira'&&r.relation==='city'))$('story-question').value=askAbout(rows.at(-1));
     message('Your saved facts are ready. Start with a new passage or ask about a record.');
   }
-  return status;
+  function changed(){
+    closeReview();ready();
+    $('story-text').value='';
+    if(rows.length)$('story-question').value=askAbout(rows[0]);
+    message('Chat and Story use the same saved facts. The memory map is up to date.');
+  }
+  return {board,changed,persist,status,canSave:()=>saving};
 }

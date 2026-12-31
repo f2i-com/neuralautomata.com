@@ -41,10 +41,9 @@ export async function createBoard(runtime=null){
     if(copy.entries().some(r=>!fields.includes(r.relation)||!r.value))throw Error('Invalid story memory.');
     grid.load(data);start();
   }
-  function preview(text){
-    close();
+  function inspect(text,reader=extract){
     if(!text.trim()||text.length>4096)throw Error('Enter a passage of up to 4,096 characters.');
-    const {proposals,skipped}=extract(text);
+    const {proposals,skipped}=reader(text);
     const items=[];
     for(const row of proposals){
       if(!fields.includes(row.relation))throw Error('Unsupported type of fact.');
@@ -55,6 +54,11 @@ export async function createBoard(runtime=null){
     for(const it of items){
       it.conflict=!!it.current&&!it.duplicate||items.some(row=>it!==row&&related(row,it));
     }
+    return {items,skipped};
+  }
+  function preview(text,reader=extract){
+    close();
+    const {items,skipped}=inspect(text,reader);
     review=items;
     return {items:items.map(it=>({...it})),skipped};
   }
@@ -77,7 +81,7 @@ export async function createBoard(runtime=null){
     const previous=recent.slice().reverse().find(x=>related(q,x)&&!same(x.value,p.value));
     return {current,previous:previous||null,index:p.index,rank:p.rank,copies:grid.locate(q.subject,q.relation).length};
   }
-  return {start,clear,preview,commit,close,lookup,load,save:grid.save,entries:grid.entries,stats:grid.stats,
+  return {start,clear,inspect,preview,commit,close,lookup,load,save:grid.save,entries:grid.entries,stats:grid.stats,
     cells:grid.cells,recent:()=>recent.map(record),dispose:()=>engine.dispose?.()};
 }
 

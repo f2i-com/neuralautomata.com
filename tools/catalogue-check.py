@@ -118,6 +118,8 @@ def check(browser, width):
         find('train language model', ['Recall Conversation'])
         find('concepts write GRU', ['Recall Conversation'])
         find('recurrent story memory', ['Recall Conversation'])
+        find('chat from scratch', ['Recall Conversation'])
+        find('continual reasoning', ['Recall Conversation'])
         click(clear)
         category.select_option(label='Recall labs')
         expect(cards.locator('h3')).to_have_text(labs)

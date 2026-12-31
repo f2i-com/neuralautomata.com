@@ -74,6 +74,12 @@ async def exercise(page, mode, width, errors, capacity):
             const overflow = [];
             if (document.documentElement.scrollWidth > innerWidth+1) overflow.push('page');
             for (const id of ['app','answer','evidence','entry','send','two','meet','five','dispute',
+                              'talk-open','talk-lab','talk-turns','talk-new','talk-careful','talk-free','talk-mode',
+                              'talk-welcome','talk-log','sent0','said0','origin-label0','sent1','said1','sent2','said2',
+                              'chat-pages','talk-hop','talk-hello','talk-input','talk-send','talk-evidence','talk-path',
+                              'talk-count','read-input','read-check','read-change','read-items','read-pick0','read-pick1',
+                              'read-pick2','read-pick3','read-save','open-store','read-ask','adapt-count','adapt-input',
+                              'adapt-fields','adapt-fit','adapt-try','adapt-state','adapt-history','adapt-list','adapt-delete',
                               'story-open','story-lab','story-long','focus-panel','focus-list','story-text','story-review','story-save','story-ask',
                               'story-question','story-answer','story-change','story-new','story-forget','forget-yes',
                               'pick0','pick1','pick2','pick3','story-count','story-message','story-panel',
@@ -96,6 +102,15 @@ async def exercise(page, mode, width, errors, capacity):
             const steps = [0,1,2,3,4].filter(i=>text('step-'+i))
                 .map(i=>[text('who-'+i),text('field-'+i),text('value-'+i)]);
             return {ready:app.matches('[data-ready=yes][aria-busy=false]'), steps,
+                    talk:visible('talk-lab'), talkIdle:el('talk-lab')?.getAttribute('aria-busy')!=='true',
+                    talkCount:text('talk-count'), turns:parseInt(text('talk-turns'),10),
+                    sent:text('sent0'), said:text('said0'), origin:text('origin-label0'),
+                    talkInput:el('talk-input')?.value, talkPath:text('talk-path'), free:selected('talk-free'),
+                    chatPage:text('chat-page'), chatState:text('talk-state'), adaptState:text('adapt-state'),
+                    readText:el('read-input')?.value, readStatus:text('read-state'),
+                    readPicks:['read-pick0','read-pick1','read-pick2','read-pick3'].map(selected),
+                    readSave:visible('read-save') && !el('read-save').disabled,
+                    phrases:text('adapt-count'), learned:text('adapt-list'),
                     story:visible('story-lab'), storyText:el('story-text')?.value,
                     storyQuestion:el('story-question')?.value, storyAnswer:text('story-answer'),
                     storyWhy:text('story-why'), storyOld:visible('lookup-old'),
@@ -181,7 +196,83 @@ async def exercise(page, mode, width, errors, capacity):
             assert actual == list(zip(path, path[1:])), (tag, phase, state, path)
         observations.append((phase, answer, state['steps']))
 
+    async def chat_ready():
+        state = await wait('Chat ready', lambda s: s['talk'] and s['talkIdle'] and s['talkCount'])
+        assert not any(state[k] for k in ('story','discover','write','open')), (tag,state)
+        return state
+
+    async def chat():
+        async def message(button, expected='', origin=None):
+            before = await snapshot()
+            await press(button)
+            s = await wait('new reply from '+button, lambda s: s['talkIdle'] and s['said'] and s['origin']
+                           and s['turns']==before['turns']+1)
+            assert expected in s['said'] and (origin is None or s['origin']==origin), (tag,button,s)
+            assert s['talkCount']=='4 / 64 facts', (tag,button,s)
+            if button=='talk-hop':
+                assert s['origin']=='2 memory reads' and all(v in s['talkPath'] for v in
+                        ('Mira','friend','Leo','city',expected)), (tag,s)
+            if button=='adapt-try':
+                assert s['origin']=='Learned wording', (tag,s)
+            observations.append((button,s['sent'],s['said'],s['origin'],s['talkPath']))
+            return s
+
+        start = await chat_ready()
+        assert start['talkCount']=='0 / 64 facts' and start['readPicks']==['true']*4, (tag,start)
+        assert start['readSave'] and start['turns']==0, (tag,start)
+        await press('read-save')
+        await wait('save passage', lambda s: s['talkIdle'] and s['talkCount']=='4 / 64 facts')
+        await message('talk-hop','Hobart')
+        await press('read-change')
+        review = await wait('approve a change explicitly', lambda s: s['talkIdle'] and 'Darwin' in s['readText']
+                            and s['readPicks'][0]=='false')
+        assert review['talkCount']=='4 / 64 facts', (tag,review)
+        await press('read-pick0')
+        await wait('select a correction', lambda s: s['readPicks'][0]=='true' and s['readSave'])
+        await press('read-save')
+        await wait('replace the city', lambda s: s['talkIdle'] and not s['readSave'])
+        await message('talk-hop','Darwin')
+        await press('adapt-fit')
+        await wait('teach a phrase', lambda s: s['talkIdle'] and s['phrases']=='1 / 20 phrases')
+        adapted = await message('adapt-try','Darwin')
+        assert 'Leo' in adapted['sent'] and 'home base' in adapted['sent'], (tag,adapted)
+        await press('talk-careful')
+        await wait('everyday selected',lambda s:s['free']=='false')
+        await message('talk-hello',origin='Everyday')
+        await press('talk-free')
+        await wait('free reply selected',lambda s:s['free']=='true')
+        await press('talk-input')
+        await page.keyboard.insert_text('How are you?')
+        await wait('enter a message',lambda s:s['talkInput']=='How are you?')
+        free = await message('talk-send',origin='Free reply')
+        assert free['sent']=='How are you?' and 'generated tokens' in free['talkPath'], (tag,free)
+        assert 'stopped before finishing' not in free['said'], (tag,free)
+        await press('chat-back')
+        await wait('review earlier messages',lambda s:s['chatPage']=='2 / 2' and 'Darwin' in s['said'])
+        await press('chat-next')
+        await wait('latest message',lambda s:s['chatPage']=='1 / 2' and s['said']==free['said'])
+        await press('talk-new')
+        await wait('new chat keeps approved data',lambda s:s['talkIdle'] and s['turns']==0
+                   and s['phrases']=='1 / 20 phrases' and s['talkCount']=='4 / 64 facts')
+        await page.reload()
+        restored = await chat_ready()
+        assert restored['turns']==0 and restored['phrases']=='1 / 20 phrases', (tag,restored)
+        await message('talk-hop','Darwin')
+        await message('adapt-try','Darwin')
+        await press('adapt-delete')
+        await wait('forget the phrase',lambda s:s['talkIdle'] and s['phrases']=='0 / 20 phrases')
+        await press('story-open')
+        await wait('shared Story facts',lambda s:s['story'] and s['storyCount']=='4 / 64 facts')
+        await press('story-forget')
+        await press('forget-yes')
+        await wait('clear shared facts',lambda s:s['storyCount']=='0 / 64 facts')
+        await page.reload()
+
     async def story_ready():
+        current=await snapshot()
+        if not current.get('story'):
+            await chat_ready()
+            await press('story-open')
         state = await wait('Story ready', lambda s: s['story'] and s['storyQuestion']=='Where does Mira live?')
         assert not any(state[k] for k in ('discover','write','open')), (tag,state)
         return state
@@ -318,6 +409,7 @@ async def exercise(page, mode, width, errors, capacity):
         observations.append(('second ending',test['quiz']))
 
     await page.goto(OFFLINE if mode=='file' else BASE+('/softn/#recall-conversation' if guest else '/experiments/recall-conversation/'))
+    await chat()
     await story()
     await discover()
     await writer()

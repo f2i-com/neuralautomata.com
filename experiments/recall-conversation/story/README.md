@@ -1,6 +1,6 @@
 # Which facts survive a new chat?
 
-Open [Story](https://neuralautomata.com/experiments/recall-conversation/) or the [SoftN app](https://neuralautomata.com/softn/#recall-conversation). Use fictional details. The demo has no cloud inference or training calls.
+Open [Story](https://neuralautomata.com/experiments/recall-conversation/?mode=story) or choose Story inside the [SoftN app](https://neuralautomata.com/softn/#recall-conversation). Chat and Story share the same approved records. Use fictional details. The demo has no cloud inference or training calls.
 
 ## Try a correction
 

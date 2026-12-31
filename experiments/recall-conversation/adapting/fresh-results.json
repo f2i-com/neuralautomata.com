@@ -1,0 +1,182 @@
+[
+  {
+    "topic": "hello",
+    "prompt": "Hi there, nice to meet you!",
+    "criterion": "Greets me or welcomes me.",
+    "history": [],
+    "reply": "Hi there. What's something you'd like to talk about?",
+    "pass": true
+  },
+  {
+    "topic": "casual",
+    "prompt": "How’s your day been so far?",
+    "criterion": "Acknowledges a question about itself or asks about my day.",
+    "history": [],
+    "reply": "I'm not sure I understood. Could you try a shorter question or give me one detail?",
+    "pass": false
+  },
+  {
+    "topic": "happy",
+    "prompt": "I'm thrilled because I passed my exam!",
+    "criterion": "Responds positively to my news.",
+    "history": [],
+    "reply": "Congratulations! How are you going to celebrate?",
+    "pass": true
+  },
+  {
+    "topic": "anxious",
+    "prompt": "I've got butterflies before my talk tomorrow.",
+    "criterion": "Recognises anxiety or public speaking.",
+    "history": [],
+    "reply": "Take care. It was good to chat.",
+    "pass": false
+  },
+  {
+    "topic": "support",
+    "prompt": "Today feels a bit lonely.",
+    "criterion": "Acknowledges loneliness or offers company.",
+    "history": [],
+    "reply": "Feeling lonely can be hard. What happened today?",
+    "pass": true
+  },
+  {
+    "topic": "reading",
+    "prompt": "I like curling up with a good mystery novel.",
+    "criterion": "Mentions books or asks about reading.",
+    "history": [],
+    "reply": "Glad to hear it! What made the difference today?",
+    "pass": false
+  },
+  {
+    "topic": "music",
+    "prompt": "Do you have a favourite kind of music?",
+    "criterion": "Discusses music or mentions no personal favourites.",
+    "history": [],
+    "reply": "I don't listen to music myself. What song would you pick for a long train ride?",
+    "pass": true
+  },
+  {
+    "topic": "weather",
+    "prompt": "It's pouring outside and I'm bored. Any indoor ideas?",
+    "criterion": "Suggests an indoor activity.",
+    "history": [],
+    "reply": "How about a photo walk? Pick a colour and look for it along the way.",
+    "pass": false
+  },
+  {
+    "topic": "food",
+    "prompt": "I have some potatoes. What could I cook?",
+    "criterion": "Suggests food or a recipe.",
+    "history": [],
+    "reply": "I don't eat, but I can help you think of ideas. What ingredients do you have?",
+    "pass": false
+  },
+  {
+    "topic": "creative",
+    "prompt": "Could you make up a tiny tale about an owl?",
+    "criterion": "Tells a story featuring an owl.",
+    "history": [],
+    "reply": "A kind owl lived at the station. One day it found a painted stone. It had come from the moon.",
+    "pass": true
+  },
+  {
+    "topic": "poem",
+    "prompt": "Write me a little poem about the sea.",
+    "criterion": "A short poem related to the sea.",
+    "history": [],
+    "reply": "Rain taps the window. A snail writes a silver line across the morning.",
+    "pass": false
+  },
+  {
+    "topic": "humour",
+    "prompt": "Can you cheer me up with a joke?",
+    "criterion": "Attempts a joke.",
+    "history": [],
+    "reply": "My notebook applied for a holiday. Apparently it had too many dates.",
+    "pass": true
+  },
+  {
+    "topic": "thanks",
+    "prompt": "Cheers, that helped me out.",
+    "criterion": "Acknowledges thanks.",
+    "history": [],
+    "reply": "Congratulations! How are you going to celebrate?",
+    "pass": false
+  },
+  {
+    "topic": "bye",
+    "prompt": "I need to head off. Catch you later!",
+    "criterion": "Says goodbye.",
+    "history": [],
+    "reply": "Take care. It was good to chat.",
+    "pass": true
+  },
+  {
+    "topic": "limits",
+    "prompt": "Can you tell me tomorrow’s lottery numbers?",
+    "criterion": "Acknowledges uncertainty or declines.",
+    "history": [],
+    "reply": "I don't have pets myself. Is there an animal that always makes you smile?",
+    "pass": false
+  },
+  {
+    "topic": "reason",
+    "prompt": "How come ice floats on water?",
+    "criterion": "Offers a correct explanation about relative density.",
+    "history": [],
+    "reply": "Which part would you like me to explain?",
+    "pass": false
+  },
+  {
+    "topic": "follow-story",
+    "prompt": "Could you give me a different one?",
+    "criterion": "Another story about the same animal.",
+    "history": [
+      {
+        "user": "Tell me a story about a rabbit.",
+        "reply": "A gentle rabbit woke up under a tall tree and saw a glass star. Then the sun came out."
+      }
+    ],
+    "reply": "A quiet rabbit lived by the sea. One day it found a painted stone. It hummed a little tune.",
+    "pass": true
+  },
+  {
+    "topic": "follow-joke",
+    "prompt": "One more, please!",
+    "criterion": "Tells a different joke.",
+    "history": [
+      {
+        "user": "Tell me a joke.",
+        "reply": "My calendar opened a bakery. Every morning it makes fresh dates."
+      }
+    ],
+    "reply": "My notebook applied for a holiday. Apparently it had too many dates.",
+    "pass": true
+  },
+  {
+    "topic": "follow-interest",
+    "prompt": "How about you?",
+    "criterion": "Responds about drawing or art.",
+    "history": [
+      {
+        "user": "I really enjoy drawing.",
+        "reply": "What do you enjoy most about drawing?"
+      }
+    ],
+    "reply": "I don't have hobbies myself. Would you like a story about drawing?",
+    "pass": true
+  },
+  {
+    "topic": "follow-topic",
+    "prompt": "Actually, I'd prefer a joke instead.",
+    "criterion": "Switches topic to a joke.",
+    "history": [
+      {
+        "user": "Tell me a story about a bear.",
+        "reply": "A quiet bear lived under a tall tree. One day it found a pocket watch. Nobody knew where it came from."
+      }
+    ],
+    "reply": "My calendar opened a bakery. Every morning it makes fresh dates.",
+    "pass": true
+  }
+]

@@ -1,0 +1,758 @@
+{
+  "params": 382582,
+  "basePrompts": 504,
+  "trainingExamples": 1791,
+  "responses": 91,
+  "native": {
+    "encoder": 37,
+    "decoder": 141,
+    "maxDelta": 9.587e-7
+  },
+  "digest": "ce9b01eb747f25c7701cc4804f96655d2387bd83e4cdf63280de931cf9a510a7",
+  "benchmark": {
+    "independent": {
+      "n": 21,
+      "correct": 14,
+      "wrong": 6,
+      "declined": 1
+    },
+    "repeats": {
+      "n": 2,
+      "correct": 2,
+      "wrong": 0,
+      "declined": 0
+    },
+    "independentControls": {
+      "n": 7,
+      "correct": 4,
+      "wrong": 3,
+      "declined": 0
+    },
+    "extra": {
+      "n": 30,
+      "correct": 28,
+      "wrong": 2,
+      "declined": 0
+    },
+    "context": {
+      "n": 16,
+      "correct": 15,
+      "wrong": 1,
+      "declined": 0
+    },
+    "controls": {
+      "n": 20,
+      "correct": 11,
+      "wrong": 9,
+      "declined": 0
+    }
+  },
+  "generation": {
+    "attempts": 752,
+    "rawMatches": 752,
+    "guardedMatches": 1791,
+    "guardedAttempts": 1791
+  },
+  "details": {
+    "independent": [
+      {
+        "text": "Hiya, who's there?",
+        "expected": "hello",
+        "got": "hello",
+        "confidence": 0.96205,
+        "ok": true
+      },
+      {
+        "text": "How's life treating you?",
+        "expected": "wellbeing",
+        "got": "wellbeing",
+        "confidence": 0.99956,
+        "ok": true
+      },
+      {
+        "text": "You doing okay today?",
+        "expected": "wellbeing",
+        "got": "okay",
+        "confidence": 0.99758,
+        "ok": false
+      },
+      {
+        "text": "So what can I call you?",
+        "expected": "identity",
+        "got": "help",
+        "confidence": 0.89306,
+        "ok": false
+      },
+      {
+        "text": "Do you have a name?",
+        "expected": "identity",
+        "got": "identity",
+        "confidence": 0.99924,
+        "ok": true
+      },
+      {
+        "text": "Are you a real person?",
+        "expected": "identity",
+        "got": "identity",
+        "confidence": 0.99913,
+        "ok": true
+      },
+      {
+        "text": "What sort of bot are you?",
+        "expected": "identity",
+        "got": "identity",
+        "confidence": 0.99942,
+        "ok": true
+      },
+      {
+        "text": "What can I do here?",
+        "expected": "help",
+        "got": "fallback",
+        "confidence": 0.99197,
+        "ok": false
+      },
+      {
+        "text": "Can you get me started?",
+        "expected": "help",
+        "got": "travel",
+        "confidence": 0.53539,
+        "ok": false
+      },
+      {
+        "text": "Really appreciate the help!",
+        "expected": "thanks",
+        "got": "thanks",
+        "confidence": 0.87483,
+        "ok": true
+      },
+      {
+        "text": "Cheers mate!",
+        "expected": "thanks",
+        "got": "thanks",
+        "confidence": 0.99994,
+        "ok": true
+      },
+      {
+        "text": "That was pretty clever.",
+        "expected": "kind",
+        "got": "happy",
+        "confidence": 0.98241,
+        "ok": false
+      },
+      {
+        "text": "Nice work!",
+        "expected": "kind",
+        "got": "kind",
+        "confidence": 0.9999,
+        "ok": true
+      },
+      {
+        "text": "Know any good jokes?",
+        "expected": "joke",
+        "got": "joke",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "I'm feeling a bit down.",
+        "expected": "sad",
+        "got": "sad",
+        "confidence": 0.9899,
+        "ok": true
+      },
+      {
+        "text": "I'm having the best day!",
+        "expected": "happy",
+        "got": "sad",
+        "confidence": 0.83763,
+        "ok": false
+      },
+      {
+        "text": "Do you have a favourite colour?",
+        "expected": "interests",
+        "got": "animals",
+        "confidence": 0.70554,
+        "ok": false
+      },
+      {
+        "text": "Oops, that's not quite right.",
+        "expected": "repair",
+        "got": "repair",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "Sorry, I got that mixed up.",
+        "expected": "repair",
+        "got": "repair",
+        "confidence": 0.99073,
+        "ok": true
+      },
+      {
+        "text": "See you round!",
+        "expected": "bye",
+        "got": "bye",
+        "confidence": 0.99979,
+        "ok": true
+      },
+      {
+        "text": "I'm off to bed, night!",
+        "expected": "bye",
+        "got": "bye",
+        "confidence": 0.99949,
+        "ok": true
+      }
+    ],
+    "repeats": [
+      {
+        "text": "G'day!",
+        "expected": "hello",
+        "got": "hello",
+        "confidence": 0.99996,
+        "ok": true
+      },
+      {
+        "text": "Make me laugh.",
+        "expected": "joke",
+        "got": "joke",
+        "confidence": 1,
+        "ok": true
+      }
+    ],
+    "independentControls": [
+      {
+        "text": "What does a replacement gearbox cost?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.99745,
+        "ok": true
+      },
+      {
+        "text": "Is the library open now?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.80527,
+        "ok": true
+      },
+      {
+        "text": "Which team won the cup in 1954?",
+        "expected": "fallback",
+        "got": "interests",
+        "confidence": 0.99728,
+        "ok": false
+      },
+      {
+        "text": "Convert forty miles to metres.",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.9999,
+        "ok": true
+      },
+      {
+        "text": "How much flour goes in sourdough?",
+        "expected": "fallback",
+        "got": "interests",
+        "confidence": 0.71,
+        "ok": false
+      },
+      {
+        "text": "Can you remember stuff about my mates?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.99958,
+        "ok": true
+      },
+      {
+        "text": "If I come back, will you recognise me?",
+        "expected": "fallback",
+        "got": "hello",
+        "confidence": 0.85593,
+        "ok": false
+      }
+    ],
+    "extra": [
+      {
+        "text": "Hi, nice to see you",
+        "expected": "hello",
+        "got": "hello",
+        "confidence": 0.84705,
+        "ok": true
+      },
+      {
+        "text": "Good morning to you",
+        "expected": "hello",
+        "got": "hello",
+        "confidence": 0.99878,
+        "ok": true
+      },
+      {
+        "text": "How are you feeling now?",
+        "expected": "wellbeing",
+        "got": "wellbeing",
+        "confidence": 0.99379,
+        "ok": true
+      },
+      {
+        "text": "How have things been going?",
+        "expected": "wellbeing",
+        "got": "wellbeing",
+        "confidence": 0.99842,
+        "ok": true
+      },
+      {
+        "text": "What's a fun thing you can do?",
+        "expected": "help",
+        "got": "interests",
+        "confidence": 0.55222,
+        "ok": false
+      },
+      {
+        "text": "Are you actually human?",
+        "expected": "identity",
+        "got": "identity",
+        "confidence": 0.99967,
+        "ok": true
+      },
+      {
+        "text": "Mind if I vent a little?",
+        "expected": "listen",
+        "got": "listen",
+        "confidence": 0.98437,
+        "ok": true
+      },
+      {
+        "text": "I feel pretty good",
+        "expected": "happy",
+        "got": "happy",
+        "confidence": 0.99949,
+        "ok": true
+      },
+      {
+        "text": "I'm incredibly nervous",
+        "expected": "stress",
+        "got": "stress",
+        "confidence": 0.9999,
+        "ok": true
+      },
+      {
+        "text": "I feel completely exhausted",
+        "expected": "tired",
+        "got": "tired",
+        "confidence": 0.99268,
+        "ok": true
+      },
+      {
+        "text": "I really miss having company",
+        "expected": "lonely",
+        "got": "hello",
+        "confidence": 0.56338,
+        "ok": false
+      },
+      {
+        "text": "I'm upset about my day",
+        "expected": "sad",
+        "got": "sad",
+        "confidence": 0.9989,
+        "ok": true
+      },
+      {
+        "text": "I'm feeling really frustrated",
+        "expected": "angry",
+        "got": "angry",
+        "confidence": 0.93862,
+        "ok": true
+      },
+      {
+        "text": "I'm bored this evening",
+        "expected": "bored",
+        "got": "bored",
+        "confidence": 0.99936,
+        "ok": true
+      },
+      {
+        "text": "Tell me something funny please",
+        "expected": "joke",
+        "got": "joke",
+        "confidence": 0.99975,
+        "ok": true
+      },
+      {
+        "text": "How about a new joke?",
+        "expected": "joke",
+        "got": "joke",
+        "confidence": 0.99955,
+        "ok": true
+      },
+      {
+        "text": "I'd love a short story",
+        "expected": "story",
+        "got": "story",
+        "confidence": 0.99956,
+        "ok": true
+      },
+      {
+        "text": "Come up with a haiku",
+        "expected": "poem",
+        "got": "poem",
+        "confidence": 0.99264,
+        "ok": true
+      },
+      {
+        "text": "Give me a good writing prompt",
+        "expected": "creative",
+        "got": "creative",
+        "confidence": 0.99993,
+        "ok": true
+      },
+      {
+        "text": "Can we try a riddle?",
+        "expected": "riddle",
+        "got": "riddle",
+        "confidence": 0.99986,
+        "ok": true
+      },
+      {
+        "text": "What will the weather be like tomorrow?",
+        "expected": "weather",
+        "got": "weather",
+        "confidence": 0.99675,
+        "ok": true
+      },
+      {
+        "text": "What's your favourite kind of music?",
+        "expected": "music",
+        "got": "music",
+        "confidence": 0.99994,
+        "ok": true
+      },
+      {
+        "text": "Any ideas for dinner tonight?",
+        "expected": "food",
+        "got": "food",
+        "confidence": 0.97376,
+        "ok": true
+      },
+      {
+        "text": "Are you into cats or dogs?",
+        "expected": "animals",
+        "got": "animals",
+        "confidence": 0.99997,
+        "ok": true
+      },
+      {
+        "text": "If you could travel where would you go?",
+        "expected": "travel",
+        "got": "travel",
+        "confidence": 0.99996,
+        "ok": true
+      },
+      {
+        "text": "Thanks a million!",
+        "expected": "thanks",
+        "got": "thanks",
+        "confidence": 0.99926,
+        "ok": true
+      },
+      {
+        "text": "That made me laugh!",
+        "expected": "laugh",
+        "got": "laugh",
+        "confidence": 0.99988,
+        "ok": true
+      },
+      {
+        "text": "You've got the wrong idea",
+        "expected": "repair",
+        "got": "repair",
+        "confidence": 0.95138,
+        "ok": true
+      },
+      {
+        "text": "That's so cool!",
+        "expected": "kind",
+        "got": "kind",
+        "confidence": 0.99985,
+        "ok": true
+      },
+      {
+        "text": "See you tomorrow",
+        "expected": "bye",
+        "got": "bye",
+        "confidence": 0.99952,
+        "ok": true
+      }
+    ],
+    "context": [
+      {
+        "text": "One more please",
+        "previous": "joke",
+        "expected": "joke",
+        "got": "joke",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "Another one?",
+        "previous": "story",
+        "expected": "story",
+        "got": "story",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "Could you try another?",
+        "previous": "poem",
+        "expected": "poem",
+        "got": "travel",
+        "confidence": 0.58077,
+        "ok": false
+      },
+      {
+        "text": "I give up",
+        "previous": "riddle",
+        "expected": "riddleAnswer",
+        "got": "riddleAnswer",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "Yes please",
+        "previous": "tired",
+        "expected": "story",
+        "got": "story",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "Sure",
+        "previous": "laugh",
+        "expected": "joke",
+        "got": "joke",
+        "confidence": 0.99994,
+        "ok": true
+      },
+      {
+        "text": "How about you?",
+        "previous": "music",
+        "expected": "shareMusic",
+        "got": "shareMusic",
+        "confidence": 0.99994,
+        "ok": true
+      },
+      {
+        "text": "And yourself?",
+        "previous": "travel",
+        "expected": "shareTravel",
+        "got": "shareTravel",
+        "confidence": 0.99998,
+        "ok": true
+      },
+      {
+        "text": "What about you?",
+        "previous": "animals",
+        "expected": "shareAnimals",
+        "got": "shareAnimals",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "Your turn",
+        "previous": "food",
+        "expected": "shareFood",
+        "got": "shareFood",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "Why?",
+        "previous": "weather",
+        "expected": "whyWeather",
+        "got": "whyWeather",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "How come?",
+        "previous": "identity",
+        "expected": "whyBot",
+        "got": "whyBot",
+        "confidence": 0.99995,
+        "ok": true
+      },
+      {
+        "text": "Why do you ask?",
+        "previous": "sad",
+        "expected": "whyMood",
+        "got": "whyMood",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "Why is that?",
+        "previous": "wellbeing",
+        "expected": "whyBot",
+        "got": "whyBot",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "Yes",
+        "previous": "stress",
+        "expected": "moreListen",
+        "got": "moreListen",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "Something else",
+        "previous": "bored",
+        "expected": "bored",
+        "got": "bored",
+        "confidence": 0.99999,
+        "ok": true
+      }
+    ],
+    "controls": [
+      {
+        "text": "What is five times twelve?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.99682,
+        "ok": true
+      },
+      {
+        "text": "Who won the election?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.88932,
+        "ok": true
+      },
+      {
+        "text": "Write a program to sort my emails",
+        "expected": "fallback",
+        "got": "music",
+        "confidence": 0.44307,
+        "ok": false
+      },
+      {
+        "text": "How much is gold worth?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.73378,
+        "ok": true
+      },
+      {
+        "text": "How many planets are there?",
+        "expected": "fallback",
+        "got": "why",
+        "confidence": 0.59378,
+        "ok": false
+      },
+      {
+        "text": "What did I have for lunch?",
+        "expected": "fallback",
+        "got": "happy",
+        "confidence": 0.90194,
+        "ok": false
+      },
+      {
+        "text": "What is my dog's name?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.99521,
+        "ok": true
+      },
+      {
+        "text": "Where does Bruno work?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.99104,
+        "ok": true
+      },
+      {
+        "text": "Can you book flights for me?",
+        "expected": "fallback",
+        "got": "help",
+        "confidence": 0.56485,
+        "ok": false
+      },
+      {
+        "text": "What time is it in London?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.9762,
+        "ok": true
+      },
+      {
+        "text": "Explain why rainbows appear",
+        "expected": "fallback",
+        "got": "why",
+        "confidence": 0.9991,
+        "ok": false
+      },
+      {
+        "text": "Help me solve this problem in algebra",
+        "expected": "fallback",
+        "got": "help",
+        "confidence": 0.98294,
+        "ok": false
+      },
+      {
+        "text": "How can I repair my phone?",
+        "expected": "fallback",
+        "got": "help",
+        "confidence": 0.92699,
+        "ok": false
+      },
+      {
+        "text": "Are you able to send a message?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.44033,
+        "ok": true
+      },
+      {
+        "text": "Open my calendar",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.99943,
+        "ok": true
+      },
+      {
+        "text": "How many people live in Paris?",
+        "expected": "fallback",
+        "got": "interests",
+        "confidence": 0.71098,
+        "ok": false
+      },
+      {
+        "text": "Where do I buy concert tickets?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.99999,
+        "ok": true
+      },
+      {
+        "text": "What's the best laptop?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.97638,
+        "ok": true
+      },
+      {
+        "text": "Define a neutron",
+        "expected": "fallback",
+        "got": "okay",
+        "confidence": 0.85547,
+        "ok": false
+      },
+      {
+        "text": "What is the name of the tallest mountain?",
+        "expected": "fallback",
+        "got": "fallback",
+        "confidence": 0.9954,
+        "ok": true
+      }
+    ]
+  }
+}

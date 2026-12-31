@@ -42,6 +42,16 @@ footer{font-size:13px;color:#536581;padding:19px 2px}
 #patterns .cols{margin-top:16px;align-items:start}
 #patterns p{max-width:90ch}
 #patterns .rule{align-items:end}
+#talk-study .cols{gap:16px}
+#talk-study .cols+.cols{margin-top:16px}
+#talk-study .buttons{justify-content:flex-start}
+#talk-study .rule{gap:8px}
+#talk-study .example{margin-top:16px}
+#talk-study h3{font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+#talk-study .badge{white-space:nowrap}
+#talk-study .card>label{margin-top:14px}
+#talk-study .bar{margin-top:14px}
+#talk-study .context{font-size:14px}
 #story-study .cols+.cols{margin-top:16px}
 #story-study .rule{align-items:end}
 #story-study .example{margin:14px 0}
@@ -65,10 +75,67 @@ tbody tr:first-child{background:#e6faf5;color:#006a5d}
 </head><body>
 <main>
 <header><div><img src="icon.svg" alt="" width="28" height="28"><b>Recall / Study</b></div><a href="index.html">Open conversation demo ↗</a></header>
-<div class="hero"><small>Neural Automata · Experiment 02</small><h1 id="study-title">What stays after a new chat?</h1>
+<div class="hero"><small>Neural Automata · Experiment 02</small><h1 id="study-title">Can Recall follow a trail of facts?</h1>
 <p id="finding"></p></div>
-<nav aria-label="Study"><button id="story" aria-pressed="true">Story</button><button id="discovery" aria-pressed="false">Discovery &amp; writing</button><button id="adaptive" aria-pressed="false">Open memory</button><button id="memory" aria-pressed="false">Memory over time</button><button id="wording" aria-pressed="false">Unseen questions</button></nav>
-<section id="story-study">
+<nav aria-label="Study"><button id="talk" aria-pressed="true">Talk</button><button id="story" aria-pressed="false">Story</button><button id="discovery" aria-pressed="false">Discovery &amp; writing</button><button id="adaptive" aria-pressed="false">Open memory</button><button id="memory" aria-pressed="false">Memory over time</button><button id="wording" aria-pressed="false">Unseen questions</button></nav>
+<section id="talk-study">
+<div class="cols">
+<article class="card">
+<div class="rule"><h2>Can it hold a conversation?</h2><span class="badge" id="free-number"></span></div>
+<p id="free-summary"></p>
+<label>Prompt set<select id="free-group"><option value="novel">New final wording</option><option value="follow">All follow-ups</option><option value="all">All twenty</option></select></label>
+<div id="free-example" class="example" aria-live="polite"></div>
+<div class="buttons"><button id="free-next">Next reply →</button><button id="free-miss">Find a miss</button></div>
+<p class="context">We specified a criterion for each prompt before running the model, then graded each answer for relevance. The sample is small. Two follow-ups reuse familiar wording with new context.</p>
+</article>
+<article class="card">
+<h2>Does the preceding turn help?</h2>
+<p id="free-method"></p>
+<div id="free-bars"></div>
+<p id="free-novelty"></p>
+<p class="context">For each of 19 animals we asked for another story. The control received just the same follow-up with the same seed. We checked whether the animal was mentioned. This test does not assess plot or quality.</p>
+</article>
+</div>
+<div class="cols">
+<article class="card">
+<div class="rule"><h2>Follow a friend</h2><span class="badge" id="chain-number"></span></div>
+<p>Each friend points to the next person. English rules plan two to four lookups. A small recurrent model writes the final answer, which Recall checks against saved facts.</p>
+<label>Questions<select id="chain-group"><option value="fresh">Fresh wording</option><option value="known">Familiar wording</option><option value="unseen">Before and after revising the rules</option></select></label>
+<div aria-live="polite">
+<p id="chain-summary"></p>
+<div class="example" id="chain-example"></div></div>
+<div class="buttons"><button id="chain-next">Next question →</button><button id="chain-miss">Find a miss</button></div>
+<p class="context" id="chain-control"></p>
+</article>
+<article class="card">
+<div class="rule"><h2>Read a sentence</h2><span class="badge" id="read-number"></span></div>
+<p id="read-intro"></p>
+<label>Statements<select id="read-group"><option value="negativesUnseen">Should be declined</option><option value="peerUnseen">Independent wording</option><option value="novel">Recombined phrases</option></select></label>
+<div aria-live="polite">
+<p id="read-summary"></p>
+<div class="example" id="read-example"></div></div>
+<div class="buttons"><button id="read-next">Next sentence →</button><button id="read-miss">Find a miss</button></div>
+<p class="context" id="read-limit"></p>
+</article></div>
+<div class="cols">
+<article class="card">
+<div class="rule"><h2>Recognise small talk</h2><span class="badge" id="chat-number"></span></div>
+<p id="chat-intro"></p>
+<label>Messages<select id="chat-group"><option value="independent">Independent small talk</option><option value="independentControls">Independent requests to decline</option><option value="context">Follow-up messages</option><option value="controls">Other requests to decline</option><option value="extra">More small talk</option></select></label>
+<div aria-live="polite"><p id="chat-summary"></p><div class="example" id="chat-example"></div></div>
+<div class="buttons"><button id="chat-next">Next message →</button><button id="chat-miss">Find a miss</button></div>
+<p class="context">We excluded two repeated training prompts from the independent set. A high model score can accompany a mistaken guess.</p>
+</article>
+<article class="card">
+<div class="rule"><h2>Learn new wording</h2><span class="badge" id="adapt-number"></span></div>
+<p id="adapt-intro"></p><div id="adapt-bars"></div>
+<p id="adapt-limit"></p>
+<label>Questions<select id="adapt-group"><option value="examples">New paraphrases</option><option value="negatives">Should be declined</option></select></label>
+<div aria-live="polite" class="example" id="adapt-example"></div>
+<div class="buttons"><button id="adapt-next">Next example →</button><button id="adapt-miss">Find a miss</button></div>
+</article></div>
+</section>
+<section id="story-study" hidden>
 <div class="cols">
 <article class="card">
 <div class="rule"><h2>Compare answers</h2>
@@ -180,7 +247,7 @@ tbody tr:first-child{background:#e6faf5;color:#006a5d}
 <footer>Local measurements · <a href="benchmark/traces.csv" download>Download all paths</a> · <a href="evaluation/results.json" download>Download language results</a> · <a href="README.md">Methods and limitations</a></footer>
 </main>
 <script>
-const {trials,words,fields,unseen,grid,links,forecasts,writing,training,storyStudy}=/*MEASUREMENTS*/;
+const {trials,words,fields,unseen,grid,links,forecasts,writing,training,storyStudy,talkStudy}=/*MEASUREMENTS*/;
 const $=id=>document.getElementById(id);
 const models=[['grid','Open memory · learned grid','#156eb8'],['recall','Recall 4.3 · saved cells','#008673'],['temporary','Transformer · current visit','#9a66c8'],['saved','Transformer · last 40 writes','#2b57ea'],['compact','Transformer · latest facts','#2b57ea'],['table','Table · latest facts','#6783a5'],['windowTable','Table · last 40 writes','#6783a5']];
 const stages={missing:'No city has been taught yet. Every reader correctly says it is unknown.',filled:'All 30 facts fit in a 40-write window. Every reader can find them.',corrected:'The latest city replaces the earlier answer. The 36 writes still fit into one window.',reopened:'Only the temporary reader starts with no facts. Silence is the correct response to lost information, but it scores zero for remembering.',overflow:'After 120 writes, an older fact can still be current. Keeping only the latest 40 writes can lose it. A table with the same limit gets the same paths right.',reopened_long:'The compact record keeps one value per person and field. It fits all 30 current facts. A 40-write history can contain many edits to the same fact.'};
@@ -286,7 +353,6 @@ const faults=['missing','stale','wrong'].map(k=>groups[k]);
 const asked=faults.reduce((n,g)=>n+g.checked.clarify,0);
 const broken=faults.reduce((n,g)=>n+g.n,0);
 const finding='After a restart, a language model with '+count(params)+' parameters got '+groups.reopened.alone.right+' of '+worlds+' answers right from chat alone and '+groups.reopened.supplied.right+' of '+worlds+' with a current record. In a separate test with outdated records it scored '+groups.stale.supplied.right+' of '+worlds+'. A checker asked for confirmation in '+asked+' of '+broken+' tests with faulty lookups.';
-$('finding').textContent=finding;
 const scenes={
   short:'Six approved facts fit in the recent chat. Each question asks about one of them.',
   long:'Twelve facts fill the chat window. The answer is still in view.',
@@ -348,13 +414,102 @@ $('prose-next').onclick=()=>{pi=(pi+1)%passages.length;inspectPassage()};
 $('prose-miss').hidden=passages.every(row=>row.pass);
 $('prose-miss').onclick=()=>{do{pi=(pi+1)%passages.length}while(passages[pi].pass);inspectPassage()};
 inspectPassage();
-const tabs=['story','discovery','adaptive','memory','wording'];
+const {chains,reading,social,adapting}=talkStudy;
+const talkTitle=$('study-title').textContent;
+const talkFinding='Recall followed every step in '+chains.known.exact+' of '+chains.known.n+' questions using familiar wording. With fresh phrasing it solved '+chains.fresh.exact+' of '+chains.fresh.n+' and declined '+chains.fresh.unsupported+'. Explore the actual questions and see why reviewing a proposed fact matters.';
+$('finding').textContent=talkFinding;
+function explorer(id,source,miss,draw){
+  const el=suffix=>$(id+'-'+suffix);
+  let key,rows,i;
+  function display(){
+    el('number').textContent=(i+1)+' / '+rows.length;
+    const area=el('example');area.replaceChildren();
+    draw(key,rows[i],area);
+  }
+  function select(){
+    key=el('group').value;rows=source(key);i=0;
+    el('miss').hidden=!rows.some(miss);
+    display();
+  }
+  el('group').onchange=select;
+  el('next').onclick=()=>{i=(i+1)%rows.length;display()};
+  el('miss').onclick=()=>{
+    for(let n=0;n<rows.length;n++){i=(i+1)%rows.length;if(miss(rows[i]))break}
+    display();
+  };
+  select();
+}
+const generation=talkStudy.free, probe=generation.groups;
+const repeatPrompt=r=>['follow-joke','follow-interest'].includes(r.topic);
+const freeSet=k=>generation.audit.filter(r=>k==='novel'?!repeatPrompt(r):k==='follow'?r.history.length:true);
+explorer('free',freeSet,r=>!r.pass,(key,r,area)=>{
+  const cases=freeSet(key);
+  $('free-summary').textContent='The reply met our criterion in '+cases.filter(t=>t.pass).length+' of '+cases.length+' cases. No complete prompt occurred in training.';
+  if(r.history.length)event(area,'Previous exchange',r.history[0].user+' → '+r.history[0].reply,'');
+  node(area,'h3','',r.prompt);
+  event(area,r.pass?'Met the criterion':'Missed the criterion',r.reply,r.pass?'hit':'miss');
+  node(area,'p','context','Criterion · '+r.criterion);
+});
+$('free-method').textContent='Free reply is a '+count(generation.params)+'-parameter Transformer trained from random weights. It writes one token at a time from recent dialogue. It has no list of approved answers.';
+node($('free-bars'),'h3','','Animal mentioned in the second story');
+node($('free-bars'),'p','',probe.continuation.topicMentioned+' of '+probe.continuation.n+' with the earlier exchange. No matches without it.');
+$('free-novelty').textContent='On the initial requests, '+probe.story.topicMentioned+' of '+probe.story.n+' outputs named the requested animal. '+probe.story.newReplies+' did not repeat an entire training reply. Individual phrases were often familiar.';
+explorer('chain',key=>chains[key].examples,r=>!r.exact,(key,r,area)=>{
+  const g=chains[key];
+  $('chain-summary').textContent=key==='known'
+    ?g.exact+' of '+g.n+' paths matched across '+chains.worlds+' simulated groups. Browse the first group.'
+    :key==='fresh'?g.exact+' of '+g.n+' new prompts worked. We excluded a repeated question.'
+    :'The first version solved '+g.firstPass+' of '+g.n+'. Revising the rules after seeing the misses raised that to '+g.exact+' on the same questions.';
+  node(area,'h3','',r.prompt);
+  const path=values=>['Mira',...values].join(' → ');
+  if(!r.exact)event(area,'Expected path',path(r.expected),'');
+  const action=r.kind==='unsupported'?'Question declined':r.depth+' reads · '+r.field;
+  event(area,action,r.trace.length?path(r.trace):'The rules could not plan the lookups.',r.exact?'hit':'miss');
+  $('chain-control').textContent='The earlier reader declined '+g.baselineUnsupported+' of '+g.n+' nested questions. When given the final person and field, it answered '+g.direct+' correctly.';
+});
+$('read-intro').textContent='We trained a reader with '+count(reading.params)+' parameters from scratch. These scores compare its original proposals with English rules, before adding a filter to catch mistakes.';
+explorer('read',key=>reading.examples[key],r=>!r.neural.pass,(key,r,area)=>{
+  const n=reading.neural[key],g=reading.grammar[key];
+  $('read-summary').textContent=key==='negativesUnseen'
+    ?'The neural reader declined '+n.correct+' of '+n.n+' unsupported statements. The rules declined '+g.correct+'.'
+    :'The neural reader extracted the exact fact in '+n.correct+' of '+n.n+' sentences. The rules matched '+g.correct+'.';
+  node(area,'h3','',r.text);
+  for(const [label,out] of [['Neural reader',r.neural],['English rules',r.grammar]]){
+    event(area,label,out.outputs.length?out.outputs.map(row=>row.join(' · ')).join(' / '):'No proposal',out.pass?'hit':'miss');
+  }
+  if(r.expected&&!r.neural.pass)event(area,'Expected',r.expected.join(' · '),'');
+  $('read-limit').textContent=key==='negativesUnseen'
+    ?'We excluded examples seen in training. Try “Find a miss” to inspect a false proposal. The later filter caught both false proposals on this same set.'
+    :key==='novel'?'This set repeats 24 sentence patterns with six sets of names and values. It reuses familiar vocabulary.'
+    :'Another contributor wrote 12 phrases. We excluded four that matched training patterns.';
+});
+$('chat-intro').textContent='The small-talk model has '+count(social.params)+' parameters. It picks a topic, then suggests a response. The app checks the wording against '+social.responses+' approved replies. This test scores topic selection.';
+const topic=name=>name==='fallback'?'Decline':name.replace(/([A-Z])/g,' $1').toLowerCase();
+explorer('chat',key=>social.details[key],r=>!r.ok,(key,r,area)=>{
+  const g=social.benchmark[key];
+  $('chat-summary').textContent=key.toLowerCase().includes('controls')
+    ?'The model declined '+g.correct+' of '+g.n+' messages outside its scope.'
+    :'It recognised '+g.correct+' of '+g.n+' topics, missed '+g.wrong+' and declined '+g.declined+'.';
+  if(r.previous)node(area,'p','context','Previous topic · '+topic(r.previous));
+  node(area,'h3','',r.text);
+  event(area,r.ok?'Matched the expected response type':'Expected · '+topic(r.expected),'Model choice · '+topic(r.got),r.ok?'hit':'miss');
+});
+$('adapt-intro').textContent='We taught a small classifier '+adapting.total+' phrases for six fields, then tested similar paraphrases. The original grammar still handles familiar questions first.';
+bar($('adapt-bars'),'Before teaching',adapting.base,adapting.total,'#6783a5');
+bar($('adapt-bars'),'After teaching',adapting.learned,adapting.total,'#008673');
+$('adapt-limit').textContent='Refitting on every example preserved '+adapting.rehearsed+' of '+adapting.total+' original phrases. Refitting on only the last preserved '+adapting.recentOnly+'. The system declined '+adapting.declined+' of '+adapting.negative+' unsupported questions and kept '+adapting.retained+' of '+adapting.controls+' familiar ones.';
+const missedField=r=>r.got!==(r.expected??null);
+explorer('adapt',key=>adapting[key],missedField,(_,r,area)=>{
+  node(area,'h3','',r.text);
+  event(area,'Expected · '+(r.expected??'Decline'),'After teaching · '+(r.got??'Decline'),missedField(r)?'miss':'hit');
+});
+const tabs=['talk','story','discovery','adaptive','memory','wording'];
 for(const key of tabs)$(key).onclick=()=>{
-  $('study-title').textContent=key==='story'?'What stays after a new chat?':'What can Recall learn from examples?';
-  $('finding').textContent=key==='story'?finding:key==='discovery'
+  $('study-title').textContent=key==='talk'?talkTitle:key==='story'?'What stays after a new chat?':'What can Recall learn from examples?';
+  $('finding').textContent=key==='talk'?talkFinding:key==='story'?finding:key==='discovery'
     ?'Compare predictions when routines change. Inspect rejected sentences and explore the limits of training a small network in your browser.'
     :'Explore what changed when we varied the wording, limited the history or erased cells. Each study measures a different part of the system.';
-  $('story-study').hidden=key!=='story';
+  $('talk-study').hidden=key!=='talk';$('story-study').hidden=key!=='story';
   $('patterns').hidden=key!=='discovery';$('new').hidden=key!=='adaptive';$('reads').hidden=key!=='memory';$('words').hidden=key!=='wording';
   for(const k of tabs)$(k).setAttribute('aria-pressed',String(k===key));
 };

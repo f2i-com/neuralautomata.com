@@ -9,6 +9,45 @@ sys.path.insert(0,str(ROOT/'benchmark'))
 from protocol import NAMES, FIELDS, WORDS
 
 
+def talk_report():
+    def load(folder):
+        return json.loads((ROOT/folder/'results.json').read_text(encoding='utf8'))
+
+    chains=load('chains')
+    paths=chains.pop('rows')
+    for key in ('known','unseen','fresh'):
+        part=[r for r in paths if r['set']==key]
+        assert len(part)==chains[key]['n']
+        for metric in ('exact','firstPass','baseline','direct'):
+            assert sum(r[metric] for r in part)==chains[key][metric]
+        # The same 18 familiar questions repeat across 24 worlds.
+        chains[key]['examples']=[r for r in part if r['world']==0]
+    reading=load('reading')
+    phrases=reading.pop('rows')
+    reading['examples']={}
+    for key,group in (('novel','novel'),('peerUnseen','peer'),('negativesUnseen','blocked')):
+        part=[r for r in phrases if r['group']==group and not r['training']]
+        for reader in ('grammar','neural'):
+            assert len(part)==reading[reader][key]['n']
+            assert sum(r[reader]['pass'] for r in part)==reading[reader][key]['correct']
+        reading['examples'][key]=part
+    social=load('social')
+    for key,group in social['benchmark'].items():
+        assert len(social['details'][key])==group['n']
+        assert sum(r['ok'] for r in social['details'][key])==group['correct']
+    adapting=load('adapting')
+    assert len(adapting['examples'])==adapting['total']
+    assert len(adapting['negatives'])==adapting['negative']
+    assert sum(r['expected']==r['got'] for r in adapting['examples'])==adapting['learned']
+    assert sum(r['got'] is None for r in adapting['negatives'])==adapting['declined']
+    free=load('free')
+    free.pop('results')
+    audit=json.loads((ROOT/'adapting/fresh-results.json').read_text(encoding='utf8'))
+    assert len(audit)==20 and all(isinstance(row['pass'],bool) for row in audit)
+    free['audit']=audit
+    return dict(chains=chains,reading=reading,social=social,adapting=adapting,free=free)
+
+
 def report():
     with (ROOT/'benchmark/traces.csv').open(encoding='utf8',newline='') as f:
         rows = list(csv.DictReader(f))
@@ -54,7 +93,7 @@ def report():
         group['example']=example
     assert all(row['grid']==row['target'] for row in rows)
     data = dict(grid=grid,links=links,words=WORDS+['Unknown'],fields=FIELDS,trials=rows,unseen=unseen,
-                forecasts=discovery,writing=writing,training=text,storyStudy=story)
+                forecasts=discovery,writing=writing,training=text,storyStudy=story,talkStudy=talk_report())
     payload = json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     source = (ROOT/'tools/study.html').read_text(encoding='utf8')
     return source.replace('/*MEASUREMENTS*/',payload).encode('utf8')
@@ -65,4 +104,4 @@ if __name__=='__main__':
     if '--check' not in sys.argv:
         filename.write_bytes(report())
     assert filename.read_bytes()==report(), "Run python -B tools/report.py"
-    print('Viewer matches Story, discovery, writer, browser training, 2,880 paths and 37 new phrasings.')
+    print('Viewer matches Talk, Story, discovery, writer, browser training, 2,880 paths and 37 new phrasings.')

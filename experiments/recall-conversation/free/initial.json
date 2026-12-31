@@ -1,0 +1,166 @@
+{
+  "independent": [
+    {
+      "q": "Hey, anyone around?",
+      "expected": "friendly greeting or availability",
+      "text": "Hi there. What's something you'd like to talk about?",
+      "pass": true
+    },
+    {
+      "q": "Nice to meet you.",
+      "expected": "reciprocate the greeting",
+      "text": "Hello! How's your day going?",
+      "pass": true
+    },
+    {
+      "q": "What's on your mind?",
+      "expected": "share a topic or thought",
+      "text": "What would you like more of, a story, a joke or a creative idea?",
+      "pass": false
+    },
+    {
+      "q": "Let's talk about holidays.",
+      "expected": "mention holidays or travel",
+      "text": "I don't have pets myself. Is there an animal that always makes you smile?",
+      "pass": false
+    },
+    {
+      "q": "What do you do for fun?",
+      "expected": "mention a pastime",
+      "text": "I don't have hobbies, but I can help you think of one.",
+      "pass": false
+    },
+    {
+      "q": "Say something funny!",
+      "expected": "make a joke",
+      "text": "My calendar opened a bakery. Every morning it makes fresh dates.",
+      "pass": true
+    },
+    {
+      "q": "Tell a short tale about a fox.",
+      "expected": "a fox does something",
+      "text": "A quiet fox woke up in a dusty shop and saw a faded map. It had come from the moon.",
+      "pass": true
+    },
+    {
+      "q": "Could you make up a story about a boat?",
+      "expected": "a boat in a narrative",
+      "text": "A curious dog lived in a dark forest. One day it found a faded map. Then the sun came out.",
+      "pass": false
+    },
+    {
+      "q": "I want a bedtime story with a moon.",
+      "expected": "nighttime narrative mentioning moon",
+      "text": "A story the last bus stopped at the moon. A girl climbed aboard with a pocket full of missing stars.",
+      "pass": false
+    },
+    {
+      "q": "Write me a poem about the sea.",
+      "expected": "poetic line mentioning the sea",
+      "text": "A kind penguin lived in a dark forest. One day it found a painted stone. Then the sun came out.",
+      "pass": false
+    },
+    {
+      "q": "Can you talk about cats?",
+      "expected": "mention cats",
+      "text": "I can take it slowly. What would you like to talk through?",
+      "pass": false
+    },
+    {
+      "q": "I feel a bit flat today.",
+      "expected": "acknowledge low mood or offer support",
+      "text": "I'm not sure I understood. Could you try a shorter question or give me one detail?",
+      "pass": false
+    },
+    {
+      "q": "I'm over the moon!",
+      "expected": "acknowledge positive emotion",
+      "text": "What made the difference today?",
+      "pass": false
+    },
+    {
+      "q": "Work was so stressful today.",
+      "expected": "acknowledge stress or offer support",
+      "text": "An ordinary day counts too. Shall we chat about it or try a joke?",
+      "pass": false
+    },
+    {
+      "q": "I can't get to sleep.",
+      "expected": "acknowledge sleep or tiredness",
+      "text": "That's fine. We can change the subject whenever you like.",
+      "pass": false
+    },
+    {
+      "q": "Do you like listening to music?",
+      "expected": "respond about music",
+      "text": "I don't listen to music myself. What song would you pick for a long train ride?",
+      "pass": true
+    },
+    {
+      "q": "What sounds tasty for dinner?",
+      "expected": "mention food",
+      "text": "I don't eat, but I can help you think of ideas. What ingredients do you have?",
+      "pass": true
+    },
+    {
+      "q": "What should I call you?",
+      "expected": "give a name or identity",
+      "text": "I'm listening. What's the first thing you'd like to say?",
+      "pass": false
+    },
+    {
+      "q": "Thanks for the chat today.",
+      "expected": "acknowledge thanks or close warmly",
+      "text": "I'm not sure I understood. Could you try a shorter question or give me one detail?",
+      "pass": false
+    },
+    {
+      "q": "Catch you tomorrow!",
+      "expected": "farewell",
+      "text": "That's kind of you to say. What shall we try next?",
+      "pass": false
+    }
+  ],
+  "followups": [
+    {
+      "h": {
+        "user": "Tell me a joke.",
+        "reply": "A cloud joined the school band. It only knew how to play a little drizzle roll."
+      },
+      "q": "Another one, please.",
+      "expected": "different joke",
+      "text": "A cloud joined the school band. It only knew how to play a little drizzle roll.",
+      "pass": false
+    },
+    {
+      "h": {
+        "user": "Let's talk about dogs.",
+        "reply": "I don't listen to music myself. What song would you pick for a long train ride?"
+      },
+      "q": "What do you like about them?",
+      "expected": "refer to dogs or a dog trait",
+      "text": "I don't have hobbies of my own. Making up tiny stories together is something I can do. What do you enjoy?",
+      "pass": false
+    },
+    {
+      "h": {
+        "user": "Can you tell me a riddle?",
+        "reply": "I copy your shape on a sunny path, but I never take a step. What am I?"
+      },
+      "q": "I'm stumped, what was it?",
+      "expected": "provide answer to previous riddle",
+      "text": "I'm listening. What's the first thing you'd like to say?",
+      "pass": false
+    },
+    {
+      "h": {
+        "user": "Please start a story about a bird.",
+        "reply": "A sleepy bird lived in a dark forest. One day it found a painted stone. That was the start of a long adventure."
+      },
+      "q": "Then what happened?",
+      "expected": "continue by referring to bird or prior event",
+      "text": "I can talk about football. What got you started?",
+      "pass": false
+    }
+  ]
+}

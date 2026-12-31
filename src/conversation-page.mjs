@@ -25,6 +25,14 @@ export function conversationPage(icon,header){
     </div>
     <section class="observations" aria-label="Recall Conversation research">
       <div class="experiment-text">
+        <h3>What can a tiny language model learn from scratch?</h3>
+        <p>Start in <strong>Chat</strong> with <strong>Free reply</strong>. Try <strong>A fox story</strong>, then <strong>Another one</strong>. Does the second story keep the same animal? Choose <strong>Inspect generation</strong> to step through the words it sampled. The model sees only a short stretch of the conversation.</p>
+        <p>We trained this 451,872-parameter Transformer from random weights on 10,588 short dialogues, including repeated examples. No outside model answers the messages. In our small relevance test it met the stated goal on 9 of 18 messages with new final wording. It handles some everyday language but can answer the wrong question, repeat itself or invent details.</p>
+        <p>Switch to <strong>Everyday</strong> for a different experiment. A smaller model recognises a topic and generates a sentence. A wording check allows only reviewed replies for that topic. Compare both modes on the same message.</p>
+        <h3>How does it learn a new fact or expression?</h3>
+        <p>Read the sample passage and check the four suggested facts. Once saved, ask “Where does Mira’s friend live?” The question planner follows two links, first to Leo and then to Hobart. A separate checker compares the answer with the current records. You can see each step under the chat.</p>
+        <p>Teach <strong>home base</strong> as a way to ask about a city. Choose <strong>Train phrase</strong>, then <strong>Try it</strong>. The browser trains a small set of weights on your phrases and practises earlier examples. Try asking the same question about another person. Approved facts and phrases stay on this device. The free writer’s weights stay fixed.</p>
+        <p><a href="@/experiments/recall-conversation/study.html">Inspect replies and missed questions</a> or <a href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/recall-conversation/free">see how the Transformer was trained</a>.</p>
         <h3>What happens when a fact changes?</h3>
         <p>Start in <strong>Story</strong>. Read the four suggested facts and save them. Ask where Mira lives. Now choose <strong>Try a correction</strong>. Her new city is Darwin. Tick the replacement, save it and ask again. The chat still contains both cities. Only the approved one is current in memory.</p>
         <p>Choose <strong>Earlier value</strong> to send the old record to the writer. The checker reads memory again before displaying the answer. Choose <strong>New chat</strong> to clear the model’s recent context while keeping approved facts. The two drafts now show what the stored record contributes.</p>
@@ -61,7 +69,7 @@ export function conversationPage(icon,header){
         <a href="@/experiments/recall-association/index.html"><strong>Association ${icon('right',15)}</strong><p>Change one connection between people and see which suggestions move with it.</p></a>
         <a href="@/experiments/recall-sleep/index.html"><strong>Sleep ${icon('right',15)}</strong><p>Test how a pause before damage affects the answer.</p></a>
         <a href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/recall-conversation"><strong>Source and replication guide ${icon('external',15)}</strong></a>
-        <p>Use fictional details. This browser can save facts and source scores locally. Story, Open memory and Guided chat each have their own saved data. The Zipp and SoftN versions also save separately.</p>
+        <p>Use fictional details. This browser can save facts and source scores locally. Chat and Story share approved facts. Open memory and Guided chat have separate boards. The Zipp and SoftN versions also save separately.</p>
       </div>
     </section>
   </div>`;

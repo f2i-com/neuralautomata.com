@@ -6,9 +6,20 @@ In the extracted kit use these local files. [Open the demo](index.html) · [Expl
 
 The demo and recorded results viewer work offline from the extracted folder. The SoftN package contains just the app and the models it uses. This is an experimental build separate from the [published Recall 4.3 demo](https://neuralautomata.com/experiments/recall/). No cloud model, network account or training installation is required to try it.
 
+## Chat
+
+The [Zipp page](https://neuralautomata.com/experiments/recall-conversation/) and [SoftN edition](https://neuralautomata.com/softn/#recall-conversation) open in Chat in version 0.6.0. We trained all the conversational models from random weights on original project examples. The app works without a remote inference service or an additional model download.
+
+- In **Free reply**, choose **A fox story**, then **Another one**. Inspect generation to step through individual tokens. The [decoder-only Transformer](free/README.md) learned to sample short replies from recent conversation. It has no approved response list. In **Everyday**, a [different model](social/README.md) predicts a topic and checks the generated response against reviewed wording.
+- **Learn facts from language.** A [neural reader](reading/README.md) predicts a field, name and value for a sentence. Review the highlighted proposals and save only correct facts. Story and Chat share the same 64-key cellular memory. New chat and reload clear the conversation but keep approved facts and phrases.
+- **Connect facts.** After saving the four sample records, ask where Mira’s friend lives. The [question planner](chains/README.md) carries one person’s name to the next read and checks the evidence. Use Correction and select Darwin. Ask again.
+- **Learn new expressions.** Select City and train “Where is [name]’s home base?” using the [continual learning experiment](adapting/README.md). Try Leo and Mira. The browser trains a separate readout and practises previously taught questions. The generator's weights stay fixed during use.
+
+To fit a new conversational model in a separate copy of the downloaded kit, see the [training recipe](free/README.md#reproduce). The [original dialogue examples](free/extra.json) are editable. After refitting, evaluate on new prompts before relying on a result. The included measurements describe the released weights.
+
 ## Story
 
-[Story](story/README.md) is the default board in version 0.5.0. Try **Save 4 facts → Ask → Try a correction**. Select Darwin, save it, then ask the same question. Use **Earlier value** to test a deliberately outdated lookup or **New chat** to forget recent context and read only approved facts. **Long story** has 14 proposed facts. Check each page before saving to test the 12-fact limit.
+[Story](story/README.md) is also available [directly](https://neuralautomata.com/experiments/recall-conversation/?mode=story). Try **Save 4 facts → Ask → Try a correction**. Select Darwin, save it, then ask the same question. Use **Earlier value** to test a deliberately outdated lookup or **New chat** to forget recent context and read only approved facts. **Long story** has 14 proposed facts. Check each page before saving to test the 12-fact limit.
 
 - A [65,516-parameter GRU](recurrent/README.md) learns from synthetic stories, dialogue and question variants. It generates short answers with learned markers for copied names and values.
 - A [rule-based reader](prose/README.md) proposes details in six fields for approval. A separate 16 × 16 grid persists the current records on this device. The model weights do not change when you edit a fact.

@@ -1,3 +1,4 @@
+import {talkUI} from './talk-ui.mjs';
 import {storyUI} from './story-ui.mjs';
 import {discovery} from './discover-ui.mjs';
 import {writer} from './write-ui.mjs';
@@ -198,6 +199,7 @@ export async function install(root,runtime,tick,classic,initialView){
     finally{busy=false;attr('open-lab','aria-busy',false);idle()}
   }
   const hints={
+    talk:'Train, chat and follow the evidence.',
     story:'Read, review and ask.',
     discover:'Predict a visit, then check the evidence.',
     write:'Write from facts or train on sentences.',
@@ -205,7 +207,7 @@ export async function install(root,runtime,tick,classic,initialView){
     classic:'Ask questions or resolve disagreements.'
   };
   async function switchBoard(next,first=false){
-    if(!first&&(busy||$('story-lab').getAttribute('aria-busy')==='true'||$('app').getAttribute('aria-busy')==='true'||$('discover-lab').getAttribute('aria-busy')==='true'))return;
+    if(!first&&(busy||$('talk-lab').getAttribute('aria-busy')==='true'||$('story-lab').getAttribute('aria-busy')==='true'||$('app').getAttribute('aria-busy')==='true'||$('discover-lab').getAttribute('aria-busy')==='true'))return;
     open=next==='lab';idle();
     for(const id of Object.keys(hints)){
       active(id+'-open',id===next);
@@ -213,7 +215,8 @@ export async function install(root,runtime,tick,classic,initialView){
     }
     put('mode-hint',hints[next]);
     hide('lab-save',!open);hide('classic-status',next!=='classic');hide('scene-state',open||next==='classic');
-    if(next==='story')showStory();
+    if(next==='story')story.status();
+    if(next==='talk')showTalk();
     if(next==='classic')await classic();
     if(next==='discover')showDiscovery();
     if(next==='write')showWriter();
@@ -223,7 +226,8 @@ export async function install(root,runtime,tick,classic,initialView){
   $('lab-input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault?.();run('lab-send')}};
   await run('init');
   await tick();
-  const showStory=await storyUI(root,runtime,tick);
+  const story=await storyUI(root,runtime,tick);
+  const showTalk=talkUI(root,story,tick,()=>switchBoard('story'));
   const showDiscovery=await discovery(root,runtime);
   const showWriter=writer(root,g,tick,()=>switchBoard('lab'));
   for(const id of Object.keys(hints))$(id+'-open').onclick=()=>switchBoard(id);

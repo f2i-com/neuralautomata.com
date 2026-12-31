@@ -17,7 +17,8 @@
   </header>
   <div class="switcher">
     <div class="mode" aria-label="Memory mode">
-      <button type="button" id="story-open" aria-pressed="true">Story</button>
+      <button type="button" id="talk-open" aria-pressed="true">Chat</button>
+      <button type="button" id="story-open" aria-pressed="false">Story</button>
       <button type="button" id="discover-open" aria-pressed="false">Discover</button>
       <button type="button" id="write-open" aria-pressed="false">Write</button>
       <button type="button" id="lab-open" aria-pressed="false">Open memory</button>
@@ -25,6 +26,88 @@
     </div>
     <span id="mode-hint"></span>
   </div>
+  <section id="talk-lab" hidden aria-label="Recall chat">
+    <div class="scene-lead">
+      <div><h2>Chat with Recall</h2><p>Try a conversation, teach a few facts, then ask a question that connects them.</p></div>
+      <button class="quiet-action" id="talk-new">New chat ↗</button>
+    </div>
+    <div class="scene-grid talk-layout">
+      <div class="scene-col">
+        <section class="scene-card dialogue">
+          <div class="lab-top"><h3>Conversation</h3><span id="talk-turns" class="quiet-count"></span></div>
+          <div class="mini-actions chat-switch" aria-label="Reply style">
+            <button id="talk-free" aria-pressed="true">Free reply</button>
+            <button id="talk-careful" aria-pressed="false">Everyday</button>
+          </div>
+          <p class="minor" id="talk-mode"></p>
+          <div id="talk-welcome" class="board">
+            <span class="eyebrow">Trained from scratch</span>
+            <h3>What’s on your mind?</h3>
+            <p>Say hello or tell me about your day. For a memory test, save the sample facts first.</p>
+          </div>
+          <div id="talk-log" aria-live="polite" aria-label="Recent messages" hidden>
+            <div id="turn0" class="chat-turn" hidden><div class="bubble mine" id="sent0"></div><div class="bubble answer-bubble"><span id="origin-label0"></span><div id="said0"></div></div></div>
+            <div id="turn1" class="chat-turn" hidden><div class="bubble mine" id="sent1"></div><div class="bubble answer-bubble"><span id="origin-label1"></span><div id="said1"></div></div></div>
+            <div id="turn2" class="chat-turn" hidden><div class="bubble mine" id="sent2"></div><div class="bubble answer-bubble"><span id="origin-label2"></span><div id="said2"></div></div></div>
+          </div>
+          <div class="pages" id="chat-pages" hidden><button id="chat-back">← Earlier</button><span id="chat-page"></span><button id="chat-next">Later →</button></div>
+          <div class="mini-actions quick-chat">
+            <button id="talk-hello">Hello!</button><button id="talk-day">I had a great day</button><button id="talk-joke">Tell me a joke</button>
+            <button id="talk-fox">A fox story</button><button id="talk-more">Another one</button>
+            <button id="talk-hop">Where does Mira’s friend live?</button>
+          </div>
+          <div class="send-chat"><textarea id="talk-input" aria-label="Message to Recall" placeholder="Type a message…" maxlength="320" rows="2"></textarea><button class="send" id="talk-send">Send →</button></div>
+          <p class="minor" id="talk-state" role="status">Messages stay in this tab. Only facts and phrases you approve are saved locally.</p>
+          <div class="inset" id="talk-evidence" hidden><h4 id="talk-route">How it answered</h4><p id="talk-path"></p><p id="talk-explanation" class="minor"></p></div>
+          <button id="see-tokens" class="quiet-action" aria-expanded="false" hidden>Inspect generation ↓</button>
+          <div id="generation-view" class="inset" hidden>
+            <h4>Input the model saw</h4><p id="dialogue-context"></p>
+            <p class="minor">The last 38 tokens can include earlier turns. &lt;u&gt; means user, &lt;a&gt; means assistant and &lt;unk&gt; marks an unfamiliar word.</p>
+            <h4 id="token-number">Generated token</h4>
+            <p id="token-chosen"></p><p id="token-text"></p>
+            <div class="pages"><button id="token-back">← Previous</button><button id="token-next">Next token →</button></div>
+            <p class="minor">The percentage shows the chance of drawing this token after sampling adjustments. A likely word can still be wrong.</p>
+          </div>
+        </section>
+      </div>
+      <div class="scene-col">
+        <section class="scene-card">
+          <div class="lab-top"><h3>Teach from a passage</h3><span id="talk-count" class="quiet-count"></span></div>
+          <p>A neural reader suggests facts about a city, job, instrument, pet, hobby or friend. Check each one before saving.</p>
+          <textarea id="read-input" aria-label="Passage for neural reader" maxlength="1200" rows="4" spellcheck="false"></textarea>
+          <div class="mini-actions"><button id="read-check">Read passage</button><button id="read-sample">Example</button><button id="read-change">Correction</button></div>
+          <div id="read-items" hidden>
+            <button id="read-pick0" class="choose-fact" aria-pressed="false" hidden><span id="read-box0" aria-hidden="true"></span><span><b id="read-fact0"></b><small id="read-source0"></small></span></button>
+            <button id="read-pick1" class="choose-fact" aria-pressed="false" hidden><span id="read-box1" aria-hidden="true"></span><span><b id="read-fact1"></b><small id="read-source1"></small></span></button>
+            <button id="read-pick2" class="choose-fact" aria-pressed="false" hidden><span id="read-box2" aria-hidden="true"></span><span><b id="read-fact2"></b><small id="read-source2"></small></span></button>
+            <button id="read-pick3" class="choose-fact" aria-pressed="false" hidden><span id="read-box3" aria-hidden="true"></span><span><b id="read-fact3"></b><small id="read-source3"></small></span></button>
+            <button id="read-pick4" class="choose-fact" aria-pressed="false" hidden><span id="read-box4" aria-hidden="true"></span><span><b id="read-fact4"></b><small id="read-source4"></small></span></button>
+            <p class="minor" id="read-omitted"></p>
+            <button class="send" id="read-save">Save selected facts</button>
+          </div>
+          <p id="read-state" class="minor" role="status"></p>
+          <div class="book-actions"><button class="quiet-action" id="open-store">View saved facts ↗</button><button class="quiet-action" id="read-ask">Ask about a friend →</button></div>
+        </section>
+        <section class="scene-card">
+          <div class="lab-top"><h3>Teach a new expression</h3><span class="quiet-count" id="adapt-count"></span></div>
+          <p>Use <b>[name]</b> for a person in memory. Train the new wording, then try it with a different name.</p>
+          <input id="adapt-input" maxlength="128" aria-label="Question with name placeholder" value="Where is [name]’s home base?">
+          <div class="mini-actions fields" id="adapt-fields" aria-label="What the question asks for">
+            <button id="teach-city" aria-pressed="true">City</button>
+            <button id="teach-job" aria-pressed="false">Job</button>
+            <button id="teach-instrument" aria-pressed="false">Instrument</button>
+            <button id="teach-hobby" aria-pressed="false">Hobby</button>
+            <button id="teach-pet" aria-pressed="false">Pet</button>
+            <button id="teach-friend" aria-pressed="false">Friend</button>
+          </div>
+          <div class="mini-actions"><button id="adapt-fit" class="send">Train phrase</button><button id="adapt-try">Try it</button></div>
+          <p id="adapt-state" class="minor" role="status">The model practises earlier examples whenever you add one.</p>
+          <div id="adapt-history" hidden><h4>Learned wording</h4><p class="minor" id="adapt-list"></p><div class="mini-actions"><button id="adapt-prev">←</button><button id="adapt-next">→</button><button id="adapt-delete">Forget this phrase</button></div></div>
+        </section>
+      </div>
+    </div>
+    <p class="open-foot">Use fictional details. Replies can be wrong. New chat clears the dialogue and recent context. Chat and Story share approved facts on this device. Use Story to forget saved facts.</p>
+  </section>
   <section id="story-lab" hidden aria-label="Story memory">
     <div class="scene-lead">
       <div><h2>What stays after the story ends?</h2><p>Teach Recall a few facts, then start a new chat. Can it still answer when the story is gone?</p></div>

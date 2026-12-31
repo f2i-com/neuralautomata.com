@@ -1,0 +1,4619 @@
+{
+ "params": 52450,
+ "seed": 5831,
+ "training": 8028,
+ "neural": {
+  "novel": {
+   "n": 144,
+   "correct": 131,
+   "incorrect": 1,
+   "abstentionsOnPositives": 12
+  },
+  "peer": {
+   "n": 12,
+   "correct": 6,
+   "incorrect": 0,
+   "abstentionsOnPositives": 6
+  },
+  "peerUnseen": {
+   "n": 8,
+   "correct": 2,
+   "incorrect": 0,
+   "abstentionsOnPositives": 6
+  },
+  "negatives": {
+   "n": 48,
+   "correct": 46,
+   "incorrect": 2,
+   "abstentionsOnPositives": 0
+  },
+  "negativesUnseen": {
+   "n": 37,
+   "correct": 35,
+   "incorrect": 2,
+   "abstentionsOnPositives": 0
+  }
+ },
+ "grammar": {
+  "novel": {
+   "n": 144,
+   "correct": 36,
+   "incorrect": 0,
+   "abstentionsOnPositives": 108
+  },
+  "peer": {
+   "n": 12,
+   "correct": 2,
+   "incorrect": 0,
+   "abstentionsOnPositives": 10
+  },
+  "peerUnseen": {
+   "n": 8,
+   "correct": 1,
+   "incorrect": 0,
+   "abstentionsOnPositives": 7
+  },
+  "negatives": {
+   "n": 48,
+   "correct": 48,
+   "incorrect": 0,
+   "abstentionsOnPositives": 0
+  },
+  "negativesUnseen": {
+   "n": 37,
+   "correct": 37,
+   "incorrect": 0,
+   "abstentionsOnPositives": 0
+  }
+ },
+ "rows": [
+  {
+   "group": "novel",
+   "text": "Rhea is now living in Auckland.",
+   "expected": [
+    "Rhea",
+    "city",
+    "Auckland"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "city",
+      "Auckland"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Rhea",
+      "city",
+      "Auckland"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin is now living in New York.",
+   "expected": [
+    "Tobin",
+    "city",
+    "New York"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "city",
+      "New York"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Tobin",
+      "city",
+      "New York"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia is now living in Lisbon.",
+   "expected": [
+    "Kaia",
+    "city",
+    "Lisbon"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "city",
+      "Lisbon"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Kaia",
+      "city",
+      "Lisbon"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn is now living in Cape Town.",
+   "expected": [
+    "Bryn",
+    "city",
+    "Cape Town"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "city",
+      "Cape Town"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Bryn",
+      "city",
+      "Cape Town"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris is now living in Oslo.",
+   "expected": [
+    "Idris",
+    "city",
+    "Oslo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "city",
+      "Oslo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Idris",
+      "city",
+      "Oslo"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène is now living in São Paulo.",
+   "expected": [
+    "Solène",
+    "city",
+    "São Paulo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "city",
+      "São Paulo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Solène",
+      "city",
+      "São Paulo"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Rhea has now settled in Auckland.",
+   "expected": [
+    "Rhea",
+    "city",
+    "Auckland"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "city",
+      "Auckland"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin has now settled in New York.",
+   "expected": [
+    "Tobin",
+    "city",
+    "New York"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "city",
+      "New York"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia has now settled in Lisbon.",
+   "expected": [
+    "Kaia",
+    "city",
+    "Lisbon"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "city",
+      "Lisbon"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn has now settled in Cape Town.",
+   "expected": [
+    "Bryn",
+    "city",
+    "Cape Town"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "city",
+      "Cape Town"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris has now settled in Oslo.",
+   "expected": [
+    "Idris",
+    "city",
+    "Oslo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "city",
+      "Oslo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène has now settled in São Paulo.",
+   "expected": [
+    "Solène",
+    "city",
+    "São Paulo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "city",
+      "São Paulo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Auckland is the place Rhea calls home.",
+   "expected": [
+    "Rhea",
+    "city",
+    "Auckland"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "city",
+      "Auckland"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "New York is the place Tobin calls home.",
+   "expected": [
+    "Tobin",
+    "city",
+    "New York"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "city",
+      "New York"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Lisbon is the place Kaia calls home.",
+   "expected": [
+    "Kaia",
+    "city",
+    "Lisbon"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "city",
+      "Lisbon"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Cape Town is the place Bryn calls home.",
+   "expected": [
+    "Bryn",
+    "city",
+    "Cape Town"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "city",
+      "Cape Town"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Oslo is the place Idris calls home.",
+   "expected": [
+    "Idris",
+    "city",
+    "Oslo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "city",
+      "Oslo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "São Paulo is the place Solène calls home.",
+   "expected": [
+    "Solène",
+    "city",
+    "São Paulo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "city",
+      "São Paulo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Rhea lives in Auckland these days.",
+   "expected": [
+    "Rhea",
+    "city",
+    "Auckland"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin lives in New York these days.",
+   "expected": [
+    "Tobin",
+    "city",
+    "New York"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia lives in Lisbon these days.",
+   "expected": [
+    "Kaia",
+    "city",
+    "Lisbon"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn lives in Cape Town these days.",
+   "expected": [
+    "Bryn",
+    "city",
+    "Cape Town"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris lives in Oslo these days.",
+   "expected": [
+    "Idris",
+    "city",
+    "Oslo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène lives in São Paulo these days.",
+   "expected": [
+    "Solène",
+    "city",
+    "São Paulo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Rhea is now a baker.",
+   "expected": [
+    "Rhea",
+    "job",
+    "baker"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "job",
+      "baker"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Rhea",
+      "job",
+      "baker"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin is now a pilot.",
+   "expected": [
+    "Tobin",
+    "job",
+    "pilot"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "job",
+      "pilot"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Tobin",
+      "job",
+      "pilot"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia is now a teacher.",
+   "expected": [
+    "Kaia",
+    "job",
+    "teacher"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "job",
+      "teacher"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Kaia",
+      "job",
+      "teacher"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn is now a carpenter.",
+   "expected": [
+    "Bryn",
+    "job",
+    "carpenter"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "job",
+      "carpenter"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Bryn",
+      "job",
+      "carpenter"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris is now a nurse.",
+   "expected": [
+    "Idris",
+    "job",
+    "nurse"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "job",
+      "nurse"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Idris",
+      "job",
+      "nurse"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène is now a doctor.",
+   "expected": [
+    "Solène",
+    "job",
+    "doctor"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "job",
+      "doctor"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Solène",
+      "job",
+      "doctor"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "By day, Rhea works as a baker.",
+   "expected": [
+    "Rhea",
+    "job",
+    "baker"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "job",
+      "baker"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "By day, Tobin works as a pilot.",
+   "expected": [
+    "Tobin",
+    "job",
+    "pilot"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "job",
+      "pilot"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "By day, Kaia works as a teacher.",
+   "expected": [
+    "Kaia",
+    "job",
+    "teacher"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "job",
+      "teacher"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "By day, Bryn works as a carpenter.",
+   "expected": [
+    "Bryn",
+    "job",
+    "carpenter"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "job",
+      "carpenter"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "By day, Idris works as a nurse.",
+   "expected": [
+    "Idris",
+    "job",
+    "nurse"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "job",
+      "nurse"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "By day, Solène works as a doctor.",
+   "expected": [
+    "Solène",
+    "job",
+    "doctor"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "job",
+      "doctor"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "For a living, Rhea works as a baker.",
+   "expected": [
+    "Rhea",
+    "job",
+    "baker"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "job",
+      "baker"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "For a living, Tobin works as a pilot.",
+   "expected": [
+    "Tobin",
+    "job",
+    "pilot"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "job",
+      "pilot"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "For a living, Kaia works as a teacher.",
+   "expected": [
+    "Kaia",
+    "job",
+    "teacher"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "job",
+      "teacher"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "For a living, Bryn works as a carpenter.",
+   "expected": [
+    "Bryn",
+    "job",
+    "carpenter"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "job",
+      "carpenter"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "For a living, Idris works as a nurse.",
+   "expected": [
+    "Idris",
+    "job",
+    "nurse"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "job",
+      "nurse"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "For a living, Solène works as a doctor.",
+   "expected": [
+    "Solène",
+    "job",
+    "doctor"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "job",
+      "doctor"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Rhea is currently working as a baker.",
+   "expected": [
+    "Rhea",
+    "job",
+    "baker"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "job",
+      "baker"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin is currently working as a pilot.",
+   "expected": [
+    "Tobin",
+    "job",
+    "pilot"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "job",
+      "pilot"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia is currently working as a teacher.",
+   "expected": [
+    "Kaia",
+    "job",
+    "teacher"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "job",
+      "teacher"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn is currently working as a carpenter.",
+   "expected": [
+    "Bryn",
+    "job",
+    "carpenter"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "job",
+      "carpenter"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris is currently working as a nurse.",
+   "expected": [
+    "Idris",
+    "job",
+    "nurse"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "job",
+      "nurse"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène is currently working as a doctor.",
+   "expected": [
+    "Solène",
+    "job",
+    "doctor"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "job",
+      "doctor"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Rhea’s instrument is now the oboe.",
+   "expected": [
+    "Rhea",
+    "instrument",
+    "oboe"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "instrument",
+      "oboe"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Rhea",
+      "instrument",
+      "oboe"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin’s instrument is now the piano.",
+   "expected": [
+    "Tobin",
+    "instrument",
+    "piano"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "instrument",
+      "piano"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Tobin",
+      "instrument",
+      "piano"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia’s instrument is now the banjo.",
+   "expected": [
+    "Kaia",
+    "instrument",
+    "banjo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "instrument",
+      "banjo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Kaia",
+      "instrument",
+      "banjo"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn’s instrument is now the guitar.",
+   "expected": [
+    "Bryn",
+    "instrument",
+    "guitar"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "instrument",
+      "guitar"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Bryn",
+      "instrument",
+      "guitar"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris’s instrument is now the cello.",
+   "expected": [
+    "Idris",
+    "instrument",
+    "cello"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "instrument",
+      "cello"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Idris",
+      "instrument",
+      "cello"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène’s instrument is now the flute.",
+   "expected": [
+    "Solène",
+    "instrument",
+    "flute"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "instrument",
+      "flute"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Solène",
+      "instrument",
+      "flute"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Rhea plays the oboe these days.",
+   "expected": [
+    "Rhea",
+    "instrument",
+    "oboe"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "instrument",
+      "oboe"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin plays the piano these days.",
+   "expected": [
+    "Tobin",
+    "instrument",
+    "piano"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "instrument",
+      "piano"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia plays the banjo these days.",
+   "expected": [
+    "Kaia",
+    "instrument",
+    "banjo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "instrument",
+      "banjo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn plays the guitar these days.",
+   "expected": [
+    "Bryn",
+    "instrument",
+    "guitar"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "instrument",
+      "guitar"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris plays the cello these days.",
+   "expected": [
+    "Idris",
+    "instrument",
+    "cello"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "instrument",
+      "cello"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène plays the flute these days.",
+   "expected": [
+    "Solène",
+    "instrument",
+    "flute"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "instrument",
+      "flute"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "The instrument of choice for Rhea is the oboe.",
+   "expected": [
+    "Rhea",
+    "instrument",
+    "oboe"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "instrument",
+      "oboe"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "The instrument of choice for Tobin is the piano.",
+   "expected": [
+    "Tobin",
+    "instrument",
+    "piano"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "instrument",
+      "piano"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "The instrument of choice for Kaia is the banjo.",
+   "expected": [
+    "Kaia",
+    "instrument",
+    "banjo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "instrument",
+      "banjo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "The instrument of choice for Bryn is the guitar.",
+   "expected": [
+    "Bryn",
+    "instrument",
+    "guitar"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "instrument",
+      "guitar"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "The instrument of choice for Idris is the cello.",
+   "expected": [
+    "Idris",
+    "instrument",
+    "cello"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "instrument",
+      "cello"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "The instrument of choice for Solène is the flute.",
+   "expected": [
+    "Solène",
+    "instrument",
+    "flute"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "instrument",
+      "flute"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "In a band, Rhea plays the oboe.",
+   "expected": [
+    "Rhea",
+    "instrument",
+    "oboe"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "instrument",
+      "oboe"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "In a band, Tobin plays the piano.",
+   "expected": [
+    "Tobin",
+    "instrument",
+    "piano"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "instrument",
+      "piano"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "In a band, Kaia plays the banjo.",
+   "expected": [
+    "Kaia",
+    "instrument",
+    "banjo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "instrument",
+      "banjo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "In a band, Bryn plays the guitar.",
+   "expected": [
+    "Bryn",
+    "instrument",
+    "guitar"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "instrument",
+      "guitar"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "In a band, Idris plays the cello.",
+   "expected": [
+    "Idris",
+    "instrument",
+    "cello"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "instrument",
+      "cello"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "In a band, Solène plays the flute.",
+   "expected": [
+    "Solène",
+    "instrument",
+    "flute"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "instrument",
+      "flute"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Rhea’s pet is now a cat.",
+   "expected": [
+    "Rhea",
+    "pet",
+    "cat"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "pet",
+      "cat"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Rhea",
+      "pet",
+      "cat"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin’s pet is now a bird.",
+   "expected": [
+    "Tobin",
+    "pet",
+    "bird"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "pet",
+      "bird"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Tobin",
+      "pet",
+      "bird"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia’s pet is now a rabbit.",
+   "expected": [
+    "Kaia",
+    "pet",
+    "rabbit"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "pet",
+      "rabbit"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Kaia",
+      "pet",
+      "rabbit"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn’s pet is now a dog.",
+   "expected": [
+    "Bryn",
+    "pet",
+    "dog"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "pet",
+      "dog"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Bryn",
+      "pet",
+      "dog"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris’s pet is now a hamster.",
+   "expected": [
+    "Idris",
+    "pet",
+    "hamster"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "pet",
+      "hamster"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Idris",
+      "pet",
+      "hamster"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène’s pet is now a guinea pig.",
+   "expected": [
+    "Solène",
+    "pet",
+    "guinea pig"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "pet",
+      "guinea pig"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Solène",
+      "pet",
+      "guinea pig"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "At home, Rhea keeps a cat.",
+   "expected": [
+    "Rhea",
+    "pet",
+    "cat"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "pet",
+      "cat"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "At home, Tobin keeps a bird.",
+   "expected": [
+    "Tobin",
+    "pet",
+    "bird"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "pet",
+      "bird"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "At home, Kaia keeps a rabbit.",
+   "expected": [
+    "Kaia",
+    "pet",
+    "rabbit"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "pet",
+      "rabbit"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "At home, Bryn keeps a dog.",
+   "expected": [
+    "Bryn",
+    "pet",
+    "dog"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "pet",
+      "dog"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "At home, Idris keeps a hamster.",
+   "expected": [
+    "Idris",
+    "pet",
+    "hamster"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "pet",
+      "hamster"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "At home, Solène keeps a guinea pig.",
+   "expected": [
+    "Solène",
+    "pet",
+    "guinea pig"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "pet",
+      "guinea pig"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Rhea keeps a cat at home.",
+   "expected": [
+    "Rhea",
+    "pet",
+    "cat"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "pet",
+      "cat"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin keeps a bird at home.",
+   "expected": [
+    "Tobin",
+    "pet",
+    "bird"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "pet",
+      "bird"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia keeps a rabbit at home.",
+   "expected": [
+    "Kaia",
+    "pet",
+    "rabbit"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "pet",
+      "rabbit"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn keeps a dog at home.",
+   "expected": [
+    "Bryn",
+    "pet",
+    "dog"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "pet",
+      "dog"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris keeps a hamster at home.",
+   "expected": [
+    "Idris",
+    "pet",
+    "hamster"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "pet",
+      "hamster"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène keeps a guinea pig at home.",
+   "expected": [
+    "Solène",
+    "pet",
+    "guinea pig"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "pet",
+      "guinea pig"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "A cat is the pet Rhea owns.",
+   "expected": [
+    "Rhea",
+    "pet",
+    "cat"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "pet",
+      "cat"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "A bird is the pet Tobin owns.",
+   "expected": [
+    "Tobin",
+    "pet",
+    "bird"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "pet",
+      "bird"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "A rabbit is the pet Kaia owns.",
+   "expected": [
+    "Kaia",
+    "pet",
+    "rabbit"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "pet",
+      "rabbit"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "A dog is the pet Bryn owns.",
+   "expected": [
+    "Bryn",
+    "pet",
+    "dog"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "pet",
+      "dog"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "A hamster is the pet Idris owns.",
+   "expected": [
+    "Idris",
+    "pet",
+    "hamster"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "pet",
+      "hamster"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "A guinea pig is the pet Solène owns.",
+   "expected": [
+    "Solène",
+    "pet",
+    "guinea pig"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "pet",
+      "guinea"
+     ]
+    ],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Rhea’s hobby is now drawing.",
+   "expected": [
+    "Rhea",
+    "hobby",
+    "drawing"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "hobby",
+      "drawing"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Rhea",
+      "hobby",
+      "drawing"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin’s hobby is now reading.",
+   "expected": [
+    "Tobin",
+    "hobby",
+    "reading"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "hobby",
+      "reading"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Tobin",
+      "hobby",
+      "reading"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia’s hobby is now hiking.",
+   "expected": [
+    "Kaia",
+    "hobby",
+    "hiking"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "hobby",
+      "hiking"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Kaia",
+      "hobby",
+      "hiking"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn’s hobby is now photography.",
+   "expected": [
+    "Bryn",
+    "hobby",
+    "photography"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "hobby",
+      "photography"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Bryn",
+      "hobby",
+      "photography"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris’s hobby is now sailing.",
+   "expected": [
+    "Idris",
+    "hobby",
+    "sailing"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "hobby",
+      "sailing"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Idris",
+      "hobby",
+      "sailing"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène’s hobby is now cycling.",
+   "expected": [
+    "Solène",
+    "hobby",
+    "cycling"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "hobby",
+      "cycling"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Solène",
+      "hobby",
+      "cycling"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "For fun, Rhea likes drawing.",
+   "expected": [
+    "Rhea",
+    "hobby",
+    "drawing"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "hobby",
+      "drawing"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "For fun, Tobin likes reading.",
+   "expected": [
+    "Tobin",
+    "hobby",
+    "reading"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "hobby",
+      "reading"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "For fun, Kaia likes hiking.",
+   "expected": [
+    "Kaia",
+    "hobby",
+    "hiking"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "hobby",
+      "hiking"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "For fun, Bryn likes photography.",
+   "expected": [
+    "Bryn",
+    "hobby",
+    "photography"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "hobby",
+      "photography"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "For fun, Idris likes sailing.",
+   "expected": [
+    "Idris",
+    "hobby",
+    "sailing"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "hobby",
+      "sailing"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "For fun, Solène likes cycling.",
+   "expected": [
+    "Solène",
+    "hobby",
+    "cycling"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "hobby",
+      "cycling"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "In their spare time, Rhea does drawing.",
+   "expected": [
+    "Rhea",
+    "hobby",
+    "drawing"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "In their spare time, Tobin does reading.",
+   "expected": [
+    "Tobin",
+    "hobby",
+    "reading"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "In their spare time, Kaia does hiking.",
+   "expected": [
+    "Kaia",
+    "hobby",
+    "hiking"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "In their spare time, Bryn does photography.",
+   "expected": [
+    "Bryn",
+    "hobby",
+    "photography"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "In their spare time, Idris does sailing.",
+   "expected": [
+    "Idris",
+    "hobby",
+    "sailing"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "In their spare time, Solène does cycling.",
+   "expected": [
+    "Solène",
+    "hobby",
+    "cycling"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "One of Rhea’s favourite hobbies is drawing.",
+   "expected": [
+    "Rhea",
+    "hobby",
+    "drawing"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "hobby",
+      "drawing"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "One of Tobin’s favourite hobbies is reading.",
+   "expected": [
+    "Tobin",
+    "hobby",
+    "reading"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "hobby",
+      "reading"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "One of Kaia’s favourite hobbies is hiking.",
+   "expected": [
+    "Kaia",
+    "hobby",
+    "hiking"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "hobby",
+      "hiking"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "One of Bryn’s favourite hobbies is photography.",
+   "expected": [
+    "Bryn",
+    "hobby",
+    "photography"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "hobby",
+      "photography"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "One of Idris’s favourite hobbies is sailing.",
+   "expected": [
+    "Idris",
+    "hobby",
+    "sailing"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "hobby",
+      "sailing"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "One of Solène’s favourite hobbies is cycling.",
+   "expected": [
+    "Solène",
+    "hobby",
+    "cycling"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "hobby",
+      "cycling"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Rhea’s best friend is now Bo.",
+   "expected": [
+    "Rhea",
+    "friend",
+    "Bo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "friend",
+      "Bo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Rhea",
+      "friend",
+      "Bo"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin’s best friend is now Eli.",
+   "expected": [
+    "Tobin",
+    "friend",
+    "Eli"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "friend",
+      "Eli"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Tobin",
+      "friend",
+      "Eli"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia’s best friend is now Quinn.",
+   "expected": [
+    "Kaia",
+    "friend",
+    "Quinn"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "friend",
+      "Quinn"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Kaia",
+      "friend",
+      "Quinn"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn’s best friend is now Lars.",
+   "expected": [
+    "Bryn",
+    "friend",
+    "Lars"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "friend",
+      "Lars"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Bryn",
+      "friend",
+      "Lars"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris’s best friend is now Noor.",
+   "expected": [
+    "Idris",
+    "friend",
+    "Noor"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "friend",
+      "Noor"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Idris",
+      "friend",
+      "Noor"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène’s best friend is now Naomi.",
+   "expected": [
+    "Solène",
+    "friend",
+    "Naomi"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "friend",
+      "Naomi"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Solène",
+      "friend",
+      "Naomi"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bo is one of Rhea’s friends.",
+   "expected": [
+    "Rhea",
+    "friend",
+    "Bo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "friend",
+      "Bo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Eli is one of Tobin’s friends.",
+   "expected": [
+    "Tobin",
+    "friend",
+    "Eli"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "friend",
+      "Eli"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Quinn is one of Kaia’s friends.",
+   "expected": [
+    "Kaia",
+    "friend",
+    "Quinn"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "friend",
+      "Quinn"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Lars is one of Bryn’s friends.",
+   "expected": [
+    "Bryn",
+    "friend",
+    "Lars"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "friend",
+      "Lars"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Noor is one of Idris’s friends.",
+   "expected": [
+    "Idris",
+    "friend",
+    "Noor"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "friend",
+      "Noor"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Naomi is one of Solène’s friends.",
+   "expected": [
+    "Solène",
+    "friend",
+    "Naomi"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "friend",
+      "Naomi"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Rhea considers Bo a close friend.",
+   "expected": [
+    "Rhea",
+    "friend",
+    "Bo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "friend",
+      "Bo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin considers Eli a close friend.",
+   "expected": [
+    "Tobin",
+    "friend",
+    "Eli"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "friend",
+      "Eli"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia considers Quinn a close friend.",
+   "expected": [
+    "Kaia",
+    "friend",
+    "Quinn"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "friend",
+      "Quinn"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn considers Lars a close friend.",
+   "expected": [
+    "Bryn",
+    "friend",
+    "Lars"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "friend",
+      "Lars"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris considers Noor a close friend.",
+   "expected": [
+    "Idris",
+    "friend",
+    "Noor"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "friend",
+      "Noor"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène considers Naomi a close friend.",
+   "expected": [
+    "Solène",
+    "friend",
+    "Naomi"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "friend",
+      "Naomi"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Rhea has a close friend named Bo.",
+   "expected": [
+    "Rhea",
+    "friend",
+    "Bo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "friend",
+      "Bo"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Tobin has a close friend named Eli.",
+   "expected": [
+    "Tobin",
+    "friend",
+    "Eli"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "friend",
+      "Eli"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Kaia has a close friend named Quinn.",
+   "expected": [
+    "Kaia",
+    "friend",
+    "Quinn"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "friend",
+      "Quinn"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Bryn has a close friend named Lars.",
+   "expected": [
+    "Bryn",
+    "friend",
+    "Lars"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Bryn",
+      "friend",
+      "Lars"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Idris has a close friend named Noor.",
+   "expected": [
+    "Idris",
+    "friend",
+    "Noor"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Idris",
+      "friend",
+      "Noor"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "novel",
+   "text": "Solène has a close friend named Naomi.",
+   "expected": [
+    "Solène",
+    "friend",
+    "Naomi"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Solène",
+      "friend",
+      "Naomi"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "peer",
+   "text": "Rhea calls Auckland home.",
+   "expected": [
+    "Rhea",
+    "city",
+    "Auckland"
+   ],
+   "training": true,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "city",
+      "Auckland"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "peer",
+   "text": "Tobin is currently based in New York.",
+   "expected": [
+    "Tobin",
+    "city",
+    "New York"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "city",
+      "New York"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Tobin",
+      "city",
+      "New York"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "peer",
+   "text": "Rhea keeps a cat as a pet.",
+   "expected": [
+    "Rhea",
+    "pet",
+    "cat"
+   ],
+   "training": true,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "pet",
+      "cat"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "peer",
+   "text": "Tobin has a little bird.",
+   "expected": [
+    "Tobin",
+    "pet",
+    "bird"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "peer",
+   "text": "Rhea works full-time as a baker.",
+   "expected": [
+    "Rhea",
+    "job",
+    "baker"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "peer",
+   "text": "Tobin is a pilot by trade.",
+   "expected": [
+    "Tobin",
+    "job",
+    "pilot"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "peer",
+   "text": "Rhea enjoys drawing in their free time.",
+   "expected": [
+    "Rhea",
+    "hobby",
+    "drawing"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "hobby",
+      "drawing"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "peer",
+   "text": "Reading is Tobin’s favourite pastime.",
+   "expected": [
+    "Tobin",
+    "hobby",
+    "reading"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "peer",
+   "text": "Rhea plays the oboe.",
+   "expected": [
+    "Rhea",
+    "instrument",
+    "oboe"
+   ],
+   "training": true,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "instrument",
+      "oboe"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [
+     [
+      "Rhea",
+      "instrument",
+      "oboe"
+     ]
+    ],
+    "pass": true
+   }
+  },
+  {
+   "group": "peer",
+   "text": "Tobin is learning to play the piano.",
+   "expected": [
+    "Tobin",
+    "instrument",
+    "piano"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "peer",
+   "text": "Rhea and Bo are friends.",
+   "expected": [
+    "Rhea",
+    "friend",
+    "Bo"
+   ],
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "peer",
+   "text": "Eli is Tobin’s best friend.",
+   "expected": [
+    "Tobin",
+    "friend",
+    "Eli"
+   ],
+   "training": true,
+   "neural": {
+    "outputs": [
+     [
+      "Tobin",
+      "friend",
+      "Eli"
+     ]
+    ],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": false
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Rhea once thought of moving to Vienna.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Is Tobin a pilot after all?",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Solène would like to live in Oslo.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Lars used to live in Toronto.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Quinn may be a pilot.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Perhaps Rhea calls Boston home.",
+   "expected": null,
+   "training": true,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Idris is not a teacher.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Bryn has never owned a rabbit.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Kaia might play the cello.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Nora no longer lives in Leeds.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "I heard Noor is a nurse.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Eli claims Lea has a cat.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "If Lea owns a bird, she lives in Oslo.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Rhea says Kaia lives in Paris.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Do they play the guitar?",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "What is Bryn’s hobby?",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "By day, he is a chef.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "She lives in Madrid.",
+   "expected": null,
+   "training": true,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Rhea and Kaia live in Oslo.",
+   "expected": null,
+   "training": true,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Kaia works as a baker and owns a pet.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Bryn plays football.",
+   "expected": null,
+   "training": true,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Tobin plays chess.",
+   "expected": null,
+   "training": true,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Kaia owns a violin.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Kaia",
+      "pet",
+      "violin"
+     ]
+    ],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Bo has a guitar.",
+   "expected": null,
+   "training": true,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Rhea works in Vienna.",
+   "expected": null,
+   "training": true,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Rhea teaches the cello.",
+   "expected": null,
+   "training": true,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Eli works with Kaia.",
+   "expected": null,
+   "training": true,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Noor is a relative of Kaia.",
+   "expected": null,
+   "training": true,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Idris has a bicycle.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Quinn plays a role in a film.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Solène visits Seattle.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Noor works in a pet shop.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Bryn practises a profession.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "The cello is a musical instrument.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Celia has a friend.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Rhea is a friend.",
+   "expected": null,
+   "training": true,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Bo bought a cello.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Cleo is a student of the violin.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Rhea likes the city of Paris.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [
+     [
+      "Rhea",
+      "city",
+      "Paris"
+     ]
+    ],
+    "pass": false
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Bryn shares a home with Leo.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Quinn plays the role of a teacher.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Lea is in a band.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Jules works in a city.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Finn has a teacher.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Kai is a nurse in training.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "The job of a pilot is demanding.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Noor adopted a hobby.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  },
+  {
+   "group": "blocked",
+   "text": "Remy studies music.",
+   "expected": null,
+   "training": false,
+   "neural": {
+    "outputs": [],
+    "pass": true
+   },
+   "grammar": {
+    "outputs": [],
+    "pass": true
+   }
+  }
+ ]
+}

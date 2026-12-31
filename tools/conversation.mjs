@@ -70,7 +70,7 @@ export async function buildConversation(write,archive){
   const assets=['icon.svg','LICENSE.txt','geist.woff2','geist-LICENSE.txt'];
   const manifest={
     engine:2,id:'com.neuralautomata.'+key,name,version:JSON.parse(source('package.json')).version,
-    description:'Teach a small recurrent language model from a passage, then test its memory across chats.',
+    description:'Chat with a small language model trained from scratch. Teach phrases, review facts and connect clues.',
     main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
     files:{ui:['index.html'],logic:['trial.js'],assets}
   };

@@ -2,7 +2,7 @@ import {install} from './open-ui.mjs';
 import {createReasoner} from './reasoner.mjs';
 import {config} from './model/weights.mjs';
 
-export async function mount(runtime=null,root=document,initialView='story') {
+export async function mount(runtime=null,root=document,initialView='talk') {
 const $ = id => root.getElementById(id);
 const put = (id, text) => { $(id).textContent = text };
 const attr = (id, key, value) => { $(id).setAttribute(key, value) };
