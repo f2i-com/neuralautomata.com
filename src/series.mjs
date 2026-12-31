@@ -3,9 +3,15 @@ import {study as transplant} from '../experiments/minds/transplant.mjs';
 import {study as distributed} from '../experiments/minds/distributed.mjs';
 import {study as sleep} from '../experiments/minds/sleep.mjs';
 import {study as adaptive} from '../experiments/minds/adaptive.mjs';
+import {study as evolution} from '../experiments/life/evolution.mjs';
+import {study as language} from '../experiments/life/language.mjs';
+import {study as ecosystem} from '../experiments/life/ecosystem.mjs';
+import {study as collective} from '../experiments/life/collective.mjs';
+import {study as civilisation} from '../experiments/life/civilisation.mjs';
 
 export const collections=[
   ['minds','Memory & learning',[selective,transplant,distributed,sleep,adaptive]],
+  ['life','Artificial life',[evolution,language,ecosystem,collective,civilisation]],
 ];
 export const studies=collections.flatMap(([,topic,items])=>items);
 export const series=studies.map(({id,title,description})=>[id,title,description]);
