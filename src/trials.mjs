@@ -1,3 +1,5 @@
+import {recallApps,isLab} from './recall-lab-index.mjs';
+import {labPanel,labPage} from './recall-labs.mjs';
 import * as studio from './series.mjs';
 import * as fresh from './local-rules.mjs';
 import * as local from './neighbours.mjs';
@@ -9,6 +11,7 @@ import {entry,recallLab,recallPage} from './recall.mjs';
 
 export const trials=[
   entry,
+  ...recallApps,
   ...studio.series,
   ...fresh.rules,
   ...local.neighbours,
@@ -74,6 +77,7 @@ const metrics={
   maze:['Shortest path','Wave arrival','Model arrival']
 };
 export function instrument(id,portable=false){
+  if(isLab(id))return labPanel(id,portable);
   if(id==='recall')return recallLab(portable);
   const title=trials.find(t=>t[0]===id)[1];
   const [,type,intro]=labels[id];
@@ -99,6 +103,7 @@ export function instrument(id,portable=false){
   ${portable?`<p class="portable-note">${id==='freeze'?'Recorded ZIPP trials · Seed 1 · Replay paired simulations with the original masks and measurements.':'Local simulation · SoftN'} </p>`:''}`;
 }
 export function trialPage(key,icon,header){
+  if(isLab(key))return labPage(key,icon,header);
   if(key==='recall')return recallPage(icon,header);
   const title=trials.find(t=>t[0]===key)[1];
   const series=studio.collectionFor(key);

@@ -14,7 +14,12 @@ async def trial(b,app,w):
   nav=p.locator('.lab-nav')
   entries=await nav.locator('a[data-key]').evaluate_all('(items)=>items.map(a=>[a.dataset.key,a.href,a.textContent])')
   total=len(entries)
-  assert total==len(set(a[0] for a in entries)) and total==(37 if app else 34),entries
+  assert total==len(set(a[0] for a in entries)) and total==(42 if app else 39),entries
+  assert entries[0][0]=='selective'
+  labels=await nav.locator('.shelves button').all_text_contents()
+  assert labels==['Studies · 16','Original lab · 18']+(['Research · 3'] if app else [])+['Recall · 5'],labels
+  labs=await nav.locator('[data-shelf="3"] a').all_text_contents()
+  assert labs==['Recall · '+name for name in ('Sleep','Contradiction','Forgetting','Association','Dreaming')],labs
   async def reveal(key):
    link=nav.locator('a[data-key="'+key+'"]')
    if not await link.is_visible():
@@ -45,11 +50,11 @@ async def trial(b,app,w):
     await p.set_viewport_size({'width':width,'height':height})
     await p.evaluate('window.scrollTo({top:0,behavior:"instant"})')
     await nav.locator('summary').tap()
-    for shelf in (('0','1','2') if app else ('0','1')):
+    for shelf in (('0','1','2','3') if app else ('0','1','3')):
      await nav.locator('[data-show="'+shelf+'"]').tap()
      await p.wait_for_function("""()=>{
       const l=document.querySelector('.lab-list'), r=l.getBoundingClientRect();
-      return l.clientHeight>0 && l.scrollHeight<=l.clientHeight && r.top>=0 && r.bottom<=innerHeight &&
+      return l.clientHeight>0 && l.scrollHeight<=l.clientHeight && l.scrollWidth<=l.clientWidth+1 && r.top>=0 && r.bottom<=innerHeight &&
         [...l.querySelectorAll('a')].every(a=>{const b=a.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight&&b.left>=0&&b.right<=innerWidth})
     }""")
     await p.keyboard.press('Escape')
@@ -59,11 +64,11 @@ async def trial(b,app,w):
    await p.keyboard.press('Tab')
    assert await p.evaluate("document.activeElement.matches('.quick-search')")
    await p.keyboard.type('recaLL')
-   assert await nav.locator('.lab-list a:visible').count()==1
+   assert await nav.locator('.lab-list a:visible').all_text_contents()==['Recall 4',*labs]
    await nav.locator('.quick-search').fill('nonexistent')
    assert await nav.locator('.no-quick').is_visible()
    await nav.locator('.quick-search').fill('')
-   for _ in range(4 if app else 3):await p.keyboard.press('Tab')
+   for _ in range(len(labels)+1):await p.keyboard.press('Tab')
    focus=await p.evaluate("document.activeElement.outerHTML.slice(0,165)")
    assert await p.evaluate("document.activeElement.dataset.key")=='selective',focus
    await p.keyboard.press('Escape')

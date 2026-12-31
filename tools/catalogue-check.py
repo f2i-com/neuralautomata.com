@@ -12,6 +12,7 @@ studies = [
     ('texture', 'texture-editing', 'Local texture editing'),
 ]
 selected = [title for _, _, title in studies]
+labs = ['Recall · ' + name for name in ('Sleep', 'Contradiction', 'Forgetting', 'Association', 'Dreaming')]
 
 
 def check(browser, width):
@@ -113,6 +114,15 @@ def check(browser, width):
         find('Stamp-echo', ['Stamp echo'])
         find('change the wording', ['Recall 4'])
         click(clear)
+        category.select_option(label='Recall labs')
+        expect(cards.locator('h3')).to_have_text(labs)
+        images = cards.locator('img').evaluate_all('images => images.map(img => new URL(img.src).pathname)')
+        assert len(images) == len(labs)
+        for image, lab in zip(images, labs):
+            assert image.endswith('/figures/recall-' + lab.split()[-1].lower() + '.svg'), image
+        find('reCall', labs)
+        find('Recall-Dreaming', [labs[-1]])
+        click(clear)
         expect(cards.locator('h3')).to_have_text(seen[:6])
         if path == 'softn/':
             assert seen[:3] == selected and 'Recall 4' in seen[:6], seen[:6]
@@ -156,9 +166,9 @@ def check(browser, width):
         return seen
 
     try:
-        home = catalogue('', 34)
-        assert catalogue('research/', 34) == home
-        catalogue('softn/', 37)
+        home = catalogue('', 39)
+        assert catalogue('research/', 39) == home
+        catalogue('softn/', 42)
         for panel, slug, _ in studies:
             page.goto(base + 'playground/#' + panel)
             demo = page.locator('[data-demo="' + panel + '"]')

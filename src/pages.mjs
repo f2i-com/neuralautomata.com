@@ -47,6 +47,7 @@ const page=(path,title,description,main,script='')=>{
 <meta property="og:title" content="${name}"><meta property="og:type" content="website"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${web}share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="@/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="@/style.css">${script==="playground"?'<link rel="stylesheet" href="@/lab.css">':''}
 ${script==='recall'?'<link rel="stylesheet" href="@/recall.css">':''}
+${script?.startsWith('recall')?'<link rel="stylesheet" href="@/recall-labs.css">':''}
 ${script==="patterns"||trials.some(([key])=>key===script)?'<link rel="stylesheet" href="@/patterns.css"><link rel="stylesheet" href="@/trials.css">':''}
 ${script==="player"?'<link rel="stylesheet" href="@/player.css">':''}
 ${['patterns','player'].includes(script)||trials.some(([key])=>key===script)?'<link rel="stylesheet" href="@/lab-nav.css">':''}

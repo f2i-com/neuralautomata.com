@@ -5,7 +5,7 @@ import {influence} from '../experiments/influence/index.mjs';
 
 // Build SVGs from the actual trial frames. Group same-colour rectangles
 // within a drawing pass to keep the 2,048 cell preview lightweight.
-function render(draw,m,options){
+export function render(draw,m,options){
   const parts=[];
   let fill='',path='';
   function flush(){
@@ -27,7 +27,7 @@ function render(draw,m,options){
     text(label,x,y,c,size,align){
       flush();
       const anchor=align==='center'?'middle':align==='right'?'end':'start';
-      parts.push(`<text fill="${c}" x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}">${label}</text>`);
+      parts.push(`<text fill="${c}" x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}">${String(label).replaceAll('&','&amp;').replaceAll('<','&lt;')}</text>`);
     }
   };
   draw(p,m,options);

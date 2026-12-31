@@ -22,6 +22,12 @@ if(current){
     const app=await mountSoftNContainer(host,{source,...(current.dataset.app==='recall'?{appId:'com.neuralautomata.recall'}:{}),runtimeUrl:new URL('runtime/',location.href).href});
     // Use the guest content's measured height so the page has one scrollbar.
     const root=app.shadowRoot;
+    if(current.dataset.app.startsWith('recall-')){
+      document.addEventListener('visibilitychange',()=>{
+        const play=root.querySelector('#play');
+        if(document.hidden&&play?.textContent==='Pause')play.click();
+      });
+    }
     const content=root.querySelector('main, .trial');
     if(content){
       const note=root.querySelector('.portable-note');

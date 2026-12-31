@@ -1,3 +1,4 @@
+import {recallApps,isLab} from './recall-lab-index.mjs';
 import {catalogue} from './catalogue.mjs';
 import {selected,selectedApps} from './playground.mjs';
 import {series,collectionFor} from './series.mjs';
@@ -10,6 +11,7 @@ import {entry} from './recall.mjs';
 export const apps=[
   ...selectedApps,
   entry,
+  ...recallApps,
   ...series,
   ...rules,
   ...neighbours,
@@ -30,7 +32,7 @@ function links(key,icon){
   const research=selected.find(s=>s.slug===key);
   if(research)return `<a class="more" href="@/playground/index.html#${research.id}">Open ZIPP playground ${icon('right',15)}</a>
     <a class="more" href="@/research/${key}/index.html">Read the study ${icon('right',15)}</a>`;
-  const pack=key==='recall'?'recall':collectionFor(key)||Object.entries({rules,neighbours,emergence:experiments})
+  const pack=isLab(key)?'recall-labs':key==='recall'?'recall':collectionFor(key)||Object.entries({rules,neighbours,emergence:experiments})
     .find(([,rows])=>rows.some(([id])=>id===key))?.[0];
   const source=pack?`<a class="more" download href="@/downloads/${pack}.zip">${key==='recall'?'Models, data and tests':'Projects, rules and tests'} ${icon('download',15)}</a>`
     :`<a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">View source ${icon('external',15)}</a>`;

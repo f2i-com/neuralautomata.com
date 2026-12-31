@@ -1,3 +1,4 @@
+import {recallApps} from '../src/recall-lab-index.mjs';
 import {collections,studies as newStudies} from '../src/series.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync, readdirSync, statSync, existsSync} from 'node:fs';
@@ -52,6 +53,11 @@ for(const study of selected){
     assert.ok(html.includes('softn/index.html#'+study.slug));
   }
 }
+for(const [id] of recallApps){
+  assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+id+'/'));
+  assert.ok(read('site/'+id+'.js').includes('ZIPP GPU Lab'));
+  assert.ok(statSync('site/data/'+id+'.csv').size>100);
+}
 for(const s of studies){
   assert.ok(sitemap.includes('https://neuralautomata.com/research/'+s.slug+'/'));
   assert.ok(s.files.length);
@@ -63,7 +69,7 @@ for(const name of [...newStudies.map(s=>s.id+'.js'),'recall.js','automaton.js','
   assert.ok(read(resolve(root,name)).includes('ZIPP GPU Lab'));
 }
 console.log('Checked '+html.length+' HTML files and '+links+' local links.');
-for(const file of [...collections.map(([folder])=>'experiments/'+folder+'/test.mjs'),'experiments/recall/test.mjs','experiments/recall/repair-test.mjs','experiments/phrasing/test.mjs','experiments/phrasing/input-test.mjs','experiments/phrasing/probe.mjs','experiments/discourse/test.mjs','experiments/discourse/lexicon-test.mjs','experiments/discourse/probe.mjs','experiments/discourse/protect-test.mjs','experiments/conversation/test.mjs','experiments/conversation/lexicon-test.mjs','experiments/conversation/probe.mjs','experiments/conversation/probe.mjs --protected','engine/tools/test.mjs','engine/tools/test-zipp.mjs','texture/tools/verify.mjs','texture/tools/verify-zipp.mjs','experiments/bloom/verify.mjs','experiments/afterimage/test.mjs','experiments/pulse/test-zipp.mjs','experiments/pulse/measure.mjs','experiments/swap/test.mjs','experiments/freeze/verify.mjs','experiments/maze/test.mjs','experiments/reach/test.mjs','experiments/relay/test.mjs','experiments/influence/test.mjs','experiments/traffic/test.mjs','experiments/clock/test.mjs','experiments/ink/test.mjs','experiments/jam/test.mjs','experiments/pile/test.mjs','experiments/snow/test.mjs','experiments/sync/test.mjs','experiments/vote/test.mjs','experiments/copy/test.mjs','experiments/sort/test.mjs','experiments/chase/test.mjs']){
+for(const file of [...collections.map(([folder])=>'experiments/'+folder+'/test.mjs'),'experiments/recall/test.mjs','experiments/recall/repair-test.mjs','experiments/phrasing/test.mjs','experiments/phrasing/input-test.mjs','experiments/phrasing/probe.mjs','experiments/discourse/test.mjs','experiments/discourse/lexicon-test.mjs','experiments/discourse/probe.mjs','experiments/discourse/protect-test.mjs','experiments/conversation/test.mjs','experiments/conversation/lexicon-test.mjs','experiments/conversation/probe.mjs','experiments/conversation/probe.mjs --protected',...['pair-test','contradiction-test','contradiction-fit','association-test','association-measure','dreaming-test','dreaming-measure'].map(name=>'experiments/recall-labs/'+name+'.mjs'),'engine/tools/test.mjs','engine/tools/test-zipp.mjs','texture/tools/verify.mjs','texture/tools/verify-zipp.mjs','experiments/bloom/verify.mjs','experiments/afterimage/test.mjs','experiments/pulse/test-zipp.mjs','experiments/pulse/measure.mjs','experiments/swap/test.mjs','experiments/freeze/verify.mjs','experiments/maze/test.mjs','experiments/reach/test.mjs','experiments/relay/test.mjs','experiments/influence/test.mjs','experiments/traffic/test.mjs','experiments/clock/test.mjs','experiments/ink/test.mjs','experiments/jam/test.mjs','experiments/pile/test.mjs','experiments/snow/test.mjs','experiments/sync/test.mjs','experiments/vote/test.mjs','experiments/copy/test.mjs','experiments/sort/test.mjs','experiments/chase/test.mjs']){
   const result=spawnSync(process.execPath,file.endsWith('/measure.mjs')?[file,'--check']:file.split(' '),{stdio:'inherit'});
   assert.equal(result.status,0,file+' failed');
 }

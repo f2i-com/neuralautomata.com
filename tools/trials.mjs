@@ -11,6 +11,9 @@ import {newPreviews} from './neighbour-previews.mjs';
 import {experiments} from '../src/emergence.mjs';
 import {emergencePreviews} from './emergence-previews.mjs';
 import {followups} from '../src/followups.mjs';
+import {isLab,part,recallApps} from '../src/recall-lab-index.mjs';
+import {chart} from '../src/recall-lab-plots.mjs';
+import {render} from './followup-previews.mjs';
 import {followupPreviews} from './followup-previews.mjs';
 import {recall} from '../experiments/conversation/model.mjs';
 import {vocab} from '../experiments/conversation/weights.mjs';
@@ -45,7 +48,13 @@ async function bundle(key,portable){
   const imports=key==='swap'?'swap,glyph':key;
   const ui=rules.some(([id])=>id===key)?'rules-ui':neighbours.some(([id])=>id===key)?'neighbour-ui':experiments.some(([id])=>id===key)?'emergence-ui':followups.some(([id])=>id===key)?'followup-ui':'trial-ui';
   const collection=collectionFor(key);
-  const code=key==='recall'?`import {mountRecall} from './src/recall-ui.mjs';
+  const code=isLab(key)?`import {mount} from './src/recall-lab-ui.mjs';
+    import {create} from './experiments/recall-labs/${part(key)}.mjs';
+    ${portable?'':"import {runtime} from './src/runtime.mjs';"}
+    (async()=>mount('${part(key)}',create,${portable?'null':'await runtime()'}))().catch(error=>{
+      document.getElementById('startup').textContent='Unable to prepare this lab.';
+      console.error(error);
+    });`:key==='recall'?`import {mountRecall} from './src/recall-ui.mjs';
     ${portable?'':"import {runtime} from './src/runtime.mjs';"}
     (async()=>mountRecall(${portable?'null':'await runtime()'}))().catch(error=>{
       document.getElementById('startup').textContent='Unable to prepare Recall.';
@@ -75,9 +84,9 @@ async function pack([key,title,description],study=null){
   }else{
     javascript=await bundle(key,true);
     html=instrument(key,true);
-    css+=readFileSync('public/trials.css','utf8')+(key==='recall'?readFileSync('public/recall.css','utf8'):'');
+    css+=readFileSync('public/trials.css','utf8')+(isLab(key)?readFileSync('public/recall-labs.css','utf8'):key==='recall'?readFileSync('public/recall.css','utf8'):'');
   }
-  const manifest={engine:2,id:'com.neuralautomata.'+key,name:title,version:key==='recall'?'4.0.0':'1.2.0',description,main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
+  const manifest={engine:2,id:'com.neuralautomata.'+key,name:title,version:isLab(key)?'1.0.0':key==='recall'?'4.0.0':'1.2.0',description,main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
     files:{ui:['index.html'],logic:['trial.js'],assets:['trial.css','icon.svg','geist.woff2','geist-LICENSE.txt']}};
   const body=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="stylesheet" href="trial.css"></head><body>${html}<script src="trial.js"></script></body></html>`;
   return archive({'manifest.json':JSON.stringify(manifest),'permission.json':'{"permissions":{}}','index.html':body,
@@ -95,6 +104,13 @@ function researchArchive(collection,guide,trained,folder){
   if(folder){
     for(const path of readdirSync('experiments/'+folder).sort()){
       if(/\.(mjs|csv|md|py|json|txt|npz)$|^LICENSE$/.test(path))include('experiments/'+folder+'/'+path);
+    }
+    if(folder==='recall-labs'){
+      for(const section of ['discourse','conversation'])for(const file of readdirSync('experiments/'+section)){
+        if(file.endsWith('.mjs')&&!/test|probe/.test(file))include('experiments/'+section+'/'+file);
+      }
+      include('experiments/recall/repair.mjs');
+      for(const path of ['recall-lab-ui','recall-lab-index','recall-lab-plots','followup-plots'])include('src/'+path+'.mjs');
     }
     if(folder==='recall'){
       for(const section of ['phrasing','discourse','conversation'])for(const file of readdirSync('experiments/'+section).sort()){
@@ -129,6 +145,23 @@ export async function buildTrials(write){
     const key=item[0];
     write(key+'.js',Buffer.concat([Buffer.from('/*! Includes ZIPP GPU Lab, Apache-2.0. See zipp-NOTICE.txt and zipp-LICENSE.txt. */\n'),await bundle(key,false)]));
     write('downloads/'+key+'.softn',await pack(item));
+    if(isLab(key)){
+      const name=part(key);
+      const {create}=await import('../experiments/recall-labs/'+name+'.mjs');
+      const lab=await create();
+      try{
+        await lab.reset();
+        if(name==='sleep'){lab.act('sleep');lab.act('damage')}
+        if(name==='contradiction')await lab.act('conflict');
+        if(name==='forgetting')for(let i=1;i<=128;i++){
+          lab.step();if(i%16===0)await lab.act('rehearse');
+        }
+        if(name==='dreaming')await lab.step();
+        write('figures/'+key+'.svg',render(chart,await lab.view(),name));
+        write('data/'+key+'.csv',readFileSync('experiments/recall-labs/'+name+'.csv'));
+      }finally{await lab.dispose()}
+      continue;
+    }
     const folder=collectionFor(key);
     write('data/'+key+'.csv',readFileSync('experiments/'+(folder?folder+'/'+key+'.csv':key+'/measurements.csv')));
   }
@@ -143,6 +176,7 @@ export async function buildTrials(write){
     }
     write('downloads/'+folder+'.zip',researchArchive(items,null,null,folder));
   }
+  write('downloads/recall-labs.zip',researchArchive(recallApps.map(([id])=>({id})),null,null,'recall-labs'));
   write('downloads/recall.zip',researchArchive([{id:'recall'}],null,null,'recall'));
   write('data/recall-adaptive.csv',readFileSync('experiments/recall/adaptive.csv'));
   write('data/recall-stress.csv',readFileSync('experiments/recall/stress.csv'));

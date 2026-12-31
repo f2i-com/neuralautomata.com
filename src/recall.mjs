@@ -1,3 +1,4 @@
+import {labLinks} from './recall-lab-index.mjs';
 import {vocab} from '../experiments/phrasing/weights.mjs';
 import {benchmark as second} from './phrasing-results.mjs';
 import {benchmark as third} from './discourse-results.mjs';
@@ -76,6 +77,7 @@ const sources=[
 
 export function recallPage(icon,header){
   return `<div class="wrap patterns">${header}
+    ${labLinks()}
     ${recallLab()}
     <div class="lab-credit">
       <a href="#benchmark">See the benchmark ${icon('down',15)}</a>
