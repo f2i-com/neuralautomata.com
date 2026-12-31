@@ -86,7 +86,7 @@ async function pack([key,title,description],study=null){
     html=instrument(key,true);
     css+=readFileSync('public/trials.css','utf8')+(isLab(key)?readFileSync('public/recall-labs.css','utf8'):key==='recall'?readFileSync('public/recall.css','utf8'):'');
   }
-  const manifest={engine:2,id:'com.neuralautomata.'+key,name:title,version:isLab(key)?'1.0.0':key==='recall'?'4.0.0':'1.2.0',description,main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
+  const manifest={engine:2,id:'com.neuralautomata.'+key,name:title,version:isLab(key)?'1.0.0':key==='recall'?'4.1.0':'1.2.0',description,main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
     files:{ui:['index.html'],logic:['trial.js'],assets:['trial.css','icon.svg','geist.woff2','geist-LICENSE.txt']}};
   const body=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="stylesheet" href="trial.css"></head><body>${html}<script src="trial.js"></script></body></html>`;
   return archive({'manifest.json':JSON.stringify(manifest),'permission.json':'{"permissions":{}}','index.html':body,
@@ -113,6 +113,7 @@ function researchArchive(collection,guide,trained,folder){
       for(const path of ['recall-lab-ui','recall-lab-index','recall-lab-plots','followup-plots'])include('src/'+path+'.mjs');
     }
     if(folder==='recall'){
+      include('experiments/recall-labs/contradiction-policy.mjs');
       for(const section of ['phrasing','discourse','conversation'])for(const file of readdirSync('experiments/'+section).sort()){
         if(/\.(mjs|csv|md|py|json|npz)$/.test(file))include('experiments/'+section+'/'+file);
       }
@@ -184,7 +185,7 @@ export async function buildTrials(write){
   for(const data of ['measurements','costs','robustness','probes']){
     for(const section of ['phrasing','discourse','conversation'])write('data/'+section+'-'+data+'.csv',readFileSync('experiments/'+section+'/'+data+'.csv'));
   }
-  for(const data of ['lookup','quiet','quiet-trials']){
+  for(const data of ['lookup','quiet','quiet-trials','clarifications','clarification-trials']){
     write('data/conversation-'+data+'.csv',readFileSync('experiments/conversation/'+data+'.csv'));
   }
   const model=await recall();

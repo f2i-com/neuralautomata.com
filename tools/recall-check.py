@@ -315,7 +315,7 @@ def exercise(page, backend, width):
         assert value in summary['finding'], summary
     assert 'Hobart' not in summary['finding'], summary
     layout()
-    send('new preference', 'Mira likes teal.')
+    send('new preference', 'Actually, Mira likes teal.')
     send('preference by name', 'What does Mira like?', 'teal')
     send('second city', 'Niko lives in Darwin.')
     send('city after other writes', 'Where does Mira live?', 'Perth')

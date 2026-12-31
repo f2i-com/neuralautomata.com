@@ -1,6 +1,23 @@
-# Recall 4
+# Recall 4.1
 
 [Zipp demo and results](https://neuralautomata.com/experiments/recall/) · [SoftN player](https://neuralautomata.com/softn/#recall) · [Earlier model](../discourse/README.md)
+
+## What happens when two people disagree?
+
+Choose **Try a disagreement** or send “Zoe says Ivy likes mint tea. Sam says Ivy likes apple pie. What does Ivy like?” Recall shows **Disputed** and asks which answer to keep.
+
+1. Say “I’m not sure”. The answer stays open. Reload the page and choose **Review open questions**.
+2. Pick **apple pie** or type “the second one” while the choices are visible. Ask “What does Ivy like?” to check the answer.
+3. Send “Zoe says Ivy likes mint tea.” Ask again. The later report leaves the confirmed answer in place.
+4. Send “Actually, Ivy likes pears.” Reload and ask “Tell me about Ivy.” The profile should now say pears.
+
+The [dialogue rules](dialogue.mjs) also accept the value alone or a unique speaker’s name, as in “Sam is right”. A plain conflicting statement can open a question. An explicit correction, a direct self-report or the **Confirm** button replaces the answer for that person and topic. If neither option fits, give the full corrected fact. A third report cannot displace either of the two open choices.
+
+Version 4.1 keeps the Recall 4 weights. It shares the [Contradiction lab’s rule for comparing claims](../recall-labs/contradiction-policy.mjs). The network decodes the two values. Hand-written rules identify the speakers, ask for clarification and protect a confirmed answer from later third-party reports. The player has no way to verify who is right or learn a speaker’s credibility.
+
+In [256 scripted dialogues](clarification.md), Recall asked about all 512 disagreements and raised no conflicts on 768 first reports and agreements. All 512 supplied answers survived a reload and later reports. After 50% scattered erasure and repair, 500 answers were correct and 12 were unavailable. The [base model comparison](#rerun-results) below measures token prediction. The Transformer and GRU did not run this clarification protocol.
+
+## Changing one detail
 
 Can an update change one detail without overwriting the rest of a person's profile? Try the following one message at a time.
 
@@ -16,11 +33,13 @@ Check that Mira's profile mentions Perth, nurse and Pip. Asking for Niko's job s
 
 ## Scope and storage
 
-[The grammar](lexicon.mjs) recognises positive statements, corrections, first-person forms, omitted subjects, pronouns and short follow-ups. The interface accepts one final question and up to twelve clauses in a message of 480 characters. For a new topic, use a sentence like “Mira's star sign is Aries.” Likes, favourite food and favourite colour are separate topics. Each person has one current value per topic. Use current facts without date qualifiers. The system cannot reliably infer past states, negation, arbitrary relationships or unrestricted dialogue. Some unsupported text may still fit a recognised pattern.
+[The grammar](lexicon.mjs) recognises positive statements, corrections, first-person forms, omitted subjects, pronouns and short follow-ups. The [speaker parser](attribution.mjs) recognises forms such as “Zoe says that Ivy lives in Perth” and “According to Sam, Ivy lives in Hobart”. The interface accepts one final question and up to twelve clauses in a message of 480 characters. For a new topic, use a sentence like “Mira's star sign is Aries.” Likes, favourite food and favourite colour are separate topics. Use current facts without date qualifiers. The system cannot reliably infer past states, negation, arbitrary relationships or unrestricted dialogue. Some unsupported text may still fit a recognised pattern.
 
 There are three independent spelling lists, with eight people, eight shared topics including the default preference, and 64 distinct values. “I” uses the You slot. Old spellings occupy slots until Clear memory. A new spelling can be four words and 48 characters for a person or topic and six words and 64 characters for a value. Questions never permanently allocate a topic. The lists keep labels, with no links between them. Readable labels, memory cells, damage and counters stay in this browser or player where storage works. Use fictional data. Clear memory removes the current version's data. New visit and reload clear the short context and recent replies.
 
-The interface in the [repository](https://github.com/f2i-com/neuralautomata.com/blob/main/src/conversation.mjs) handles greetings and wraps the predicted values in sentence templates. Profile asks a separate question for every allocated topic and skips unknowns. The parser asks for a name when a pronoun is unclear. It carries forward the topic for “What about Niko?” and uses a reference token in place of the name for “And her job?” Repeated pronouns retain the last explicit neural focus in the [player](turns.mjs). A question works on a copy of the cells. A new explicit mention can still update focus.
+The [claim records](claims.mjs) store the person and topic indices, source labels and confirmation flag for each memory address. A speaker label alone uses no person slot. A disputed address holds one extra block of five cells, each with 48 float32 numbers (960 bytes per dispute before metadata and serialization). Both candidates share the same damage mask. The player decodes each candidate from its cells. The records contain no answer strings or value indices. Saved data includes unresolved pairs and confirmed corrections. Reload clears the active prompt, so reopen a question before giving a short answer.
+
+The [dialogue code](dialogue.mjs) handles greetings and wraps the predicted values in sentence templates. Profile asks a separate question for every allocated topic and skips unknowns. The parser asks for a name when a pronoun is unclear. It carries forward the topic for “What about Niko?” and uses a reference token in place of the name for “And her job?” Repeated pronouns retain the last explicit neural focus in the [player](turns.mjs). A question works on a copy of the cells. A new explicit mention can still update focus.
 
 ## Model and training
 
@@ -50,7 +69,7 @@ With 64 extra statements the cellular model got 6,141 of 6,144 known answers rig
 
 **Regression.** On the older raw `follow_write_64` test Recall 4 reached 90.17%, down from 99.28% for Recall 3. Both the vocabulary and training mixture changed along with the memory architecture. All three earlier versions remain available in the demo.
 
-[Costs](costs.csv) use a single CPU thread and five warm passes per training seed and example. On the 331-token delayed correction, retained tensor storage was 62,440 bytes for Recall 4, 127,104 for the Transformer and 156 for the GRU. Mean median latency was 0.289, 0.509 and 0.076 ms per token. Peak tensor storage counts live operator-boundary tensors. It excludes input, fixed model tensors, hidden workspaces, allocator costs, spelling tables and the UI.
+[Costs](costs.csv) use a single CPU thread and five warm passes per training seed and example. On the 331-token delayed correction, retained tensor storage was 62,440 bytes for Recall 4, 127,104 for the Transformer and 156 for the GRU. The mean of the three seed medians was 0.232, 0.310 and 0.044 ms per token respectively. Peak tensor storage counts live operator-boundary tensors. It excludes input, fixed model tensors, hidden workspaces, allocator costs, spelling tables and the UI. These base model measurements exclude the clarification rules, extra reads and storage for disputed values.
 
 ## Protecting a correction
 
@@ -76,9 +95,19 @@ The player assumes revision records survive. It adds 64 current revision numbers
 
 ## Conversations and reproduction
 
+To check the 4.1 player, run these commands with Node.js 24 from the repository root or the extracted [Recall kit](https://neuralautomata.com/downloads/recall.zip). The first two scripts test attribution and clarification. The last one reruns the [dialogue study](clarification.md) and checks both saved CSVs.
+
+```sh
+node experiments/conversation/attribution-test.mjs
+node experiments/conversation/clarification-test.mjs
+node experiments/conversation/clarify-probe.mjs
+```
+
+For the browser checks, use the full repository with Chrome and Python Playwright installed. Run `npm run build` and `npm start`, then run [`python tools/clarification-check.py`](../../tools/clarification-check.py) in a second terminal. Append a base URL to check another deployment. The script exercises the controls, typed replies, multiple open questions, profiles, saved corrections and clearing memory in both Zipp backends and SoftN on desktop and mobile layouts.
+
 The [portable probe](probe.mjs) exercises the parser and seed 71 network in 576 scripted conversations with 55 request forms and 14 correction forms after label substitution. There were 192 first-person targets. Four people, four fields, rotating assignments, statement order and joined or separate clauses test 5,184 questions including 576 unknowns. All answers matched. Before each corrected read, erasing the cells produced Unknown in every case. Switching only the query topic token returned the alternate value every time. The [counts](probes.csv) come from the run without the guard. The protected run checks agreement with those counts.
 
-Run in the repository or extracted kit with all four Recall folders and Zipp together. See [protocol.json](protocol.json) for versions. The archive contains all 12 numeric checkpoints. To train again run `python -B experiments/conversation/fit.py --out trained` and replace `runs` with `trained` below. The optional pack command overwrites the local archive.
+Run the base benchmark in the repository or extracted kit with all four Recall folders and Zipp together. See [protocol.json](protocol.json) for versions. The archive contains all 12 numeric checkpoints. To train again run `python -B experiments/conversation/fit.py --out trained` and replace `runs` with `trained` below.
 
 ```sh
 python -m pip install numpy==2.4.3 torch==2.11.0

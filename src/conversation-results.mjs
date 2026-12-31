@@ -18,6 +18,9 @@ const measurements=csv('conversation/measurements',models.length*seeds.length*ca
 const old=csv('discourse/measurements',330),damage=csv('conversation/robustness',180);
 const cost=csv('conversation/costs',60),demo=csv('conversation/probes',8),rule=csv('conversation/lookup',20);
 const quiet=csv('conversation/quiet',seeds.length*23);
+const [clarification]=csv('conversation/clarifications',33);
+if(['topic','layout','first_style'].some(k=>clarification[k]!=='all'))
+  throw Error('Missing pooled clarification results');
 const sum=(rows,k)=>rows.reduce((s,r)=>s+Number(r[k]),0);
 function mean(rows,k){
   if(rows.length!==seeds.length||seeds.some(s=>!rows.some(r=>+r.seed===s))||!Number.isFinite(sum(rows,k)))
@@ -29,6 +32,12 @@ const known=['changed','second','sibling','neighbour'];
 const rate=(k,condition,probes=known,field='accuracy')=>probes.reduce((s,p)=>s+metric(k,condition+'_'+p,field),0)/probes.length;
 const pct=x=>x===0||x===1?x*100+'%':(100*x).toFixed(2)+'%';
 const count=n=>Math.round(n).toLocaleString('en-US');
+function replies(key,total='disputes'){
+  const n=Number(clarification[key]),outOf=Number(clarification[total]);
+  if(!Number.isInteger(n)||!Number.isInteger(outOf)||n<0||n>outOf||outOf<1)
+    throw Error('Invalid clarification count for '+key);
+  return count(n)+' / '+count(outOf);
+}
 const timing=(k,f)=>metric(k,'delay_changed',f,cost);
 const lesion=(probe,policy)=>pct(mean(damage.filter(r=>r.case===probe&&r.pattern==='scatter'&&+r.percent===50&&r.policy===policy),'accuracy'));
 const trials=sum(demo,'cases');
@@ -47,12 +56,28 @@ function recovery(step,pattern='scatter',percent=50){
 const shifts=[0,1,2,3,4].map(step=>recovery(step)),full=shifts[4];
 const limits=[0,25,50,75,100].map(p=>[p+'%',recovery(4,'scatter',p),recovery(4,'banks',p)]);
 export const benchmark=`<div id="benchmark" class="experiment-text">
+  <h3 id="clarification">What happens when two people disagree?</h3>
+  <p>Start a fresh conversation. Send “Zoe says Mira lives in Hobart.” Then send “Sam says Mira lives in Perth.” Try <strong>“I’m not sure”</strong> and ask “Where does Mira live?” Both options should return. Reply “the second one” or give a new answer such as “Actually, Mira lives in Darwin.” Repeat Zoe’s report and ask again.</p>
+  <p>Recall keeps up to two competing answers for the same person and topic. The network reads each answer from cells. A rule from the <a href="@/experiments/recall-contradiction/index.html">Contradiction lab</a> flags the disagreement. You decide which answer to keep. Later reports cannot overwrite your choice, but you can correct it again.</p>
+  <p>In ${count(clarification.dialogs)} scripted conversations, Recall asked about <strong>${count(clarification.asked)} of ${count(clarification.disputes)} disagreements</strong>. Across ${count(clarification.controls)} first reports and agreements, it asked ${+clarification.false_prompts===0?'no':count(clarification.false_prompts)} unnecessary questions. Each conversation had two open questions, either about one person or about two different people.</p>
+  ${table(['What we checked','Count'],[
+    ['Both answers matched their reporters',replies('correct_sources')],
+    ['“I’m not sure” left both options open',replies('uncertainty_preserved','dialogs')],
+    ['Both options returned after reload',replies('reopened')],
+    ['Correct immediately after your reply',replies('resolved')],
+    ['Correct after saving and reloading',replies('reloaded')],
+    ['Correct after a later report',replies('late_kept')],
+    ['Correct if the latest report always wins',replies('arrival_correct')]
+  ])}
+  <p>Half the later reports repeated a rejected answer. That explains the score for always taking the latest report. This comparison tests a rule. The model weights stayed fixed, and Recall did not learn which reporters to trust. The scripts assume one current answer per topic, even for preferences.</p>
+  <p>After we erased half the cells at random and ran repair, Recall gave ${count(clarification.scatter_correct)} correct answers and marked ${count(clarification.scatter_unavailable)} unavailable. After complete erasure it marked ${count(clarification.full_unavailable)} unavailable. Each disputed topic uses an extra 960 bytes for the alternative plus metadata. The original model benchmarks below exclude this extra storage and test different tasks.</p>
+  <p>Download the <a download href="@/data/conversation-clarifications.csv">clarification results</a> or <a download href="@/data/conversation-clarification-trials.csv">individual conversation results</a>.</p>
   <h3>When Mira moves, does she keep her job?</h3>
   <p>Mira lives in Hobart, works as a nurse and has a dog called Pip. She moves to Perth. A memory with one entry per person can lose her job and her dog when it records the move. Recall 4 gives each fact two coordinates, a person and a topic.</p>
   <p>After 64 more statements, Recall 4 answered <strong>${count(nHits)} of ${count(delayN)} questions about known facts correctly</strong>. All ${count(delayN-nHits)} errors were on a different topic belonging to the same person as a correction.</p>
   <h3>Try a conversation</h3>
   <p>Load the example and send “She moved to Perth.” Ask “What does she do for work?” Then ask “Where does Mira live?” and “What about Niko?” The last question carries the topic forward. Select Mira and press <strong>Profile</strong> to check everything the model can retrieve for her.</p>
-  <p>The grammar recognises a range of short English statements. It gives names, topics and values separate spelling lists. The network chooses which value belongs to a person and topic, or predicts “Unknown”. A profile runs one question per topic. The app puts those answers into sentence templates. This tests conversational memory within a limited grammar.</p>
+  <p>The grammar recognises a range of short English statements. It gives names, topics and values separate spelling lists. The network reads a value for a person and topic, or predicts “Unknown”. A dispute requires a second read for the alternative. A profile runs one question per topic. The app puts those answers into sentence templates. This tests conversational memory within a limited grammar.</p>
   <h3>Known facts and missing facts</h3>
   <p>Each story has four people and three topics. We leave one fact out and change two others. The four known questions concern the two corrections, a different detail for the first person and the same topic for a third person. A fifth question asks for the missing fact.</p>
   ${table(['Model','Parameters','Direct','Follow-up','64 extra facts'],models.map(k=>[

@@ -47,13 +47,22 @@ export function features(item,other,now){
 }
 export const probability=(weights,x)=>1/(1+Math.exp(-weights.reduce((s,w,k)=>s+w*x[k],0)));
 
+// The live chat uses the same two-claim decision but lets the person
+// resolve a conflict. It has no synthetic source reliability histories.
+export function claimStatus(candidates){
+  if(candidates.some(c=>c.status==='erased'))return 'unavailable';
+  const live=candidates.filter(c=>c.status==='active');
+  if(!live.length)return candidates.length?'unavailable':'empty';
+  return new Set(live.map(c=>c.word)).size>1?'disputed':'current';
+}
+
 export function decide(candidates,time,fit){
   const available=candidates.filter(c=>c.status==='active');
   const [a,b]=available;
   const defer={suggestion:'Defer',confidence:null};
-  if(!a||candidates.some(c=>c.status==='erased'))
-    return {...defer,status:candidates.length?'unavailable':'empty',answer:'Unavailable'};
-  if(!b||a.word===b.word){
+  const status=claimStatus(candidates);
+  if(status==='unavailable'||status==='empty')return {...defer,status,answer:'Unavailable'};
+  if(status==='current'){
     const direct=available.find(c=>c.kind==='correct');
     const p=Math.max(...available.map(c=>probability(fit.weights,features(c,c===a?b:a,time))));
     return {status:'current',answer:a.word,confidence:p,suggestion:direct||p>=fit.threshold?a.word:'Defer'};
