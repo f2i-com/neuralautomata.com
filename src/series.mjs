@@ -8,10 +8,16 @@ import {study as language} from '../experiments/life/language.mjs';
 import {study as ecosystem} from '../experiments/life/ecosystem.mjs';
 import {study as collective} from '../experiments/life/collective.mjs';
 import {study as civilisation} from '../experiments/life/civilisation.mjs';
+import {study as compression} from '../experiments/matter/compression.mjs';
+import {study as worlds} from '../experiments/matter/worlds.mjs';
+import {study as circuits} from '../experiments/matter/circuits.mjs';
+import {study as morph} from '../experiments/matter/morph.mjs';
+import {study as repair} from '../experiments/matter/repair.mjs';
 
 export const collections=[
   ['minds','Memory & learning',[selective,transplant,distributed,sleep,adaptive]],
   ['life','Artificial life',[evolution,language,ecosystem,collective,civilisation]],
+  ['matter','Visual computing',[compression,worlds,circuits,morph,repair]],
 ];
 export const studies=collections.flatMap(([,topic,items])=>items);
 export const series=studies.map(({id,title,description})=>[id,title,description]);
