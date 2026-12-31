@@ -1,21 +1,22 @@
 import {raster,night,slate,gold,rose} from '../experiments/studio.mjs';
-import {vocab,weights} from '../experiments/recall/weights.mjs';
+import * as original from '../experiments/recall/weights.mjs';
+import * as updated from '../experiments/phrasing/weights.mjs';
 
 const hues={
   red:[255,77,91],blue:[68,151,255],green:[72,233,140],amber:[255,179,47],
   pink:[255,123,211],teal:[57,230,219],gold:[255,227,81],purple:[180,118,255],
   white:[239,249,255],orange:[255,126,55],grey:[151,168,192],black:[172,185,216]
 };
-const letters=vocab.map((word,t)=>{
+const dictionaries=[updated,original].map(({vocab,weights})=>vocab.map((word,t)=>{
   const vector=weights.emb.slice(t*48,t*48+48);
   const norm=Math.hypot(...vector)||1;
   return {word,norm,unit:Float32Array.from(vector,v=>v/norm)};
-});
+}));
 
 // With a fixed cell vector the largest projection onto a unit embedding
 // also gives the largest cosine similarity. Scale the indicator relative
 // to the corresponding full embedding. This diagnostic cannot affect a read.
-function signal(cells,start){
+function signal(cells,start,letters){
   let peak=0,winner=null;
   for(const entry of letters){
     let dot=0;
@@ -29,7 +30,7 @@ function signal(cells,start){
 const blend=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 const edge=[42,66,107],dark=[12,25,54],steel=[92,124,169],tint=[34,37,57];
 
-export function picture(cells,mask,bank=-1){
+export function picture(cells,mask,bank=-1,old=false){
   const {pixels,box,line,dot}=raster(576,288);
   function bevel(x,y,w,h,c){
     box(x-w+2,y-h,2*w-3,2*h+1,c);
@@ -71,7 +72,7 @@ export function picture(cells,mask,bank=-1){
         }
         continue;
       }
-      const {word,power}=signal(cells,i*48);
+      const {word,power}=signal(cells,i*48,dictionaries[old?1:0]);
       const hue=hues[word];
       if(!hue){
         bevel(x,y,12,14,power?edge:slate);

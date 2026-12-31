@@ -35,7 +35,7 @@ function links(key,icon){
   const source=pack?`<a class="more" download href="@/downloads/${pack}.zip">${key==='recall'?'Models, data and tests':'Projects, rules and tests'} ${icon('download',15)}</a>`
     :`<a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">View source ${icon('external',15)}</a>`;
   const article=['reach','relay'].includes(key)?'':`<a class="more" href="@/experiments/${key==='pulse'?'index.html#pulse':key+'/index.html'}">Read the experiment ${icon('right',15)}</a>`;
-  return `${source}<a class="more" download href="@/data/${key}.csv">Measurements · CSV ${icon('download',15)}</a>${article}`;
+  return `${source}<a class="more" download href="@/data/${key==='recall'?'phrasing-measurements':key}.csv">Measurements · CSV ${icon('download',15)}</a>${article}`;
 }
 export function softn(icon){
   return `<div class="wrap player">

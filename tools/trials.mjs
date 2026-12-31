@@ -12,8 +12,8 @@ import {experiments} from '../src/emergence.mjs';
 import {emergencePreviews} from './emergence-previews.mjs';
 import {followups} from '../src/followups.mjs';
 import {followupPreviews} from './followup-previews.mjs';
-import {recall} from '../experiments/recall/model.mjs';
-import {vocab} from '../experiments/recall/weights.mjs';
+import {recall} from '../experiments/phrasing/model.mjs';
+import {vocab} from '../experiments/phrasing/weights.mjs';
 import {picture} from '../src/recall-pixels.mjs';
 import {trials,instrument} from '../src/trials.mjs';
 import {tiles,flowers,routes} from '../src/trial-pixels.mjs';
@@ -77,7 +77,7 @@ async function pack([key,title,description],study=null){
     html=instrument(key,true);
     css+=readFileSync('public/trials.css','utf8')+(key==='recall'?readFileSync('public/recall.css','utf8'):'');
   }
-  const manifest={engine:2,id:'com.neuralautomata.'+key,name:title,version:'1.2.0',description,main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
+  const manifest={engine:2,id:'com.neuralautomata.'+key,name:title,version:key==='recall'?'2.0.0':'1.2.0',description,main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
     files:{ui:['index.html'],logic:['trial.js'],assets:['trial.css','icon.svg','geist.woff2','geist-LICENSE.txt']}};
   const body=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="stylesheet" href="trial.css"></head><body>${html}<script src="trial.js"></script></body></html>`;
   return archive({'manifest.json':JSON.stringify(manifest),'permission.json':'{"permissions":{}}','index.html':body,
@@ -95,6 +95,11 @@ function researchArchive(collection,guide,trained,folder){
   if(folder){
     for(const path of readdirSync('experiments/'+folder).sort()){
       if(/\.(mjs|csv|md|py|json|txt|npz)$|^LICENSE$/.test(path))include('experiments/'+folder+'/'+path);
+    }
+    if(folder==='recall'){
+      for(const file of readdirSync('experiments/phrasing').sort()){
+        if(/\.(mjs|csv|md|py|json|npz)$/.test(file))include('experiments/phrasing/'+file);
+      }
     }
     for(const {id} of collection)files[id+'.softn']=readFileSync('site/downloads/'+id+'.softn');
     return archive(files);
@@ -142,10 +147,13 @@ export async function buildTrials(write){
   write('data/recall-adaptive.csv',readFileSync('experiments/recall/adaptive.csv'));
   write('data/recall-stress.csv',readFileSync('experiments/recall/stress.csv'));
   write('data/recall-lesions.csv',readFileSync('experiments/recall/lesions.csv'));
+  for(const data of ['measurements','costs','robustness','probes']){
+    write('data/phrasing-'+data+'.csv',readFileSync('experiments/phrasing/'+data+'.csv'));
+  }
   const model=await recall();
   for(let i=0;i<8;i++){
     model.clearContext();
-    for(const word of [i?'Now':'<start>',vocab[12+i],'likes',['teal','gold','red','purple','blue','pink','orange','green'][i],'.'])await model.step(vocab.indexOf(word));
+    for(const word of [i?'<visit>':'<start>',vocab[12+i],'likes',['teal','gold','red','purple','blue','pink','orange','green'][i],'.'])await model.step(vocab.indexOf(word));
   }
   write('figures/recall.png',png(...picture(model.cells,new Uint8Array(80))));
   model.dispose();

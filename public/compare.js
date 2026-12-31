@@ -17,7 +17,7 @@
   const [a,b]=frames.children;
   const inputs=lab.querySelectorAll('.config select,.config input,.instruments select,.instruments input');
   function choices(){
-    if(lab.classList.contains('trial-recall'))return [text('#question'),text('#right'),text('#note0')].join(' · ');
+    if(lab.classList.contains('trial-recall'))return [text('#model-name'),text('#question'),text('#right'),text('#note0')].join(' · ');
     const options=[];
     for(const e of inputs){
       if(e.disabled||e.closest('[hidden]')||(!trial&&e.id==='radius'))continue;

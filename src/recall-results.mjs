@@ -70,5 +70,5 @@ export const benchmark=`<div id="benchmark" class="experiment-text">
   <h3>How to repeat the test</h3>
   <p>Each model trained on the same generated batches per seed for 2,000 steps of 96 stories each. We added the loss on the answer to the average loss over all next-token predictions, giving the answer extra weight. The shared training schedule may suit some models better than others. All models carried their state across visit markers and started each story empty. The demo uses the cellular weights from seed 71. It clears short context on a new visit, a reload or damage and asks on a temporary copy so repeated questions leave saved facts alone.</p>
   <p>This tests fixed sentence forms and familiar names. We haven’t tested free conversation, unfamiliar names or a learned decision about how many steps to take.</p>
-  <p><a download href="@/downloads/recall.zip">Download the models, code and instructions (ZIP)</a> or inspect the individual runs in the <a download href="@/data/recall.csv">benchmark CSV</a> and <a download href="@/data/recall-lesions.csv">damage CSV</a>.</p>
+  <p><a href="#benchmark">See Recall 2 and the combined research kit</a> or inspect the individual runs in the <a download href="@/data/recall.csv">benchmark CSV</a> and <a download href="@/data/recall-lesions.csv">damage CSV</a>.</p>
 </div>`;

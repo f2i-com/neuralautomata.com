@@ -1,19 +1,23 @@
-import {recall} from '../experiments/recall/model.mjs';
-import {vocab} from '../experiments/recall/weights.mjs';
+import {recall as original} from '../experiments/recall/model.mjs';
+import {recall} from '../experiments/phrasing/model.mjs';
+import {parseTurn} from '../experiments/phrasing/input.mjs';
+import {query,focus} from '../experiments/phrasing/turns.mjs';
+import {vocab} from '../experiments/phrasing/weights.mjs';
 import {damage,consolidate} from '../experiments/recall/repair.mjs';
-import {query} from '../experiments/recall/query.mjs';
+import {query as oldQuery} from '../experiments/recall/query.mjs';
 import {picture} from './recall-pixels.mjs';
 
 const $=key=>document.getElementById(key);
 const put=(id,v)=>{$(id).textContent=String(v)};
-const actions=['teach','ask','erase','visit','sample','damage','repair','think'];
-const savedKey='na-recall-71-v1';
+const actions=['teach','ask','erase','visit','sample','damage','repair','think','send','version'];
 const best=a=>a.indexOf(Math.max(...a));
 const tok=s=>vocab.indexOf(s);
 const pct=x=>(x*100).toFixed(1)+'%';
 
 export async function mountRecall(runtime=null){
-  const m=await recall(runtime),canvas=$('plot'),ctx=canvas.getContext('2d');
+  const models=[await recall(runtime)],sessions=new Map();
+  let legacy=false,m=models[0],savedKey='na-recall-71-v2',custom=null;
+  const canvas=$('plot'),ctx=canvas.getContext('2d');
   let mask=new Uint8Array(80),tokens=0,turns=0,round=1,busy=false,frame,mark=-1;
   const prompts=()=>[$('person').value,$('colour').value];
   const missing=()=>mask.reduce((x,y)=>x+y,0);
@@ -39,7 +43,7 @@ export async function mountRecall(runtime=null){
     }catch{put('saved',turns||tokens?'This visit only':'Storage unavailable')}
   }
   function draw(note){
-    const [w,h,data]=picture(m.cells,mask,mark);
+    const [w,h,data]=picture(m.cells,mask,mark,legacy);
     if(!frame){
       canvas.width=w;canvas.height=h;
       frame=ctx.createImageData(w,h);
@@ -59,23 +63,48 @@ export async function mountRecall(runtime=null){
     $('think').disabled=$('repair').disabled=!missing();
     $('damage').disabled=!turns||!!missing();
     $('sample').disabled=!!turns;
+    $('typing').hidden=legacy;
+    $('version').textContent=legacy?'Use Recall 2':'Try Recall 1';
+    put('model-name',legacy?'Recall 1':'Recall 2');
+    $('send').disabled=legacy;
+    $('wording').disabled=false;
   }
   async function feed(ids){
     for(const id of ids){await m.step(id);tokens++}
   }
-  async function writeFact(name,colour,verb=7){
+  function makeQuestion(name,wording){
+    const text={
+      plain:'What does '+name+' like?',
+      after:'What does '+name+' like now?',
+      before:'Now what does '+name+' like?',
+      favourite:'What’s '+name+'’s favourite colour?',
+      polite:'Could you remind me which colour '+name+' likes best?'
+    }[wording];
+    return parseTurn(text,vocab);
+  }
+  async function writeFact(name,colour,turn=null){
     const erased=missing();
-    await feed([turns?9:0,tok(name),verb,tok(colour)]);
-    const winner=best(m.writes),power=m.writes[winner];
+    let winner,power;
+    if(legacy){
+      await feed([turns?9:0,tok(name),7,tok(colour)]);
+      winner=best(m.writes);power=m.writes[winner];
+      await feed([2]);
+    }else{
+      turn=turn||parseTurn(name+' likes '+colour+'.',vocab);
+      await feed([turns?1:0,...turn.ids]);
+      winner=best(m.writes);power=m.writes[winner];
+      put('focus-words',focus(turn));
+    }
     mark=winner;
-    await feed([2]);
     mask.fill(0);turns++;
-    put('question',name+' '+vocab[verb]+' '+colour+'.');
+    put('question',turn?.text||name+' likes '+colour+'.');
     put('left','Writing · '+pct(power));
     return (erased?'The new statement restarted the erased cells from zero. ':'')+'The strongest write went to bank '+(mark+1)+'. Ask about '+name+' now, or start a new visit first.';
   }
-  async function ask(name,wording='plain',adaptive=false){
-    const r=await query(m,mask,name,wording,adaptive);
+  async function ask(name,wording='plain',adaptive=false,turn=null){
+    if(!legacy)turn=turn||makeQuestion(name,wording);
+    const r=legacy?await oldQuery(m,mask,name,wording,adaptive):await query(m,mask,turn,adaptive);
+    if(!legacy)put('focus-words',focus(turn));
     mark=r.bank;tokens+=r.tokens;
     put('question',r.question);
     put('left',mark<0?'Local only':'Reading · '+pct(r.power));
@@ -85,8 +114,9 @@ export async function mountRecall(runtime=null){
       (r.prob>=.9?'The score reached 90%.':'No more cells could be filled.')+' Your saved cells are unchanged.';
     return 'The top next word is “'+r.word+'”. '+
       (!turns?'No facts have been stored, so this is a guess.':
-      wording==='after'?'The extra word pushed the name beyond the two local steps. Put “Now” first and ask again.':
+      legacy&&wording==='after'?'The extra word pushed the name beyond the two local steps. Put “Now” first and ask again.':
       missing()?'Some cells are missing. Try Ask with repair for a second opinion on a temporary copy.':
+      !legacy&&r.prob<.5?'The score is low. A colour for this person might be missing.':
       'This question used a temporary copy. Change the colour and teach again to test a replacement.');
   }
   async function run(key){
@@ -95,10 +125,52 @@ export async function mountRecall(runtime=null){
     $('trial').setAttribute('aria-busy','true');
     for(const k of actions)$(k).disabled=true;
     const [person,colour]=prompts();
+    $('wording').disabled=true;
     let note='';
     try{
+      let parsed=null;
+      if(key==='send'){
+        try{parsed=parseTurn($('turn').value,vocab)}
+        catch(e){put('input-help',e.message);draw(e.message);return}
+      }
+      if(key!=='think')custom=null;
       mark=-1;
+      put('input-help','One person and one colour per statement. Ask without the answer.');
+      put('focus-words',legacy?'Recall 1 · Two positions back':'Word weights appear after each turn.');
       put('answer','—');put('note0','Ask a question');put('left','Memory cells');
+      if(key==='version'){
+        sessions.set(legacy,{mask,tokens,turns,round,saved:$('saved').textContent});
+        legacy=!legacy;
+        if(legacy&&!models[1])models[1]=await original(runtime);
+        m=models[legacy?1:0];m.clearContext();
+        savedKey=legacy?'na-recall-71-v1':'na-recall-71-v2';
+        round=1;tokens=turns=0;mask=new Uint8Array(80);
+        $('wording').value='plain';
+        $('turn').value='';
+        put('saved','Empty memory');
+        put('question',legacy?'Original model':'New model');
+        put('focus-words',legacy?'Recall 1 · Two positions back':'Recall 2 · Sentence weights');
+        const remembered=sessions.get(legacy);
+        if(remembered){
+          ({mask,tokens,turns,round}=remembered);
+          put('saved',remembered.saved);
+        }else{
+          try{if(load())put('saved','Saved on this device')}catch{put('saved','This visit only')}
+        }
+        note=legacy?'Recall 1 has its own saved cells. Teach a colour and try “Now” at the end. Two longer questions require Recall 2.':'Recall 2 has its own saved cells. Try typing a statement with the colour first.';
+        draw(note);return;
+      }
+      if(key==='send'){
+        $('person').value=parsed.name;
+        if(parsed.kind==='teach'){
+          $('colour').value=parsed.colour;
+          note=await writeFact(parsed.name,parsed.colour,parsed);
+        }else{
+          custom=parsed;
+          note=await ask(parsed.name,'custom',false,parsed);
+        }
+        $('turn').value='';
+      }
       if(key==='teach')note=await writeFact(person,colour);
       if(key==='sample'){
         // Only offered on an empty board.
@@ -107,14 +179,20 @@ export async function mountRecall(runtime=null){
         note=await ask('Mira');
         note='Mira likes teal and Theo likes gold. Try teaching Mira a new colour, then ask about both people.';
       }
-      if(key==='ask'||key==='think')note=await ask(person,$('wording').value,key==='think');
+      if(key==='ask'||key==='think'){
+        const wording=$('wording').value;
+        if(legacy&&['favourite','polite'].includes(wording)){
+          put('question','Outside the original vocabulary');
+          note='Recall 1 only knows the first three question forms. Switch to Recall 2 for the longer questions.';
+        }else note=await ask(person,wording,key==='think',key==='think'&&person===custom?.name?custom:null);
+      }
       if(key==='visit'){
         m.clearContext();
         put('question','New visit');
         note='The short context is empty. Only the memory cells carry facts into this visit. Choose a name and press Ask.';
       }
       if(key==='erase'){
-        m.reset();tokens=turns=0;mask.fill(0);round=1;
+        $('turn').value='';m.reset();tokens=turns=0;mask.fill(0);round=1;
         put('question','Memory cleared');
         note='The saved state is gone. Ask for a prediction with no memory or teach a new preference.';
       }
@@ -137,8 +215,10 @@ export async function mountRecall(runtime=null){
     }finally{busy=false}
   }
   for(const key of actions)$(key).onclick=()=>run(key);
+  $('turn').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!legacy){e.preventDefault?.();run('send')}};
+  $('wording').onchange=$('person').onchange=()=>{custom=null};
   if(runtime)put('processor',runtime.backend==='wasm'?'· WebAssembly':'· JavaScript');
-  let welcome='Press Teach to store a colour, then Ask. The grid shows the model’s numerical state.';
+  let welcome='Try “Teal is Mira’s favourite colour.” Then ask “What does Mira like now?”';
   try{
     if(load()){
       put('saved','Saved on this device');put('question','Memory restored');

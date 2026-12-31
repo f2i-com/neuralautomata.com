@@ -32,6 +32,11 @@ def download(page, selector, filename):
         assert archive.namelist() and archive.testzip() is None, filename
         if filename.endswith('.softn'):
             assert 'manifest.json' in archive.namelist(), filename
+        else:
+            assert archive.read('recall.softn') == (site / 'downloads/recall.softn').read_bytes()
+            for folder in ('recall', 'phrasing'):
+                for member in ('weights.mjs', 'measurements.csv', 'checkpoints.npz'):
+                    assert archive.read('experiments/' + folder + '/' + member)
 
 
 def exercise(page, backend, width):
@@ -58,7 +63,9 @@ def exercise(page, backend, width):
             return {
                 step: Number(counter[1]), missing: Number(text('missing')),
                 person: el('person').value, colour: el('colour').value,
-                wording: el('wording').value, answer: text('answer'), finding: text('finding'),
+                wording: el('wording').value, input: el('turn').value, question: text('question'),
+                answer: text('answer'), finding: text('finding'), turns: Number(text('value1')),
+                version: text('model-name'), typing: !!el('turn').getClientRects().length,
                 saved: saved?.getClientRects().length ? text('saved') : ''
             };
         }""")
@@ -81,7 +88,7 @@ def exercise(page, backend, width):
             const out = [];
             if (document.documentElement.scrollWidth > innerWidth + 1) out.push('page overflow');
             for (const id of ['trial','plot','teach','ask','visit','erase','damage','repair',
-                              'sample','colour','person','think']) {
+                              'sample','colour','person','think','turn','send','wording','question','version']) {
                 const e = root.querySelector('#'+id);
                 if (!e) {out.push([id,'absent']); continue}
                 const b = e.getBoundingClientRect();
@@ -152,25 +159,65 @@ def exercise(page, backend, width):
         return wait('start new visit', lambda s: s['step'] != before['step']
                     or s['finding'] != before['finding'])
 
-    def ask(phase):
-        before = wait('before asking ' + phase)
-        press('ask')
-        result = wait(phase, lambda s: s['step'] > before['step'] and s['answer'] not in ('', '—'))
-        if phase.startswith('teal'):
-            assert result['answer'] == 'teal', (phase, result)
-        # Compare predictions across engines without prescribing the learned
-        # model's behaviour after an overwrite or missing cells.
-        observed = (result['answer'], result['step'])
+    def compare(phase, result, target=None):
+        if target is not None:
+            assert result['answer'] == target, (backend, width, phase, target, result)
+        # Match the complete turn across all execution paths. A damaged
+        # response can vary between model versions, even with the same mask.
+        observed = tuple(result[key] for key in ('question', 'answer', 'step', 'turns', 'missing'))
         reference = expected.setdefault(phase, observed)
         assert reference == observed, (backend, width, phase, observed, reference)
         return result
+
+    def ask(phase, target=None):
+        before = wait('before asking ' + phase)
+        press('ask')
+        result = wait(phase, lambda s: s['step'] > before['step'] and s['answer'] not in ('', '—'))
+        if before['wording'] == 'plain':
+            assert result['step'] == before['step'] + 6, (phase, before, result)
+        assert result['turns'] == before['turns'] and result['missing'] == before['missing']
+        return compare(phase, result, target)
+
+    def send(phase, sentence, target=None, reject=False):
+        # Exercise the closed shadow guest through actual keyboard input.
+        # Automatic value assignment would miss a disconnected input bridge.
+        press('turn')
+        page.keyboard.press('Control+A')
+        page.keyboard.insert_text(sentence)
+        before = wait('enter ' + sentence, lambda s: s['input'] == sentence)
+        press('send')
+        if reject:
+            result = wait(phase, lambda s: s['finding'] != before['finding'])
+            for key in ('step', 'turns', 'missing'):
+                assert result[key] == before[key], (phase, key, before, result)
+            return compare(phase, result)
+        result = wait(phase, lambda s: s['step'] > before['step'] and
+                      (target is None or s['answer'] not in ('', '—')))
+        assert result['turns'] == before['turns'] + int(target is None), (phase, before, result)
+        # The displayed turn should retain the user's original word order.
+        clean = lambda text: text.lower().replace('’', "'").rstrip('.?')
+        assert clean(sentence) == clean(result['question']), (phase, result)
+        return compare(phase, result, target)
+
+    def retry(phase, before):
+        press('think')
+        result = wait(phase, lambda s: s['step'] > before['step'] and s['answer'] not in ('', '—'))
+        for key in ('missing', 'turns'):
+            assert result[key] == before[key], (phase, key, before, result)
+        return compare(phase, result)
 
     def reload(state):
         page.reload()
         restored = ready()
         assert restored['step'] == state['step'], (backend, 'step after reload', state, restored)
         assert restored['missing'] == state['missing'], (backend, 'missing after reload', state, restored)
+        assert restored['turns'] == state['turns'], (backend, 'turns after reload', state, restored)
         return restored
+
+    def switch(number):
+        press('version')
+        return wait('switch to Recall ' + str(number), lambda s:
+                    s['version'] == 'Recall ' + str(number) and s['typing'] == (number == 2))
 
     def erase():
         press('erase')
@@ -181,50 +228,67 @@ def exercise(page, backend, width):
     assert (start['person'], start['colour'], start['step'], start['missing']) == ('Mira', 'teal', 0, 0), start
     teach('teal')
     visit()
-    reload(ask('teal after visit'))
-    ask('teal after reload')
-    choose('wording','before')
-    ask('teal prefixed')
-    choose('wording','after')
-    assert ask('trailing word')['answer'] in ('likes','prefers','like','prefer')
-    choose('wording','plain')
-    ask('teal restored wording')
+    reload(ask('after visit', 'teal'))
+    for wording in ('plain', 'before', 'after', 'favourite', 'polite'):
+        choose('wording', wording)
+        ask('wording ' + wording, 'teal')
+    choose('wording', 'plain')
     choose('person', 'Theo')
     choose('person', 'Mira')
     teach('orange')
     visit()
-    reload(ask('orange after visit'))
-    ask('orange after reload')
+    reload(ask('overwrite after visit', 'orange'))
+    ask('overwrite after reload', 'orange')
+    erase()
+    send('colour first', 'Teal is Mira’s favourite colour.')
+    send('indirect question', 'Could you remind me which colour Mira likes best?', 'teal')
+    send('shifted update', 'Mira now likes orange')
+    reload(send('shifted query', 'What does Mira like now?', 'orange'))
+    send('US spelling', "What's Mira's favorite color?", 'orange')
+    send('negated preference', 'Mira does not like blue', reject=True)
+    send('conflicting colours', 'Mira likes blue, teal.', reject=True)
+    rejected = send('multiple names', 'Mira likes blue, Theo likes pink.', reject=True)
+    reload(rejected)
+    current = ask('after rejected turns', 'orange')
+    # Old cell vectors are incompatible with the new embeddings. Persist a
+    # different answer for the same person and verify isolation both ways.
+    assert switch(1)['turns'] == 0
+    teach('teal')
+    ask('original plain', 'teal')
+    choose('wording', 'after')
+    assert ask('original shifted')['answer'] in ('likes', 'prefers', 'like', 'prefer')
+    assert switch(2)['step'] == current['step']
+    ask('updated after switch', 'orange')
+    assert switch(1)['turns'] == 1
+    ask('original restored', 'teal')
+    erase()
+    switch(2)
+    ask('updated after original erase', 'orange')
     press('damage')
     loss = wait('damage', lambda s: 0 < s['missing'] <= 80)
-    press('think')
-    retry = wait('ask with repair', lambda s: s['step'] > loss['step'] and 'First guess' in s['finding'])
-    assert retry['missing'] == loss['missing']
-    reload(retry)
+    reload(retry('ask with repair', loss))
     press('repair')
     wait('repair', lambda s: s['missing'] < loss['missing'])
     layout()
     erase()
     press('sample')
-    sample = wait('load sample', lambda s: s['step'] == 46 and s['answer'] == 'teal')
+    wait('load sample', lambda s: s['step'] == 46 and s['answer'] == 'teal')
     choose('person','Jude')
     press('damage')
     wait('half sample missing', lambda s: s['missing'] == 40)
-    assert ask('damaged Jude')['answer'] == 'teal'
-    press('think')
-    after = wait('repair Jude', lambda s: 'First guess' in s['finding'])
-    assert after['answer'] == 'blue' and after['missing'] == 40 and after['step'] == sample['step'] + 18, after
-    assert ask('unchanged Jude')['answer'] == 'teal'
+    damaged = ask('damaged Jude')
+    retry('temporary repair for Jude', damaged)
+    ask('unchanged Jude', damaged['answer'])
     press('repair')
     wait('repair example facts', lambda s: s['missing'] < 40)
-    assert ask('repaired Jude')['answer'] == 'blue'
+    ask('repaired Jude')
     layout()
     reload(erase())
     if width > 500:
         if guest:
             download(page, '[data-app="recall"] a[download][href*="/recall.softn"]', 'recall.softn')
         elif backend == 'WebAssembly':
-            download(page, 'a[download][href*="/recall.zip"]', 'recall.zip')
+            download(page, '#benchmark a[download][href*="/recall.zip"]', 'recall.zip')
     assert not errors, (backend, width, errors[:4])
 
 

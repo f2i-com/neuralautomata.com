@@ -29,7 +29,7 @@ for(const name of ['automaton','playground','patterns']){
 // every link to the actual asset bytes, including generated bundles.
 const revisions=new Map();
 function versioned(html){
-  return html.replace(/(href|src)="((?:\.\.\/|\.\/)*)([\w-]+\.(?:css|js))"/g,(_,attr,base,file)=>{
+  return html.replace(/(href|src)="((?:\.\.\/|\.\/)*)([\w-]+\.(?:css|js)|downloads\/recall\.(?:softn|zip)|figures\/recall\.png)"/g,(_,attr,base,file)=>{
     if(!revisions.has(file)){
       revisions.set(file,createHash('sha256').update(readFileSync('site/'+file)).digest('hex').slice(0,16));
     }
