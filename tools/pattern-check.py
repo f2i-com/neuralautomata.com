@@ -85,8 +85,13 @@ def test(browser, fallback=False):
     if not fallback:
         step(104)
         check('#message','Right edge reached at step 132.')
+    # Pulse Garden has separate links for launch and download.
+    launch=p.locator('.softn:not([download])')
+    assert launch.count()==1
+    assert launch.evaluate("a=>a.href").split('#')[-1]=='pulse'
+    assert '/softn/' in launch.evaluate("a=>a.href")
     with p.expect_download() as dl:
-        p.click('.softn')
+        p.click('.softn[download]')
     assert Path(dl.value.path()).read_bytes()==(root/'experiments/pulse/pulse-garden.softn').read_bytes()
     p.set_viewport_size({'width':390,'height':870})
     p.select_option('#preset','blank')
