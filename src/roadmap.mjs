@@ -43,7 +43,7 @@ export function roadmap(icon){
     <section id="beyond"><div class="eyebrow">Live benchmark</div>
       <h2>A cellular language model with persistent memory</h2>
       <p>Teach Mira a favourite colour, leave and come back. Does the model still know it? <a href="@/experiments/recall/index.html">Recall</a> builds on our <a href="@/research/cellular-memory/index.html">memory study</a> and <a href="@/experiments/influence/index.html">Cue trace</a>. A shared local rule learns when to read and write 80 memory cells while predicting the next word.</p>
-      <p>Adding “now” at the end of a question once dropped recall to zero. Recall 2 can use words from across the sentence. Try your own phrasing, then compare both generations with a GRU, a Transformer and simpler rules. The new model can still return an older preference after damage.</p>
+      <p>Recall 2 learned to use a whole sentence. Recall 3 tracks who you mean across turns. Give two people different preferences in one sentence, ask about the first person, then change their preference using “they”. Compare three generations with a GRU and a Transformer.</p>
       <div class="map-jumps"><a href="@/experiments/recall/index.html">Try Recall</a><a href="@/experiments/recall/index.html#benchmark">Read the results</a><a href="@/softn/index.html#recall">Open in SoftN</a></div>
     </section></div>`;
 }

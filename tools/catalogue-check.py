@@ -111,11 +111,11 @@ def check(browser, width):
         # A sentence from the description must work even on the last page.
         find('cloud of PIXELS', ['Stamp echo'])
         find('Stamp-echo', ['Stamp echo'])
-        find('change the wording', ['Recall 2'])
+        find('change the wording', ['Recall 3'])
         click(clear)
         expect(cards.locator('h3')).to_have_text(seen[:6])
         if path == 'softn/':
-            assert seen[:3] == selected and 'Recall 2' in seen[:6], seen[:6]
+            assert seen[:3] == selected and 'Recall 3' in seen[:6], seen[:6]
             category.select_option(label='Selected research')
             expect(cards.locator('h3')).to_have_text(selected)
             find('texture', [selected[2]])

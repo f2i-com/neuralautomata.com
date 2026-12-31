@@ -20,7 +20,7 @@
 .trial-recall #prediction{font:550 clamp(15px,1.55vw,22px) var(--mono,monospace);color:#7affda}
 .trial-recall .scrub{min-height:49px}
 .trial-recall .results b{font-weight:550}
-.trial-recall .key{font:400 14px/1.55 Geist,Arial,sans-serif}
+.trial-recall .key{display:block;text-align:center;font:400 14px/1.55 Geist,Arial,sans-serif}
 .recall-tip{margin:20px 0}
 .recall-tip+.eyebrow{margin-top:44px}
 #benchmark{scroll-margin-top:35px}
@@ -59,7 +59,7 @@
 .trial-recall #input-help{margin:0;font-size:14px;color:#35445c}
 .trial-recall #focus-words{white-space:pre-wrap;font:500 13px/1.5 var(--mono,monospace);color:#b8c7ee;padding:0 15px 14px;text-align:center}
 .trial-recall .recall-line span{min-width:0;overflow-wrap:anywhere}
-.trial-recall .recall-line b{flex:none;white-space:nowrap}
+
 .trial-recall .damage-lab{grid-column:1/-1;border-block:1px solid #dce0e7;padding:15px clamp(14px,2.1vw,32px);align-items:end}
 .trial-recall .damage-lab .break-test{flex:1.1;padding:0;border:none;margin:0}
 .trial-recall .damage-lab .fault{flex:1;margin:0}
@@ -83,3 +83,15 @@
  .trial-recall #send{padding-inline:11px}
  .trial-recall .damage-lab{grid-template-columns:1fr}
 }
+
+.trial-recall #open-tools .usage{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0 4px}
+.trial-recall #open-tools #limits{font:500 12px/1.5 var(--mono,monospace);color:#425873}
+.trial-recall #open-tools p{font-size:12px;color:#54627b;margin:0}
+.trial-recall #example-next{font-size:13px;color:#1549c8;min-height:36px;padding:4px;flex:none}
+.trial-recall .recall-line b{flex:none;white-space:normal;max-width:46%;overflow-wrap:anywhere;text-align:right}
+.trial-recall .results>div,.trial-recall .results strong,.trial-recall #answer,.trial-recall #focus-words,.trial-recall #finding,.trial-recall #input-help{overflow-wrap:anywhere;min-width:0;white-space:normal}
+.trial-recall #answer{display:block}
+.trial-recall #value0{line-height:1.25}
+.trial-recall .config,.trial-recall .display{min-width:0}
+.trial-recall .paired label{min-width:0}
+.trial-recall .trial-select select{text-overflow:ellipsis}

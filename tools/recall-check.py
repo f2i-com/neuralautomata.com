@@ -1,6 +1,7 @@
 """Run python tools/recall-check.py [preview-or-live-base-URL] after building the site."""
 
 from io import BytesIO
+import json
 from pathlib import Path
 from sys import argv
 from time import monotonic
@@ -31,10 +32,12 @@ def download(page, selector, filename):
     with ZipFile(BytesIO(data)) as archive:
         assert archive.namelist() and archive.testzip() is None, filename
         if filename.endswith('.softn'):
-            assert 'manifest.json' in archive.namelist(), filename
+            manifest = json.loads(archive.read('manifest.json'))
+            assert manifest['id'] == 'com.neuralautomata.recall' and manifest['version'].startswith('3.')
         else:
             assert archive.read('recall.softn') == (site / 'downloads/recall.softn').read_bytes()
-            for folder in ('recall', 'phrasing'):
+            assert archive.read('experiments/discourse/lexicon.mjs')
+            for folder in ('recall', 'phrasing', 'discourse'):
                 for member in ('weights.mjs', 'measurements.csv', 'checkpoints.npz'):
                     assert archive.read('experiments/' + folder + '/' + member)
 
@@ -88,13 +91,19 @@ def exercise(page, backend, width):
             const out = [];
             if (document.documentElement.scrollWidth > innerWidth + 1) out.push('page overflow');
             for (const id of ['trial','plot','teach','ask','visit','erase','damage','repair',
-                              'sample','colour','person','think','turn','send','wording','question','version']) {
+                              'sample','colour','person','think','turn','send','wording','question','version',
+                              'prediction','answer','focus-words']) {
                 const e = root.querySelector('#'+id);
                 if (!e) {out.push([id,'absent']); continue}
                 const b = e.getBoundingClientRect();
                 if (b.left < -1 || b.right > innerWidth + 1 || b.width <= 0 || b.height <= 0)
                     out.push([id,b.left,b.right,b.width,b.height]);
                 if (id==='plot' && !(e.width>0 && e.height>0)) out.push('empty canvas');
+                if (['question','prediction','answer'].includes(id)) {
+                    const parent = e.parentElement.getBoundingClientRect();
+                    if (b.left < parent.left-1 || b.right > parent.right+1)
+                        out.push([id,'outside parent',b.left,b.right,parent.left,parent.right]);
+                }
             }
             return out;
         }""")
@@ -178,7 +187,7 @@ def exercise(page, backend, width):
         assert result['turns'] == before['turns'] and result['missing'] == before['missing']
         return compare(phase, result, target)
 
-    def send(phase, sentence, target=None, reject=False):
+    def send(phase, sentence, target=None, reject=False, facts=None):
         # Exercise the closed shadow guest through actual keyboard input.
         # Automatic value assignment would miss a disconnected input bridge.
         press('turn')
@@ -193,10 +202,12 @@ def exercise(page, backend, width):
             return compare(phase, result)
         result = wait(phase, lambda s: s['step'] > before['step'] and
                       (target is None or s['answer'] not in ('', '—')))
-        assert result['turns'] == before['turns'] + int(target is None), (phase, before, result)
-        # The displayed turn should retain the user's original word order.
-        clean = lambda text: text.lower().replace('’', "'").rstrip('.?')
-        assert clean(sentence) == clean(result['question']), (phase, result)
+        added = int(target is None) if facts is None else facts
+        assert result['turns'] == before['turns'] + added, (phase, before, result)
+        if before['version'] == 'Recall 2':
+            # The displayed turn should retain the user's original word order.
+            clean = lambda text: text.lower().replace('’', "'").rstrip('.?')
+            assert clean(sentence) == clean(result['question']), (phase, result)
         return compare(phase, result, target)
 
     def retry(phase, before):
@@ -209,6 +220,10 @@ def exercise(page, backend, width):
     def reload(state):
         page.reload()
         restored = ready()
+        assert restored['version'] == 'Recall 3', restored
+        if state['version'] == 'Recall 2':
+            restored = switch(2)
+        assert restored['version'] == state['version'], (state, restored)
         assert restored['step'] == state['step'], (backend, 'step after reload', state, restored)
         assert restored['missing'] == state['missing'], (backend, 'missing after reload', state, restored)
         assert restored['turns'] == state['turns'], (backend, 'turns after reload', state, restored)
@@ -217,7 +232,7 @@ def exercise(page, backend, width):
     def switch(number):
         press('version')
         return wait('switch to Recall ' + str(number), lambda s:
-                    s['version'] == 'Recall ' + str(number) and s['typing'] == (number == 2))
+                    s['version'] == 'Recall ' + str(number) and s['typing'] == (number != 1))
 
     def erase():
         press('erase')
@@ -225,7 +240,41 @@ def exercise(page, backend, width):
 
     page.goto(base + ('softn/#recall' if guest else 'experiments/recall/'))
     start = ready()
+    assert start['version'] == 'Recall 3' and start['typing'], start
     assert (start['person'], start['colour'], start['step'], start['missing']) == ('Mira', 'teal', 0, 0), start
+    teach('teal')
+    ask('default controls', 'teal')
+    erase()
+
+    # The explicit question points to the first person, rather than the
+    # second person at the end of the preceding two-clause statement.
+    send('joined facts and query', 'Zuri likes dragon fruit and Niko prefers sea glass. What does Zuri like?',
+         'dragon fruit', facts=2)
+    send('pronoun rewrite', 'She now likes mango sorbet.')
+    latest = send('pronoun question', 'What do they like?', 'mango sorbet')
+    reload(latest)
+    send('lost focus on reload', 'What does she like?', reject=True)
+    send('second name after reload', 'What does Niko like?', 'sea glass')
+    send('first name after reload', 'What does Zuri like?', 'mango sorbet')
+    visit()
+    send('lost focus on visit', 'What do they like?', reject=True)
+    send('explicit query after visit', 'What does Zuri like?', 'mango sorbet')
+    send('joined facts', 'Zuri likes mango sorbet and Niko prefers sea glass.', facts=2)
+    send('ambiguous reference', 'She likes honey.', reject=True)
+    send('atomic rejection', 'Zuri likes tea and Niko does not like coffee.', reject=True)
+    send('untouched first fact', 'What does Zuri like?', 'mango sorbet')
+    send('unknown person', 'What does Juniper like?', reject=True)
+    send('untouched second fact', 'What does Niko like?', 'sea glass')
+    send('unicode name', 'Zoë Chen loves blackcurrant lemonade.')
+    send('multiword answer', 'What does Zoë Chen like?', 'blackcurrant lemonade')
+    layout()
+    if width < 500:
+        page.set_viewport_size({'width': 320, 'height': 920})
+        layout()
+        page.set_viewport_size({'width': width, 'height': 920})
+    send('third version fact', 'Mira likes peach sorbet.')
+    third = send('third version query', 'What does Mira like?', 'peach sorbet')
+    assert switch(2)['turns'] == 0
     teach('teal')
     visit()
     reload(ask('after visit', 'teal'))
@@ -257,11 +306,15 @@ def exercise(page, backend, width):
     ask('original plain', 'teal')
     choose('wording', 'after')
     assert ask('original shifted')['answer'] in ('likes', 'prefers', 'like', 'prefer')
+    assert switch(3)['step'] == third['step']
+    send('third version restored', 'What does Mira like?', 'peach sorbet')
     assert switch(2)['step'] == current['step']
     ask('updated after switch', 'orange')
     assert switch(1)['turns'] == 1
     ask('original restored', 'teal')
     erase()
+    switch(3)
+    send('pronoun after version switch', 'What do they like?', 'peach sorbet')
     switch(2)
     ask('updated after original erase', 'orange')
     press('damage')
@@ -284,6 +337,17 @@ def exercise(page, backend, width):
     ask('repaired Jude')
     layout()
     reload(erase())
+    switch(1)
+    switch(3)
+    send('third version after older erases', 'What does Mira like?', 'peach sorbet')
+    press('damage')
+    loss = wait('damage open memory', lambda s: s['missing'] == 40)
+    reload(retry('repair open memory on a copy', loss))
+    press('repair')
+    wait('repair open memory', lambda s: s['missing'] < loss['missing'])
+    layout()
+    reload(erase())
+    send('forgotten after erase', 'What does Zuri like?', reject=True)
     if width > 500:
         if guest:
             download(page, '[data-app="recall"] a[download][href*="/recall.softn"]', 'recall.softn')

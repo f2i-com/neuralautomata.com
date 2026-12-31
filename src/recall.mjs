@@ -1,8 +1,9 @@
 import {vocab} from '../experiments/phrasing/weights.mjs';
-import {benchmark} from './phrasing-results.mjs';
+import {benchmark as second} from './phrasing-results.mjs';
+import {benchmark} from './discourse-results.mjs';
 import {benchmark as original} from './recall-results.mjs';
 
-export const entry=['recall','Recall 2','Teach a colour in your own words. Change the wording, ask again and compare two generations of cellular memory.'];
+export const entry=['recall','Recall 3','Teach new names and preferences, link two facts and ask a follow-up with a pronoun. Change the wording to test cellular memory.'];
 const select=(id,label,choices)=>`<label class="trial-select">${label}<select id="${id}">${choices.map(value=>{
   const [v,title]=Array.isArray(value)?value:[value,value];
   return `<option value="${v}">${title}</option>`;
@@ -14,22 +15,26 @@ export function recallLab(portable=false){
     <div class="display">
       <div class="hud"><span id="left">Memory cells</span><span id="right">16 banks × 5 cells</span></div>
       <div class="readings"><canvas id="plot" width="576" height="288" aria-label="Columns of memory with the latest signals at the top. The reading and prediction appear in text."></canvas><span id="startup" role="status">Loading the model…</span></div>
-      <div class="key">Newest at top · More bars mean a stronger colour signal<br>Gold frame for the selected column · Pink × for missing</div>
-      <div class="recall-line" aria-live="polite"><span id="question">What does Mira like?</span><b id="prediction">…</b></div>
+      <div class="key">Newest at top · <span id="grid-key">Taller bars mean a stronger signal. Colours distinguish values.</span><br>Gold frame for the selected column · Pink × for missing</div>
+      <div class="recall-line" aria-live="polite"><span id="question">What does Zuri like?</span><b id="prediction">…</b></div>
       <div id="focus-words">Word weights appear after each turn.</div>
       <div class="scrub"><span id="saved">Empty memory</span><span id="counter">Step 0</span></div>
     </div>
     <div class="config">
       <div class="experiment-tag">Cellular language model</div>
-      <div class="model-choice"><h2 id="model-name">Recall 2</h2>${button('version','Try Recall 1')}</div>
+      <div class="model-choice"><h2 id="model-name">Recall 3</h2>${button('version','Try Recall 2')}</div>
       <div id="typing">
-        <label for="turn">Write a fact or ask a question</label>
-        <div class="send-line"><input id="turn" type="text" maxlength="240" autocomplete="off" placeholder="Teal is Mira’s favourite colour." aria-describedby="input-help">${button('send','Send')}</div>
-        <p id="input-help" role="status">Try “Mira loves teal.” Then ask “What does Mira like now?”</p>
+        <label for="turn">Teach facts or ask a question</label>
+        <div class="send-line"><input id="turn" type="text" maxlength="480" autocomplete="off" placeholder="Mira likes teal." aria-describedby="input-help">${button('send','Send')}</div>
+        <p id="input-help" role="status">Join facts with “and”. Ask by name, then try “What do they like?”</p>
+        <div id="open-tools">
+          <div class="usage"><span id="limits">0/8 people · 0/12 values</span>${button('example-next','Fill example')}</div>
+          <p>Names and preferences are saved on this device. Use made-up examples.</p>
+        </div>
       </div>
-      <p>Or choose a person and colour. Press <strong>Teach</strong>, then <strong>Ask</strong>.</p>
-      <button class="example" id="sample" type="button" disabled>Load eight example facts</button>
-      <div class="paired">${select('person','Person',vocab.slice(12,20))}${select('colour','Teach colour',['teal',...vocab.slice(20,32).filter(c=>c!=='teal')])}</div>
+      <p id="guide">Use the lists below or type a new name and preference.</p>
+      <button class="example" id="sample" type="button" disabled>Load a two-person example</button>
+      <div class="paired">${select('person','Person',vocab.slice(12,20))}${select('colour','<span id="teach-label">Teach value</span>',['teal',...vocab.slice(20,32).filter(c=>c!=='teal')])}</div>
       ${select('wording','Ask with', [['plain','Usual wording'],['before','“Now” at start'],['after','“Now” at end'],['favourite','Favourite colour'],['polite','Could you remind me…']])}
       <div class="trial-actions">${button('teach','Teach')}${button('ask','Ask')}</div>
       <div class="visit-actions">${button('visit','New visit')}${button('erase','Clear memory')}</div>
@@ -50,6 +55,9 @@ export function recallLab(portable=false){
 }
 
 const sources=[
+  ['https://arxiv.org/abs/1603.06393','Incorporating Copying Mechanism in Sequence-to-Sequence Learning','Gu and colleagues studied how neural networks can copy text. Recall 3 uses a simpler spelling table for unfamiliar labels.'],
+  ['https://aclanthology.org/D17-1018/','End-to-end Neural Coreference Resolution','Lee and colleagues link mentions in a document. Here we restrict the problem to a single unambiguous person in focus.'],
+  ['https://arxiv.org/abs/1502.05698','Towards AI-Complete Question Answering','Weston and colleagues used small generated tasks to study individual skills. Our tests isolate retrieval, updates and follow-up questions.'],
   ['https://arxiv.org/abs/1606.03126','Key-Value Memory Networks for Directly Reading Documents','Miller and colleagues separated the information used to look up a memory from the information it returns. Recall 2 learns two word weightings for these roles.'],
   ['https://arxiv.org/abs/1503.08895','End-To-End Memory Networks','Sukhbaatar and colleagues studied attention over memory in question answering and language modelling.'],
   ['https://distill.pub/2020/growing-ca/','Growing Neural Cellular Automata','Mordvintsev and colleagues explored how a local rule can grow and repair a pattern. Here the cells carry word vectors.'],
@@ -70,17 +78,20 @@ export function recallPage(icon,header){
     <section class="observations" aria-label="Recall research">${benchmark}
       <div class="sources">
         <div class="eyebrow">Try it yourself</div>
-        <div class="recall-tip"><strong>Try a new sentence</strong><p>Send “Teal is Mira’s favourite colour.” Then send “Mira now likes orange.” Try asking “Could you remind me which colour Mira likes best?”</p><p>Use one person per sentence. The person and colour lists show all the supported names and colours. Both “favorite color” and “favourite colour” work.</p></div>
-        <div class="recall-tip"><strong>See which words mattered</strong><p>For a statement, Key shows the word with the strongest influence on the memory address. Value shows the word with the strongest influence on what gets stored. Each percentage is that word’s share of the corresponding weighted average.</p></div>
-        <div class="recall-tip"><strong>Leave and come back</strong><p>New visit clears the short context. You can also reload. This page saves numbers for the cells, damage and counters in this browser. Each version has separate saved cells, as does SoftN. Select Recall 1 to revisit your original data. Clear memory removes only the active version’s saved state.</p></div>
-        <div class="recall-tip"><strong>Read the display</strong><p>Each step is one token. A blue dash indicates a word other than a colour. The percentages above the grid show the strongest write gate or read weight. The score beneath the prediction is the probability the model gave that word. It can be confidently wrong.</p></div>
-        <div class="recall-tip"><strong>Recreate the old failure</strong><p>Use the same Teach settings in each version. Ask with “Now” at the end. A question runs on a copy so you can change the wording without writing back to memory.</p></div>
-        <div class="recall-tip"><strong>Decide when to stop</strong><p>Clear memory, load the examples and pick Jude. Damage 50% of the cells at random. Compare <b>Ask</b> with <b>Ask with repair</b>. The second option tries copying neighbours on a temporary grid before it answers again. <b>Repair</b> changes the saved cells directly.</p></div>
+        <div class="recall-tip"><strong>Change one preference</strong><p>Load the two-person example. Zuri likes dragon fruit and Niko prefers sea glass. The example asks about Zuri. Now send “They prefer mango sorbet.” Ask “What does Niko like?” to see whether the other fact survived.</p></div>
+        <div class="recall-tip"><strong>Try a new name</strong><p>Send “Zoë Chen loves jasmine tea.” Ask “What does she like?” One name in focus is enough for he, she or they. After a sentence about several people, ask by name first. The model makes no guesses about gender.</p></div>
+        <div class="recall-tip"><strong>Know the limits</strong><p>Use short positive preferences, one current value per person. Join statements with “and” and finish with one question. The demo recognises a limited range of verbs and wording. Each saved list holds eight people and twelve distinct values, including earlier preferences. A name can use four words and a preference six. Clear memory to free the slots.</p></div>
+        <div class="recall-tip"><strong>Leave and come back</strong><p>New visit and reload clear the pronoun context. Names, value spellings, cell numbers, damage and counters stay on this device when storage is available. The spelling lists contain readable text. Each player and version has its own memory. Clear memory removes the active version’s saved state.</p></div>
+        <div class="recall-tip"><strong>Read the display</strong><p>A step consumes one token. The gold frame marks the strongest memory column. The score is the probability of the predicted token. Use Damage to erase cells, then Ask with repair to try a temporary fix. Repair changes the saved cells.</p></div>
+        <div class="recall-tip"><strong>Compare three versions</strong><p>Use Try Recall 2 to see which words carry the most weight in a single sentence. Select Try Recall 1 and ask a question with “now” at the end to reproduce the original failure. Select Use Recall 3 to return here.</p></div>
         <div class="eyebrow">Related research</div>
         ${sources.map(([url,t,d])=>`<a href="${url}"><strong>${t} ${icon('external',15)}</strong><p>${d}</p></a>`).join('')}
-        <a href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/phrasing"><strong>Source and replication guide ${icon('external',15)}</strong></a>
+        <a href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/discourse"><strong>Source and replication guide ${icon('external',15)}</strong></a>
       </div>
     </section>
+    <details id="second" class="archive"><summary>Recall 2 results and methods</summary>
+      ${second.replace('id="benchmark"','id="benchmark-second"')}
+    </details>
     <details id="original" class="archive"><summary>Original Recall 1 results and methods</summary>
       ${original.replace('id="benchmark"','id="benchmark-original"')}
     </details>
