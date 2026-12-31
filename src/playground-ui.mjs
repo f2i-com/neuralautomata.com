@@ -83,10 +83,21 @@ async function memoryUI(engine){
     saveButton('memory',engine,()=>({key,origin,relay:$('relay').checked,writer:cell,
       written:bits,recalled:q.answer,path:q.path,logits:q.logits,matrices:m.matrix,records:m.records}));
     write('target',bits);
-    write('answer',q.answer);
+    $('answer').replaceChildren(...[...q.answer].map((v,i)=>{
+      const digit=document.createElement(v===bits[i]?'span':'mark');
+      digit.textContent=v;
+      return digit;
+    }));
     const matches=[...bits].filter((v,i)=>q.answer[i]===v).length;
     write('match',matches===8?'Exact match':matches+' of 8 bits match');
     $('match').classList.toggle('miss',matches!==8);
+    const cleared=m.matrix[cell].every(n=>n===0);
+    const outcome='You stored '+parseInt(bits,2)+'. The model recalled '+parseInt(q.answer,2)+'. ';
+    const cause=!$('relay').checked?'The request stayed in cell '+origin+' and missed the writer in cell '+cell+'.'
+      :cleared?'Cell '+cell+' is empty. Write the number again to restore it.'
+      :matches===8?'All eight digits came back. Try erasing cell '+cell+' or turning the relay off.'
+      :'The request visited every cell. The highlighted digits differ from the stored value.';
+    write('memory-result',outcome+cause);
     write('path',$('relay').checked?'Query path   '+[origin,...q.path].join(' → '):'Relay off. The query stays at cell '+origin+' for all eight reads.');
   }
   let queue=Promise.resolve();
@@ -131,7 +142,14 @@ async function languageUI(engine){
     $('completion').scrollTop=$('completion').scrollHeight;
     write('bytes',l.bytes.length+' / 384 bytes');
     heatmap($('stages'),l.stages.flatMap(stage=>Array.from(stage)),32);
-    l.top(temp(),4).forEach(({label,probability:p},i)=>{
+    const options=l.top(temp(),4);
+    const best=options[0],p=best.probability*100;
+    const odds=p>99.95?'over 99.9%':p.toFixed(1)+'%';
+    const choice=best.label.length===1?'“'+best.label+'”':best.label;
+    write('language-result','The most likely next choice is '+choice+' at '+odds+'. The model can use the last '+Math.min(17,l.bytes.length)+' of '+l.bytes.length+' bytes.');
+    write('contrast',temp()<1?'Try a wilder run':'Try a calmer run');
+    $('contrast').disabled=playing;
+    options.forEach(({label,probability:p},i)=>{
       const row=probs[i];
       row.firstElementChild.textContent=label;
       row.lastElementChild.textContent=p<.001?'<0.1%':(p*100).toFixed(1)+'%';
@@ -143,6 +161,7 @@ async function languageUI(engine){
   function stop(){
     run++;playing=false;
     write('generate','Generate');
+    $('contrast').disabled=$('generate').disabled;
     $('byte-step').disabled=l.bytes.length===384;
   }
   stopLanguage=stop;
@@ -152,6 +171,7 @@ async function languageUI(engine){
     write('lstatus',message);
     $('language-save').disabled=!!message;
     $('generate').disabled=!!message;
+    $('contrast').disabled=!!message||playing;
     $('byte-step').disabled=!!message;
     return !message;
   }
@@ -162,9 +182,13 @@ async function languageUI(engine){
     await l.reset(initial,+$('seed').value);
     render();
   }
-  $('prompt').oninput=$('seed').oninput=()=>reset().catch(fail);
+  $('prompt').oninput=$('seed').oninput=()=>{
+    $('previous-run').hidden=true;
+    reset().catch(fail);
+  };
   $('temp').oninput=()=>{stop();render();valid();$('byte-step').disabled=!!$('generate').disabled||l.bytes.length===384};
   $('language-reset').onclick=()=>{
+    $('previous-run').hidden=true;
     $('prompt').value='The ';$('seed').value=1;$('temp').value=.3;
     reset().catch(fail);
   };
@@ -172,12 +196,20 @@ async function languageUI(engine){
     if(!valid()||l.bytes.length===384)return;
     try {await l.generate(1,temp());temperatures.push(temp());render()}catch(e){fail(e)}
   };
-  $('generate').onclick=async()=>{
+  async function generate(compare){
     if(playing){stop();return}
     if(!valid())return;
+    $('previous-run').hidden=!compare||!temperatures.length;
+    if(compare){
+      const constant=temperatures.every(t=>t===temperatures[0]);
+      write('previous-title','Previous run · '+(constant?'temperature '+temperatures[0]?.toFixed(1):'mixed temperatures'));
+      write('previous-sample',l.text);
+      $('temp').value=temp()<1?1.3:.3;
+    }
     try {
       await reset();
       playing=true;
+      $('contrast').disabled=true;
       const job=++run;
       write('generate','Stop');
       for(let i=0;i<112 && run===job;i++){
@@ -187,7 +219,9 @@ async function languageUI(engine){
       }
       if(run===job)stop();
     }catch(e){stop();fail(e)}
-  };
+  }
+  $('generate').onclick=()=>generate(false);
+  $('contrast').onclick=()=>generate(true);
   render();
 }
 async function textureUI(engine){
@@ -220,12 +254,24 @@ async function textureUI(engine){
     });
     write('fraction',m.fraction===null?'No change':(m.fraction*100).toFixed(5)+'%');
     write('peak',m.peak.toFixed(5));
+    const share=m.fraction*100;
+    const portion=share>99.95?'Over 99.9%':share<.05?'Under 0.1%':share.toFixed(1)+'%';
+    const area=(16+2*margin)**2;
+    const areaPct=(100*area/(96*96)).toFixed(1);
+    const full=$('full').checked;
+    const message=m.fraction===null?'The two pictures match exactly.':
+      portion+' of the change falls inside the dark outline, which covers '+areaPct+'% of the picture. '+
+      (full?'The whole starting pattern changed. Turn off Replace all noise to edit one patch.':
+        m.peak===0?'Every cell outside stayed the same.':
+        'The biggest change outside was '+(m.peak<.001?'under 0.001':m.peak.toFixed(3))+' out of a possible 2.');
+    write('texture-result',message);
     write('brush','Patch centre ('+x+', '+y+')  ·  '+($('full').checked?'Full redraw':'Local edit')+'  ·  Seed '+$('noise').value);
   }
   async function update(){
     const id=++job;
     const seed=+$('noise').value;
     fields=null;
+    write('texture-result','');
     $('texture-save').disabled=true;
     if(!Number.isInteger(seed)||seed<1||seed>999999){
       write('tstatus','Use a seed from 1 to 999999.');

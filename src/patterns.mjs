@@ -1,3 +1,4 @@
+import {labNav} from './lab-nav.mjs';
 import {trials} from './trials.mjs';
 import {followups} from './followups.mjs';
 const previewType=id=>followups.some(([name])=>name===id)?'svg':'png';
@@ -8,12 +9,13 @@ const experiments=[
 ];
 export function patternHeader(current=''){
   const choices=[...trials,...experiments];
+  const links=choices.map(([key,title],i)=>[
+    key,title,i<trials.length?'@/experiments/'+key+'/index.html':(current?'@/experiments/index.html':'')+'#'+key,
+    '@/figures/'+key+'.'+previewType(key)
+  ]);
   return `<div class="pattern-head"><h1>Pattern lab</h1>
     <a class="more" href="@/softn/index.html">SoftN projects →</a></div>
-    <div class="switcher" aria-label="Choose an experiment">${choices.map(([key,title],i)=>{
-      const link=i<trials.length?'@/experiments/'+key+'/index.html':(current?'@/experiments/index.html':'')+'#'+key;
-      return `<a ${i<trials.length?'':'data-demo="'+key+'"'} ${current===key?'aria-current="page"':''} href="${link}"><img src="@/figures/${key}.${previewType(key)}" alt="">${title}</a>`;
-    }).join('')}</div>`;
+    ${labNav(links,current||'bloom')}`;
 }
 export function gallery(icon){
   return `<section class="pattern-gallery"><div class="sectionhead"><h2>Pattern lab</h2><a href="@/experiments/index.html" class="more">Run experiments ${icon('right')}</a></div>
@@ -69,20 +71,23 @@ export function lab(icon){
   const check=(id,label)=>`<label class="switch"><input type="checkbox" id="${id}" checked>${label}</label>`;
   const tools=(id,choices)=>`<div class="choice" role="group" aria-label="${id}">${choices.map(([key,title],i)=>`<button type="button" data-choice="${key}" aria-pressed="${i===0}">${title}</button>`).join('')}</div>`;
   const instructions={
-    bloom:`<span class="mono">Hybrid NCA · 65 × 65</span><h2>Bloom</h2><p>Drag across a petal to erase it. How much of the flower can you remove before it stops growing back?</p>
+    bloom:`<span class="mono">Repair · 65 × 65 cells</span><h2>Bloom</h2><p>Can a flower grow back from a few clues? Try a cut and watch how long the shape takes to match 95% of the original.</p>
+      <div class="guided">${button('try-bloom','Cut the centre and watch it heal')}</div>
       ${tools('Display',[['live','Live'],['signal','Signal'],['target','Target']])}
-      <label class="selector" for="radius">Cut radius <output id="radius-value">9 cells</output></label>
+      <label class="selector" for="radius">Eraser radius <output id="radius-value">9 cells</output></label>
       <input id="radius" aria-label="Cut radius in cells" type="range" min="2" max="24" value="9">
       <div class="choices">${button('corners','Keep corners')}${button('centre','Cut centre')}${button('empty','Erase all')}${button('grow','Grow from seed')}</div>`,
-    afterimage:`<span class="mono">Local memory · 2 × 64 × 64</span><h2>Afterimage</h2><p>Drag to damage both images. The right grid sees the original again over eight steps. Can the left recover on its own?</p>
+    afterimage:`<span class="mono">Picture memory · Two grids</span><h2>Afterimage</h2><p>The left grid must remember the picture on its own. The right gets the original back in eight pieces. What survives a wipe?</p>
+      <div class="guided">${button('try-afterimage','Wipe both and compare')}</div>
       ${select('motif','Picture',[['moth','Moon moth'],['orbit','Orbit'],['lace','Lace']])}
-      ${check('copies','Store neighbour copies')}
-      <div class="choices">${button('scatter','Scatter 35%')}${button('hole','Cut a hole')}${button('surface','Clear visible')}${button('wipe','Clear all')}</div>`,
-    pulse:`<span class="mono">Excitable CA · 128 × 80</span><h2>Pulse Garden</h2><p>Draw a wall or start a wave. Switch to Gates and narrow the first opening until a wave can no longer get through.</p>
+      ${check('copies','Keep hidden copies next door')}
+      <div class="choices">${button('scatter','Scatter 35%')}${button('hole','Cut a hole')}${button('surface','Clear picture')}${button('wipe','Clear all')}</div>`,
+    pulse:`<span class="mono">Travelling waves · 128 × 80</span><h2>Pulse Garden</h2><p>A cell needs two active neighbours to fire. Try each opening. Can one extra space let a wave through the wall?</p>
+      <div class="guided">${button('try-narrow','Try 1 cell')}${button('try-wide','Try 2 cells')}</div>
       ${select('preset','Starting pattern',[['spirals','Spirals'],['gates','Gates'],['blank','Blank']])}
       <div id="gap-box" hidden><label class="selector" for="gap">First opening <output id="gap-value">9 cells</output></label><input type="range" min="0" max="9" id="gap" value="9"></div>
       ${tools('Brush',[['pulse','Pulse'],['wall','Wall'],['erase','Erase']])}
-      ${check('paced','Fire sources every 34 steps')}
+      ${check('paced','Send a new pulse every 34 steps')}
       <a class="softn" href="@/softn/index.html#pulse">Run in SoftN ${icon('right',16)}</a><a class="softn" href="@/downloads/pulse-garden.softn" download>Download for SoftN ${icon('download',16)}</a>`
   };
   return `<div class="wrap patterns">
@@ -93,20 +98,20 @@ export function lab(icon){
       <div class="scope">
         <div class="meters"><span id="left-meter"></span><span id="right-meter"></span></div>
         <div class="surface">
-          <canvas id="board" tabindex="0" aria-label="Cell grid. Arrow keys move the brush, Space applies it."></canvas>
+          <canvas id="board" tabindex="0" aria-label="Cell grid. Arrow keys move the brush, Space applies it." aria-describedby="pattern-key message"></canvas>
           <canvas id="twin" hidden aria-label="Comparison with the original image replayed"></canvas>
         </div>
+        <p id="pattern-key"></p>
         <div class="transport">
-          <button id="run" aria-label="Pause">${icon('pause')}${icon('play')}</button>
-          <button id="forward" aria-label="Step forward" title="Step forward">${icon('step')}</button>
-          <button id="reset-pattern" aria-label="Reset pattern" title="Reset pattern">${icon('restart')}</button>
+          <button id="run" aria-label="Pause">${icon('pause')}${icon('play')}<span id="play-label">Play</span></button>
+          <button id="forward" aria-label="Step forward" title="Step forward">${icon('step')}Step</button>
+          <button id="reset-pattern" aria-label="Reset pattern" title="Reset pattern">${icon('restart')}Reset</button>
           <span id="ticks"></span>
           <select id="speed" aria-label="Simulation speed"><option value=".25">¼×</option><option selected value="1">1×</option><option value="2">2×</option></select>
         </div>
       </div>
-      <div class="instruments">${experiments.map(([key])=>`<div data-controls="${key}" hidden>${instructions[key]}</div>`).join('')}
-        <p id="message" role="status"></p>
-      </div>
+      <div class="instruments">${experiments.map(([key])=>`<div data-controls="${key}" hidden>${instructions[key]}</div>`).join('')}</div>
+      <p id="message" role="status"></p>
     </div>
     <div class="lab-credit"><span>Arrow keys move the brush. Space applies it.</span><a href="https://www.zipp.org/">Powered by ZIPP <span id="processor"></span> ${icon('external',14)}</a></div>
     ${experiments.map(([key,title])=>`<section class="observations" data-notes="${key}" aria-label="${title} research">

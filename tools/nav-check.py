@@ -1,0 +1,72 @@
+"""Check both experiment menus on desktop, touch, and landscape screens."""
+import sys,asyncio
+from playwright.async_api import async_playwright
+base=(sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:4190").rstrip("/")+"/"
+async def trial(b,app,w):
+  p=await b.new_page(viewport={'width':w,'height':760},has_touch=True,reduced_motion='reduce')
+  p.set_default_timeout(5500)
+  errors=[]
+  p.on('pageerror',lambda err:errors.append(str(err)))
+  p.on('console',lambda m:errors.append(m.text[:160]) if m.type=='error' else None)
+  p.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
+  start=base+('softn/#snow' if app else 'experiments/snow/')
+  await p.goto(start)
+  nav=p.locator('.lab-nav')
+  entries=await nav.locator('a[data-key]').evaluate_all('(items)=>items.map(a=>[a.dataset.key,a.href,a.textContent])')
+  assert len(entries)==len(set(a[0] for a in entries))==15,entries
+  async def verify(idx):
+   key,url,name=entries[idx%15]
+   sel='#guest[data-running="'+key+'"]' if app else ('.bench.'+key+':not(.loading)' if key in ['bloom','afterimage','pulse'] else '#trial[data-ready=yes]')
+   await p.wait_for_url(url)
+   await p.wait_for_selector(sel)
+   cur=await nav.locator('a[aria-current]').evaluate_all('as=>as.map(a=>a.dataset.key)')
+   assert cur==[key],(p.url,cur,key)
+   assert await nav.locator('.current-name').text_content()==name
+   assert await nav.locator('.previous').get_attribute('href')==entries[(idx-1)%15][1]
+   assert await nav.locator('.next-lab').get_attribute('href')==entries[(idx+1)%15][1]
+   assert not await nav.locator('details').evaluate('e=>e.open')
+   assert await p.evaluate('document.documentElement.scrollWidth<=innerWidth'),p.url
+  try:
+   await verify(0)
+   for screen in [320,390,572,690,741,821,1024,1366]:
+    await p.set_viewport_size({'width':screen,'height':320})
+    await p.evaluate('window.scrollTo({top:0,behavior:"instant"})')
+    await nav.locator('summary').click()
+    await p.wait_for_function("""()=>{const e=document.querySelector('.lab-list'),r=e.getBoundingClientRect();return r.height>0 && r.bottom<=innerHeight && r.top>=0 && e.scrollWidth<=e.clientWidth+1}""")
+    await p.keyboard.press('Escape')
+   await p.set_viewport_size({'width':w,'height':760})
+   await nav.locator('summary').focus()
+   await p.keyboard.press('Enter')
+   await p.keyboard.press('Tab')
+   assert await p.evaluate("document.activeElement.dataset.key")=='snow'
+   await p.keyboard.press('Escape')
+   assert await p.evaluate("document.activeElement.matches('.lab-nav summary')")
+   for i in range(1,16):
+    if w>500:
+     await nav.locator('.next-lab').focus()
+     await p.keyboard.press('Enter')
+    else:
+     await nav.locator('summary').tap()
+     assert await nav.locator('.lab-list').evaluate('a=>a.scrollWidth<=a.clientWidth+1')
+     await nav.locator('a[data-key="'+entries[i%15][0]+'"]').tap()
+    await verify(i)
+   print('Passed',app,w,'forward' if w>500 else 'touch menu',flush=True)
+   for i in range(14,-1,-1):
+    if w>500:
+     await nav.locator('summary').click()
+     await nav.locator('a[data-key="'+entries[i][0]+'"]').click()
+    else:
+     await nav.locator('.previous').tap()
+    await verify(i)
+   print('Passed',app,w,'menu' if w>500 else 'backwards',errors,flush=True)
+   assert not errors,errors
+  except Exception as e:
+   print('ERROR',app,w,p.url,repr(e),errors,flush=True)
+   raise
+  finally:await p.close()
+async def main():
+ async with async_playwright() as api:
+  b=await api.chromium.launch(channel='chrome',headless=True)
+  await asyncio.gather(*(trial(b,app,w) for app in (True,False) for w in (320,1366)))
+  await b.close()
+asyncio.run(main())

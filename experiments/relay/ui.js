@@ -156,20 +156,24 @@ function render() {
     ctx.lineWidth=2
     ctx.stroke()
   }
-  el('phase').textContent=world.phased?(world.tick%2?'Odd phase':'Even phase'):'All phases'
+  el('phase').textContent=world.phased?(world.tick%2?'Second group':'First group'):'Both groups'
   el('buffer').textContent=world.waiting?world.waiting+' buffered':''
   el('count').textContent='Step '+world.tick
   el('active').textContent=world.fired+' / '+nodes.length+' fired'
   el('play').textContent=world.done?'Send again':running?'Pause':'Play'
   el('arrival').textContent=world.arrival[OUTPUT]>=0?world.arrival[OUTPUT]+' steps':world.done?'No route':'In transit'
-  let hint=world.phased?'One checkerboard colour fires per step. A signal waits an extra step between layers.':'Every relay can fire each step. Writes still wait for the next step to take effect.'
+  let hint=world.phased?'Follow the bright dots upwards. The two groups take turns, so each climb adds a step of waiting.':'Both groups can now light up each step. A climb takes the same time as a move across a layer.'
   if(world.done) {
-    if (world.arrival[OUTPUT]<0) hint='The pulse stopped. Restore a cut relay or reconnect a bridge, then watch for a new path.'
+    if (world.arrival[OUTPUT]<0) hint=!world.enabled[0]&&!world.enabled[1]
+      ?'Both bridges are off. The pulse cannot leave the bottom layer. Switch A or B on to restore a path.'
+      :'A cut has blocked the way. Tap a pink dot to reconnect it, or press Reset and Play for the original trip.'
     else {
       let hops=0
       for(let id=OUTPUT;id!==INPUT;id=world.parent[id])hops++
       const waits=world.tick-hops
-      hint=hops+' hops and '+waits+' waits. '+(world.enabled[0]?'Switch off A to test the outer route.':'Switch A back on to compare travel times.')
+      const delta=world.tick-34
+      const comparison=delta===0?'Same time as the original trip.':Math.abs(delta)+' steps '+(delta>0?'slower':'faster')+' than the original trip.'
+      hint=hops+' moves and '+waits+' waits. '+comparison+' '+(world.enabled[0]?'Tap a dot to cut its connection.':world.enabled[1]?'Turn off B as well. Can the pulse still get through?':'Turn A on to restore the shortcut.')
     }
   }
   if(el('hint').textContent!==hint)el('hint').textContent=hint

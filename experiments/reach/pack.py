@@ -20,7 +20,7 @@ def pack():
         'engine': 2,
         'id': 'com.neuralautomata.signalreach',
         'name': 'Signal reach',
-        'version': '1.0.0',
+        'version': '1.1.0',
         'description': 'Explore possible paths through a causal sequence with local updates and optional prefix communication.',
         'main': 'index.html',
         'icon': 'assets/icon.svg',

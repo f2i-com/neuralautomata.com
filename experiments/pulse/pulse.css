@@ -20,6 +20,11 @@ html, body { margin: 0; color: #101116; background: #fcfcfd; }
 .garden h1, .garden h2 { margin: 0; font-weight: 575; line-height: 1.1; letter-spacing: -.045em; }
 .garden h1 { margin-top: 5px; font-size: clamp(34px, 5vw, 44px); }
 .garden h2 { font-size: 23px; }
+.quick {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.quick p {margin:0;max-width:50ch;color:#364460;font-size:14px}
+.quick .group {flex-shrink:0;background:transparent;padding:0;gap:6px}
+.garden .quick .group button {background:#eef4ff;color:#174ef6;border-color:#c2d3fc;min-height:38px}
+.garden .quick .group button:hover {background:#dfeaff}
 .instrument { border: 1px solid #dce0e7; border-radius: 17px; overflow: hidden; background: white; }
 #field {
   display: block;
@@ -74,7 +79,15 @@ html, body { margin: 0; color: #101116; background: #fcfcfd; }
 .notes { margin-top: 24px; padding-top: 23px; border-top: 1px solid #dce0e7; }
 .notes p { margin: 9px 0 0; max-width: 74ch; color: #545964; }
 @media (max-width: 660px) {
-  .garden { padding: 22px 14px; }
+  .garden { padding:14px 12px; }
+  .garden header {margin-bottom:12px;gap:10px}
+  .eyebrow {display:none}
+  .quick {flex-direction:column;align-items:stretch;gap:6px;margin-bottom:10px}
+  .garden .group {flex:1}
+  .garden .group button {flex:1}
+  .quick p {font-size:13px}
+  .garden h1 {font-size:29px}
+  #hint {font-size:14px;line-height:1.4}
   .toolbar { padding: 10px; gap: 8px; }
   .transport { width: 100%; }
   .transport button { flex: 1; }
@@ -84,10 +97,13 @@ html, body { margin: 0; color: #101116; background: #fcfcfd; }
   .garden #pace { font-size: 13px; padding: 8px; }
   #gate-options { font-size: 13px; margin-left: auto; gap: 6px; }
   #gap { padding: 7px 2px; }
-  #readout { font-size: 12px; }
+  #readout { font-size:13px; margin:0; width:100%; color:#174ef6; }
   .key { gap: 9px 14px; }
 }
 @media (max-width: 345px) {
-  .garden .group button { padding: 7px 8px; }
+  .garden .group button { padding:7px 6px; font-size:13px; }
+  .garden #pace {font-size:12px;padding:6px}
+  #gate-options {margin-left:0}
+  .toolbar .group {min-width:100%}
   .garden .transport button { padding: 8px 5px; }
 }

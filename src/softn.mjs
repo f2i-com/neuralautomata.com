@@ -1,6 +1,9 @@
+import {labNav} from './lab-nav.mjs';
+import {neighbours} from './neighbours.mjs';
 import {experiments} from './emergence.mjs';
 import {followups} from './followups.mjs';
 export const apps=[
+  ...neighbours,
   ...experiments,
   ...followups,
   ['reach','Signal reach','How much of a sequence can one output see? Compare two local inputs per step with communication across the whole prefix.'],
@@ -17,13 +20,13 @@ const detail={
 export function softn(icon){
   return `<div class="wrap player">
     <div class="sectionhead"><h1>SoftN projects</h1><a class="more" href="@/experiments/index.html">Pattern lab ${icon('right')}</a></div>
-    <div class="app-menu" aria-label="Choose a SoftN project">${apps.map(([key,title])=>`<a href="#${key}" data-demo="${key}">${title}</a>`).join('')}</div>
+    ${labNav(apps.map(([k,t])=>[k,t,'#'+k]),apps[0][0],true)}
     <div class="app-area"><div id="guest"></div><div id="loading" role="status">Opening the local SoftN container…</div></div>
     ${apps.map(([key,title,description])=>`<section data-app="${key}" hidden>
       <div class="app-details"><div><h2>${title}</h2><p>${description}</p></div>
         <a class="button primary" download href="@/downloads/${key==='pulse'?'pulse-garden':key}.softn">Download .softn ${icon('download',17)}</a>
       </div>
-      <div class="app-links">${experiments.some(([name])=>name===key)?`<a class="more" download href="@/downloads/emergence.zip">Projects, rules and tests ${icon('download',15)}</a>`
+      <div class="app-links">${[...experiments,...neighbours].some(([name])=>name===key)?`<a class="more" download href="@/downloads/${neighbours.some(([name])=>name===key)?'neighbours':'emergence'}.zip">Projects, rules and tests ${icon('download',15)}</a>`
         :`<a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">View source ${icon('external',15)}</a>`}
       <a class="more" download href="@/data/${key}.csv">Measurements · CSV ${icon('download',15)}</a>
       ${!['reach','relay'].includes(key)?`<a class="more" href="@/experiments/${key==='pulse'?'index.html#pulse':key+'/index.html'}">Read the experiment ${icon('right',15)}</a>`:''}</div>

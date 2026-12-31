@@ -44,7 +44,8 @@ export async function mount(id,create,glyph,runtime){
       fixed:'All four cues were written to the same ring. Only the last writer can survive.',
       none:'The ring contents were cleared after writing. The left grid remains as a reference.'
     };
-    set('finding',notes[m.mode]);
+    set('example',exchanged?'Restore the original addresses':'Swap the top two symbols');
+    set('finding',m.matches+' of 4 symbols came back in the right place. '+(m.noise?'Noise can change stored bits. ':'')+notes[m.mode]);
   }
   function showFreeze(){
     draw(flowers(m,el('showmask').checked));
@@ -57,8 +58,12 @@ export async function mount(id,create,glyph,runtime){
       const a=branches[i];
       metric(i,pct(a.overlap),'RGB error '+a.rgb.toFixed(2)+' · '+(a.first95==null?'Below 95%':'95% at '+a.first95));
     }
-    set('finding',m.tick===0?'Choose Run to watch the repair. Only '+(3516-m.count)+' of 3,516 survivors can update until step 30.':
-      'Survivors changed by more than 1/255 in colour or opacity  ·  Outside '+m.outside.changed+'  /  Random '+m.random.changed+'  /  Unfrozen '+m.baseline.changed);
+    set('example',m.tick===30?'See both flowers after release':'Compare repair at step 30');
+    const difference=100*(m.outside.overlap-m.random.overlap);
+    const summary=Math.abs(difference)<.05?'The two flowers match the original equally closely. ':
+      'The '+(difference>0?'left':'right')+' flower is closer to the original by '+Math.abs(difference).toFixed(1)+' percentage points. ';
+    set('finding',m.tick===0?'The centre is missing on both sides. Until step 30, '+(3516-m.count)+' of 3,516 surviving cells can update.':
+      summary+(m.tick<30?'Blue tint marks paused cells when the overlay is on.':'All paused cells can grow again after step 30. ')+(m.block?' Paused cells also stop sending messages.':' Paused cells can still send messages.'));
   }
   function showMaze(){
     draw(routes(m,layer,el('path').checked));
@@ -75,7 +80,8 @@ export async function mount(id,create,glyph,runtime){
     const diff=arrivals[1]-arrivals[0];
     const status=arrivals[1]<0?'Watch for the first wave at the amber goal. The route overlay shows the shortest path.':
       'The wave arrived '+diff+' steps after the shortest path. The model’s mean timing error over '+result.hit+' common cells is '+result.mae.toFixed(2)+' steps.';
-    set('finding',status);
+    set('example',el('gap').value==='1'?'Widen the opening to two cells':'Try a one-cell opening');
+    set('finding',arrivals[1]<0&&m.tick===limit?'The wave missed the goal in 180 steps. Try a wider opening.':status);
   }
   function display(){
     if(id==='swap')showSwap();
@@ -154,6 +160,20 @@ export async function mount(id,create,glyph,runtime){
       }else schedule();
     }
   }
+  click('example',()=>{
+    if(id==='swap'){
+      el('bank').value='local';el('addresses').value='01';el('noise').checked=false;
+      exchanged=!exchanged;
+      run('seek',8);
+    }else if(id==='freeze'){
+      el('radius').value='16';el('schedule').value='1';el('block').checked=true;
+      run('seek',m.tick===30?60:30);
+    }else{
+      el('gap').value=el('gap').value==='1'?'2':'1';
+      el('source').value='left';el('layout').value='1';
+      run('seek',120);
+    }
+  });
   click('play',()=>run(playing?'pause':'play'));
   click('step',()=>run('step'));
   click('reset',()=>run('reset'));

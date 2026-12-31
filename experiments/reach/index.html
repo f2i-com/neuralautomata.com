@@ -13,16 +13,16 @@
     <h1>Signal reach</h1>
     <div class="modes" role="group" aria-label="Communication">
       <button id="local" aria-pressed="false">Local only</button>
-      <button id="prefix" aria-pressed="true">Prefix every 3 steps</button>
+      <button id="prefix" aria-pressed="true">Read all every 3 steps</button>
     </div>
   </header>
-  <p class="intro">Tap a column to select an output. Each row shows which inputs could reach it after that many steps.</p>
+  <p class="intro">Which places can send a message to the last one? Choose <strong>Local only</strong> to see the total drop. Press <strong>Play</strong> to watch the paths grow.</p>
   <section class="box" aria-label="Causal sequence">
     <div class="screen">
       <div class="numbers">
         <div><span class="label"><i class="mint"></i>Local</span><b id="near">21</b></div>
-        <div><span class="label"><i class="lilac"></i>Prefix adds</span><b id="more">43</b></div>
-        <div><span class="label">Total reach</span><b id="total">64 / 64</b></div>
+        <div><span class="label"><i class="lilac"></i>Extra</span><b id="more">43</b></div>
+        <div><span class="label">Can reach</span><b id="total">64 / 64</b></div>
       </div>
       <div class="graph">
         <div class="scale"><span>1</span><span>16</span><span>32</span><span>48</span><span>64</span></div>
@@ -36,14 +36,14 @@
       </div>
     </div>
     <div class="adjust">
-      <div><label for="output">Output position <b id="position">64</b></label>
+      <div><label for="output">Destination <b id="position">64</b></label>
         <input id="output" type="range" min="1" max="64" value="64"></div>
-      <div><label for="radius">Left neighbours <b id="distance">2</b></label>
+      <div><label for="radius">Neighbours to left <b id="distance">2</b></label>
         <input id="radius" type="range" min="0" max="6" value="2"></div>
     </div>
   </section>
   <p id="result" aria-live="polite"></p>
-  <p class="note">A prefix step connects every position to all earlier positions. Reach measures possible paths. It cannot tell us which inputs a model remembers.</p>
+  <p class="note">Tap a column to move the gold destination. Each row is one step later. Mint shows nearby routes. Purple shows what reading all earlier places adds. A route tells us a message could arrive, even if a model ignores it.</p>
 </main>
 <script src="reach.js"></script>
 </body>

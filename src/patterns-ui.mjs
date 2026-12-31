@@ -13,10 +13,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const factories={bloom,afterimage,pulse};
 let engine,mode,model,tick,running=false,ready=false,loading=0,busy=false;
 let cursor,width,height,drag,choice,waitUntil=0,maskSeed,field,next,arrived,firstEdge,edited;
+let guided=false, initialOverlap;
 function play(on){
   running=on;
   $('run').classList.toggle('running',on);
   $('run').title=on?'Pause':'Play';
+  set('play-label',$('run').title);
   $('run').setAttribute('aria-label',$('run').title);
 }
 function select(option){
@@ -61,11 +63,12 @@ function render(){
     const gate=$('preset').value==='gates'&&!edited;
     set('right-meter',gate ? arrived==null ? 'Gate · waiting':'Passed · '+arrived
       :field.sources.length&&$('paced').checked?'Sources on':'No sources');
-    if(gate&&firstEdge!=null)say('First crossing at step '+arrived+'. Right edge reached at step '+firstEdge+'.');
+    if(gate&&firstEdge===tick)say('First crossing at step '+arrived+'. Right edge reached at step '+firstEdge+'.');
   }
 }
 function initialise(){
   tick=0;
+  guided=false;
   damageAt=null;
   recovering=false;
   maskSeed=1;
@@ -74,10 +77,12 @@ function initialise(){
   if(mode==='bloom'){
     model.reset();
     if(choice==='target')select('live');
-    say('The signal can spread beyond the visible petals.');
+    set('pattern-key','Overlap measures the shape match. Signal shows how many cells know their position.');
+    say('Drag over a petal to erase it. Switch to Signal to see the clues that can bring it back.');
   }else if(mode==='afterimage'){
     model.reset(stamp($('motif').value),$('copies').checked);
-    say('Try clearing the visible layer, then clear all state.');
+    set('pattern-key','Left remembers on its own. Right gets a replay. Scores show how much of the picture matches.');
+    say('Drag to damage both pictures. Clear picture erases what you see. Clear all also removes the hidden copies.');
   }else{
     const preset=$('preset').value;
     field=seed(preset);
@@ -86,12 +91,13 @@ function initialise(){
     edited=false;
     $('gap-box').hidden=preset!=='gates';
     $('paced').disabled=preset==='blank';
+    set('pattern-key','Mint cells are active. Blue cells are recovering. White walls block the wave.');
     if(preset==='gates'){
       const gap=+$('gap').value, start=40-Math.floor(gap/2);
       for(let y=0;y<height;y++)for(let x=38;x<=40;x++)field.walls[y*width+x]=Number(y<start||y>=start+gap);
       set('gap-value',gap+(gap===1?' cell':' cells'));
-      say('Changing the opening restarts the wave.');
-    }else say(preset==='blank'?'Select Pulse and tap the grid to begin.':'Amber marks the sources. Mint cells are firing.');
+      say('Watch the opening in the first wall. Changing its width starts the wave again.'+(running?'':' Press Play or Step to advance.'));
+    }else say(preset==='blank'?'Select Pulse and tap the grid to begin.':'Try drawing a wall across a spiral. The amber dots send fresh waves while the pulse option is on.');
   }
 }
 async function reset(){
@@ -150,7 +156,7 @@ async function open(){
   model=fresh;
   await reset();
 }
-async function advance(){
+async function advance(redraw=true){
   if(busy||!ready)return;
   const revision=loading;
   busy=true;
@@ -168,7 +174,11 @@ async function advance(){
           if(isActive(41))arrived??=tick+1;
           if(isActive(width-1))firstEdge??=tick+1;
         }
-        if(tick===30&&arrived==null)say('The wave stalled inside the first wall. Try a wider opening.');
+        if(arrived===tick+1){
+          const gap=+$('gap').value;
+          say('The wave passed through the '+gap+'-cell opening at step '+arrived+'. The next milestone is the far edge.');
+        }
+        if(tick===30&&arrived==null)say('The wave stalled at the first wall. Try a wider opening so two active neighbours can reach the next cell.');
       }
     }else await model.step();
     if(revision!==loading)return;
@@ -176,14 +186,19 @@ async function advance(){
     if(damageAt!==null){
       const elapsed=tick-damageAt;
       if(mode==='bloom'&&recovering&&model.score()>=.95){
-        say('Back to 95% overlap in '+elapsed+(elapsed===1?' step.':' steps.'));
+        say('Back to 95% overlap in '+elapsed+(elapsed===1?' step.':' steps.')+' The shape match rose from '+initialOverlap+' to '+percent(model.score())+'.');
         damageAt=null;
       }else if(mode==='afterimage'&&elapsed===8){
-        say('After eight steps, input cut scored '+percent(model.score(0))+' and replay scored '+percent(model.score(1))+'.');
+        say('After eight steps, the left matched '+percent(model.score(0))+' on its own. The right matched '+percent(model.score(1))+' with the original fed back in.');
         damageAt=null;
       }
     }
-    render();
+    if(guided&&(mode==='pulse'?tick>=32:damageAt===null||tick-damageAt>=90)){
+      if(mode==='pulse'&&arrived!==null)say('The wave passed through the '+$('gap').value+'-cell opening at step '+arrived+'. Press Play to follow it to the far edge.');
+      guided=false;
+      play(false);
+    }
+    if(redraw)render();
   }catch(error){if(revision===loading)fail(error)}
   finally{busy=false}
 }
@@ -195,15 +210,49 @@ function animate(now){
   requestAnimationFrame(animate);
 }
 function changed(note){
+  guided=false;
   damageAt=tick;
   recovering=mode==='bloom'&&model.score()<.95&&model.coverage()>0;
+  if(mode==='bloom')initialOverlap=percent(model.score());
   waitUntil=performance.now()+550;
-  say(note+(running?'':' Press Play or Step to advance.'));
+  say(note+(running||mode==='bloom'&&!model.coverage()?'':' Press Play or Step to advance.'));
   render();
 }
 function cut(x,y,r){
   if(choice==='target')select('live');
   model.erase(x,y,r);
+}
+
+// Each guided run restores the same starting point and uses the live model.
+// With reduced motion, show the measured result without intermediate frames.
+async function demonstrate(gap){
+  if(!ready||busy)return;
+  play(false);
+  if(mode==='pulse'){
+    $('preset').value='gates';
+    $('gap').value=String(gap);
+    $('paced').checked=false;
+    select('pulse');
+  }else select('live');
+  const revision=loading+1;
+  await reset();
+  if(revision!==loading||!ready)return;
+  play(!reduce);
+  if(mode==='bloom'){
+    cut(32,32,15);
+    changed('The centre is gone. The surviving cells are rebuilding the flower.');
+  }else if(mode==='afterimage'){
+    model.erase(all,true);
+    changed('Both grids are empty. Only the right grid receives a copy of the picture.');
+  }else say('One wave is approaching the '+gap+'-cell opening.');
+  guided=true;
+  if(reduce){
+    while(guided&&ready&&revision===loading)await advance(false);
+    if(revision===loading)render();
+  }
+}
+for(const [id,gap] of [['try-bloom'],['try-afterimage'],['try-narrow',1],['try-wide',2]]){
+  $(id).onclick=()=>demonstrate(gap).catch(fail);
 }
 function move(x,y){
   if(mode==='bloom')cut(x,y,+$('radius').value);
@@ -273,7 +322,7 @@ for(const id of ['motif','copies','preset','gap'])$(id).oninput=()=>reset().catc
 $('paced').onchange=()=>{say('Reset to use this setting from step zero.');render()};
 document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
   select(b.dataset.choice);
-  say(({live:'The visible grid shows predicted colour and opacity.',target:'Reference only. The live grid continues underneath.',signal:'False colour shows the signal each cell carries.',pulse:'Tap to start a wave.',wall:'Drag to block waves.',erase:'Drag to remove walls and activity.'})[choice]);
+  say(({live:'This is the flower the cells are making. Drag across it to remove petals.',target:'This is the original flower for comparison. Choose Live to return to the experiment.',signal:'Coloured cells still have clues to their position. Even a dark corner in the flower can have a signal here.',pulse:'Tap to start a wave.',wall:'Drag to block waves.',erase:'Drag to remove walls and activity.'})[choice]);
   render();
 });
 $('grow').onclick=()=>{
@@ -283,7 +332,7 @@ $('grow').onclick=()=>{
   changed('Starting again from one cell.');
 };
 for(const [id,args,note] of [
-  ['corners',[32,32,44.9],'Only the corners remain if the signal has reached them.'],
+  ['corners',[32,32,44.9],'Only the four corner cells remain. Switch to Signal to check whether they hold clues.'],
   ['centre',[32,32,15],'Erased the centre and its signal.'],
   ['empty',[32,32,46],'No signal survives. Choose Grow from seed to restart.']
 ])$(id).onclick=()=>{
@@ -294,7 +343,7 @@ for(const [id,args,note] of [
 for(const [id,mask,deep,note] of [
   ['scatter',()=>randomMask(maskSeed++),true,'Scattered damage across both grids.'],
   ['hole',()=>disc(42,32,14),true,'Removed a disc of radius 14.'],
-  ['surface',()=>all,false,'The visible signs are gone. Hidden copies were untouched.'],
+  ['surface',()=>all,false,'The picture is gone. Any hidden copies are still there.'],
   ['wipe',()=>all,true,'All visible and hidden state is gone.']
 ])$(id).onclick=()=>{
   if(!ready)return;

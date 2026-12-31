@@ -47,6 +47,7 @@ const page=(path,title,description,main,script='')=>{
 <link rel="icon" href="@/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="@/style.css">${script==="playground"?'<link rel="stylesheet" href="@/lab.css">':''}
 ${script==="patterns"||trials.some(([key])=>key===script)?'<link rel="stylesheet" href="@/patterns.css"><link rel="stylesheet" href="@/trials.css">':''}
 ${script==="player"?'<link rel="stylesheet" href="@/player.css">':''}
+${['patterns','player'].includes(script)||trials.some(([key])=>key===script)?'<link rel="stylesheet" href="@/lab-nav.css">':''}
 <script defer src="@/site.js"></script>${script?`<script defer src="@/${script}.js"></script>`:''}
 </head><body>${header(path)}<main id="main">${main}</main>${footer()}</body></html>`.replaceAll('@/',base)];
 };
@@ -131,15 +132,15 @@ function about(){
       <h2>What is a neural cellular automaton?</h2><p>Imagine a row of cells. Each cell holds a few numbers and can see its neighbours. At each step, every cell runs the same small neural network to update those numbers. Repeat the step and information can travel further than a single cell can see.</p>
       <p>We change the layout to suit the question. In the memory experiment the cells form a ring. In the language model they line up with the bytes of a sentence. In the texture model they sit on a grid with edges that wrap around.</p>
       <h2>What the results mean</h2><p>Our <a href="@/research/index.html">studies</a> use small, controlled tasks. We test which changes break a model, compare simpler approaches and publish measurements alongside the results. Each study uses its own model. None of them is a general assistant.</p>
-      <h2>How the playground works</h2><p>The <a href="@/experiments/index.html">Pattern lab</a> explores how local rules give rise to patterns, waves, jams and repair. The <a href="@/softn/index.html">SoftN player</a> runs twelve downloadable projects, including a layered circuit and a map of how far a signal can travel through a sequence. The <a href="@/playground/index.html">playground</a> uses the graph runtime from <a href="${zipp}">ZIPP GPU Lab</a> to run saved model weights on your device. The page uses WebAssembly when available and ZIPP’s JavaScript backend otherwise. Prompts and edits stay in your browser.</p>
+      <h2>How the playground works</h2><p>The <a href="@/experiments/index.html">Pattern lab</a> explores how local rules give rise to patterns, waves, jams and repair. The <a href="@/softn/index.html">SoftN player</a> runs fifteen downloadable projects, including a layered circuit and a map of how far a signal can travel through a sequence. The <a href="@/playground/index.html">playground</a> uses the graph runtime from <a href="${zipp}">ZIPP GPU Lab</a> to run saved model weights on your device. The page uses WebAssembly when available and ZIPP’s JavaScript backend otherwise. Prompts and edits stay in your browser.</p>
       <p>The <a href="${nativeLab}">native lab on GitHub</a> includes the PyTorch training code, checkpoints and test commands for cellular memory and byte-level language. The texture study has its own <a href="@/research/texture-editing/index.html">measurements</a>.</p>
       <h2>Source and licences</h2><p><a href="${zipp}/tree/f229409374e4beab961f139ebf79d2262b1ae05c/crates/zipp-wasm/gpu-lab">ZIPP GPU Lab source</a> · <a href="@/zipp-NOTICE.txt">Notice</a> · <a href="@/zipp-LICENSE.txt">ZIPP licence</a> · <a href="@/data/baseline-LICENSE.txt">Baseline licence</a> · <a href="@/fonts/geist-LICENSE.txt">Geist</a> · <a href="@/fonts/plex-LICENSE.txt">IBM Plex Mono</a></p>
     </div></div>`);
 }
 export function pages(){
   return [home(),research(),...studies.map(study),about(),page('playground/index.html','Playground','Run the cellular memory, byte language and texture experiments in your browser with ZIPP.',playground(icon,studies,"https://www.zipp.org/"),'playground'),
-    page('experiments/index.html','Pattern lab','Run twelve cellular automata. Grow stripes, track a backwards jam and watch two piles settle under different update schedules.',lab(icon),'patterns'),
+    page('experiments/index.html','Pattern lab','Run fifteen cellular automata. Grow stripes, track a backwards jam and watch two piles settle under different update schedules.',lab(icon),'patterns'),
     ...trials.map(([key,title,description])=>page('experiments/'+key+'/index.html',title,description,trialPage(key,icon,patternHeader(key)) ,key)),
-    page('softn/index.html','SoftN projects','Run twelve portable experiments on emergent patterns, local memory, signal propagation and repair.',softn(icon),'player'),
+    page('softn/index.html','SoftN projects','Run fifteen portable experiments on emergent patterns, local memory, signal propagation and repair.',softn(icon),'player'),
     page('404.html','Page not found','The page you requested could not be found.',`<div class="wrap intro"><span class="eyebrow">404</span><h1>Page not found</h1><a class="button primary" href="@/index.html">Back home ${icon('right')}</a></div>`)];
 }

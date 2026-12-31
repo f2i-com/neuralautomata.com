@@ -4,9 +4,9 @@ export const experiments=[
   ['pile','Sand symmetry','Let two identical piles spill in different orders. Will every grain count agree once they settle?']
 ];
 export const labels={
-  ink:['07','Local inhibition','Both grids start with the same noise. Change the bias to make a cell more or less likely to fill with ink.'],
-  jam:['08','Learned traffic rule','Every car moves right if the next space is empty. Follow the gold car down the rows of time as the queue shifts left.'],
-  pile:['09','Order of updates','A cell with four grains gives one to each neighbour. Compare updating all ready cells with alternating the colours of a checkerboard.']
+  ink:['07','Local inhibition','Both grids start with the same speckles. Raise the ink bias to fill more cells on the right. Lower it to break the stripes into spots.'],
+  jam:['08','Learned traffic rule','Each row is one moment on a circular road. Follow the gold car down the page. It can only wait or go right. Which way does the pink queue move?'],
+  pile:['09','Order of updates','Four grains make a cell spill one to each neighbour. The left lets every cell spill. The right takes turns like black and white squares on a chessboard.']
 };
 export const headlines={
   ink:['Neutral bias','Test bias'],jam:['Position →','Time ↓'],pile:['Parallel','Checkerboard']
@@ -14,7 +14,7 @@ export const headlines={
 export const metrics={
   ink:['Left coverage','Right coverage','Ink islands'],
   jam:['Ready to move','Waiting','Tracked car'],
-  pile:['Parallel topples','Checker topples','Different cells']
+  pile:['Left spills','Right spills','Different cells']
 };
 export function controls(dropdown,buttons){
   const slider=(id,title,min,max,n)=>`<div class="slider"><label for="${id}">${title} <output for="${id}" id="${id}-value">${n}</output></label><input type="range" id="${id}" min="${min}" max="${max}" value="${n}"></div>`;

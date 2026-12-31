@@ -46,7 +46,7 @@ body,html {margin:0;background:#fcfcfd}
 .adjust {display:grid;grid-template-columns:1fr 1fr;padding:17px 24px;gap:40px}
 .adjust label {font-size:14px;font-weight:530;margin-bottom:6px}
 .adjust b {font-weight:570;color:#174ef6;font-variant-numeric:tabular-nums}
-.reach #result {color:#141d31;margin:15px 0 4px;font-weight:520}
+.reach #result {color:#152b61;margin:14px 0 8px;font-weight:520;background:#eef4ff;border-radius:10px;padding:12px 14px}
 .reach .note {font-size:14px}
 @media(max-width:670px) {
   .reach {padding:15px 12px;font-size:14px}
@@ -68,7 +68,7 @@ body,html {margin:0;background:#fcfcfd}
   .timeline .buttons {grid-column:1 / -1;margin:0}
   .buttons button {flex:1}
   .adjust {gap:19px;padding:14px}
-  .adjust label {font-size:13px}
+  .adjust label {font-size:13px;gap:6px}
   .reach #result {margin:13px 0 4px}
   .reach .note {font-size:13px}
 }
@@ -79,4 +79,6 @@ body,html {margin:0;background:#fcfcfd}
   .label {font-size:11px}
   .reach button {padding-inline:9px}
   .reach .modes button {font-size:12px;padding-inline:3px}
+  .adjust {grid-template-columns:minmax(0,1fr);gap:7px}
+  .label {white-space:nowrap}
 }

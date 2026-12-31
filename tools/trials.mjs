@@ -2,6 +2,8 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {deflateRawSync,crc32} from 'node:zlib';
 import {build} from 'esbuild';
 import {png} from './previews.mjs';
+import {neighbours} from '../src/neighbours.mjs';
+import {newPreviews} from './neighbour-previews.mjs';
 import {experiments} from '../src/emergence.mjs';
 import {emergencePreviews} from './emergence-previews.mjs';
 import {followups} from '../src/followups.mjs';
@@ -34,7 +36,7 @@ const portableCss=`@font-face{font-family:Geist;src:url(geist.woff2) format('wof
 async function bundle(key,portable){
   const file=portable&&key==='freeze'?'portable':'index';
   const imports=key==='swap'?'swap,glyph':key;
-  const ui=experiments.some(([id])=>id===key)?'emergence-ui':followups.some(([id])=>id===key)?'followup-ui':'trial-ui';
+  const ui=neighbours.some(([id])=>id===key)?'neighbour-ui':experiments.some(([id])=>id===key)?'emergence-ui':followups.some(([id])=>id===key)?'followup-ui':'trial-ui';
   const code=`import {mount} from './src/${ui}.mjs';
     import {${imports}} from './experiments/${key}/${file}.mjs';
     ${portable?'':"import {runtime} from './src/runtime.mjs';"}
@@ -44,7 +46,7 @@ async function bundle(key,portable){
   return result.outputFiles[0].contents;
 }
 async function pack([key,title,description]){
-  const manifest={engine:2,id:'com.neuralautomata.'+key,name:title,version:'1.0.0',description,main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
+  const manifest={engine:2,id:'com.neuralautomata.'+key,name:title,version:'1.1.0',description,main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
     files:{ui:['index.html'],logic:['trial.js'],assets:['trial.css','icon.svg','geist.woff2','geist-LICENSE.txt']}};
   const body=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="stylesheet" href="trial.css"></head><body>${instrument(key,true)}<script src="trial.js"></script></body></html>`;
   return archive({'manifest.json':JSON.stringify(manifest),'permission.json':'{"permissions":{}}','index.html':body,
@@ -52,25 +54,28 @@ async function pack([key,title,description]){
     'geist.woff2':readFileSync('public/fonts/geist.woff2'),'geist-LICENSE.txt':readFileSync('public/fonts/geist-LICENSE.txt')});
 }
 // Include the exact measurements, rules and runnable checks with the guests.
-function emergenceArchive(){
+function researchArchive(collection,guide,trained){
   const files={};
   const include=path=>{files[path]=readFileSync(path)};
-  for(const path of ['LICENSE','experiments/Emergence.md','zipp/LICENSE','zipp/NOTICE','zipp/wasm/kernels.wasm'])include(path);
+  for(const path of ['LICENSE','experiments/'+guide+'.md','zipp/LICENSE','zipp/NOTICE','zipp/wasm/kernels.wasm'])include(path);
   for(const path of readdirSync('zipp/src',{recursive:true}).map(p=>p.replaceAll('\\','/')).sort()){
     if(path.endsWith('.mjs'))include('zipp/src/'+path);
   }
-  for(const [name] of experiments){
+  for(const [name] of collection){
     for(const source of ['README.md','measurements.csv','test.mjs','index.mjs']){
       include('experiments/'+name+'/'+source);
     }
     files[name+'.softn']=readFileSync('site/downloads/'+name+'.softn');
   }
-  include('experiments/jam/train.mjs');
-  include('experiments/jam/weights.mjs');
+  for(const name of trained){
+    include('experiments/'+name+'/train.mjs');
+    include('experiments/'+name+'/weights.mjs');
+  }
   return archive(files);
 }
 
 export async function buildTrials(write){
+  await newPreviews(write);
   await emergencePreviews(write);
   await followupPreviews(write);
   for(const item of trials){
@@ -79,7 +84,8 @@ export async function buildTrials(write){
     write('downloads/'+key+'.softn',await pack(item));
     write('data/'+key+'.csv',readFileSync('experiments/'+key+'/measurements.csv'));
   }
-  write('downloads/emergence.zip',emergenceArchive());
+  write('downloads/emergence.zip',researchArchive(experiments,'Emergence',['jam']));
+  write('downloads/neighbours.zip',researchArchive(neighbours,'Neighbours',['snow','vote']));
   for(const key of ['relay','reach']){
     write('downloads/'+key+'.softn',readFileSync('experiments/'+key+'/'+key+'.softn'));
     write('data/'+key+'.csv',readFileSync('experiments/'+key+'/measurements.csv'));

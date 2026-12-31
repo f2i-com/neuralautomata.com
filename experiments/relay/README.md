@@ -9,7 +9,7 @@ Open `index.html` directly or load `relay.softn` in a SoftN v2 host. Both use th
 1. **Step through the first bridge.** Choose Reset and advance to step 9. Bridge A is holding a buffered input. One more step lets its receiving relay fire.
 2. **Watch the full route.** Press Play. The motor first responds at step 34. The bright trace connects the relays that delivered the first arriving signal.
 3. **Disconnect A.** The signal goes by B and arrives at step 56. Switch off B as well and even a perfectly timed signal cannot cross the gap.
-4. **Test the clock.** Restore A, turn off Alternate phases and compare the new reading with 34.
+4. **Test the clock.** Restore A, turn off Take turns lighting up and compare the new reading with 34.
 5. **Test a relay.** Tap a dot to cut or restore that site. On a keyboard, focus the drawing, use the arrow keys to cycle through the wired sites, and press Enter or Space to toggle a relay. The two endpoints are fixed.
 
 A change to the circuit starts a fresh trial. Reset restores the original wiring and pauses at step zero. With reduced motion enabled the first completed trace is shown immediately. The Step and Play controls remain available.

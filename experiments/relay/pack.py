@@ -20,7 +20,7 @@ def pack():
         'engine': 2,
         'id': 'com.neuralautomata.relaybrain',
         'name': 'Relay brain',
-        'version': '1.0.0',
+        'version': '1.1.0',
         'description': 'Send a pulse through a three-layer circuit and reroute it by cutting a bridge.',
         'main': 'index.html',
         'icon': 'assets/icon.svg',

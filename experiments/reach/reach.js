@@ -136,7 +136,17 @@ function draw() {
   get('prefix').setAttribute('aria-pressed',String(prefix));
   get('local').setAttribute('aria-pressed',String(!prefix));
   field.setAttribute('aria-valuenow',String(position));
-  get('result').textContent = range+' a path to output '+position+' at step '+depth+'.';
+  const extra=count-local;
+  const path=range+' a path to place '+position+'. ';
+  let reason;
+  if(depth===0)reason='Start with one place. Press Step to add one round of messages.';
+  else if(extra>0)reason='Reading all earlier places adds '+extra+' '+(extra===1?'input':'inputs')+' beyond local messages alone.';
+  else if(position===1)reason='There are no earlier places. Tap a column further right to give the message room to travel.';
+  else if(local===position)reason='Nearby messages already reach the beginning. Extra connections cannot add any more places.';
+  else if(prefix&&depth<PERIOD)reason='At step 3 every place can read the whole row to its left.';
+  else if(radius===0)reason='Each place reads only itself. Increase the neighbour count to let messages travel.';
+  else reason='Each step reaches up to '+radius+' more '+(radius===1?'place':'places')+' to the left. Try reading all earlier places every 3 steps.';
+  get('result').textContent=path+reason;
   drawGrid();
 }
 

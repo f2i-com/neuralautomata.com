@@ -36,11 +36,11 @@ for(const s of studies){
 for(const file of ['share.jpg','fonts/plex.woff2','fonts/geist.woff2','.htaccess','zipp-NOTICE.txt','zipp-LICENSE.txt']){
   assert.ok(statSync(resolve(root,file)).size);
 }
-for(const name of ['automaton.js','playground.js','patterns.js','swap.js','freeze.js','maze.js','influence.js','traffic.js','clock.js','ink.js','jam.js','pile.js']){
+for(const name of ['automaton.js','playground.js','patterns.js','swap.js','freeze.js','maze.js','influence.js','traffic.js','clock.js','ink.js','jam.js','pile.js','snow.js','sync.js','vote.js']){
   assert.ok(read(resolve(root,name)).includes('ZIPP GPU Lab'));
 }
 console.log('Checked '+html.length+' HTML files and '+links+' local links.');
-for(const file of ['engine/tools/test.mjs','engine/tools/test-zipp.mjs','texture/tools/verify.mjs','texture/tools/verify-zipp.mjs','experiments/bloom/verify.mjs','experiments/afterimage/test.mjs','experiments/pulse/test-zipp.mjs','experiments/pulse/measure.mjs','experiments/swap/test.mjs','experiments/freeze/verify.mjs','experiments/maze/test.mjs','experiments/reach/test.mjs','experiments/relay/test.mjs','experiments/influence/test.mjs','experiments/traffic/test.mjs','experiments/clock/test.mjs','experiments/ink/test.mjs','experiments/jam/test.mjs','experiments/pile/test.mjs']){
+for(const file of ['engine/tools/test.mjs','engine/tools/test-zipp.mjs','texture/tools/verify.mjs','texture/tools/verify-zipp.mjs','experiments/bloom/verify.mjs','experiments/afterimage/test.mjs','experiments/pulse/test-zipp.mjs','experiments/pulse/measure.mjs','experiments/swap/test.mjs','experiments/freeze/verify.mjs','experiments/maze/test.mjs','experiments/reach/test.mjs','experiments/relay/test.mjs','experiments/influence/test.mjs','experiments/traffic/test.mjs','experiments/clock/test.mjs','experiments/ink/test.mjs','experiments/jam/test.mjs','experiments/pile/test.mjs','experiments/snow/test.mjs','experiments/sync/test.mjs','experiments/vote/test.mjs']){
   const result=spawnSync(process.execPath,file.endsWith('/measure.mjs')?[file,'--check']:[file],{stdio:'inherit'});
   assert.equal(result.status,0,file+' failed');
 }

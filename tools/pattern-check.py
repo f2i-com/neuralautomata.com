@@ -21,6 +21,7 @@ def test(browser, fallback=False):
         expect(p.locator('#processor')).to_contain_text('JavaScript' if fallback else 'WebAssembly')
         assert p.is_visible('[data-notes="'+mode+'"]')
     def select(mode):
+        p.click('.lab-nav summary')
         p.click('[data-demo="'+mode+'"]')
         ready(mode)
     def step(n=1):

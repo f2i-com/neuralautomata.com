@@ -1,4 +1,4 @@
-"""Chrome checks for live graphs and the twelve locally hosted SoftN containers."""
+"""Chrome checks for live graphs and the fifteen locally hosted SoftN containers."""
 from pathlib import Path
 from sys import argv
 from time import monotonic
@@ -8,10 +8,15 @@ from playwright.sync_api import sync_playwright, expect
 
 root=Path(__file__).resolve().parent.parent
 base=(argv[1] if len(argv)>1 else 'http://127.0.0.1:4190').rstrip('/')+'/'
-new=['ink','jam','pile']
-trials=new+([] if '--new' in argv else ['influence','traffic','clock'])
+new=['snow','sync','vote']
+previous=['ink','jam','pile']
+trials=new+([] if '--new' in argv else previous+['influence','traffic','clock'])
 apps=trials+([] if '--new' in argv else ['reach','relay','swap','freeze','maze','pulse'])
 errors=[]
+# Expected example outcomes after the manual controls below.
+examples={'ink':('left','Neutral bias'),'jam':('value0','35 / 35'),'pile':('counter','Round 32'),
+          'swap':('value2','4 / 4'),'freeze':('counter','Step 60'),'maze':('value1','Step 115'),
+          'traffic':('note2','2 failed'),'clock':('note1','629 correct'),'influence':('right','2 of 2 correct')}
 
 def create(width):
     page=browser.new_page(viewport={'width':width,'height':940},has_touch=True,reduced_motion='reduce')
@@ -33,6 +38,38 @@ def site(width,cpu=False):
         p.goto(base+'experiments/'+key+'/')
         p.wait_for_selector('#trial[data-ready=yes]')
         expect(p.locator('#processor')).to_contain_text('JavaScript' if cpu else 'WebAssembly')
+        if key=='snow':
+            expect(p.locator('#value2')).to_have_text('1661')
+            p.tap('#example')
+            expect(p.locator('#value2')).to_have_text('0')
+            p.select_option('#growth','solid')
+            expect(p.locator('#value1')).to_have_text('4921')
+            p.check('#extra')
+            expect(p.locator('#value1')).to_have_text('5002')
+            p.tap('#t1')
+            expect(p.locator('#value0')).to_have_text('7')
+        if key=='sync':
+            expect(p.locator('#value0')).to_have_text('122 / 144')
+            p.tap('#example')
+            expect(p.locator('#value2')).to_have_text('Step 48')
+            p.tap('#example')
+            expect(p.locator('#value0')).to_have_text('72 / 144')
+            p.select_option('#links','off')
+            expect(p.locator('#value0')).to_have_text('41 / 144')
+            p.select_option('#seed','4')
+            p.select_option('#links','gate')
+            p.tap('#t160')
+            expect(p.locator('#value2')).to_have_text('Step 88')
+        if key=='vote':
+            expect(p.locator('#value2')).to_have_text('153')
+            p.tap('#t35')
+            expect(p.locator('#value2')).to_have_text('0')
+            p.tap('#example')
+            expect(p.locator('#value2')).to_have_text('324')
+            p.tap('#example')
+            expect(p.locator('#note2')).to_contain_text('44')
+            p.select_option('#shape','scatter')
+            expect(p.locator('#value1')).to_have_text('50')
         if key=='ink':
             expect(p.locator('#value2')).to_have_text('44')
             expect(p.locator('#note0')).to_have_text('1330 boundaries')
@@ -133,14 +170,15 @@ def site(width,cpu=False):
             with p.expect_download() as dl:
                 p.locator('.experiment-text a[download][href$=".csv"]').click()
             assert Path(dl.value.path()).read_bytes()==(root/f'site/data/{key}.csv').read_bytes()
-        if key=='ink':
+        if key in ['ink','snow']:
             with p.expect_download() as dl:
                 p.locator('.experiment-text a[download][href$=".zip"]').click()
             kit=Path(dl.value.path()).read_bytes()
-            assert kit==(root/'site/downloads/emergence.zip').read_bytes()
+            name='neighbours' if key=='snow' else 'emergence'
+            assert kit==(root/f'site/downloads/{name}.zip').read_bytes()
             with ZipFile(BytesIO(kit)) as z:
                 assert z.testzip() is None
-                for app in new:
+                for app in (new if key=='snow' else previous):
                     assert z.read(app+'.softn')==(root/'site/downloads'/(app+'.softn')).read_bytes()
         if key=='swap':
             expect(p.locator('#value2')).to_have_text('4 / 4')
@@ -174,16 +212,24 @@ def site(width,cpu=False):
             p.click('#play')
             expect(p.locator('#value1')).to_have_text('Step 78')
             p.click('#play')
+        if key in examples:
+            outcome=examples[key]
+            p.tap('#example')
+            expect(p.locator('#'+outcome[0])).to_contain_text(outcome[1])
         layout(p)
         for w in [320,390,768,821,1150,1440,width]:
             p.set_viewport_size({'width':w,'height':940})
             layout(p)
         p.click('#reset')
-        expect(p.locator('#counter')).to_have_text('Move 0' if key=='clock' else 'Round 0' if key=='pile' else 'Step 0')
+        expect(p.locator('#counter')).to_have_text('Tick 0' if key=='clock' else 'Round 0' if key=='pile' else 'Step 0')
         p.click('#step')
-        expect(p.locator('#counter')).to_have_text('Move 1' if key=='clock' else 'Round 1' if key=='pile' else 'Step 1')
+        expect(p.locator('#counter')).to_have_text('Tick 1' if key=='clock' else 'Round 1' if key=='pile' else 'Step 1')
         print(key,width,'CPU' if cpu else 'WASM','passed',flush=True)
     p.close()
+
+portable_examples={'ink':('left','Fixed 50%'),'jam':('value0','35 / 65'),'pile':('counter','Round 389'),
+                   'swap':('value2','4 / 4'),'freeze':('counter','Step 30'),'maze':('value1','Step 78'),
+                   'traffic':('note2','2 failed'),'clock':('note1','163 correct'),'influence':('value2','0.00%')}
 
 def portable(width):
     p=create(width)
@@ -214,6 +260,24 @@ def portable(width):
         p.wait_for_selector('#guest[data-running="'+key+'"]')
         p.wait_for_timeout(220)
         layout(p)
+        if key=='snow':
+            check('value2','1661')
+            press('example')
+            check('value1','2545')
+            press('t1')
+            check('counter','Step 1')
+        if key=='sync':
+            check('value0','122 / 144')
+            press('example')
+            check('value2','Step 48')
+            press('example')
+            check('value0','72 / 144')
+        if key=='vote':
+            check('value2','153')
+            press('example')
+            check('value2','324')
+            press('example')
+            check('note2','44')
         if key=='ink':
             check('value2','44')
             press('holes')
@@ -292,6 +356,9 @@ def portable(width):
             press('reset')
             press('step')
             check('counter','Step 1')
+        if key in portable_examples:
+            press('example')
+            check(*portable_examples[key])
         layout(p)
         with p.expect_download() as dl:
             p.locator('[data-app="'+key+'"] a[download]').first.click()

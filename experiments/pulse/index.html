@@ -20,6 +20,12 @@
         <button id="blank" aria-pressed="false">Blank</button>
       </div>
     </header>
+    <div class="quick">
+      <p>Can a wave cross the wall? Compare both gaps at step 36.</p>
+      <div class="group" role="group" aria-label="Test a single pulse up to step 36">
+        <button id="one">Try 1 cell</button><button id="two">Try 2 cells</button>
+      </div>
+    </div>
     <section class="instrument" aria-label="Interactive simulation">
       <canvas id="field" width="128" height="80" tabindex="0" aria-label="Interactive pulse field. Use W, A, S and D to move and Enter to draw with the selected tool." aria-describedby="hint"></canvas>
       <div class="toolbar">
@@ -55,17 +61,17 @@
         <span id="readout" aria-live="polite">Every 34 steps</span>
       </div>
     </section>
-    <p id="hint" aria-live="polite">Tap or drag to send a pulse. Draw a wall across a spiral, then erase a gap.</p>
+    <p id="hint" aria-live="polite">Tap to make a wave. Choose Wall and draw across a spiral to see how its path changes.</p>
     <div class="key" aria-label="Colour key">
       <span><i class="front"></i>Firing</span><span><i class="tail"></i>Recovering</span>
       <span><i class="rest"></i>Resting</span><span><i class="stone"></i>Wall</span>
     </div>
     <section class="notes">
       <h2>How a wave travels</h2>
-      <p>This cellular automaton uses a hand-written rule. A resting cell fires when at least two of its eight neighbours are firing. It fires for two steps, then recovers for fourteen. Waves can curl around a broken edge, but two colliding fronts leave each other nowhere to go.</p>
+      <p>Each square follows the same rule. It lights up when at least two of its eight neighbours are lit. It stays lit for two steps, then rests for fourteen steps before it can respond again. A wave can curl into a spiral at a broken edge.</p>
       <p>Amber sources send a pulse every 34 steps. Cover one with a wall to silence it. Erase the wall to let it fire again.</p>
       <h2>Try a narrow opening</h2>
-      <p>Choose Gates, switch the sources off and change the opening to one cell. Can the initial pulse cross the barrier? Try two cells. The readout tracks activity in the first column past the wall, at x = 41.</p>
+      <p>The two Try buttons send one wave and pause at step 36. With one cell open, only one neighbour can light the next square. With two cells open, the wave has enough neighbours to keep moving. Choose Reset and Play to watch the test unfold. The counter detects any pulse just past the first wall, including one you draw yourself.</p>
       <p>With a keyboard, tab to the field. Use W, A, S and D to move the cursor and Enter to draw.</p>
     </section>
   </main>

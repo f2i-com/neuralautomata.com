@@ -4,6 +4,8 @@ Open `pulse-garden.softn` in a SoftN v2 host, or open `index.html` directly in a
 
 ## Try the experiment
 
+Choose **Try 1 cell** or **Try 2 cells** to run a single pulse to step 36. These shortcuts pause the simulation, turn the sources off and replace any manual changes to the grid. For the full comparison, follow these steps.
+
 1. Choose **Gates** and turn **Sources off**.
 2. Set **First opening** to **1 cell**. The setting restarts the trial. Choose **Play** if the simulation is paused.
 3. Watch the wave hit the first wall. It enters the slit, but the next cell sees just one firing neighbour. It needs two.

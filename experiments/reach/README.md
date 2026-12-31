@@ -5,7 +5,7 @@ How many input positions have a possible path to an output at the right end of a
 ## Try it
 
 1. Choose **Local only**. At the default output position 64, set the left-neighbour count to two. By step 10, only inputs 44 through 64 can contribute.
-2. Set the step slider to 2. Switch to **Prefix every 3 steps**. Both configurations still reach the same five positions.
+2. Set the step slider to 2. Switch to **Read all every 3 steps**. Both configurations still reach the same five positions.
 3. Choose **Step**. At step 3 the local path reaches seven positions. A prefix update brings in 57 more, so all 64 have a path.
 4. Tap column 32. Input 33 stays unreachable even with prefix updates. Use the arrow keys, Home or End when the grid has focus to select another output. **Play** animates the rows and stops at step 10. **Reset** restores the original settings at step zero.
 

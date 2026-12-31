@@ -29,6 +29,7 @@ html,body{margin:0;background:#fcfcfd}
 .switch span:before{content:'';display:block;width:14px;height:14px;background:white;border-radius:100%}
 .switch[aria-pressed=true] span{background:#174ef6}
 .switch[aria-pressed=true] span:before{margin-left:15px}
+.outcome{padding:10px 12px;border-radius:10px;background:#eef4ff}
 .outcome>div{font-size:14px;justify-content:space-between;font-weight:530}
 #arrival{font-weight:615;color:#174ef6;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
 #hint{margin-top:5px;font-size:13px;line-height:1.45;min-height:4.35em}
@@ -38,11 +39,11 @@ html,body{margin:0;background:#fcfcfd}
 #play:hover{background:#103cc4}
 @media(max-width:759px){
   .relay{grid-template-columns:minmax(0,1fr);max-width:650px}
-  #field{max-width:385px}
+  #field{max-width:365px}
   .scopebar,.key{height:37px;padding:0 13px;font-size:11px;gap:10px}
   .key span{gap:4px}
   .key i{width:7px;height:7px}
-  .controls{padding:16px;gap:10px}
+  .controls{padding:14px;gap:9px}
   .eyebrow{display:none}
   .relay h1{font-size:27px;margin:0 0 6px}
   .switch{height:42px}
@@ -51,5 +52,6 @@ html,body{margin:0;background:#fcfcfd}
 }
 @media(max-width:360px){
   .key{padding:0 8px;font-size:10px;gap:7px}
-  .controls{padding:13px}
+  .controls{padding:12px}
+  .scopebar{font-size:10px;padding:0 9px;gap:4px}
 }

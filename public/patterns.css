@@ -1,12 +1,8 @@
 .patterns{padding:clamp(32px,3.8vw,60px) 0 88px}
-.pattern-head,.switcher,.switcher a,.meters,.transport,.lab-credit,.lab-credit a,.selector,.switch,.softn,.sources strong{display:flex;align-items:center}
+.pattern-head,.meters,.transport,.lab-credit,.lab-credit a,.selector,.switch,.softn,.sources strong{display:flex;align-items:center}
 .pattern-head,.meters,.lab-credit,.selector{justify-content:space-between}
 .pattern-head{gap:22px;margin-bottom:32px}
 .pattern-head h1{font-size:clamp(44px,4.4vw,66px)}
-.switcher{gap:10px}
-.switcher a{border-radius:10px;border:1px solid var(--line);padding:7px 17px 7px 7px;gap:10px;background:white;font-size:15px;font-weight:540;letter-spacing:-.016em}
-.switcher a:hover,.switcher a[aria-current]{border-color:var(--blue);background:#f1f5ff;color:var(--blue)}
-.switcher img{width:34px;height:34px;border-radius:6px;background:#050c24;image-rendering:pixelated;object-fit:cover}
 .bench{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,31vw,435px);border-radius:18px;background:white;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
 #pattern-error{padding:20px;color:#a22c25}
 .scope{display:flex;flex-direction:column;background:#050c24;color:white;min-width:0}
@@ -25,9 +21,12 @@
 .afterimage .surface{gap:2%;padding-inline:2%;background:linear-gradient(90deg,transparent calc(50% - .5px),#ffffff20 50%,transparent calc(50% + .5px))}
 .afterimage canvas{width:49%;position:relative}
 .loading canvas{opacity:0}
+#pattern-key{padding:10px 20px 16px;text-align:center;color:#bfceec;font-size:14px;line-height:1.45;text-wrap:balance}
 .transport{border-top:1px solid #fff2;height:70px;gap:8px}
-.transport button,.transport select{background:#151f3b;color:white;border:1px solid #ffffff2b;display:grid;place-items:center;height:38px;border-radius:8px}
-.transport button{width:38px}
+.transport button,.transport select{background:#151f3b;color:white;border:1px solid #ffffff2b;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:8px}
+.transport button{padding-inline:13px;font:530 14px/1 Geist,Arial,sans-serif}
+.transport button svg{width:16px;height:16px}
+.transport #run{min-width:94px}
 .transport button:hover,.transport select:hover{background:#263a62}
 .transport select{padding-inline:10px;cursor:pointer}
 #run{background:white;color:#091330}
@@ -37,7 +36,10 @@
 .instruments{align-self:center;padding:clamp(24px,2.35vw,38px)}
 .instruments .mono{display:block;color:var(--blue);font-size:11px}
 .instruments h2{margin:8px 0 14px;font-size:clamp(30px,2.5vw,38px)}
-.instruments p{font-size:15px;line-height:1.55;margin-bottom:22px}
+.instruments p{font-size:15px;line-height:1.55;margin-bottom:16px}
+.guided{display:flex;gap:8px}
+.guided button{flex:1;min-height:43px;background:var(--blue);color:white;font-size:14px;font-weight:530;padding:7px 10px;border-radius:8px}
+.guided button:hover{background:#113dca}
 .selector,.switch{gap:10px;font-size:14px;letter-spacing:-.016em;font-weight:540;margin:18px 0 6px}
 .selector output{font:500 12px var(--mono);color:var(--blue)}
 .instruments input{margin:0;accent-color:var(--blue);cursor:pointer}
@@ -53,7 +55,7 @@
 .choices button,.softn{border:1px solid #ccd3e0;border-radius:8px;min-height:42px}
 .choices button:hover,.softn:hover{border-color:var(--blue);color:var(--blue)}
 .softn{justify-content:center;gap:9px;color:var(--blue);font-size:14px;font-weight:540;margin-top:18px}
-#message{font-size:13px;margin:18px 0 0;min-height:3.1em}
+#message{grid-column:1/-1;margin:0;padding:16px clamp(18px,2vw,30px);border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:#353f51}
 .lab-credit{font-size:13px;color:var(--muted);margin-top:15px;gap:15px}
 .lab-credit a{gap:6px;font-weight:530;color:var(--ink)}
 .lab-credit a:hover{color:var(--blue)}
@@ -74,6 +76,9 @@
   .bench{grid-template-columns:minmax(0,1fr) 318px}
   .instruments{padding:22px}
   .meters,.transport{font-size:12px}
+  .transport button{padding-inline:10px}
+  .transport button svg{display:none}
+  .transport #run{min-width:67px}
   .observations{gap:6%}
   .choices{font-size:13px}
 }
@@ -89,22 +94,20 @@
   .observations{gap:40px;padding-top:36px;margin-top:36px}
   .pattern-head{margin-bottom:20px}
   .instruments p{margin-bottom:14px}
-  #message{min-height:0}
+  #message{grid-row:2;font-size:14px;border-bottom:1px solid var(--line)}
   .lab-credit>span{display:none}
-  .switcher{width:100%;gap:6px}
-  .switcher a{flex:1;justify-content:center;font-size:14px;padding:9px 3px;gap:6px}
-  .switcher img{width:26px;height:26px}
   .choices{font-size:14px}
 }
 @media(max-width:540px){
   .patterns{width:91%;padding-top:26px}
   .pattern-head h1{font-size:40px}
-  .switcher a{flex-direction:column;font-size:13px}
-  .switcher img{width:32px;height:32px}
   .instruments{padding:22px 19px}
   .meters,.transport{padding-inline:12px;font-size:11px}
   .meters span::before{margin-right:5px}
   .transport{gap:5px}
+  .transport button{font-size:13px;padding-inline:9px}
+  .transport #run{min-width:58px}
+  #pattern-key{font-size:12px;padding:8px 14px 13px}
   #ticks{margin-right:3px}
   .transport select{padding-inline:4px}
   .experiment-text p{font-size:16px}
@@ -112,14 +115,12 @@
   .sources a{padding-block:18px}
 }
 @media(max-width:360px){
-  .switcher a,.choices{font-size:12px}
   .meters,.transport{font-size:10px;padding-inline:8px}
-  .transport button{width:33px;height:33px}
+  .transport button{padding-inline:7px;font-size:12px}
+  .transport #run{min-width:53px}
+  .transport select{padding-inline:2px}
+  .guided button,.choices button{font-size:13px}
 }
 .pattern-head{flex-direction:row;align-items:center;margin-bottom:20px}
-.switcher{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:23px}
-.switcher a{flex-direction:row;gap:8px;padding:7px 3px;font-size:14px;justify-content:center;white-space:nowrap}
-.switcher img{width:45px;height:28px;object-fit:contain}
-@media(max-width:1160px){.switcher{grid-template-columns:repeat(3,1fr);gap:6px}.switcher a{flex-direction:row;gap:7px}.switcher img{width:32px;height:24px}}
-@media(max-width:570px){.switcher a{flex-direction:row;font-size:12px;padding:9px 3px}.switcher img{display:none}.pattern-head h1{font-size:34px}.pattern-head .more{font-size:13px}.pattern-head{gap:10px}}
-@media(max-width:380px){.switcher a{font-size:clamp(10px,3vw,11px);padding-inline:0}.pattern-head h1{font-size:29px}}
+@media(max-width:570px){.pattern-head h1{font-size:34px}.pattern-head .more{font-size:13px}.pattern-head{gap:10px}}
+@media(max-width:380px){.pattern-head h1{font-size:29px}}

@@ -16,6 +16,7 @@ let mode = 'pulse'
 let paced = true
 let gap = 9
 let crossed = false
+let edited = false
 let keyCursor = false
 let cx = 64, cy = 40
 let drag = null
@@ -51,9 +52,10 @@ function render() {
   }
   context.putImageData(frame, 0, 0)
   el('counter').textContent = 'Step ' + tick
+  explain()
 }
 
-function advance() {
+function advance(draw = true) {
   if (paced) stimulate(field.cells, field.walls, field.sources, tick)
   step(field.cells, field.walls, next, scratch)
   const previous = field.cells
@@ -64,13 +66,32 @@ function advance() {
     for (let y = 0; y < HEIGHT; y++) {
       const s = field.cells[y*WIDTH+41]
       if (s === 1 || s === 2) {
-        el('readout').textContent = 'First activity at x = 41 on step ' + tick
+        el('readout').textContent = 'First signal past wall on step ' + tick
         crossed = true
         break
       }
     }
   }
-  render()
+  if (preset === 'gates' && !crossed && !edited && gap < 2 && tick === 28) {
+    el('readout').textContent = 'Blocked at the first wall'
+  }
+  if (draw) render()
+}
+
+function explain() {
+  let hint
+  if (preset === 'gates') {
+    if (edited) hint = 'You changed the field. The counter includes any pulse you draw past the first wall. Reset to try the original wave.'
+    else if (crossed) hint = 'The wave made it through. At least two neighbours could light the next square. Try 1 cell to see the wave stop.'
+    else if (tick >= 28 && gap === 1) hint = 'The wave stopped in the opening. One lit neighbour is too few to light the next square. Try 2 cells to let the wave through.'
+    else if (gap === 0) hint = 'The first wall is closed. Choose an opening to test the smallest gap a wave can cross.'
+    else hint = 'Watch the first wall. Changing its opening starts a fresh wave. '+(running?'':'Choose Play to start.')
+  } else if (preset === 'blank') {
+    hint = 'Tap two spots to start waves. '+(running?'Watch the waves meet.':'Choose Play to see the waves meet.')
+  } else {
+    hint = 'Tap to make a wave. Choose Wall and drag across a spiral. '+(running?'Use Erase to reopen the path.':'Choose Play to watch it move.')
+  }
+  if (el('hint').textContent !== hint) el('hint').textContent = hint
 }
 
 function select(ids, active) {
@@ -82,6 +103,7 @@ function loadPattern(name) {
   tick = 0
   field = seed(name)
   crossed = false
+  edited = false
   el('options').hidden = name === 'blank'
   el('gate-options').hidden = name !== 'gates'
   if (name === 'gates') {
@@ -90,22 +112,18 @@ function loadPattern(name) {
       const closed = y < top || y >= top+gap
       for (let x = 38; x <= 40; x++) field.walls[y*WIDTH+x] = closed ? 1 : 0
     }
-    el('readout').textContent = 'No activity at x = 41 yet'
+    el('readout').textContent = 'No signal past the first wall yet'
   } else {
     el('readout').textContent = paced ? 'Every 34 steps' : 'No repeating pulses'
   }
   select(['spirals', 'gates', 'blank'], name)
-  el('hint').textContent = name === 'gates'
-    ? 'Compare one cell with two. Changing the opening restarts the experiment with a single pulse.'
-    : name === 'blank'
-      ? 'Send two pulses a few cells apart. Watch what happens where their fronts meet.'
-      : 'Tap or drag to send a pulse. Draw a wall across a spiral, then erase a gap.'
   render()
 }
 
 function setPlaying(value) {
   running = value
   el('play').textContent = value ? 'Pause' : 'Play'
+  explain()
 }
 
 for (const name of ['spirals', 'gates', 'blank']) el(name).addEventListener('click', () => loadPattern(name))
@@ -119,18 +137,34 @@ el('gap').addEventListener('change', () => {
   gap = Number(el('gap').value)
   loadPattern('gates')
 })
-el('pace').addEventListener('click', () => {
-  paced = !paced
+function setPacing(value) {
+  paced = value
   el('pace').setAttribute('aria-pressed', paced ? 'true' : 'false')
   el('pacing').textContent = paced ? 'Sources on' : 'Sources off'
   if (preset === 'spirals') el('readout').textContent = paced ? 'Every 34 steps' : 'No repeating pulses'
+}
+el('pace').addEventListener('click', () => {
+  setPacing(!paced)
   render()
 })
+function tryOpening(n) {
+  setPlaying(false)
+  setPacing(false)
+  gap = n
+  el('gap').value = String(n)
+  loadPattern('gates')
+  for (let t = 0; t < 36; t++) advance(false)
+  render()
+}
+el('one').addEventListener('click', () => tryOpening(1))
+el('two').addEventListener('click', () => tryOpening(2))
 el('reset').addEventListener('click', () => loadPattern(preset))
 el('play').addEventListener('click', () => setPlaying(!running))
 el('step').addEventListener('click', () => { setPlaying(false); advance() })
 
 function stamp(x, y) {
+  if (!edited && preset === 'gates' && !crossed) el('readout').textContent = 'No signal past the first wall yet'
+  edited = true
   paint(field.cells, field.walls, x, y, mode, mode === 'wall' ? 1 : 2)
 }
 

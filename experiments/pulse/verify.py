@@ -171,12 +171,17 @@ def check(browser, url, name, mobile=False):
         wait("count(231) === 3*(79 + 62)")
         button('play')
         wait("stepNumber() >= 30")
-        assert page.evaluate("el('readout').textContent") == 'No activity at x = 41 yet'
+        assert page.evaluate("el('readout').textContent") == 'Blocked at the first wall'
         selector.select_option('2')
         wait("count(231) === 3*(78 + 62)")
         wait("el('readout').textContent.endsWith('step 28')")
         print(label, 'confirmed one-cell block and two-cell crossing at step 28')
         screenshot('through')
+        button('one')
+        wait("stepNumber() === 36 && el('hint').textContent.includes('stopped')")
+        button('two')
+        wait("stepNumber() === 36 && el('readout').textContent.endsWith('step 28')")
+        screenshot('shortcut')
         button('spirals')
         wait("el('spirals').getAttribute('aria-pressed') === 'true' && count(148) > 30")
         assert not errors, errors

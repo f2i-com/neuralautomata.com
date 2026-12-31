@@ -17,35 +17,40 @@ export function playground(icon,studies,zipp){
   const options=(list)=>list.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
   const legend='<span class="legend">Negative <i></i> Positive</span>';
   const memory=panel(0,`
-    <p>Choose a key and flip any of the eight bits. Write the byte, then erase its cell to see what the model recalls.</p>
+    <p><strong>Where does a memory live?</strong> Try <strong>Erase writer</strong> to clear the cell that saved the number. Then press <strong>Write byte</strong> to put it back.</p>
     ${label('Record','key','<select id="key"></select>')}
-    <fieldset><legend>Byte to write</legend><div id="bits">${Array.from({length:8},(_,i)=>`<button type="button" aria-label="Bit ${i+1}" aria-pressed="false">0</button>`).join('')}</div></fieldset>
+    <fieldset><legend>Tap a digit to change the number</legend><div id="bits">${Array.from({length:8},(_,i)=>`<button type="button" aria-label="Bit ${i+1}" aria-pressed="false">0</button>`).join('')}</div></fieldset>
     <div class="actions"><button class="button primary" id="write">Write byte</button><button class="button" id="erase">Erase writer</button></div>
     <label class="check"><input type="checkbox" id="relay" checked> Relay between cells</label>
     <span class="hint" id="mstatus" role="status"></span>`,`
-    <div class="pair"><h3>Cell state</h3>${legend}</div>
-    <div class="matrices">${Array.from({length:8},(_,i)=>`<div class="matrix"><div><span>Cell ${i}</span><small></small></div><canvas width="320" height="160" aria-label="Cell ${i} memory matrix"></canvas></div>`).join('')}</div>
     <div class="recall" aria-live="polite" aria-atomic="true"><div><span>Last written</span><strong id="target"></strong></div>
       <div><span>Recalled</span><strong id="answer"></strong></div><span id="match"></span>
     </div>
+    <p class="outcome" id="memory-result"></p>
+    <div class="pair"><h3>Inside the eight cells</h3>${legend}</div>
+    <div class="matrices">${Array.from({length:8},(_,i)=>`<div class="matrix"><div><span>Cell ${i}</span><small></small></div><canvas width="320" height="160" aria-label="Cell ${i} memory matrix"></canvas></div>`).join('')}</div>
     <p id="path" class="hint"></p>`,
-    'Each grid shows the 128 numbers stored in one cell. The query starts opposite the writer. It receives the key and collects values as it travels. The model’s 385 shared parameters stay fixed.');
+    'The eight digits form one byte, a number from 0 to 255. The key tells the model which record to find. Each grid shows 128 numbers stored in a cell. With the relay on, the request visits all eight cells. Switch it off to see what the starting cell can recall alone.');
   const language=panel(1,`
-    <p>Generate starts a fresh 112-byte sample from your prompt. One byte continues the text on screen.</p>
+    <p><strong>Can you predict the next letter?</strong> Look at the choices, then try <strong>One byte</strong>. Press <strong>Generate</strong> for a longer passage from the same prompt.</p>
     ${label('Prompt','prompt','<input id="prompt" type="text" maxlength="64" value="The " autocomplete="off" spellcheck="false">')}
     ${label('Temperature <output id="temp-value" for="temp">0.3</output>','temp','<input id="temp" type="range" value="0.3" step="0.1" min="0.1" max="1.5">')}
-    ${label('Sampling seed','seed','<input id="seed" type="number" min="1" max="999999" value="1">')}
+    <div class="ends"><span>Predictable</span><span>Surprising</span></div>
+    ${label('Random seed · reuse to repeat a run','seed','<input id="seed" type="number" min="1" max="999999" value="1">')}
     <div class="actions"><button class="button primary" id="generate">Generate</button><button class="button" id="byte-step">One byte</button></div>
+    <button class="button" id="contrast" type="button">Try a wilder run</button>
     <span class="hint" role="status" id="lstatus"></span>`,`
     <div class="pair"><h3>Generated text</h3><span class="hint" id="bytes"></span></div>
     <div id="completion" role="region" tabindex="0" aria-label="Generated text"><span></span><strong></strong></div>
+    <div id="previous-run" hidden><span class="hint" id="previous-title"></span><p id="previous-sample"></p></div>
+    <p class="outcome" id="language-result"></p>
     <div class="language-detail">
-      <div><h4>Next byte</h4><div id="probabilities"></div></div>
-      <div><h4>Latest byte · 8 updates</h4><canvas id="stages" width="640" height="160" aria-label="32 state channels for each of 8 updates on the latest byte"></canvas>${legend}</div>
+      <div><h4>Likely next choices</h4><div id="probabilities"></div></div>
+      <div><h4>Eight updates for the last byte</h4><canvas id="stages" width="640" height="160" aria-label="32 state channels for each of 8 updates on the latest byte"></canvas>${legend}</div>
     </div>`,
-    'The model sees at most 17 bytes. Its training sentences use a small set of colours, characters, actions and objects. Higher temperatures give unlikely bytes a better chance. Try 1.0 and look for broken words.');
+    'One byte is enough for a basic English letter or space. Some characters need more. The model learned a small set of sentence patterns and sees up to 17 bytes at a time. Each row of the coloured grid shows its internal numbers after another update. Higher temperatures give unusual choices a better chance.');
   const texture=panel(2,`
-    <p>Pick a point on the original to replace a 16 × 16 patch of starting noise. The model redraws the entire tile.</p>
+    <p><strong>How far does one edit spread?</strong> Tap the original picture to change a small square. Look for dark blue on the difference map. Turn on <strong>Replace all noise</strong> to compare a full redraw.</p>
     ${label('Style','style','<select id="style">'+options(['Coral','Pearls','Silk'])+'</select>')}
     ${label('Noise seed','noise','<input id="noise" type="number" min="1" max="999999" value="49196">')}
     ${label('Margin around patch','margin','<select id="margin"><option value="0">0 cells</option><option value="4">4 cells</option><option value="8" selected>8 cells</option></select>')}
@@ -53,9 +58,10 @@ export function playground(icon,studies,zipp){
     <button id="corner" class="button">Try the Silk corner case ${icon('right',16)}</button>`,`
     <div class="pair"><h3>Texture comparison</h3><span class="hint" id="tstatus" role="status"></span></div>
     <div class="tiles">${['Original','Edited','Difference'].map((t,i)=>`<div><canvas width="480" height="480" id="tile${i}" aria-label="${i===0?'Select patch using the pointer or arrow keys':t}" ${i===0?'tabindex="0"':''}></canvas><h4>${t}</h4></div>`).join('')}</div>
-    <div class="recall stats"><div><span>Change inside margin</span><strong id="fraction">…</strong></div><div><span>Largest shift outside</span><strong id="peak">…</strong></div></div>
+    <p class="outcome" id="texture-result" role="status"></p>
+    <div class="recall stats"><div><span>Change inside dark outline</span><strong id="fraction">…</strong></div><div><span>Largest shift outside</span><strong id="peak">…</strong></div></div>
     <p class="hint" id="brush"></p>`,
-    'Each tile has 96 × 96 cells and wraps at the edges. The red outline marks the original patch. Darker blue on the difference map means a larger change. The percentage measures squared change within the patch and its margin.');
+    'The starting noise is a field of random numbers. A local edit replaces a 16 × 16 patch marked in red. The dark outline adds the selected margin. Opposite edges touch, so one patch can appear in all four corners. The percentage counts squared change inside the outline. The largest shift measures one outside cell on a scale from −1 to 1.');
   return `<div class="wrap lab">
     <div class="labintro"><div><h1>Playground</h1><p>Run a trained model in your browser. Your inputs stay on this device.</p></div>
       <a href="${zipp}" class="runtime">Powered by ZIPP ${icon('external',15)}<span class="mono" id="backend">Starting</span></a>

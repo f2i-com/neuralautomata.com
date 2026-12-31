@@ -20,7 +20,7 @@ def pack():
         'engine': 2,
         'id': 'com.neuralautomata.pulsegarden',
         'name': 'Pulse Garden',
-        'version': '1.0.0',
+        'version': '1.1.0',
         'description': 'Draw walls, send pulses and explore a hand-written excitable cellular automaton.',
         'main': 'index.html',
         'icon': 'assets/icon.svg',

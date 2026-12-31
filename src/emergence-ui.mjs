@@ -12,6 +12,7 @@ function metric(i,main,note){
 }
 function showInk(m,baseline,ref){
   const title=ref==='noise'?'Initial noise':ref==='fixed'?'Fixed 50%':'Neutral bias';
+  write('example',ref==='fixed'?'Grow spots from the same noise':'Compare stripes with a fixed threshold');
   write('left',title);
   write('right','Ring · '+signed(m.bias)+' pp');
   write('legend','Seed '+m.seed+'   /   Bright cells hold ink   /   Edges wrap');
@@ -19,7 +20,7 @@ function showInk(m,baseline,ref){
   metric(1,percent(m.coverage),m.edges+' boundaries');
   metric(2,m.islands,'Right grid · '+m.changed+' changed');
   write('finding',ref==='fixed'
-    ?'Both grids use the same bias. The left compares its centre with a constant 50%. On the right each cell measures its own surrounding ring.'
+    ?'Both grids have the same bias. The left uses a fixed threshold. The right uses the ring around each cell. Count the boundaries between ink and empty space.'
     :ref==='noise'?'The left holds the original noise. On the right each cell compares its immediate neighbourhood with the ring around it.'
       :m.bias===0?'The rules and starting cells match. Change the bias on the right to separate the two patterns.'
         :'The left keeps zero bias. The right '+(m.bias>0?'raises':'lowers')+' its inner reading by '+Math.abs(m.bias)+' percentage '+(Math.abs(m.bias)===1?'point':'points')+'. A boundary separates an ink cell from an empty neighbour.');
@@ -28,6 +29,7 @@ function showInk(m,baseline,ref){
 }
 
 function showJam(m){
+  write('example',m.cars>50?'Try a lighter road with 35 cars':'Put 65 cars on the same road');
   const gaps=value('view')==='gaps';
   write('left','Position →');
   write('right','Time ↓');
@@ -47,6 +49,7 @@ function showJam(m){
 }
 
 function showPile(m){
+  write('example',m.done?'Go back to round 32':'Settle both piles and compare');
   const view=value('view');
   const status=a=>a.settled===null?a.active+' active':'Done at '+a.settled;
   write('left','All · '+status(m.parallel));
@@ -149,6 +152,21 @@ export async function mount(id,create,unused,runtime){
     seek(busy?target:pile&&m.done?Infinity:m.tick);
   }
   for(const n of jumps)click('at'+n,()=>seek(n));
+  click('example',()=>{
+    if(ink){
+      const pair=value('reference')==='fixed';
+      $('reference').value=pair?'zero':'fixed';
+      $('bias').value=pair?'-15':'0';
+      seek(16);
+    }else if(pile){
+      $('view').value='height';
+      seek(m.done?32:Infinity);
+    }else{
+      $('cars').value=m.cars>50?'35':'65';
+      $('start').value='packed';$('view').value='motion';
+      seek(100);
+    }
+  });
   click('play',()=>action(playing?'pause':'play'));
   click('step',()=>action('step'));
   click('reset',()=>seek(0));

@@ -1,6 +1,8 @@
+import {studies} from './neighbour-notes.mjs';
 import {emergence} from './emergence-notes.mjs';
 import {research} from './followup-notes.mjs';
 export const notes={
+  ...studies,
   ...emergence,
   ...research,
   swap:{
