@@ -3,7 +3,8 @@ import sys,asyncio
 from pathlib import Path
 six_one=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v61/recall.bin').is_file()
 six_two=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v62/recall.bin').is_file()
-writer_titles=['Recall Chat']+(['Recall 6.2'] if six_two else [])+(['Recall 6.1'] if six_one else [])+['Recall 6']
+six_three=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v63/recall.bin').is_file()
+writer_titles=['Recall Chat']+(['Recall 6.3'] if six_three else [])+(['Recall 6.2'] if six_two else [])+(['Recall 6.1'] if six_one else [])+['Recall 6']
 from playwright.async_api import async_playwright
 base=(sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:4190").rstrip("/")+"/"
 async def trial(b,app,w):

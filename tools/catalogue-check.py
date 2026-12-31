@@ -15,7 +15,8 @@ studies = [
 selected = [title for _, _, title in studies]
 six_one = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v61/recall.bin').is_file()
 six_two = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v62/recall.bin').is_file()
-writer_titles = ['Recall Chat'] + (['Recall 6.2'] if six_two else []) + (['Recall 6.1'] if six_one else []) + ['Recall 6']
+six_three = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v63/recall.bin').is_file()
+writer_titles = ['Recall Chat'] + (['Recall 6.3'] if six_three else []) + (['Recall 6.2'] if six_two else []) + (['Recall 6.1'] if six_one else []) + ['Recall 6']
 labs = ['Recall Conversation'] + ['Recall · ' + name for name in ('Sleep', 'Contradiction', 'Forgetting', 'Association', 'Dreaming')]
 
 
@@ -117,7 +118,8 @@ def check(browser, width):
         find('cloud of PIXELS', ['Stamp echo'])
         find('Stamp-echo', ['Stamp echo'])
         find('change the wording', ['Recall 4'])
-        find('Recall-conversation', ['Recall Conversation'])
+        conversations = ['Recall 6.3'] if six_three and path == 'softn/' else []
+        find('Recall-conversation', conversations + ['Recall Conversation'])
         find('sleep repair transformer', ['Recall Conversation'])
         writers = (['Recall Chat'] if path == 'softn/' else []) + ['Recall Conversation']
         find('train language model', writers)
@@ -133,6 +135,9 @@ def check(browser, width):
             if six_two:
                 find('Recall 6.2', ['Recall 6.2'])
                 find('personal details', ['Recall 6.2'])
+            if six_three:
+                find('Recall 6.3', ['Recall 6.3'])
+                find('longer chat', ['Recall 6.3'])
         find('continual reasoning', ['Recall Conversation'])
         click(clear)
         category.select_option(label='Recall labs')
@@ -141,7 +146,7 @@ def check(browser, width):
         images = cards.locator('img').evaluate_all('images => images.map(img => new URL(img.src).pathname)')
         assert len(images) == len(labs)
         for image, lab in zip(images, first_labs):
-            suffix = {'Recall 6':'six','Recall 6.1':'six-one','Recall 6.2':'six-two'}.get(lab, lab.split()[-1].lower())
+            suffix = {'Recall 6':'six','Recall 6.1':'six-one','Recall 6.2':'six-two','Recall 6.3':'six-three'}.get(lab, lab.split()[-1].lower())
             assert image.endswith('/figures/recall-' + suffix + '.svg'), image
         find('reCall', first_labs)
         if path == 'softn/':

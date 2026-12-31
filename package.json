@@ -15,7 +15,11 @@
     "refine:recall-six-one":"python -B experiments/recall-six/v61/refine.py",
     "train:recall-six-two":"python -B experiments/recall-six/v62/adapt.py",
     "test:recall-six-two":"node experiments/recall-six/v62/test.mjs",
-    "eval:recall-six-two":"node experiments/recall-six/v62/benchmark.mjs"
+    "eval:recall-six-two":"node experiments/recall-six/v62/benchmark.mjs",
+    "train:recall-six-three":"python -B experiments/recall-six/v63/adapt.py",
+    "select:recall-six-three":"python -B experiments/recall-six/v63/choose.py",
+    "test:recall-six-three":"node experiments/recall-six/v63/test.mjs",
+    "eval:recall-six-three":"node experiments/recall-six/v63/benchmark.mjs"
   },
   "devDependencies":{"esbuild":"0.28.2"}
 }

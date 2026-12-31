@@ -8,11 +8,12 @@ import {neighbours} from './neighbours.mjs';
 import {experiments} from './emergence.mjs';
 import {followups} from './followups.mjs';
 import {entry} from './recall.mjs';
-import {hasSixOne,hasSixTwo} from './recall-writers.mjs';
+import {hasSixOne,hasSixTwo,hasSixThree} from './recall-writers.mjs';
 export const apps=[
   ...selectedApps,
   entry,
   ['recall-chat','Recall Chat','Chat with a 49.75M-parameter model trained from scratch. Change the plan, hide the history and see how its answer changes. Runs on ZIPP in SoftN. The download includes the model.'],
+  ...(hasSixThree?[['recall-six-three','Recall 6.3','Take a detour in a longer chat, then ask about an earlier detail in your own words. See which message supplied the answer. Runs on your device with ZIPP in SoftN.']]:[]),
   ...(hasSixTwo?[['recall-six-two','Recall 6.2','Introduce yourself, change the subject and ask a follow-up about someone else. Choose which facts Recall remembers between chats. Runs on your device with ZIPP in SoftN.']]:[]),
   ...(hasSixOne?[['recall-six-one','Recall 6.1','Say “hey”, chat about your day or teach Recall a fact. See how the updated writer turns saved facts into replies. Runs offline on ZIPP in SoftN.']]:[]),
   ['recall-six','Recall 6','Ask one writer the same question four ways. Compare the words it generates with the facts it finds using cellular memory, a graph or both. Includes the 50 MB writer for offline use.'],
@@ -35,6 +36,8 @@ const detail={
   relay:`<h3>What does the clock cost?</h3><p>A sensor launches a pulse into 102 wired cells across three layers. A cell can fire once per pulse. Updates read the preceding step, so a signal cannot travel an entire wire in a single tick. Alternating phases let only one colour of a checkerboard accept a signal at each step.</p><p>With both bridges available the first arrival takes 34 steps. Turn off the direct bridge and the alternative takes 56. Disabling the alternating clock saves two steps in both cases. Removing both bridges disconnects the motor. We also cut each of the 100 intermediate relays in turn. With both bridges available, 19 cuts broke the connection. With only the direct bridge, 29 cuts broke it. These are fixed routes. No learning or intelligence is implied.</p><p>For an example of trained local updates with asynchronous timing, see <a href="https://arxiv.org/abs/2609.36126">Reasoning with Neural Cellular Automata</a>.</p>`
 };
 function links(key,icon){
+  if(key==='recall-six-three')return `<a class="more" href="@/softn/index.html#${hasSixTwo?'recall-six-two':'recall-six'}">Try Recall ${hasSixTwo?'6.2':'6'} ${icon('right',15)}</a>
+    <a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/recall-six/v63">Training and results ${icon('external',15)}</a>`;
   if(key==='recall-six-two')return `<a class="more" href="@/softn/index.html#${hasSixOne?'recall-six-one':'recall-six'}">Try Recall ${hasSixOne?'6.1':'6'} ${icon('right',15)}</a>
     <a class="more" href="@/research/recall-chat/index.html">Read about the original writer ${icon('right',15)}</a>`;
   if(key==='recall-six-one')return `<a class="more" href="@/softn/index.html#recall-six">Try Recall 6 ${icon('right',15)}</a>

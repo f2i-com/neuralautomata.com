@@ -44,6 +44,7 @@ export function catalogue(icon,items,app=false){
       if(!categories.has(id))throw Error('Missing category for '+id);
       const aliases=id===conversation[0]?' data-keywords="sleep repair transformer custom fields guided chat relationship hypothesis concepts GRU write training text discovery patterns predictions recurrent persistent cellular memory prose correction train chit chat dialogue reasoning extraction multi-step continual learning"':
         id==='recall-chat'?' data-keywords="50M language model transformer dialogue fineweb corrections context offline local AI"':
+        id==='recall-six-three'?' data-keywords="different wording paraphrase conversation thread 6.3 evidence offline cellular memory local 49.75M"':
         id==='recall-six-two'?' data-keywords="personal details city hobby continuity topics follow up chat 6.2 evidence offline cellular memory local 49.75M"':
         id==='recall-six-one'?' data-keywords="casual greetings evidence corrections chat dialogue 6.1 local 49.75M"':
         id==='recall-six'?' data-keywords="recall six transformer evidence reasoning corrections local comparison"':'';

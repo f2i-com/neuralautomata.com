@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#a9d5c8"/></pattern>
+    <linearGradient id="teal" x2="1" y2="1"><stop stop-color="#10998a"/><stop offset="1" stop-color="#006b60"/></linearGradient>
+    <path id="say" d="M0 24Q0 0 24 0h118q24 0 24 24v24q0 24-24 24H42L19 90V72Q0 72 0 48Z"/>
+    <path id="line" d="M27 28h104M27 47h72" fill="none" stroke-linecap="round" stroke-width="8"/>
+  </defs>
+  <path fill="#effaf7" d="M0 0h520v300H0z"/><path fill="url(#dots)" d="M0 0h520v300H0z"/>
+  <path d="M163 74h169a37 37 0 0 1 0 74H175a37 37 0 0 0 0 74h78" fill="none" stroke="#168d79" stroke-width="5"/>
+  <g stroke="#168d79" stroke-width="4" fill="#fff"><circle cx="268" cy="74" r="8"/><circle cx="216" cy="148" r="8"/><circle cx="182" cy="222" r="8"/></g>
+  <g transform="translate(71 38)"><use href="#say" fill="#fff" stroke="#aedbd0" stroke-width="3"/><use href="#line" stroke="#006b60"/></g>
+  <g transform="translate(450 109) scale(-1 1)"><use href="#say" fill="url(#teal)"/><use href="#line" stroke="#fff"/></g>
+  <g transform="translate(216 185)"><use href="#say" fill="#fff" stroke="#aedbd0" stroke-width="3"/><g fill="#006b60"><circle cx="54" cy="36" r="7"/><circle cx="83" cy="36" r="7"/><circle cx="112" cy="36" r="7"/></g></g>
+</svg>

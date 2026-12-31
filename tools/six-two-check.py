@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 
 
-def check_six_two_conversation(player, session, output):
+def check_six_two_conversation(player, session, output, *, thread_check=None):
     x, p = player, player.page
     rows = []
 
@@ -49,8 +49,11 @@ def check_six_two_conversation(player, session, output):
     river=turn('along the river',evidence=False)
     assert walk['raw'] in river['input'][0]
     x.reset()
-    turn('I’ve been taking photos on my walks.','[data-example=topics]')
-    turn('Can we talk about music instead?', '#suggestions button')
+    if thread_check:
+        thread_check(x, turn, session, output)
+    else:
+        turn('I’ve been taking photos on my walks.','[data-example=topics]')
+        turn('Can we talk about music instead?', '#suggestions button')
     x.reset()
     profile='My name is Mia. I live in Perth. I like painting.'
     turn(profile,'[data-example=profile]')
@@ -99,17 +102,19 @@ def check_six_two_conversation(player, session, output):
     x.clear()
     x.open(reload=True)
     assert not x.ready['facts']
-    if session=='preview-1366':
+    count=len(rows)
+    if not thread_check and session=='preview-1366':
         # The homepage teaches this three-message example.
         turn('I live in Perth. Nora lives in Cairns.')
         turn('Where does Nora live?',value='Cairns')
         turn('What about me?',value='Perth')
         x.reset()
+    if session=='preview-1366':
         # Recompute every draft using the public writer and WASM. This includes
         # all steps in the profile, reset and correction path above.
         source="""
           import assert from 'node:assert/strict';
-          import {native} from './experiments/recall-six/v62/native.mjs';
+          import {native} from './experiments/recall-six/WRITER/native.mjs';
           import {readFileSync} from 'node:fs';
           const writer=await native();
           for(const [prompt,expected] of JSON.parse(readFileSync(0,'utf8'))){
@@ -125,12 +130,13 @@ def check_six_two_conversation(player, session, output):
             assert.deepEqual(actual,expected);
           }
         """
+        source=source.replace('WRITER','v63' if thread_check else 'v62')
         ids=[[[int(t) for t in field.split()] for field in r['input'][1:3]] for r in rows]
         subprocess.run(['node','--input-type=module','-e',source],input=json.dumps(ids),text=True,
                        cwd=Path(__file__).resolve().parents[1],check=True)
         print('Confirmed native parity for',len(ids),'chat and profile turns.',flush=True)
     print('Passed',session,'topic shift, profile, approval, correction and multiple people.',flush=True)
-    return rows[:15]
+    return rows[:count]
 
 
 if __name__=='__main__':

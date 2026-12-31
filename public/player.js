@@ -11,7 +11,7 @@ if(current){
   current.hidden=false;
   document.querySelector('[data-demo="'+current.dataset.app+'"]').setAttribute('aria-current','page');
   const loading=document.getElementById('loading');
-  const writer=['recall-chat','recall-six','recall-six-one','recall-six-two'].includes(current.dataset.app);
+  const writer=['recall-chat','recall-six','recall-six-one','recall-six-two','recall-six-three'].includes(current.dataset.app);
   if(writer){
     const title=current.querySelector('h2').textContent;
     loading.textContent='Opening '+title+' in SoftN. The download includes the 50 MB model…';

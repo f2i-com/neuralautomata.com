@@ -1,0 +1,979 @@
+{
+  "recipe": {
+    "base": "7ddd27a2b6a72ffa2f205cf02668ec0d9526b04140321496f30175ed5ecb4345",
+    "tokenizer": "82a4f75e0e840492f5e168b23b9c8a40d80febdcce8d40c0209f6fd06ace7089",
+    "device": "cuda:0",
+    "python": "3.11.6",
+    "torch": "2.11.0+cu128",
+    "batch": 112,
+    "epochs": 2,
+    "seed": 631409,
+    "rate": 2.6e-05,
+    "data": {
+      "train": {
+        "rows": 193980,
+        "counts": {
+          "tone": 7989,
+          "recap": 9569,
+          "family": 2348,
+          "follow": 9542,
+          "switch": 6890,
+          "interest": 11744,
+          "continue": 4683,
+          "hello": 791,
+          "revision": 7543,
+          "ellipsis": 7535,
+          "retained": 15051,
+          "paraphrase": 7355,
+          "reword": 7516,
+          "prior/person": 13232,
+          "prior/person_history": 8679,
+          "prior/link": 7055,
+          "prior/field": 1789,
+          "prior/updated": 1677,
+          "prior/change_subject": 1724,
+          "prior/reference": 3175,
+          "prior/personal": 8698,
+          "prior/personal_ack": 1463,
+          "prior/clarify": 1132,
+          "prior/missing": 1376,
+          "prior/scope": 366,
+          "prior/path": 4692,
+          "prior/boolean": 744,
+          "prior/update": 1279,
+          "prior/roles": 1099,
+          "prior/correction": 468,
+          "prior/history": 529,
+          "prior/uncertain": 552,
+          "prior/casual": 2924,
+          "prior/interests": 597,
+          "prior/action": 458,
+          "prior/acknowledge": 559,
+          "prior/introduction": 669,
+          "proof/path": 12877,
+          "proof/uncertain": 1526,
+          "proof/roles": 3056,
+          "proof/reference": 3748,
+          "proof/history": 1495,
+          "proof/boolean": 2154,
+          "proof/correction": 1211,
+          "proof/scope": 891,
+          "proof/update": 3530
+        },
+        "sha256": "21c23dee0718326c69be698c3b324bb362d2fa2d645420ed6fd251b62bda44d0",
+        "excluded": 2947,
+        "cropped": 1884,
+        "replyTokens": 2109254
+      },
+      "dev": {
+        "rows": 3904,
+        "counts": {
+          "interest": 218,
+          "follow": 206,
+          "recap": 189,
+          "switch": 144,
+          "continue": 97,
+          "tone": 189,
+          "family": 44,
+          "hello": 43,
+          "paraphrase": 154,
+          "revision": 148,
+          "retained": 293,
+          "reword": 155,
+          "ellipsis": 150,
+          "prior/person": 268,
+          "prior/person_history": 158,
+          "prior/link": 129,
+          "prior/change_subject": 29,
+          "prior/field": 35,
+          "prior/updated": 34,
+          "prior/reference": 66,
+          "prior/personal": 175,
+          "prior/personal_ack": 20,
+          "prior/missing": 33,
+          "prior/clarify": 24,
+          "prior/history": 12,
+          "prior/path": 87,
+          "prior/correction": 11,
+          "prior/scope": 11,
+          "prior/boolean": 11,
+          "prior/update": 30,
+          "prior/roles": 15,
+          "prior/uncertain": 6,
+          "prior/action": 9,
+          "prior/introduction": 18,
+          "prior/interests": 7,
+          "prior/casual": 63,
+          "prior/acknowledge": 13,
+          "proof/path": 264,
+          "proof/update": 58,
+          "proof/roles": 68,
+          "proof/uncertain": 27,
+          "proof/correction": 23,
+          "proof/history": 34,
+          "proof/reference": 84,
+          "proof/boolean": 34,
+          "proof/scope": 18
+        },
+        "sha256": "46e81b7261bad68304661e8cd49aebd54637cf5aa36db97a507064b85e1d9061",
+        "excluded": 0,
+        "cropped": 73,
+        "replyTokens": 45995
+      }
+    },
+    "source": {
+      "adapt.py": "b290c2a77bbff258cda9d3b3718a09cd8a010f7dd1029f29332c773ef522747d",
+      "lessons63.py": "54ec912696ce63824157d33bf54d5b03d33abb897e6f1574810b5a2aa52f816f",
+      "../v62/dialogues.py": "0e504b3c4455676e4ec20b05ef0d362b40a8e95a0a04e129f92116b863cb2884",
+      "../v61/train.py": "f74c7047310e36639baeb41dfc258220ab6d0727e353b4844c3744f186d25a20",
+      "../v61/lessons.py": "d13678859aad6b4c482e01c6c90f990c5235ac34bed3bd6389d45f966728ae37",
+      "../v61/eval/backend.py": "0bfeb4bfceb5a65aad9d2c95350dd338556ab6a1e7db0ea9690d010514f645e5",
+      "../../recall-chat/export.py": "9075cccd8588fb1ac7ce1a9c0f437c1651f099c73540b5b363e148c04d085a96"
+    }
+  },
+  "baselineDevNLL": 0.6542419124435557,
+  "curve": [
+    {
+      "epoch": 1,
+      "updates": 1732,
+      "trainNLL": 0.05781775733861356,
+      "devNLL": 0.09604039808462102
+    },
+    {
+      "epoch": 2,
+      "updates": 3464,
+      "trainNLL": 0.008733246335256446,
+      "devNLL": 0.10331219335245898
+    }
+  ],
+  "chosen": {
+    "epoch": 1,
+    "updates": 1732,
+    "trainNLL": 0.05781775733861356,
+    "devNLL": 0.09604039808462102
+  },
+  "parameters": 49750400,
+  "sha256": "867be574415e5e6892d1b63d5fe9b1817b31f0b018d5f5bf2d85bc5d6f7176a2",
+  "interpolation": {
+    "parent": "6a2574155cdbf5b9cbf1f32a944288c446a9b86a63dc304e8ba1b625fb935669",
+    "source": "17eba773e3c3583ae32694cb8f087a1fd933f4f798b239e044e28a9a42479b2c",
+    "scores": [
+      {
+        "alpha": 0.4,
+        "sha256": "516fa2d05aa4536ee38d740abe755e5ae032177301d09389e0c55f6069c9c229",
+        "older": 0.8929845578197101,
+        "dialogue": 0.16118973441724022,
+        "language": 0.4791788856304985,
+        "context": 0.9036894171109189,
+        "balanced": 0.6660054305596156,
+        "counts": {
+          "dialogue/interest": [
+            3,
+            218
+          ],
+          "dialogue/follow": [
+            19,
+            206
+          ],
+          "context/recap": [
+            136,
+            189
+          ],
+          "dialogue/switch": [
+            1,
+            144
+          ],
+          "dialogue/continue": [
+            0,
+            97
+          ],
+          "dialogue/tone": [
+            11,
+            189
+          ],
+          "dialogue/family": [
+            37,
+            44
+          ],
+          "dialogue/hello": [
+            5,
+            43
+          ],
+          "language/paraphrase": [
+            84,
+            154
+          ],
+          "context/revision": [
+            143,
+            148
+          ],
+          "context/retained": [
+            280,
+            293
+          ],
+          "language/reword": [
+            64,
+            155
+          ],
+          "context/ellipsis": [
+            146,
+            150
+          ],
+          "older/prior/person": [
+            177,
+            268
+          ],
+          "older/prior/person_history": [
+            109,
+            158
+          ],
+          "older/prior/link": [
+            100,
+            129
+          ],
+          "older/prior/change_subject": [
+            21,
+            29
+          ],
+          "older/prior/field": [
+            27,
+            35
+          ],
+          "older/prior/reference": [
+            63,
+            66
+          ],
+          "older/prior/personal": [
+            169,
+            175
+          ],
+          "older/prior/path": [
+            80,
+            87
+          ],
+          "older/prior/correction": [
+            11,
+            11
+          ],
+          "older/prior/boolean": [
+            11,
+            11
+          ],
+          "older/prior/update": [
+            30,
+            30
+          ],
+          "older/prior/roles": [
+            15,
+            15
+          ],
+          "older/proof/path": [
+            235,
+            264
+          ],
+          "older/proof/update": [
+            58,
+            58
+          ],
+          "older/proof/roles": [
+            54,
+            68
+          ],
+          "older/proof/correction": [
+            23,
+            23
+          ],
+          "older/proof/reference": [
+            78,
+            84
+          ],
+          "older/proof/boolean": [
+            34,
+            34
+          ]
+        }
+      },
+      {
+        "alpha": 0.55,
+        "sha256": "bca1d54e6e672202743250101e98f2820930bcd1970adb50321fbf8c5b332bb9",
+        "older": 0.8941719579956953,
+        "dialogue": 0.6211689216285479,
+        "language": 0.8382069543359866,
+        "context": 0.9388311226877779,
+        "balanced": 0.8373101829287406,
+        "counts": {
+          "dialogue/interest": [
+            36,
+            218
+          ],
+          "dialogue/follow": [
+            180,
+            206
+          ],
+          "context/recap": [
+            160,
+            189
+          ],
+          "dialogue/switch": [
+            16,
+            144
+          ],
+          "dialogue/continue": [
+            93,
+            97
+          ],
+          "dialogue/tone": [
+            181,
+            189
+          ],
+          "dialogue/family": [
+            39,
+            44
+          ],
+          "dialogue/hello": [
+            17,
+            43
+          ],
+          "language/paraphrase": [
+            130,
+            154
+          ],
+          "context/revision": [
+            144,
+            148
+          ],
+          "context/retained": [
+            282,
+            293
+          ],
+          "language/reword": [
+            129,
+            155
+          ],
+          "context/ellipsis": [
+            146,
+            150
+          ],
+          "older/prior/person": [
+            200,
+            268
+          ],
+          "older/prior/person_history": [
+            114,
+            158
+          ],
+          "older/prior/link": [
+            99,
+            129
+          ],
+          "older/prior/change_subject": [
+            24,
+            29
+          ],
+          "older/prior/field": [
+            27,
+            35
+          ],
+          "older/prior/reference": [
+            63,
+            66
+          ],
+          "older/prior/personal": [
+            169,
+            175
+          ],
+          "older/prior/path": [
+            78,
+            87
+          ],
+          "older/prior/correction": [
+            11,
+            11
+          ],
+          "older/prior/boolean": [
+            11,
+            11
+          ],
+          "older/prior/update": [
+            30,
+            30
+          ],
+          "older/prior/roles": [
+            14,
+            15
+          ],
+          "older/proof/path": [
+            232,
+            264
+          ],
+          "older/proof/update": [
+            57,
+            58
+          ],
+          "older/proof/roles": [
+            49,
+            68
+          ],
+          "older/proof/correction": [
+            23,
+            23
+          ],
+          "older/proof/reference": [
+            78,
+            84
+          ],
+          "older/proof/boolean": [
+            34,
+            34
+          ]
+        }
+      },
+      {
+        "alpha": 0.7,
+        "sha256": "938cc1a88fb906317e2ea8cdf9f919a55c34da35280bb46b04e1783a1f337dca",
+        "older": 0.8804176667973868,
+        "dialogue": 0.6348416668371463,
+        "language": 0.8317343946376204,
+        "context": 0.9406233830124615,
+        "balanced": 0.8336069556164004,
+        "counts": {
+          "dialogue/interest": [
+            36,
+            218
+          ],
+          "dialogue/follow": [
+            185,
+            206
+          ],
+          "context/recap": [
+            162,
+            189
+          ],
+          "dialogue/switch": [
+            17,
+            144
+          ],
+          "dialogue/continue": [
+            97,
+            97
+          ],
+          "dialogue/tone": [
+            181,
+            189
+          ],
+          "dialogue/family": [
+            39,
+            44
+          ],
+          "dialogue/hello": [
+            18,
+            43
+          ],
+          "language/paraphrase": [
+            129,
+            154
+          ],
+          "context/revision": [
+            144,
+            148
+          ],
+          "context/retained": [
+            281,
+            293
+          ],
+          "language/reword": [
+            128,
+            155
+          ],
+          "context/ellipsis": [
+            146,
+            150
+          ],
+          "older/prior/person": [
+            199,
+            268
+          ],
+          "older/prior/person_history": [
+            113,
+            158
+          ],
+          "older/prior/link": [
+            98,
+            129
+          ],
+          "older/prior/change_subject": [
+            23,
+            29
+          ],
+          "older/prior/field": [
+            27,
+            35
+          ],
+          "older/prior/reference": [
+            62,
+            66
+          ],
+          "older/prior/personal": [
+            168,
+            175
+          ],
+          "older/prior/path": [
+            76,
+            87
+          ],
+          "older/prior/correction": [
+            11,
+            11
+          ],
+          "older/prior/boolean": [
+            11,
+            11
+          ],
+          "older/prior/update": [
+            29,
+            30
+          ],
+          "older/prior/roles": [
+            13,
+            15
+          ],
+          "older/proof/path": [
+            230,
+            264
+          ],
+          "older/proof/update": [
+            56,
+            58
+          ],
+          "older/proof/roles": [
+            48,
+            68
+          ],
+          "older/proof/correction": [
+            23,
+            23
+          ],
+          "older/proof/reference": [
+            77,
+            84
+          ],
+          "older/proof/boolean": [
+            34,
+            34
+          ]
+        }
+      },
+      {
+        "alpha": 0.85,
+        "sha256": "867be574415e5e6892d1b63d5fe9b1817b31f0b018d5f5bf2d85bc5d6f7176a2",
+        "older": 0.8613440251334281,
+        "dialogue": 0.6962034072971583,
+        "language": 0.857561793045664,
+        "context": 0.9389168983708234,
+        "balanced": 0.8430740297961005,
+        "counts": {
+          "dialogue/interest": [
+            64,
+            218
+          ],
+          "dialogue/follow": [
+            190,
+            206
+          ],
+          "context/recap": [
+            162,
+            189
+          ],
+          "dialogue/switch": [
+            15,
+            144
+          ],
+          "dialogue/continue": [
+            97,
+            97
+          ],
+          "dialogue/tone": [
+            183,
+            189
+          ],
+          "dialogue/family": [
+            37,
+            44
+          ],
+          "dialogue/hello": [
+            32,
+            43
+          ],
+          "language/paraphrase": [
+            130,
+            154
+          ],
+          "context/revision": [
+            144,
+            148
+          ],
+          "context/retained": [
+            279,
+            293
+          ],
+          "language/reword": [
+            135,
+            155
+          ],
+          "context/ellipsis": [
+            146,
+            150
+          ],
+          "older/prior/person": [
+            199,
+            268
+          ],
+          "older/prior/person_history": [
+            111,
+            158
+          ],
+          "older/prior/link": [
+            95,
+            129
+          ],
+          "older/prior/change_subject": [
+            23,
+            29
+          ],
+          "older/prior/field": [
+            26,
+            35
+          ],
+          "older/prior/reference": [
+            61,
+            66
+          ],
+          "older/prior/personal": [
+            167,
+            175
+          ],
+          "older/prior/path": [
+            74,
+            87
+          ],
+          "older/prior/correction": [
+            11,
+            11
+          ],
+          "older/prior/boolean": [
+            11,
+            11
+          ],
+          "older/prior/update": [
+            29,
+            30
+          ],
+          "older/prior/roles": [
+            12,
+            15
+          ],
+          "older/proof/path": [
+            222,
+            264
+          ],
+          "older/proof/update": [
+            56,
+            58
+          ],
+          "older/proof/roles": [
+            44,
+            68
+          ],
+          "older/proof/correction": [
+            22,
+            23
+          ],
+          "older/proof/reference": [
+            74,
+            84
+          ],
+          "older/proof/boolean": [
+            34,
+            34
+          ]
+        }
+      },
+      {
+        "alpha": 1.0,
+        "sha256": "6a2574155cdbf5b9cbf1f32a944288c446a9b86a63dc304e8ba1b625fb935669",
+        "older": 0.8520870872560612,
+        "dialogue": 0.6899703097384619,
+        "language": 0.8510892333472979,
+        "context": 0.9211190761702708,
+        "balanced": 0.8332705587536307,
+        "counts": {
+          "dialogue/interest": [
+            65,
+            218
+          ],
+          "dialogue/follow": [
+            188,
+            206
+          ],
+          "context/recap": [
+            153,
+            189
+          ],
+          "dialogue/switch": [
+            16,
+            144
+          ],
+          "dialogue/continue": [
+            97,
+            97
+          ],
+          "dialogue/tone": [
+            183,
+            189
+          ],
+          "dialogue/family": [
+            35,
+            44
+          ],
+          "dialogue/hello": [
+            32,
+            43
+          ],
+          "language/paraphrase": [
+            129,
+            154
+          ],
+          "context/revision": [
+            144,
+            148
+          ],
+          "context/retained": [
+            276,
+            293
+          ],
+          "language/reword": [
+            134,
+            155
+          ],
+          "context/ellipsis": [
+            144,
+            150
+          ],
+          "older/prior/person": [
+            192,
+            268
+          ],
+          "older/prior/person_history": [
+            108,
+            158
+          ],
+          "older/prior/link": [
+            95,
+            129
+          ],
+          "older/prior/change_subject": [
+            22,
+            29
+          ],
+          "older/prior/field": [
+            26,
+            35
+          ],
+          "older/prior/reference": [
+            60,
+            66
+          ],
+          "older/prior/personal": [
+            167,
+            175
+          ],
+          "older/prior/path": [
+            73,
+            87
+          ],
+          "older/prior/correction": [
+            11,
+            11
+          ],
+          "older/prior/boolean": [
+            11,
+            11
+          ],
+          "older/prior/update": [
+            28,
+            30
+          ],
+          "older/prior/roles": [
+            12,
+            15
+          ],
+          "older/proof/path": [
+            218,
+            264
+          ],
+          "older/proof/update": [
+            56,
+            58
+          ],
+          "older/proof/roles": [
+            44,
+            68
+          ],
+          "older/proof/correction": [
+            22,
+            23
+          ],
+          "older/proof/reference": [
+            73,
+            84
+          ],
+          "older/proof/boolean": [
+            34,
+            34
+          ]
+        }
+      }
+    ],
+    "control": {
+      "older": 0.9089391765733266,
+      "dialogue": 0.1180595738748146,
+      "language": 0.22993297025555087,
+      "context": 0.8648375972266756,
+      "balanced": 0.6061416989007389,
+      "counts": {
+        "dialogue/interest": [
+          2,
+          218
+        ],
+        "dialogue/follow": [
+          6,
+          206
+        ],
+        "context/recap": [
+          106,
+          189
+        ],
+        "dialogue/switch": [
+          0,
+          144
+        ],
+        "dialogue/continue": [
+          0,
+          97
+        ],
+        "dialogue/tone": [
+          11,
+          189
+        ],
+        "dialogue/family": [
+          27,
+          44
+        ],
+        "dialogue/hello": [
+          5,
+          43
+        ],
+        "language/paraphrase": [
+          43,
+          154
+        ],
+        "context/revision": [
+          142,
+          148
+        ],
+        "context/retained": [
+          281,
+          293
+        ],
+        "language/reword": [
+          28,
+          155
+        ],
+        "context/ellipsis": [
+          147,
+          150
+        ],
+        "older/prior/person": [
+          176,
+          268
+        ],
+        "older/prior/person_history": [
+          111,
+          158
+        ],
+        "older/prior/link": [
+          103,
+          129
+        ],
+        "older/prior/change_subject": [
+          22,
+          29
+        ],
+        "older/prior/field": [
+          29,
+          35
+        ],
+        "older/prior/reference": [
+          64,
+          66
+        ],
+        "older/prior/personal": [
+          168,
+          175
+        ],
+        "older/prior/path": [
+          81,
+          87
+        ],
+        "older/prior/correction": [
+          11,
+          11
+        ],
+        "older/prior/boolean": [
+          11,
+          11
+        ],
+        "older/prior/update": [
+          30,
+          30
+        ],
+        "older/prior/roles": [
+          15,
+          15
+        ],
+        "older/proof/path": [
+          236,
+          264
+        ],
+        "older/proof/update": [
+          58,
+          58
+        ],
+        "older/proof/roles": [
+          61,
+          68
+        ],
+        "older/proof/correction": [
+          23,
+          23
+        ],
+        "older/proof/reference": [
+          81,
+          84
+        ],
+        "older/proof/boolean": [
+          34,
+          34
+        ]
+      }
+    },
+    "weights": {
+      "older": 0.4,
+      "dialogue": 0.2,
+      "language": 0.2,
+      "context": 0.2
+    },
+    "selected": 0.85,
+    "criterion": "Weighted development exact greedy match. Macro by task. Ties prefer less update."
+  }
+}

@@ -26,11 +26,13 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-# The two later players share this offline matrix, plus their own model and
+# The later players share this offline matrix, plus their own model and
 # conversation probes. Running this file directly tests the original.
-PROFILE_CHECK = globals().get('check_six_two_conversation')
+THREAD_CHECK = globals().get('check_six_three_conversation')
+PROFILE_CHECK = THREAD_CHECK or globals().get('check_six_two_conversation')
 CHAT_CHECK = PROFILE_CHECK or globals().get('check_six_one_conversation')
-SLUG = 'recall-six-two' if PROFILE_CHECK else 'recall-six-one' if CHAT_CHECK else 'recall-six'
+VERSION = 3 if THREAD_CHECK else 2 if PROFILE_CHECK else 1 if CHAT_CHECK else 0
+SLUG = ('recall-six', 'recall-six-one', 'recall-six-two', 'recall-six-three')[VERSION]
 PACKAGE = ROOT / f'site/downloads/{SLUG}.softn'
 QUESTION = 'Where does Mira’s friend live?'
 NAMESPACE = f'softn-v2:com.neuralautomata.{SLUG}:'
@@ -126,9 +128,8 @@ def package_checks():
         assert not any(re.search(r'(train|eval|\.jsonl|reference)', p) for p in files)
         packed = json.loads((ROOT / 'public/data/recall-chat.json').read_bytes())['quantized']['packed']
         if CHAT_CHECK:
-            version = 2 if PROFILE_CHECK else 1
-            selected = json.loads((ROOT / f'experiments/recall-six/v6{version}/writer.json').read_bytes())['sha256']
-            assert packed != selected and spec['name'] == f'Recall 6.{version}'
+            selected = json.loads((ROOT / f'experiments/recall-six/v6{VERSION}/writer.json').read_bytes())['sha256']
+            assert packed != selected and spec['name'] == f'Recall 6.{VERSION}'
             packed = selected
         assert sha(bundle.read('recall.bin')) == packed
         assert bundle.read('recall.wasm') == (ROOT / 'experiments/recall-chat/native/recall.wasm').read_bytes()

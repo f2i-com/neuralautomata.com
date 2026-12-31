@@ -1,0 +1,18 @@
+Neural Automata · Recall 6.3 · Research preview
+
+The 49,750,400-parameter writer builds on the original scratch-trained
+Recall Chat model. It was fine-tuned for varied follow-ups and answers
+from evidence. See writer-NOTICE.txt for information on the original model,
+data sources, limitations and terms. The package includes one packed
+writer and the original ZIPP WebAssembly SIMD decoder.
+
+Generated text can invent details or ignore context. For supported
+facts, the player checks evidence and may replace a draft with a
+clarification or a verified statement. Inspect reveals the writer input,
+original draft and evidence. This app requests no network permissions.
+Use fictional details. Approved facts stay in this player’s local
+storage. Anyone with access to this workspace or an exported snapshot
+can read them.
+
+See zipp-LICENSE.txt, zipp-NOTICE.txt and geist-LICENSE.txt for the
+included ZIPP and Geist licences.

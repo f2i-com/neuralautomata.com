@@ -46,7 +46,9 @@ Run `python tools/pattern-check.py` to test the controls, touch and keyboard inp
 
 ## Portable projects
 
-The [SoftN directory](https://neuralautomata.com/softn/) lists 47 projects in eight categories. Search by title or description, choose a category and browse six apps per page. The URL keeps filters and page number. The compact Pattern lab and player menus also search by title.
+The [SoftN directory](https://neuralautomata.com/softn/) lists 48 projects in eight categories. Search by title or description, choose a category and browse six apps per page. The URL keeps filters and page number. The compact Pattern lab and player menus also search by title.
+
+**[Chat with Recall 6.3](https://neuralautomata.com/softn/#recall-six-three)** · Say “I’m based in Perth. Nora calls Cairns home.” Ask about Nora, chat about a hobby for a while, then come back to your question. [Download the offline SoftN app](https://neuralautomata.com/downloads/recall-six-three.softn) or read the [training and benchmark notes](experiments/recall-six/v63/README.md). The ZIPP writer and memory run on your device. Only details you review and approve can carry over into a new chat.
 
 **[Chat with Recall 6.2](https://neuralautomata.com/softn/#recall-six-two)** · Try “hey”, then teach Recall a few fictional details and ask a follow-up. [Download the offline SoftN app](https://neuralautomata.com/downloads/recall-six-two.softn) or read the [training and benchmark notes](experiments/recall-six/v62/README.md). Each version has separate on-device storage.
 

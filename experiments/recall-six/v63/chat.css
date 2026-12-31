@@ -1,0 +1,41 @@
+/* The package includes the earlier Recall 6 layout rules first. */
+body{--accent:#006b60;--deep:#064d47;--mist:#e6f6f2;--edge:#bcded7;color:#142e32}
+button:hover:not(:disabled),.modes button[aria-pressed=true],.modes button[aria-pressed=true] b,
+.lessons button::after,summary,.answer summary,#online,#scope,#notice:not(:empty),#progress{color:var(--accent)}
+button:hover:not(:disabled){border-color:var(--accent)}
+button.primary:not(:disabled),.question{background:var(--accent);border-color:var(--accent)}
+button.primary:hover:not(:disabled){background:var(--deep)}
+:focus-visible{outline-color:#0d9283}
+.fact input{accent-color:var(--accent)}
+header,aside,.modes{border-color:#dbe8e6}
+aside{background:#f5f9f8}
+.modes{background:#eef4f3}
+.modes button[aria-pressed=true]{box-shadow:0 1px 4px #cbdfdc}
+#facts .fact>div:first-child{color:var(--deep)}
+.context{gap:2px 6px;margin:8px 2px 4px;color:#556d71}
+#mode{margin:0}
+#turns{font-size:12px;font-variant-numeric:tabular-nums}
+#welcome{max-width:394px;margin:24px auto 10px}
+#welcome p{max-width:360px}
+#guide,.trace{background:var(--mist);color:var(--deep)}
+.trace{display:inline-block;font-size:12px;font-weight:550;padding:3px 9px;border-radius:7px;margin-top:6px}
+.ideas button,.ideas button[data-example=profile]{color:var(--deep);background:#f7fbfa;border-color:var(--edge)}
+.ideas button[data-example=thread],.ideas button[data-example=wording]{background:var(--mist);border-color:#9dcec5}
+.ideas button:not(:disabled):hover{background:#d6f1ea;border-color:#75b2a7}
+#suggestions{margin:6px 0 0;gap:5px 10px}
+#suggestions span{font-size:12px;color:#476263}
+#suggestions button{max-width:100%;text-align:left;min-height:38px;border-radius:14px;line-height:1.4}
+#feed:not(.compare) .question:not(:first-child){margin-top:15px}
+@media(max-width:795px){
+  #welcome{margin:14px auto 8px}
+  #feed:not(.compare){height:260px}
+  #feed:not(.compare):has(#welcome){height:auto;min-height:200px}
+  #welcome p{font-size:14px}
+  .context{margin-top:6px}
+  .brand img{display:block}
+}
+@media(max-width:360px){
+  #welcome{margin:5px auto}
+  #welcome h2{font-size:22px}
+  .ideas button{font-size:12px;padding:6px 8px}
+}

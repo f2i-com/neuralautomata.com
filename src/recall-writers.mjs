@@ -9,4 +9,5 @@ function installed(folder,version){
 }
 export const hasSixOne=installed('v61','6.1');
 export const hasSixTwo=installed('v62','6.2');
-export const writerIds=['recall-chat',...(hasSixTwo?['recall-six-two']:[]),...(hasSixOne?['recall-six-one']:[]),'recall-six'];
+export const hasSixThree=installed('v63','6.3');
+export const writerIds=['recall-chat',...(hasSixThree?['recall-six-three']:[]),...(hasSixTwo?['recall-six-two']:[]),...(hasSixOne?['recall-six-one']:[]),'recall-six'];
