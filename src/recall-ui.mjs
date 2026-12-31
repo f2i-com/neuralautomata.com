@@ -1,3 +1,8 @@
+import {recall as conversation} from '../experiments/conversation/model.mjs';
+import {newLexicon as fresh} from '../experiments/conversation/turns.mjs';
+import {createLedger,copyLedger,dumpLedger,restoreLedger,invalidate,repairCurrent,protectedTurn} from '../experiments/discourse/protect.mjs';
+import {damage as injure} from '../experiments/conversation/repair.mjs';
+import {runMessage,controlText,prepare,smallTalk,profile,example,hint} from './conversation.mjs';
 import {recall as discourse} from '../experiments/discourse/model.mjs';
 import {parse} from '../experiments/discourse/lexicon.mjs';
 import {applyTurn,newLexicon} from '../experiments/discourse/turns.mjs';
@@ -9,60 +14,84 @@ import {query,focus} from '../experiments/phrasing/turns.mjs';
 import {vocab} from '../experiments/phrasing/weights.mjs';
 import {damage,consolidate} from '../experiments/recall/repair.mjs';
 import {query as oldQuery} from '../experiments/recall/query.mjs';
-import {picture} from './recall-pixels.mjs';
+import {picture,conversationPicture} from './recall-pixels.mjs';
 
 const $=key=>document.getElementById(key);
 const put=(id,v)=>{$(id).textContent=String(v)};
-const actions=['teach','ask','erase','visit','sample','damage','repair','think','send','version'];
+const actions=['teach','ask','erase','visit','sample','damage','repair','think','send','version','profile','adopt'];
 const best=a=>a.indexOf(Math.max(...a));
 const tok=s=>vocab.indexOf(s);
 const pct=x=>(x*100).toFixed(1)+'%';
 
 export async function mountRecall(runtime=null){
-  const models={3:await discourse(runtime)},sessions=new Map();
-  let version=3,legacy=false,m=models[3],savedKey='na-recall-71-v3',custom=null;
-  let lex=newLexicon();
+  const models={4:await conversation(runtime)},sessions=new Map();
+  let version=4,legacy=false,m=models[4],savedKey='na-recall-71-v4-protected',custom=null;
+  let ledger=createLedger(64),offer=false;
+  const oldKey='na-recall-71-v3';
+  let lex=fresh(),lastReply='';
+  const chat=()=>version===4;
+  const size=()=>chat()?320:80;
   const intro='Try “Zuri likes dragon fruit and Niko prefers sea glass. What does Zuri like?”';
   const canvas=$('plot'),ctx=canvas.getContext('2d');
-  let mask=new Uint8Array(80),tokens=0,turns=0,round=1,busy=false,frame,mark=-1;
+  let mask=new Uint8Array(size()),tokens=0,turns=0,round=1,busy=false,frame,mark=-1;
   const prompts=()=>[$('person').value,$('colour').value];
   const missing=()=>mask.reduce((x,y)=>x+y,0);
-  function load(){
-    const text=localStorage.getItem(savedKey);
-    if(!text)return false;
+  function load(spellingsOnly=false){
+    const text=localStorage.getItem(spellingsOnly?oldKey:savedKey);
+    if(!text){
+      offer=version===3&&!!localStorage.getItem(oldKey);
+      return false;
+    }
     const s=JSON.parse(text);
     if(![s.tokens,s.turns,s.round].every(n=>Number.isSafeInteger(n)&&n>=0)||
-        !Array.isArray(s.mask)||s.mask.length!==80||s.mask.some(n=>n!==0&&n!==1))throw Error('Invalid saved run');
-    const next=version===3?newLexicon(s.lex):newLexicon();
+        !s.round||s.turns>s.tokens||s.turns>=0xffffffff||
+        !Array.isArray(s.mask)||s.mask.length!==size()||s.mask.some(n=>n!==0&&n!==1)||
+        !Array.isArray(s.cells)||s.cells.length!==size()*48||
+        s.cells.some((v,i)=>!Number.isFinite(v)||!Number.isFinite(Math.fround(v))||
+          (!spellingsOnly&&version>=3&&s.mask[Math.floor(i/48)]&&v!==0))||
+        (version>=3&&!s.lex))throw Error('Invalid saved run');
+    const next=chat()?fresh(s.lex):version===3?newLexicon(s.lex):newLexicon();
+    if(spellingsOnly){
+      // Raw legacy cells cannot prove which copy survived a previous repair.
+      m.reset();lex=next;ledger=createLedger(16,true);offer=false;
+      return true;
+    }
+    const holes=Uint8Array.from(s.mask);
+    const history=version>=3?restoreLedger(s.history,version,s.turns,holes):null;
     m.restore({cells:s.cells,prev:Array(48).fill(0),first:Array(48).fill(0)});
-    lex=next;
-    tokens=s.tokens;turns=s.turns;round=s.round;mask=new Uint8Array(s.mask);
+    lex=next;ledger=history;
+    tokens=s.tokens;turns=s.turns;round=s.round;mask=holes;
     return true;
   }
-  function save(){
+  function save(clearing=false){
     try{
-      if(!turns&&!tokens){
+      if(clearing&&version===3)localStorage.removeItem(oldKey);
+      if(!turns&&!tokens&&!lex.names.length){
         localStorage.removeItem(savedKey);
         put('saved','Empty memory');
       }else{
         localStorage.setItem(savedKey,JSON.stringify({cells:Array.from(m.cells),mask:Array.from(mask),tokens,turns,round,
-          lex:version===3?{names:lex.names,values:lex.values}:undefined}));
+          history:version>=3?dumpLedger(ledger,version):undefined,
+          lex:version>=3?{names:lex.names,values:lex.values,topics:lex.topics}:undefined}));
         put('saved','Saved on this device');
       }
     }catch{put('saved',turns||tokens?'This visit only':'Storage unavailable')}
   }
   function draw(note){
-    const [w,h,data]=picture(m.cells,mask,mark,legacy,version===3?lex:null);
+    const [w,h,data]=chat()?conversationPicture(m.cells,mask,mark,lex):picture(m.cells,mask,mark,legacy,version===3?lex:null);
     if(!frame){
       canvas.width=w;canvas.height=h;
       frame=ctx.createImageData(w,h);
     }
     frame.data.set(data);ctx.putImageData(frame,0,0);
     put('counter','Step '+tokens);
+    $('protection').hidden=version<3;
+    put('maintenance',(ledger?.quiet||0)+' quiet steps');
+    $('adopt').hidden=version!==3||!offer||!!turns||!!tokens;
     put('missing',missing());
     put('prediction',$('answer').textContent==='—'?'…':$('answer').textContent);
     put('finding',note);
-    put('right',mark<0?'16 banks × 5 cells':'Bank '+(mark+1)+' of 16');
+    put('right',chat()?(mark<0?'64 routes × 5 cells':'Row '+(1+Math.floor(mark/8))+' · Column '+(mark%8+1)):mark<0?'16 banks × 5 cells':'Bank '+(mark+1)+' of 16');
     put('value1',turns);
     put('note1',turns===1?'statement':'statements');
     $('trial').setAttribute('data-ready','yes');
@@ -73,20 +102,27 @@ export async function mountRecall(runtime=null){
     $('damage').disabled=!turns||!!missing();
     $('sample').disabled=!!turns;
     $('typing').hidden=legacy;
-    put('version',legacy?'Use Recall 3':'Try Recall '+(version-1));
+    put('version',legacy?'Use Recall 4':'Try Recall '+(version-1));
     put('model-name','Recall '+version);
-    $('open-tools').hidden=version!==3;
-    put('limits',lex.names.length+'/8 people · '+lex.values.length+'/12 values');
-    put('teach-label',version===3?'Teach value':'Teach colour');
-    put('guide',version===3?'Use the lists below or type a new name and preference.':'Choose a person and colour. Press Teach, then Ask.');
-    put('grid-key',version===3?'Taller bars mean a stronger signal. Colours distinguish values.':'More bars mean a stronger colour signal.');
-    put('sample',version===3?'Load a two-person example':'Load eight example facts');
+    $('open-tools').hidden=version<3;
+    $('topic-tools').hidden=$('profile').hidden=!chat();
+    $('wording-tools').hidden=chat();
+    $('turn').placeholder=chat()?'Mira lives in Hobart and works as a nurse.':'Mira likes teal.';
+    put('cell-count','of '+size()+' cells');
+    put('limits',lex.names.length+'/8 people · '+(chat()?lex.topics.length+'/8 topics · ':'')+lex.values.length+(chat()?'/64 values':'/12 values'));
+    $('previous-line').hidden=!chat()||!$('previous-line').textContent;
+    $('reply').hidden=!chat()||!lastReply;
+    put('reply',lastReply);
+    put('teach-label',version>=3?'Teach value':'Teach colour');
+    put('guide',chat()?'Or choose a person, a value to teach and a topic.':version===3?'Use the lists below or type a new name and preference.':'Choose a person and colour. Press Teach, then Ask.');
+    put('grid-key',chat()?'Eight topic rows · Eight person columns · Five cells per tile':version===3?'Taller bars mean a stronger signal. Colours distinguish values.':'More bars mean a stronger colour signal.');
+    put('sample',chat()?'Load a conversation about Mira and Niko':version===3?'Load a two-person example':'Load eight example facts');
     $('example-next').disabled=false;
     $('send').disabled=legacy;
     $('wording').disabled=false;
   }
   // Add spelling slots as plain text. No associations are stored in the menus.
-  function menus(person='Mira',colour='teal'){
+  function menus(person='Mira',colour='teal',topic='preference'){
     function fill(id,list,selected){
       const el=$(id);
       el.replaceChildren(...[...new Set(list)].map(value=>{
@@ -96,6 +132,7 @@ export async function mountRecall(runtime=null){
       }));
       el.value=selected;
     }
+    if(chat())fill('topic',[...lex.topics,'city','job','pet','colour','food','hobby',topic],topic);
     fill('person',[...lex.names,...vocab.slice(12,20)],person);
     fill('colour',[...lex.values,'teal',...vocab.slice(20,32)],colour);
   }
@@ -151,17 +188,18 @@ export async function mountRecall(runtime=null){
   }
   async function runOpen(plan,adaptive){
     const {turns:entries}=plan;
-    const snapshot=m.snapshot(),oldMask=mask.slice(),start=tokens,count=turns;
-    let result;
+    const snapshot=m.snapshot(),holes=mask.slice(),draft=copyLedger(ledger),count=turns;
+    const finalWrite=entries.filter(t=>t.kind==='teach').at(-1);
+    let result,writes=0,spent=0;
     try{
       for(const turn of entries){
-        result=await applyTurn(m,turn,plan.lex,!turns,mask,adaptive);
-        tokens+=result.tokens;
-        if(turn.kind==='teach'){turns++;mask.fill(0)}
+        result=await protectedTurn(applyTurn,m,turn,plan.lex,!(turns+writes),holes,adaptive,
+          draft,turns+writes+1,turn===finalWrite);
+        spent+=result.tokens;
+        if(turn.kind==='teach')writes++;
       }
-    }catch(e){
-      m.restore(snapshot);mask=oldMask;tokens=start;turns=count;throw e;
-    }
+    }catch(e){m.restore(snapshot);throw e}
+    ledger=draft;mask=holes;tokens+=spent;turns+=writes;
     lex=plan.lex;
     if(!lex.focus)m.focus.fill(0);
     const last=entries.at(-1),asking=last.kind==='ask';
@@ -176,6 +214,12 @@ export async function mountRecall(runtime=null){
     put('focus-words',subject);
     put('input-help',lex.focus?'Try “What do they like?” or update the preference with “They now like mango sorbet.”':'Ask about one person by name before using a pronoun.');
     if(!asking)return stored+(lex.focus?'Ask about '+last.name+' by name or use a pronoun.':'Ask “What does '+entries[0].name+' like?”');
+    if(result.unavailable||result.needsRepair){
+      put('answer',word);put('note0',result.unverified?'Unverified':result.needsRepair?'Copy found':'No current copy');
+      return stored+(result.unverified?'Previous answers are unverified and unavailable. Teach this preference again.':
+        result.needsRepair?'A copy survived. Use Ask with repair to read it.':
+        'The latest preference is unavailable. No current copy survived. Teach this preference again.');
+    }
     put('answer',word);put('note0',pct(prob)+' model score');
     const read='For '+last.name+' the model predicted “'+word+'”. ';
     return stored+read+(adaptive?'First guess “'+result.initial+'”. Temporary repair rounds used '+rounds+'. Your stored cells are unchanged.':
@@ -193,6 +237,37 @@ export async function mountRecall(runtime=null){
     let note='';
     try{
       let parsed=null;
+      if(chat()&&['send','teach','ask','profile','think','sample'].includes(key)){
+        const text=key==='send'?$('turn').value:key==='sample'?example:key==='profile'?profile(person):
+          controlText(person,$('topic').value,key==='teach'?colour:null);
+        const greeting=smallTalk(text);
+        if(!greeting){
+          try{parsed=prepare(text,lex)}
+          catch(e){put('input-help',e.message);draw(e.message);return}
+        }
+        let r;
+        if(!greeting){
+          const before=m.snapshot(),holes=mask.slice(),draft=copyLedger(ledger);
+          try{r=await runMessage(m,parsed,!turns,holes,key==='think',draft,turns)}
+          catch(e){m.restore(before);throw e}
+          mask=holes;ledger=draft;
+          lex=r.lex;turns+=r.writes;tokens+=r.tokens;
+          menus(r.name,r.value||colour,r.topic||'preference');
+        }
+        mark=r?.bank??-1;
+        put('previous-line',lastReply);
+        lastReply=greeting||r.note;
+        put('question',text.trim());put('left',r?.left||'Conversation');
+        put('answer',r?.answer||'—');put('note0',r?.score||'Ask a question');
+        put('focus-words',r?.detail||'No memory change');
+        put('input-help',!turns?hint:lex.focus?'Try “'+profile(lex.focus)+'” or ask about one detail.':'Use a name before asking with a pronoun.');
+        if(key==='send'||key==='sample')$('turn').value='';
+        if(!greeting)save();
+        const context=!r||!r.topic||key==='think'||missing()?lastReply:
+          r.value?'The last statement updated the '+r.topic+' route for '+r.name+'. Other topics keep their own values.':
+          'Recall read the '+r.topic+' route for '+r.name+' on a copy. The stored facts stayed unchanged.';
+        draw(context);return;
+      }
       if(version===3&&['send','sample','teach','ask','think'].includes(key)){
         const text=key==='sample'?'Zuri likes dragon fruit and Niko prefers sea glass. What does Zuri like?':
           key==='teach'?person+' likes '+colour+'.':
@@ -204,35 +279,45 @@ export async function mountRecall(runtime=null){
         catch(e){put('input-help',e.message);draw(e.message);return}
       }
       if(key!=='think')custom=null;
+      lastReply='';put('previous-line','');
       mark=-1;
-      put('input-help',version===3?intro:'One person and one colour per statement. Ask without the answer.');
+      put('input-help',chat()?hint:version===3?intro:'One person and one colour per statement. Ask without the answer.');
       put('focus-words',legacy?'Recall 1 · Two positions back':version===3?'Name someone to set the focus.':'Word weights appear after each turn.');
       put('answer','—');put('note0','Ask a question');put('left','Memory cells');
       if(key==='version'){
-        const next=legacy?3:version-1;
-        if(!models[next])models[next]=await (next===1?original:recall)(runtime);
-        sessions.set(version,{mask,tokens,turns,round,lex,person,colour,saved:$('saved').textContent});
+        const next=legacy?4:version-1;
+        if(!models[next])models[next]=await (next===1?original:next===2?recall:discourse)(runtime);
+        sessions.set(version,{ledger,offer,mask,tokens,turns,round,lex,person,colour,topic:$('topic').value,saved:$('saved').textContent});
         version=next;legacy=version===1;
         m=models[version];
-        savedKey='na-recall-71-v'+version;
-        round=1;tokens=turns=0;mask=new Uint8Array(80);lex=newLexicon();
+        savedKey='na-recall-71-v'+version+(version>=3?'-protected':'');
+        ledger=version>=3?createLedger(size()/5):null;offer=false;
+        round=1;tokens=turns=0;mask=new Uint8Array(size());lex=chat()?fresh():newLexicon();
         $('wording').value='plain';
         $('turn').value='';
         put('saved','Empty memory');
         put('question','Recall '+version);
         const remembered=sessions.get(version);
         if(remembered){
-          ({mask,tokens,turns,round,lex}=remembered);
+          ({ledger,offer,mask,tokens,turns,round,lex}=remembered);
           put('saved',remembered.saved);
         }else{
           try{if(load())put('saved','Saved on this device')}catch{put('saved','This visit only')}
         }
-        menus(remembered?.person||lex.names[0],remembered?.colour);
+        menus(remembered?.person||lex.names[0],remembered?.colour,remembered?.topic);
         put('focus-words',legacy?'Two positions back':version===2?'Sentence weights':lex.focus?'In focus · '+lex.focus:'Name someone to set the focus.');
-        put('input-help',version===3?intro:'One person and one colour per statement. Ask without the answer.');
+        put('input-help',chat()?hint:version===3?intro:'One person and one colour per statement. Ask without the answer.');
         note=legacy?'Teach a colour and try “Now” at the end. Recall 1 only knows the first three question forms.':
-          version===2?'Recall 2 has separate saved cells. Try typing “Teal is Mira’s favourite colour.”':intro;
+          version===2?'Recall 2 has separate saved cells. Try typing “Teal is Mira’s favourite colour.”':chat()?hint:intro;
         draw(note);return;
+      }
+      if(version===3&&key==='adopt'&&offer&&!turns&&!tokens){
+        try{
+          if(!load(true))throw Error('Missing spellings');
+          menus(lex.names[0]);save();
+          draw('Original spellings loaded. Old answers are unverified. Teach a preference to use it again.');
+        }catch{draw('Could not reuse these spellings. Teach a new preference to start fresh.')}
+        return;
       }
       if(version===3&&parsed){
         note=await runOpen(parsed,key==='think');
@@ -266,31 +351,34 @@ export async function mountRecall(runtime=null){
         }else note=await ask(person,wording,key==='think',key==='think'&&person===custom?.name?custom:null);
       }
       if(key==='visit'){
-        m.clearContext();lex.focus=null;
-        if(version===3)put('focus-words','Name someone to set the focus.');
+        m.clearContext();lex.focus=null;if(chat())lex.topic=null;
+        if(version>=3)put('focus-words','Name someone to set the focus.');
         put('question','New visit');
-        note=version===3?'New visit. Names, values and cells remain. Use a name before asking with a pronoun.':'The short context is empty. Only the memory cells carry facts into this visit. Choose a name and press Ask.';
+        note=version>=3?'New visit. Names, values and cells remain. Use a name before asking with a pronoun.':'The short context is empty. Only the memory cells carry facts into this visit. Choose a name and press Ask.';
       }
       if(key==='erase'){
         $('turn').value='';m.reset();tokens=turns=0;mask.fill(0);round=1;
-        lex=newLexicon();menus();
+        ledger=version>=3?createLedger(size()/5):null;offer=false;
+        lex=chat()?fresh():newLexicon();menus();
         put('question','Memory cleared');
-        note=version===3?'All cells and both spelling lists for Recall 3 are empty. '+intro:'The saved state is gone. Ask for a prediction with no memory or teach a new preference.';
+        note=chat()?'Recall 4 memory cleared on this device. '+hint:version===3?'All cells and both spelling lists for Recall 3 are empty. '+intro:'The saved state is gone. Ask for a prediction with no memory or teach a new preference.';
       }
       if(key==='damage'){
         const n=Number($('loss').value),pattern=$('pattern').value;
-        m.clearContext();lex.focus=null;
-        if(version===3)put('focus-words','Name someone to set the focus.');
-        mask=damage(m.cells,n,round++,pattern);
+        m.clearContext();lex.focus=null;if(chat())lex.topic=null;
+        if(version>=3)put('focus-words','Name someone to set the focus.');
+        mask=(chat()?injure:damage)(m.cells,n,round++,pattern);
+        if(ledger)invalidate(ledger,mask);
         put('question','Removed '+n+'% of cells');
         note='Pink crosses mark erased cells. Ask before repairing. Then repair and ask again.';
       }
       if(key==='repair'){
-        const r=consolidate(m.cells,mask);
+        const r=ledger?repairCurrent(m.cells,mask,ledger):consolidate(m.cells,mask);
         put('question',r.restored+' cells refilled');
-        note=r.steps+' rounds of neighbour copying. '+(r.remaining?r.remaining+' cells have no surviving neighbour. Teach a new fact to restart them.':'A surviving copy may be older than the last update. Ask again to see whether the answer survived.');
+        note=ledger?r.steps+' rounds of copying from current neighbours. '+(r.remaining?'Some topics have no surviving copy. Teach them again.':'Ask again to check the answer.'):
+          r.steps+' rounds of neighbour copying. '+(r.remaining?r.remaining+' cells have no surviving neighbour. Teach a new fact to restart them.':'A surviving copy may be older than the last update. Ask again to see whether the answer survived.');
       }
-      save();draw(note);
+      save(key==='erase');draw(note);
     }catch(e){
       draw('This turn could not run. Try clearing the memory.');
       console.error(e);
@@ -299,15 +387,15 @@ export async function mountRecall(runtime=null){
   for(const key of actions)$(key).onclick=()=>run(key);
   $('example-next').onclick=()=>{
     if(busy)return;
-    $('turn').value=!turns?'Zuri likes dragon fruit and Niko prefers sea glass. What does Zuri like?':
+    $('turn').value=chat()?(!turns?example:lex.focus?profile(lex.focus):profile(lex.names[0])):!turns?'Zuri likes dragon fruit and Niko prefers sea glass. What does Zuri like?':
       !lex.focus?'What does '+lex.names[0]+' like?':'They now like mango sorbet. What do they like?';
     $('turn').focus?.();
   };
-  $('turn').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!legacy){e.preventDefault?.();run('send')}};
+  $('turn').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!legacy){e.preventDefault?.();run('send')}};
   $('wording').onchange=$('person').onchange=()=>{custom=null};
   if(runtime)put('processor',runtime.backend==='wasm'?'· WebAssembly':'· JavaScript');
   put('focus-words','Name someone to set the focus.');
-  let welcome=intro;
+  let welcome=hint;
   try{
     if(load()){
       put('saved','Saved on this device');put('question','Memory restored');

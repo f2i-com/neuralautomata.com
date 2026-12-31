@@ -2,6 +2,7 @@ import {raster,night,slate,gold,rose} from '../experiments/studio.mjs';
 import * as original from '../experiments/recall/weights.mjs';
 import * as updated from '../experiments/phrasing/weights.mjs';
 
+import * as dialogue from '../experiments/conversation/weights.mjs';
 import * as discourse from '../experiments/discourse/weights.mjs';
 
 const hues={
@@ -9,10 +10,10 @@ const hues={
   pink:[255,123,211],teal:[57,230,219],gold:[255,227,81],purple:[180,118,255],
   white:[239,249,255],orange:[255,126,55],grey:[151,168,192],black:[172,185,216]
 };
-const dictionaries=[updated,original,discourse].map(({vocab,weights})=>vocab.map((word,t)=>{
+const dictionaries=[updated,original,discourse,dialogue].map(({vocab,weights})=>vocab.map((word,t)=>{
   const vector=weights.emb.slice(t*48,t*48+48);
   const norm=Math.hypot(...vector)||1;
-  return {word,norm,unit:Float32Array.from(vector,v=>v/norm)};
+  return {word,t,norm,unit:Float32Array.from(vector,v=>v/norm)};
 }));
 
 // With a fixed cell vector the largest projection onto a unit embedding
@@ -26,7 +27,7 @@ function signal(cells,start,letters){
     if(dot>peak){peak=dot;winner=entry}
   }
   if(!winner)return {power:0};
-  return {word:winner.word,power:Math.min(1,peak/winner.norm)};
+  return {word:winner.word,t:winner.t,power:Math.min(1,peak/winner.norm)};
 }
 
 const blend=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
@@ -93,6 +94,39 @@ export function picture(cells,mask,bank=-1,old=false,lex=null){
         box(x-8,y+7-j*4,17,3,color);
         if(word==='black')box(x-6,y+8-j*4,13,1,[0,0,0]);
       }
+    }
+  }
+  return pixels;
+}
+
+// Eight topic routes × eight people. Each tile has the five cells of
+// a single route, youngest on the left. Labels have no effect on retrieval.
+const values=dictionaries[3].filter(e=>e.t>=20&&e.t<32||e.t>=88&&e.t<140);
+const palette=Object.values(hues);
+export function conversationPicture(cells,mask,bank=-1,lex){
+  const {pixels,box,line}=raster(576,288);
+  box(0,0,576,288,night);
+  for(let i=0;i<64;i++){
+    const x=12+i%8*70,y=10+Math.floor(i/8)*34;
+    const active=i===bank;
+    const highlight=bank>=0&&(i%8===bank%8||Math.floor(i/8)===Math.floor(bank/8));
+    const outline=active?gold:highlight?[61,99,158]:[28,48,84];
+    box(x+3,y,56,28,outline);box(x,y+3,62,22,outline);
+    box(x+1,y+1,60,26,outline);
+    box(x+2,y+2,58,24,active?[45,45,57]:dark);
+    for(let k=0;k<5;k++){
+      const j=i+64*k,u=x+6+k*10;
+      if(mask[j]){
+        line(u,y+10,u+8,y+18,rose);line(u+8,y+10,u,y+18,rose);
+        continue;
+      }
+      const {t,power}=signal(cells,j*48,values);
+      const id=t<32?t-20:t-76;
+      const word=lex.values[id];
+      const colour=word&&Object.hasOwn(hues,word)?hues[word]:palette[id%palette.length];
+      const h=Math.max(2,Math.round(18*power));
+      box(u,y+5,8,18,[21,37,66]);
+      box(u,y+23-h,8,h,power>.08?blend(steel,colour,power):[48,73,111]);
     }
   }
   return pixels;

@@ -33,11 +33,12 @@ def download(page, selector, filename):
         assert archive.namelist() and archive.testzip() is None, filename
         if filename.endswith('.softn'):
             manifest = json.loads(archive.read('manifest.json'))
-            assert manifest['id'] == 'com.neuralautomata.recall' and manifest['version'].startswith('3.')
+            assert manifest['id'] == 'com.neuralautomata.recall' and manifest['version'].startswith('4.')
         else:
             assert archive.read('recall.softn') == (site / 'downloads/recall.softn').read_bytes()
             assert archive.read('experiments/discourse/lexicon.mjs')
-            for folder in ('recall', 'phrasing', 'discourse'):
+            assert archive.read('experiments/conversation/lexicon.mjs')
+            for folder in ('recall', 'phrasing', 'discourse', 'conversation'):
                 for member in ('weights.mjs', 'measurements.csv', 'checkpoints.npz'):
                     assert archive.read('experiments/' + folder + '/' + member)
 
@@ -65,10 +66,12 @@ def exercise(page, backend, width):
             const saved = el('saved');
             return {
                 step: Number(counter[1]), missing: Number(text('missing')),
+                maintenance: text('maintenance'), loss: el('loss').value, pattern: el('pattern').value,
                 person: el('person').value, colour: el('colour').value,
                 wording: el('wording').value, input: el('turn').value, question: text('question'),
                 answer: text('answer'), finding: text('finding'), turns: Number(text('value1')),
                 version: text('model-name'), typing: !!el('turn').getClientRects().length,
+                tools: !!el('open-tools')?.getClientRects().length,
                 saved: saved?.getClientRects().length ? text('saved') : ''
             };
         }""")
@@ -91,7 +94,7 @@ def exercise(page, backend, width):
             const out = [];
             if (document.documentElement.scrollWidth > innerWidth + 1) out.push('page overflow');
             for (const id of ['trial','plot','teach','ask','visit','erase','damage','repair',
-                              'sample','colour','person','think','turn','send','wording','question','version',
+                              'sample','colour','person','think','turn','send',...(root.querySelector('#model-name').textContent==='Recall 4'?['topic','profile']:['wording']),'question','version',
                               'prediction','answer','focus-words']) {
                 const e = root.querySelector('#'+id);
                 if (!e) {out.push([id,'absent']); continue}
@@ -173,7 +176,7 @@ def exercise(page, backend, width):
             assert result['answer'] == target, (backend, width, phase, target, result)
         # Match the complete turn across all execution paths. A damaged
         # response can vary between model versions, even with the same mask.
-        observed = tuple(result[key] for key in ('question', 'answer', 'step', 'turns', 'missing'))
+        observed = tuple(result[key] for key in ('question', 'answer', 'step', 'turns', 'missing', 'maintenance'))
         reference = expected.setdefault(phase, observed)
         assert reference == observed, (backend, width, phase, observed, reference)
         return result
@@ -197,7 +200,7 @@ def exercise(page, backend, width):
         press('send')
         if reject:
             result = wait(phase, lambda s: s['finding'] != before['finding'])
-            for key in ('step', 'turns', 'missing'):
+            for key in ('step', 'turns', 'missing', 'maintenance'):
                 assert result[key] == before[key], (phase, key, before, result)
             return compare(phase, result)
         result = wait(phase, lambda s: s['step'] > before['step'] and
@@ -220,9 +223,9 @@ def exercise(page, backend, width):
     def reload(state):
         page.reload()
         restored = ready()
-        assert restored['version'] == 'Recall 3', restored
-        if state['version'] == 'Recall 2':
-            restored = switch(2)
+        assert restored['version'] == 'Recall 4' and restored['tools'], restored
+        if state['version'] != restored['version']:
+            restored = switch(int(state['version'].split()[-1]))
         assert restored['version'] == state['version'], (state, restored)
         assert restored['step'] == state['step'], (backend, 'step after reload', state, restored)
         assert restored['missing'] == state['missing'], (backend, 'missing after reload', state, restored)
@@ -230,17 +233,112 @@ def exercise(page, backend, width):
         return restored
 
     def switch(number):
-        press('version')
-        return wait('switch to Recall ' + str(number), lambda s:
-                    s['version'] == 'Recall ' + str(number) and s['typing'] == (number != 1))
+        assert 1 <= number <= 4
+        state = wait('before switching versions')
+        current = int(state['version'].split()[-1])
+        while current != number:
+            current = 4 if current == 1 else current - 1
+            press('version')
+            state = wait('switch to Recall ' + str(current), lambda s:
+                         s['version'] == 'Recall ' + str(current) and s['typing'] == (current != 1)
+                         and s['tools'] == (current >= 3))
+        return state
 
     def erase():
         press('erase')
         return wait('erase local memory', lambda s: s['step'] == s['missing'] == 0)
 
+    def protection(version, cells):
+        # Run on an empty board in both players. A joined message runs one
+        # protection cycle, even with two writes and a trailing question.
+        name = 'Recall ' + str(version)
+        start = wait(name + ' empty board')
+        assert start['version'] == name and start['maintenance'] == '0 quiet steps', start
+        first = send(name + ' protected writes',
+                     'Mira likes teal and Niko likes blue. What does Mira like?', 'teal', facts=2)
+        assert first['maintenance'] == '4 quiet steps', first
+        choose('loss', '100')
+        choose('pattern', 'banks')
+        press('damage')
+        lost = wait(name + ' full bank loss', lambda s: s['missing'] == cells)
+        assert lost['maintenance'] == first['maintenance'], lost
+
+        def unavailable(action):
+            phase = name + ' lost bank via ' + action
+            before = choose('person', 'Mira')
+            assert before['answer'] != 'Unavailable', before
+            press(action)
+            result = wait(phase, lambda s: s['answer'] == 'Unavailable'
+                          and 'unavailable' in s['finding'].lower())
+            for field in ('turns', 'missing', 'maintenance'):
+                assert result[field] == before[field], (phase, field, before, result)
+            compare(phase, result, 'Unavailable')
+
+        unavailable('ask')
+        layout()
+        # Writing to a different person must leave the lost bank marked
+        # unavailable. A temporary repair cannot recover a column with no donor.
+        other = send(name + ' restart Niko', 'Niko likes gold.')
+        assert 0 < other['missing'] < cells and other['maintenance'] == '8 quiet steps', other
+        unavailable('think')
+        restored = send(name + ' restart Mira', 'Mira likes orange.')
+        assert 0 < restored['missing'] < other['missing'], (other, restored)
+        assert restored['maintenance'] == '12 quiet steps', restored
+        assert ask(name + ' recovered Mira', 'orange')['maintenance'] == restored['maintenance']
+        choose('person', 'Niko')
+        assert ask(name + ' preserved Niko', 'gold')['maintenance'] == restored['maintenance']
+        choose('loss', '50')
+        choose('pattern', 'scatter')
+        cleared = erase()
+        assert cleared['maintenance'] == '0 quiet steps', cleared
+
     page.goto(base + ('softn/#recall' if guest else 'experiments/recall/'))
     start = ready()
-    assert start['version'] == 'Recall 3' and start['typing'], start
+    assert start['version'] == 'Recall 4' and start['typing'] and start['tools'], start
+    assert (start['person'], start['colour'], start['step'], start['missing']) == ('Mira', 'teal', 0, 0), start
+    assert teach('teal')['step'] == 5
+    assert ask('conversation controls', 'teal')['step'] == 11
+    erase()
+
+    # Changing a city must preserve the other attributes of the same person.
+    send('first person', 'I live in Sydney and work as a chef. What do you remember about me?', '2 facts', facts=2)
+    send('first person correction', 'Actually, I moved to Melbourne.')
+    send('first person retained', 'What do I do for work?', 'chef')
+    send('first person location', 'Where do I live?', 'Melbourne')
+    erase()
+    send('three attributes', 'Mira lives in Hobart and works as a nurse. She likes tea.', facts=3)
+    send('city by pronoun', 'Where does she live?', 'Hobart')
+    send('move by pronoun', 'She moved to Perth.')
+    send('unchanged job', 'What does she do for work?', 'nurse')
+    summary = send('summary after move', 'Tell me about Mira', '3 facts')
+    for value in ('Perth', 'tea', 'nurse'):
+        assert value in summary['finding'], summary
+    assert 'Hobart' not in summary['finding'], summary
+    layout()
+    send('new preference', 'Mira likes teal.')
+    send('preference by name', 'What does Mira like?', 'teal')
+    send('second city', 'Niko lives in Darwin.')
+    send('city after other writes', 'Where does Mira live?', 'Perth')
+    send('same topic, new person', 'What about Niko?', 'Darwin')
+    send('missing attribute', "What is Niko's job?", 'Unknown')
+    send('no partial update', 'Mira moved to Oslo and Niko does not like tea.', reject=True)
+    send('city after rejection', 'Where does Mira live?', 'Perth')
+    send('new attribute', "Mira's favourite book is The Wind in the Willows.")
+    long_answer = send('custom topic by pronoun', "What is her favourite book?", 'The Wind in the Willows')
+    layout()
+    if width < 500:
+        page.set_viewport_size({'width': 320, 'height': 920})
+        layout()
+        page.set_viewport_size({'width': width, 'height': 920})
+    reload(long_answer)
+    send('conversation context after reload', 'Where does she live?', reject=True)
+    send('restored city', 'Where does Mira live?', 'Perth')
+    send('restored job', 'What does she do for work?', 'nurse')
+    visit()
+    send('conversation context after visit', 'Where does she live?', reject=True)
+    fourth = send('restored preference', 'What does Mira like?', 'teal')
+
+    start = switch(3)
     assert (start['person'], start['colour'], start['step'], start['missing']) == ('Mira', 'teal', 0, 0), start
     teach('teal')
     ask('default controls', 'teal')
@@ -306,6 +404,8 @@ def exercise(page, backend, width):
     ask('original plain', 'teal')
     choose('wording', 'after')
     assert ask('original shifted')['answer'] in ('likes', 'prefers', 'like', 'prefer')
+    assert switch(4)['step'] == fourth['step']
+    send('fourth version restored', 'Where does Mira live?', 'Perth')
     assert switch(3)['step'] == third['step']
     send('third version restored', 'What does Mira like?', 'peach sorbet')
     assert switch(2)['step'] == current['step']
@@ -348,6 +448,19 @@ def exercise(page, backend, width):
     layout()
     reload(erase())
     send('forgotten after erase', 'What does Zuri like?', reject=True)
+    protection(3, 80)
+    switch(4)
+    send('conversation after older erases', "What is Mira's favourite book?", 'The Wind in the Willows')
+    send('unchanged conversation preference', 'What does Mira like?', 'teal')
+    press('damage')
+    loss = wait('half of conversation cells missing', lambda s: s['missing'] == 160)
+    reload(retry('temporary repair of conversation', loss))
+    press('repair')
+    wait('repair conversation cells', lambda s: s['missing'] < 160)
+    layout()
+    reload(erase())
+    send('conversation cleared', 'Where does Mira live?', reject=True)
+    protection(4, 320)
     if width > 500:
         if guest:
             download(page, '[data-app="recall"] a[download][href*="/recall.softn"]', 'recall.softn')

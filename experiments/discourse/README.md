@@ -22,6 +22,14 @@ The grammar recognises a limited set of ways to express positive preferences in 
 
 When local storage works, each player and version keeps its own saved state. Recall 3 stores readable names and preferences, numeric cells, a damage mask and counters. Use fictional inputs. New visit and reload clear pronoun focus. Clear memory removes this version's saved data. The spelling lists are also cleared.
 
+## Repair in the current player
+
+Select **Try Recall 3** in Recall 4. Both versions now apply [four quiet steps](protect.mjs) after the last statement in a message, before a final question or save. This copies the latest cell down each column without processing more words. It replaces the older rows. The original [turn handler](turns.mjs), checkpoints, probe and historical measurements remain available without this protection.
+
+The player records revision numbers and validity separately from the vectors. Recall 3 uses 464 extra bytes of arrays plus a counter. Each repair round copies only from neighbours that were current at its start. With a missing head, **Ask with repair** tries a temporary copy. **Repair** keeps the result. With no current donor, the answer is unavailable until that preference is taught again. The bookkeeping assumes erasure is detectable and revision numbers survive.
+
+Old saves have no revision numbers. Importing their spellings leaves the original save in place and requires teaching the facts again. Clearing Recall 3 removes both saves. Run `node experiments/discourse/protect-test.mjs` to check the original stale answer, protected corrections, all 32 erasure patterns in one column, and reload validation.
+
 ## What the network learns
 
 [The model](discourse.py) extends [Recall 2](../phrasing/README.md) with a 48-number vector f. Each word w has a trainable scalar gate g = sigmoid(retain[w]). All gates start at sigmoid(−2). The update is f ← f + g (embedding[w] − f). On a reference token, the shared rule consumes the previous f in place of that token's embedding. It still updates f using the raw token. No loss supplies the name to the focus vector.
