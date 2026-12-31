@@ -1,0 +1,63 @@
+.paper{margin:0 auto;width:min(790px,90%);padding:62px 0 90px}
+.paper section+section{margin-top:74px}
+.paper-label,.paper figure figcaption,.paper .split span{font:500 13px/1.45 var(--mono);letter-spacing:.02em;color:var(--blue)}
+.paper-label{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;border-bottom:1px solid #b6c7f4;padding-bottom:14px;margin-bottom:28px}
+.paper h1{font-size:clamp(40px,5.2vw,70px);line-height:1.03;letter-spacing:-.055em;max-width:770px}
+.paper p{margin-top:17px;font-size:18px;line-height:1.62;color:#313a4d}
+.paper .lead{font-size:clamp(20px,2vw,24px);color:#4a5266;margin-top:22px;line-height:1.47}
+.paper-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 42px}
+.paper a:not(.button){color:#144adc;text-decoration:underline;text-decoration-color:#b5c9ff;text-underline-offset:.16em}
+.paper h2{font-size:clamp(30px,3vw,41px);letter-spacing:-.045em;margin-top:34px}
+.paper h3{font-size:clamp(23px,2.25vw,28px);margin-top:32px;letter-spacing:-.035em}
+.paper .caption{font-size:15px;line-height:1.6;color:#525e73}
+.paper figure,.paper .equation{margin:26px 0 0;background:#eff4ff;padding:25px;border-radius:14px}
+.paper figcaption{margin-bottom:18px}
+.paper .setup{margin-bottom:7px}
+.comparison strong{font-size:21px}
+.paper .split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:19px}
+.paper .split div,.pipeline li{padding:16px;background:white;border-radius:8px;color:#182b54}
+.paper .split span,.pipeline strong,.equation strong{display:block;margin-bottom:6px}
+.paper .pipeline ol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;list-style:none;margin:0}
+.paper .pipeline strong{font-size:17px}
+.paper .pipeline li{font-size:14px}
+.paper .equation{border-left:3px solid var(--blue);border-radius:0 12px 12px 0}
+.paper .scroll{overflow-x:auto}
+.paper table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper td,.paper th{padding:8px 5px;border-bottom:1px solid #d4def3;text-align:right;font-weight:430}
+.paper th:first-child{text-align:left}
+.paper thead th,.paper tbody tr:last-child>*{font-weight:630;color:#123aa8}
+.paper tbody tr:nth-child(4n)>*{border-bottom-color:#6082cd}
+.paper .scores div{display:grid;grid-template-columns:145px 1fr 65px;align-items:center;gap:14px;margin-top:8px;font-size:16px}
+.paper meter{width:100%;height:22px;appearance:none;border:0;background:none}
+.paper meter::-webkit-meter-bar{background:#d8e4ff;border:none;border-radius:7px}
+.paper meter::-webkit-meter-optimum-value{background:#174ef6;border-radius:7px}
+.paper meter::-moz-meter-bar{background:#174ef6}
+.paper .scores b{font:500 14px var(--mono);text-align:right}
+@media screen and (max-width:630px){
+  .paper{padding:30px 0 50px}.paper-label{font-size:11px}.paper p{font-size:16px}
+  .paper .split,.paper .pipeline ol{grid-template-columns:1fr}
+  .paper .scores div{grid-template-columns:107px 1fr 50px;font-size:13px;gap:6px}.paper .scores b{font-size:11px}
+  .paper figure,.paper .equation{padding:16px}.paper-actions{gap:11px}.paper table{font-size:12px}
+  .paper td,.paper th{padding:7px 4px}.paper .button{font-size:14px}
+}
+@page{size:A4;margin:18mm 19mm 20mm}
+@media print{
+  body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  header,footer,.paper-actions,body>a{display:none!important}
+  .paper{padding:0;width:100%;margin:0}
+  .paper section+section{break-before:page;margin-top:0}
+  .paper-label{margin-bottom:22px;font-size:10pt}
+  .paper h1{font-size:34pt}.paper h2{font-size:21pt;margin-top:19px}.paper h3{font-size:16pt;margin-top:18px}
+  .paper p{font-size:11pt;line-height:1.46;margin-top:11px}
+  .paper .caption,.paper .pipeline li,.paper table{font-size:9.8pt;line-height:1.39}
+  .paper .lead{font-size:14pt;margin-top:15px}
+  .paper figure,.paper .equation{margin-top:17px;padding:17px;border-radius:8px;font-size:10.5pt}
+  .paper .split div,.paper .pipeline li{padding:12px}
+  .paper figcaption{margin-bottom:12px}
+  .paper table{font-variant-numeric:tabular-nums}
+  .paper td,.paper th{padding:5px}
+  .paper .scroll{overflow:visible}
+  .paper .split span,.paper figure figcaption{font-size:9pt}
+  .paper .split{margin-top:12px}
+  .paper .scores div{font-size:11pt}
+}

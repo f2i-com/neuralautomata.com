@@ -8,7 +8,7 @@ export function labNav(items,current,app=false){
   const selected=directory.get(current);
   const groups=topics(app);
   const shelf=id=>{
-    if(isRecallStudy(id))return 3;
+    if(id==='recall-chat'||isRecallStudy(id))return 3;
     if(id==='recall'||series.some(([key])=>key===id))return 0;
     return selectedApps.some(([key])=>key===id)?2:1;
   };

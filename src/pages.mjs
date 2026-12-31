@@ -1,4 +1,5 @@
 import {roadmap} from './roadmap.mjs';
+import {paper} from './chat-paper.mjs';
 import {studies, repo, nativeLab, f2i} from './content.mjs';
 import {trials,trialPage} from './trials.mjs';
 import {softn,apps} from './softn.mjs';
@@ -49,7 +50,7 @@ const page=(path,title,description,main,script='')=>{
 ${script==='recall'?'<link rel="stylesheet" href="@/recall.css">':''}
 ${script?.startsWith('recall')?'<link rel="stylesheet" href="@/recall-labs.css">':''}
 ${script==="patterns"||trials.some(([key])=>key===script)?'<link rel="stylesheet" href="@/patterns.css"><link rel="stylesheet" href="@/trials.css">':''}
-${script==="player"?'<link rel="stylesheet" href="@/player.css">':''}
+${script==="player"?'<link rel="stylesheet" href="@/player.css">':path==='research/recall-chat/index.html'?'<link rel="stylesheet" href="@/chat-paper.css">':''}
 ${['patterns','player'].includes(script)||trials.some(([key])=>key===script)?'<link rel="stylesheet" href="@/lab-nav.css">':''}
 ${main.includes('data-catalogue')?'<link rel="stylesheet" href="@/catalogue.css"><script defer src="@/catalogue.js"></script>':''}
 <script defer src="@/site.js"></script>${script!=='recall-conversation'&&(script==='patterns'||trials.some(([key])=>key===script))?'<script defer src="@/compare.js"></script>':''}${script?`<script defer src="@/${script}.js"></script>`:''}
@@ -87,6 +88,7 @@ function home(){
     <p>Drag the cube or use the arrow keys to rotate it. Pause, step by one generation, reset the view or shuffle the starting pattern.</p>
     <p>On this 27 × 27 × 27 grid, a fixed core stays alive. Each other cell counts its 26 neighbours. A live cell survives with 10 to 21 neighbours. An empty cell turns on with 12, 14 or 16. The small cubes floating outside the grid are decorative.</p>
     <p><a href="${zipp}">ZIPP</a> runs this hand-written rule. The <a href="@/playground/index.html">playground</a> lets you try the trained models.</p></dialog>
+    ${chatFeature()}
     <section id="research" class="selected">
       <div class="sectionhead"><h2>Selected research</h2><div class="study-links"><a class="more" href="@/softn/index.html?category=selected-research">Try in SoftN ${icon('right')}</a><a class="more" href="@/research/index.html">View all research ${icon('right')}</a></div></div>
       ${cards(selected)}
@@ -97,10 +99,17 @@ function home(){
     </section>
   </div>`,'automaton');
 }
+function chatFeature(){
+  return `<section class="strip"><div><span class="eyebrow">Recall Chat · 50M</span><h2>Can it follow a<br>change of plan?</h2></div>
+      <div><p>Chat with our language model trained from scratch. Hide the earlier messages and ask again. The whole model runs on your device in SoftN.</p>
+      <div class="study-links"><a class="more" href="@/softn/index.html#recall-chat">Open chat ${icon('right')}</a><a class="more" href="@/research/recall-chat/index.html">Technical paper ${icon('right')}</a></div></div>
+    </section>`;
+}
 function research(){
   return page('research/index.html','Research','Studies of memory, language and patterns in small neural systems. Inspect the controls, measurements and limits of each experiment.',`
   <div class="wrap indexpage">
     <div class="intro"><div class="eyebrow">Neural Automata</div><h1>Research</h1><p>Change one rule or input at a time and see how it affects a whole system of cells.</p></div>
+    ${chatFeature()}
     <section><div class="sectionhead"><h2>Interactive studies</h2><a class="more" href="@/playground/index.html">Open playground ${icon('right')}</a></div>${cards(selected)}</section>
     ${gallery(icon)}
     <section><div class="sectionhead"><h2>Research notes</h2></div>${cards(studies.filter(s=>!s.experiment))}</section>
@@ -146,5 +155,6 @@ export function pages(){
     page('experiments/index.html','Pattern lab',`Run ${trials.length+3} cellular automata. Experiment with memory, growth, communication and self-repair.`,lab(icon),'patterns'),
     ...trials.map(([key,title,description])=>page('experiments/'+key+'/index.html',title,description,trialPage(key,icon,patternHeader(key)) ,key)),
     page('softn/index.html','SoftN projects',`Run ${apps.length} portable experiments on emergent patterns, local memory, signal propagation and repair.`,softn(icon),'player'),
+    page('research/recall-chat/index.html','How Recall Chat uses conversational context','A technical paper on training a 49.75M-parameter language model from scratch, measuring conversational context and running it locally on ZIPP in SoftN.',paper),
     page('404.html','Page not found','The page you requested could not be found.',`<div class="wrap intro"><span class="eyebrow">404</span><h1>Page not found</h1><a class="button primary" href="@/index.html">Back home ${icon('right')}</a></div>`)];
 }

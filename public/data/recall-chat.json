@@ -1,0 +1,2644 @@
+{
+  "study": 6,
+  "tests": {
+    "blind": "0cff4475e767551b9dbcd857fd5010a7e9b1f451f062e3bdcaa2f5b17ca10115",
+    "human": "a4b05680f0cb3c8d0ddf95844adf47f5fc793fe10d8c4a04a0e08604de08bcd8",
+    "v5": "23d2491f7e6b9172e00a44cad3d3967d51a2def646053fc1f69745e21227805c"
+  },
+  "heldout": "cdf5bc16f17b03a732bd676447af5c4430e7da2632222188ad5b5bd9ba0789f8",
+  "natural": "4dadd4163adc5565a558fe0bb389cb4cc11b23f35d3a85e90efc1707c741433d",
+  "script": "abe4c305078607e15a3cb3c90fbea577e88f7082beccdaab8dfa94d5d4533f75",
+  "humanScript": "f67212134f6e9c92c7614fa4e93fc2542bcbb0bd4f4c61349a6f2e60b434f697",
+  "measurement": "84824fbdc8418c62e52d353597f5879adbedfb952866ca0fba9fc5b1ddb37294",
+  "source": {
+    "measurement": "0391860ceba372eeb56540e65e0c648fa999e901d2a464013fd3d4bee33539bd",
+    "dependencies": {
+      "context6.py": "ae13062c7308e0f96beb58d54ad3bcc18487de1b8fff7bd2fb91e13d058df6c0",
+      "contrast5.py": "512251c04d00cb332050c9d321dca80bba2ee51dd159173b0591e89906f9f3a9",
+      "contrast5_test.py": "2eb958765fc9183266e3e6f1da824870d71ce69418854676a1303abac1f51d5f",
+      "english_study.py": "c06b0bb017313bdeb8e39f0a2e8e134a06f8fbb5e670fe9fa3aff2d0ad39aa1f",
+      "english_train.py": "8c957d7e3e7281e174824cc6d1ba131afde82570b8c3b81c3a066e0048311241",
+      "model.py": "b64de9e90ac10ac6745da50bddd1b1fcf27472c321f2438152db6ef227cb2990",
+      "export_runtime.py": "5eb0762261fd50f39a28845dc20aa75176fda663750d45d978fa7bfd66ac5b60",
+      "natural_test.py": "a198cdfef5b76bde4dca78b79b5a3960ecc54667fa1412b4614e1ce5921495de"
+    }
+  },
+  "recipe": {
+    "data": "badd87d9a36778e218acaf95961d4bb97c0de00c114bf6ba34586bb71e9ab681",
+    "tokenizer": "82a4f75e0e840492f5e168b23b9c8a40d80febdcce8d40c0209f6fd06ace7089",
+    "seed": 60517,
+    "batch": 40,
+    "rate": 5.5e-05,
+    "code": {
+      "contrast5.py": "512251c04d00cb332050c9d321dca80bba2ee51dd159173b0591e89906f9f3a9",
+      "context6.py": "ae13062c7308e0f96beb58d54ad3bcc18487de1b8fff7bd2fb91e13d058df6c0",
+      "fast4.py": "185ed5824ce0e52f851c02150c499a8ec0ed259edaabfb06ddf5e81e3df27a31",
+      "model.py": "b64de9e90ac10ac6745da50bddd1b1fcf27472c321f2438152db6ef227cb2990"
+    }
+  },
+  "lengths": {
+    "blind": {
+      "maxPrefix": 90,
+      "maxTarget": 32,
+      "croppedPrompt": 0,
+      "clippedTarget": 0
+    },
+    "human": {
+      "maxPrefix": 149,
+      "maxTarget": 48,
+      "croppedPrompt": 0,
+      "clippedTarget": 0
+    },
+    "v5": {
+      "maxPrefix": 61,
+      "maxTarget": 17,
+      "croppedPrompt": 0,
+      "clippedTarget": 0
+    },
+    "natural": {
+      "maxPrefix": 41,
+      "croppedPrompt": 0
+    },
+    "heldout": {
+      "rows": 5184,
+      "tokens": 253307,
+      "croppedPrompt": 705,
+      "clippedTarget": 35
+    }
+  },
+  "metrics": {
+    "sides": "Strictly lower mean raw NLL per reply token, including end, than the swapped reply",
+    "both": "Both independent history-specific decisions correct on the same pair",
+    "joint": "Lower sum of two matched NLL means than the swapped assignment",
+    "meanMargin": "Mean swapped minus matched NLL, equally weighted by side",
+    "ties": "Exact side ties count as misses",
+    "bootstrap": {
+      "unit": "pair",
+      "draws": 10000,
+      "seed": 60091,
+      "interval": "percentile 95%",
+      "change": "first minus second in percentage points",
+      "natural": "Family resampling across 20 families, 5000 draws, seed 20173"
+    }
+  },
+  "models": {
+    "full-prior": {
+      "model": "52723734eb2d1c019857ee6d15df95d8bb6d501fe5b1bdc5b08553df829ba404",
+      "files": {
+        "blind.jsonl": "d763b84371b3932f67569585019e4d14ccb6405e86c82535439523095614d55e",
+        "human.jsonl": "f81a46db6ebd2f4fc61937869a60c3400ec48652d0d562e3cfd6cedfc11bc861",
+        "v5.jsonl": "87fb90c2ef2f3fd3f796ae40ce7ead3220138b6e69b8145855aa1e3598fb0759",
+        "generated.jsonl": "1921e4b12a4a998920f7281e478b762431bd682d432a0efbc270eb0661a6776c",
+        "natural.jsonl": "aa17f7e02b0fc2c99beb53774f603e6bc2fcb56496e46338eeaecae6f8041234"
+      },
+      "nll": 1.7275701312865557,
+      "history": {
+        "passed": 33,
+        "repeat": 5,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "alone": {
+        "passed": 50,
+        "repeat": 8,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "blind": {
+        "pairs": 60,
+        "both": 12,
+        "sides": 65,
+        "joint": 33,
+        "ties": 0,
+        "meanMargin": 0.054204,
+        "families": {
+          "correction": {
+            "pairs": 20,
+            "both": 7,
+            "sides": 22,
+            "joint": 11,
+            "ties": 0,
+            "meanMargin": 0.016781
+          },
+          "intent": {
+            "pairs": 20,
+            "both": 3,
+            "sides": 22,
+            "joint": 15,
+            "ties": 0,
+            "meanMargin": 0.164838
+          },
+          "reference": {
+            "pairs": 20,
+            "both": 2,
+            "sides": 21,
+            "joint": 7,
+            "ties": 0,
+            "meanMargin": -0.019009
+          }
+        }
+      },
+      "human": {
+        "pairs": 24,
+        "both": 21,
+        "sides": 45,
+        "joint": 24,
+        "ties": 0,
+        "meanMargin": 1.093132,
+        "families": {
+          "coffee": {
+            "pairs": 13,
+            "both": 10,
+            "sides": 23,
+            "joint": 13,
+            "ties": 0,
+            "meanMargin": 1.102832
+          },
+          "movie": {
+            "pairs": 4,
+            "both": 4,
+            "sides": 8,
+            "joint": 4,
+            "ties": 0,
+            "meanMargin": 1.445429
+          },
+          "pizza": {
+            "pairs": 7,
+            "both": 7,
+            "sides": 14,
+            "joint": 7,
+            "ties": 0,
+            "meanMargin": 0.873807
+          }
+        }
+      },
+      "v5": {
+        "pairs": 24,
+        "both": 2,
+        "sides": 22,
+        "joint": 15,
+        "ties": 0,
+        "meanMargin": 5.9e-05,
+        "families": {
+          "empathy": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 3,
+            "ties": 0,
+            "meanMargin": 0.047387
+          },
+          "limits": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.138063
+          },
+          "practical": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": -0.030317
+          },
+          "reference": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 5.3e-05
+          },
+          "revision": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.152327
+          },
+          "social": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 3,
+            "ties": 0,
+            "meanMargin": 0.02684
+          },
+          "taste": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": 0.00119
+          },
+          "timing": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.058945
+          }
+        }
+      }
+    },
+    "full-individual": {
+      "model": "84355990bf18ed17a20943e08cb50b655c534bf9d04f2d2e7c3ca340e59c9f2f",
+      "files": {
+        "blind.jsonl": "7f2f694d935bf9a3f24c31100de13f81c35e3b245691633925e09be50b4099fd",
+        "human.jsonl": "c49c5efeba6354a544d1a30a42ae66aa261fc5371d40587e6ccba5526a3358fe",
+        "v5.jsonl": "4a271e5dea3dd771340ae74abf3ca4ba846d79cfe412651df9fa8b03a7f155b5",
+        "generated.jsonl": "60bdcc468852d2aefc91faee92f264f371bdbce9e0efd889ea177503e87c1b4a",
+        "natural.jsonl": "5a406e5e5370505124156b56d47afb4fc667cc59ecf16ca10a841bba42b0f910"
+      },
+      "nll": 1.7773519703185408,
+      "history": {
+        "passed": 36,
+        "repeat": 2,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "alone": {
+        "passed": 44,
+        "repeat": 16,
+        "invalid": 0,
+        "atLimit": 1
+      },
+      "blind": {
+        "pairs": 60,
+        "both": 10,
+        "sides": 64,
+        "joint": 35,
+        "ties": 0,
+        "meanMargin": 0.050403,
+        "families": {
+          "correction": {
+            "pairs": 20,
+            "both": 5,
+            "sides": 20,
+            "joint": 10,
+            "ties": 0,
+            "meanMargin": -0.007107
+          },
+          "intent": {
+            "pairs": 20,
+            "both": 4,
+            "sides": 24,
+            "joint": 16,
+            "ties": 0,
+            "meanMargin": 0.191875
+          },
+          "reference": {
+            "pairs": 20,
+            "both": 1,
+            "sides": 20,
+            "joint": 9,
+            "ties": 0,
+            "meanMargin": -0.033558
+          }
+        }
+      },
+      "human": {
+        "pairs": 24,
+        "both": 21,
+        "sides": 45,
+        "joint": 24,
+        "ties": 0,
+        "meanMargin": 1.191687,
+        "families": {
+          "coffee": {
+            "pairs": 13,
+            "both": 10,
+            "sides": 23,
+            "joint": 13,
+            "ties": 0,
+            "meanMargin": 1.207079
+          },
+          "movie": {
+            "pairs": 4,
+            "both": 4,
+            "sides": 8,
+            "joint": 4,
+            "ties": 0,
+            "meanMargin": 1.522555
+          },
+          "pizza": {
+            "pairs": 7,
+            "both": 7,
+            "sides": 14,
+            "joint": 7,
+            "ties": 0,
+            "meanMargin": 0.974036
+          }
+        }
+      },
+      "v5": {
+        "pairs": 24,
+        "both": 4,
+        "sides": 25,
+        "joint": 14,
+        "ties": 0,
+        "meanMargin": 0.027213,
+        "families": {
+          "empathy": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 3,
+            "ties": 0,
+            "meanMargin": 0.063029
+          },
+          "limits": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.11992
+          },
+          "practical": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": -0.012431
+          },
+          "reference": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 0,
+            "ties": 0,
+            "meanMargin": -0.023551
+          },
+          "revision": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.428852
+          },
+          "social": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.029357
+          },
+          "taste": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.022059
+          },
+          "timing": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": -0.169688
+          }
+        }
+      }
+    },
+    "full-joint": {
+      "model": "e7207ee6d947fa14a628646e94cfd895c12b1129e3bcc0db657f5791bd01b0ae",
+      "files": {
+        "blind.jsonl": "62af51dc16ae2585afde5751d2c67e0ba4f0d24114384392c16d1c5351ce6ffd",
+        "human.jsonl": "7a77560f04e2a59e96295b560c96e687167424c9394414323ceee8b81d8b1ae5",
+        "v5.jsonl": "eb9fe5e860257e7576874fa0c54143df4541d191ed4c0c3ea570a80fab49ac41",
+        "natural.jsonl": "b753b36d37c3e561bb1bb66bc4cf48cfad6a18316190dd7f88a106a500eb0be5"
+      },
+      "nll": 1.7720715051130902,
+      "history": {
+        "passed": 37,
+        "repeat": 6,
+        "invalid": 0,
+        "atLimit": 1
+      },
+      "alone": {
+        "passed": 47,
+        "repeat": 13,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "blind": {
+        "pairs": 60,
+        "both": 10,
+        "sides": 63,
+        "joint": 35,
+        "ties": 0,
+        "meanMargin": 0.049666,
+        "families": {
+          "correction": {
+            "pairs": 20,
+            "both": 4,
+            "sides": 18,
+            "joint": 9,
+            "ties": 0,
+            "meanMargin": -0.01182
+          },
+          "intent": {
+            "pairs": 20,
+            "both": 4,
+            "sides": 24,
+            "joint": 16,
+            "ties": 0,
+            "meanMargin": 0.189215
+          },
+          "reference": {
+            "pairs": 20,
+            "both": 2,
+            "sides": 21,
+            "joint": 10,
+            "ties": 0,
+            "meanMargin": -0.028398
+          }
+        }
+      },
+      "human": {
+        "pairs": 24,
+        "both": 20,
+        "sides": 44,
+        "joint": 24,
+        "ties": 0,
+        "meanMargin": 1.182864,
+        "families": {
+          "coffee": {
+            "pairs": 13,
+            "both": 10,
+            "sides": 23,
+            "joint": 13,
+            "ties": 0,
+            "meanMargin": 1.208021
+          },
+          "movie": {
+            "pairs": 4,
+            "both": 4,
+            "sides": 8,
+            "joint": 4,
+            "ties": 0,
+            "meanMargin": 1.512534
+          },
+          "pizza": {
+            "pairs": 7,
+            "both": 6,
+            "sides": 13,
+            "joint": 7,
+            "ties": 0,
+            "meanMargin": 0.94776
+          }
+        }
+      },
+      "v5": {
+        "pairs": 24,
+        "both": 3,
+        "sides": 24,
+        "joint": 14,
+        "ties": 0,
+        "meanMargin": 0.02209,
+        "families": {
+          "empathy": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 3,
+            "ties": 0,
+            "meanMargin": 0.052512
+          },
+          "limits": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 0,
+            "ties": 0,
+            "meanMargin": -0.146314
+          },
+          "practical": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": -0.025914
+          },
+          "reference": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.020789
+          },
+          "revision": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.463437
+          },
+          "social": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.031701
+          },
+          "taste": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.007888
+          },
+          "timing": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": -0.185797
+          }
+        }
+      }
+    },
+    "full-repeat": {
+      "model": "94e3312cc3267d76cb06f065c439e260f7b164a1de7e4bae47a9e64b83331c88",
+      "files": {
+        "blind.jsonl": "cae7a95ba7d6ba2a442d5568ab10fff60d7ba28c38e822425b57d206ca9f9ddb",
+        "human.jsonl": "aa1597d8b0b31e282373a8f084c9a087aa6c015e39a5abb075079d97da08657b",
+        "v5.jsonl": "c35f30f3264bf3c860e47cd39b9f94c82ebfcaa58daa97ab8bb6c6dd8f72b1c7",
+        "natural.jsonl": "fdb012d9ebee7cdf5cb618b63232a4bf985850a840b73498e8819075e8b87282"
+      },
+      "nll": 1.7680850514224242,
+      "history": {
+        "passed": 36,
+        "repeat": 3,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "alone": {
+        "passed": 53,
+        "repeat": 11,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "blind": {
+        "pairs": 60,
+        "both": 12,
+        "sides": 66,
+        "joint": 32,
+        "ties": 0,
+        "meanMargin": 0.051708,
+        "families": {
+          "correction": {
+            "pairs": 20,
+            "both": 6,
+            "sides": 21,
+            "joint": 9,
+            "ties": 0,
+            "meanMargin": 0.011968
+          },
+          "intent": {
+            "pairs": 20,
+            "both": 4,
+            "sides": 24,
+            "joint": 15,
+            "ties": 0,
+            "meanMargin": 0.178354
+          },
+          "reference": {
+            "pairs": 20,
+            "both": 2,
+            "sides": 21,
+            "joint": 8,
+            "ties": 0,
+            "meanMargin": -0.035198
+          }
+        }
+      },
+      "human": {
+        "pairs": 24,
+        "both": 21,
+        "sides": 45,
+        "joint": 24,
+        "ties": 0,
+        "meanMargin": 1.162187,
+        "families": {
+          "coffee": {
+            "pairs": 13,
+            "both": 10,
+            "sides": 23,
+            "joint": 13,
+            "ties": 0,
+            "meanMargin": 1.180432
+          },
+          "movie": {
+            "pairs": 4,
+            "both": 4,
+            "sides": 8,
+            "joint": 4,
+            "ties": 0,
+            "meanMargin": 1.497271
+          },
+          "pizza": {
+            "pairs": 7,
+            "both": 7,
+            "sides": 14,
+            "joint": 7,
+            "ties": 0,
+            "meanMargin": 0.936825
+          }
+        }
+      },
+      "v5": {
+        "pairs": 24,
+        "both": 2,
+        "sides": 24,
+        "joint": 13,
+        "ties": 0,
+        "meanMargin": 0.016879,
+        "families": {
+          "empathy": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 3,
+            "ties": 0,
+            "meanMargin": 0.044422
+          },
+          "limits": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.137499
+          },
+          "practical": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": -0.022738
+          },
+          "reference": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 0,
+            "ties": 0,
+            "meanMargin": -0.02953
+          },
+          "revision": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.340329
+          },
+          "social": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.033938
+          },
+          "taste": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.00407
+          },
+          "timing": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.097956
+          }
+        }
+      }
+    },
+    "mid-prior": {
+      "model": "471b1b1a17f73552462bcd5bcf9e70675ed1036eb4389e7ecc3aa7af1e2a345b",
+      "files": {
+        "blind.jsonl": "b015ff6d490cdca6dedebd5fb07b1b2d406d2aaa079e943d115beafa1f090e1c",
+        "human.jsonl": "5ffed1673a415c0b6df5b7022c3fa61694f7849b14295310bf470a2ced672045",
+        "v5.jsonl": "e629bacc5d94a56664d8094debb06d6a95cfe0ae73bd8194eeff0373cdcc220f",
+        "natural.jsonl": "1160f5cc3b08f93151b379350ec6e094d9ec91e7ca59c36f8f46d221f224ea5b"
+      },
+      "nll": 1.7721102531157342,
+      "history": {
+        "passed": 41,
+        "repeat": 6,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "alone": {
+        "passed": 54,
+        "repeat": 10,
+        "invalid": 0,
+        "atLimit": 1
+      },
+      "blind": {
+        "pairs": 60,
+        "both": 10,
+        "sides": 65,
+        "joint": 33,
+        "ties": 0,
+        "meanMargin": 0.049268,
+        "families": {
+          "correction": {
+            "pairs": 20,
+            "both": 6,
+            "sides": 22,
+            "joint": 10,
+            "ties": 0,
+            "meanMargin": 0.004878
+          },
+          "intent": {
+            "pairs": 20,
+            "both": 3,
+            "sides": 23,
+            "joint": 13,
+            "ties": 0,
+            "meanMargin": 0.151428
+          },
+          "reference": {
+            "pairs": 20,
+            "both": 1,
+            "sides": 20,
+            "joint": 10,
+            "ties": 0,
+            "meanMargin": -0.008502
+          }
+        }
+      },
+      "human": {
+        "pairs": 24,
+        "both": 20,
+        "sides": 44,
+        "joint": 24,
+        "ties": 0,
+        "meanMargin": 1.080189,
+        "families": {
+          "coffee": {
+            "pairs": 13,
+            "both": 10,
+            "sides": 23,
+            "joint": 13,
+            "ties": 0,
+            "meanMargin": 1.114494
+          },
+          "movie": {
+            "pairs": 4,
+            "both": 4,
+            "sides": 8,
+            "joint": 4,
+            "ties": 0,
+            "meanMargin": 1.392333
+          },
+          "pizza": {
+            "pairs": 7,
+            "both": 6,
+            "sides": 13,
+            "joint": 7,
+            "ties": 0,
+            "meanMargin": 0.838112
+          }
+        }
+      },
+      "v5": {
+        "pairs": 24,
+        "both": 2,
+        "sides": 24,
+        "joint": 11,
+        "ties": 0,
+        "meanMargin": -0.002588,
+        "families": {
+          "empathy": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 3,
+            "ties": 0,
+            "meanMargin": 0.044596
+          },
+          "limits": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.148184
+          },
+          "practical": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 0,
+            "ties": 0,
+            "meanMargin": -0.038122
+          },
+          "reference": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.016581
+          },
+          "revision": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.198862
+          },
+          "social": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": 0.003092
+          },
+          "taste": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.014367
+          },
+          "timing": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 3,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.07873
+          }
+        }
+      }
+    },
+    "mid-individual": {
+      "model": "5d9a70909d23cb960acea60ea9af98a82efcbe1937a046c15f08b8eb88f5229a",
+      "files": {
+        "blind.jsonl": "c08eba40bc28c4b895c065cc597575c97ec32a3d8eaf3d02d01973965b9cc331",
+        "human.jsonl": "e86b17d283c9d87f117af1f75986284c310f756abe0379b98bda3693d0d0d1fc",
+        "v5.jsonl": "305922854c8c1e450f1b255204545de0055c3569d8241c11a0b80f19a2d8a39b",
+        "natural.jsonl": "1e5c986fe40b46b9947a7d5db4e72f95e6537a64297250e1c7368bfc474fe86e"
+      },
+      "nll": 1.822692895202979,
+      "history": {
+        "passed": 37,
+        "repeat": 6,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "alone": {
+        "passed": 41,
+        "repeat": 9,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "blind": {
+        "pairs": 60,
+        "both": 11,
+        "sides": 66,
+        "joint": 34,
+        "ties": 0,
+        "meanMargin": 0.040952,
+        "families": {
+          "correction": {
+            "pairs": 20,
+            "both": 5,
+            "sides": 22,
+            "joint": 11,
+            "ties": 0,
+            "meanMargin": -0.026706
+          },
+          "intent": {
+            "pairs": 20,
+            "both": 4,
+            "sides": 24,
+            "joint": 15,
+            "ties": 0,
+            "meanMargin": 0.176111
+          },
+          "reference": {
+            "pairs": 20,
+            "both": 2,
+            "sides": 20,
+            "joint": 8,
+            "ties": 0,
+            "meanMargin": -0.026549
+          }
+        }
+      },
+      "human": {
+        "pairs": 24,
+        "both": 21,
+        "sides": 45,
+        "joint": 24,
+        "ties": 0,
+        "meanMargin": 1.156973,
+        "families": {
+          "coffee": {
+            "pairs": 13,
+            "both": 10,
+            "sides": 23,
+            "joint": 13,
+            "ties": 0,
+            "meanMargin": 1.193512
+          },
+          "movie": {
+            "pairs": 4,
+            "both": 4,
+            "sides": 8,
+            "joint": 4,
+            "ties": 0,
+            "meanMargin": 1.447746
+          },
+          "pizza": {
+            "pairs": 7,
+            "both": 7,
+            "sides": 14,
+            "joint": 7,
+            "ties": 0,
+            "meanMargin": 0.922958
+          }
+        }
+      },
+      "v5": {
+        "pairs": 24,
+        "both": 1,
+        "sides": 24,
+        "joint": 15,
+        "ties": 0,
+        "meanMargin": 0.03048,
+        "families": {
+          "empathy": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 3,
+            "ties": 0,
+            "meanMargin": 0.055349
+          },
+          "limits": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": -0.094781
+          },
+          "practical": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.014982
+          },
+          "reference": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.026755
+          },
+          "revision": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.459222
+          },
+          "social": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.035589
+          },
+          "taste": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 3,
+            "ties": 0,
+            "meanMargin": 0.017111
+          },
+          "timing": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.186914
+          }
+        }
+      }
+    },
+    "mid-joint": {
+      "model": "31fef6ffeed376ce263cc76714dda5a2813717876e852a1d2191d548a0bf566b",
+      "files": {
+        "blind.jsonl": "123e70288b7221b813eb59e2f111a980302893f4a6ea715976de2da5bd72bbbb",
+        "human.jsonl": "9ebd5ce65926248824da618a8e9cad3f6168e294beeb774bfb640c41707e6695",
+        "v5.jsonl": "dd764c94b4178053fdbd766cb1b554b8b300e118285306197e9ae0d2c29f2c1c",
+        "natural.jsonl": "8a8fcc58a073ff237ecdf81254735bb6a981d7f9fad3214d62d0cc906844b8d0"
+      },
+      "nll": 1.8181388742208642,
+      "history": {
+        "passed": 40,
+        "repeat": 5,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "alone": {
+        "passed": 44,
+        "repeat": 13,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "blind": {
+        "pairs": 60,
+        "both": 10,
+        "sides": 64,
+        "joint": 36,
+        "ties": 0,
+        "meanMargin": 0.038385,
+        "families": {
+          "correction": {
+            "pairs": 20,
+            "both": 5,
+            "sides": 21,
+            "joint": 11,
+            "ties": 0,
+            "meanMargin": -0.032338
+          },
+          "intent": {
+            "pairs": 20,
+            "both": 3,
+            "sides": 23,
+            "joint": 15,
+            "ties": 0,
+            "meanMargin": 0.171649
+          },
+          "reference": {
+            "pairs": 20,
+            "both": 2,
+            "sides": 20,
+            "joint": 10,
+            "ties": 0,
+            "meanMargin": -0.024158
+          }
+        }
+      },
+      "human": {
+        "pairs": 24,
+        "both": 21,
+        "sides": 45,
+        "joint": 24,
+        "ties": 0,
+        "meanMargin": 1.147234,
+        "families": {
+          "coffee": {
+            "pairs": 13,
+            "both": 10,
+            "sides": 23,
+            "joint": 13,
+            "ties": 0,
+            "meanMargin": 1.193557
+          },
+          "movie": {
+            "pairs": 4,
+            "both": 4,
+            "sides": 8,
+            "joint": 4,
+            "ties": 0,
+            "meanMargin": 1.43713
+          },
+          "pizza": {
+            "pairs": 7,
+            "both": 7,
+            "sides": 14,
+            "joint": 7,
+            "ties": 0,
+            "meanMargin": 0.895551
+          }
+        }
+      },
+      "v5": {
+        "pairs": 24,
+        "both": 2,
+        "sides": 25,
+        "joint": 13,
+        "ties": 0,
+        "meanMargin": 0.018166,
+        "families": {
+          "empathy": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.048249
+          },
+          "limits": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": -0.107561
+          },
+          "practical": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.021088
+          },
+          "reference": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 0,
+            "ties": 0,
+            "meanMargin": -0.045816
+          },
+          "revision": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.454713
+          },
+          "social": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.02202
+          },
+          "taste": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 3,
+            "ties": 0,
+            "meanMargin": 0.013104
+          },
+          "timing": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.218291
+          }
+        }
+      }
+    },
+    "mid-repeat": {
+      "model": "e52b2a80c7d12007e9f514b63b8700923328d3081feae817ed121eff117e131e",
+      "files": {
+        "blind.jsonl": "68e9f43a60c1b12afcdbcb2b79f1471edb2afb6da0bb2d30a441bfd1153e446a",
+        "human.jsonl": "12cee880f6c09f98f709bd53e9467df60a0ed686040ecb4131466dd9a6879062",
+        "v5.jsonl": "ff9ee6b02df7de12831c3a77eb5cbb17bb838531ab86fbb07513cf8f8cf79f6e",
+        "natural.jsonl": "c2db625aa02ee3c7e7a1468892982e937a060874f789843f093e5727a2aa4c07"
+      },
+      "nll": 1.8131855557851175,
+      "history": {
+        "passed": 38,
+        "repeat": 6,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "alone": {
+        "passed": 38,
+        "repeat": 19,
+        "invalid": 0,
+        "atLimit": 1
+      },
+      "blind": {
+        "pairs": 60,
+        "both": 9,
+        "sides": 63,
+        "joint": 35,
+        "ties": 0,
+        "meanMargin": 0.044115,
+        "families": {
+          "correction": {
+            "pairs": 20,
+            "both": 5,
+            "sides": 22,
+            "joint": 11,
+            "ties": 0,
+            "meanMargin": -0.008444
+          },
+          "intent": {
+            "pairs": 20,
+            "both": 3,
+            "sides": 23,
+            "joint": 15,
+            "ties": 0,
+            "meanMargin": 0.161158
+          },
+          "reference": {
+            "pairs": 20,
+            "both": 1,
+            "sides": 18,
+            "joint": 9,
+            "ties": 0,
+            "meanMargin": -0.02037
+          }
+        }
+      },
+      "human": {
+        "pairs": 24,
+        "both": 21,
+        "sides": 45,
+        "joint": 24,
+        "ties": 0,
+        "meanMargin": 1.129256,
+        "families": {
+          "coffee": {
+            "pairs": 13,
+            "both": 10,
+            "sides": 23,
+            "joint": 13,
+            "ties": 0,
+            "meanMargin": 1.178019
+          },
+          "movie": {
+            "pairs": 4,
+            "both": 4,
+            "sides": 8,
+            "joint": 4,
+            "ties": 0,
+            "meanMargin": 1.415398
+          },
+          "pizza": {
+            "pairs": 7,
+            "both": 7,
+            "sides": 14,
+            "joint": 7,
+            "ties": 0,
+            "meanMargin": 0.875186
+          }
+        }
+      },
+      "v5": {
+        "pairs": 24,
+        "both": 2,
+        "sides": 25,
+        "joint": 15,
+        "ties": 0,
+        "meanMargin": 0.018824,
+        "families": {
+          "empathy": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 3,
+            "ties": 0,
+            "meanMargin": 0.046143
+          },
+          "limits": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": -0.116538
+          },
+          "practical": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.019954
+          },
+          "reference": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.017182
+          },
+          "revision": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.34344
+          },
+          "social": {
+            "pairs": 3,
+            "both": 1,
+            "sides": 4,
+            "joint": 2,
+            "ties": 0,
+            "meanMargin": 0.016637
+          },
+          "taste": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 3,
+            "joint": 3,
+            "ties": 0,
+            "meanMargin": 0.019474
+          },
+          "timing": {
+            "pairs": 3,
+            "both": 0,
+            "sides": 2,
+            "joint": 1,
+            "ties": 0,
+            "meanMargin": -0.121426
+          }
+        }
+      }
+    }
+  },
+  "effects": {
+    "full-individual-prior": {
+      "blind": {
+        "both": {
+          "pp": -3.333,
+          "ci95": [
+            -11.667,
+            5.0
+          ]
+        },
+        "sides": {
+          "pp": -0.833,
+          "ci95": [
+            -5.0,
+            3.333
+          ]
+        },
+        "joint": {
+          "pp": 3.333,
+          "ci95": [
+            -3.333,
+            10.0
+          ]
+        }
+      },
+      "human": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            -12.5,
+            12.5
+          ]
+        },
+        "sides": {
+          "pp": 0.0,
+          "ci95": [
+            -6.25,
+            6.25
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "v5": {
+        "both": {
+          "pp": 8.333,
+          "ci95": [
+            0.0,
+            20.833
+          ]
+        },
+        "sides": {
+          "pp": 6.25,
+          "ci95": [
+            0.0,
+            12.5
+          ]
+        },
+        "joint": {
+          "pp": -4.167,
+          "ci95": [
+            -20.833,
+            12.5
+          ]
+        }
+      },
+      "natural": {
+        "percentagePoints": 1.0,
+        "ci95": [
+          -5.333,
+          8.0
+        ]
+      }
+    },
+    "full-joint-prior": {
+      "blind": {
+        "both": {
+          "pp": -3.333,
+          "ci95": [
+            -11.667,
+            5.0
+          ]
+        },
+        "sides": {
+          "pp": -1.667,
+          "ci95": [
+            -6.667,
+            2.5
+          ]
+        },
+        "joint": {
+          "pp": 3.333,
+          "ci95": [
+            -5.0,
+            11.667
+          ]
+        }
+      },
+      "human": {
+        "both": {
+          "pp": -4.167,
+          "ci95": [
+            -16.667,
+            8.333
+          ]
+        },
+        "sides": {
+          "pp": -2.083,
+          "ci95": [
+            -8.333,
+            4.167
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "v5": {
+        "both": {
+          "pp": 4.167,
+          "ci95": [
+            0.0,
+            12.5
+          ]
+        },
+        "sides": {
+          "pp": 4.167,
+          "ci95": [
+            0.0,
+            10.417
+          ]
+        },
+        "joint": {
+          "pp": -4.167,
+          "ci95": [
+            -20.833,
+            12.5
+          ]
+        }
+      },
+      "natural": {
+        "percentagePoints": 1.333,
+        "ci95": [
+          -6.333,
+          9.0
+        ]
+      }
+    },
+    "full-repeat-prior": {
+      "blind": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            -6.667,
+            6.667
+          ]
+        },
+        "sides": {
+          "pp": 0.833,
+          "ci95": [
+            -2.5,
+            4.167
+          ]
+        },
+        "joint": {
+          "pp": -1.667,
+          "ci95": [
+            -8.333,
+            5.0
+          ]
+        }
+      },
+      "human": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            -12.5,
+            12.5
+          ]
+        },
+        "sides": {
+          "pp": 0.0,
+          "ci95": [
+            -6.25,
+            6.25
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "v5": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            -12.5,
+            12.5
+          ]
+        },
+        "sides": {
+          "pp": 4.167,
+          "ci95": [
+            -4.167,
+            12.5
+          ]
+        },
+        "joint": {
+          "pp": -8.333,
+          "ci95": [
+            -29.167,
+            12.5
+          ]
+        }
+      },
+      "natural": {
+        "percentagePoints": 1.0,
+        "ci95": [
+          -5.667,
+          8.0
+        ]
+      }
+    },
+    "full-individual-repeat": {
+      "blind": {
+        "both": {
+          "pp": -3.333,
+          "ci95": [
+            -11.667,
+            5.0
+          ]
+        },
+        "sides": {
+          "pp": -1.667,
+          "ci95": [
+            -5.833,
+            2.5
+          ]
+        },
+        "joint": {
+          "pp": 5.0,
+          "ci95": [
+            -1.667,
+            13.333
+          ]
+        }
+      },
+      "human": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sides": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "v5": {
+        "both": {
+          "pp": 8.333,
+          "ci95": [
+            0.0,
+            20.833
+          ]
+        },
+        "sides": {
+          "pp": 2.083,
+          "ci95": [
+            -4.167,
+            8.333
+          ]
+        },
+        "joint": {
+          "pp": 4.167,
+          "ci95": [
+            -8.333,
+            16.667
+          ]
+        }
+      },
+      "natural": {
+        "percentagePoints": -0.0,
+        "ci95": [
+          -3.333,
+          3.333
+        ]
+      }
+    },
+    "full-joint-repeat": {
+      "blind": {
+        "both": {
+          "pp": -3.333,
+          "ci95": [
+            -8.333,
+            0.0
+          ]
+        },
+        "sides": {
+          "pp": -2.5,
+          "ci95": [
+            -5.833,
+            0.0
+          ]
+        },
+        "joint": {
+          "pp": 5.0,
+          "ci95": [
+            0.0,
+            11.667
+          ]
+        }
+      },
+      "human": {
+        "both": {
+          "pp": -4.167,
+          "ci95": [
+            -12.5,
+            0.0
+          ]
+        },
+        "sides": {
+          "pp": -2.083,
+          "ci95": [
+            -6.25,
+            0.0
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "v5": {
+        "both": {
+          "pp": 4.167,
+          "ci95": [
+            0.0,
+            12.5
+          ]
+        },
+        "sides": {
+          "pp": 0.0,
+          "ci95": [
+            -6.25,
+            6.25
+          ]
+        },
+        "joint": {
+          "pp": 4.167,
+          "ci95": [
+            -8.333,
+            16.667
+          ]
+        }
+      },
+      "natural": {
+        "percentagePoints": 0.333,
+        "ci95": [
+          -3.0,
+          3.333
+        ]
+      }
+    },
+    "full-individual-joint": {
+      "blind": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            -6.667,
+            6.667
+          ]
+        },
+        "sides": {
+          "pp": 0.833,
+          "ci95": [
+            -2.5,
+            4.167
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            -5.0,
+            5.0
+          ]
+        }
+      },
+      "human": {
+        "both": {
+          "pp": 4.167,
+          "ci95": [
+            0.0,
+            12.5
+          ]
+        },
+        "sides": {
+          "pp": 2.083,
+          "ci95": [
+            0.0,
+            6.25
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "v5": {
+        "both": {
+          "pp": 4.167,
+          "ci95": [
+            0.0,
+            12.5
+          ]
+        },
+        "sides": {
+          "pp": 2.083,
+          "ci95": [
+            0.0,
+            6.25
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            -12.5,
+            12.5
+          ]
+        }
+      },
+      "natural": {
+        "percentagePoints": -0.333,
+        "ci95": [
+          -3.667,
+          3.0
+        ]
+      }
+    },
+    "mid-individual-prior": {
+      "blind": {
+        "both": {
+          "pp": 1.667,
+          "ci95": [
+            -6.667,
+            10.0
+          ]
+        },
+        "sides": {
+          "pp": 0.833,
+          "ci95": [
+            -4.167,
+            5.833
+          ]
+        },
+        "joint": {
+          "pp": 1.667,
+          "ci95": [
+            -6.667,
+            10.0
+          ]
+        }
+      },
+      "human": {
+        "both": {
+          "pp": 4.167,
+          "ci95": [
+            0.0,
+            12.5
+          ]
+        },
+        "sides": {
+          "pp": 2.083,
+          "ci95": [
+            0.0,
+            6.25
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "v5": {
+        "both": {
+          "pp": -4.167,
+          "ci95": [
+            -12.5,
+            0.0
+          ]
+        },
+        "sides": {
+          "pp": 0.0,
+          "ci95": [
+            -6.25,
+            6.25
+          ]
+        },
+        "joint": {
+          "pp": 16.667,
+          "ci95": [
+            0.0,
+            37.5
+          ]
+        }
+      },
+      "natural": {
+        "percentagePoints": -1.333,
+        "ci95": [
+          -9.333,
+          8.0
+        ]
+      }
+    },
+    "mid-joint-prior": {
+      "blind": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            -8.333,
+            8.333
+          ]
+        },
+        "sides": {
+          "pp": -0.833,
+          "ci95": [
+            -5.833,
+            4.167
+          ]
+        },
+        "joint": {
+          "pp": 5.0,
+          "ci95": [
+            -3.333,
+            13.333
+          ]
+        }
+      },
+      "human": {
+        "both": {
+          "pp": 4.167,
+          "ci95": [
+            0.0,
+            12.5
+          ]
+        },
+        "sides": {
+          "pp": 2.083,
+          "ci95": [
+            0.0,
+            6.25
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "v5": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            -12.5,
+            12.5
+          ]
+        },
+        "sides": {
+          "pp": 2.083,
+          "ci95": [
+            -4.167,
+            8.333
+          ]
+        },
+        "joint": {
+          "pp": 8.333,
+          "ci95": [
+            -12.5,
+            29.167
+          ]
+        }
+      },
+      "natural": {
+        "percentagePoints": -0.333,
+        "ci95": [
+          -6.667,
+          7.333
+        ]
+      }
+    },
+    "mid-repeat-prior": {
+      "blind": {
+        "both": {
+          "pp": -1.667,
+          "ci95": [
+            -8.333,
+            3.333
+          ]
+        },
+        "sides": {
+          "pp": -1.667,
+          "ci95": [
+            -5.833,
+            2.5
+          ]
+        },
+        "joint": {
+          "pp": 3.333,
+          "ci95": [
+            -6.667,
+            13.333
+          ]
+        }
+      },
+      "human": {
+        "both": {
+          "pp": 4.167,
+          "ci95": [
+            0.0,
+            12.5
+          ]
+        },
+        "sides": {
+          "pp": 2.083,
+          "ci95": [
+            0.0,
+            6.25
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "v5": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            -12.5,
+            12.5
+          ]
+        },
+        "sides": {
+          "pp": 2.083,
+          "ci95": [
+            -4.167,
+            8.333
+          ]
+        },
+        "joint": {
+          "pp": 16.667,
+          "ci95": [
+            4.167,
+            33.333
+          ]
+        }
+      },
+      "natural": {
+        "percentagePoints": -1.0,
+        "ci95": [
+          -8.667,
+          7.0
+        ]
+      }
+    },
+    "mid-individual-repeat": {
+      "blind": {
+        "both": {
+          "pp": 3.333,
+          "ci95": [
+            -5.0,
+            11.667
+          ]
+        },
+        "sides": {
+          "pp": 2.5,
+          "ci95": [
+            -1.667,
+            6.667
+          ]
+        },
+        "joint": {
+          "pp": -1.667,
+          "ci95": [
+            -8.333,
+            3.333
+          ]
+        }
+      },
+      "human": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sides": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "v5": {
+        "both": {
+          "pp": -4.167,
+          "ci95": [
+            -12.5,
+            0.0
+          ]
+        },
+        "sides": {
+          "pp": -2.083,
+          "ci95": [
+            -6.25,
+            0.0
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            -12.5,
+            12.5
+          ]
+        }
+      },
+      "natural": {
+        "percentagePoints": -0.333,
+        "ci95": [
+          -4.333,
+          3.667
+        ]
+      }
+    },
+    "mid-joint-repeat": {
+      "blind": {
+        "both": {
+          "pp": 1.667,
+          "ci95": [
+            -5.0,
+            8.333
+          ]
+        },
+        "sides": {
+          "pp": 0.833,
+          "ci95": [
+            -3.333,
+            5.0
+          ]
+        },
+        "joint": {
+          "pp": 1.667,
+          "ci95": [
+            0.0,
+            5.0
+          ]
+        }
+      },
+      "human": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sides": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "v5": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sides": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "pp": -8.333,
+          "ci95": [
+            -20.833,
+            0.0
+          ]
+        }
+      },
+      "natural": {
+        "percentagePoints": 0.667,
+        "ci95": [
+          -3.0,
+          4.0
+        ]
+      }
+    },
+    "mid-individual-joint": {
+      "blind": {
+        "both": {
+          "pp": 1.667,
+          "ci95": [
+            -5.0,
+            10.0
+          ]
+        },
+        "sides": {
+          "pp": 1.667,
+          "ci95": [
+            -2.5,
+            5.833
+          ]
+        },
+        "joint": {
+          "pp": -3.333,
+          "ci95": [
+            -10.0,
+            3.333
+          ]
+        }
+      },
+      "human": {
+        "both": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "sides": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "joint": {
+          "pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "v5": {
+        "both": {
+          "pp": -4.167,
+          "ci95": [
+            -12.5,
+            0.0
+          ]
+        },
+        "sides": {
+          "pp": -2.083,
+          "ci95": [
+            -6.25,
+            0.0
+          ]
+        },
+        "joint": {
+          "pp": 8.333,
+          "ci95": [
+            0.0,
+            20.833
+          ]
+        }
+      },
+      "natural": {
+        "percentagePoints": -1.0,
+        "ci95": [
+          -4.333,
+          2.0
+        ]
+      }
+    }
+  },
+  "wordOverlap": {
+    "blind": {
+      "correct_sides": 42,
+      "tied_sides": 61,
+      "strict_both": 8,
+      "joint_correct": 24,
+      "joint_ties": 32
+    },
+    "human": {
+      "correct_sides": 43,
+      "tied_sides": 2,
+      "strict_both": 19,
+      "joint_correct": 23,
+      "joint_ties": 1
+    },
+    "v5": {
+      "correct_sides": 14,
+      "tied_sides": 23,
+      "strict_both": 4,
+      "joint_correct": 4,
+      "joint_ties": 17
+    }
+  },
+  "overlap": {
+    "v6": {
+      "sha256": "badd87d9a36778e218acaf95961d4bb97c0de00c114bf6ba34586bb71e9ab681",
+      "examples": 108966,
+      "blind": {
+        "uniquePrompts": 60,
+        "matchingPrompts": 0,
+        "matchingTargets": 0,
+        "matchingInputs": 0
+      },
+      "human": {
+        "uniquePrompts": 14,
+        "matchingPrompts": 3,
+        "matchingTargets": 0,
+        "matchingInputs": 0
+      },
+      "v5": {
+        "uniquePrompts": 24,
+        "matchingPrompts": 0,
+        "matchingTargets": 0,
+        "matchingInputs": 0
+      },
+      "natural": {
+        "uniquePrompts": 100,
+        "matchingPrompts": 0,
+        "matchingTargets": 2,
+        "matchingInputs": 0
+      }
+    },
+    "v5": {
+      "sha256": "ff78ca0c33e45a35fa33f52c3772e029f4d565759c21ffd60a0cad8bded227dd",
+      "examples": 39662,
+      "blind": {
+        "uniquePrompts": 60,
+        "matchingPrompts": 0,
+        "matchingTargets": 0,
+        "matchingInputs": 0
+      },
+      "human": {
+        "uniquePrompts": 14,
+        "matchingPrompts": 2,
+        "matchingTargets": 0,
+        "matchingInputs": 0
+      },
+      "v5": {
+        "uniquePrompts": 24,
+        "matchingPrompts": 0,
+        "matchingTargets": 0,
+        "matchingInputs": 0
+      },
+      "natural": {
+        "uniquePrompts": 100,
+        "matchingPrompts": 0,
+        "matchingTargets": 0,
+        "matchingInputs": 0
+      }
+    },
+    "v2": {
+      "sha256": "d078f2ae344fc95ce88b3f1bcb521a40b86fe6459b878be9aa0a22c86f4cc171",
+      "examples": 369893,
+      "blind": {
+        "uniquePrompts": 60,
+        "matchingPrompts": 0,
+        "matchingTargets": 0,
+        "matchingInputs": 0
+      },
+      "human": {
+        "uniquePrompts": 14,
+        "matchingPrompts": 5,
+        "matchingTargets": 0,
+        "matchingInputs": 0
+      },
+      "v5": {
+        "uniquePrompts": 24,
+        "matchingPrompts": 0,
+        "matchingTargets": 0,
+        "matchingInputs": 0
+      },
+      "natural": {
+        "uniquePrompts": 100,
+        "matchingPrompts": 0,
+        "matchingTargets": 4,
+        "matchingInputs": 0
+      }
+    }
+  },
+  "review": {
+    "hashes": {
+      "sample.json": "af51e5501177beb47b883f299428d36d0ec55bb74197a82c2beb88e70c3a768c",
+      "sample.txt": "7fe2cd553e4e0be30040f806ba8380bd1435b7fcf1b7a48ea7677329697aea7d",
+      "key.json": "e2ed9c6a763169612ad4a042989698219c92c632277e97605b2ce01000ce75f5"
+    },
+    "rows": 120,
+    "seed": 17,
+    "arms": [
+      "full-prior",
+      "full-individual"
+    ]
+  },
+  "quantized": {
+    "source": "84355990bf18ed17a20943e08cb50b655c534bf9d04f2d2e7c3ca340e59c9f2f",
+    "packed": "5fb0e1eb2b8bdd6d4a503fdc8ca72d39365792e17a65ce2db2a556afa475c691",
+    "blind": {
+      "pairs": 60,
+      "both": 11,
+      "sides": 65,
+      "joint": 35,
+      "ties": 0,
+      "meanMargin": 0.050078,
+      "families": {
+        "correction": {
+          "pairs": 20,
+          "both": 5,
+          "sides": 20,
+          "joint": 10,
+          "ties": 0,
+          "meanMargin": -0.007907
+        },
+        "intent": {
+          "pairs": 20,
+          "both": 4,
+          "sides": 24,
+          "joint": 16,
+          "ties": 0,
+          "meanMargin": 0.191612
+        },
+        "reference": {
+          "pairs": 20,
+          "both": 2,
+          "sides": 21,
+          "joint": 9,
+          "ties": 0,
+          "meanMargin": -0.033471
+        }
+      }
+    },
+    "human": {
+      "pairs": 24,
+      "both": 19,
+      "sides": 43,
+      "joint": 24,
+      "ties": 0,
+      "meanMargin": 1.190824,
+      "families": {
+        "coffee": {
+          "pairs": 13,
+          "both": 9,
+          "sides": 22,
+          "joint": 13,
+          "ties": 0,
+          "meanMargin": 1.205919
+        },
+        "movie": {
+          "pairs": 4,
+          "both": 4,
+          "sides": 8,
+          "joint": 4,
+          "ties": 0,
+          "meanMargin": 1.522508
+        },
+        "pizza": {
+          "pairs": 7,
+          "both": 6,
+          "sides": 13,
+          "joint": 7,
+          "ties": 0,
+          "meanMargin": 0.973258
+        }
+      }
+    },
+    "v5": {
+      "pairs": 24,
+      "both": 4,
+      "sides": 25,
+      "joint": 15,
+      "ties": 0,
+      "meanMargin": 0.028144,
+      "families": {
+        "empathy": {
+          "pairs": 3,
+          "both": 1,
+          "sides": 4,
+          "joint": 3,
+          "ties": 0,
+          "meanMargin": 0.062387
+        },
+        "limits": {
+          "pairs": 3,
+          "both": 0,
+          "sides": 3,
+          "joint": 1,
+          "ties": 0,
+          "meanMargin": -0.117653
+        },
+        "practical": {
+          "pairs": 3,
+          "both": 0,
+          "sides": 2,
+          "joint": 2,
+          "ties": 0,
+          "meanMargin": -0.011064
+        },
+        "reference": {
+          "pairs": 3,
+          "both": 0,
+          "sides": 2,
+          "joint": 1,
+          "ties": 0,
+          "meanMargin": -0.023834
+        },
+        "revision": {
+          "pairs": 3,
+          "both": 1,
+          "sides": 4,
+          "joint": 2,
+          "ties": 0,
+          "meanMargin": 0.4316
+        },
+        "social": {
+          "pairs": 3,
+          "both": 1,
+          "sides": 4,
+          "joint": 2,
+          "ties": 0,
+          "meanMargin": 0.029106
+        },
+        "taste": {
+          "pairs": 3,
+          "both": 1,
+          "sides": 4,
+          "joint": 2,
+          "ties": 0,
+          "meanMargin": 0.021807
+        },
+        "timing": {
+          "pairs": 3,
+          "both": 0,
+          "sides": 2,
+          "joint": 2,
+          "ties": 0,
+          "meanMargin": -0.167195
+        }
+      }
+    },
+    "natural": {
+      "nll": 1.7775108189272752,
+      "history": {
+        "passed": 35,
+        "repeat": 3,
+        "invalid": 0,
+        "atLimit": 0
+      },
+      "alone": {
+        "passed": 46,
+        "repeat": 9,
+        "invalid": 0,
+        "atLimit": 0
+      }
+    }
+  },
+  "ratings": {
+    "judgeA.json": {
+      "sha256": "c6048e82f3cf8734ca9137eacb53f394af6621746312efa69bd8f0891ab3348d",
+      "passed": {
+        "prior": 3,
+        "individual": 5
+      }
+    },
+    "judgeB.json": {
+      "sha256": "159e584c89ca4cf2b12cddc3f4492a3c400e2fed58c762e030c8da27a496c922",
+      "passed": {
+        "prior": 3,
+        "individual": 5
+      }
+    },
+    "agreement": 240,
+    "bothPassed": {
+      "prior": 3,
+      "individual": 5
+    },
+    "sample": "af51e5501177beb47b883f299428d36d0ec55bb74197a82c2beb88e70c3a768c",
+    "key": "e2ed9c6a763169612ad4a042989698219c92c632277e97605b2ce01000ce75f5"
+  }
+}

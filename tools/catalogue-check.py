@@ -115,19 +115,26 @@ def check(browser, width):
         find('change the wording', ['Recall 4'])
         find('Recall-conversation', ['Recall Conversation'])
         find('sleep repair transformer', ['Recall Conversation'])
-        find('train language model', ['Recall Conversation'])
+        writers = (['Recall Chat'] if path == 'softn/' else []) + ['Recall Conversation']
+        find('train language model', writers)
         find('concepts write GRU', ['Recall Conversation'])
         find('recurrent story memory', ['Recall Conversation'])
-        find('chat from scratch', ['Recall Conversation'])
+        find('chat from scratch', writers)
+        if path == 'softn/':
+            find('50M offline', ['Recall Chat'])
         find('continual reasoning', ['Recall Conversation'])
         click(clear)
         category.select_option(label='Recall labs')
-        expect(cards.locator('h3')).to_have_text(labs)
+        first_labs = (['Recall Chat'] + labs)[:6] if path == 'softn/' else labs
+        expect(cards.locator('h3')).to_have_text(first_labs)
         images = cards.locator('img').evaluate_all('images => images.map(img => new URL(img.src).pathname)')
         assert len(images) == len(labs)
-        for image, lab in zip(images, labs):
+        for image, lab in zip(images, first_labs):
             assert image.endswith('/figures/recall-' + lab.split()[-1].lower() + '.svg'), image
-        find('reCall', labs)
+        find('reCall', first_labs)
+        if path == 'softn/':
+            click(next_page)
+            expect(cards.locator('h3')).to_have_text([labs[-1]])
         find('Recall-Dreaming', [labs[-1]])
         click(clear)
         expect(cards.locator('h3')).to_have_text(seen[:6])
@@ -175,7 +182,7 @@ def check(browser, width):
     try:
         home = catalogue('', 40)
         assert catalogue('research/', 40) == home
-        catalogue('softn/', 43)
+        catalogue('softn/', 44)
         for panel, slug, _ in studies:
             page.goto(base + 'playground/#' + panel)
             demo = page.locator('[data-demo="' + panel + '"]')

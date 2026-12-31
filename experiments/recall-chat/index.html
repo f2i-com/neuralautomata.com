@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recall Chat</title><link rel="stylesheet" href="chat.css"></head>
+<body><main>
+  <header>
+    <div class="brand"><div class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div><h1>Recall Chat</h1><div id="online" role="status">Starting the local model…</div></div>
+    </div>
+    <button id="reset" disabled>New chat</button>
+  </header>
+  <div class="layout">
+    <section class="chat">
+      <div id="feed" role="log" aria-label="Conversation" aria-live="polite">
+        <div id="welcome">
+          <div class="kicker">From scratch · 49.75M parameters</div>
+          <h2>What should we talk about?</h2>
+          <p>Try a short message or load a conversation. See whether Recall picks up a change of plan.</p>
+          <div class="ideas">
+            <button data-example="plan">Change the day <b>↗</b></button>
+            <button data-example="listen">Ask it to listen <b>↗</b></button>
+            <button data-example="story">Start a fox story <b>↗</b></button>
+          </div>
+        </div>
+      </div>
+      <div class="composer">
+        <label for="entry" id="hint">Write a message</label>
+        <div class="write"><textarea id="entry" maxlength="480" rows="2" placeholder="Message Recall…" autocomplete="off" spellcheck="false"></textarea>
+        <button id="send" disabled>Send ↑</button></div>
+        <div class="small"><span id="state" role="status">Enter sends · Shift + Enter adds a line</span><span id="limit">0 / 480</span></div>
+      </div>
+    </section>
+    <aside>
+      <div class="kicker">Context experiment</div>
+      <h3>What can it see?</h3>
+      <p>Send the same question twice. Turn off history to hide earlier messages for the next answer.</p>
+      <div class="twins"><button id="on" aria-pressed="true">History on</button><button id="off" aria-pressed="false">Off</button></div>
+      <button id="retry" disabled>Ask again</button>
+      <div class="meter"><span id="fill"></span></div>
+      <div class="measure" id="measure">0 / 160 input tokens</div>
+      <p id="detail">A token is a piece of text. The oldest pieces drop out first.</p>
+      <label class="sample"><input type="checkbox" id="sample"> Vary the wording</label>
+      <div class="foot">No saved chats. This experimental writer can invent facts or produce unsuitable replies. Use fictional details.</div>
+    </aside>
+  </div>
+</main><script src="chat.js"></script></body></html>

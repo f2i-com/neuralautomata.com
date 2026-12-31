@@ -1,0 +1,66 @@
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#141925;font:400 15px/1.48 Geist,Arial,sans-serif}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;background:white;border:1px solid #d6ddea;border-radius:10px;padding:10px 15px;font-size:14px;font-weight:550;min-height:42px}
+button:hover:not(:disabled){border-color:#194aed;color:#1745dc}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #7495fe;outline-offset:2px}
+button:disabled{opacity:.52;cursor:default}
+h1,h2,h3,p{margin:0}
+header,.brand,.layout,.write,.small,.ideas,.sample,.twins{display:flex;align-items:center}
+header{justify-content:space-between;gap:8px;padding:18px 26px;border-bottom:1px solid #dfe3ee}
+.brand{gap:14px}
+.symbol{display:grid;grid-template-columns:14px 14px;gap:3px;transform:rotate(-8deg)}
+.symbol i{width:14px;height:14px;border-radius:50%;background:#174ef6}
+.symbol i:nth-child(2){opacity:.35}.symbol i:nth-child(3){opacity:.65}
+h1{font-size:21px;font-weight:650;line-height:1.25;letter-spacing:-.8px}
+#online,.measure,.small{font-size:12px;color:#53647b}
+#online{margin-top:2px}
+.layout{align-items:stretch}
+.chat{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+#feed{height:335px;overflow:auto;padding:18px 26px;scrollbar-width:thin}
+#welcome{padding:35px 0 18px;max-width:565px;margin:auto}
+.kicker,.who{color:#1748de;letter-spacing:1.2px;font-size:11px;text-transform:uppercase;font-weight:650}
+h2{font-size:clamp(25px,3vw,35px);font-weight:550;letter-spacing:-1.25px;margin:10px 0;line-height:1.18}
+p{color:#4b5568}
+#welcome p{max-width:424px;font-size:16px}
+.ideas{gap:8px;flex-wrap:wrap;margin-top:24px}
+.ideas button{padding:9px 12px;font-size:13px}
+b{color:#174ef6;margin-left:3px}
+.composer{margin:6px 24px 18px}
+#hint{display:block;font-size:13px;color:#44526b;margin:0 0 7px}
+.write{border:1px solid #b8c5dc;border-radius:14px;gap:10px;padding:10px;align-items:flex-end}
+.write:focus-within{border-color:#174ef6;box-shadow:0 0 0 2px #e6ecfe}
+textarea{padding:4px;border:none;outline:0!important;background:white;font-size:16px;line-height:1.4;resize:none;width:100%;min-width:0}
+#send{flex-shrink:0;background:#174ef6;border-color:#174ef6;color:white}
+#send:hover:not(:disabled){background:#0b39c5;color:white}
+.small{justify-content:space-between;gap:8px;margin:7px 0 0;align-items:flex-start}
+#limit{flex-shrink:0}
+aside{width:285px;border-left:1px solid #dfe3ee;background:#f6f8fc;padding:25px}
+h3{font-size:22px;font-weight:550;letter-spacing:-.7px;margin:6px 0}
+aside p,.sample{font-size:14px}
+.twins{gap:3px;padding:4px;background:#e7ecf6;border-radius:11px;margin:16px 0 10px}
+.twins button{flex:1;border:0;min-height:34px;background:transparent;padding:6px 4px;font-size:13px}
+.twins button[aria-pressed=true]{color:#1546de;background:white;box-shadow:0 1px 3px #ccd4e8;border-radius:8px}
+#retry{width:100%}
+.meter{background:#dae2f5;height:5px;border-radius:10px;overflow:hidden;margin:19px 0 6px}
+#fill{display:block;width:0;height:5px;background:#174ef6}
+#detail,.foot{font-size:13px;margin-top:5px}
+.sample{gap:7px;margin-top:14px;cursor:pointer}
+input{accent-color:#174ef6;width:17px;height:17px;margin:0}
+.foot{margin-top:16px;border-top:1px solid #dce2ee;padding-top:13px;color:#53647b}
+.msg{max-width:89%;margin:0 0 15px;overflow-wrap:anywhere}
+.msg div:last-child{white-space:pre-wrap;margin-top:4px}
+.you{margin-left:auto;text-align:right}
+.you div:last-child{display:inline-block;background:#edf2ff;padding:9px 14px;border-radius:15px 15px 3px 15px;text-align:left}
+.you .who{color:#53647b}
+.who{font-size:10px;letter-spacing:1px}
+@media(max-width:780px){
+  .layout{display:block}header{padding:13px 15px}.brand{gap:10px}#reset{font-size:12px;padding:7px 10px}
+  aside{width:100%;border-left:none;border-top:1px solid #dfe3ee;padding:19px}
+  #feed{height:300px;padding:17px}.composer{margin:4px 16px 16px}
+  #welcome{padding:4px 0}#welcome p{font-size:14px}.ideas{margin-top:14px;gap:6px}
+  .ideas button{font-size:12px;padding:7px 9px;min-height:36px}
+  .small{font-size:11px}h1{font-size:18px}#online{font-size:11px}.symbol{display:none}
+}
+@media(max-width:385px){#feed{height:324px}.composer{margin:2px 12px 14px}#send{padding:8px 12px}}

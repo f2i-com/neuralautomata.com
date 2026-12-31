@@ -1,0 +1,22 @@
+Neural Automata · Recall Chat · Research preview
+https://neuralautomata.com/research/recall-chat/
+
+A 49,750,400 parameter language model trained from random weights. It has a short
+context window and no persistent fact store. Replies can be misleading, biased,
+repetitive or inappropriate. Use fictional examples. This app requests no
+network permissions. It uses the SoftN JavaScript engine and ZIPP GPU Lab
+kernels compiled with the Recall decoder for WebAssembly SIMD.
+
+The packed model uses per-row signed 8-bit weights with 32-bit scales. The
+decoder includes modified code from Zipp at f229409374e4beab961f139ebf79d2262b1ae05c.
+See the bundled licence and notice. Geist is distributed with its own licence.
+
+Training inputs include filtered FineWeb-Edu by Hugging Face and collaborators
+(https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu, ODC-By 1.0,
+https://opendatacommons.org/licenses/by/1-0/, https://commoncrawl.org/terms-of-use),
+local dialogue mixes including SmolTalk, UltraChat, EmpatheticDialogues by
+Rashkin et al. and Blended Skill Talk by Smith et al., and generated practice
+dialogues. Individual source labels are incomplete. The original corpora are
+not distributed with this application. Source content may carry additional
+conditions. Model output can reproduce training text. No general grant of
+rights over source material or generated content is implied.

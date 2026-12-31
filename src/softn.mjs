@@ -11,6 +11,7 @@ import {entry} from './recall.mjs';
 export const apps=[
   ...selectedApps,
   entry,
+  ['recall-chat','Recall Chat','Chat with a 49.75M-parameter model trained from scratch. Change the plan, hide the history and see how its answer changes. Runs on ZIPP in SoftN. The download includes the model.'],
   conversation,
   ...recallApps,
   ...series,
@@ -30,6 +31,8 @@ const detail={
   relay:`<h3>What does the clock cost?</h3><p>A sensor launches a pulse into 102 wired cells across three layers. A cell can fire once per pulse. Updates read the preceding step, so a signal cannot travel an entire wire in a single tick. Alternating phases let only one colour of a checkerboard accept a signal at each step.</p><p>With both bridges available the first arrival takes 34 steps. Turn off the direct bridge and the alternative takes 56. Disabling the alternating clock saves two steps in both cases. Removing both bridges disconnects the motor. We also cut each of the 100 intermediate relays in turn. With both bridges available, 19 cuts broke the connection. With only the direct bridge, 29 cuts broke it. These are fixed routes. No learning or intelligence is implied.</p><p>For an example of trained local updates with asynchronous timing, see <a href="https://arxiv.org/abs/2609.36126">Reasoning with Neural Cellular Automata</a>.</p>`
 };
 function links(key,icon){
+  if(key==='recall-chat')return `<a class="more" href="@/research/recall-chat/index.html">Read the technical paper ${icon('right',15)}</a>
+    <a class="more" href="@/softn/index.html#recall-conversation">Try the earlier memory lab ${icon('right',15)}</a>`;
   if(key===conversation[0])return `<a class="more" href="@/experiments/recall-conversation/index.html">Open ZIPP demo ${icon('right',15)}</a>
     <a class="more" href="@/experiments/recall-conversation/study.html">Explore the results ${icon('right',15)}</a>
     <a class="more" download href="@/downloads/recall-conversation.zip">Models, data and tests ${icon('download',15)}</a>`;

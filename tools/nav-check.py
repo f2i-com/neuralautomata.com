@@ -14,12 +14,12 @@ async def trial(b,app,w):
   nav=p.locator('.lab-nav')
   entries=await nav.locator('a[data-key]').evaluate_all('(items)=>items.map(a=>[a.dataset.key,a.href,a.textContent])')
   total=len(entries)
-  assert total==len(set(a[0] for a in entries)) and total==(43 if app else 40),entries
+  assert total==len(set(a[0] for a in entries)) and total==(44 if app else 40),entries
   assert entries[0][0]=='selective'
   labels=await nav.locator('.shelves button').all_text_contents()
-  assert labels==['Studies · 16','Original lab · 18']+(['Research · 3'] if app else [])+['Recall · 6'],labels
+  assert labels==['Studies · 16','Original lab · 18']+(['Research · 3','Recall · 7'] if app else ['Recall · 6']),labels
   labs=await nav.locator('[data-shelf="3"] a').all_text_contents()
-  assert labs==['Recall Conversation']+['Recall · '+name for name in ('Sleep','Contradiction','Forgetting','Association','Dreaming')],labs
+  assert labs==(['Recall Chat'] if app else [])+['Recall Conversation']+['Recall · '+name for name in ('Sleep','Contradiction','Forgetting','Association','Dreaming')],labs
   async def reveal(key):
    link=nav.locator('a[data-key="'+key+'"]')
    if not await link.is_visible():

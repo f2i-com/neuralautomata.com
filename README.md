@@ -46,7 +46,9 @@ Run `python tools/pattern-check.py` to test the controls, touch and keyboard inp
 
 ## Portable projects
 
-The [SoftN directory](https://neuralautomata.com/softn/) lists 43 local projects in eight categories. Search by title or description, choose a category and browse six apps per page. The URL keeps filters and page number. The compact Pattern lab and player menus also search by title.
+The [SoftN directory](https://neuralautomata.com/softn/) lists 44 local projects in eight categories. Search by title or description, choose a category and browse six apps per page. The URL keeps filters and page number. The compact Pattern lab and player menus also search by title.
+
+[Recall Chat](https://neuralautomata.com/softn/#recall-chat) isolates a scratch-trained 49.75M-parameter writer. The [download](https://neuralautomata.com/downloads/recall-chat.softn) includes the weights and ZIPP inference code. See the [technical paper](https://neuralautomata.com/research/recall-chat/) and [build notes](experiments/recall-chat/README.md). The two additional SoftN runtime chunks for web-app WASM come from the same 0.0.70 source revision as the player.
 
 [Selected research](https://neuralautomata.com/softn/?category=selected-research) includes [Cellular memory](https://neuralautomata.com/softn/#cellular-memory) and [Byte-level language](https://neuralautomata.com/softn/#causal-language), which use the trained weights locally. [Local texture editing](https://neuralautomata.com/softn/#texture-editing) uses recorded 32-step outputs to fit the SoftN instruction budget. Explore two seeds, three styles, sixteen positions, three margins and local or full redraws. Measurements use the original outputs before display rounding. Run `node tools/record-texture.mjs` to regenerate them. The ZIPP playground offers custom seeds, full placement and JSON export.
 
