@@ -1,0 +1,1724 @@
+{
+  "seeds": [
+    131,
+    132,
+    133
+  ],
+  "steps": 640,
+  "batch": 16,
+  "torch": "2.11.0+cu128",
+  "numpy": "2.4.3",
+  "device": "NVIDIA GeForce RTX 5090",
+  "rows": [
+    {
+      "task": "moss",
+      "mode": "nca",
+      "seed": 131,
+      "parameters": 481,
+      "early": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        }
+      },
+      "train_s": 1.5453146999934688,
+      "last_loss": 0.0007084763492457569,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 10587,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 100073,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.14602500014007092
+    },
+    {
+      "task": "moss",
+      "mode": "global",
+      "seed": 131,
+      "parameters": 2421,
+      "early": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        }
+      },
+      "train_s": 3.592657600005623,
+      "last_loss": 0.00020498923549894243,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 10587,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 226,
+          "boards": 256,
+          "exact": 0.8828125,
+          "iou": 0.9992505845440557,
+          "intersection": 100003,
+          "union": 100078
+        }
+      },
+      "batch8_ms": 0.4281749977963045
+    },
+    {
+      "task": "moss",
+      "mode": "local",
+      "seed": 131,
+      "parameters": 2421,
+      "early": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        }
+      },
+      "train_s": 1.1583057999960147,
+      "last_loss": 0.00018987696967087686,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 10587,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 100073,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.4245799995260313
+    },
+    {
+      "task": "moss",
+      "mode": "table",
+      "seed": 131,
+      "parameters": 0,
+      "train_s": 3.6901012000162154,
+      "unique_keys": 7393,
+      "early": {
+        "8x8_t1": {
+          "whole": 155,
+          "boards": 256,
+          "exact": 0.60546875,
+          "iou": 0.9238770685579196,
+          "intersection": 1954,
+          "union": 2115
+        },
+        "24x24_t1": {
+          "whole": 15,
+          "boards": 256,
+          "exact": 0.05859375,
+          "iou": 0.8888216608682499,
+          "intersection": 17628,
+          "union": 19833
+        }
+      },
+      "final": {
+        "8x8_t1": {
+          "whole": 240,
+          "boards": 256,
+          "exact": 0.9375,
+          "iou": 0.9914893617021276,
+          "intersection": 2097,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 155,
+          "boards": 256,
+          "exact": 0.60546875,
+          "iou": 0.9812978180787758,
+          "intersection": 10389,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 105,
+          "boards": 256,
+          "exact": 0.41015625,
+          "iou": 0.9807895931024051,
+          "intersection": 19452,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 1,
+          "boards": 256,
+          "exact": 0.00390625,
+          "iou": 0.9604188942072287,
+          "intersection": 96112,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.13796999992337078
+    },
+    {
+      "task": "moss",
+      "mode": "rule",
+      "seed": 131,
+      "parameters": 0,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 10587,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 100073,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.12747500149998814
+    },
+    {
+      "task": "moss",
+      "mode": "nca",
+      "seed": 132,
+      "parameters": 481,
+      "early": {
+        "8x8_t1": {
+          "whole": 245,
+          "boards": 256,
+          "exact": 0.95703125,
+          "iou": 0.9947990543735225,
+          "intersection": 2104,
+          "union": 2115
+        },
+        "24x24_t1": {
+          "whole": 134,
+          "boards": 256,
+          "exact": 0.5234375,
+          "iou": 0.9894620077648364,
+          "intersection": 19624,
+          "union": 19833
+        }
+      },
+      "train_s": 0.47657659999094903,
+      "last_loss": 0.001016186666674912,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 10587,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 100073,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.14060999965295196
+    },
+    {
+      "task": "moss",
+      "mode": "global",
+      "seed": 132,
+      "parameters": 2421,
+      "early": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        }
+      },
+      "train_s": 1.1570350999827497,
+      "last_loss": 0.00020690946257673204,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 10587,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 100073,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.5741150001995265
+    },
+    {
+      "task": "moss",
+      "mode": "local",
+      "seed": 132,
+      "parameters": 2421,
+      "early": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        }
+      },
+      "train_s": 1.325828500033822,
+      "last_loss": 0.00020081474212929606,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 10587,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 100073,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.6142850004835054
+    },
+    {
+      "task": "moss",
+      "mode": "table",
+      "seed": 132,
+      "parameters": 0,
+      "train_s": 0.001851600012741983,
+      "unique_keys": 7297,
+      "early": {
+        "8x8_t1": {
+          "whole": 157,
+          "boards": 256,
+          "exact": 0.61328125,
+          "iou": 0.9205673758865248,
+          "intersection": 1947,
+          "union": 2115
+        },
+        "24x24_t1": {
+          "whole": 12,
+          "boards": 256,
+          "exact": 0.046875,
+          "iou": 0.8894771340694801,
+          "intersection": 17641,
+          "union": 19833
+        }
+      },
+      "final": {
+        "8x8_t1": {
+          "whole": 235,
+          "boards": 256,
+          "exact": 0.91796875,
+          "iou": 0.9881796690307328,
+          "intersection": 2090,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 147,
+          "boards": 256,
+          "exact": 0.57421875,
+          "iou": 0.9779918768300746,
+          "intersection": 10354,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 98,
+          "boards": 256,
+          "exact": 0.3828125,
+          "iou": 0.9793273836535068,
+          "intersection": 19423,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 1,
+          "boards": 256,
+          "exact": 0.00390625,
+          "iou": 0.9549628770997172,
+          "intersection": 95566,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.179569999454543
+    },
+    {
+      "task": "moss",
+      "mode": "rule",
+      "seed": 132,
+      "parameters": 0,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 10587,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 100073,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.1522749982541427
+    },
+    {
+      "task": "moss",
+      "mode": "nca",
+      "seed": 133,
+      "parameters": 481,
+      "early": {
+        "8x8_t1": {
+          "whole": 225,
+          "boards": 256,
+          "exact": 0.87890625,
+          "iou": 0.9825059101654846,
+          "intersection": 2078,
+          "union": 2115
+        },
+        "24x24_t1": {
+          "whole": 87,
+          "boards": 256,
+          "exact": 0.33984375,
+          "iou": 0.9769610808630772,
+          "intersection": 19379,
+          "union": 19836
+        }
+      },
+      "train_s": 0.6401146999560297,
+      "last_loss": 0.0009092750260606408,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 10587,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 100073,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.17410499858669937
+    },
+    {
+      "task": "moss",
+      "mode": "global",
+      "seed": 133,
+      "parameters": 2421,
+      "early": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        }
+      },
+      "train_s": 1.4472822000388987,
+      "last_loss": 0.000139542855322361,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 10587,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 100073,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.43049000087194145
+    },
+    {
+      "task": "moss",
+      "mode": "local",
+      "seed": 133,
+      "parameters": 2421,
+      "early": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "24x24_t1": {
+          "whole": 246,
+          "boards": 256,
+          "exact": 0.9609375,
+          "iou": 0.9994456762749445,
+          "intersection": 19833,
+          "union": 19844
+        }
+      },
+      "train_s": 1.5277509999577887,
+      "last_loss": 0.00017997818940784782,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 10587,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 100073,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.5364699987694621
+    },
+    {
+      "task": "moss",
+      "mode": "table",
+      "seed": 133,
+      "parameters": 0,
+      "train_s": 0.002191100036725402,
+      "unique_keys": 7502,
+      "early": {
+        "8x8_t1": {
+          "whole": 150,
+          "boards": 256,
+          "exact": 0.5859375,
+          "iou": 0.9153664302600473,
+          "intersection": 1936,
+          "union": 2115
+        },
+        "24x24_t1": {
+          "whole": 13,
+          "boards": 256,
+          "exact": 0.05078125,
+          "iou": 0.8869560832955176,
+          "intersection": 17591,
+          "union": 19833
+        }
+      },
+      "final": {
+        "8x8_t1": {
+          "whole": 240,
+          "boards": 256,
+          "exact": 0.9375,
+          "iou": 0.9905437352245863,
+          "intersection": 2095,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 180,
+          "boards": 256,
+          "exact": 0.703125,
+          "iou": 0.9872485123264381,
+          "intersection": 10452,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 112,
+          "boards": 256,
+          "exact": 0.4375,
+          "iou": 0.9814450663036354,
+          "intersection": 19465,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.9616180188462422,
+          "intersection": 96232,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.12123500055167824
+    },
+    {
+      "task": "moss",
+      "mode": "rule",
+      "seed": 133,
+      "parameters": 0,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 2115,
+          "union": 2115
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 10587,
+          "union": 10587
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 19833,
+          "union": 19833
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 100073,
+          "union": 100073
+        }
+      },
+      "batch8_ms": 0.09493999823462218
+    },
+    {
+      "task": "row",
+      "mode": "nca",
+      "seed": 131,
+      "parameters": 481,
+      "early": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.41975308641975306,
+          "intersection": 1428,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.2058998435054773,
+          "intersection": 13157,
+          "union": 63900
+        }
+      },
+      "train_s": 0.4894559999811463,
+      "last_loss": 0.43165123462677,
+      "final": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.41975308641975306,
+          "intersection": 1428,
+          "union": 3402
+        },
+        "8x8_t12": {
+          "whole": 27,
+          "boards": 256,
+          "exact": 0.10546875,
+          "iou": 0.7084068195179306,
+          "intersection": 2410,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.2058998435054773,
+          "intersection": 13157,
+          "union": 63900
+        },
+        "24x24_t12": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.4253677621283255,
+          "intersection": 27181,
+          "union": 63900
+        }
+      },
+      "batch8_ms": 0.1366449985653162
+    },
+    {
+      "task": "row",
+      "mode": "global",
+      "seed": 131,
+      "parameters": 2421,
+      "early": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 3402,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 54,
+          "boards": 256,
+          "exact": 0.2109375,
+          "iou": 0.9821439749608764,
+          "intersection": 62759,
+          "union": 63900
+        }
+      },
+      "train_s": 1.2212969999527559,
+      "last_loss": 0.00018996863218490034,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 3402,
+          "union": 3402
+        },
+        "8x8_t12": {
+          "whole": 230,
+          "boards": 256,
+          "exact": 0.8984375,
+          "iou": 0.9678520625889047,
+          "intersection": 3402,
+          "union": 3515
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.5623161189358372,
+          "intersection": 35932,
+          "union": 63900
+        },
+        "24x24_t12": {
+          "whole": 51,
+          "boards": 256,
+          "exact": 0.19921875,
+          "iou": 0.8260566110895696,
+          "intersection": 53260,
+          "union": 64475
+        }
+      },
+      "batch8_ms": 0.37235000054351985
+    },
+    {
+      "task": "row",
+      "mode": "local",
+      "seed": 131,
+      "parameters": 2421,
+      "early": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.41975308641975306,
+          "intersection": 1428,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.2058998435054773,
+          "intersection": 13157,
+          "union": 63900
+        }
+      },
+      "train_s": 1.5805332000018097,
+      "last_loss": 0.43209272623062134,
+      "final": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.41975308641975306,
+          "intersection": 1428,
+          "union": 3402
+        },
+        "8x8_t12": {
+          "whole": 27,
+          "boards": 256,
+          "exact": 0.10546875,
+          "iou": 0.7084068195179306,
+          "intersection": 2410,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.2058998435054773,
+          "intersection": 13157,
+          "union": 63900
+        },
+        "24x24_t12": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.4253677621283255,
+          "intersection": 27181,
+          "union": 63900
+        }
+      },
+      "batch8_ms": 0.3770000010263175
+    },
+    {
+      "task": "row",
+      "mode": "table",
+      "seed": 131,
+      "parameters": 0,
+      "train_s": 0.0011817999766208231,
+      "unique_keys": 4426,
+      "early": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.4007029876977153,
+          "intersection": 1368,
+          "union": 3414
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.19367440697565397,
+          "intersection": 12394,
+          "union": 63994
+        }
+      },
+      "final": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.4167400881057269,
+          "intersection": 1419,
+          "union": 3405
+        },
+        "8x8_t12": {
+          "whole": 21,
+          "boards": 256,
+          "exact": 0.08203125,
+          "iou": 0.6538018433179723,
+          "intersection": 2270,
+          "union": 3472
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.20360808611841283,
+          "intersection": 13013,
+          "union": 63912
+        },
+        "24x24_t12": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.36399290316556165,
+          "intersection": 23388,
+          "union": 64254
+        }
+      },
+      "batch8_ms": 0.1046200020937249
+    },
+    {
+      "task": "row",
+      "mode": "rule",
+      "seed": 131,
+      "parameters": 0,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 3402,
+          "union": 3402
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 3402,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 63900,
+          "union": 63900
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 63900,
+          "union": 63900
+        }
+      },
+      "batch8_ms": 0.04856000014115125
+    },
+    {
+      "task": "row",
+      "mode": "nca",
+      "seed": 132,
+      "parameters": 481,
+      "early": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.41975308641975306,
+          "intersection": 1428,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.2058998435054773,
+          "intersection": 13157,
+          "union": 63900
+        }
+      },
+      "train_s": 0.5029554999782704,
+      "last_loss": 0.39466941356658936,
+      "final": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.41975308641975306,
+          "intersection": 1428,
+          "union": 3402
+        },
+        "8x8_t12": {
+          "whole": 27,
+          "boards": 256,
+          "exact": 0.10546875,
+          "iou": 0.7084068195179306,
+          "intersection": 2410,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.2058998435054773,
+          "intersection": 13157,
+          "union": 63900
+        },
+        "24x24_t12": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.4253677621283255,
+          "intersection": 27181,
+          "union": 63900
+        }
+      },
+      "batch8_ms": 0.13572500029113144
+    },
+    {
+      "task": "row",
+      "mode": "global",
+      "seed": 132,
+      "parameters": 2421,
+      "early": {
+        "8x8_t1": {
+          "whole": 255,
+          "boards": 256,
+          "exact": 0.99609375,
+          "iou": 0.9985324332257117,
+          "intersection": 3402,
+          "union": 3407
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 63900,
+          "union": 63900
+        }
+      },
+      "train_s": 1.0931857000105083,
+      "last_loss": 0.00016537359624635428,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 3402,
+          "union": 3402
+        },
+        "8x8_t12": {
+          "whole": 217,
+          "boards": 256,
+          "exact": 0.84765625,
+          "iou": 0.9229517091698318,
+          "intersection": 3402,
+          "union": 3686
+        },
+        "24x24_t1": {
+          "whole": 70,
+          "boards": 256,
+          "exact": 0.2734375,
+          "iou": 0.9752738654147105,
+          "intersection": 62320,
+          "union": 63900
+        },
+        "24x24_t12": {
+          "whole": 61,
+          "boards": 256,
+          "exact": 0.23828125,
+          "iou": 0.8828030942529372,
+          "intersection": 63794,
+          "union": 72263
+        }
+      },
+      "batch8_ms": 0.36952999944332987
+    },
+    {
+      "task": "row",
+      "mode": "local",
+      "seed": 132,
+      "parameters": 2421,
+      "early": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.41975308641975306,
+          "intersection": 1428,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.20591549295774647,
+          "intersection": 13158,
+          "union": 63900
+        }
+      },
+      "train_s": 1.090149899944663,
+      "last_loss": 0.39629891514778137,
+      "final": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.41975308641975306,
+          "intersection": 1428,
+          "union": 3402
+        },
+        "8x8_t12": {
+          "whole": 27,
+          "boards": 256,
+          "exact": 0.10546875,
+          "iou": 0.7084068195179306,
+          "intersection": 2410,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.2058998435054773,
+          "intersection": 13157,
+          "union": 63900
+        },
+        "24x24_t12": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.4253677621283255,
+          "intersection": 27181,
+          "union": 63900
+        }
+      },
+      "batch8_ms": 0.39032000058796257
+    },
+    {
+      "task": "row",
+      "mode": "table",
+      "seed": 132,
+      "parameters": 0,
+      "train_s": 0.0011394000030122697,
+      "unique_keys": 4299,
+      "early": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.3956204379562044,
+          "intersection": 1355,
+          "union": 3425
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.19354385307346328,
+          "intersection": 12393,
+          "union": 64032
+        }
+      },
+      "final": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.4158095797825448,
+          "intersection": 1415,
+          "union": 3403
+        },
+        "8x8_t12": {
+          "whole": 23,
+          "boards": 256,
+          "exact": 0.08984375,
+          "iou": 0.6583958453548759,
+          "intersection": 2282,
+          "union": 3466
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.2034609005851613,
+          "intersection": 13004,
+          "union": 63914
+        },
+        "24x24_t12": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.36202850348911303,
+          "intersection": 23294,
+          "union": 64343
+        }
+      },
+      "batch8_ms": 0.11211000091861933
+    },
+    {
+      "task": "row",
+      "mode": "rule",
+      "seed": 132,
+      "parameters": 0,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 3402,
+          "union": 3402
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 3402,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 63900,
+          "union": 63900
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 63900,
+          "union": 63900
+        }
+      },
+      "batch8_ms": 0.04695499956142157
+    },
+    {
+      "task": "row",
+      "mode": "nca",
+      "seed": 133,
+      "parameters": 481,
+      "early": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.41975308641975306,
+          "intersection": 1428,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.2058998435054773,
+          "intersection": 13157,
+          "union": 63900
+        }
+      },
+      "train_s": 0.4714510999619961,
+      "last_loss": 0.4261515438556671,
+      "final": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.41975308641975306,
+          "intersection": 1428,
+          "union": 3402
+        },
+        "8x8_t12": {
+          "whole": 27,
+          "boards": 256,
+          "exact": 0.10546875,
+          "iou": 0.7084068195179306,
+          "intersection": 2410,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.2058998435054773,
+          "intersection": 13157,
+          "union": 63900
+        },
+        "24x24_t12": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.4253677621283255,
+          "intersection": 27181,
+          "union": 63900
+        }
+      },
+      "batch8_ms": 0.1332450017798692
+    },
+    {
+      "task": "row",
+      "mode": "global",
+      "seed": 133,
+      "parameters": 2421,
+      "early": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.4236294341835239,
+          "intersection": 1445,
+          "union": 3411
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.21269280657613027,
+          "intersection": 13610,
+          "union": 63989
+        }
+      },
+      "train_s": 1.1658969999989495,
+      "last_loss": 0.0001809305977076292,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 3402,
+          "union": 3402
+        },
+        "8x8_t12": {
+          "whole": 45,
+          "boards": 256,
+          "exact": 0.17578125,
+          "iou": 0.3357347281160564,
+          "intersection": 3402,
+          "union": 10133
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.35231611893583725,
+          "intersection": 22513,
+          "union": 63900
+        },
+        "24x24_t12": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.5970121364439005,
+          "intersection": 63900,
+          "union": 107033
+        }
+      },
+      "batch8_ms": 0.4365700006019324
+    },
+    {
+      "task": "row",
+      "mode": "local",
+      "seed": 133,
+      "parameters": 2421,
+      "early": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.41975308641975306,
+          "intersection": 1428,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.20591227054349698,
+          "intersection": 13158,
+          "union": 63901
+        }
+      },
+      "train_s": 1.3029790000291541,
+      "last_loss": 0.4279414415359497,
+      "final": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.41975308641975306,
+          "intersection": 1428,
+          "union": 3402
+        },
+        "8x8_t12": {
+          "whole": 27,
+          "boards": 256,
+          "exact": 0.10546875,
+          "iou": 0.6860630144762986,
+          "intersection": 2417,
+          "union": 3523
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.2058998435054773,
+          "intersection": 13157,
+          "union": 63900
+        },
+        "24x24_t12": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.4369542066027689,
+          "intersection": 28721,
+          "union": 65730
+        }
+      },
+      "batch8_ms": 0.45769500138703734
+    },
+    {
+      "task": "row",
+      "mode": "table",
+      "seed": 133,
+      "parameters": 0,
+      "train_s": 0.0018096999847330153,
+      "unique_keys": 4418,
+      "early": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.399179366940211,
+          "intersection": 1362,
+          "union": 3412
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.1932660143183168,
+          "intersection": 12364,
+          "union": 63974
+        }
+      },
+      "final": {
+        "8x8_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.4167400881057269,
+          "intersection": 1419,
+          "union": 3405
+        },
+        "8x8_t12": {
+          "whole": 24,
+          "boards": 256,
+          "exact": 0.09375,
+          "iou": 0.6557093425605537,
+          "intersection": 2274,
+          "union": 3468
+        },
+        "24x24_t1": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.20314162338068714,
+          "intersection": 12984,
+          "union": 63916
+        },
+        "24x24_t12": {
+          "whole": 0,
+          "boards": 256,
+          "exact": 0.0,
+          "iou": 0.3626069373152901,
+          "intersection": 23312,
+          "union": 64290
+        }
+      },
+      "batch8_ms": 0.12098999868612736
+    },
+    {
+      "task": "row",
+      "mode": "rule",
+      "seed": 133,
+      "parameters": 0,
+      "final": {
+        "8x8_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 3402,
+          "union": 3402
+        },
+        "8x8_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 3402,
+          "union": 3402
+        },
+        "24x24_t1": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 63900,
+          "union": 63900
+        },
+        "24x24_t12": {
+          "whole": 256,
+          "boards": 256,
+          "exact": 1.0,
+          "iou": 1.0,
+          "intersection": 63900,
+          "union": 63900
+        }
+      },
+      "batch8_ms": 0.05467000009957701
+    }
+  ]
+}

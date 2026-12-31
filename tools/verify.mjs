@@ -1,0 +1,46 @@
+import {readFileSync, readdirSync, statSync, existsSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {dirname, resolve, sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+import {studies} from '../src/content.mjs';
+
+process.chdir(fileURLToPath(new URL('../',import.meta.url)));
+const root=resolve('site');
+const read=path=>readFileSync(path,'utf8');
+const html=readdirSync(root,{recursive:true}).filter(name=>name.endsWith('.html'));
+assert.ok(html.length>=11,'Run npm run build first.');
+let links=0;
+for (const page of html) {
+  const text=read(resolve(root,page));
+  const ids=[...text.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length,'Duplicate ID on '+page);
+  assert.ok(!text.includes('@/')&&!text.includes('undefined')&&!text.includes('localhost:'),page);
+  for(const [,link] of text.matchAll(/(?:href|src)="([^"]+)"/g)){
+    if(link.startsWith('https:'))continue;
+    const [url,hash]=link.split('#');
+    const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
+    assert.ok(target.startsWith(root+sep)&&existsSync(target)&&statSync(target).isFile(),page+' missing '+link);
+    if(hash){
+      const dest=read(target);
+      assert.ok(dest.includes('id="'+hash+'"')||dest.includes('data-demo="'+hash+'"'),link);
+    }
+    links++;
+  }
+}
+const sitemap=read('site/sitemap.xml');
+for(const s of studies){
+  assert.ok(sitemap.includes('https://neuralautomata.com/research/'+s.slug+'/'));
+  assert.ok(s.files.length);
+}
+for(const file of ['share.jpg','fonts/plex.woff2','fonts/geist.woff2','.htaccess','zipp-NOTICE.txt','zipp-LICENSE.txt']){
+  assert.ok(statSync(resolve(root,file)).size);
+}
+for(const name of ['automaton.js','playground.js']){
+  assert.ok(read(resolve(root,name)).includes('ZIPP GPU Lab'));
+}
+console.log('Checked '+html.length+' HTML files and '+links+' local links.');
+for(const file of ['engine/tools/test.mjs','engine/tools/test-zipp.mjs','texture/tools/verify.mjs','texture/tools/verify-zipp.mjs']){
+  const result=spawnSync(process.execPath,[file],{stdio:'inherit'});
+  assert.equal(result.status,0,file+' failed');
+}

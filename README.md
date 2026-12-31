@@ -1,75 +1,59 @@
-# Neural Automata: memory and language experiments
+# Neural Automata
 
-A local research lab for cellular memory and a causal byte language model, with
-native PyTorch/CUDA execution and a WebGL2 view of real model state.
-These are two separate models, not a combined online-learning chatbot.
+[Explore the research](https://neuralautomata.com/research/) · [Run the playground](https://neuralautomata.com/playground/) · [Original PyTorch lab and training code](https://github.com/f2i-com/neuralautomata.com/tree/3393d4abbfe59ef89b786730f778e49dbd27bf7d)
 
-## Start the GPU lab
+This repository contains the source for [neuralautomata.com](https://neuralautomata.com/). The demos run on your device using [ZIPP](https://github.com/f2i-com/zipp.org). After building, open `site/index.html` in a browser. The playground also works directly from disk.
 
-Use Node 22+ and Python with PyTorch installed for your CPU or CUDA hardware.
-The models, baseline checkpoints, experiment logs and toy training text are included.
-No Zipp checkout or WASM build is required.
+## Experiments
 
-```powershell
-$env:NCA_PYTHON = 'C:\Python311\python.exe'
-node server/serve.cjs
-```
+Start with **cellular memory**. Write a new byte. Erase the writer and compare the answer. In the underlying study, exact recall on the eight-record task fell from 100% to 0.39% after erasing just that cell. The shared weights stayed fixed. A dictionary also got every intact example right.
 
-On macOS/Linux: `NCA_PYTHON=python3 node server/serve.cjs`.
-Open the printed localhost URL. Choose an experiment and device, then Run.
-CPU is an explicit option. Selecting multiple GPUs launches independent runs
-with different seeds; it does not combine their VRAM or split one model across GPUs.
-The browser selects one adapter for WebGL2 drawing.
+Next, **byte-level language** shows how context changes when cells can only read two earlier positions per update. On this template task, running the trained rule beyond eight steps made the predictions worse. **Local texture editing** gives a visual version of the question. Change 16 × 16 cells of noise and examine how far the edit travels. The Silk corner case shows why the worst affected cell matters alongside the pooled average.
 
-| Experiment | What happens |
-|---|---|
-| Memory replay | Load the baseline checkpoint, freeze shared weights, write fresh associations and follow a query around the ring. |
-| Memory training | Train new memory-model weights and show loss and private-state snapshots. |
-| Language generation | Generate bytes from the supplied template-text checkpoint and show recurrent cache state. |
-| Language training | Train a new causal byte model from the bundled toy text. |
+The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
-New checkpoints and logs go to ignored `target/nca-runs/`; supplied baselines remain unchanged.
-The server binds to loopback and offers fixed experiments. It does not execute uploaded browser scripts.
-Full native PyTorch runs locally; the browser renders snapshots. This is not Python running in WASM.
+## Build and preview
 
-## Watch actual runs
-
-![Memory writes and queries](web/recordings/nca-memory.gif)
-![Causal byte generation](web/recordings/nca-language.gif)
-
-Recordings loop automatically. [Memory still](web/recordings/nca-memory.png) ·
-[Language still](web/recordings/nca-language.png) · [Capture provenance](web/recordings/provenance.json). These are demonstrations, not benchmarks.
-Regenerate with `python scripts/capture-demos.py` (Chrome, Python Playwright, ffmpeg and CUDA required).
-
-## Repository layout
-
-- `research/fast_memory_language/`: models, training/replay commands, tests, baseline checkpoints and original experiment results.
-- `server/`: fixed native workload runner and loopback API.
-- `web/`: live heatmap/ring visualization and recordings.
-- `tests/`: bridge contracts and real-browser/CUDA acceptance.
-- `scripts/`: reproducible capture tooling.
-- `docs/`: migration record and import hashes.
-
-Start with the [research guide](research/fast_memory_language/RESEARCH.md),
-[recorded results](research/fast_memory_language/RESULTS.md) and
-[experiment commands](research/fast_memory_language/README.md).
-Those files describe the original CPU baseline; later GPU checks are separate functional evidence.
-The language checkpoint has a 17-byte context and was trained on original template text.
-It is not a general-purpose language model. Small workloads need not saturate a GPU.
-
-## Check and reproduce
+Use Node.js 22 or newer. The production server only serves static files.
 
 ```sh
-node --test tests/*.test.cjs
-python -m pip install pytest
-python -m pytest research/fast_memory_language/tests -q
-python tests/smoke.py
+npm ci
+npm run build
+npm test
+npm start
 ```
 
-The last command requires Chrome, Python Playwright and working CUDA, tests all four
-modes on all available CUDA devices, explicit CPU, stop/reload and lost WebGL context.
-It fails when CUDA is missing rather than claiming GPU acceptance.
+Open [the preview](http://127.0.0.1:4190/). To use another port run `node tools/preview.mjs 4191`. The only build dependency is esbuild. `npm test` checks the HTML links, trained checkpoints, control interventions, and ZIPP graphs against stored measurements. Rebuilding the checkpoints is optional and requires the original research folders.
 
-This project was separated from [Zipp](https://github.com/f2i-com/zipp.org).
-Zipp retains the Python/JavaScript VM and generic browser GPU/Game of Life examples.
-See [migration and provenance](docs/MIGRATION.md) for source and license scope.
+The optional browser suite needs Python Playwright and an installed Chrome browser. Run `python tools/browser-check.py` on the offline site, or `python tools/browser-check.py http://127.0.0.1:4190/` with the preview running. It tests controls, exports, language sampling, navigation, mobile layouts and the JavaScript fallback. `python tools/capture.py` regenerates the social preview in `public/` and the homepage screenshots in `checks/`. Rebuild afterwards.
+
+## Publishing
+
+Upload the **contents** of `site/` to the document root of neuralautomata.com, including `.htaccess` for Apache. The upload ZIP has the same layout. Keep your host’s TLS and domain redirects. On a different host use `index.html` as the directory index, set `404.html` as the error page and allow WebAssembly in any content security policy. The generated directory pages also forward four older URLs to the relevant sections. Test `/playground/#memory`, `/playground/#language` and `/playground/#texture` on HTTPS after publishing. No database, API key, Python installation or second domain is required.
+
+Run `python tools/package.py` after a clean build to produce separate source and upload archives in `release/`.
+
+## Editing
+
+- `src/content.mjs` holds the study copy, tables and evidence links. The first three studies appear on the homepage and correspond to the three playground experiments.
+- `src/pages.mjs` defines the page layouts. `src/illustrations.mjs` makes the study graphics. The texture illustration uses the trained weights.
+- `src/automaton.mjs` draws the homepage. `src/lattice.mjs` calculates a generation on a 27 × 27 × 27 lattice with a ZIPP graph.
+- `src/playground.mjs` and `src/playground-ui.mjs` provide controls and visualisations. Each experiment can save the displayed run, its settings and the underlying numerical state to JSON. This includes any text entered in the language demo.
+- `public/` contains the styles, downloaded evidence, local fonts and hosting settings. Edit the sources, then build to refresh `site/`.
+- `engine/zipp.mjs` runs the two baseline models and `texture/zipp.mjs` implements the local denoiser. The ordinary JavaScript reference ports serve as test oracles. The frontend uses ZIPP for all three live experiments.
+
+## Provenance
+
+The active browser runtime is [ZIPP GPU Lab at f229409](https://github.com/f2i-com/zipp.org/tree/f229409374e4beab961f139ebf79d2262b1ae05c/crates/zipp-wasm/gpu-lab), pinned to the same revision used by the Studio. The unmodified files in `zipp/` match the Git objects in the project's local upstream checkout. The site includes the ZIPP Apache licence and notice. It runs the prepared tensor graphs with WebAssembly kernels, falling back to ZIPP’s JavaScript CPU backend. No GPU is required. Sampling, interaction and drawing happen in the browser.
+
+The original [native PyTorch lab](https://github.com/f2i-com/neuralautomata.com/tree/3393d4abbfe59ef89b786730f778e49dbd27bf7d) supplies the memory and language experiments. Details and hashes are in `engine/tools/README.md` and `engine/weights.js`. Browser tests compare outputs against the archived fixtures. The sampling generator matches the original browser code, so generated passages can differ from Python. The tables report the project’s prior experiments. No training or full benchmark rerun was performed for this site.
+
+| Study | Evidence from the NeuralAutomata workspace |
+| --- | --- |
+| Cellular memory and byte language | `Neural-Automata-Websites-Source/Neural-Automata-Websites/reference/RESULTS.md` and the corresponding exported models |
+| Local texture editing | `purpose-research/image/` model, reference implementation, pairs and pooled measurements |
+| Story recall | `purpose-research/language/README.md` and `probe.json` |
+| Message passing | `purpose-research/belief/README.md` and `results.json` |
+| Learning a growth rule | `model-maker/study/README.md` and `results.json` |
+
+The original native lab is available at [commit 3393d4a](https://github.com/f2i-com/neuralautomata.com/tree/3393d4abbfe59ef89b786730f778e49dbd27bf7d). To train those models, check out that revision in a separate worktree with `git worktree add --detach ../neuralautomata-native 3393d4abbfe59ef89b786730f778e49dbd27bf7d` and follow its README. The website includes measurements from the other studies in `public/data/`. The baseline, ZIPP and fonts include their own licence files.

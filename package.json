@@ -1,12 +1,11 @@
 {
-  "name": "neuralautomata-lab",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "start": "node server/serve.cjs",
-    "test": "node --test tests/*.test.cjs"
+  "name":"neuralautomata-research",
+  "version":"1.0.0",
+  "private":true,
+  "scripts":{
+    "build":"node tools/build.mjs",
+    "start":"node tools/preview.mjs",
+    "test":"node tools/verify.mjs"
   },
-  "engines": {
-    "node": ">=22"
-  }
+  "devDependencies":{"esbuild":"0.28.2"}
 }
