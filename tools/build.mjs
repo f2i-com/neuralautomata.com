@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {cpSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {dirname} from 'node:path';
@@ -21,9 +22,23 @@ await previews(write);
 await buildTrials(write);
 write('downloads/pulse-garden.softn',readFileSync('experiments/pulse/pulse-garden.softn'));
 for(const demo of ['afterimage','pulse','bloom'])write(`data/${demo}.csv`,readFileSync(`experiments/${demo}/measurements.csv`));
+for(const name of ['automaton','playground','patterns']){
+  await build({entryPoints:['src/'+(name==='automaton'?name:name+'-ui')+'.mjs'],outfile:'site/'+name+'.js',bundle:true,minify:true,format:'iife',loader:{'.wasm':'binary'},target:'es2022',banner:{js:'/*! Includes ZIPP GPU Lab (Apache-2.0). See zipp-NOTICE.txt and zipp-LICENSE.txt. */'},define:{'import.meta.url':'document.baseURI'}});
+}
+// A fresh page can outlive a cached stylesheet or script on a CDN. Tie
+// every link to the actual asset bytes, including generated bundles.
+const revisions=new Map();
+function versioned(html){
+  return html.replace(/(href|src)="((?:\.\.\/|\.\/)*)([\w-]+\.(?:css|js))"/g,(_,attr,base,file)=>{
+    if(!revisions.has(file)){
+      revisions.set(file,createHash('sha256').update(readFileSync('site/'+file)).digest('hex').slice(0,16));
+    }
+    return attr+'="'+base+file+'?v='+revisions.get(file)+'"';
+  });
+}
 const docs=pages();
 for(const [path,html] of docs){
-  write(path,path==='404.html'?html.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">'):html);
+  write(path,versioned(path==='404.html'?html.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">'):html));
 }
 const aliases={
   'research/results/':'research/', 'research/roadmap/':'research/',
@@ -35,7 +50,4 @@ for(const [from,to] of Object.entries(aliases)){
 }
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: https://neuralautomata.com/sitemap.xml\n');
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+docs.filter(([path])=>path!=='404.html').map(([path])=>`  <url><loc>https://neuralautomata.com/${path.replace('index.html','')}</loc></url>`).join('\n')+'\n</urlset>\n');
-for(const name of ['automaton','playground','patterns']){
-  await build({entryPoints:['src/'+(name==='automaton'?name:name+'-ui')+'.mjs'],outfile:'site/'+name+'.js',bundle:true,minify:true,format:'iife',loader:{'.wasm':'binary'},target:'es2022',banner:{js:'/*! Includes ZIPP GPU Lab (Apache-2.0). See zipp-NOTICE.txt and zipp-LICENSE.txt. */'},define:{'import.meta.url':'document.baseURI'}});
-}
 console.log('Built '+docs.length+' pages in site/.');

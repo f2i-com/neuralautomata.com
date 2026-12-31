@@ -11,6 +11,13 @@ with sync_playwright() as api:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.on('console',lambda m:errors.append(m.text[:240]) if m.type=='error' else None)
     page.set_default_timeout(9500)
+    # Simulate returning with an old bare stylesheet cached. The page must
+    # fetch the new URL even when the previous entry hasn't expired.
+    stale=[]
+    def previous(route):
+        stale.append(route.request.url)
+        route.fulfill(content_type='text/css',body='.compare figcaption{position:absolute}')
+    page.route('**/patterns.css',previous)
     page.goto(base)
     items=page.locator('.lab-nav [data-key]').evaluate_all('a=>a.map(e=>[e.dataset.key,e.href])')
     assert len(items)==18
@@ -29,6 +36,13 @@ with sync_playwright() as api:
             const cap=panel.querySelector('figcaption').getBoundingClientRect()
             const box=panel.getBoundingClientRect()
             return cap.top>=box.top && cap.bottom<=panel.querySelector('canvas').getBoundingClientRect().top+1
+        }"""),key
+        assert not stale,stale
+        assert page.locator('.compare-tools').evaluate("""bar=>{
+            const tools=getComputedStyle(bar)
+            const [a,b]=Array.from(document.querySelectorAll('#frames figure'),e=>e.getBoundingClientRect())
+            return tools.display==='flex' && parseFloat(tools.gap)>0 && b.left>a.right && a.top===b.top &&
+              a.top>document.querySelector('#plot,#board').getBoundingClientRect().bottom
         }"""),key
         frozen=capture(saved)
         assert frozen[0] and len(frozen[1])>110

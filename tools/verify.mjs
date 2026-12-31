@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {readFileSync, readdirSync, statSync, existsSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {dirname, resolve, sep} from 'node:path';
@@ -18,9 +19,14 @@ for (const page of html) {
   assert.ok(!text.includes('@/')&&!text.includes('undefined')&&!text.includes('localhost:'),page);
   for(const [,link] of text.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('https:'))continue;
-    const [url,hash]=link.split('#');
+    const [asset,hash]=link.split('#');
+    const [url,query]=asset.split('?');
     const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
     assert.ok(target.startsWith(root+sep)&&existsSync(target)&&statSync(target).isFile(),page+' missing '+link);
+    if(/\.(?:css|js)$/.test(url)){
+      const digest=createHash('sha256').update(readFileSync(target)).digest('hex').slice(0,16);
+      assert.equal(query,'v='+digest,page+' stale asset '+link);
+    }
     if(hash){
       const dest=read(target);
       assert.ok(dest.includes('id="'+hash+'"')||dest.includes('data-demo="'+hash+'"'),link);

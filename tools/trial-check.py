@@ -320,7 +320,7 @@ def portable(width):
         response=route.fetch()
         script=response.text().replace('loading.hidden=true;', 'window.testRoot=app.shadowRoot;loading.hidden=true;')
         route.fulfill(response=response,body=script)
-    p.route('**/player.js',expose)
+    p.route('**/player.js*',expose)
     def check(name,text):
         limit=monotonic()+8
         while monotonic()<limit:

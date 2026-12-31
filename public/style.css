@@ -25,7 +25,7 @@ p a:hover,.downloads a:hover{text-decoration-color:currentColor}
 .skip{position:absolute;z-index:10;left:1rem;top:-100px;background:white;padding:12px}
 .skip:focus{top:1rem}
 header{border-bottom:1px solid var(--line);position:relative;z-index:3}
-.mast,.foot,.brand,nav,.github,.actions,.button,.more,.tools,.sectionhead,.back,.next,.next a,.downloads,.downloads a,.footlinks,.foot>a:last-child,.eyebrow,figcaption,.counter{display:flex;align-items:center}
+.mast,.foot,.brand,nav,.github,.actions,.button,.more,.tools,.sectionhead,.back,.next,.next a,.downloads,.downloads a,.footlinks,.foot>a:last-child,.eyebrow,.stage figcaption,.counter{display:flex;align-items:center}
 .mast{height:84px;justify-content:space-between}
 .brand{font-weight:650;letter-spacing:-.047em;font-size:21px;gap:12px;line-height:1;white-space:nowrap}
 nav{gap:clamp(25px,3vw,49px);font-weight:490;font-size:15px;letter-spacing:-.012em}
@@ -54,13 +54,13 @@ nav a:hover,.foot a:not(.brand):hover,nav a[aria-current],.back:hover,.next a:ho
 .stage b{position:absolute;height:13px;width:13px;top:6%;left:7%;pointer-events:none;background:linear-gradient(#abb7ca,#abb7ca) center/1px 100% no-repeat,linear-gradient(#abb7ca,#abb7ca) center/100% 1px no-repeat}
 .stage b:nth-of-type(2),.stage b:nth-of-type(4){left:auto;right:7%}
 .stage b:nth-of-type(n+3){top:auto;bottom:16%}
-figcaption{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#444c5e;gap:14px}
+.stage figcaption{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#444c5e;gap:14px}
 .counter{gap:7px;font-size:12px;letter-spacing:.05em}
 .counter:before{content:'';height:7px;width:7px;border-radius:50%;background:var(--blue);margin-right:3px;box-shadow:0 0 0 4px #e5ecff}
 .paused .counter:before{background:#778093;box-shadow:0 0 0 4px #e8eaf0}
 .tools{border:1px solid var(--line);border-radius:22px;padding:1px 4px;background:white;color:#171c27}
-figcaption button,dialog button{display:grid;place-items:center;border-radius:50%;width:34px;height:34px}
-figcaption button:hover,dialog button:hover{color:var(--blue);background:var(--soft)}
+.stage figcaption button,dialog button{display:grid;place-items:center;border-radius:50%;width:34px;height:34px}
+.stage figcaption button:hover,dialog button:hover{color:var(--blue);background:var(--soft)}
 #explain{margin-left:-10px;color:#656e82}
 .stage:not(.paused) .i-play,.stage.paused .i-pause{display:none}
 dialog{border:none;max-width:min(540px,92%);border-radius:16px;padding:36px;color:var(--ink)}
