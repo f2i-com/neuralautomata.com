@@ -5,6 +5,10 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
   Header always set Cache-Control "public, max-age=0, must-revalidate"
+  # Keep third-party script injection out of the local-only playground.
+  <FilesMatch "\.html$">
+    Header always set Cache-Control "public, no-transform, max-age=0, must-revalidate"
+  </FilesMatch>
 </IfModule>
 <IfModule mod_mime.c>
   AddType font/woff2 .woff2
