@@ -25,7 +25,9 @@ export function restoreClaims(raw,lex,g,mask){
       throw Error('Invalid report state');
     const review=item.review??null;
     if(review!==null&&(!alternate||!['offer','ask','audit','defer'].includes(review)))throw Error('Invalid review');
-    book.set(bank,{person,topic,source,locked,alternate:alternate&&Float32Array.from(alternate),other,review});
+    const original=item.original??null;
+    if(original!==null&&(review!=='offer'||![source,other].includes(original)))throw Error('Invalid original reporter');
+    book.set(bank,{person,topic,source,locked,alternate:alternate&&Float32Array.from(alternate),other,review,original});
   }
   return book;
 }
@@ -109,7 +111,7 @@ export async function writeClaim(model,s,turn,final){
     const first=await inspect(model,s,q,bank);
     const second=await inspect(model,s,q,bank,old.alternate);
     model.restore(after);
-    if(first&&second)adjudicate(s.trust,turn.topic,
+    if(first&&second)r.change=adjudicate(s.trust,turn.topic,
       [item(first.word,old.source),item(second.word,old.other)],turn.value);
   }
   if(s.guard.current[bank]&&!correction){

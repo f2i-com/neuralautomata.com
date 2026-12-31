@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createSession} from './dialogue.mjs';
 import {emptyTrust,adjudicate,recommend,ratings} from './trust.mjs';
 
-const d=await createSession(),say=t=>d.send(t);
+const d=await createSession(null,{policy:'legacy'}),say=t=>d.send(t);
 const pair=n=>'Zoe says '+n+' likes tea. Sam says '+n+' likes juice.';
 const saved=()=>JSON.parse(JSON.stringify(d.save()));
 const check=async(n,value='Sam is right')=>{
@@ -82,7 +82,7 @@ try{
   d.reset();assert.equal(d.ratings.length,0);
 
   // The threshold also depends on the accuracy of previous leaders.
-  const t=emptyTrust(),options=[{source:'Ali',word:'yes'},{source:'Bob',word:'no'}];
+  const t=emptyTrust('legacy'),options=[{source:'Ali',word:'yes'},{source:'Bob',word:'no'}];
   for(let i=0;i<128;i++)adjudicate(t,'city',options,'yes');
   const full=ratings(t),steady=recommend(t,'city',options,null);
   assert.equal(steady.threshold,.68);

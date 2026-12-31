@@ -36,7 +36,8 @@ function schedule(warmup,run){
 }
 const plan=warmups.flatMap(warmup=>pairs.map((_,run)=>({warmup,run,rounds:schedule(warmup,run)})));
 const records=[];
-const session=await createSession();
+const early=process.argv.includes('--early');
+const session=await createSession(null,{policy:early?'early':'legacy'});
 function rotate(){
   const before=session.ratings;
   session.newGroup();
@@ -104,6 +105,6 @@ for(const warmup of ['all',...warmups]){
 console.log('Elapsed seconds',((performance.now()-start)/1000).toFixed(2));
 const keys=Object.keys(summary[0]);
 const data=[keys.join(','),...summary.map(r=>keys.map(k=>r[k]).join(','))].join('\n')+'\n';
-const file=new URL('trust-recovery.csv',import.meta.url);
+const file=new URL(early?'early-trust-recovery.csv':'trust-recovery.csv',import.meta.url);
 if(process.argv.includes('--write'))writeFileSync(file,data);
 else assert.equal(readFileSync(file,'utf8').replaceAll('\r\n','\n'),data,'Changed recovery results');

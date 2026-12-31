@@ -5,7 +5,7 @@ import {parseClaims} from './attribution.mjs';
 import {damage as scatter} from './repair.mjs';
 import {copyLedger,createLedger,dumpLedger,restoreLedger,invalidate} from '../discourse/protect.mjs';
 import {readClaim,writeClaim,dumpClaims,restoreClaims,applyMask,repairPairs,disputes,question} from './claims.mjs';
-import {emptyTrust,copyTrust,restoreTrust,ratings,recommend} from './trust.mjs';
+import {emptyTrust,copyTrust,restoreTrust,ratings,recommend,changeStatus,pace} from './trust.mjs';
 
 export const example='Mira lives in Hobart and works as a nurse. Her dog is called Pip. Niko lives in Darwin. Tell me about Mira.';
 export const hint='Try “I live in Sydney and work as a chef.” Then ask “What do you remember about me?”';
@@ -83,11 +83,11 @@ function clarify(text,p){
 function clarification(s,turn,r,base,prefix=''){
   const [a,b]=r.choices;
   const c=s.book.get(r.bank);
-  const policy=r.full?{reason:'extra'}:recommend(s.trust,turn.topic,r.choices,c.review);
+  const policy=r.full?{reason:'extra'}:recommend(s.trust,turn.topic,r.choices,c.review,c.original);
   const {reason,leader,best}=policy;
   const provisional=reason==='offer';
   const review=provisional?'offer':reason==='audit'?'audit':reason==='defer'?'defer':'ask';
-  s.book.set(r.bank,{...c,review});
+  s.book.set(r.bank,{...c,review,original:provisional?r.choices[leader].source:null});
   const whose=turn.name==='You'?'your':turn.name+'’s';
   const lead=a.source===b.source?'I heard two different answers':a.source+' said “'+a.word+'” and '+b.source+' said “'+b.word+'”';
   const common={...base,bank:r.bank,choices:r.choices,reason,provisional,
@@ -98,7 +98,9 @@ function clarification(s,turn,r,base,prefix=''){
       note:prefix+'Tentative answer for '+whose+' '+turn.topic+' — “'+word+'”. '+source+
         ' matched '+best.hits+' of your '+best.checks+' checks on this topic and leads on recent feedback. Both reports are still open.'};
   }
-  const why={audit:'I’m checking again after two tentative answers. ',close:'Recent checks give me too little confidence. ',
+  const why={audit:pace(s.trust.policy)===1?'I’m checking again after a tentative answer. ':'I’m checking again after two tentative answers. ',
+    watch:'Your recent feedback challenged the previous lead. ',revisit:'The leading source changed since I last suggested an answer. ',
+    close:'Recent checks give me too little confidence. ',
     new:'I need more checks on this topic. ',extra:'I already have two options. ',defer:'You left this one open. '}[reason]||'';
   return {...common,answer:'Disputed',score:'Needs clarification',
     note:prefix+why+lead+'. Which should I remember for '+whose+' '+turn.topic+' — “'+a.word+'” or “'+b.word+'”?'+
@@ -160,7 +162,11 @@ async function respond(model,s,plan,adaptive){
       r.agreed?'That agrees with the current answer.':
       last.source?'Recorded '+last.source+'’s report. '+fact(last.name,last.topic,last.value):
       turns.length===1?fact(last.name,last.topic,last.value):'Stored '+stored+(stored===1?' fact.':' facts.');
-    return {...reply,value:last.value,score:confirmed?'Confirmed':'Ask a question',note:note+' Try “'+profile(last.name)+'”'};
+    const change=r.change;
+    const follow=change?.stage==='watch'?' I’ll ask again before I change the lead.':
+      change?.stage==='switched'?' '+change.to+' now leads for '+change.topic+'. Your earlier confirmations stay in place.':
+      ' Try “'+profile(last.name)+'”';
+    return {...reply,change,value:last.value,score:confirmed?'Confirmed':'Ask a question',note:note+follow};
   }
   if(r.needsRepair)return {...reply,answer:r.word,score:'Copy found',note:'The cell used for this answer is missing. Try Ask with repair to read a surviving copy.'};
   if(r.unavailable)return {...reply,answer:'Unavailable',score:'No current copy',note:'The latest answer is unavailable. No current copy survived for this topic. Teach that detail again.'};
@@ -175,17 +181,18 @@ async function respond(model,s,plan,adaptive){
       r.prob<.5?' That prediction has a low score.':'')};
 }
 
-export async function createSession(runtime=null){
+export async function createSession(runtime=null,{policy='early'}={}){
+  emptyTrust(policy);
   const model=await recall(runtime);
   let state,pending,busy=false;
   const idle=()=>{if(busy)throw Error('Please wait for Recall to finish.')};
   function reset(){
     idle();model.reset();pending=null;
-    state={lex:newLexicon(),guard:createLedger(64),mask:new Uint8Array(320),book:new Map(),trust:emptyTrust(),tokens:0,turns:0,round:1};
+    state={lex:newLexicon(),guard:createLedger(64),mask:new Uint8Array(320),book:new Map(),trust:emptyTrust(policy),tokens:0,turns:0,round:1};
   }
   function forgetTrust(){
-    idle();state.trust=emptyTrust();pending=null;
-    for(const [bank,c] of state.book)if(c.alternate)state.book.set(bank,{...c,review:'ask'});
+    idle();state.trust=emptyTrust(state.trust.policy);pending=null;
+    for(const [bank,c] of state.book)if(c.alternate)state.book.set(bank,{...c,review:'ask',original:null});
   }
   function newGroup(){
     const trust=copyTrust(state.trust);
@@ -218,7 +225,7 @@ export async function createSession(runtime=null){
       !snapshot.lex)throw Error('Invalid conversation');
     const lex=newLexicon(snapshot.lex),guard=restoreLedger(history,4,turns,mask);
     const book=restoreClaims(claims,lex,guard,mask);
-    const trust=restoreTrust(snapshot.trust,lex,turns);
+    const trust=restoreTrust(snapshot.trust,lex,turns,policy);
     model.restore({cells,prev:Array(48).fill(0),first:Array(48).fill(0)});
     state={lex,guard,book,trust,turns,tokens,round,mask:Uint8Array.from(mask)};pending=null;
   }
@@ -231,7 +238,7 @@ export async function createSession(runtime=null){
     if(option!==null&&!choice)throw Error('Ask about the fact again to see the choices.');
     if(choice?.defer){
       const {name,topic,bank}=pending;
-      state.book.set(bank,{...state.book.get(bank),review:'defer'});
+      state.book.set(bank,{...state.book.get(bank),review:'defer',original:null});
       pending=null;
       return {answer:'Unresolved',name,topic,note:'I’ll leave this open. Ask about '+who(name)+' again when you’re ready.'};
     }
@@ -263,6 +270,8 @@ export async function createSession(runtime=null){
   }
   reset();
   return {model,send,load,save,reset,visit,damage,repair,forgetTrust,newGroup,
+    togglePace(){idle();state.trust.policy=state.trust.policy==='early'?'balanced':'early'},
+    get change(){return changeStatus(state.trust,pending)},
     get ratings(){return ratings(state.trust)},
     get state(){return state},
     get open(){return disputes(state.book,state.lex)},

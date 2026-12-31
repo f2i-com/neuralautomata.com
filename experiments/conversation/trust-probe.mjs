@@ -85,8 +85,9 @@ async function decide(session,p){
     choices:reply.choices.map(c=>[c.source,c.word])};
 }
 const trials=[];
-const session=await createSession();
-const reloaded=await createSession();
+const early=process.argv.includes('--early'),policy=early?'early':'legacy';
+const session=await createSession(null,{policy});
+const reloaded=await createSession(null,{policy});
 async function play(stream){
   session.reset();
   let live=session;
@@ -144,7 +145,7 @@ function check(filename,rows){
     const value=String(r[k]);
     assert(!/[\r\n",]/.test(value));return value;
   }).join(','))].join('\n')+'\n';
-  const url=new URL(filename,import.meta.url);
+  const url=new URL(early?'early-'+filename:filename,import.meta.url);
   if(process.argv.includes('--write'))writeFileSync(url,text);
   else assert.equal(readFileSync(url,'utf8').replaceAll('\r\n','\n'),text,'Changed '+filename);
 }

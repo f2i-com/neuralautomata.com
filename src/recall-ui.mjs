@@ -17,7 +17,7 @@ import {picture,conversationPicture} from './recall-pixels.mjs';
 const $=key=>document.getElementById(key);
 const put=(id,v)=>{$(id).textContent=String(v)};
 const decisionKeys=['choice-a','choice-b','later','review','disagree'];
-const actions=[...decisionKeys,'forget-trust','new-group','more-sources','teach','ask','erase','visit','sample','damage','repair','think','send','version','profile','adopt'];
+const actions=[...decisionKeys,'check-pace','forget-trust','new-group','more-sources','teach','ask','erase','visit','sample','damage','repair','think','send','version','profile','adopt'];
 const best=a=>a.indexOf(Math.max(...a));
 const tok=s=>vocab.indexOf(s);
 const pct=x=>(x*100).toFixed(1)+'%';
@@ -70,7 +70,7 @@ export async function mountRecall(runtime=null){
   function save(clearing=false){
     try{
       if(clearing&&version===3)localStorage.removeItem(oldKey);
-      if(!turns&&!tokens&&!lex.names.length&&(!chat()||!dialog.state.trust.events.length)){
+      if(!turns&&!tokens&&!lex.names.length&&(!chat()||!dialog.state.trust.events.length&&dialog.state.trust.policy==='early')){
         localStorage.removeItem(savedKey);
         put('saved','Empty memory');
       }else{
@@ -104,10 +104,24 @@ export async function mountRecall(runtime=null){
       put('trust-count-'+i,row?(shared?'':row.topic+' · ')+row.hits+' of '+row.checks+' matched':'');
     }
     $('new-group').hidden=!rows.length||lex.names.length<8;
+    const early=dialog.state.trust.policy==='early';
+    put('check-pace',early?'Early checks':'Fewer checks');
+    put('check-help',early?'Recheck after one suggestion':'Recheck after two suggestions');
+    const change=dialog.change;
+    const status=change?.stage==='watch'?change.count+' of 3 for '+change.to+' · Checking '+change.from+'’s lead':
+      change?.stage==='switched'?'Lead changed · '+change.to+' replaces '+change.from:
+      change?.stage==='cleared'?'Recheck complete · '+change.from+' kept the lead':
+      change?.stage==='neither'?'Neither matched · No switch':'';
+    const show=status&&shared&&shown[0].topic===change.topic&&sourcePage===0;
+    $('change-watch').hidden=!show;
+    $('change-watch').setAttribute('data-count',String(change?.count||0));
+    put('change-status',show?status:'');
     put('new-group',changingGroup?'Confirm clearing facts and keeping scores':'Next group · keep scores');
     put('trust-detail',changingGroup?'This clears facts and open questions for all eight people. Any other action cancels.':
-      !rows.length?'Try three disagreements. Choose the same speaker each time, then try a fourth to see what Recall learned.':
-      'Recent checks count more. Scores reflect your feedback on each topic. Only confirming an answer changes them.');
+      !rows.length?'Pick Sam for three disagreements. Then back Zoe three times and watch the lead change.':
+      show&&change.stage==='watch'?'Three checks in a row for the other source restart the scores for this topic.':
+      show&&change.stage==='switched'?'Scores restarted from your last three checks. Match totals include earlier checks.':
+      'Recent checks count more. Match totals show your full record on this topic.');
   }
   function draw(note){
     const [w,h,data]=chat()?conversationPicture(m.cells,mask,mark,lex):picture(m.cells,mask,mark,legacy,version===3?lex:null);
@@ -287,6 +301,9 @@ export async function mountRecall(runtime=null){
     try{
       let parsed=null;
       if(key!=='new-group')changingGroup=false;
+      if(key==='check-pace'){
+        dialog.togglePace();save();draw($('finding').textContent);return;
+      }
       if(key==='more-sources'){sourcePage++;draw($('finding').textContent);return}
       sourcePage=0;
       if(key==='new-group'&&!changingGroup){

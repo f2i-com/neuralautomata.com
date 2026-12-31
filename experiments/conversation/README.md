@@ -1,34 +1,59 @@
-# Recall 4.2
+# Recall 4.3
 
 [Zipp demo and results](https://neuralautomata.com/experiments/recall/) · [SoftN player](https://neuralautomata.com/softn/#recall) · [Earlier model](../discourse/README.md)
 
-## When should Recall ask again?
+## What happens when the reliable speaker changes?
 
-Zoe and Sam disagree about what a friend likes. You’ve checked Sam’s last three reports and all three were right. Should Recall suggest Sam’s answer this time? Try it with an empty memory in either player.
+Zoe and Sam disagree about what their friends like. Start with an empty memory in either player. First, teach Recall that Sam is usually right. Then see how much evidence it takes to change the lead.
 
 1. Choose **Try a disagreement**. Zoe says Ivy likes mint tea. Sam says Ivy likes apple pie. Pick **apple pie · Sam** or type “Sam is right”.
-2. Choose **Next disagreement** twice, picking Sam for Lena and again for Nora. Under **Source scores**, Sam now has three matches from three checks on preferences. The score is 75/100 because the rule starts each source in the middle and gives recent checks more weight.
-3. Choose **Next disagreement** once more. Look for **Tentative** beside apple pie for Jude. Both options are still open. Choose **Leave unconfirmed**, reload and select **Review open questions**.
-4. Try a third answer by sending “Actually, Jude likes pears.” Now send “Sam says Jude likes apple pie.” Ask “What does Jude like?” The confirmed answer stays pears. The correction counted as a miss for both speakers.
-5. Try “Zoe says Ivy lives in Perth. Sam says Ivy lives in Hobart.” Recall asks again because neither source has a record for cities.
+2. Use **Next disagreement** to pick Sam for Lena and again for Nora. Under **Source scores**, Sam now has three matches from three checks on preferences and a score of 75/100.
+3. Choose **Next disagreement** for Jude. Recall suggests Sam’s apple pie. Correct this tentative answer by picking **mint tea · Zoe**. Look for **1 of 3 for Zoe**.
+4. Choose **Next disagreement** for Luca and then Hazel, picking Zoe both times. Look for **Lead changed**. Each speaker has three matches from six checks, but Zoe now scores 75/100 because she matched the three most recent checks.
+5. On the next disagreement, Recall suggests Zoe’s mint tea for Bea. Choose **Leave unconfirmed** and reload. Ask “What does Ivy like?” and “What does Jude like?” Ivy’s confirmed answer is still apple pie and Jude’s is mint tea. Use **Review open questions** to return to Bea.
 
-While a question is open, the [dialogue rules](dialogue.mjs) also accept the value alone, “the second one” or a unique speaker’s name. Say “I’m not sure” to decide later. A plain conflicting statement can open a question. An explicit correction, a direct self-report or the **Confirm** button replaces the answer for that person and topic. A third report cannot displace either open choice.
+While a question is open, the [dialogue rules](dialogue.mjs) also accept the value alone, “the second one” or a unique speaker’s name. Say “I’m not sure” to decide later. If neither speaker is right, try “Actually, Bea likes pears.” An explicit correction, a direct self-report or the **Confirm** button replaces the answer for that person and topic. A third report cannot displace either open choice.
+
+Use the schedule button to compare two approaches. With **Early checks**, Recall asks again after one unconfirmed suggestion for the same pair and topic. With **Fewer checks**, it allows two before asking. To see the difference, move on to the next disagreement without grading a tentative answer. Both schedules can ask sooner if the evidence is weak.
 
 ## How source scores work
 
-The Recall 4 network decodes both values from cells. Its weights stay fixed. Recall 4.1 introduced the [Contradiction lab’s comparison rule](../recall-labs/contradiction-policy.mjs) and protected confirmed answers from later third-party reports. Version 4.2 adds a [rule for tentative suggestions](trust.mjs) that learns from your feedback. It cannot verify a report independently.
+The Recall 4 network decodes both values from cells. Its weights stay fixed. Recall 4.1 introduced the [Contradiction lab’s comparison rule](../recall-labs/contradiction-policy.mjs) and protected confirmed answers from later third-party reports. Version 4.2 added scores based on your feedback. Version 4.3 uses a [change detector](trust.mjs) to decide when to restart those scores. Recall cannot verify a report independently.
 
 * **Feedback.** Resolving two different, readable reports from distinct named speakers gives each speaker one check on that topic. Matching the chosen value earns a hit. Supplying a different value gives both a miss. Leaving a question open adds no hit or miss. Recall never treats its own suggestion as feedback.
 * **Scores.** Each speaker starts at 50/100 for each topic. Multiply previous hits and checks by 0.65 before adding the latest result. The score is `(1 + weighted hits) / (2 + weighted checks)`, displayed out of 100. The match counts beside it are unweighted. A score summarises your feedback and cannot tell you the probability that the next answer is true.
-* **When to ask.** Both speakers need at least three checks on the topic. The leader must be ahead by at least 30 points and meet a threshold that starts at 68 and can rise to 82 when recent leaders fail checks. After two unconfirmed suggestions for the same pair and topic, Recall asks again on the next disagreement.
+* **When to suggest.** Both speakers need at least three checks on the topic. The leader must be ahead by at least 30 points and meet a threshold that starts at 68 and can rise to 82 when recent leaders fail checks.
+* **When to change the lead.** After the first check favouring the other speaker, Recall keeps track of the original leader and asks for more evidence. Three consecutive checks favouring the challenger restart both speakers’ scores for this topic from those three results and clear the pair’s error penalty. The match counts still include earlier checks. Confirmed facts stay intact. Reopening a tentative answer from a different leader prompts a fresh question.
+* **What breaks a run.** A check favouring the previous leader or neither speaker ends the run. Checking either speaker against a third source on this topic interrupts it too. Checks on other topics stay separate. Feedback counts in the order you give it, so resolving an old disagreement today can affect the current lead.
 
 ## What the tests found
 
-In the [4.2 study](trust.md), 96 scripted sessions covered **3,072 disagreements**. Recall requested 2,033 replies and read back all 2,033 supplied answers correctly. It offered **1,039 tentative answers**, of which **175 were wrong** (16.84%). The next decision after a midway reload matched uninterrupted play in all 96 sessions. Only requests for help received feedback.
+### How soon do correct suggestions return?
 
-The biggest risk was a change in who was right. When the reliable speaker switched halfway through the test, all 64 suggestions after the switch were wrong. In a separate [longer test](trust-recovery.csv), the first correct suggestion after a switch came between the fifth and eighth new disagreement in each of 32 topic sequences. The simulated user always gave accurate feedback when asked. The results describe these scripts and cannot establish how trustworthy a real person is.
+The [change detection study](change.md) ran each policy on the same 1,422 disagreements in 72 scripted sessions. It included 36 sudden switches, some followed by another switch just seven decisions later. Recovery means the first correct tentative suggestion after a switch. Step one is the first disagreement after the change. The mean includes only cases that recovered before the next switch or the end of the session.
 
-In the earlier [4.1 clarification study](clarification.md), Recall asked about all 512 disagreements in 256 scripted dialogues and raised no conflicts on 768 first reports and agreements. All 512 supplied answers survived a reload and later reports. After 50% scattered erasure and repair, 500 answers were correct and 12 were unavailable. The [base model comparison](#rerun-results) below measures token prediction. The Transformer and GRU did not run either dialogue study.
+| Policy | Replies requested | Wrong suggestions / offered | Switches recovered | Mean step to recovery |
+| --- | ---: | ---: | ---: | ---: |
+| 4.2, two suggestions (Legacy) | 774 | 74 / 648 | 27 / 36 | 6.00 |
+| One suggestion, no detector (Frequent) | 956 | 35 / 466 | 36 / 36 | 6.17 |
+| 4.3 Fewer checks (Balanced) | 719 | 76 / 703 | 36 / 36 | 4.83 |
+| 4.3 Early checks (Early) | 911 | 39 / 511 | 36 / 36 | 4.42 |
+
+Both 4.3 schedules needed three replies before the first correct suggestion in every switch window. Early checks asked 192 more questions than Fewer checks across the full test and made 37 fewer mistakes. Checking after every suggestion without a detector gave the fewest wrong suggestions overall. That policy also requested the most replies.
+
+### Replaying the 4.2 tests
+
+The [original study](trust.md) and the [Early checks replay](early-trust.csv) each covered 3,072 disagreements in 96 sessions. Early checks requested 2,279 replies, up from 2,033. It made **77 wrong suggestions out of 793** (9.71%), down from **175 out of 1,039** (16.84%) in 4.2. Both runs read back every requested correction correctly. The next decision after a midway reload matched uninterrupted play in all 96 sessions. The [individual decisions](early-trust-trials.csv) separate guesses from answers supplied by the simulated user.
+
+In a separate test across 32 topic histories, the first correct suggestion after a switch returned at steps 5–8 in [4.2](trust-recovery.csv) and steps 4–5 with [Early checks](early-trust-recovery.csv). Over 512 decisions after the switch, Early checks made eight stale suggestions and requested 288 replies. The earlier rule made 24 stale suggestions and requested 248 replies.
+
+### Can random mistakes trigger a switch?
+
+Yes. The 72-session study recorded no false alarms, but a [longer simulation of the decision rule alone](change-noise.md) found them even when one speaker had a fixed 85% chance of being right. Over 48 disagreements per session, Recall signalled a change at least once in **24 of 256 sessions with Early checks** and **17 of 256 with Fewer checks**. The speakers’ underlying chances stayed constant.
+
+These tests use scripted reports and a simulated user who always answers accurately when asked. Suggestions receive no feedback. A change of lead shows which speaker matched recent checks. It cannot establish a real person’s trustworthiness.
+
+In the earlier [4.1 clarification study](clarification.md), Recall asked about all 512 disagreements in 256 scripted dialogues and raised no conflicts on 768 first reports and agreements. All 512 supplied answers survived a reload and later reports. After 50% scattered erasure and repair, 500 answers were correct and 12 were unavailable. The [base model comparison](#rerun-results) below measures token prediction. The Transformer and GRU did not run the dialogue studies.
 
 ## Changing one detail
 
@@ -58,7 +83,7 @@ Each source event records two speaker labels, a topic and an outcome (first, sec
 * **Next group · keep scores** appears when all eight person slots are in use and you have source scores. Confirming it clears the current people, facts and open questions while retaining source history.
 * **Clear memory** removes all data for the current version, including scores. **New visit** and reload clear short context and recent replies.
 
-The [claim records](claims.mjs) store the person and topic indices, source labels and confirmation flag for each memory address. A speaker label alone uses no person slot. A disputed address holds one extra block of five cells, each with 48 float32 numbers (960 bytes per dispute before metadata and serialization). Both candidates share the same damage mask. The player decodes each candidate from its cells. The records contain no answer strings or value indices. Saved data includes unresolved pairs and confirmed corrections. Reload clears the active prompt, so reopen a question before giving a short answer.
+The [claim records](claims.mjs) store the person and topic indices, source labels and confirmation flag for each memory address. They also track the speaker behind an open suggestion so Recall can ask again if the lead changes. A speaker label alone uses no person slot. A disputed address holds one extra block of five cells, each with 48 float32 numbers (960 bytes per dispute before metadata and serialization). Both candidates share the same damage mask. The player decodes each candidate from its cells. The records contain no answer strings or value indices. Saved data includes the check schedule, unresolved pairs and confirmed corrections. Reload clears the active prompt, so reopen a question before giving a short answer.
 
 The [dialogue code](dialogue.mjs) handles greetings and wraps the predicted values in sentence templates. Profile asks a separate question for every allocated topic and skips unknowns. The parser asks for a name when a pronoun is unclear. It carries forward the topic for “What about Niko?” and uses a reference token in place of the name for “And her job?” Repeated pronouns retain the last explicit neural focus in the [player](turns.mjs). A question works on a copy of the cells. A new explicit mention can still update focus.
 
@@ -90,7 +115,7 @@ With 64 extra statements the cellular model got 6,141 of 6,144 known answers rig
 
 **Regression.** On the older raw `follow_write_64` test Recall 4 reached 90.17%, down from 99.28% for Recall 3. Both the vocabulary and training mixture changed along with the memory architecture. All three earlier versions remain available in the demo.
 
-[Costs](costs.csv) use a single CPU thread and five warm passes per training seed and example. On the 331-token delayed correction, retained tensor storage was 62,440 bytes for Recall 4, 127,104 for the Transformer and 156 for the GRU. The mean of the three seed medians was 0.192, 0.345 and 0.045 ms per token respectively. Peak tensor storage counts live operator-boundary tensors. It excludes input, fixed model tensors, hidden workspaces, allocator costs, spelling tables and the UI. These base model measurements exclude the clarification rules, source scores, extra reads and storage for disputed values.
+[Costs](costs.csv) use a single CPU thread and five warm passes per training seed and example. On the 331-token delayed correction, retained tensor storage was 62,440 bytes for Recall 4, 127,104 for the Transformer and 156 for the GRU. The mean of the three seed medians was 0.225, 0.271 and 0.044 ms per token respectively. Peak tensor storage counts live operator-boundary tensors. It excludes input, fixed model tensors, hidden workspaces, allocator costs, spelling tables and the UI. These base model measurements exclude the clarification rules, change detector, source scores, extra reads and storage for disputed values.
 
 ## Protecting a correction
 
@@ -116,7 +141,17 @@ The player assumes revision records survive. It adds 64 current revision numbers
 
 ## Conversations and reproduction
 
-Run the 4.2 checks with Node.js 24 from the repository root or the extracted [Recall kit](https://neuralautomata.com/downloads/recall.zip). These commands test the source score rules, replay the [3,072 disagreements](trust.md) and run the longer recovery test.
+Run the 4.3 checks with Node.js 24 from the repository root or the extracted [Recall kit](https://neuralautomata.com/downloads/recall.zip). These commands test the change detector, compare the four policies in the [switch study](change.md), check [false alarms](change-noise.md) and replay both earlier tests with Early checks.
+
+```sh
+node experiments/conversation/change-test.mjs
+node experiments/conversation/change-probe.mjs
+node experiments/conversation/change-noise.mjs
+node experiments/conversation/trust-probe.mjs --early
+node experiments/conversation/trust-recovery.mjs --early
+```
+
+Omit `--early` to reproduce the [4.2 results](trust.md) with the original two-suggestion rule and no change detector.
 
 ```sh
 node experiments/conversation/trust-test.mjs
@@ -132,9 +167,10 @@ node experiments/conversation/clarification-test.mjs
 node experiments/conversation/clarify-probe.mjs
 ```
 
-For browser checks, use the full repository with Chrome and Python Playwright installed. Run `npm run build` and `npm start`, then run the [source score check](../../tools/trust-check.py) in a second terminal. It includes the [4.1 clarification check](../../tools/clarification-check.py) and covers both Zipp backends and SoftN on desktop and mobile layouts. Append a base URL to check another deployment.
+For browser checks, use the full repository with Chrome and Python Playwright installed. Run `npm run build` and `npm start`, then run the [change detection check](../../tools/change-check.py) and the [source score check](../../tools/trust-check.py) in a second terminal. The latter includes the [4.1 clarification check](../../tools/clarification-check.py). These checks cover both Zipp backends and SoftN on desktop and mobile layouts. Append a base URL to check another build.
 
 ```sh
+python tools/change-check.py
 python tools/trust-check.py
 ```
 

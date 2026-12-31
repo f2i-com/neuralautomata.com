@@ -5,7 +5,7 @@ import {benchmark as third} from './discourse-results.mjs';
 import {benchmark} from './conversation-results.mjs';
 import {benchmark as original} from './recall-results.mjs';
 
-export const entry=['recall','Recall 4','Change the wording, resolve conflicting reports and teach Recall which sources to trust on each topic.'];
+export const entry=['recall','Recall 4','Change the wording, resolve conflicting reports and teach Recall when to rethink which sources to trust.'];
 const select=(id,label,choices)=>`<label class="trial-select">${label}<select id="${id}">${choices.map(value=>{
   const [v,title]=Array.isArray(value)?value:[value,value];
   return `<option value="${v}">${title}</option>`;
@@ -42,7 +42,15 @@ export function recallLab(portable=false){
           <div id="trust-status" aria-live="polite">
             ${[0,1].map(i=>`<div id="trust-card-${i}"><strong id="trust-name-${i}"></strong><b id="trust-score-${i}"></b><span id="trust-count-${i}"></span></div>`).join('')}
           </div>
+          <div id="change-watch" hidden>
+            <div id="change-status" role="status"></div>
+            <div class="change-track" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
           <p id="trust-detail"></p>
+          <div class="check-controls">
+            <button type="button" id="check-pace" disabled aria-describedby="check-help" title="Switch how often Recall asks you to check a suggestion">Early checks</button>
+            <span id="check-help">Check after one suggestion</span>
+          </div>
           ${button('more-sources','More sources')}
           ${button('new-group','Next group · keep scores')}
         </section>
@@ -76,6 +84,8 @@ export function recallLab(portable=false){
 }
 
 const sources=[
+  ['https://proceedings.mlr.press/v89/cao19a.html','Nearly Optimal Adaptive Procedure with Change Detection for Piecewise-Stationary Bandit','Cao and colleagues combine monitoring and restarting an estimate after a detected change. Recall tests a simpler rule based on three explicit checks.'],
+  ['https://proceedings.mlr.press/v17/zliobaite11a.html','MOA Concept Drift Active Learning Strategies for Streaming Data','Žliobaitė and colleagues study when to request labels in a changing stream. Recall compares two schedules for checking a source.'],
   ['https://www.mn.uio.no/ifi/english/people/aca/josang/publications/ji2002-bled.pdf','The Beta Reputation System','Jøsang and Ismail describe how positive and negative feedback can update a reputation estimate. Recall uses a discounted count for each source and topic.'],
   ['https://proceedings.mlr.press/v80/cortes18a.html','Online Learning with Abstention','Cortes and colleagues study the cost of declining a prediction. In Recall we count how often you have to settle a disagreement and how many tentative answers are wrong.'],
   ['https://arxiv.org/abs/1612.03969','Tracking the World State with Recurrent Entity Networks','Henaff and colleagues investigated how recurrent memory updates can track entities as a story changes. Recall adds a second address for each topic.'],
@@ -108,7 +118,8 @@ export function recallPage(icon,header){
         <div class="recall-tip"><strong>Talk about yourself</strong><p>Try “I live in Sydney and work as a chef. My hobby is chess.” Then ask “What do you remember about me?” The player labels this person You. Use fictional details.</p></div>
         <div class="recall-tip"><strong>Add a topic</strong><p>Send “Mira’s favourite book is Dune.” Ask “What’s her favourite book?” You can name a short custom topic with this pattern. General likes, favourite colour and favourite food are separate topics.</p></div>
         <div class="recall-tip"><strong>Keep a conversation going</strong><p>Ask a question by name before using a pronoun if several people are in focus. Try “What about Niko?” to change person or “And her job?” to change topic. A greeting or “help” shows a fixed suggestion without changing the cells.</p></div>
-        <div class="recall-tip"><strong>Teach Recall who to trust</strong><p>Choose Try a disagreement. Pick Sam’s answer, then repeat for two more people. On the fourth disagreement, look for a tentative answer. Override it by typing “Zoe is right”. See how the scores change. The first disagreement about a city still needs your help.</p></div>
+        <div class="recall-tip"><strong>Change who leads</strong><p>Choose Try a disagreement. Pick Sam for three people. When Recall suggests apple pie, type “Zoe is right”. Keep choosing Zoe in the next two disagreements. Watch the three marks fill up, then see what Recall suggests next.</p></div>
+        <div class="recall-tip"><strong>Try both check schedules</strong><p>Use the button under the source scores to switch. With Early checks, move on after a suggestion and Recall asks on the next disagreement for that pair and topic. Fewer checks allows two suggestions. An explicit correction counts immediately in either mode.</p></div>
         <div class="recall-tip"><strong>Leave a question open</strong><p>Say “I’m not sure” or try the next example without confirming a suggestion. Review open questions brings the choices back. To supply a different answer, try “Actually, Ivy likes pears.” Reset scores clears source history across all topics and leaves your facts intact.</p></div>
         <div class="recall-tip"><strong>Try damaging a correction</strong><p>Change Mira’s city. Press Damage, then ask where she lives. Recall 3 and 4 copy each edit through the five cells before you can erase any. Ask with repair works on a temporary copy. Repair saves the changes. If every current copy is gone, you’ll see “Unavailable” until you teach that fact again.</p></div>
         <div class="recall-tip"><strong>Know the limits</strong><p>Use positive statements. Each person and topic can hold one settled answer or two competing claims. Join facts with “and” and finish with one question. The player supports up to eight people, eight shared topics including preference and 64 distinct values including old ones. Names and topics can use four words, values six. Dates, past states, multiple questions and unrestricted conversation are outside this test.</p></div>
