@@ -13,7 +13,7 @@ async function openProject(){
   const {mountSoftNContainer}=await import('./softn/runtime/softn.js');
   const host=document.getElementById('guest');
   const source=current.querySelector('[download]').href;
-  const app=await mountSoftNContainer(host,{source,runtimeUrl:new URL('runtime/',location.href).href});
+  const app=await mountSoftNContainer(host,{source,...(current.dataset.app==='recall'?{appId:'com.neuralautomata.recall'}:{}),runtimeUrl:new URL('runtime/',location.href).href});
   // Use the guest content's measured height so the page has one scrollbar.
   const root=app.shadowRoot;
   const content=root.querySelector('main, .trial');

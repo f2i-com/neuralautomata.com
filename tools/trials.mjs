@@ -11,6 +11,9 @@ import {experiments} from '../src/emergence.mjs';
 import {emergencePreviews} from './emergence-previews.mjs';
 import {followups} from '../src/followups.mjs';
 import {followupPreviews} from './followup-previews.mjs';
+import {recall} from '../experiments/recall/model.mjs';
+import {vocab} from '../experiments/recall/weights.mjs';
+import {picture} from '../src/recall-pixels.mjs';
 import {trials,instrument} from '../src/trials.mjs';
 import {tiles,flowers,routes} from '../src/trial-pixels.mjs';
 import {swap,glyph} from '../experiments/swap/index.mjs';
@@ -41,7 +44,12 @@ async function bundle(key,portable){
   const imports=key==='swap'?'swap,glyph':key;
   const ui=rules.some(([id])=>id===key)?'rules-ui':neighbours.some(([id])=>id===key)?'neighbour-ui':experiments.some(([id])=>id===key)?'emergence-ui':followups.some(([id])=>id===key)?'followup-ui':'trial-ui';
   const collection=collectionFor(key);
-  const code=collection?`import {mount} from './src/studio-ui.mjs';
+  const code=key==='recall'?`import {mountRecall} from './src/recall-ui.mjs';
+    ${portable?'':"import {runtime} from './src/runtime.mjs';"}
+    (async()=>mountRecall(${portable?'null':'await runtime()'}))().catch(error=>{
+      document.getElementById('startup').textContent='Unable to prepare Recall.';
+      console.error(error);
+    });`:collection?`import {mount} from './src/studio-ui.mjs';
     import {study} from './experiments/${collection}/${key}.mjs';
     ${portable?'':"import {runtime} from './src/runtime.mjs';"}
     (async()=>mount(study,${portable?'null':'await runtime()'}))().catch(error=>{
@@ -60,7 +68,7 @@ async function pack([key,title,description]){
     files:{ui:['index.html'],logic:['trial.js'],assets:['trial.css','icon.svg','geist.woff2','geist-LICENSE.txt']}};
   const body=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="stylesheet" href="trial.css"></head><body>${instrument(key,true)}<script src="trial.js"></script></body></html>`;
   return archive({'manifest.json':JSON.stringify(manifest),'permission.json':'{"permissions":{}}','index.html':body,
-    'trial.css':portableCss+readFileSync('public/trials.css','utf8'),'trial.js':await bundle(key,true),'icon.svg':readFileSync('site/mark.svg'),
+    'trial.css':portableCss+readFileSync('public/trials.css','utf8')+(key==='recall'?readFileSync('public/recall.css','utf8'):''),'trial.js':await bundle(key,true),'icon.svg':readFileSync('site/mark.svg'),
     'geist.woff2':readFileSync('public/fonts/geist.woff2'),'geist-LICENSE.txt':readFileSync('public/fonts/geist-LICENSE.txt')});
 }
 // Include the exact measurements, rules and runnable checks with the guests.
@@ -73,7 +81,7 @@ function researchArchive(collection,guide,trained,folder){
   }
   if(folder){
     for(const path of readdirSync('experiments/'+folder).sort()){
-      if(/\.(mjs|csv|md|py|json|txt)$|^LICENSE$/.test(path))include('experiments/'+folder+'/'+path);
+      if(/\.(mjs|csv|md|py|json|txt|npz)$|^LICENSE$/.test(path))include('experiments/'+folder+'/'+path);
     }
     for(const {id} of collection)files[id+'.softn']=readFileSync('site/downloads/'+id+'.softn');
     return archive(files);
@@ -114,6 +122,17 @@ export async function buildTrials(write){
     }
     write('downloads/'+folder+'.zip',researchArchive(items,null,null,folder));
   }
+  write('downloads/recall.zip',researchArchive([{id:'recall'}],null,null,'recall'));
+  write('data/recall-adaptive.csv',readFileSync('experiments/recall/adaptive.csv'));
+  write('data/recall-stress.csv',readFileSync('experiments/recall/stress.csv'));
+  write('data/recall-lesions.csv',readFileSync('experiments/recall/lesions.csv'));
+  const model=await recall();
+  for(let i=0;i<8;i++){
+    model.clearContext();
+    for(const word of [i?'Now':'<start>',vocab[12+i],'likes',['teal','gold','red','purple','blue','pink','orange','green'][i],'.'])await model.step(vocab.indexOf(word));
+  }
+  write('figures/recall.png',png(...picture(model.cells,new Uint8Array(80))));
+  model.dispose();
   write('downloads/rules.zip',researchArchive(rules,'LocalRules',['sort','copy']));
   write('downloads/emergence.zip',researchArchive(experiments,'Emergence',['jam']));
   write('downloads/neighbours.zip',researchArchive(neighbours,'Neighbours',['snow','vote']));

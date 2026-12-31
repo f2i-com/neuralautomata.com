@@ -55,6 +55,12 @@ with sync_playwright() as api:
             expect(page.locator(live+' span')).to_have_text('Step 15')
             expect(page.locator(live+' p')).to_contain_text('Pixels off target 598')
             assert capture(live)[1]!=frozen[1]
+        elif key=='recall':
+            page.tap('#teach')
+            expect(page.locator(live+' span')).to_have_text('Step 5')
+            page.tap('#ask')
+            expect(page.locator(live+' p')).to_contain_text('Next word teal')
+            assert capture(live)[1]!=frozen[1]
         elif classic:
             page.tap('#forward')
         else:
@@ -63,7 +69,7 @@ with sync_playwright() as api:
             page.tap('#step')
             expect(page.locator(live+' span')).to_have_text(page.locator('#counter').inner_text())
         assert capture(saved)==frozen,key
-        if key in ('copy','afterimage','chase','sort','clock','bloom'):
+        if key in ('copy','afterimage','chase','sort','clock','bloom','recall'):
             with page.expect_download() as download:
                 page.tap('#save-frames')
             png=Path(download.value.path()).read_bytes()

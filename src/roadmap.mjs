@@ -40,10 +40,10 @@ export function roadmap(icon){
             ${study?`<div><a class="more" href="@/experiments/${study.id}/index.html">${study.title} ${icon('right',16)}</a><a href="@/softn/index.html#${study.id}">Open in SoftN</a></div>`:''}</div>`;
         }).join('')}</section>`;
     }).join('')}
-    <section id="beyond"><div class="eyebrow">Proposed benchmark</div>
+    <section id="beyond"><div class="eyebrow">Live benchmark</div>
       <h2>A cellular language model with persistent memory</h2>
-      <p>Can a model remember a new association across sessions with its learned weights held fixed? Our <a href="@/research/cellular-memory/index.html">memory study</a> tested addressed values. <a href="@/experiments/influence/index.html">Cue trace</a> measured how one letter affects a prediction. The next question is whether a model can choose when to consult a persistent memory and when to revise it.</p>
-      <p>One possible test would give the same local network to every position. It would process tokens, request occasional distant messages and update a working memory until a stop signal triggers a prediction. A separate memory would carry selected associations between sessions. During gaps, local votes could repair damaged entries. Quiet repair shows why correlated errors deserve a separate test.</p>
-      <p>Compare against a GRU and a Transformer with similar parameter counts. Report storage for persistent state separately, give each model the same examples and test both familiar and longer sequences. Measure correct recall after changes, response time and peak memory. Repeat with the memory cleared, damaged or left idle. This combined model and benchmark are future work.</p>
+      <p>Teach Mira a favourite colour, leave and come back. Does the model still know it? <a href="@/experiments/recall/index.html">Recall</a> builds on our <a href="@/research/cellular-memory/index.html">memory study</a> and <a href="@/experiments/influence/index.html">Cue trace</a>. A shared local rule learns when to read and write 80 memory cells while predicting the next word.</p>
+      <p>Three training runs answered every question correctly at all three lengths in a small, fixed grammar. Moving a single word tests how much the result depends on that grammar. Compare two routing strategies, a GRU and two Transformers with closely matched parameter counts.</p>
+      <div class="map-jumps"><a href="@/experiments/recall/index.html">Try Recall</a><a href="@/experiments/recall/index.html#benchmark">Read the results</a><a href="@/softn/index.html#recall">Open in SoftN</a></div>
     </section></div>`;
 }

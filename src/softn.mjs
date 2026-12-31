@@ -4,8 +4,10 @@ import {rules} from './local-rules.mjs';
 import {neighbours} from './neighbours.mjs';
 import {experiments} from './emergence.mjs';
 import {followups} from './followups.mjs';
+import {entry} from './recall.mjs';
 export const apps=[
   ...series,
+  entry,
   ...rules,
   ...neighbours,
   ...experiments,
@@ -30,7 +32,7 @@ export function softn(icon){
       <div class="app-details"><div><h2>${title}</h2><p>${description}</p></div>
         <a class="button primary" download href="@/downloads/${key==='pulse'?'pulse-garden':key}.softn">Download .softn ${icon('download',17)}</a>
       </div>
-      <div class="app-links">${collectionFor(key)||[...rules,...experiments,...neighbours].some(([name])=>name===key)?`<a class="more" download href="@/downloads/${collectionFor(key)|| (rules.some(([name])=>name===key)?'rules':neighbours.some(([name])=>name===key)?'neighbours':'emergence')}.zip">Projects, rules and tests ${icon('download',15)}</a>`
+      <div class="app-links">${key==='recall'?`<a class="more" download href="@/downloads/recall.zip">Models, data and tests ${icon('download',15)}</a>`:collectionFor(key)||[...rules,...experiments,...neighbours].some(([name])=>name===key)?`<a class="more" download href="@/downloads/${collectionFor(key)|| (rules.some(([name])=>name===key)?'rules':neighbours.some(([name])=>name===key)?'neighbours':'emergence')}.zip">Projects, rules and tests ${icon('download',15)}</a>`
         :`<a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">View source ${icon('external',15)}</a>`}
       <a class="more" download href="@/data/${key}.csv">Measurements · CSV ${icon('download',15)}</a>
       ${!['reach','relay'].includes(key)?`<a class="more" href="@/experiments/${key==='pulse'?'index.html#pulse':key+'/index.html'}">Read the experiment ${icon('right',15)}</a>`:''}</div>
