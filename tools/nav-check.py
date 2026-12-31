@@ -34,6 +34,16 @@ async def trial(b,app,w):
     await nav.locator('summary').click()
     await p.wait_for_function("""()=>{const e=document.querySelector('.lab-list'),r=e.getBoundingClientRect();return r.height>0 && r.bottom<=innerHeight && r.top>=0 && e.scrollWidth<=e.clientWidth+1}""")
     await p.keyboard.press('Escape')
+   for width,height in [(320,568),(375,667),(390,835),(690,320)]:
+    await p.set_viewport_size({'width':width,'height':height})
+    await p.evaluate('window.scrollTo({top:0,behavior:"instant"})')
+    await nav.locator('summary').tap()
+    await p.wait_for_function("""()=>{
+      const l=document.querySelector('.lab-list'), r=l.getBoundingClientRect();
+      return l.clientHeight>0 && l.scrollHeight<=l.clientHeight && r.top>=0 && r.bottom<=innerHeight &&
+        [...l.querySelectorAll('a')].every(a=>{const b=a.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight&&b.left>=0&&b.right<=innerWidth})
+    }""")
+    await p.keyboard.press('Escape')
    await p.set_viewport_size({'width':w,'height':760})
    await nav.locator('summary').focus()
    await p.keyboard.press('Enter')
