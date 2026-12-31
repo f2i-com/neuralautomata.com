@@ -12,16 +12,108 @@
   <header class="head">
     <div class="brand"><img src="icon.svg" width="30" height="30" alt=""><h1>Recall <span>/ Conversation</span></h1></div>
     <div class="save" id="classic-status" hidden><i id="dot"></i><span id="saved">Loading locally</span></div>
-    <div id="lab-save" class="save">Loading locally</div>
+    <div id="scene-state" class="save">Preparing…</div>
+    <div hidden id="lab-save" class="save">Loading locally</div>
   </header>
   <div class="switcher">
     <div class="mode" aria-label="Memory mode">
-      <button type="button" id="lab-open" aria-pressed="true">Open memory</button>
-      <button type="button" id="classic-open" aria-pressed="false">Guided conversation</button>
+      <button type="button" id="discover-open" aria-pressed="true">Discover</button>
+      <button type="button" id="write-open" aria-pressed="false">Write</button>
+      <button type="button" id="lab-open" aria-pressed="false">Open memory</button>
+      <button type="button" id="classic-open" aria-pressed="false">Guided chat</button>
     </div>
-    <span id="mode-hint">Each mode keeps its own facts on this device.</span>
+    <span id="mode-hint"></span>
   </div>
-  <section id="open-lab" aria-label="Open memory">
+  <section id="discover-lab" hidden aria-label="Discover patterns">
+    <div class="scene-lead">
+      <div><h2>Who will turn up next?</h2><p>Visitors meet at an arts centre. Recall sees names, objects and actions. Can it discover which people work together?</p></div>
+      <button id="visit-reset" class="quiet-action">Restart example</button>
+    </div>
+    <div class="scene-grid">
+      <div class="scene-col">
+        <article id="forecast" class="board">
+          <div class="lab-top"><span class="eyebrow" id="visit-index">Next visit</span><span class="visit-tally" id="visit-total"></span></div>
+          <div class="visit-flow">
+            <div class="visitor"><span id="visitor-icon" class="portrait"></span><span id="visitor-name"></span></div>
+            <div class="cue-bridge"><span id="visitor-cue"></span><div class="dashes"><i></i><i></i><i></i></div></div>
+            <div class="visitor"><span class="portrait second" id="visitor-icon-2"></span><span id="visitor-partner"></span></div>
+          </div>
+          <div aria-live="polite"><h3 id="prediction-line">Looking for a pattern…</h3><p id="forecast-note"></p></div>
+          <div class="verify-bar"><button id="reveal">Reveal next visit →</button><span id="forecast-evidence"></span></div>
+        </article>
+        <section class="scene-card" id="proof">
+          <div class="lab-top"><h3 id="outcome-label">Test the prediction</h3><span id="outcome-flag"></span></div>
+          <p id="outcome" aria-live="polite"></p>
+          <div class="totals"><span>Confirmed<b id="v-yes">0</b></span><span>Refuted<b id="v-no">0</b></span><span>Waited<b id="v-wait">0</b></span></div>
+        </section>
+        <section class="scene-card">
+          <h3>Try another clue</h3><p>Change the person or object to ask a different question without changing the observations.</p>
+          <div class="probe"><label>Person<input id="try-who" maxlength="28" value="Mira"></label><label>Object<input id="try-what" maxlength="28" value="cello"></label><button class="send" id="try-cue">Ask</button></div>
+          <p id="try-result" aria-live="polite" hidden></p>
+        </section>
+      </div>
+      <div class="scene-col">
+        <section class="scene-card">
+          <div class="lab-top"><h3>Emerging concepts</h3><span id="concept-count" class="quiet-count"></span></div>
+          <p>Recall groups objects that appear together, then tracks the action it sees most often. Choose a group to see its evidence.</p>
+          <div id="discovered"><button id="group0" class="group-pick" hidden><i id="glyph0"></i><span id="features0"></span><small id="seen0"></small></button><button id="group1" class="group-pick" hidden><i id="glyph1"></i><span id="features1"></span><small id="seen1"></small></button><button id="group2" class="group-pick" hidden><i id="glyph2"></i><span id="features2"></span><small id="seen2"></small></button><button id="group3" class="group-pick" hidden><i id="glyph3"></i><span id="features3"></span><small id="seen3"></small></button><button id="group4" class="group-pick" hidden><i id="glyph4"></i><span id="features4"></span><small id="seen4"></small></button></div>
+          <p class="minor" id="group-hint"></p>
+          <h4>Repeated meetings</h4><div class="connections" id="discovered-links"></div>
+          <p class="minor">Two recent meetings in the same group must agree. A different partner puts that prediction on hold.</p>
+        </section>
+        <section class="scene-card">
+          <div class="lab-top"><h3>Evidence</h3><span id="event-count" class="quiet-count"></span></div>
+          <p>Choose a visit to inspect it or test a correction. Earlier scores stay on record.</p>
+          <div id="notebook"><button class="visit-item" id="record0" hidden><span id="entry-id0"></span><span><b id="pair0"></b><small id="trace0"></small></span><span aria-hidden="true">↗</span></button><button class="visit-item" id="record1" hidden><span id="entry-id1"></span><span><b id="pair1"></b><small id="trace1"></small></span><span aria-hidden="true">↗</span></button><button class="visit-item" id="record2" hidden><span id="entry-id2"></span><span><b id="pair2"></b><small id="trace2"></small></span><span aria-hidden="true">↗</span></button><button class="visit-item" id="record3" hidden><span id="entry-id3"></span><span><b id="pair3"></b><small id="trace3"></small></span><span aria-hidden="true">↗</span></button></div>
+          <div class="pages" id="notes-pages" hidden><button id="notes-prev">← Newer</button><span id="notes-number"></span><button id="notes-next">Older →</button></div>
+          <div id="edit-visit" class="inset" hidden><label id="revise-name" for="revise-val">Partner</label><input id="revise-val" maxlength="28"><div class="mini-actions"><button class="send" id="revise-save">Apply</button><button id="retract">Remove visit</button><button id="revise-close">Cancel</button></div></div>
+        </section>
+      </div>
+    </div>
+    <p class="open-foot" id="event-message" role="status">These are synthetic visits. A repeated pairing only shows that two people met.</p>
+  </section>
+  <section id="write-lab" hidden aria-label="Write from examples">
+    <div class="scene-lead"><div><h2>Can a small network write about what it knows?</h2><p>Compare a trained writer that looks up facts with a tiny model you can train on text here.</p></div></div>
+    <div class="scene-grid writer-grid">
+      <section class="scene-card">
+        <div class="lab-top"><h3>Write from memory</h3><span id="write-size" class="quiet-count">7,425 weights</span></div>
+        <p>Pick a person from Open memory. A neural writer chooses the wording and fills in the saved details.</p>
+        <div id="subjects" class="mini-actions"><button id="author0" hidden></button><button id="author1" hidden></button><button id="author2" hidden></button><button id="author3" hidden></button><button id="author4" hidden></button><button id="author5" hidden></button></div>
+        <div class="pages" id="author-pages" hidden><button id="author-prev">← Previous</button><span id="author-page"></span><button id="author-next">Next →</button></div>
+        <div class="prose" id="passage" aria-live="polite"></div>
+        <div class="mini-actions"><button id="write-more" class="send">Rephrase</button><button id="go-open">Edit facts ↗</button></div>
+        <p id="guard-note" class="minor"></p>
+        <h4>Facts used</h4><div id="source-lines"><div class="fact-used" id="line0" hidden><span id="attribute0"></span><b id="term0"></b></div><div class="fact-used" id="line1" hidden><span id="attribute1"></span><b id="term1"></b></div><div class="fact-used" id="line2" hidden><span id="attribute2"></span><b id="term2"></b></div><div class="fact-used" id="line3" hidden><span id="attribute3"></span><b id="term3"></b></div><div class="fact-used" id="line4" hidden><span id="attribute4"></span><b id="term4"></b></div></div>
+        <div class="pages" id="source-pages" hidden><button id="source-prev">← Previous</button><span id="source-page"></span><button id="source-next">Next →</button></div>
+        <button class="quiet-action" id="explain-words" aria-expanded="false">Show the model’s words ↓</button>
+        <div id="word-explain" class="inset" hidden><h4>Before the names go in</h4><p id="word-trace"></p><p class="minor">The writer predicts one token at a time. A check validates the sentence pattern before inserting the actual name and value. Unsupported output falls back to a literal statement.</p></div>
+      </section>
+      <section class="scene-card">
+        <div class="lab-top"><h3>Train on your own text</h3><span id="model-count" class="quiet-count">Local training</span></div>
+        <p>Change the examples, then train. The network sees only the last three words. Watch for details getting mixed up.</p>
+        <div class="mini-actions"><button id="use-examples">Example text</button><button id="use-records">Use saved facts</button><button id="use-short">Memory test</button><button id="erase-draft">Clear</button></div>
+        <label for="training-text" class="training-label">Training sentences</label><textarea rows="6" id="training-text" maxlength="2600" spellcheck="false"></textarea>
+        <div class="probe train-ops"><label>Start with <span>(optional)</span><input id="prefix" maxlength="90" placeholder="Mira"></label><button id="fit" class="send">Train &amp; write</button></div>
+        <div class="track-small" id="learn-progress"><i id="epoch0"></i><i id="epoch1"></i><i id="epoch2"></i><i id="epoch3"></i><i id="epoch4"></i><i id="epoch5"></i><i id="epoch6"></i><i id="epoch7"></i><i id="epoch8"></i><i id="epoch9"></i><i id="epoch10"></i><i id="epoch11"></i><i id="epoch12"></i><i id="epoch13"></i><i id="epoch14"></i><i id="epoch15"></i></div>
+        <p id="training-notice" class="minor" role="status">Training runs on this device. Changes to this text and its model last until you reload.</p>
+        <div class="draft-area" id="draft-area" hidden>
+          <div class="lab-top"><span class="eyebrow">Generated text</span><span id="copy-status"></span></div>
+          <p id="draft" aria-live="polite"></p>
+          <button id="new-draft">Write again →</button>
+        </div>
+        <div class="inset" id="recall-quiz" hidden>
+          <h4>Can it remember the last word?</h4>
+          <p id="quiz-total"></p>
+          <p id="quiz-case" aria-live="polite"></p>
+          <p id="quiz-note" class="minor"></p>
+          <div class="pages"><button id="quiz-prev">← Back</button><span id="quiz-number"></span><button id="quiz-next">Next →</button></div>
+        </div>
+        <div class="inset" id="distribution" hidden><h4 id="prefix-title">Next word</h4><p id="next-words"></p><p class="minor">These are next-word probabilities. A likely word can still be wrong.</p></div>
+      </section>
+    </div>
+    <p class="open-foot">Use fictional details. The free writer can repeat or invent combinations. Its sentences never become saved facts automatically.</p>
+  </section>
+  <section id="open-lab" hidden aria-label="Open memory">
     <div class="layout">
       <div class="primary">
         <section class="board" id="open-board" aria-label="Active memory">

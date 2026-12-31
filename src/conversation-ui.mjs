@@ -9,7 +9,9 @@ async function start(){
   }
   const engine=await runtime();
   document.getElementById('processor').textContent=engine.backend==='wasm'?'· WebAssembly':'· JavaScript';
-  await mount(engine,host.shadowRoot);
+  const mode=new URLSearchParams(location.search).get('mode');
+  const view=mode==='write'?'write':mode==='open'?'lab':mode==='guided'?'classic':'discover';
+  await mount(engine,host.shadowRoot,view);
   const ready=host.shadowRoot.getElementById('app').getAttribute('data-ready');
   if(ready!=='yes')throw Error('Recall Conversation failed to start');
   host.dataset.ready='yes';

@@ -6,7 +6,7 @@ export const labs=[
   ['dreaming','Dreaming','Can replay help memory without inventing facts? Watch five copies of the same story diverge.']
 ];
 export const recallApps=labs.map(([part,title,about])=>['recall-'+part,'Recall · '+title,about]);
-export const conversation=['recall-conversation','Recall Conversation','Teach custom facts and test sleep and repair. Then follow a small Transformer through five memory reads.'];
+export const conversation=['recall-conversation','Recall Conversation','Discover patterns, test predictions and train a tiny language model. Teach facts and write about them from cellular memory.'];
 export const isLab=id=>recallApps.some(([key])=>key===id);
 export const isRecallStudy=id=>id===conversation[0]||isLab(id);
 export const part=id=>id.slice(7);

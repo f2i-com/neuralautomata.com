@@ -28,8 +28,20 @@ def report():
     grid=json.loads((ROOT/'memory/results.json').read_text(encoding='utf8'))
     grid.pop('runs')
     links=json.loads((ROOT/'association/followup.json').read_text(encoding='utf8'))
+    discovery,writer,text=(json.loads((ROOT/folder/'results.json').read_text(encoding='utf8'))
+                           for folder in ('discovery','writer','text'))
+    discovery.pop('runs')
+    writing=dict(parameters=writer['config']['parameters'],facts=writer['uniqueFacts'],
+                 frames=writer['config']['examples'],totals=writer['totals'],misses=writer['rawMisses'])
+    assert len(writing['misses'])==writing['totals']['literal']==writing['totals']['rawMisses']
+    assert writing['totals']['attempts']==writing['facts']*16
+    assert text['context']==3 and all(len(set(r['long']))==1 for r in text['rows'])
+    assert text['total']==8*len(text['rows'])
+    text['fits']=len(text.pop('rows'))
+    text['example'].pop('summaries')
     assert all(row['grid']==row['target'] for row in rows)
-    data = dict(grid=grid,links=links,words=WORDS+['Unknown'],fields=FIELDS,trials=rows,unseen=unseen)
+    data = dict(grid=grid,links=links,words=WORDS+['Unknown'],fields=FIELDS,trials=rows,unseen=unseen,
+                forecasts=discovery,writing=writing,training=text)
     payload = json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     source = (ROOT/'tools/study.html').read_text(encoding='utf8')
     return source.replace('/*MEASUREMENTS*/',payload).encode('utf8')
@@ -40,4 +52,4 @@ if __name__=='__main__':
     if '--check' not in sys.argv:
         filename.write_bytes(report())
     assert filename.read_bytes()==report(), "Run python -B tools/report.py"
-    print('Viewer matches all 2,880 benchmark cases and 37 new phrasings.')
+    print('Viewer matches discovery, writer, browser training, 2,880 paths and 37 new phrasings.')

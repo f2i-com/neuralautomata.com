@@ -6,9 +6,25 @@ In the extracted kit use these local files. [Open the demo](index.html) · [Expl
 
 The demo and recorded results viewer work offline from the extracted folder. The SoftN package contains just the app and the models it uses. This is an experimental build separate from the [published Recall 4.3 demo](https://neuralautomata.com/experiments/recall/). No cloud model, network account or training installation is required to try it.
 
+## Discover
+
+The demo opens with twelve visits to a fictional arts centre. **Discover** tests three questions in a single stream of observations.
+
+- Can the model infer who tends to work together? Ask about Mira with a cello, then change the object to a roller.
+- Can it build useful concepts without category labels? Inspect the groups it learns from pairs of objects. Choose a group to see the source visits and the action seen most often.
+- Can it make a prediction, check it and stop using a bad rule? Reveal visits 13–16 in order, then restart and change the partner on visit 7.
+
+The [discovery study](discovery/README.md) scores the partner and action jointly before each observation. Over 4,608 synthetic visits the learner made 3,082 correct predictions, 116 errors and 1,410 abstentions. Copying the last matching visit made 3,597 correct predictions, 244 errors and 767 abstentions. The learner recovered all three object families cleanly in only 30 of 64 runs. Repeated meetings indicate an association in this data. They do not establish a social relationship.
+
+## Write
+
+[Try the two writers](https://neuralautomata.com/experiments/recall-conversation/?mode=write). The [7,425-parameter GRU](writer/README.md) chooses wording for facts read from Open memory. It trained on 42 examples with slots for details. The validator rejected 57 of 14,336 test drafts, which the app replaced with literal records. The tests use known constructions. An incorrect saved record can still lead to an incorrect sentence.
+
+The [training walkthrough](text/README.md) explains how to train a second language model directly in the browser. Choose **Memory test** and **Train & write**, then inspect how often it recovers the last word in each sentence. Training and drafts last until reload. Neither writer saves generated claims as facts. The two writers and the discovery learner run separately from the conversation planner.
+
 ## Open memory
 
-The default mode has a new, independent memory. It can hold up to 64 named facts on a 16 × 16 grid. The app stores records as a person, a relation and a value. The person and relation determine placement. The value is literal text in the surviving cells. Open memory does not require a predefined list of relations. The two modes save separate boards, so testing damage here cannot alter Guided conversation or Recall 4.3.
+This mode has an independent memory. It can hold up to 64 named facts on a 16 × 16 grid. The app stores records as a person, a relation and a value. The person and relation determine placement. The value is literal text in the surviving cells. Open memory does not require a predefined list of relations. Open memory and Guided chat save separate boards, so testing damage here cannot alter Guided chat or Recall 4.3.
 
 1. **Place a fact.** Choose Teach or type “Mira’s constellation is Lyra.” The two outlined cells show the latest copies. Correct it with “Actually, Mira’s constellation is Orion.” Ask “What is Mira’s constellation?” The exact field remains usable even if the neural vocabulary has never seen the word.
 2. **Connect clues.** Ask “What does Mira’s tutor play?” The model matches tutor to mentor, follows Leo and then matches play to instrument. Choose Clarify to give Leo a sport as well. Choose one of the two fields and inspect the path. The app checks only fields for the current person. It never writes to a different label solely because two words are similar.
@@ -16,7 +32,7 @@ The default mode has a new, independent memory. It can hold up to 64 named facts
 
 The [competitive grid](memory/README.md) adjusts 64 weights in each unit during placement and replay. Exact labels and generation checks prevent silently serving older versions. Sleep compresses the pending queue by merging references to the same key, rehearses surviving keys, and expands current values from two to four copies. It consumes more cell space for redundancy. It cannot recreate a value after all copies are erased.
 
-The [36,528-parameter encoder](association/README.md) learns similarities from 621 short phrases. A small parser splits the name and field mentions. The Transformer handles familiar question forms. A separate encoder scores related terms against stored fields. The browser uses ZIPP matrix multiplication on the 48-dimensional vectors and a ZIPP graph for the Guided conversation cells. SoftN and the offline kit use the same weights and decisions in portable JavaScript. The map’s online updates run in JavaScript in both players. A low or ambiguous score can trigger a request for a clearer question. This is a constrained English interface and can confidently misread unfamiliar requests.
+The [36,528-parameter encoder](association/README.md) learns similarities from 621 short phrases. A small parser splits the name and field mentions. The Transformer handles familiar question forms. A separate encoder scores related terms against stored fields. The browser uses ZIPP matrix multiplication on the 48-dimensional vectors and a ZIPP graph for the Guided chat cells. SoftN and the offline kit use the same weights and decisions in portable JavaScript. The map’s online updates run in JavaScript in both players. A low or ambiguous score can trigger a request for a clearer question. This is a constrained English interface and can confidently misread unfamiliar requests.
 
 The [placement experiment](memory/results.json) measured how often neighbouring occupied tiles shared a name or field. That happened for 60.6% of pairs on a learned map, 25.5% on a frozen map and 26.0% on random maps. The first candidate was correct on 3,072 of 3,072 lookups following edits and replay, versus 2,891 with copying alone. All methods eventually found every intact answer after checking labels. With half the cells erased randomly, 2,298 facts survived before sleep and 2,864 after sleep. Between two 50% hits, sleep preserved 2,674 facts versus 2,089 without repair. Concentrated damage can remove a whole neighbourhood.
 
@@ -24,9 +40,9 @@ After adjusting the acceptance policy on the first field test, the [separate fol
 
 The grid adapts the idea of competitive local learning from [Kohonen’s self-organising map](https://doi.org/10.1007/BF00337288). The encoder uses the vector comparison approach discussed in [Sentence-BERT](https://arxiv.org/abs/1908.10084). We trained a much smaller model on the project’s own examples. No external language model or service is needed.
 
-## Guided conversation
+## Guided chat
 
-Switch to **Guided conversation** for the earlier five-field experiment with named sources and explicit disagreement handling.
+Switch to **Guided chat** for the earlier five-field experiment with named sources and explicit disagreement handling.
 
 1. Choose **Ask first**. Mira’s friend is Leo. Choose **Follow up** to ask what he does. The app uses Leo as the subject. Choose **Repeat** to ask the same question about Eva.
 2. Choose **5 steps**. Follow Mira → Leo → Nia → Finn → Eva → pilot. Choose **Correct**, then ask again. Only the last answer should change to baker.

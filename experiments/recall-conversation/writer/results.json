@@ -1,0 +1,917 @@
+{
+  "seed": 935182,
+  "signature": "65e8b6cebb9eaec4802e99a7fae67858b736fb84d28f633cd5e7292a43afbf7b",
+  "config": {
+    "seed": 92413,
+    "steps": 580,
+    "examples": 42,
+    "parameters": 7425,
+    "embedding": 16,
+    "hidden": 32,
+    "limit": 16,
+    "temperature": 0.9,
+    "kinds": [
+      "link",
+      "city",
+      "instrument",
+      "hobby",
+      "job",
+      "sport",
+      "preference",
+      "workplace",
+      "employer",
+      "language",
+      "birthday",
+      "birthplace",
+      "attribute",
+      "custom"
+    ],
+    "vocab": [
+      ",",
+      ".",
+      "<end>",
+      "By",
+      "For",
+      "I",
+      "The",
+      "a",
+      "as",
+      "at",
+      "birthday",
+      "birthplace",
+      "born",
+      "city",
+      "employer",
+      "employs",
+      "enjoys",
+      "fond",
+      "for",
+      "fun",
+      "has",
+      "have",
+      "hobby",
+      "home",
+      "in",
+      "instrument",
+      "is",
+      "language",
+      "likes",
+      "listed",
+      "lives",
+      "of",
+      "part",
+      "plays",
+      "profession",
+      "speaks",
+      "sport",
+      "takes",
+      "under",
+      "was",
+      "where",
+      "workplace",
+      "works",
+      "{a}",
+      "{r}",
+      "{s}",
+      "{the}",
+      "{v}",
+      "’s"
+    ]
+  },
+  "parity": {
+    "sequences": 168,
+    "tokenCount": 1274,
+    "maxScoreDelta": 0.0000010122
+  },
+  "uniqueFacts": 896,
+  "distinctSeeds": 14336,
+  "totals": {
+    "attempts": 14336,
+    "rawAccepted": 14279,
+    "rawMisses": 57,
+    "generated": 14279,
+    "literal": 57,
+    "wrong": 0
+  },
+  "summary": {
+    "link": {
+      "attempts": 1024,
+      "rawAccepted": 1017,
+      "rawMisses": 7,
+      "generated": 1017,
+      "literal": 7,
+      "wrong": 0,
+      "forms": [
+        331,
+        308,
+        378
+      ]
+    },
+    "city": {
+      "attempts": 1024,
+      "rawAccepted": 1015,
+      "rawMisses": 9,
+      "generated": 1015,
+      "literal": 9,
+      "wrong": 0,
+      "forms": [
+        343,
+        358,
+        314
+      ]
+    },
+    "instrument": {
+      "attempts": 1024,
+      "rawAccepted": 1020,
+      "rawMisses": 4,
+      "generated": 1020,
+      "literal": 4,
+      "wrong": 0,
+      "forms": [
+        351,
+        335,
+        334
+      ]
+    },
+    "hobby": {
+      "attempts": 1024,
+      "rawAccepted": 1021,
+      "rawMisses": 3,
+      "generated": 1021,
+      "literal": 3,
+      "wrong": 0,
+      "forms": [
+        370,
+        344,
+        307
+      ]
+    },
+    "job": {
+      "attempts": 1024,
+      "rawAccepted": 1022,
+      "rawMisses": 2,
+      "generated": 1022,
+      "literal": 2,
+      "wrong": 0,
+      "forms": [
+        343,
+        327,
+        352
+      ]
+    },
+    "sport": {
+      "attempts": 1024,
+      "rawAccepted": 1020,
+      "rawMisses": 4,
+      "generated": 1020,
+      "literal": 4,
+      "wrong": 0,
+      "forms": [
+        353,
+        299,
+        368
+      ]
+    },
+    "preference": {
+      "attempts": 1024,
+      "rawAccepted": 1021,
+      "rawMisses": 3,
+      "generated": 1021,
+      "literal": 3,
+      "wrong": 0,
+      "forms": [
+        341,
+        331,
+        349
+      ]
+    },
+    "workplace": {
+      "attempts": 1024,
+      "rawAccepted": 1023,
+      "rawMisses": 1,
+      "generated": 1023,
+      "literal": 1,
+      "wrong": 0,
+      "forms": [
+        374,
+        322,
+        327
+      ]
+    },
+    "employer": {
+      "attempts": 1024,
+      "rawAccepted": 1021,
+      "rawMisses": 3,
+      "generated": 1021,
+      "literal": 3,
+      "wrong": 0,
+      "forms": [
+        363,
+        321,
+        337
+      ]
+    },
+    "language": {
+      "attempts": 1024,
+      "rawAccepted": 1020,
+      "rawMisses": 4,
+      "generated": 1020,
+      "literal": 4,
+      "wrong": 0,
+      "forms": [
+        353,
+        338,
+        329
+      ]
+    },
+    "birthday": {
+      "attempts": 1024,
+      "rawAccepted": 1021,
+      "rawMisses": 3,
+      "generated": 1021,
+      "literal": 3,
+      "wrong": 0,
+      "forms": [
+        362,
+        321,
+        338
+      ]
+    },
+    "birthplace": {
+      "attempts": 1024,
+      "rawAccepted": 1020,
+      "rawMisses": 4,
+      "generated": 1020,
+      "literal": 4,
+      "wrong": 0,
+      "forms": [
+        322,
+        343,
+        355
+      ]
+    },
+    "attribute": {
+      "attempts": 1024,
+      "rawAccepted": 1020,
+      "rawMisses": 4,
+      "generated": 1020,
+      "literal": 4,
+      "wrong": 0,
+      "forms": [
+        348,
+        341,
+        331
+      ]
+    },
+    "custom": {
+      "attempts": 1024,
+      "rawAccepted": 1018,
+      "rawMisses": 6,
+      "generated": 1018,
+      "literal": 6,
+      "wrong": 0,
+      "forms": [
+        360,
+        312,
+        346
+      ]
+    }
+  },
+  "separate": {
+    "alternateOutputs": 42,
+    "forcedFallbacks": 14,
+    "malformedRejected": 294,
+    "invalidInputs": 19,
+    "literalOnly": 7,
+    "copiedLiterally": 9
+  },
+  "rawMisses": [
+    {
+      "kind": "link",
+      "fact": {
+        "subject": "Xanthe",
+        "relation": "advisor",
+        "value": "Mina"
+      },
+      "seed": 404244513,
+      "raw": "{v} listed as {s} ’s birthday . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "link",
+      "fact": {
+        "subject": "Xanthe",
+        "relation": "trainer",
+        "value": "Johan"
+      },
+      "seed": 2993280958,
+      "raw": "{v} listed as {s} ’s birthday . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "link",
+      "fact": {
+        "subject": "Esme",
+        "relation": "mentor",
+        "value": "Nour"
+      },
+      "seed": 2001917199,
+      "raw": "{v} has {s} ’s {r} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "link",
+      "fact": {
+        "subject": "André",
+        "relation": "advisor",
+        "value": "Mina"
+      },
+      "seed": 3433694963,
+      "raw": "{s} has {v} as {a} {v} . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "link",
+      "fact": {
+        "subject": "André",
+        "relation": "trainer",
+        "value": "Johan"
+      },
+      "seed": 2131167003,
+      "raw": "{s} has {v} as {a} {r} {r} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "link",
+      "fact": {
+        "subject": "Sol Kim",
+        "relation": "mentor",
+        "value": "Nour"
+      },
+      "seed": 262205346,
+      "raw": "{s} speaks {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "link",
+      "fact": {
+        "subject": "Sol Kim",
+        "relation": "neighbour",
+        "value": "Zélie"
+      },
+      "seed": 285927303,
+      "raw": "{v} listed as {s} ’s birthday . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "city",
+      "fact": {
+        "subject": "Xanthe",
+        "relation": "city",
+        "value": "Berlin"
+      },
+      "seed": 573106398,
+      "raw": "is {v} is where {s} works . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "city",
+      "fact": {
+        "subject": "Xanthe",
+        "relation": "city",
+        "value": "Mumbai"
+      },
+      "seed": 3471461310,
+      "raw": "{s} works at {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "city",
+      "fact": {
+        "subject": "Esme",
+        "relation": "city",
+        "value": "Tunis"
+      },
+      "seed": 2882614968,
+      "raw": "is {v} is where {s} works . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "city",
+      "fact": {
+        "subject": "Esme",
+        "relation": "city",
+        "value": "Cali"
+      },
+      "seed": 3844820254,
+      "raw": "{v} is where {s} was born . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "city",
+      "fact": {
+        "subject": "Esme",
+        "relation": "city",
+        "value": "Cape Town"
+      },
+      "seed": 628071715,
+      "raw": "{v} {s} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "city",
+      "fact": {
+        "subject": "André",
+        "relation": "city",
+        "value": "Berlin"
+      },
+      "seed": 529015065,
+      "raw": "{v} . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "city",
+      "fact": {
+        "subject": "Tarik",
+        "relation": "city",
+        "value": "Cali"
+      },
+      "seed": 1188186581,
+      "raw": "{s} ’s workplace is {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "city",
+      "fact": {
+        "subject": "Tarik",
+        "relation": "city",
+        "value": "Cape Town"
+      },
+      "seed": 1072689608,
+      "raw": "{s} lives . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "city",
+      "fact": {
+        "subject": "Sol Kim",
+        "relation": "city",
+        "value": "Cali"
+      },
+      "seed": 2781620938,
+      "raw": "{v} is where {s} lives in . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "instrument",
+      "fact": {
+        "subject": "Xanthe",
+        "relation": "instrument",
+        "value": "harp"
+      },
+      "seed": 2093609028,
+      "raw": "The part The instrument {s} plays is {the} {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "instrument",
+      "fact": {
+        "subject": "Priya",
+        "relation": "instrument",
+        "value": "the oud"
+      },
+      "seed": 4247120245,
+      "raw": "The instrument {s} works is {the} {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "instrument",
+      "fact": {
+        "subject": "Sol Kim",
+        "relation": "instrument",
+        "value": "harp"
+      },
+      "seed": 1031898512,
+      "raw": "The instrument {s} plays is {v} is where {s} works . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "instrument",
+      "fact": {
+        "subject": "Sol Kim",
+        "relation": "instrument",
+        "value": "flute"
+      },
+      "seed": 413414787,
+      "raw": "{s} ’s language is {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "hobby",
+      "fact": {
+        "subject": "Esme",
+        "relation": "hobby",
+        "value": "cycling"
+      },
+      "seed": 2142961809,
+      "raw": "For fun , {s} ’s hobby is {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "hobby",
+      "fact": {
+        "subject": "O’Neill",
+        "relation": "hobby",
+        "value": "sewing"
+      },
+      "seed": 4073842070,
+      "raw": "{s} ’s language is {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "hobby",
+      "fact": {
+        "subject": "Sol Kim",
+        "relation": "hobby",
+        "value": "origami"
+      },
+      "seed": 3531274876,
+      "raw": "For fun , {s} , I have {v} under {r} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "job",
+      "fact": {
+        "subject": "Tarik",
+        "relation": "job",
+        "value": "cartographer"
+      },
+      "seed": 1915770326,
+      "raw": "profession , {s} is {a} {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "job",
+      "fact": {
+        "subject": "Priya",
+        "relation": "job",
+        "value": "an editor"
+      },
+      "seed": 1559820636,
+      "raw": "By profession profession , {s} is {a} {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "sport",
+      "fact": {
+        "subject": "Esme",
+        "relation": "sport",
+        "value": "cricket"
+      },
+      "seed": 3886093009,
+      "raw": "{s} sport , takes plays {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "sport",
+      "fact": {
+        "subject": "André",
+        "relation": "sport",
+        "value": "rugby"
+      },
+      "seed": 1409412734,
+      "raw": "For sport , a employs is where {s} works . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "sport",
+      "fact": {
+        "subject": "Tarik",
+        "relation": "sport",
+        "value": "diving"
+      },
+      "seed": 963485084,
+      "raw": "{s} ’s sport , {s} is {a} {v} . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "sport",
+      "fact": {
+        "subject": "Sol Kim",
+        "relation": "sport",
+        "value": "volleyball"
+      },
+      "seed": 703837106,
+      "raw": "{s} ’s fun is {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "preference",
+      "fact": {
+        "subject": "André",
+        "relation": "preference",
+        "value": "jazz"
+      },
+      "seed": 4249253433,
+      "raw": "{s} works . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "preference",
+      "fact": {
+        "subject": "Tarik",
+        "relation": "preference",
+        "value": "green tea"
+      },
+      "seed": 2961087729,
+      "raw": "{s} has {v} as {a} {r} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "preference",
+      "fact": {
+        "subject": "Sol Kim",
+        "relation": "preference",
+        "value": "green tea"
+      },
+      "seed": 1461765617,
+      "raw": "{v} is where {s} works . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "workplace",
+      "fact": {
+        "subject": "Priya",
+        "relation": "workplace",
+        "value": "Loft Labs"
+      },
+      "seed": 3466695187,
+      "raw": "{s} ’s home city is {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "employer",
+      "fact": {
+        "subject": "Xanthe",
+        "relation": "employer",
+        "value": "Amber Workshop"
+      },
+      "seed": 1903431750,
+      "raw": "{v} listed under {r} . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "employer",
+      "fact": {
+        "subject": "O’Neill",
+        "relation": "employer",
+        "value": "Port Museum"
+      },
+      "seed": 612474953,
+      "raw": "employs as {s} ’s workplace is {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "employer",
+      "fact": {
+        "subject": "Tarik",
+        "relation": "employer",
+        "value": "Kite Press"
+      },
+      "seed": 1909927108,
+      "raw": "as {s} ’s hobby is {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "language",
+      "fact": {
+        "subject": "Xanthe",
+        "relation": "language",
+        "value": "Spanish"
+      },
+      "seed": 3997349644,
+      "raw": "The language {s} is fond of {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "language",
+      "fact": {
+        "subject": "Xanthe",
+        "relation": "language",
+        "value": "Bengali"
+      },
+      "seed": 2987569127,
+      "raw": "The language {s} speaks is {v} where {s} works . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "language",
+      "fact": {
+        "subject": "André",
+        "relation": "language",
+        "value": "Spanish"
+      },
+      "seed": 226780388,
+      "raw": "{s} speaks is {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "language",
+      "fact": {
+        "subject": "Tarik",
+        "relation": "language",
+        "value": "Japanese"
+      },
+      "seed": 185756259,
+      "raw": "{s} speaks {s} {v} . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "birthday",
+      "fact": {
+        "subject": "Rui",
+        "relation": "birthday",
+        "value": "16 March"
+      },
+      "seed": 2068365659,
+      "raw": "I have {v} {v} . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "birthday",
+      "fact": {
+        "subject": "Esme",
+        "relation": "birthday",
+        "value": "20 January"
+      },
+      "seed": 3273686206,
+      "raw": "I have {v} {v} . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "birthday",
+      "fact": {
+        "subject": "O’Neill",
+        "relation": "birthday",
+        "value": "10 July"
+      },
+      "seed": 4184119405,
+      "raw": "For {s} , I have {v} under {r} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "birthplace",
+      "fact": {
+        "subject": "Xanthe",
+        "relation": "birthplace",
+        "value": "Lisbon"
+      },
+      "seed": 82211255,
+      "raw": "{v} is where {s} was as {a} {v} . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "birthplace",
+      "fact": {
+        "subject": "Xanthe",
+        "relation": "birthplace",
+        "value": "Singapore"
+      },
+      "seed": 2261868300,
+      "raw": "{s} has {v} as {a} {r} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "birthplace",
+      "fact": {
+        "subject": "Rui",
+        "relation": "birthplace",
+        "value": "Zürich"
+      },
+      "seed": 2211679236,
+      "raw": "{v} is where {s} has {v} . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "birthplace",
+      "fact": {
+        "subject": "Esme",
+        "relation": "birthplace",
+        "value": "Zürich"
+      },
+      "seed": 2474461629,
+      "raw": "{s} ’s employer is {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "attribute",
+      "fact": {
+        "subject": "O’Neill",
+        "relation": "favourite colour",
+        "value": "red"
+      },
+      "seed": 1018566948,
+      "raw": "{r} I have {v} listed as {s} ’s {r} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "attribute",
+      "fact": {
+        "subject": "André",
+        "relation": "pet",
+        "value": "Daisy"
+      },
+      "seed": 2889851460,
+      "raw": "I have {v} listed as {s} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "attribute",
+      "fact": {
+        "subject": "André",
+        "relation": "constellation",
+        "value": "Orion"
+      },
+      "seed": 3477812499,
+      "raw": "I have {v} as {s} ’s birthday . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "attribute",
+      "fact": {
+        "subject": "Tarik",
+        "relation": "pet",
+        "value": "Daisy"
+      },
+      "seed": 4259930451,
+      "raw": "I have {v} as {s} ’s birthday . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "custom",
+      "fact": {
+        "subject": "Esme",
+        "relation": "orchard variety",
+        "value": "Pink Lady"
+      },
+      "seed": 462629403,
+      "raw": "I have {v} listed as {s} ’s {r} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "custom",
+      "fact": {
+        "subject": "Tarik",
+        "relation": "tram pass",
+        "value": "A12"
+      },
+      "seed": 778455922,
+      "raw": "{s} has {v} under {r} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "custom",
+      "fact": {
+        "subject": "Tarik",
+        "relation": "ferry stop",
+        "value": "Cobalt Cove"
+      },
+      "seed": 3610376775,
+      "raw": "For {s} , I have as {s} ’s hobby is {v} . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "custom",
+      "fact": {
+        "subject": "Tarik",
+        "relation": "orchard variety",
+        "value": "Pink Lady"
+      },
+      "seed": 3653888470,
+      "raw": "For {s} , speaks {v} . <end>",
+      "reason": "unapproved-wording"
+    },
+    {
+      "kind": "custom",
+      "fact": {
+        "subject": "Sol Kim",
+        "relation": "moon sign",
+        "value": "Gemini"
+      },
+      "seed": 1853303448,
+      "raw": "I have {v} listed under {r} for {s} . {s} ’s {r} . <end>",
+      "reason": "slot-count"
+    },
+    {
+      "kind": "custom",
+      "fact": {
+        "subject": "Sol Kim",
+        "relation": "bus line",
+        "value": "21C"
+      },
+      "seed": 2216024401,
+      "raw": "I have as {s} ’s language is {v} . <end>",
+      "reason": "unapproved-wording"
+    }
+  ]
+}

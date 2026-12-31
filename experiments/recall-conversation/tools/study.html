@@ -39,16 +39,51 @@ label{font-size:14px;font-weight:540;display:grid;gap:7px}
 #id,#wordid{color:#485e84;font-size:13px}#story{font-size:21px;margin:16px 0;letter-spacing:-.02em}#words h3,#new h3{font-size:17px;margin-top:18px}
 .badge{color:#284990;background:#e9f0ff;border-radius:6px;padding:4px 8px;font-size:13px}
 footer{font-size:13px;color:#536581;padding:19px 2px}
+#patterns .cols{margin-top:16px;align-items:start}
+#patterns p{max-width:90ch}
+#patterns .rule{align-items:end}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px;text-align:right;border-bottom:1px solid #d9e2f1}
+th{font-weight:550}th:first-child{text-align:left}
+thead{color:#486185;background:#f2f5fb}
+tbody tr:first-child{background:#e6faf5;color:#006a5d}
+@media(max-width:530px){table{font-size:13px}th,td{padding:8px 3px}}
 @media(max-width:790px){.cols{grid-template-columns:1fr}.filters{gap:9px}main{padding-top:16px}header b{font-size:18px}header a{font-size:14px}button,select{padding:10px}nav button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head><body>
 <main>
 <header><div><img src="icon.svg" alt="" width="28" height="28"><b>Recall / Study</b></div><a href="index.html">Open conversation demo ↗</a></header>
-<div class="hero"><small>Neural Automata · Experiment 02</small><h1>Which facts survive a new conversation?</h1>
-<p>The new grid, Recall 4.3, a table and a Transformer with current facts all followed 2,880 paths. Explore what changed when we varied the wording, limited the history or erased cells.</p></div>
-<nav aria-label="Study"><button id="adaptive" aria-pressed="true">Open memory</button><button id="memory" aria-pressed="false">Memory over time</button><button id="wording" aria-pressed="false">Unseen questions</button></nav>
-<section id="new">
+<div class="hero"><small>Neural Automata · Experiment 02</small><h1>What can Recall learn from examples?</h1>
+<p>Compare predictions before and after a routine changes. Inspect a sentence the writer rejected, or see why a longer prompt can hide the one word a model needs.</p></div>
+<nav aria-label="Study"><button id="discovery" aria-pressed="true">Discovery &amp; writing</button><button id="adaptive" aria-pressed="false">Open memory</button><button id="memory" aria-pressed="false">Memory over time</button><button id="wording" aria-pressed="false">Unseen questions</button></nav>
+<section id="patterns">
+<article class="card">
+<div class="rule"><h2>Who will turn up next?</h2>
+<label>Visits to compare<select id="period"><option value="all">Every visit</option><option value="warm">After two visits per routine</option><option value="exceptions">One-off exceptions</option></select></label></div>
+<p id="setting"></p>
+<p>Recall groups objects that appear together and waits until the same partner turns up twice in a row. A simpler rule copies the last visit with the same person and object. Try the first few visits after a partner changes.</p>
+<div aria-live="polite">
+<table aria-label="Predictions by strategy"><thead><tr><th scope="col">Strategy</th><th scope="col">Right</th><th scope="col">Wrong</th><th scope="col">Waited</th></tr></thead><tbody id="scores"></tbody></table>
+<p id="tradeoff"></p></div>
+<p id="paired"></p>
+</article>
+<div class="cols">
+<article class="card"><h2>Can a writer change a fact?</h2>
+<p id="writer-test"></p><div id="guard"></div>
+<p id="guard-result"></p>
+<div class="example" id="blocked" aria-live="polite"></div>
+<p>The writer leaves spaces for the person {s}, field {r} and value {v}. The app copies stored details into approved sentences. If a check fails, it displays the original record.</p>
+<div class="buttons"><button id="next-blocked">Next rejected sentence →</button></div>
+</article>
+<article class="card"><h2>How far back can it read?</h2>
+<p id="refits"></p><div id="cues"></div>
+<p>Only the last three tokens reach this network. In the longer prompt, “usually asks for” pushes the name out of view. All eight names get the same prediction, so only one can be right.</p>
+<p id="repetition"></p>
+<p>These scores measure recall of training lines. In the demo, use Write to train the network in your browser and compare its drafts with your own examples.</p>
+</article></div>
+</section>
+<section id="new" hidden>
 <div class="cols">
 <article class="card"><h2>Can sleep protect an answer?</h2>
 <p>We taught 48 different facts to each of 64 maps. Choose how many cells to erase. The two conditions use identical random damage within each map.</p>
@@ -101,7 +136,7 @@ footer{font-size:13px;color:#536581;padding:19px 2px}
 <footer>Local measurements · <a href="benchmark/traces.csv" download>Download all paths</a> · <a href="evaluation/results.json" download>Download language results</a> · <a href="README.md">Methods and limitations</a></footer>
 </main>
 <script>
-const {trials,words,fields,unseen,grid,links}=/*MEASUREMENTS*/;
+const {trials,words,fields,unseen,grid,links,forecasts,writing,training}=/*MEASUREMENTS*/;
 const $=id=>document.getElementById(id);
 const models=[['grid','Open memory · learned grid','#156eb8'],['recall','Recall 4.3 · saved cells','#008673'],['temporary','Transformer · current visit','#9a66c8'],['saved','Transformer · last 40 writes','#2b57ea'],['compact','Transformer · latest facts','#2b57ea'],['table','Table · latest facts','#6783a5'],['windowTable','Table · last 40 writes','#6783a5']];
 const stages={missing:'No city has been taught yet. Every reader correctly says it is unknown.',filled:'All 30 facts fit in a 40-write window. Every reader can find them.',corrected:'The latest city replaces the earlier answer. The 36 writes still fit into one window.',reopened:'Only the temporary reader starts with no facts. Silence is the correct response to lost information, but it scores zero for remembering.',overflow:'After 120 writes, an older fact can still be current. Keeping only the latest 40 writes can lose it. A table with the same limit gets the same paths right.',reopened_long:'The compact record keeps one value per person and field. It fits all 30 current facts. A 40-write history can contain many edits to the same fact.'};
@@ -160,9 +195,51 @@ $('loss').onclick=jump;
 $('forward').onclick=()=>{idx=(idx+1)%unseen.length;wording()};
 $('back').onclick=()=>{idx=(idx+unseen.length-1)%unseen.length;wording()};
 $('miss').onclick=()=>{do{idx=(idx+1)%unseen.length}while(unseen[idx][3]);wording()};
-const tabs=['adaptive','memory','wording'];
+$('setting').textContent='Across '+count(forecasts.all.learned.n)+' visits in '+forecasts.worlds+' simulated worlds, each strategy saw a person and one object. Before learning from the visit, it had to predict both the partner and the activity. Getting either wrong counted as a miss.';
+forecasts.changed.forEach((_,i)=>node($('period'),'option','','Visit '+(i+1)+' after a change').value=i);
+function count(n){return n.toLocaleString('en-US')}
+function compare(){
+  const period=$('period').value;
+  const results=forecasts[period]??forecasts.changed[Number(period)];
+  $('scores').replaceChildren();
+  for(const [key,name] of [['learned','Learned groups'],['last','Copy last visit'],['raw','Match exact object and wait'],['lifetime','All past votes']]){
+    const {confirmed,refuted,abstained}=results[key];
+    const tr=node($('scores'),'tr','');
+    node(tr,'th','',name).scope='row';
+    for(const n of [confirmed,refuted,abstained])node(tr,'td','',count(n));
+  }
+  const {confirmed,refuted,n}=results.learned;
+  $('tradeoff').textContent='Of '+count(n)+' visits, Recall answered on '+count(confirmed+refuted)+'. '+
+    (period==='all'?'Copying the last visit gave more correct answers overall, but also made more mistakes.':
+    period==='exceptions'?'A one-off change can defeat both strategies.':
+    period==='0'?'The first changed visit offers no warning.':
+    period==='1'?'After one surprise, the two most recent visits often disagree. Recall usually waits.':
+    period==='warm'?'Each routine has appeared at least twice, though the exact object can still be new.':
+    'Repeated visits give Recall a chance to learn the new partner.');
+}
+$('period').onchange=compare;compare();
+const pairs=forecasts.contrasts;
+$('paired').textContent='Finally, we held back two visits per person in different settings. Recall got both right for '+pairs.learned.both+' of '+pairs.learned.n+' pairs. Copying the last matching visit got '+pairs.last.both+'. Neither strategy saw the first answer before predicting the second.';
+const stats=writing.totals;
+$('writer-test').textContent='A small recurrent network (GRU) learned '+writing.frames+' sentence patterns with '+count(writing.parameters)+' parameters. We tried '+count(writing.facts)+' records with 16 random seeds each. The network sees only the kind of fact.';
+bar($('guard'),'Approved wording',stats.generated,stats.attempts,'#008673');
+$('guard-result').textContent='The guard rejected '+stats.literal+' drafts. With those drafts replaced by the original records, '+stats.wrong+' displayed answers differed from the reference. This checks wording and copying. The supplied fact itself could still be wrong.';
+let blockedIndex=0;
+function rejected(){
+  const area=$('blocked'),{fact,raw}=writing.misses[blockedIndex];
+  area.replaceChildren();
+  event(area,'Rejected draft · '+(blockedIndex+1)+' / '+writing.misses.length,raw.replace(/ <end>$/,''),'miss');
+  event(area,'Shown instead',[fact.subject,fact.relation,fact.value].join(' · '),'hit');
+}
+$('next-blocked').onclick=()=>{blockedIndex=(blockedIndex+1)%writing.misses.length;rejected()};rejected();
+$('refits').textContent='We trained a separate next-word network '+training.fits+' times. Each run paired eight people with different foods and used '+training.rounds+' passes over both forms of each sentence. How often did the top guess match the food?';
+bar($('cues'),'“Mira likes …”',training.short,training.total,'#008673');
+bar($('cues'),'“Mira usually asks for …”',training.long,training.total,'#6783a5');
+const sample=training.example;
+$('repetition').textContent='In a separate run on the demo’s starter text, the network had '+count(sample.parameters)+' parameters. Of '+sample.printed+' sampled drafts, '+sample.repeated+' exactly repeated a training line.';
+const tabs=['discovery','adaptive','memory','wording'];
 for(const key of tabs)$(key).onclick=()=>{
-  $('new').hidden=key!=='adaptive';$('reads').hidden=key!=='memory';$('words').hidden=key==='memory';
+  $('patterns').hidden=key!=='discovery';$('new').hidden=key!=='adaptive';$('reads').hidden=key!=='memory';$('words').hidden=key!=='wording';
   for(const k of tabs)$(k).setAttribute('aria-pressed',String(k===key));
 };
 const shared=unseen.filter(r=>r[1].length<=3),deep=unseen.filter(r=>r[1].length>3);

@@ -68,14 +68,21 @@ async def exercise(page, mode, width, errors, capacity):
             const app = root?.querySelector('#app');
             if (!app) return {loading:document.querySelector('#loading')?.textContent};
             const el = id => root.querySelector('#'+id);
-            const text = id => el(id)?.getClientRects().length ? el(id).textContent.trim() : '';
+            const visible = id => !!el(id)?.getClientRects().length;
+            const text = id => visible(id) ? el(id).textContent.trim() : '';
             const overflow = [];
             if (document.documentElement.scrollWidth > innerWidth+1) overflow.push('page');
             for (const id of ['app','answer','evidence','entry','send','two','meet','five','dispute',
+                              'discover-open','write-open','classic-open','discover-lab','write-lab','visit-reset',
+                              'forecast','visitor-partner','prediction-line','reveal','proof','outcome-flag',
+                              'try-who','try-what','try-cue','try-result','discovered','notebook','notes-pages',
+                              'subjects','passage','write-more','explain-words','word-explain','training-text',
+                              'prefix','fit','training-notice','draft-area','draft','new-draft','distribution','use-short','quiz-total','quiz-case','quiz-prev','quiz-next',
                               'choice-a','choice-b','step-0','step-1','step-2','step-3','step-4','rows','pages','confirm','session',
                               'edit-form-0','edit-form-1','correct','samples','transcript','lab-answer','lab-input','cell-map','open-lab','lab-test','loss-report','lab-rows','lab-open']) {
                 const e = el(id);
-                if (!e?.getClientRects().length || (id==='rows' && text('blank'))) continue;
+                if (!e?.getClientRects().length || (id==='rows' && text('blank')) ||
+                    (id==='outcome-flag' && !text(id))) continue;
                 const b = e.getBoundingClientRect();
                 if (b.left < -1 || b.right > innerWidth+1 || b.width<=0 || b.height<=0 ||
                     (e.clientWidth && e.scrollWidth>e.clientWidth+1)) overflow.push(id);
@@ -83,6 +90,12 @@ async def exercise(page, mode, width, errors, capacity):
             const steps = [0,1,2,3,4].filter(i=>text('step-'+i))
                 .map(i=>[text('who-'+i),text('field-'+i),text('value-'+i)]);
             return {ready:app.matches('[data-ready=yes][aria-busy=false]'), steps,
+                    discover:visible('discover-lab'), write:visible('write-lab'), open:visible('open-lab'),
+                    partner:text('visitor-partner'), visit:text('visit-total'),
+                    flag:text('outcome-flag'), tally:['v-yes','v-no','v-wait'].map(text),
+                    cue:el('try-what')?.value, probe:text('try-result'),
+                    passage:text('passage'), training:el('training-text')?.value,
+                    notice:text('training-notice'), draft:text('draft'), score:text('quiz-total'), quiz:text('quiz-case'), number:text('quiz-number'),
                     input:el('entry')?.value, answer:text('answer'), prompt:text('question'),
                     sample:text('meet-text'), transcript:text('transcript'),
                     edit1:!!text('edit-form-1'), change1:el('change-1')?.value,
@@ -98,10 +111,10 @@ async def exercise(page, mode, width, errors, capacity):
                     settled:el('open-lab')?.getAttribute('aria-busy')==='false'};
         }""", guest)
 
-    async def wait(phase, matches=lambda s: True):
+    async def wait(phase, matches=lambda s: True, timeout=25):
         # An event sent to a guest can leave the previous ready frame visible
         # for a moment. Check the specific result of each interaction.
-        deadline = monotonic() + 25
+        deadline = monotonic() + timeout
         while True:
             state = await snapshot()
             if errors or monotonic() > deadline:
@@ -155,7 +168,73 @@ async def exercise(page, mode, width, errors, capacity):
             assert actual == list(zip(path, path[1:])), (tag, phase, state, path)
         observations.append((phase, answer, state['steps']))
 
+    async def initial_scene():
+        state = await wait('Discover ready', lambda s: s['discover'] and s['partner']=='Leo'
+                           and s['visit'].startswith('12 '))
+        assert not state['write'] and not state['open'], (tag, state)
+        return state
+
+    async def open_memory():
+        await press('lab-open')
+        await wait('Open memory selected', lambda s: s['open'] and s['settled']
+                   and not s['discover'] and not s['write'])
+
+    async def reload_memory():
+        await page.reload()
+        await initial_scene()
+        await open_memory()
+        await wait('open restored', lambda s: s['active']=='Memory restored')
+
+    async def discover():
+        start = await initial_scene()
+        for visit, outcome in enumerate(('Confirmed','Refuted','Waited','Confirmed'), 13):
+            await press('reveal')
+            state = await wait('visit '+str(visit), lambda s: s['flag']==outcome
+                               and s['visit'].startswith(str(visit)+' ') and (visit!=15 or s['partner']=='Kai'))
+            observations.append(('visit '+str(visit),state['flag'],state['partner']))
+        assert state['tally']==['2','1','1'], (tag,state)
+        await press('visit-reset')
+        await wait('restart visits', lambda s: s['partner']=='Leo' and s['visit']==start['visit']
+                   and s['tally']==start['tally'])
+        await press('try-what')
+        await page.keyboard.press('Control+A')
+        await page.keyboard.insert_text('roller')
+        await wait('edit object', lambda s: s['cue']=='roller')
+        await press('try-cue')
+        state = await wait('probe a different clue', lambda s: 'Finn' in s['probe'])
+        assert state['visit']==start['visit'] and state['tally']==start['tally'], (tag,state)
+        observations.append(('roller',state['probe'],state['tally']))
+
+    async def writer():
+        await press('write-open')
+        before = await wait('write from memory', lambda s: s['write'] and 'Mira' in s['passage']
+                            and s['training'] and not s['discover'] and not s['open'])
+        observations.append(('write from memory',before['passage']))
+        await press('write-more')
+        after = await wait('rephrase', lambda s: 'Mira' in s['passage'] and s['passage']!=before['passage'])
+        observations.append(('rephrase',after['passage']))
+        await press('fit')
+        fitted = await wait('train on example text', lambda s: s['draft'] and '16 passes' in s['notice'],
+                            timeout=90)
+        assert fitted['training']==before['training'], (tag,fitted)
+        observations.append(('first draft',fitted['draft']))
+        await press('new-draft')
+        again = await wait('sample again', lambda s: s['draft'] and s['draft']!=fitted['draft'])
+        assert again['passage']==after['passage'], (tag,again)
+        observations.append(('new draft',again['draft']))
+        await press('use-short')
+        await wait('change training set',lambda s:'usually asks' in s['training'] and not s['draft'])
+        await press('fit')
+        result=await wait('check last words',lambda s:'of 8 endings' in s['score'] and s['draft'],timeout=90)
+        observations.append(('training set',result['score'],result['quiz']))
+        await press('quiz-next')
+        test=await wait('second ending',lambda s:s['number']=='2 / 8')
+        observations.append(('second ending',test['quiz']))
+
     await page.goto(OFFLINE if mode=='file' else BASE+('/softn/#recall-conversation' if guest else '/experiments/recall-conversation/'))
+    await discover()
+    await writer()
+    await open_memory()
     async def check_open(value):
         s=await wait(value,lambda s:s['settled'] and s['active']==value)
         observations.append((s['prompt2'], s['active'], s['path']))
@@ -195,7 +274,7 @@ async def exercise(page, mode, width, errors, capacity):
     await type_open('What is Mira’s constellation?','Orion')
     await press('lab-sleep')
     await wait('consolidation',lambda s:s['copies']=='56' and s['writes']=='0')
-    await page.reload()
+    await reload_memory()
     await check_open('Memory restored')
     await type_open('What is Mira’s constellation?','Orion')
     if capacity:
@@ -231,10 +310,7 @@ async def exercise(page, mode, width, errors, capacity):
     await press('choice-b')
     await result('resolved', 'Hobart', 'Mira', 'Leo', 'Hobart')
 
-    await page.reload()
-
-    await wait('open restored', lambda s: s['active']=='Memory restored')
-
+    await reload_memory()
     await press('classic-open')
     await wait('restore', lambda s: s['answer']=='Memory restored')
     await press('five')
@@ -296,8 +372,7 @@ async def exercise(page, mode, width, errors, capacity):
     await wait('confirm again', lambda s: s['confirm'])
     await press('proceed')
     await result('clear', 'Empty memory')
-    await page.reload()
-    await wait('open restored', lambda s: s['active']=='Memory restored')
+    await reload_memory()
     await press('classic-open')
     await wait('still empty', lambda s: s['empty'] and not s['firstPerson'] and not s['ratings'])
     await press('example')
@@ -319,8 +394,7 @@ async def exercise(page, mode, width, errors, capacity):
         await wait('40 facts', lambda s: s['total']=='40 facts')
         await send(FIVE)
         await result('five reads with all slots occupied', 'pilot', 'Mira', 'Leo', 'Finn', 'Eva', 'Lina', 'pilot')
-        await page.reload()
-        await wait('open restored', lambda s: s['active']=='Memory restored')
+        await reload_memory()
         await press('classic-open')
         await wait('restore all slots', lambda s: s['total']=='40 facts')
         await send('Where does Mira live?')

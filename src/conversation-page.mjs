@@ -25,17 +25,24 @@ export function conversationPage(icon,header){
     </div>
     <section class="observations" aria-label="Recall Conversation research">
       <div class="experiment-text">
+        <h3>Can Recall discover a relationship?</h3>
+        <p>In <strong>Discover</strong>, Mira brings a cello. Ask what would happen if she brought a roller instead. Recall predicts a different partner because it has grouped objects that appeared together on earlier visits. It learns which people meet in each setting. A repeated pairing by itself tells us nothing about friendship.</p>
+        <p>Choose <strong>Reveal next visit</strong> four times. Watch Recall confirm its first guess, get the second wrong, wait for more evidence and try a new partner. Then restart and change the partner on visit 7. Check how one correction changes the forecast.</p>
+        <p>Across 4,608 fictional visits, this method made 3,082 correct predictions and 116 errors. It waited 1,410 times. Copying the last matching visit got more right (3,597) and more wrong (244). Which would you choose if mistakes were expensive?</p>
+        <h3>Can it write about what it learns?</h3>
+        <p>Choose <strong>Write</strong> and rephrase Mira’s facts. A small trained network chooses the wording. The names and values come from Open memory. A wording check rejected 57 of 14,336 test drafts and displayed the saved details directly. It cannot tell if a saved fact is true.</p>
+        <p>In <strong>Memory test</strong>, train a new model from scratch. Start with “Mira likes”, then try “Mira usually asks for” and choose <strong>Write again</strong>. The model can see only the last three words. Once the name drops out, everyone looks the same to it. Its drafts stay separate from saved facts.</p>
         <h3>Can a memory connect two clues?</h3>
         <p>In <strong>Open memory</strong>, ask “What does Mira’s tutor play?” The example calls Leo her mentor and lists the cello as his instrument. The model needs to match both pairs of words. Try <strong>Clarify</strong> to see what happens when Leo plays a sport as well.</p>
         <p>Teach a fact with a field you invent, like “Mira’s constellation is Lyra.” Ask for that exact field. The map learns where to put the answer. Matching different words for a new field is harder.</p>
         <h3>What does sleep protect?</h3>
         <p>Under <strong>Test cell loss</strong>, choose <strong>Compare</strong>. Two copies of your map lose the same cells. One has an extra sleep pass first. Sleep rehearses recent writes and makes extra copies nearby. Repair can restore a fact from a surviving copy. Try losing 100% of the cells to find the limit. This test leaves your saved map intact.</p>
         <h3>Can a small model follow a conversation?</h3>
-        <p>Switch to <strong>Guided conversation</strong> for a separate memory. Ask who Mira’s friend is, then ask “What does he do?” and “What about Eva?” The last question keeps the topic and changes the person. Watch which facts appear in the numbered steps.</p>
+        <p>Switch to <strong>Guided chat</strong> for a separate memory. Ask who Mira’s friend is, then ask “What does he do?” and “What about Eva?” The last question keeps the topic and changes the person. Watch which facts appear in the numbered steps.</p>
         <p>Now try the five-step question. Follow the chain from Mira to Leo, Nia, Finn and Eva. Change Eva’s job and ask again. The model can use the new answer without another training run.</p>
         <h3>What did the tests measure?</h3>
-        <p>Guided conversation uses a small Transformer to plan reads and writes. Recall 4.3 stores and retrieves facts. Even a successful lookup can answer the wrong question if the model follows the relationships in the wrong order.</p>
-        <p>When we supplied the steps, both memory systems, a Transformer with current facts and a dictionary followed all 2,880 paths correctly. In a separate language test, Guided conversation found 34 of 37 paths using unfamiliar phrasing. It asked for three rephrases.</p>
+        <p>Guided chat uses a small Transformer to plan reads and writes. Recall 4.3 stores and retrieves facts. Even a successful lookup can answer the wrong question if the model follows the relationships in the wrong order.</p>
+        <p>When we supplied the steps, both memory systems, a Transformer with current facts and a dictionary followed all 2,880 paths correctly. In a separate language test, Guided chat found 34 of 37 paths using unfamiliar phrasing. It asked for three rephrases.</p>
         <p>Across 3,072 facts, 2,298 survived 50% random cell loss before sleep and 2,864 survived after sleep. The extra copies protect facts. Replaying the keys helps the system find the right cell first.</p>
         <p>Open memory matched all 24 new combinations of familiar words in a small follow-up test. It guessed on two of 12 unsupported prompts. For example, it read “animal birthday” as “pet”. Check which field it picked before relying on a result.</p>
         <a class="more" href="@/experiments/recall-conversation/study.html">Inspect the trials and missed questions ${icon('right',16)}</a>

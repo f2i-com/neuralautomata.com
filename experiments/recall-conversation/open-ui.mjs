@@ -1,3 +1,5 @@
+import {discovery} from './discover-ui.mjs';
+import {writer} from './write-ui.mjs';
 import {createOpen,firstQuestion,stories} from './open.mjs';
 import {createGrid} from './memory/grid.mjs';
 
@@ -7,7 +9,7 @@ const storage='na-open-v1';
 const controls=['lab-clear','lab-example','open-yes','open-no','lab-send','lab-auto','lab-sleep','lab-test','lab-repair','lab-return',
   'example-field','example-assoc','example-chain','example-both','match-a','match-b','older','newer',
   ...[25,40,60,80,100].map(n=>'lose'+n),...Array.from({length:8},(_,i)=>'fact'+i)];
-export async function install(root,runtime,tick,classic){
+export async function install(root,runtime,tick,classic,initialView){
   const $=id=>root.getElementById(id);
   const put=(id,t)=>{$(id).textContent=t};
   const hide=(id,v)=>{$(id).hidden=!!v};
@@ -194,18 +196,33 @@ export async function install(root,runtime,tick,classic){
     }catch(e){put('sleep-info','Please try again. '+e.message);console.error(e)}
     finally{busy=false;attr('open-lab','aria-busy',false);idle()}
   }
-  async function switchBoard(next){
-    if(busy||open===next||$('app').getAttribute('aria-busy')==='true')return;
-    open=next;active('lab-open',open);active('classic-open',!open);
-    hide('open-lab',!open);hide('lab-save',!open);hide('classic-lab',open);hide('classic-status',open);
-    idle();
-    if(!open)await classic();
+  const hints={
+    discover:'Predict a visit, then check the evidence.',
+    write:'Write from facts or train on sentences.',
+    lab:'Teach facts and follow connections.',
+    classic:'Ask questions or resolve disagreements.'
+  };
+  async function switchBoard(next,first=false){
+    if(!first&&(busy||$('app').getAttribute('aria-busy')==='true'||$('discover-lab').getAttribute('aria-busy')==='true'))return;
+    open=next==='lab';idle();
+    for(const id of Object.keys(hints)){
+      active(id+'-open',id===next);
+      hide((id==='lab'?'open':id)+'-lab',id!==next);
+    }
+    put('mode-hint',hints[next]);
+    hide('lab-save',!open);hide('classic-status',next!=='classic');hide('scene-state',open||next==='classic');
+    if(next==='classic')await classic();
+    if(next==='discover')showDiscovery();
+    if(next==='write')showWriter();
   }
-  $('lab-open').onclick=()=>switchBoard(true);
-  $('classic-open').onclick=()=>switchBoard(false);
   for(const id of controls)$(id).onclick=()=>run(id);
   $('lab-input').oninput=idle;
   $('lab-input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault?.();run('lab-send')}};
   await run('init');
+  await tick();
+  const showDiscovery=await discovery(root,runtime);
+  const showWriter=writer(root,g,tick,()=>switchBoard('lab'));
+  for(const id of Object.keys(hints))$(id+'-open').onclick=()=>switchBoard(id);
+  await switchBoard(initialView,true);
   attr('app','data-ready','yes');attr('app','aria-busy','false');
 }

@@ -70,7 +70,7 @@ export async function buildConversation(write,archive){
   const assets=['icon.svg','LICENSE.txt','geist.woff2','geist-LICENSE.txt'];
   const manifest={
     engine:2,id:'com.neuralautomata.'+key,name,version:JSON.parse(source('package.json')).version,
-    description:'Teach custom facts, follow related clues and test sleep and repair in a cellular memory.',
+    description:'Discover patterns in visits, test predictions and train a tiny writer on your device.',
     main:'index.html',icon:'icon.svg',themeColor:'#174ef6',
     files:{ui:['index.html'],logic:['trial.js'],assets}
   };

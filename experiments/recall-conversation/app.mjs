@@ -2,7 +2,7 @@ import {install} from './open-ui.mjs';
 import {createReasoner} from './reasoner.mjs';
 import {config} from './model/weights.mjs';
 
-export async function mount(runtime=null,root=document) {
+export async function mount(runtime=null,root=document,initialView='discover') {
 const $ = id => root.getElementById(id);
 const put = (id, text) => { $(id).textContent = text };
 const attr = (id, key, value) => { $(id).setAttribute(key, value) };
@@ -338,5 +338,5 @@ $('entry').onkeydown = onEnter('send');
 for(const i of slots) $('change-'+i).onkeydown = onEnter('apply-'+i);
 for(const id of ['two','five','dispute','correct']) put(id+'-text',sample[id]);
 put('params',String(config.parameters).replace(/\B(?=(\d{3})+(?!\d))/g,','));
-await install(root,runtime,tick,async()=>{if(!ready)await run('init')});
+await install(root,runtime,tick,async()=>{if(!ready)await run('init')},initialView);
 }

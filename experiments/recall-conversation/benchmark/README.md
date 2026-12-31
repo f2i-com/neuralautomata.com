@@ -38,6 +38,24 @@ The median time for one complete query on the filled phase was 0.046 ms for the 
 
 Grid snapshots averaged 45,697 bytes including learned prototypes, literal values, copies and labels. Recall has 61,440 bytes of float32 cell state. Its complete JSON saves averaged 332,766 bytes across 96 reopenings, including metadata, labels, protection and decimal encoding. The recent and compact lists of integer triples averaged 322 and 255 JSON bytes respectively, with a fixed vocabulary outside the lists. Temporary context saved zero bytes. The tasks differ in supported features. These sizes exclude pretrained weights, working memory and application code. At four bytes per parameter, the raw reader weights occupy 76,104 bytes for Recall and 562,532 bytes for the Transformer.
 
+## What happened on a fresh training run?
+
+We trained the conventional reader again from scratch on an RTX 5090 using PyTorch 2.11.0+cu128, seed 432901 and the original 4,500 steps. Then we reran all seven readers on the CPU with the same 48 worlds. The new [path log](traces.csv) was byte-for-byte identical to the archived log, so we keep one copy. That is **20,160 matching reader paths**, including all 56,645 predicted values and stops. It includes the same failures after reopening and overflow. Snapshot sizes and probe counts also matched. This checks repeatability on the same examples. It provides no additional independent test cases.
+
+Both runs finished at 3,840 of 3,840 development reads. At steps 1,000, 1,500, 2,000 and 2,500 the repeat scored 3,834, 3,835, 3,839 and 3,839, compared with 3,833, 3,839, 3,838 and 3,840 in the [first run](training.json). Identical final predictions can occur even when training differs.
+
+The repeat used the same timing protocol as the first run, with 460 queries per reader. Times below are in milliseconds. Local load varied, and other project checks ran during part of the repeat. These small differences do not establish a speed improvement.
+
+| Reader | Original median | Repeat median | Repeat 95th percentile |
+|---|---:|---:|---:|
+| Learned grid | 0.0463 | 0.0410 | 0.0847 |
+| Recall 4.3 | 2.3860 | 2.4351 | 5.2949 |
+| Transformer, current visit only | 1.4623 | 1.4819 | 2.6940 |
+| Transformer, saved recent writes | 1.4621 | 1.4673 | 2.7423 |
+| Transformer, latest value per key | 1.4601 | 1.4670 | 2.8508 |
+| Exact lookup, latest value per key | 0.0007 | 0.0009 | 0.0016 |
+| Exact lookup, saved recent writes | 0.0003 | 0.0003 | 0.0006 |
+
 ## Reproduce
 
 [Detailed scores and timing](results.json) · [All paths](traces.csv) · [Training curve](training.json)
@@ -50,12 +68,14 @@ python -B verify.py
 
 With Node 24 installed, use `python -B verify.py --replay-grid` to run the actual grid and check all 2,880 archived paths and probe counts. The grid column was added to the existing six-reader measurements with `python -B evaluate.py --grid-only`. This option checks the worlds and targets, then replaces only grid measurements. The full evaluation below includes all seven readers.
 
-For a fresh run in a copy of this folder alongside the included Recall modules, use Node 24 and PyTorch 2.11. Training writes a temporary checkpoint named `local.pt` and replaces the training report. Evaluation replaces the traces and summary. The recorded run used CUDA training and CPU evaluation. Use `--cpu` on the training command to force CPU training. Different hardware and kernels may yield different results. The verification script also checks the specific equalities observed in this archived run.
+For a fresh run, make a second copy of the whole project so the `benchmark`, `recall` and `memory` folders stay together. Run the following commands in the second copy’s `benchmark` folder with Node 24 and PyTorch 2.11. Training writes a temporary checkpoint named `local.pt` and replaces the training report. Evaluation replaces the traces and summary. The recorded run used CUDA training and CPU evaluation. Use `--cpu` on the training command to force CPU training. Different hardware and kernels may yield different results. The verification script also checks the specific equalities observed in this archived run.
 
 ```sh
 python -B transformer.py
 python -B evaluate.py
 python -B verify.py
 ```
+
+Return to the original `benchmark` folder and run `python -B verify.py --compare /path/to/second/benchmark` with the location of the fresh run. The comparison checks each intermediate value, including cases where a wrong turn could still lead to the expected final answer. It also reports timings and any development checkpoints with different scores.
 
 In the CSV, person IDs are 0–5. Path field IDs are 0 for friend, 1 for mentor, 2 for city, 3 for job and 4 for preference. Response IDs 0–5 are people, 6–11 cities, 12–17 jobs, 18–23 preferences and 24 unknown. The generator defines all labels. A trace ends at the first missing or non-person value.
