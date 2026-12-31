@@ -1,5 +1,5 @@
 // Summary values below correspond to each experiment’s downloadable measurements.
-function table(head,rows){
+export function table(head,rows){
   return `<div class="scrolltable" tabindex="0" role="region" aria-label="Measured results"><table><thead><tr>${head.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(([label,...cells])=>'<tr><th scope="row">'+label+'</th>'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
 }
 export const research={

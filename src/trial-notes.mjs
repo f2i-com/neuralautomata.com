@@ -1,5 +1,7 @@
+import {emergence} from './emergence-notes.mjs';
 import {research} from './followup-notes.mjs';
 export const notes={
+  ...emergence,
   ...research,
   swap:{
     body:`<h3>Where does a memory live?</h3>

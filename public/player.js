@@ -1,4 +1,4 @@
-// The source comes only from the nine build-time download links.
+// The source comes only from the twelve build-time download links.
 const options=Array.from(document.querySelectorAll('[data-app]'));
 const current=options.find(el=>el.dataset.app===location.hash.slice(1))||options[0];
 current.hidden=false;

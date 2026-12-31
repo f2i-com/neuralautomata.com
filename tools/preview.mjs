@@ -7,7 +7,7 @@ const root=fileURLToPath(new URL('../site/',import.meta.url));
 const port=Number(process.argv[2]||4190);
 const policy=readFileSync(root+'.htaccess','utf8').match(/Content-Security-Policy "([^"]+)"/)[1];
 const softn=readFileSync(root+'softn/.htaccess','utf8').match(/Content-Security-Policy "([^"]+)"/)[1];
-const types={'.wasm':'application/wasm','.html':'text/html; charset=UTF-8','.js':'text/javascript','.woff2':'font/woff2','.css':'text/css','.svg':'image/svg+xml','.txt':'text/plain','.json':'application/json','.md':'text/markdown','.csv':'text/csv','.xml':'application/xml','.jpg':'image/jpeg','.png':'image/png','.softn':'application/octet-stream'};
+const types={'.wasm':'application/wasm','.html':'text/html; charset=UTF-8','.js':'text/javascript','.woff2':'font/woff2','.css':'text/css','.svg':'image/svg+xml','.txt':'text/plain','.json':'application/json','.md':'text/markdown','.csv':'text/csv','.xml':'application/xml','.jpg':'image/jpeg','.png':'image/png','.softn':'application/octet-stream','.zip':'application/zip'};
 createServer((req,res)=>{
   try{
     const url=new URL(req.url,'http://localhost');

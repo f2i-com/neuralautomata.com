@@ -1,4 +1,4 @@
-"""Chrome checks for live graphs and the nine locally hosted SoftN containers."""
+"""Chrome checks for live graphs and the twelve locally hosted SoftN containers."""
 from pathlib import Path
 from sys import argv
 from time import monotonic
@@ -8,8 +8,9 @@ from playwright.sync_api import sync_playwright, expect
 
 root=Path(__file__).resolve().parent.parent
 base=(argv[1] if len(argv)>1 else 'http://127.0.0.1:4190').rstrip('/')+'/'
-new=['influence','traffic','clock']
-apps=new+([] if '--new' in argv else ['reach','relay','swap','freeze','maze','pulse'])
+new=['ink','jam','pile']
+trials=new+([] if '--new' in argv else ['influence','traffic','clock'])
+apps=trials+([] if '--new' in argv else ['reach','relay','swap','freeze','maze','pulse'])
 errors=[]
 
 def create(width):
@@ -28,10 +29,63 @@ def site(width,cpu=False):
     p=create(width)
     if cpu:
         p.add_init_script('Object.defineProperty(window,"WebAssembly",{value:undefined})')
-    for key in new+([] if '--new' in argv else ['swap','freeze','maze']):
+    for key in trials+([] if '--new' in argv else ['swap','freeze','maze']):
         p.goto(base+'experiments/'+key+'/')
         p.wait_for_selector('#trial[data-ready=yes]')
         expect(p.locator('#processor')).to_contain_text('JavaScript' if cpu else 'WebAssembly')
+        if key=='ink':
+            expect(p.locator('#value2')).to_have_text('44')
+            expect(p.locator('#note0')).to_have_text('1330 boundaries')
+            p.tap('#stripes')
+            expect(p.locator('#value2')).to_have_text('6')
+            p.select_option('#reference','fixed')
+            p.tap('#holes')
+            expect(p.locator('#value0')).to_have_text('100.0%')
+            expect(p.locator('#value1')).to_have_text('77.4%')
+            p.focus('#bias')
+            p.keyboard.press('ArrowLeft')
+            expect(p.locator('#bias-value')).to_have_text('+14 pp')
+            p.tap('#spots')
+            expect(p.locator('#value0')).to_have_text('0.0%')
+            p.tap('#newseed')
+            expect(p.locator('#legend')).to_contain_text('Seed 2')
+            p.tap('#first')
+            expect(p.locator('#value2')).to_have_text('44')
+        if key=='jam':
+            expect(p.locator('#value2')).to_have_text('49 sites')
+            expect(p.locator('#value1')).to_have_text('30')
+            p.tap('#light')
+            expect(p.locator('#value0')).to_have_text('35 / 35')
+            p.tap('#peak')
+            expect(p.locator('#value0')).to_have_text('50 / 50')
+            p.tap('#at1')
+            expect(p.locator('#value0')).to_have_text('2 / 50')
+            p.select_option('#start','even')
+            expect(p.locator('#value0')).to_have_text('50 / 50')
+            p.select_option('#view','gaps')
+            expect(p.locator('#legend')).to_contain_text('gap')
+            p.focus('#cars')
+            p.keyboard.press('End')
+            expect(p.locator('#value0')).to_have_text('1 / 99')
+        if key=='pile':
+            expect(p.locator('#value2')).to_have_text('185')
+            p.tap('#split')
+            expect(p.locator('#value2')).to_have_text('993')
+            expect(p.locator('#counter')).to_have_text('Round 226')
+            p.tap('#finish')
+            expect(p.locator('#counter')).to_have_text('Round 664')
+            expect(p.locator('#value2')).to_have_text('0')
+            expect(p.locator('#value0')).to_have_text('338752')
+            p.tap('#original')
+            expect(p.locator('#value2')).to_have_text('185')
+            p.select_option('#layout','point')
+            expect(p.locator('#value2')).to_have_text('0')
+            p.select_option('#view','work')
+            expect(p.locator('#legend')).to_contain_text('toppled')
+            p.select_option('#layout','twins')
+            p.select_option('#grains','512')
+            p.tap('#finish')
+            expect(p.locator('#counter')).to_have_text('Round 41')
         if key=='influence':
             expect(p.locator('#right')).to_have_text('2 of 2 correct')
             p.tap('#i2')
@@ -75,10 +129,19 @@ def site(width,cpu=False):
             expect(p.locator('#note1')).to_contain_text('1024 correct')
             p.tap('#c32')
             expect(p.locator('#counter')).to_have_text('Move 32')
-        if key in new:
+        if key in trials:
             with p.expect_download() as dl:
-                p.locator('.experiment-text a[download]').click()
+                p.locator('.experiment-text a[download][href$=".csv"]').click()
             assert Path(dl.value.path()).read_bytes()==(root/f'site/data/{key}.csv').read_bytes()
+        if key=='ink':
+            with p.expect_download() as dl:
+                p.locator('.experiment-text a[download][href$=".zip"]').click()
+            kit=Path(dl.value.path()).read_bytes()
+            assert kit==(root/'site/downloads/emergence.zip').read_bytes()
+            with ZipFile(BytesIO(kit)) as z:
+                assert z.testzip() is None
+                for app in new:
+                    assert z.read(app+'.softn')==(root/'site/downloads'/(app+'.softn')).read_bytes()
         if key=='swap':
             expect(p.locator('#value2')).to_have_text('4 / 4')
             p.tap('#exchange')
@@ -116,9 +179,9 @@ def site(width,cpu=False):
             p.set_viewport_size({'width':w,'height':940})
             layout(p)
         p.click('#reset')
-        expect(p.locator('#counter')).to_have_text('Move 0' if key=='clock' else 'Step 0')
+        expect(p.locator('#counter')).to_have_text('Move 0' if key=='clock' else 'Round 0' if key=='pile' else 'Step 0')
         p.click('#step')
-        expect(p.locator('#counter')).to_have_text('Move 1' if key=='clock' else 'Step 1')
+        expect(p.locator('#counter')).to_have_text('Move 1' if key=='clock' else 'Round 1' if key=='pile' else 'Step 1')
         print(key,width,'CPU' if cpu else 'WASM','passed',flush=True)
     p.close()
 
@@ -151,6 +214,34 @@ def portable(width):
         p.wait_for_selector('#guest[data-running="'+key+'"]')
         p.wait_for_timeout(220)
         layout(p)
+        if key=='ink':
+            check('value2','44')
+            press('holes')
+            check('value1','77.4%')
+            press('stripes')
+            check('value2','6')
+            press('newseed')
+            check('legend','Seed 2')
+            press('at1')
+            check('counter','Step 1')
+        if key=='jam':
+            check('value2','49 sites')
+            press('peak')
+            check('value0','50 / 50')
+            press('at1')
+            check('value0','2 / 50')
+            press('light')
+            press('at100')
+            check('value0','35 / 35')
+        if key=='pile':
+            check('value2','185')
+            press('split')
+            check('value2','993')
+            press('finish')
+            check('counter','Round 664')
+            check('value0','338752')
+            press('original')
+            check('value2','185')
         if key=='influence':
             check('right','2 of 2 correct')
             press('i2')

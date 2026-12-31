@@ -1,4 +1,6 @@
 import {trials} from './trials.mjs';
+import {followups} from './followups.mjs';
+const previewType=id=>followups.some(([name])=>name===id)?'svg':'png';
 const experiments=[
   ['bloom','Bloom','Cut a petal away and watch a flower rebuild from the surviving cells.'],
   ['afterimage','Afterimage','Erase the same image twice. Only one grid gets to see the original again.'],
@@ -10,13 +12,13 @@ export function patternHeader(current=''){
     <a class="more" href="@/softn/index.html">SoftN projects →</a></div>
     <div class="switcher" aria-label="Choose an experiment">${choices.map(([key,title],i)=>{
       const link=i<trials.length?'@/experiments/'+key+'/index.html':(current?'@/experiments/index.html':'')+'#'+key;
-      return `<a ${i<trials.length?'':'data-demo="'+key+'"'} ${current===key?'aria-current="page"':''} href="${link}"><img src="@/figures/${key}.${i<3?'svg':'png'}" alt="">${title}</a>`;
+      return `<a ${i<trials.length?'':'data-demo="'+key+'"'} ${current===key?'aria-current="page"':''} href="${link}"><img src="@/figures/${key}.${previewType(key)}" alt="">${title}</a>`;
     }).join('')}</div>`;
 }
 export function gallery(icon){
   return `<section class="pattern-gallery"><div class="sectionhead"><h2>Pattern lab</h2><a href="@/experiments/index.html" class="more">Run experiments ${icon('right')}</a></div>
     <div class="cards">${[...trials,...experiments].map(([id,title,description],i)=>`<a class="pattern-card" href="@/experiments/${i<trials.length?id+'/index.html':'index.html#'+id}">
-      <div class="pattern-image"><img loading="lazy" src="@/figures/${id}.${i<3?'svg':'png'}" alt=""></div>
+      <div class="pattern-image"><img loading="lazy" src="@/figures/${id}.${previewType(id)}" alt=""></div>
       <div class="cardtext"><h3>${title} ${icon('right',20)}</h3><p>${description}</p></div></a>`).join('')}</div>
     <div class="extra-studies"><a href="@/softn/index.html#reach">Signal reach · SoftN ${icon('right',17)}</a><a href="@/softn/index.html#relay">Relay brain · SoftN ${icon('right',17)}</a></div></section>`;
 }

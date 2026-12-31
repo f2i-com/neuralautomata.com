@@ -1,7 +1,7 @@
 .player{padding:44px 0 76px}
 .player h1{font-size:clamp(38px,4vw,59px)}
 .app-menu,.app-links,.app-details{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
-.app-menu{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.app-menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:18px}
 .app-menu a{padding:10px 3px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-weight:530;background:white;text-align:center;white-space:nowrap}
 .app-menu a[aria-current],.app-menu a:hover{color:var(--blue);background:var(--soft);border-color:var(--blue)}
 .app-area{position:relative;background:#f4f6fb;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
@@ -11,7 +11,7 @@
 .app-details p{max-width:42em;margin-top:10px}
 .app-links{gap:24px}
 .app-about{font-size:14px;border-top:1px solid var(--line);margin-top:38px;padding-top:23px}
-@media(max-width:1240px){.app-menu{display:grid;grid-template-columns:repeat(3,1fr)}.app-menu a{padding-inline:4px}}
+@media(max-width:880px){.app-menu{display:grid;grid-template-columns:repeat(3,1fr)}.app-menu a{padding-inline:4px}}
 @media(max-width:820px){#guest{height:955px}.player{padding:25px 0 36px;width:95%}.app-menu{gap:4px}.app-menu a{font-size:13px}.app-links{gap:16px}.app-links .more{font-size:13px}.app-details h2{font-size:28px}}
 @media(max-width:480px){.player h1{font-size:30px}.player .sectionhead{gap:6px}.player .sectionhead .more{font-size:12px}.app-menu a{font-size:clamp(10px,3vw,12px);padding-inline:1px}.app-menu{grid-template-columns:repeat(3,1fr)}}
 .app-study{margin-top:32px;max-width:760px}

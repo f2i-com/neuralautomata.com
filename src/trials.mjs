@@ -1,13 +1,16 @@
+import * as emergent from './emergence.mjs';
 import * as next from './followups.mjs';
 import {notes} from './trial-notes.mjs';
 
 export const trials=[
+  ...emergent.experiments,
   ...next.followups,
   ['swap','Memory swap','Exchange two addresses. Do the memories move with them?'],
   ['freeze','Freeze frame','Stop cells outside a wound and measure how quickly a flower repairs.'],
   ['maze','Wave maze','A path fits through the shortcut. Will a wave take the same route?']
 ];
 const labels={
+  ...emergent.labels,
   ...next.labels,
   swap:['01','Four memory tiles','The symbols start on the left. Swap two read addresses and see which symbols come back on the right.'],
   freeze:['02','Neural repair','Both flowers lose their centres. Freeze the outer cells on the left and the same number of scattered cells on the right.'],
@@ -17,6 +20,7 @@ const dropdown=(id,label,values)=>`<label class="trial-select">${label}<select i
 const toggle=(id,label,checked=false)=>`<label class="trial-toggle"><input type="checkbox" id="${id}"${checked?' checked':''}>${label}</label>`;
 const buttons=(id,items)=>`<div class="pick" aria-label="${id}" role="group">${items.map(([name,title])=>`<button type="button" id="${name}">${title}</button>`).join('')}</div>`;
 const group={
+  ...emergent.controls(dropdown,buttons),
   ...next.instruments(dropdown,buttons),
   swap:`${dropdown('bank','Memory',[['local','One per tile'],['shared','Shared code'],['fixed','Single address'],['none','No memory']])}
     ${dropdown('addresses','Read pair',[['01','Top two'],['23','Bottom two'],['02','Left two'],['13','Right two'],['03','Diagonal ↘'],['12','Diagonal ↗']])}
@@ -35,12 +39,14 @@ const group={
     ${toggle('path','Trace shortest route',true)}`
 };
 const headlines={
+  ...emergent.headlines,
   ...next.headlines,
   swap:['Written cues','Readout'],
   freeze:['Outside','Random'],
   maze:['Wave arrival','Goal · amber']
 };
 const metrics={
+  ...emergent.metrics,
   ...next.metrics,
   swap:['Cues','Readout','Exact recall'],
   freeze:['Outside','Random','Unfrozen'],
@@ -71,13 +77,15 @@ export function instrument(id,portable=false){
 }
 export function trialPage(key,icon,header){
   const title=trials.find(t=>t[0]===key)[1];
+  const kit=emergent.experiments.some(([id])=>id===key);
   return `<div class="wrap patterns">${header}
     ${instrument(key)}
     <div class="lab-credit"><a href="@/softn/index.html#${key}">Run in SoftN ${icon('right',15)}</a><a download href="@/downloads/${key}.softn">Download for SoftN ${icon('download',15)}</a><a href="https://www.zipp.org/">Powered by ZIPP <span id="processor"></span> ${icon('external',14)}</a></div>
     <section class="observations" aria-label="${title} research">
       <div class="experiment-text">${notes[key].body}
         <a class="more" href="@/data/${key}.csv" download>Download measurements · CSV ${icon('download',16)}</a>
-        <a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">See source and tests ${icon('external',16)}</a>
+        ${kit?`<a class="more" href="@/downloads/emergence.zip" download>Download all three projects, rules and tests ${icon('download',16)}</a>`
+          :`<a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">See source and tests ${icon('external',16)}</a>`}
       </div>
       <div class="sources"><div class="eyebrow">Related research</div>
         ${notes[key].refs.map(([url,t,d])=>`<a href="${url}"><strong>${t} ${icon('external',15)}</strong><p>${d}</p></a>`).join('')}

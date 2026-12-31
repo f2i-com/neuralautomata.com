@@ -1,5 +1,7 @@
+import {experiments} from './emergence.mjs';
 import {followups} from './followups.mjs';
 export const apps=[
+  ...experiments,
   ...followups,
   ['reach','Signal reach','How much of a sequence can one output see? Compare two local inputs per step with communication across the whole prefix.'],
   ['relay','Relay brain','Send a signal through three stacked circuits. Cut a bridge or change the update clock and measure arrival at the motor.'],
@@ -21,7 +23,8 @@ export function softn(icon){
       <div class="app-details"><div><h2>${title}</h2><p>${description}</p></div>
         <a class="button primary" download href="@/downloads/${key==='pulse'?'pulse-garden':key}.softn">Download .softn ${icon('download',17)}</a>
       </div>
-      <div class="app-links"><a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">View source ${icon('external',15)}</a>
+      <div class="app-links">${experiments.some(([name])=>name===key)?`<a class="more" download href="@/downloads/emergence.zip">Projects, rules and tests ${icon('download',15)}</a>`
+        :`<a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">View source ${icon('external',15)}</a>`}
       <a class="more" download href="@/data/${key}.csv">Measurements · CSV ${icon('download',15)}</a>
       ${!['reach','relay'].includes(key)?`<a class="more" href="@/experiments/${key==='pulse'?'index.html#pulse':key+'/index.html'}">Read the experiment ${icon('right',15)}</a>`:''}</div>
       ${detail[key]?'<div class="app-study">'+detail[key]+'</div>':''}
