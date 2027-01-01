@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
-import {nca,ncaReplay} from '../src/recall-nca.mjs';
+import {nca,ncaReplay,ncaBinding} from '../src/recall-nca.mjs';
 import {loadLab} from '../experiments/recall-nca-1.0/web/inference.mjs';
 
 const [slug,title,description]=nca;
@@ -65,13 +65,28 @@ export async function buildRecallNca(write){
 // Production serves only external scripts and styles. Keep the standalone
 // offline download byte-identical to the licensed bundle from viewer/pack.py.
 export function buildRecallReplay(write){
-  const [slug,title,description]=ncaReplay;
-  const source='experiments/recall-nca-1.1';
+  return buildViewer(write,ncaReplay,'1.1','traces.js','summary.csv','replay',nca);
+}
+
+export function buildRecallBinding(write){
+  return buildViewer(write,ncaBinding,'1.2','engine.js','verified.csv','lab',ncaReplay);
+}
+
+function buildViewer(write,study,version,script,results,download,previous){
+  const [slug,title,description]=study;
+  const source='experiments/recall-nca-'+version;
   const dir='experiments/'+slug;
   const url='https://neuralautomata.com/'+dir+'/';
   const asset=name=>readFileSync(source+'/viewer/'+name);
   const text=name=>asset(name).toString('utf8');
-  write(slug+'.js',text('traces.js')+'\n;\n'+text('app.js'));
+  let app=text('app.js');
+  if(study===ncaBinding){
+    // Production blocks inline style attributes. Assign the bar colour using
+    // the same CSS property API the viewer uses for the probability width.
+    app=app.replace(` style="--dot:'+dots[i]+'"`,'')
+      .replace("el.style.setProperty('--fill',","el.style.setProperty('--dot',dots[i]);\n      el.style.setProperty('--fill',");
+  }
+  write(slug+'.js',text(script)+'\n;\n'+app);
   write(slug+'.css',text('style.css').replaceAll('url("assets/','url("fonts/')+`
 .brand{color:inherit;text-decoration:none}
 .brand:hover,footer a,.resources a{color:var(--blue)}
@@ -80,8 +95,8 @@ footer,.resources{flex-wrap:wrap}
 footer a,.resources a{text-decoration:none}
 footer a:hover,.resources a:hover{text-decoration:underline}
 `);
-  write('downloads/'+slug+'.html',asset('Recall NCA 1.1.html'));
-  write('data/'+slug+'.csv',readFileSync(source+'/summary.csv'));
+  write('downloads/'+slug+'.html',asset(title+'.html'));
+  write('data/'+slug+'.csv',readFileSync(source+'/'+results));
   const html=text('index.html')
     .replace('<title>',`<meta name="description" content="${description}">
   <link rel="canonical" href="${url}">
@@ -93,15 +108,15 @@ footer a:hover,.resources a:hover{text-decoration:underline}
     .replaceAll('assets/mark.svg','../../mark.svg')
     .replace('href="style.css"',`href="../../${slug}.css"`)
     .replace(/<div class="brand">(.+?)<\/div>/,'<a class="brand" href="../../index.html">$1</a>')
-    .replace('<footer>',`<div class="resources">
-      <a href="../../downloads/${slug}.html" download="Recall NCA 1.1.html">Save offline replay · HTML ↓</a>
+    .replace(/<footer[^>]*>/,footer=>`<div class="resources">
+      <a href="../../downloads/${slug}.html" download="${title}.html">Save offline ${download} · HTML ↓</a>
       <a href="../../data/${slug}.csv" download>Results · CSV ↓</a>
       <a href="${repo}/blob/main/${source}/README.md">Study ↗</a>
       <a href="${repo}/tree/main/${source}">Code and checkpoints ↗</a>
-      <a href="../${nca[0]}/index.html">Try ${nca[1]} →</a>
+      <a href="../${previous[0]}/index.html">${previous===ncaReplay?'Replay':'Try'} ${previous[1]} →</a>
     </div>
-    <footer>`)
-    .replace(/<script src="traces.js"><\/script>\s*<script src="app.js"><\/script>/,
+    ${footer}`)
+    .replace(/<script src="(?:traces|engine)\.js"><\/script>\s*<script src="app\.js"><\/script>/,
       `<script defer src="../../${slug}.js"></script>`);
   return [dir+'/index.html',html];
 }

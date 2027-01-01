@@ -1,0 +1,137 @@
+{
+  "model": "baseline",
+  "fold": 0,
+  "seed": 1,
+  "params": 5476,
+  "options": {
+    "out": "runs/main",
+    "device": "cuda:0",
+    "updates": 1200,
+    "seeds": "1,2,3",
+    "folds": "0,1,2,3,4",
+    "models": "baseline,dense,shared,varied",
+    "interrupt": false,
+    "eager": false
+  },
+  "torch": "2.11.0+cu128",
+  "train_sha256": "cc9b38d1b1ce808e355c676c2f5b9428312f5eab5928938da84ccd4e3d3da100",
+  "hardware": "NVIDIA GeForce RTX 5090",
+  "seconds": 3.8604995000059716,
+  "peak_allocated": 39054848,
+  "trace": [
+    [
+      1,
+      1.3995624780654907
+    ],
+    [
+      100,
+      0.5722819566726685
+    ],
+    [
+      200,
+      0.5340096950531006
+    ],
+    [
+      300,
+      0.49392756819725037
+    ],
+    [
+      400,
+      0.5182793736457825
+    ],
+    [
+      500,
+      0.593818724155426
+    ],
+    [
+      600,
+      0.5157426595687866
+    ],
+    [
+      700,
+      0.45009952783584595
+    ],
+    [
+      800,
+      0.1946040391921997
+    ],
+    [
+      900,
+      0.10905199497938156
+    ],
+    [
+      1000,
+      0.011881677433848381
+    ],
+    [
+      1100,
+      0.0038865881506353617
+    ],
+    [
+      1200,
+      0.0020039905793964863
+    ]
+  ],
+  "scores": {
+    "test": {
+      "correct": 120,
+      "total": 192,
+      "accuracy": 0.625,
+      "nll": 1.8400087356567383,
+      "pairs": 1,
+      "pairs_total": 72,
+      "four": 0,
+      "four_total": 36,
+      "eight": 0,
+      "eight_total": 18
+    },
+    "train": {
+      "correct": 768,
+      "total": 768,
+      "accuracy": 1.0,
+      "nll": 0.0019713812507689,
+      "pairs": 288,
+      "pairs_total": 288,
+      "four": 144,
+      "four_total": 144,
+      "eight": 72,
+      "eight_total": 72
+    },
+    "cut": {
+      "correct": 48,
+      "total": 192,
+      "accuracy": 0.25,
+      "nll": 2.0054872035980225,
+      "pairs": 0,
+      "pairs_total": 72,
+      "four": 0,
+      "four_total": 36,
+      "eight": 0,
+      "eight_total": 18
+    },
+    "immediate": {
+      "correct": 120,
+      "total": 192,
+      "accuracy": 0.625,
+      "nll": 1.8400087356567383,
+      "pairs": 1,
+      "pairs_total": 72,
+      "four": 0,
+      "four_total": 36,
+      "eight": 0,
+      "eight_total": 18
+    },
+    "clear6": {
+      "correct": 80,
+      "total": 192,
+      "accuracy": 0.4166666666666667,
+      "nll": 3.56258487701416,
+      "pairs": 1,
+      "pairs_total": 72,
+      "four": 0,
+      "four_total": 36,
+      "eight": 0,
+      "eight_total": 18
+    }
+  }
+}

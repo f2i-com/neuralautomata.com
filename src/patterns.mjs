@@ -3,7 +3,7 @@ import {catalogue} from './catalogue.mjs';
 import {labNav} from './lab-nav.mjs';
 import {trials} from './trials.mjs';
 import {followups} from './followups.mjs';
-import {nca,ncaReplay} from './recall-nca.mjs';
+import {nca,ncaReplay,ncaBinding} from './recall-nca.mjs';
 const previewType=id=>isRecallStudy(id)||followups.some(([name])=>name===id)?'svg':'png';
 const experiments=[
   ['bloom','Bloom','Cut a petal away and watch a flower rebuild from the surviving cells.'],
@@ -20,13 +20,14 @@ export function patternHeader(current=''){
     <a class="more" href="@/softn/index.html">SoftN projects →</a></div>
     ${labNav(links,current||'bloom')}`;
 }
-function recallLinks(icon,size=18){
-  return [ncaReplay,nca].map(([slug,title],i)=>
-    `<a href="@/experiments/${slug}/index.html" class="more">${i?'Try':'Replay'} ${title} ${icon('right',size)}</a>`
-  ).join('');
+function recallLinks(icon,compact=false){
+  return [ncaBinding,ncaReplay,nca].map(([slug,title])=>{
+    const action=slug===ncaReplay[0]?'Replay':'Try';
+    return `<a href="@/experiments/${slug}/index.html"${compact?'':' class="more"'}>${compact?'':action+' '}${title} ${icon('right',compact?14:18)}</a>`;
+  }).join('');
 }
 export function gallery(icon){
-  return `<section class="pattern-gallery"><div class="sectionhead"><h2>Pattern lab</h2><div class="study-links">${recallLinks(icon)}<a href="@/research/roadmap/index.html" class="more">Research programme ${icon('right')}</a></div></div>
+  return `<section class="pattern-gallery"><div class="sectionhead"><h2>Pattern&nbsp;lab</h2><div class="study-links">${recallLinks(icon)}<a href="@/research/roadmap/index.html" class="more">Research programme ${icon('right')}</a></div></div>
     ${catalogue(icon,[...trials,...experiments].map(([key,name,description],i)=>[key,name,description,'@/experiments/'+(i<trials.length?key+'/index.html':'index.html#'+key)]))}
     <div class="extra-studies"><a href="@/softn/index.html">Browse all SoftN apps ${icon('right',17)}</a><a href="@/softn/index.html#reach">Signal reach · SoftN ${icon('right',17)}</a><a href="@/softn/index.html#relay">Relay brain · SoftN ${icon('right',17)}</a></div></section>`;
 }
@@ -121,7 +122,7 @@ export function lab(icon){
       <div class="instruments">${experiments.map(([key])=>`<div data-controls="${key}" hidden>${instructions[key]}</div>`).join('')}</div>
       <p id="message" role="status"></p>
     </div>
-    <div class="lab-credit"><span>Arrow keys move the brush. Hold Shift for bigger steps. Space applies it.</span><div class="study-links">${recallLinks(icon,14)}</div><a href="https://www.zipp.org/">Powered by ZIPP <span id="processor"></span> ${icon('external',14)}</a></div>
+    <div class="lab-credit"><span>Arrow keys move the brush. Hold Shift for bigger steps. Space applies it.</span><div class="study-links">${recallLinks(icon,true)}</div><a href="https://www.zipp.org/">Powered&nbsp;by&nbsp;ZIPP <span id="processor"></span> ${icon('external',14)}</a></div>
     ${experiments.map(([key,title])=>`<section class="observations" data-notes="${key}" aria-label="${title} research">
       <div class="experiment-text">${notes[key]}<a class="more" href="@/data/${key}.csv" download>Download measurements · CSV ${icon('download',16)}</a><a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">Explore the source ${icon('external',16)}</a></div>
       <div class="sources"><div class="eyebrow">Related research</div>${readings[key].map(([url,t,d])=>`<a href="${url}"><strong>${t} ${icon('external',15)}</strong><p>${d}</p>${url.includes('/abs/26')?'<small>2026 preprint</small>':''}</a>`).join('')}</div>

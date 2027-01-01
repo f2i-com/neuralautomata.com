@@ -12,6 +12,16 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Recall NCA 1.2
+
+[Run the name-pair lab](https://neuralautomata.com/experiments/recall-nca-one-two/) · [Read the study](experiments/recall-nca-1.2/README.md) · [Reproduce the results](experiments/recall-nca-1.2/REPRODUCE.md)
+
+Choose two people and their favourite colours. Both models saw each person in training but never saw these two together. Change the question, reverse the facts or use **Check all swaps**. The lab runs the selected checkpoints in your browser. **Save offline lab** keeps the weights and controls together in one HTML file.
+
+On all 15 held-out name pairs, the shared-bit model answered every two-fact question correctly across three seeds. The 1.1 baseline averaged 67.2%. With a third person and no further training, the equal-distance model scored 52.9%. The [measurements](experiments/recall-nca-1.2/verified.csv) include communication cuts, slow-memory tests and a separate set of codes in which every pair has a different overlap pattern.
+
+With the preview running, `python tools/recall-nca-binding-check.py` checks the hosted lab, its downloads and offline inference.
+
 ## Recall NCA 1.1
 
 [Open the recorded replay](https://neuralautomata.com/experiments/recall-nca-one-one/) · [Read the study](experiments/recall-nca-1.1/README.md) · [Reproduce the experiments](experiments/recall-nca-1.1/REPRODUCE.md)

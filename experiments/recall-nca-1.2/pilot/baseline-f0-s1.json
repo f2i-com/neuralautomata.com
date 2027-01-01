@@ -1,0 +1,105 @@
+{
+  "model": "baseline",
+  "fold": 0,
+  "seed": 1,
+  "params": 5476,
+  "options": {
+    "out": "pilot",
+    "device": "cuda:0",
+    "updates": 400,
+    "seeds": "1",
+    "folds": "0",
+    "models": "shared,varied,baseline,dense",
+    "interrupt": false,
+    "eager": false
+  },
+  "torch": "2.11.0+cu128",
+  "train_sha256": "cc9b38d1b1ce808e355c676c2f5b9428312f5eab5928938da84ccd4e3d3da100",
+  "hardware": "NVIDIA GeForce RTX 5090",
+  "seconds": 1.0906159000005573,
+  "peak_allocated": 38645248,
+  "trace": [
+    [
+      1,
+      1.3995624780654907
+    ],
+    [
+      100,
+      0.5722819566726685
+    ],
+    [
+      200,
+      0.5340096950531006
+    ],
+    [
+      300,
+      0.49392756819725037
+    ],
+    [
+      400,
+      0.5182793736457825
+    ]
+  ],
+  "scores": {
+    "test": {
+      "correct": 123,
+      "total": 192,
+      "accuracy": 0.640625,
+      "nll": 0.5321548581123352,
+      "pairs": 3,
+      "pairs_total": 72,
+      "four": 0,
+      "four_total": 36,
+      "eight": 0,
+      "eight_total": 18
+    },
+    "train": {
+      "correct": 491,
+      "total": 768,
+      "accuracy": 0.6393229166666666,
+      "nll": 0.5308941006660461,
+      "pairs": 12,
+      "pairs_total": 288,
+      "four": 0,
+      "four_total": 144,
+      "eight": 0,
+      "eight_total": 72
+    },
+    "cut": {
+      "correct": 48,
+      "total": 192,
+      "accuracy": 0.25,
+      "nll": 1.6291612386703491,
+      "pairs": 0,
+      "pairs_total": 72,
+      "four": 0,
+      "four_total": 36,
+      "eight": 0,
+      "eight_total": 18
+    },
+    "immediate": {
+      "correct": 123,
+      "total": 192,
+      "accuracy": 0.640625,
+      "nll": 0.5321548581123352,
+      "pairs": 3,
+      "pairs_total": 72,
+      "four": 0,
+      "four_total": 36,
+      "eight": 0,
+      "eight_total": 18
+    },
+    "clear6": {
+      "correct": 119,
+      "total": 192,
+      "accuracy": 0.6197916666666666,
+      "nll": 0.8457939028739929,
+      "pairs": 0,
+      "pairs_total": 72,
+      "four": 0,
+      "four_total": 36,
+      "eight": 0,
+      "eight_total": 18
+    }
+  }
+}

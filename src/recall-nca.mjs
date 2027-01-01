@@ -9,3 +9,9 @@ export const ncaReplay=[
   'Recall NCA 1.1',
   'Follow a question across six cell connections. Replay measured runs, change the queried name and see what happens when the cells cannot communicate.'
 ];
+
+export const ncaBinding=[
+  'recall-nca-one-two',
+  'Recall NCA 1.2',
+  'Can a grid remember who likes which colour when it has never seen two names together? Compare trained models, switch names and test every swap in your browser.'
+];

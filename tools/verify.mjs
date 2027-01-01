@@ -16,6 +16,8 @@ const read=path=>readFileSync(path,'utf8');
 const html=readdirSync(root,{recursive:true}).filter(name=>name.endsWith('.html'));
 const replay='recall-nca-one-one';
 const offline=resolve(root,'downloads/'+replay+'.html');
+const binding='recall-nca-one-two';
+const bindingOffline=resolve(root,'downloads/'+binding+'.html');
 assert.ok(html.length>=11,'Run npm run build first.');
 let links=0;
 for (const page of html) {
@@ -25,7 +27,7 @@ for (const page of html) {
   assert.ok(!text.includes('@/')&&!text.includes('undefined')&&!text.includes('localhost:'),page);
   for(const [,link] of text.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('https:'))continue;
-    if(resolve(root,page)===offline&&link.startsWith('data:image/svg+xml;base64,'))continue;
+    if([offline,bindingOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
     const [asset,hash]=link.split('#');
     const [url,query]=asset.split('?');
     const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
@@ -57,9 +59,11 @@ assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),read
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const replaySource='experiments/recall-nca-1.1';
 const replayPage=read(`site/experiments/${replay}/index.html`);
-assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+replay+'/</loc>'));
-for(const path of ['','research/','experiments/']){
-  assert.ok(read('site/'+path+'index.html').includes('experiments/'+replay+'/index.html'));
+for(const slug of [replay,binding]){
+  assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+slug+'/</loc>'));
+  for(const path of ['','research/','experiments/']){
+    assert.ok(read('site/'+path+'index.html').includes('experiments/'+slug+'/index.html'));
+  }
 }
 assert.ok(replayPage.includes('downloads/'+replay+'.html" download='));
 assert.ok(replayPage.includes(replaySource+'/README.md')&&replayPage.includes('id="memoryScores"'));
@@ -70,6 +74,16 @@ const replayBundle=read('site/'+replay+'.js');
 for(const script of ['traces.js','app.js']){
   assert.ok(replayBundle.includes(read(replaySource+'/viewer/'+script)));
 }
+const bindingSource='experiments/recall-nca-1.2';
+const bindingPage=read(`site/experiments/${binding}/index.html`);
+assert.ok(bindingPage.includes('downloads/'+binding+'.html" download='));
+assert.ok(bindingPage.includes(bindingSource+'/README.md')&&bindingPage.includes('id="challenge"'));
+assert.ok(!/<(?:style|script)>/.test(bindingPage));
+assert.deepEqual(readFileSync('site/data/'+binding+'.csv'),readFileSync(bindingSource+'/verified.csv'));
+assert.deepEqual(readFileSync(bindingOffline),readFileSync(bindingSource+'/viewer/Recall NCA 1.2.html'));
+const bindingBundle=read('site/'+binding+'.js');
+assert.ok(bindingBundle.startsWith(read(bindingSource+'/viewer/engine.js')));
+assert.ok(!bindingBundle.includes('style="')&&bindingBundle.includes("el.style.setProperty('--dot',dots[i])"));
 const conversation=read('site/experiments/recall-conversation/index.html');
 const viewer=read('site/experiments/recall-conversation/study.html');
 for(const path of ['','study.html'])assert.ok(sitemap.includes('https://neuralautomata.com/experiments/recall-conversation/'+path+'</loc>'));

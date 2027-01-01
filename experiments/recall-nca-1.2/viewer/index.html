@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>Recall NCA 1.2 · Neural Automata</title>
+</head>
+<body>
+  <header>
+    <div class="wrap line">
+      <div class="brand"><img src="assets/mark.svg" alt="" width="31" height="31">Neural Automata</div>
+      <div class="offline"><i></i>Local inference</div>
+      <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9c.6-3.7 6.1-2.8 5.3.6-.4 1.7-2.7 1.6-2.7 4M12 17v.05"/></svg>How it works</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>Recall NCA 1.2<span></span></h1>
+      <p>Can the grid remember who likes which colour for a pair of names it never saw together?</p>
+    </div>
+    <p id="loading" role="alert">Loading the two models…</p>
+    <section id="lab" hidden aria-label="Test two trained models">
+      <div class="bench">
+        <div class="config">
+          <div class="facts">
+            <div class="statement">
+              <label class="choice"><select id="person0" aria-label="First person"></select></label>
+              likes
+              <label class="choice colour"><i></i><select id="colour0" aria-label="First colour"></select></label>
+            </div>
+            <div class="statement">
+              <label class="choice"><select id="person1" aria-label="Second person"></select></label>
+              likes
+              <label class="choice colour"><i></i><select id="colour1" aria-label="Second colour"></select></label>
+            </div>
+          </div>
+          <div class="ask">Ask about
+            <div class="toggle" role="group" aria-label="Ask about">
+              <button id="ask0" aria-pressed="true"></button>
+              <button id="ask1" aria-pressed="false"></button>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="swap"><svg viewBox="0 0 24 24"><path d="M3 8h18l-4-4m4 12H3l4 4"/></svg>Swap colours</button>
+            <button id="reverse"><svg viewBox="0 0 24 24"><path d="M5 15a8 8 0 1 0 2-9L4 9m0-5v5h5"/></svg>Reverse facts</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="cut" role="switch"><span></span>Cut messages</label>
+        </div>
+        <div class="question line">
+          <div id="question"></div>
+          <div id="meta"></div>
+        </div>
+        <div class="models">
+          <section id="baseline" aria-label="1.1 Baseline"></section>
+          <section id="shared" aria-label="Recall NCA 1.2"></section>
+        </div>
+        <div class="inspect">
+          <div class="legend"><span>Activity</span>0<i></i>1</div>
+          <span id="inspection" aria-live="polite"></span>
+        </div>
+        <div class="timeline">
+          <div class="transport">
+            <button id="play" class="primary"><svg viewBox="0 0 20 20"><path d="M5 3.5l11 6.5-11 6.5Z"/></svg><span>Replay</span></button>
+            <button id="prev" aria-label="Previous tick"><svg viewBox="0 0 20 20"><path d="M16 4l-8 6 8 6zM4 4v12"/></svg></button>
+            <button id="next" aria-label="Next tick"><svg viewBox="0 0 20 20"><path d="M4 4l8 6-8 6zM16 4v12"/></svg></button>
+            <label class="choice"><select id="speed" aria-label="Playback speed"><option value="1500">0.5×</option><option value="750" selected>1×</option><option value="375">2×</option><option value="188">4×</option></select></label>
+          </div>
+          <div id="ticks" role="group" aria-label="Jump to a tick"></div>
+          <span id="clock"></span>
+        </div>
+      </div>
+      <div class="after line">
+        <p id="tip"></p>
+        <button id="challenge" aria-controls="tests" aria-expanded="false">Check all swaps<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+      <section id="tests" hidden aria-labelledby="testTitle">
+        <h2 id="testTitle">Both names, both orders</h2>
+        <p id="score" aria-live="polite"></p>
+        <table>
+          <thead><tr><th>First fact</th><th>Second fact</th><th>Ask</th><th>1.1</th><th>1.2</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </section>
+    </section>
+    <footer class="line"><span>Neural Automata · Recall NCA 1.2</span><span>Unseen name pairs</span></footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog" class="line">
+      <h2 id="guideTitle">How it works</h2>
+      <button aria-label="Close guide" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </form>
+    <h3>What makes the pair unfamiliar?</h3>
+    <p>The six names make 15 possible pairs. Five training splits each leave out three pairs in both orders, with every possible colour assignment. When you choose a pair, the lab loads the two seed-1 checkpoints that never saw that pair together. Both models have seen each name with other people.</p>
+    <h3>What changed?</h3>
+    <p>1.1 learns a separate vector for each person. In 1.2 each name has a fixed eight-bit pattern. Eight copies of the same network each see one bit of every name and all the other words. They share weights. The reader averages their scores before turning them into colour probabilities.</p>
+    <h3 id="codeTitle"></h3>
+    <p id="codeNote"></p>
+    <div id="bits" aria-label="Name codes"></div>
+    <p id="counts"></p>
+    <p>Highlighted columns mark differences. Change the selector in the 1.2 heading to load the model trained on the other set of codes.</p>
+    <h3>How does a question travel?</h3>
+    <p>One word enters the top-left cell at each of the first eight ticks, followed by seven quiet updates. Messages can move one cell east or south per tick. The queried name enters at tick 7 and can first influence the lower-right reader at tick 13. Only tick 15 is scored. Cutting messages reruns the entire sequence with all links disabled.</p>
+    <h3>What do the grids show?</h3>
+    <p>Select any cell to inspect its activity in both models. Each shade measures the root mean square of the fast processing or slow memory channels, from 0 to 1. For 1.2 the measure includes all eight copies. High activity alone cannot tell you which colour a cell remembers.</p>
+    <h3>Can it answer both ways?</h3>
+    <p>Choose different colours, then check all swaps. One run tests both questions, both fact orders and both colour assignments. A model that ignores the name can get half of those eight questions right. This is a small, fixed sentence pattern. It tests whether familiar names still work together in new combinations.</p>
+  </dialog>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
