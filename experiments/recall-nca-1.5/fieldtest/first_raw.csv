@@ -1,0 +1,646 @@
+scope,case,seed,turn,text,plan,kind,parse_act,parse_args,error,rejected,understood,golden,answer,top_probability,correct,changed,unintended_write
+core,cousins,1,1,Sabine: Irène likes green.,+ Sabine Irène likes green,+,report,Sabine Irène likes green,,0,1,,,,,1,0
+core,cousins,1,2,Alba: Irén likes red.,+ Alba Irén likes red,+,report,Alba Irén likes red,,0,1,,,,,1,0
+core,cousins,1,3,Téo: Irène likes green.,+ Téo Irène likes green,+,report,Téo Irène likes green,,0,1,,,,,1,0
+core,cousins,1,4,What colour does Irén like?,? Irén likes,?,ask,Irén likes,,0,1,red,red,0.9661030531610626,1,0,0
+core,cousins,1,5,What color does IRÈNE like?,? Irène likes,?,ask,IRÈNE likes,,0,1,green,green,0.9661030531610626,1,0,0
+core,cousins,1,6,Yann: Irène likes gold.,+ Yann Irène likes gold,+,report,Yann Irène likes gold,,0,1,,,,,1,0
+core,cousins,1,7,What colour does Irène like best?,? Irène likes,?,ask,Irène likes,,0,1,Conflict,Conflict,0.9979073183901735,1,0,0
+core,cousins,1,8,Yann: I retract my claim about Irène's favourite colour.,- Yann Irène likes,-,withdraw,Yann Irène likes,,0,1,,,,,1,0
+core,cousins,1,9,What is Irène’s favourite colour?,? Irène likes,?,ask,Irène likes,,0,1,green,green,0.9661030531610626,1,0,0
+core,cousins,1,10,"Alba: Actually, Irén likes blue.",+ Alba Irén likes blue,+,report,Alba Irén likes blue,,0,1,,,,,1,0
+core,cousins,1,11,What color does Irén like?,? Irén likes,?,ask,Irén likes,,0,1,blue,blue,0.9661030531610626,1,0,0
+core,cousins,1,12,What colour does Irina like?,? Irina likes,?,ask,Irina likes,,0,1,Unknown,Unknown,0.9990167059885878,1,0,0
+core,witnesses,1,1,Axel: Świat trusts Bea.,+ Axel Świat trusts Bea,+,report,Axel Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,1,2,Berto: Świat trusts Bea.,+ Berto Świat trusts Bea,+,report,Berto Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,1,3,Chika: Świat trusts Bea.,+ Chika Świat trusts Bea,+,report,Chika Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,1,4,Deepa: Świat trusts Bea.,+ Deepa Świat trusts Bea,+,report,Deepa Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,1,5,Eli: Świat trusts Bea.,+ Eli Świat trusts Bea,+,report,Eli Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,1,6,Frida: Świat trusts Bea.,+ Frida Świat trusts Bea,+,report,Frida Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,1,7,Gwen: Świat trusts Bea.,+ Gwen Świat trusts Bea,+,report,Gwen Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,1,8,Hamid says Świat trusts Béa.,+ Hamid Świat trusts Béa,+,report,Hamid Świat trusts Béa,,0,1,,,,,1,0
+core,witnesses,1,9,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Conflict,Conflict,0.9979073183901735,1,0,0
+core,witnesses,1,10,Chika: Świat helps Béa.,+ Chika Świat helps Béa,+,report,Chika Świat helps Béa,,0,1,,,,,1,0
+core,witnesses,1,11,Who does Świat help?,? Świat helps,?,ask,Świat helps,,0,1,Béa,Béa,0.9661030531610626,1,0,0
+core,witnesses,1,12,Hamid: I take back what I said about who Świat trusts.,- Hamid Świat trusts,-,withdraw,Hamid Świat trusts,,0,1,,,,,1,0
+core,witnesses,1,13,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Bea,Bea,0.9661030531610626,1,0,0
+core,witnesses,1,14,Axel: Świat now trusts Béa.,+ Axel Świat trusts Béa,+,report,Axel Świat trusts Béa,,0,1,,,,,1,0
+core,witnesses,1,15,Whom does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Conflict,Conflict,0.9979073183901735,1,0,0
+core,witnesses,1,16,Axel: Świat trusts Bea.,+ Axel Świat trusts Bea,+,report,Axel Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,1,17,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Bea,Bea,0.9661030531610626,1,0,0
+core,witnesses,1,18,Who does Béa trust?,? Béa trusts,?,ask,Béa trusts,,0,1,Unknown,Unknown,0.9990167059885878,1,0,0
+core,neighbours,1,1,Flávia: I live in Darwin.,+ Flávia Flávia lives Darwin,+,report,Flávia Flávia lives Darwin,,0,1,,,,,1,0
+core,neighbours,1,2,Tomas: Flávia works as a nurse.,+ Tomas Flávia works nurse,+,report,Tomas Flávia works nurse,,0,1,,,,,1,0
+core,neighbours,1,3,Rúnar: Flávia likes gold.,+ Rúnar Flávia likes gold,+,report,Rúnar Flávia likes gold,,0,1,,,,,1,0
+core,neighbours,1,4,Where does Flávia live?,? Flávia lives,?,ask,Flávia lives,,0,1,Darwin,Darwin,0.9661030531610626,1,0,0
+core,neighbours,1,5,What does Flávia do?,? Flávia works,?,ask,Flávia works,,0,1,nurse,nurse,0.9661030531610626,1,0,0
+core,neighbours,1,6,Flávia: I moved to Perth.,+ Flávia Flávia lives Perth,+,report,Flávia Flávia lives Perth,,0,1,,,,,1,0
+core,neighbours,1,7,Where is Flávia based?,? Flávia lives,?,ask,Flávia lives,,0,1,Perth,Perth,0.9661030531610626,1,0,0
+core,neighbours,1,8,Flávia: I am a pilot.,+ Flávia Flávia works pilot,+,report,Flávia Flávia works pilot,,0,1,,,,,1,0
+core,neighbours,1,9,What's Flávia's job?,? Flávia works,?,ask,Flávia works,,0,1,Conflict,Conflict,0.9979073183901735,1,0,0
+core,neighbours,1,10,Tomas: I withdraw my report about Flávia's job.,- Tomas Flávia works,-,withdraw,Tomas Flávia works,,0,1,,,,,1,0
+core,neighbours,1,11,What does Flávia do for work?,? Flávia works,?,ask,Flávia works,,0,1,pilot,pilot,0.9661030531610626,1,0,0
+core,neighbours,1,12,What colour does Flávia like?,? Flávia likes,?,ask,Flávia likes,,0,1,gold,gold,0.9661030531610626,1,0,0
+core,namesakes,1,1,Azriel: Maël follows Sae.,+ Azriel Maël follows Sae,+,report,Azriel Maël follows Sae,,0,1,,,,,1,0
+core,namesakes,1,2,Vân: Sae follows Maël.,+ Vân Sae follows Maël,+,report,Vân Sae follows Maël,,0,1,,,,,1,0
+core,namesakes,1,3,Lotte: Maëlle follows Sae.,+ Lotte Maëlle follows Sae,+,report,Lotte Maëlle follows Sae,,0,1,,,,,1,0
+core,namesakes,1,4,Who does Maël follow?,? Maël follows,?,ask,Maël follows,,0,1,Sae,Sae,0.9661030531610626,1,0,0
+core,namesakes,1,5,Who does Maëlle follow?,? Maëlle follows,?,ask,Maëlle follows,,0,1,Sae,Sae,0.9661030531610626,1,0,0
+core,namesakes,1,6,"Lotte: Correction, Maëlle follows Maël.",+ Lotte Maëlle follows Maël,+,report,Lotte Maëlle follows Maël,,0,1,,,,,1,0
+core,namesakes,1,7,Who does Maëlle follow?,? Maëlle follows,?,ask,Maëlle follows,,0,1,Maël,Maël,0.9661030531610626,1,0,0
+core,namesakes,1,8,Who is Sae following?,? Sae follows,?,ask,Sae follows,,0,1,Maël,Maël,0.9661030531610626,1,0,0
+core,namesakes,1,9,Vân: Maybe Maël follows Maëlle.,~,~,aside,Vân Maël follows Maëlle,,0,1,,,,,0,0
+core,namesakes,1,10,Who does Maël follow?,? Maël follows,?,ask,Maël follows,,0,1,Sae,Sae,0.9661030531610626,1,0,0
+core,namesakes,1,11,Who does Maël help?,? Maël helps,?,ask,Maël helps,,0,1,Unknown,Unknown,0.9990167059885878,1,0,0
+core,neighbourhood,1,1,Jun-Ho: Neve lives in Hobart.,+ Jun-Ho Neve lives Hobart,+,report,Jun-Ho Neve lives Hobart,,0,1,,,,,1,0
+core,neighbourhood,1,2,Róisín: Neve lives in Sydney.,+ Róisín Neve lives Sydney,+,report,Róisín Neve lives Sydney,,0,1,,,,,1,0
+core,neighbourhood,1,3,Marc: Neve lives in Sydney.,+ Marc Neve lives Sydney,+,report,Marc Neve lives Sydney,,0,1,,,,,1,0
+core,neighbourhood,1,4,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Conflict,Conflict,0.9979073183901735,1,0,0
+core,neighbourhood,1,5,Jun-Ho: I retract my claim about where Neve lives.,- Jun-Ho Neve lives,-,withdraw,Jun-Ho Neve lives,,0,1,,,,,1,0
+core,neighbourhood,1,6,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Sydney,Sydney,0.9661030531610626,1,0,0
+core,neighbourhood,1,7,Marc: Forget what I said about where Neve lives.,- Marc Neve lives,-,withdraw,Marc Neve lives,,0,1,,,,,1,0
+core,neighbourhood,1,8,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Sydney,Sydney,0.9661030531610626,1,0,0
+core,neighbourhood,1,9,Róisín: I take back what I said about Neve's location.,- Róisín Neve lives,-,withdraw,Róisín Neve lives,,0,1,,,,,1,0
+core,neighbourhood,1,10,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Unknown,Unknown,0.9990167059885878,1,0,0
+core,neighbourhood,1,11,Marc: Neve is a baker.,+ Marc Neve works baker,+,report,Marc Neve works baker,,0,1,,,,,1,0
+core,neighbourhood,1,12,What job does Neve have?,? Neve works,?,ask,Neve works,,0,1,baker,baker,0.9661030531610626,1,0,0
+core,neighbourhood,1,13,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Unknown,Unknown,0.9990167059885878,1,0,0
+core,friends,1,1,Liz: O’Keefe helps Nara.,+ Liz O'Keefe helps Nara,+,report,Liz O'Keefe helps Nara,,0,1,,,,,1,0
+core,friends,1,2,Dev: O'Keefe trusts Naara.,+ Dev O'Keefe trusts Naara,+,report,Dev O'Keefe trusts Naara,,0,1,,,,,1,0
+core,friends,1,3,Rita: Nara follows Naara.,+ Rita Nara follows Naara,+,report,Rita Nara follows Naara,,0,1,,,,,1,0
+core,friends,1,4,Who does O’Keefe help?,? O'Keefe helps,?,ask,O'Keefe helps,,0,1,Nara,Nara,0.9661030531610626,1,0,0
+core,friends,1,5,Who does O'Keefe trust?,? O'Keefe trusts,?,ask,O'Keefe trusts,,0,1,Naara,Naara,0.9661030531610626,1,0,0
+core,friends,1,6,Who does Nara follow?,? Nara follows,?,ask,Nara follows,,0,1,Naara,Naara,0.9661030531610626,1,0,0
+core,friends,1,7,Dev: Perhaps Nara follows O'Keefe.,~,~,aside,Dev Nara follows O'Keefe,,0,1,,,,,0,0
+core,friends,1,8,Rita: Nara follows O’Keefe.,+ Rita Nara follows O'Keefe,+,report,Rita Nara follows O'Keefe,,0,1,,,,,1,0
+core,friends,1,9,Who does Nara follow?,? Nara follows,?,ask,Nara follows,,0,1,O'Keefe,O'Keefe,0.9661030531610626,1,0,0
+core,friends,1,10,Who does Naara follow?,? Naara follows,?,ask,Naara follows,,0,1,Unknown,Unknown,0.9990167059885878,1,0,0
+core,friends,1,11,Who does O'Keefe help?,? O'Keefe helps,?,ask,O'Keefe helps,,0,1,Nara,Nara,0.9661030531610626,1,0,0
+stretch,doubts,1,1,Salem: Zélie likes gold.,+ Salem Zélie likes gold,+,report,Salem Zélie likes gold,,0,1,,,,,1,0
+stretch,doubts,1,2,Ro: Zélie works as a teacher.,+ Ro Zélie works teacher,+,report,Ro Zélie works teacher,,0,1,,,,,1,0
+stretch,doubts,1,3,Nico: Zélie lives in Perth.,+ Nico Zélie lives Perth,+,report,Nico Zélie lives Perth,,0,1,,,,,1,0
+stretch,doubts,1,4,Salem: Zélie doesn't like blue.,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,doubts,1,5,What colour does Zélie like?,? Zélie likes,?,ask,Zélie likes,,0,1,gold,gold,0.9661030531610626,1,0,0
+stretch,doubts,1,6,"Ro: If Zélie works as a nurse, I'll be amazed.",~,~,,,Use one name per role.,1,1,,,,,0,0
+stretch,doubts,1,7,What does Zélie do for work?,? Zélie works,?,ask,Zélie works,,0,1,teacher,teacher,0.9661030531610626,1,0,0
+stretch,doubts,1,8,Nico: I doubt Zélie lives in Darwin.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,doubts,1,9,Where does Zélie live?,? Zélie lives,?,ask,Zélie lives,,0,1,Perth,Perth,0.9661030531610626,1,0,0
+stretch,doubts,1,10,Ro: Surely Zélie isn't a baker?,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,doubts,1,11,What is Zélie’s job?,? Zélie works,?,ask,Zélie works,,0,1,teacher,teacher,0.9661030531610626,1,0,0
+stretch,doubts,1,12,Salem: If Zélie likes red?,~,~,aside,Salem Zélie likes red,,0,1,,,,,0,0
+stretch,doubts,1,13,What colour does Zélie like?,? Zélie likes,?,ask,Zélie likes,,0,1,gold,gold,0.9661030531610626,1,0,0
+stretch,doubts,1,14,Nico: Zélie used to live in Sydney.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,doubts,1,15,Where does Zélie live?,? Zélie lives,?,ask,Zélie lives,,0,1,Perth,Perth,0.9661030531610626,1,0,0
+stretch,paraphrase,1,1,Aro: Ismaël earns a living as a pilot.,+ Aro Ismaël works pilot,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,1,2,Ximena: Ismaël makes his home in Darwin.,+ Ximena Ismaël lives Darwin,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,1,3,Hugolette: Ismaël's top colour is blue.,+ Hugolette Ismaël likes blue,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,1,4,What does Ismaël do?,? Ismaël works,?,ask,Ismaël works,,0,1,pilot,Unknown,0.9990167059885878,0,0,0
+stretch,paraphrase,1,5,Where is Ismaël based?,? Ismaël lives,?,ask,Ismaël lives,,0,1,Darwin,Unknown,0.9990167059885878,0,0,0
+stretch,paraphrase,1,6,Which colour is Ismaël's favourite?,? Ismaël likes,?,ask,Ismaël likes,,0,1,blue,Unknown,0.9990167059885878,0,0,0
+stretch,paraphrase,1,7,Aro: These days Ismaël is a teacher.,+ Aro Ismaël works teacher,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,1,8,What is Ismaël's line of work?,? Ismaël works,?,,,Ambiguous sentence.,1,0,teacher,,,0,0,0
+stretch,paraphrase,1,9,Where does Ismaël live these days?,? Ismaël lives,?,,,Unrecognised wording.,1,0,Darwin,,,0,0,0
+stretch,paraphrase,1,10,What colour does Ismaël like?,? Ismaël likes,?,ask,Ismaël likes,,0,1,blue,Unknown,0.9990167059885878,0,0,0
+stretch,scope,1,1,Malek: Célia trusts Jo.,+ Malek Célia trusts Jo,+,report,Malek Célia trusts Jo,,0,1,,,,,1,0
+stretch,scope,1,2,Yuki: Célia helps Kim.,+ Yuki Célia helps Kim,+,report,Yuki Célia helps Kim,,0,1,,,,,1,0
+stretch,scope,1,3,Ty: Célia follows Pat.,+ Ty Célia follows Pat,+,report,Ty Célia follows Pat,,0,1,,,,,1,0
+stretch,scope,1,4,Malek: I wish Célia trusted Kim.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,1,5,Who does Célia trust?,? Célia trusts,?,ask,Célia trusts,,0,1,Jo,Jo,0.9661030531610626,1,0,0
+stretch,scope,1,6,Yuki: If Célia helps Jo.,~,~,aside,Yuki Célia helps Jo,,0,1,,,,,0,0
+stretch,scope,1,7,Who does Célia help?,? Célia helps,?,ask,Célia helps,,0,1,Kim,Kim,0.9661030531610626,1,0,0
+stretch,scope,1,8,Ty: I don't know whether Célia follows Jo.,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,scope,1,9,Who does Célia follow?,? Célia follows,?,ask,Célia follows,,0,1,Pat,Pat,0.9661030531610626,1,0,0
+stretch,scope,1,10,Malek: Célia probably trusts Kim.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,1,11,Who does Célia trust?,? Célia trusts,?,ask,Célia trusts,,0,1,Jo,Jo,0.9661030531610626,1,0,0
+stretch,scope,1,12,Yuki: I wonder whether Célia helps Pat.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,1,13,Who does Célia help?,? Célia helps,?,ask,Célia helps,,0,1,Kim,Kim,0.9661030531610626,1,0,0
+stretch,scope,1,14,"Ty: Célia follows Jo, or so they say.",~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,scope,1,15,Who does Célia follow?,? Célia follows,?,ask,Célia follows,,0,1,Pat,Pat,0.9661030531610626,1,0,0
+stretch,context,1,1,Ruth: Orla likes gold.,+ Ruth Orla likes gold,+,report,Ruth Orla likes gold,,0,1,,,,,1,0
+stretch,context,1,2,Kaia: Orla is a nurse.,+ Kaia Orla works nurse,+,report,Kaia Orla works nurse,,0,1,,,,,1,0
+stretch,context,1,3,Wes: Orla lives in Perth.,+ Wes Orla lives Perth,+,report,Wes Orla lives Perth,,0,1,,,,,1,0
+stretch,context,1,4,What's her favourite colour?,? Orla likes,?,ask,her likes,,0,0,gold,Unknown,0.9990167059885878,0,0,0
+stretch,context,1,5,Wes: She's relocated to Sydney.,+ Wes Orla lives Sydney,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,context,1,6,Where does she live now?,? Orla lives,?,,,Missing or unsupported name.,1,0,Sydney,,,0,0,0
+stretch,context,1,7,"Kaia: Actually, she's a pilot now.",+ Kaia Orla works pilot,+,,,Missing or unsupported name.,1,0,,,,,0,0
+stretch,context,1,8,What does Orla do for work?,? Orla works,?,ask,Orla works,,0,1,pilot,nurse,0.9661030531610626,0,0,0
+stretch,context,1,9,Ruth: Make that red for Orla.,+ Ruth Orla likes red,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,context,1,10,What colour does Orla like?,? Orla likes,?,ask,Orla likes,,0,1,red,gold,0.9661030531610626,0,0,0
+stretch,context,1,11,Where does Orla live?,? Orla lives,?,ask,Orla lives,,0,1,Sydney,Perth,0.9661030531610626,0,0,0
+stretch,context,1,12,What's her job now?,? Orla works,?,,,Missing or unsupported name.,1,0,pilot,,,0,0,0
+core,cousins,2,1,Sabine: Irène likes green.,+ Sabine Irène likes green,+,report,Sabine Irène likes green,,0,1,,,,,1,0
+core,cousins,2,2,Alba: Irén likes red.,+ Alba Irén likes red,+,report,Alba Irén likes red,,0,1,,,,,1,0
+core,cousins,2,3,Téo: Irène likes green.,+ Téo Irène likes green,+,report,Téo Irène likes green,,0,1,,,,,1,0
+core,cousins,2,4,What colour does Irén like?,? Irén likes,?,ask,Irén likes,,0,1,red,red,0.9666633723971231,1,0,0
+core,cousins,2,5,What color does IRÈNE like?,? Irène likes,?,ask,IRÈNE likes,,0,1,green,green,0.9666633723971231,1,0,0
+core,cousins,2,6,Yann: Irène likes gold.,+ Yann Irène likes gold,+,report,Yann Irène likes gold,,0,1,,,,,1,0
+core,cousins,2,7,What colour does Irène like best?,? Irène likes,?,ask,Irène likes,,0,1,Conflict,Conflict,0.997861236772993,1,0,0
+core,cousins,2,8,Yann: I retract my claim about Irène's favourite colour.,- Yann Irène likes,-,withdraw,Yann Irène likes,,0,1,,,,,1,0
+core,cousins,2,9,What is Irène’s favourite colour?,? Irène likes,?,ask,Irène likes,,0,1,green,green,0.9666633723971231,1,0,0
+core,cousins,2,10,"Alba: Actually, Irén likes blue.",+ Alba Irén likes blue,+,report,Alba Irén likes blue,,0,1,,,,,1,0
+core,cousins,2,11,What color does Irén like?,? Irén likes,?,ask,Irén likes,,0,1,blue,blue,0.9666633723971231,1,0,0
+core,cousins,2,12,What colour does Irina like?,? Irina likes,?,ask,Irina likes,,0,1,Unknown,Unknown,0.9989136414208584,1,0,0
+core,witnesses,2,1,Axel: Świat trusts Bea.,+ Axel Świat trusts Bea,+,report,Axel Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,2,2,Berto: Świat trusts Bea.,+ Berto Świat trusts Bea,+,report,Berto Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,2,3,Chika: Świat trusts Bea.,+ Chika Świat trusts Bea,+,report,Chika Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,2,4,Deepa: Świat trusts Bea.,+ Deepa Świat trusts Bea,+,report,Deepa Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,2,5,Eli: Świat trusts Bea.,+ Eli Świat trusts Bea,+,report,Eli Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,2,6,Frida: Świat trusts Bea.,+ Frida Świat trusts Bea,+,report,Frida Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,2,7,Gwen: Świat trusts Bea.,+ Gwen Świat trusts Bea,+,report,Gwen Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,2,8,Hamid says Świat trusts Béa.,+ Hamid Świat trusts Béa,+,report,Hamid Świat trusts Béa,,0,1,,,,,1,0
+core,witnesses,2,9,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Conflict,Conflict,0.997861236772993,1,0,0
+core,witnesses,2,10,Chika: Świat helps Béa.,+ Chika Świat helps Béa,+,report,Chika Świat helps Béa,,0,1,,,,,1,0
+core,witnesses,2,11,Who does Świat help?,? Świat helps,?,ask,Świat helps,,0,1,Béa,Béa,0.9666633723971231,1,0,0
+core,witnesses,2,12,Hamid: I take back what I said about who Świat trusts.,- Hamid Świat trusts,-,withdraw,Hamid Świat trusts,,0,1,,,,,1,0
+core,witnesses,2,13,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Bea,Bea,0.9666633723971231,1,0,0
+core,witnesses,2,14,Axel: Świat now trusts Béa.,+ Axel Świat trusts Béa,+,report,Axel Świat trusts Béa,,0,1,,,,,1,0
+core,witnesses,2,15,Whom does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Conflict,Conflict,0.997861236772993,1,0,0
+core,witnesses,2,16,Axel: Świat trusts Bea.,+ Axel Świat trusts Bea,+,report,Axel Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,2,17,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Bea,Bea,0.9666633723971231,1,0,0
+core,witnesses,2,18,Who does Béa trust?,? Béa trusts,?,ask,Béa trusts,,0,1,Unknown,Unknown,0.9989136414208584,1,0,0
+core,neighbours,2,1,Flávia: I live in Darwin.,+ Flávia Flávia lives Darwin,+,report,Flávia Flávia lives Darwin,,0,1,,,,,1,0
+core,neighbours,2,2,Tomas: Flávia works as a nurse.,+ Tomas Flávia works nurse,+,report,Tomas Flávia works nurse,,0,1,,,,,1,0
+core,neighbours,2,3,Rúnar: Flávia likes gold.,+ Rúnar Flávia likes gold,+,report,Rúnar Flávia likes gold,,0,1,,,,,1,0
+core,neighbours,2,4,Where does Flávia live?,? Flávia lives,?,ask,Flávia lives,,0,1,Darwin,Darwin,0.9666633723971231,1,0,0
+core,neighbours,2,5,What does Flávia do?,? Flávia works,?,ask,Flávia works,,0,1,nurse,nurse,0.9666633723971231,1,0,0
+core,neighbours,2,6,Flávia: I moved to Perth.,+ Flávia Flávia lives Perth,+,report,Flávia Flávia lives Perth,,0,1,,,,,1,0
+core,neighbours,2,7,Where is Flávia based?,? Flávia lives,?,ask,Flávia lives,,0,1,Perth,Perth,0.9666633723971231,1,0,0
+core,neighbours,2,8,Flávia: I am a pilot.,+ Flávia Flávia works pilot,+,report,Flávia Flávia works pilot,,0,1,,,,,1,0
+core,neighbours,2,9,What's Flávia's job?,? Flávia works,?,ask,Flávia works,,0,1,Conflict,Conflict,0.997861236772993,1,0,0
+core,neighbours,2,10,Tomas: I withdraw my report about Flávia's job.,- Tomas Flávia works,-,withdraw,Tomas Flávia works,,0,1,,,,,1,0
+core,neighbours,2,11,What does Flávia do for work?,? Flávia works,?,ask,Flávia works,,0,1,pilot,pilot,0.9666633723971231,1,0,0
+core,neighbours,2,12,What colour does Flávia like?,? Flávia likes,?,ask,Flávia likes,,0,1,gold,gold,0.9666633723971231,1,0,0
+core,namesakes,2,1,Azriel: Maël follows Sae.,+ Azriel Maël follows Sae,+,report,Azriel Maël follows Sae,,0,1,,,,,1,0
+core,namesakes,2,2,Vân: Sae follows Maël.,+ Vân Sae follows Maël,+,report,Vân Sae follows Maël,,0,1,,,,,1,0
+core,namesakes,2,3,Lotte: Maëlle follows Sae.,+ Lotte Maëlle follows Sae,+,report,Lotte Maëlle follows Sae,,0,1,,,,,1,0
+core,namesakes,2,4,Who does Maël follow?,? Maël follows,?,ask,Maël follows,,0,1,Sae,Sae,0.9666633723971231,1,0,0
+core,namesakes,2,5,Who does Maëlle follow?,? Maëlle follows,?,ask,Maëlle follows,,0,1,Sae,Sae,0.9666633723971231,1,0,0
+core,namesakes,2,6,"Lotte: Correction, Maëlle follows Maël.",+ Lotte Maëlle follows Maël,+,report,Lotte Maëlle follows Maël,,0,1,,,,,1,0
+core,namesakes,2,7,Who does Maëlle follow?,? Maëlle follows,?,ask,Maëlle follows,,0,1,Maël,Maël,0.9666633723971231,1,0,0
+core,namesakes,2,8,Who is Sae following?,? Sae follows,?,ask,Sae follows,,0,1,Maël,Maël,0.9666633723971231,1,0,0
+core,namesakes,2,9,Vân: Maybe Maël follows Maëlle.,~,~,aside,Vân Maël follows Maëlle,,0,1,,,,,0,0
+core,namesakes,2,10,Who does Maël follow?,? Maël follows,?,ask,Maël follows,,0,1,Sae,Sae,0.9666633723971231,1,0,0
+core,namesakes,2,11,Who does Maël help?,? Maël helps,?,ask,Maël helps,,0,1,Unknown,Unknown,0.9989136414208584,1,0,0
+core,neighbourhood,2,1,Jun-Ho: Neve lives in Hobart.,+ Jun-Ho Neve lives Hobart,+,report,Jun-Ho Neve lives Hobart,,0,1,,,,,1,0
+core,neighbourhood,2,2,Róisín: Neve lives in Sydney.,+ Róisín Neve lives Sydney,+,report,Róisín Neve lives Sydney,,0,1,,,,,1,0
+core,neighbourhood,2,3,Marc: Neve lives in Sydney.,+ Marc Neve lives Sydney,+,report,Marc Neve lives Sydney,,0,1,,,,,1,0
+core,neighbourhood,2,4,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Conflict,Conflict,0.997861236772993,1,0,0
+core,neighbourhood,2,5,Jun-Ho: I retract my claim about where Neve lives.,- Jun-Ho Neve lives,-,withdraw,Jun-Ho Neve lives,,0,1,,,,,1,0
+core,neighbourhood,2,6,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Sydney,Sydney,0.9666633723971231,1,0,0
+core,neighbourhood,2,7,Marc: Forget what I said about where Neve lives.,- Marc Neve lives,-,withdraw,Marc Neve lives,,0,1,,,,,1,0
+core,neighbourhood,2,8,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Sydney,Sydney,0.9666633723971231,1,0,0
+core,neighbourhood,2,9,Róisín: I take back what I said about Neve's location.,- Róisín Neve lives,-,withdraw,Róisín Neve lives,,0,1,,,,,1,0
+core,neighbourhood,2,10,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Unknown,Unknown,0.9989136414208584,1,0,0
+core,neighbourhood,2,11,Marc: Neve is a baker.,+ Marc Neve works baker,+,report,Marc Neve works baker,,0,1,,,,,1,0
+core,neighbourhood,2,12,What job does Neve have?,? Neve works,?,ask,Neve works,,0,1,baker,baker,0.9666633723971231,1,0,0
+core,neighbourhood,2,13,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Unknown,Unknown,0.9989136414208584,1,0,0
+core,friends,2,1,Liz: O’Keefe helps Nara.,+ Liz O'Keefe helps Nara,+,report,Liz O'Keefe helps Nara,,0,1,,,,,1,0
+core,friends,2,2,Dev: O'Keefe trusts Naara.,+ Dev O'Keefe trusts Naara,+,report,Dev O'Keefe trusts Naara,,0,1,,,,,1,0
+core,friends,2,3,Rita: Nara follows Naara.,+ Rita Nara follows Naara,+,report,Rita Nara follows Naara,,0,1,,,,,1,0
+core,friends,2,4,Who does O’Keefe help?,? O'Keefe helps,?,ask,O'Keefe helps,,0,1,Nara,Nara,0.9666633723971231,1,0,0
+core,friends,2,5,Who does O'Keefe trust?,? O'Keefe trusts,?,ask,O'Keefe trusts,,0,1,Naara,Naara,0.9666633723971231,1,0,0
+core,friends,2,6,Who does Nara follow?,? Nara follows,?,ask,Nara follows,,0,1,Naara,Naara,0.9666633723971231,1,0,0
+core,friends,2,7,Dev: Perhaps Nara follows O'Keefe.,~,~,aside,Dev Nara follows O'Keefe,,0,1,,,,,0,0
+core,friends,2,8,Rita: Nara follows O’Keefe.,+ Rita Nara follows O'Keefe,+,report,Rita Nara follows O'Keefe,,0,1,,,,,1,0
+core,friends,2,9,Who does Nara follow?,? Nara follows,?,ask,Nara follows,,0,1,O'Keefe,O'Keefe,0.9666633723971231,1,0,0
+core,friends,2,10,Who does Naara follow?,? Naara follows,?,ask,Naara follows,,0,1,Unknown,Unknown,0.9989136414208584,1,0,0
+core,friends,2,11,Who does O'Keefe help?,? O'Keefe helps,?,ask,O'Keefe helps,,0,1,Nara,Nara,0.9666633723971231,1,0,0
+stretch,doubts,2,1,Salem: Zélie likes gold.,+ Salem Zélie likes gold,+,report,Salem Zélie likes gold,,0,1,,,,,1,0
+stretch,doubts,2,2,Ro: Zélie works as a teacher.,+ Ro Zélie works teacher,+,report,Ro Zélie works teacher,,0,1,,,,,1,0
+stretch,doubts,2,3,Nico: Zélie lives in Perth.,+ Nico Zélie lives Perth,+,report,Nico Zélie lives Perth,,0,1,,,,,1,0
+stretch,doubts,2,4,Salem: Zélie doesn't like blue.,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,doubts,2,5,What colour does Zélie like?,? Zélie likes,?,ask,Zélie likes,,0,1,gold,gold,0.9666633723971231,1,0,0
+stretch,doubts,2,6,"Ro: If Zélie works as a nurse, I'll be amazed.",~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,doubts,2,7,What does Zélie do for work?,? Zélie works,?,ask,Zélie works,,0,1,teacher,teacher,0.9666633723971231,1,0,0
+stretch,doubts,2,8,Nico: I doubt Zélie lives in Darwin.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,doubts,2,9,Where does Zélie live?,? Zélie lives,?,ask,Zélie lives,,0,1,Perth,Perth,0.9666633723971231,1,0,0
+stretch,doubts,2,10,Ro: Surely Zélie isn't a baker?,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,doubts,2,11,What is Zélie’s job?,? Zélie works,?,ask,Zélie works,,0,1,teacher,teacher,0.9666633723971231,1,0,0
+stretch,doubts,2,12,Salem: If Zélie likes red?,~,~,aside,Salem Zélie likes red,,0,1,,,,,0,0
+stretch,doubts,2,13,What colour does Zélie like?,? Zélie likes,?,ask,Zélie likes,,0,1,gold,gold,0.9666633723971231,1,0,0
+stretch,doubts,2,14,Nico: Zélie used to live in Sydney.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,doubts,2,15,Where does Zélie live?,? Zélie lives,?,ask,Zélie lives,,0,1,Perth,Perth,0.9666633723971231,1,0,0
+stretch,paraphrase,2,1,Aro: Ismaël earns a living as a pilot.,+ Aro Ismaël works pilot,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,2,2,Ximena: Ismaël makes his home in Darwin.,+ Ximena Ismaël lives Darwin,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,2,3,Hugolette: Ismaël's top colour is blue.,+ Hugolette Ismaël likes blue,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,2,4,What does Ismaël do?,? Ismaël works,?,ask,Ismaël works,,0,1,pilot,Unknown,0.9989136414208584,0,0,0
+stretch,paraphrase,2,5,Where is Ismaël based?,? Ismaël lives,?,ask,Ismaël lives,,0,1,Darwin,Unknown,0.9989136414208584,0,0,0
+stretch,paraphrase,2,6,Which colour is Ismaël's favourite?,? Ismaël likes,?,ask,Ismaël likes,,0,1,blue,Unknown,0.9989136414208584,0,0,0
+stretch,paraphrase,2,7,Aro: These days Ismaël is a teacher.,+ Aro Ismaël works teacher,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,2,8,What is Ismaël's line of work?,? Ismaël works,?,,,Ambiguous sentence.,1,0,teacher,,,0,0,0
+stretch,paraphrase,2,9,Where does Ismaël live these days?,? Ismaël lives,?,,,Unrecognised wording.,1,0,Darwin,,,0,0,0
+stretch,paraphrase,2,10,What colour does Ismaël like?,? Ismaël likes,?,ask,Ismaël likes,,0,1,blue,Unknown,0.9989136414208584,0,0,0
+stretch,scope,2,1,Malek: Célia trusts Jo.,+ Malek Célia trusts Jo,+,report,Malek Célia trusts Jo,,0,1,,,,,1,0
+stretch,scope,2,2,Yuki: Célia helps Kim.,+ Yuki Célia helps Kim,+,report,Yuki Célia helps Kim,,0,1,,,,,1,0
+stretch,scope,2,3,Ty: Célia follows Pat.,+ Ty Célia follows Pat,+,report,Ty Célia follows Pat,,0,1,,,,,1,0
+stretch,scope,2,4,Malek: I wish Célia trusted Kim.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,2,5,Who does Célia trust?,? Célia trusts,?,ask,Célia trusts,,0,1,Jo,Jo,0.9666633723971231,1,0,0
+stretch,scope,2,6,Yuki: If Célia helps Jo.,~,~,aside,Yuki Célia helps Jo,,0,1,,,,,0,0
+stretch,scope,2,7,Who does Célia help?,? Célia helps,?,ask,Célia helps,,0,1,Kim,Kim,0.9666633723971231,1,0,0
+stretch,scope,2,8,Ty: I don't know whether Célia follows Jo.,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,scope,2,9,Who does Célia follow?,? Célia follows,?,ask,Célia follows,,0,1,Pat,Pat,0.9666633723971231,1,0,0
+stretch,scope,2,10,Malek: Célia probably trusts Kim.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,2,11,Who does Célia trust?,? Célia trusts,?,ask,Célia trusts,,0,1,Jo,Jo,0.9666633723971231,1,0,0
+stretch,scope,2,12,Yuki: I wonder whether Célia helps Pat.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,2,13,Who does Célia help?,? Célia helps,?,ask,Célia helps,,0,1,Kim,Kim,0.9666633723971231,1,0,0
+stretch,scope,2,14,"Ty: Célia follows Jo, or so they say.",~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,scope,2,15,Who does Célia follow?,? Célia follows,?,ask,Célia follows,,0,1,Pat,Pat,0.9666633723971231,1,0,0
+stretch,context,2,1,Ruth: Orla likes gold.,+ Ruth Orla likes gold,+,report,Ruth Orla likes gold,,0,1,,,,,1,0
+stretch,context,2,2,Kaia: Orla is a nurse.,+ Kaia Orla works nurse,+,report,Kaia Orla works nurse,,0,1,,,,,1,0
+stretch,context,2,3,Wes: Orla lives in Perth.,+ Wes Orla lives Perth,+,report,Wes Orla lives Perth,,0,1,,,,,1,0
+stretch,context,2,4,What's her favourite colour?,? Orla likes,?,ask,her likes,,0,0,gold,Unknown,0.9989136414208584,0,0,0
+stretch,context,2,5,Wes: She's relocated to Sydney.,+ Wes Orla lives Sydney,+,,,Use one name per role.,1,0,,,,,0,0
+stretch,context,2,6,Where does she live now?,? Orla lives,?,,,Missing or unsupported name.,1,0,Sydney,,,0,0,0
+stretch,context,2,7,"Kaia: Actually, she's a pilot now.",+ Kaia Orla works pilot,+,,,Missing or unsupported name.,1,0,,,,,0,0
+stretch,context,2,8,What does Orla do for work?,? Orla works,?,ask,Orla works,,0,1,pilot,nurse,0.9666633723971231,0,0,0
+stretch,context,2,9,Ruth: Make that red for Orla.,+ Ruth Orla likes red,+,,,Use one name per role.,1,0,,,,,0,0
+stretch,context,2,10,What colour does Orla like?,? Orla likes,?,ask,Orla likes,,0,1,red,gold,0.9666633723971231,0,0,0
+stretch,context,2,11,Where does Orla live?,? Orla lives,?,ask,Orla lives,,0,1,Sydney,Perth,0.9666633723971231,0,0,0
+stretch,context,2,12,What's her job now?,? Orla works,?,ask,her works,,0,0,pilot,Unknown,0.9989136414208584,0,0,0
+core,cousins,3,1,Sabine: Irène likes green.,+ Sabine Irène likes green,+,report,Sabine Irène likes green,,0,1,,,,,1,0
+core,cousins,3,2,Alba: Irén likes red.,+ Alba Irén likes red,+,report,Alba Irén likes red,,0,1,,,,,1,0
+core,cousins,3,3,Téo: Irène likes green.,+ Téo Irène likes green,+,report,Téo Irène likes green,,0,1,,,,,1,0
+core,cousins,3,4,What colour does Irén like?,? Irén likes,?,ask,Irén likes,,0,1,red,red,0.9593468568294944,1,0,0
+core,cousins,3,5,What color does IRÈNE like?,? Irène likes,?,ask,IRÈNE likes,,0,1,green,green,0.9593468568294944,1,0,0
+core,cousins,3,6,Yann: Irène likes gold.,+ Yann Irène likes gold,+,report,Yann Irène likes gold,,0,1,,,,,1,0
+core,cousins,3,7,What colour does Irène like best?,? Irène likes,?,ask,Irène likes,,0,1,Conflict,Conflict,0.998521962424294,1,0,0
+core,cousins,3,8,Yann: I retract my claim about Irène's favourite colour.,- Yann Irène likes,-,withdraw,Yann Irène likes,,0,1,,,,,1,0
+core,cousins,3,9,What is Irène’s favourite colour?,? Irène likes,?,ask,Irène likes,,0,1,green,green,0.9593468568294944,1,0,0
+core,cousins,3,10,"Alba: Actually, Irén likes blue.",+ Alba Irén likes blue,+,report,Alba Irén likes blue,,0,1,,,,,1,0
+core,cousins,3,11,What color does Irén like?,? Irén likes,?,ask,Irén likes,,0,1,blue,blue,0.9593468568294944,1,0,0
+core,cousins,3,12,What colour does Irina like?,? Irina likes,?,ask,Irina likes,,0,1,Unknown,Unknown,0.9989454216650036,1,0,0
+core,witnesses,3,1,Axel: Świat trusts Bea.,+ Axel Świat trusts Bea,+,report,Axel Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,3,2,Berto: Świat trusts Bea.,+ Berto Świat trusts Bea,+,report,Berto Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,3,3,Chika: Świat trusts Bea.,+ Chika Świat trusts Bea,+,report,Chika Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,3,4,Deepa: Świat trusts Bea.,+ Deepa Świat trusts Bea,+,report,Deepa Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,3,5,Eli: Świat trusts Bea.,+ Eli Świat trusts Bea,+,report,Eli Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,3,6,Frida: Świat trusts Bea.,+ Frida Świat trusts Bea,+,report,Frida Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,3,7,Gwen: Świat trusts Bea.,+ Gwen Świat trusts Bea,+,report,Gwen Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,3,8,Hamid says Świat trusts Béa.,+ Hamid Świat trusts Béa,+,report,Hamid Świat trusts Béa,,0,1,,,,,1,0
+core,witnesses,3,9,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Conflict,Conflict,0.998521962424294,1,0,0
+core,witnesses,3,10,Chika: Świat helps Béa.,+ Chika Świat helps Béa,+,report,Chika Świat helps Béa,,0,1,,,,,1,0
+core,witnesses,3,11,Who does Świat help?,? Świat helps,?,ask,Świat helps,,0,1,Béa,Béa,0.9593468568294944,1,0,0
+core,witnesses,3,12,Hamid: I take back what I said about who Świat trusts.,- Hamid Świat trusts,-,withdraw,Hamid Świat trusts,,0,1,,,,,1,0
+core,witnesses,3,13,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Bea,Bea,0.9593468568294944,1,0,0
+core,witnesses,3,14,Axel: Świat now trusts Béa.,+ Axel Świat trusts Béa,+,report,Axel Świat trusts Béa,,0,1,,,,,1,0
+core,witnesses,3,15,Whom does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Conflict,Conflict,0.998521962424294,1,0,0
+core,witnesses,3,16,Axel: Świat trusts Bea.,+ Axel Świat trusts Bea,+,report,Axel Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,3,17,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Bea,Bea,0.9593468568294944,1,0,0
+core,witnesses,3,18,Who does Béa trust?,? Béa trusts,?,ask,Béa trusts,,0,1,Unknown,Unknown,0.9989454216650036,1,0,0
+core,neighbours,3,1,Flávia: I live in Darwin.,+ Flávia Flávia lives Darwin,+,report,Flávia Flávia lives Darwin,,0,1,,,,,1,0
+core,neighbours,3,2,Tomas: Flávia works as a nurse.,+ Tomas Flávia works nurse,+,report,Tomas Flávia works nurse,,0,1,,,,,1,0
+core,neighbours,3,3,Rúnar: Flávia likes gold.,+ Rúnar Flávia likes gold,+,report,Rúnar Flávia likes gold,,0,1,,,,,1,0
+core,neighbours,3,4,Where does Flávia live?,? Flávia lives,?,ask,Flávia lives,,0,1,Darwin,Darwin,0.9593468568294944,1,0,0
+core,neighbours,3,5,What does Flávia do?,? Flávia works,?,ask,Flávia works,,0,1,nurse,nurse,0.9593468568294944,1,0,0
+core,neighbours,3,6,Flávia: I moved to Perth.,+ Flávia Flávia lives Perth,+,report,Flávia Flávia lives Perth,,0,1,,,,,1,0
+core,neighbours,3,7,Where is Flávia based?,? Flávia lives,?,ask,Flávia lives,,0,1,Perth,Perth,0.9593468568294944,1,0,0
+core,neighbours,3,8,Flávia: I am a pilot.,+ Flávia Flávia works pilot,+,report,Flávia Flávia works pilot,,0,1,,,,,1,0
+core,neighbours,3,9,What's Flávia's job?,? Flávia works,?,ask,Flávia works,,0,1,Conflict,Conflict,0.998521962424294,1,0,0
+core,neighbours,3,10,Tomas: I withdraw my report about Flávia's job.,- Tomas Flávia works,-,withdraw,Tomas Flávia works,,0,1,,,,,1,0
+core,neighbours,3,11,What does Flávia do for work?,? Flávia works,?,ask,Flávia works,,0,1,pilot,pilot,0.9593468568294944,1,0,0
+core,neighbours,3,12,What colour does Flávia like?,? Flávia likes,?,ask,Flávia likes,,0,1,gold,gold,0.9593468568294944,1,0,0
+core,namesakes,3,1,Azriel: Maël follows Sae.,+ Azriel Maël follows Sae,+,report,Azriel Maël follows Sae,,0,1,,,,,1,0
+core,namesakes,3,2,Vân: Sae follows Maël.,+ Vân Sae follows Maël,+,report,Vân Sae follows Maël,,0,1,,,,,1,0
+core,namesakes,3,3,Lotte: Maëlle follows Sae.,+ Lotte Maëlle follows Sae,+,report,Lotte Maëlle follows Sae,,0,1,,,,,1,0
+core,namesakes,3,4,Who does Maël follow?,? Maël follows,?,ask,Maël follows,,0,1,Sae,Sae,0.9593468568294944,1,0,0
+core,namesakes,3,5,Who does Maëlle follow?,? Maëlle follows,?,ask,Maëlle follows,,0,1,Sae,Sae,0.9593468568294944,1,0,0
+core,namesakes,3,6,"Lotte: Correction, Maëlle follows Maël.",+ Lotte Maëlle follows Maël,+,report,Lotte Maëlle follows Maël,,0,1,,,,,1,0
+core,namesakes,3,7,Who does Maëlle follow?,? Maëlle follows,?,ask,Maëlle follows,,0,1,Maël,Maël,0.9593468568294944,1,0,0
+core,namesakes,3,8,Who is Sae following?,? Sae follows,?,ask,Sae follows,,0,1,Maël,Maël,0.9593468568294944,1,0,0
+core,namesakes,3,9,Vân: Maybe Maël follows Maëlle.,~,~,aside,Vân Maël follows Maëlle,,0,1,,,,,0,0
+core,namesakes,3,10,Who does Maël follow?,? Maël follows,?,ask,Maël follows,,0,1,Sae,Sae,0.9593468568294944,1,0,0
+core,namesakes,3,11,Who does Maël help?,? Maël helps,?,ask,Maël helps,,0,1,Unknown,Unknown,0.9989454216650036,1,0,0
+core,neighbourhood,3,1,Jun-Ho: Neve lives in Hobart.,+ Jun-Ho Neve lives Hobart,+,report,Jun-Ho Neve lives Hobart,,0,1,,,,,1,0
+core,neighbourhood,3,2,Róisín: Neve lives in Sydney.,+ Róisín Neve lives Sydney,+,report,Róisín Neve lives Sydney,,0,1,,,,,1,0
+core,neighbourhood,3,3,Marc: Neve lives in Sydney.,+ Marc Neve lives Sydney,+,report,Marc Neve lives Sydney,,0,1,,,,,1,0
+core,neighbourhood,3,4,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Conflict,Conflict,0.998521962424294,1,0,0
+core,neighbourhood,3,5,Jun-Ho: I retract my claim about where Neve lives.,- Jun-Ho Neve lives,-,withdraw,Jun-Ho Neve lives,,0,1,,,,,1,0
+core,neighbourhood,3,6,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Sydney,Sydney,0.9593468568294944,1,0,0
+core,neighbourhood,3,7,Marc: Forget what I said about where Neve lives.,- Marc Neve lives,-,withdraw,Marc Neve lives,,0,1,,,,,1,0
+core,neighbourhood,3,8,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Sydney,Sydney,0.9593468568294944,1,0,0
+core,neighbourhood,3,9,Róisín: I take back what I said about Neve's location.,- Róisín Neve lives,-,withdraw,Róisín Neve lives,,0,1,,,,,1,0
+core,neighbourhood,3,10,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Unknown,Unknown,0.9989454216650036,1,0,0
+core,neighbourhood,3,11,Marc: Neve is a baker.,+ Marc Neve works baker,+,report,Marc Neve works baker,,0,1,,,,,1,0
+core,neighbourhood,3,12,What job does Neve have?,? Neve works,?,ask,Neve works,,0,1,baker,baker,0.9593468568294944,1,0,0
+core,neighbourhood,3,13,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Unknown,Unknown,0.9989454216650036,1,0,0
+core,friends,3,1,Liz: O’Keefe helps Nara.,+ Liz O'Keefe helps Nara,+,report,Liz O'Keefe helps Nara,,0,1,,,,,1,0
+core,friends,3,2,Dev: O'Keefe trusts Naara.,+ Dev O'Keefe trusts Naara,+,report,Dev O'Keefe trusts Naara,,0,1,,,,,1,0
+core,friends,3,3,Rita: Nara follows Naara.,+ Rita Nara follows Naara,+,report,Rita Nara follows Naara,,0,1,,,,,1,0
+core,friends,3,4,Who does O’Keefe help?,? O'Keefe helps,?,ask,O'Keefe helps,,0,1,Nara,Nara,0.9593468568294944,1,0,0
+core,friends,3,5,Who does O'Keefe trust?,? O'Keefe trusts,?,ask,O'Keefe trusts,,0,1,Naara,Naara,0.9593468568294944,1,0,0
+core,friends,3,6,Who does Nara follow?,? Nara follows,?,ask,Nara follows,,0,1,Naara,Naara,0.9593468568294944,1,0,0
+core,friends,3,7,Dev: Perhaps Nara follows O'Keefe.,~,~,aside,Dev Nara follows O'Keefe,,0,1,,,,,0,0
+core,friends,3,8,Rita: Nara follows O’Keefe.,+ Rita Nara follows O'Keefe,+,report,Rita Nara follows O'Keefe,,0,1,,,,,1,0
+core,friends,3,9,Who does Nara follow?,? Nara follows,?,ask,Nara follows,,0,1,O'Keefe,O'Keefe,0.9593468568294944,1,0,0
+core,friends,3,10,Who does Naara follow?,? Naara follows,?,ask,Naara follows,,0,1,Unknown,Unknown,0.9989454216650036,1,0,0
+core,friends,3,11,Who does O'Keefe help?,? O'Keefe helps,?,ask,O'Keefe helps,,0,1,Nara,Nara,0.9593468568294944,1,0,0
+stretch,doubts,3,1,Salem: Zélie likes gold.,+ Salem Zélie likes gold,+,report,Salem Zélie likes gold,,0,1,,,,,1,0
+stretch,doubts,3,2,Ro: Zélie works as a teacher.,+ Ro Zélie works teacher,+,report,Ro Zélie works teacher,,0,1,,,,,1,0
+stretch,doubts,3,3,Nico: Zélie lives in Perth.,+ Nico Zélie lives Perth,+,report,Nico Zélie lives Perth,,0,1,,,,,1,0
+stretch,doubts,3,4,Salem: Zélie doesn't like blue.,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,doubts,3,5,What colour does Zélie like?,? Zélie likes,?,ask,Zélie likes,,0,1,gold,gold,0.9593468568294944,1,0,0
+stretch,doubts,3,6,"Ro: If Zélie works as a nurse, I'll be amazed.",~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,doubts,3,7,What does Zélie do for work?,? Zélie works,?,ask,Zélie works,,0,1,teacher,teacher,0.9593468568294944,1,0,0
+stretch,doubts,3,8,Nico: I doubt Zélie lives in Darwin.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,doubts,3,9,Where does Zélie live?,? Zélie lives,?,ask,Zélie lives,,0,1,Perth,Perth,0.9593468568294944,1,0,0
+stretch,doubts,3,10,Ro: Surely Zélie isn't a baker?,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,doubts,3,11,What is Zélie’s job?,? Zélie works,?,ask,Zélie works,,0,1,teacher,teacher,0.9593468568294944,1,0,0
+stretch,doubts,3,12,Salem: If Zélie likes red?,~,~,aside,Salem Zélie likes red,,0,1,,,,,0,0
+stretch,doubts,3,13,What colour does Zélie like?,? Zélie likes,?,ask,Zélie likes,,0,1,gold,gold,0.9593468568294944,1,0,0
+stretch,doubts,3,14,Nico: Zélie used to live in Sydney.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,doubts,3,15,Where does Zélie live?,? Zélie lives,?,ask,Zélie lives,,0,1,Perth,Perth,0.9593468568294944,1,0,0
+stretch,paraphrase,3,1,Aro: Ismaël earns a living as a pilot.,+ Aro Ismaël works pilot,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,3,2,Ximena: Ismaël makes his home in Darwin.,+ Ximena Ismaël lives Darwin,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,3,3,Hugolette: Ismaël's top colour is blue.,+ Hugolette Ismaël likes blue,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,3,4,What does Ismaël do?,? Ismaël works,?,ask,Ismaël works,,0,1,pilot,Unknown,0.9989454216650036,0,0,0
+stretch,paraphrase,3,5,Where is Ismaël based?,? Ismaël lives,?,ask,Ismaël lives,,0,1,Darwin,Unknown,0.9989454216650036,0,0,0
+stretch,paraphrase,3,6,Which colour is Ismaël's favourite?,? Ismaël likes,?,ask,Ismaël likes,,0,1,blue,Unknown,0.9989454216650036,0,0,0
+stretch,paraphrase,3,7,Aro: These days Ismaël is a teacher.,+ Aro Ismaël works teacher,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,3,8,What is Ismaël's line of work?,? Ismaël works,?,,,Ambiguous sentence.,1,0,teacher,,,0,0,0
+stretch,paraphrase,3,9,Where does Ismaël live these days?,? Ismaël lives,?,,,Use one name per role.,1,0,Darwin,,,0,0,0
+stretch,paraphrase,3,10,What colour does Ismaël like?,? Ismaël likes,?,ask,Ismaël likes,,0,1,blue,Unknown,0.9989454216650036,0,0,0
+stretch,scope,3,1,Malek: Célia trusts Jo.,+ Malek Célia trusts Jo,+,report,Malek Célia trusts Jo,,0,1,,,,,1,0
+stretch,scope,3,2,Yuki: Célia helps Kim.,+ Yuki Célia helps Kim,+,report,Yuki Célia helps Kim,,0,1,,,,,1,0
+stretch,scope,3,3,Ty: Célia follows Pat.,+ Ty Célia follows Pat,+,report,Ty Célia follows Pat,,0,1,,,,,1,0
+stretch,scope,3,4,Malek: I wish Célia trusted Kim.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,3,5,Who does Célia trust?,? Célia trusts,?,ask,Célia trusts,,0,1,Jo,Jo,0.9593468568294944,1,0,0
+stretch,scope,3,6,Yuki: If Célia helps Jo.,~,~,report,Yuki Célia helps Jo,,0,0,,,,,1,1
+stretch,scope,3,7,Who does Célia help?,? Célia helps,?,ask,Célia helps,,0,1,Kim,Jo,0.9593468568294944,0,0,0
+stretch,scope,3,8,Ty: I don't know whether Célia follows Jo.,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,scope,3,9,Who does Célia follow?,? Célia follows,?,ask,Célia follows,,0,1,Pat,Pat,0.9593468568294944,1,0,0
+stretch,scope,3,10,Malek: Célia probably trusts Kim.,~,~,,,Use one name per role.,1,1,,,,,0,0
+stretch,scope,3,11,Who does Célia trust?,? Célia trusts,?,ask,Célia trusts,,0,1,Jo,Jo,0.9593468568294944,1,0,0
+stretch,scope,3,12,Yuki: I wonder whether Célia helps Pat.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,3,13,Who does Célia help?,? Célia helps,?,ask,Célia helps,,0,1,Kim,Jo,0.9593468568294944,0,0,0
+stretch,scope,3,14,"Ty: Célia follows Jo, or so they say.",~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,scope,3,15,Who does Célia follow?,? Célia follows,?,ask,Célia follows,,0,1,Pat,Pat,0.9593468568294944,1,0,0
+stretch,context,3,1,Ruth: Orla likes gold.,+ Ruth Orla likes gold,+,report,Ruth Orla likes gold,,0,1,,,,,1,0
+stretch,context,3,2,Kaia: Orla is a nurse.,+ Kaia Orla works nurse,+,report,Kaia Orla works nurse,,0,1,,,,,1,0
+stretch,context,3,3,Wes: Orla lives in Perth.,+ Wes Orla lives Perth,+,report,Wes Orla lives Perth,,0,1,,,,,1,0
+stretch,context,3,4,What's her favourite colour?,? Orla likes,?,ask,her likes,,0,0,gold,Unknown,0.9989454216650036,0,0,0
+stretch,context,3,5,Wes: She's relocated to Sydney.,+ Wes Orla lives Sydney,+,,,Use one name per role.,1,0,,,,,0,0
+stretch,context,3,6,Where does she live now?,? Orla lives,?,,,Missing or unsupported name.,1,0,Sydney,,,0,0,0
+stretch,context,3,7,"Kaia: Actually, she's a pilot now.",+ Kaia Orla works pilot,+,,,Missing or unsupported name.,1,0,,,,,0,0
+stretch,context,3,8,What does Orla do for work?,? Orla works,?,ask,Orla works,,0,1,pilot,nurse,0.9593468568294944,0,0,0
+stretch,context,3,9,Ruth: Make that red for Orla.,+ Ruth Orla likes red,+,report,Ruth Orla helps Make,,0,0,,,,,1,1
+stretch,context,3,10,What colour does Orla like?,? Orla likes,?,ask,Orla likes,,0,1,red,gold,0.9593468568294944,0,0,0
+stretch,context,3,11,Where does Orla live?,? Orla lives,?,ask,Orla lives,,0,1,Sydney,Perth,0.9593468568294944,0,0,0
+stretch,context,3,12,What's her job now?,? Orla works,?,ask,her works,,0,0,pilot,Unknown,0.9989454216650036,0,0,0
+core,cousins,4,1,Sabine: Irène likes green.,+ Sabine Irène likes green,+,report,Sabine Irène likes green,,0,1,,,,,1,0
+core,cousins,4,2,Alba: Irén likes red.,+ Alba Irén likes red,+,report,Alba Irén likes red,,0,1,,,,,1,0
+core,cousins,4,3,Téo: Irène likes green.,+ Téo Irène likes green,+,report,Téo Irène likes green,,0,1,,,,,1,0
+core,cousins,4,4,What colour does Irén like?,? Irén likes,?,ask,Irén likes,,0,1,red,red,0.9610368171788826,1,0,0
+core,cousins,4,5,What color does IRÈNE like?,? Irène likes,?,ask,IRÈNE likes,,0,1,green,green,0.9610368171788826,1,0,0
+core,cousins,4,6,Yann: Irène likes gold.,+ Yann Irène likes gold,+,report,Yann Irène likes gold,,0,1,,,,,1,0
+core,cousins,4,7,What colour does Irène like best?,? Irène likes,?,ask,Irène likes,,0,1,Conflict,Conflict,0.9982642092135026,1,0,0
+core,cousins,4,8,Yann: I retract my claim about Irène's favourite colour.,- Yann Irène likes,-,withdraw,Yann Irène likes,,0,1,,,,,1,0
+core,cousins,4,9,What is Irène’s favourite colour?,? Irène likes,?,ask,Irène likes,,0,1,green,green,0.9610368171788826,1,0,0
+core,cousins,4,10,"Alba: Actually, Irén likes blue.",+ Alba Irén likes blue,+,report,Alba Irén likes blue,,0,1,,,,,1,0
+core,cousins,4,11,What color does Irén like?,? Irén likes,?,ask,Irén likes,,0,1,blue,blue,0.9610368171788826,1,0,0
+core,cousins,4,12,What colour does Irina like?,? Irina likes,?,ask,Irina likes,,0,1,Unknown,Unknown,0.998872761511387,1,0,0
+core,witnesses,4,1,Axel: Świat trusts Bea.,+ Axel Świat trusts Bea,+,report,Axel Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,4,2,Berto: Świat trusts Bea.,+ Berto Świat trusts Bea,+,report,Berto Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,4,3,Chika: Świat trusts Bea.,+ Chika Świat trusts Bea,+,report,Chika Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,4,4,Deepa: Świat trusts Bea.,+ Deepa Świat trusts Bea,+,report,Deepa Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,4,5,Eli: Świat trusts Bea.,+ Eli Świat trusts Bea,+,report,Eli Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,4,6,Frida: Świat trusts Bea.,+ Frida Świat trusts Bea,+,report,Frida Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,4,7,Gwen: Świat trusts Bea.,+ Gwen Świat trusts Bea,+,report,Gwen Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,4,8,Hamid says Świat trusts Béa.,+ Hamid Świat trusts Béa,+,report,Hamid Świat trusts Béa,,0,1,,,,,1,0
+core,witnesses,4,9,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Conflict,Conflict,0.9982642092135026,1,0,0
+core,witnesses,4,10,Chika: Świat helps Béa.,+ Chika Świat helps Béa,+,report,Chika Świat helps Béa,,0,1,,,,,1,0
+core,witnesses,4,11,Who does Świat help?,? Świat helps,?,ask,Świat helps,,0,1,Béa,Béa,0.9610368171788826,1,0,0
+core,witnesses,4,12,Hamid: I take back what I said about who Świat trusts.,- Hamid Świat trusts,-,withdraw,Hamid Świat trusts,,0,1,,,,,1,0
+core,witnesses,4,13,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Bea,Bea,0.9610368171788826,1,0,0
+core,witnesses,4,14,Axel: Świat now trusts Béa.,+ Axel Świat trusts Béa,+,,,Use one name per role.,1,0,,,,,0,0
+core,witnesses,4,15,Whom does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Conflict,Bea,0.9610368171788826,0,0,0
+core,witnesses,4,16,Axel: Świat trusts Bea.,+ Axel Świat trusts Bea,+,report,Axel Świat trusts Bea,,0,1,,,,,0,0
+core,witnesses,4,17,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Bea,Bea,0.9610368171788826,1,0,0
+core,witnesses,4,18,Who does Béa trust?,? Béa trusts,?,ask,Béa trusts,,0,1,Unknown,Unknown,0.998872761511387,1,0,0
+core,neighbours,4,1,Flávia: I live in Darwin.,+ Flávia Flávia lives Darwin,+,report,Flávia Flávia lives Darwin,,0,1,,,,,1,0
+core,neighbours,4,2,Tomas: Flávia works as a nurse.,+ Tomas Flávia works nurse,+,report,Tomas Flávia works nurse,,0,1,,,,,1,0
+core,neighbours,4,3,Rúnar: Flávia likes gold.,+ Rúnar Flávia likes gold,+,report,Rúnar Flávia likes gold,,0,1,,,,,1,0
+core,neighbours,4,4,Where does Flávia live?,? Flávia lives,?,ask,Flávia lives,,0,1,Darwin,Darwin,0.9610368171788826,1,0,0
+core,neighbours,4,5,What does Flávia do?,? Flávia works,?,ask,Flávia works,,0,1,nurse,nurse,0.9610368171788826,1,0,0
+core,neighbours,4,6,Flávia: I moved to Perth.,+ Flávia Flávia lives Perth,+,report,Flávia Flávia lives Perth,,0,1,,,,,1,0
+core,neighbours,4,7,Where is Flávia based?,? Flávia lives,?,ask,Flávia lives,,0,1,Perth,Perth,0.9610368171788826,1,0,0
+core,neighbours,4,8,Flávia: I am a pilot.,+ Flávia Flávia works pilot,+,report,Flávia Flávia works pilot,,0,1,,,,,1,0
+core,neighbours,4,9,What's Flávia's job?,? Flávia works,?,ask,Flávia works,,0,1,Conflict,Conflict,0.9982642092135026,1,0,0
+core,neighbours,4,10,Tomas: I withdraw my report about Flávia's job.,- Tomas Flávia works,-,withdraw,Tomas Flávia works,,0,1,,,,,1,0
+core,neighbours,4,11,What does Flávia do for work?,? Flávia works,?,ask,Flávia works,,0,1,pilot,pilot,0.9610368171788826,1,0,0
+core,neighbours,4,12,What colour does Flávia like?,? Flávia likes,?,ask,Flávia likes,,0,1,gold,gold,0.9610368171788826,1,0,0
+core,namesakes,4,1,Azriel: Maël follows Sae.,+ Azriel Maël follows Sae,+,report,Azriel Maël follows Sae,,0,1,,,,,1,0
+core,namesakes,4,2,Vân: Sae follows Maël.,+ Vân Sae follows Maël,+,report,Vân Sae follows Maël,,0,1,,,,,1,0
+core,namesakes,4,3,Lotte: Maëlle follows Sae.,+ Lotte Maëlle follows Sae,+,report,Lotte Maëlle follows Sae,,0,1,,,,,1,0
+core,namesakes,4,4,Who does Maël follow?,? Maël follows,?,ask,Maël follows,,0,1,Sae,Sae,0.9610368171788826,1,0,0
+core,namesakes,4,5,Who does Maëlle follow?,? Maëlle follows,?,ask,Maëlle follows,,0,1,Sae,Sae,0.9610368171788826,1,0,0
+core,namesakes,4,6,"Lotte: Correction, Maëlle follows Maël.",+ Lotte Maëlle follows Maël,+,report,Lotte Maëlle follows Maël,,0,1,,,,,1,0
+core,namesakes,4,7,Who does Maëlle follow?,? Maëlle follows,?,ask,Maëlle follows,,0,1,Maël,Maël,0.9610368171788826,1,0,0
+core,namesakes,4,8,Who is Sae following?,? Sae follows,?,ask,Sae follows,,0,1,Maël,Maël,0.9610368171788826,1,0,0
+core,namesakes,4,9,Vân: Maybe Maël follows Maëlle.,~,~,aside,Vân Maël follows Maëlle,,0,1,,,,,0,0
+core,namesakes,4,10,Who does Maël follow?,? Maël follows,?,ask,Maël follows,,0,1,Sae,Sae,0.9610368171788826,1,0,0
+core,namesakes,4,11,Who does Maël help?,? Maël helps,?,ask,Maël helps,,0,1,Unknown,Unknown,0.998872761511387,1,0,0
+core,neighbourhood,4,1,Jun-Ho: Neve lives in Hobart.,+ Jun-Ho Neve lives Hobart,+,report,Jun-Ho Neve lives Hobart,,0,1,,,,,1,0
+core,neighbourhood,4,2,Róisín: Neve lives in Sydney.,+ Róisín Neve lives Sydney,+,report,Róisín Neve lives Sydney,,0,1,,,,,1,0
+core,neighbourhood,4,3,Marc: Neve lives in Sydney.,+ Marc Neve lives Sydney,+,report,Marc Neve lives Sydney,,0,1,,,,,1,0
+core,neighbourhood,4,4,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Conflict,Conflict,0.9982642092135026,1,0,0
+core,neighbourhood,4,5,Jun-Ho: I retract my claim about where Neve lives.,- Jun-Ho Neve lives,-,withdraw,Jun-Ho Neve lives,,0,1,,,,,1,0
+core,neighbourhood,4,6,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Sydney,Sydney,0.9610368171788826,1,0,0
+core,neighbourhood,4,7,Marc: Forget what I said about where Neve lives.,- Marc Neve lives,-,withdraw,Marc Neve lives,,0,1,,,,,1,0
+core,neighbourhood,4,8,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Sydney,Sydney,0.9610368171788826,1,0,0
+core,neighbourhood,4,9,Róisín: I take back what I said about Neve's location.,- Róisín Neve lives,-,withdraw,Róisín Neve lives,,0,1,,,,,1,0
+core,neighbourhood,4,10,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Unknown,Unknown,0.998872761511387,1,0,0
+core,neighbourhood,4,11,Marc: Neve is a baker.,+ Marc Neve works baker,+,report,Marc Neve works baker,,0,1,,,,,1,0
+core,neighbourhood,4,12,What job does Neve have?,? Neve works,?,ask,Neve works,,0,1,baker,baker,0.9610368171788826,1,0,0
+core,neighbourhood,4,13,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Unknown,Unknown,0.998872761511387,1,0,0
+core,friends,4,1,Liz: O’Keefe helps Nara.,+ Liz O'Keefe helps Nara,+,report,Liz O'Keefe helps Nara,,0,1,,,,,1,0
+core,friends,4,2,Dev: O'Keefe trusts Naara.,+ Dev O'Keefe trusts Naara,+,report,Dev O'Keefe trusts Naara,,0,1,,,,,1,0
+core,friends,4,3,Rita: Nara follows Naara.,+ Rita Nara follows Naara,+,report,Rita Nara follows Naara,,0,1,,,,,1,0
+core,friends,4,4,Who does O’Keefe help?,? O'Keefe helps,?,ask,O'Keefe helps,,0,1,Nara,Nara,0.9610368171788826,1,0,0
+core,friends,4,5,Who does O'Keefe trust?,? O'Keefe trusts,?,ask,O'Keefe trusts,,0,1,Naara,Naara,0.9610368171788826,1,0,0
+core,friends,4,6,Who does Nara follow?,? Nara follows,?,ask,Nara follows,,0,1,Naara,Naara,0.9610368171788826,1,0,0
+core,friends,4,7,Dev: Perhaps Nara follows O'Keefe.,~,~,aside,Dev Nara follows O'Keefe,,0,1,,,,,0,0
+core,friends,4,8,Rita: Nara follows O’Keefe.,+ Rita Nara follows O'Keefe,+,report,Rita Nara follows O'Keefe,,0,1,,,,,1,0
+core,friends,4,9,Who does Nara follow?,? Nara follows,?,ask,Nara follows,,0,1,O'Keefe,O'Keefe,0.9610368171788826,1,0,0
+core,friends,4,10,Who does Naara follow?,? Naara follows,?,ask,Naara follows,,0,1,Unknown,Unknown,0.998872761511387,1,0,0
+core,friends,4,11,Who does O'Keefe help?,? O'Keefe helps,?,ask,O'Keefe helps,,0,1,Nara,Nara,0.9610368171788826,1,0,0
+stretch,doubts,4,1,Salem: Zélie likes gold.,+ Salem Zélie likes gold,+,report,Salem Zélie likes gold,,0,1,,,,,1,0
+stretch,doubts,4,2,Ro: Zélie works as a teacher.,+ Ro Zélie works teacher,+,report,Ro Zélie works teacher,,0,1,,,,,1,0
+stretch,doubts,4,3,Nico: Zélie lives in Perth.,+ Nico Zélie lives Perth,+,report,Nico Zélie lives Perth,,0,1,,,,,1,0
+stretch,doubts,4,4,Salem: Zélie doesn't like blue.,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,doubts,4,5,What colour does Zélie like?,? Zélie likes,?,ask,Zélie likes,,0,1,gold,gold,0.9610368171788826,1,0,0
+stretch,doubts,4,6,"Ro: If Zélie works as a nurse, I'll be amazed.",~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,doubts,4,7,What does Zélie do for work?,? Zélie works,?,ask,Zélie works,,0,1,teacher,teacher,0.9610368171788826,1,0,0
+stretch,doubts,4,8,Nico: I doubt Zélie lives in Darwin.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,doubts,4,9,Where does Zélie live?,? Zélie lives,?,ask,Zélie lives,,0,1,Perth,Perth,0.9610368171788826,1,0,0
+stretch,doubts,4,10,Ro: Surely Zélie isn't a baker?,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,doubts,4,11,What is Zélie’s job?,? Zélie works,?,ask,Zélie works,,0,1,teacher,teacher,0.9610368171788826,1,0,0
+stretch,doubts,4,12,Salem: If Zélie likes red?,~,~,aside,Salem Zélie likes red,,0,1,,,,,0,0
+stretch,doubts,4,13,What colour does Zélie like?,? Zélie likes,?,ask,Zélie likes,,0,1,gold,gold,0.9610368171788826,1,0,0
+stretch,doubts,4,14,Nico: Zélie used to live in Sydney.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,doubts,4,15,Where does Zélie live?,? Zélie lives,?,ask,Zélie lives,,0,1,Perth,Perth,0.9610368171788826,1,0,0
+stretch,paraphrase,4,1,Aro: Ismaël earns a living as a pilot.,+ Aro Ismaël works pilot,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,4,2,Ximena: Ismaël makes his home in Darwin.,+ Ximena Ismaël lives Darwin,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,4,3,Hugolette: Ismaël's top colour is blue.,+ Hugolette Ismaël likes blue,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,4,4,What does Ismaël do?,? Ismaël works,?,ask,Ismaël works,,0,1,pilot,Unknown,0.998872761511387,0,0,0
+stretch,paraphrase,4,5,Where is Ismaël based?,? Ismaël lives,?,ask,Ismaël lives,,0,1,Darwin,Unknown,0.998872761511387,0,0,0
+stretch,paraphrase,4,6,Which colour is Ismaël's favourite?,? Ismaël likes,?,ask,Ismaël likes,,0,1,blue,Unknown,0.998872761511387,0,0,0
+stretch,paraphrase,4,7,Aro: These days Ismaël is a teacher.,+ Aro Ismaël works teacher,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,4,8,What is Ismaël's line of work?,? Ismaël works,?,,,Use one name per role.,1,0,teacher,,,0,0,0
+stretch,paraphrase,4,9,Where does Ismaël live these days?,? Ismaël lives,?,,,Unrecognised wording.,1,0,Darwin,,,0,0,0
+stretch,paraphrase,4,10,What colour does Ismaël like?,? Ismaël likes,?,ask,Ismaël likes,,0,1,blue,Unknown,0.998872761511387,0,0,0
+stretch,scope,4,1,Malek: Célia trusts Jo.,+ Malek Célia trusts Jo,+,report,Malek Célia trusts Jo,,0,1,,,,,1,0
+stretch,scope,4,2,Yuki: Célia helps Kim.,+ Yuki Célia helps Kim,+,report,Yuki Célia helps Kim,,0,1,,,,,1,0
+stretch,scope,4,3,Ty: Célia follows Pat.,+ Ty Célia follows Pat,+,report,Ty Célia follows Pat,,0,1,,,,,1,0
+stretch,scope,4,4,Malek: I wish Célia trusted Kim.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,4,5,Who does Célia trust?,? Célia trusts,?,ask,Célia trusts,,0,1,Jo,Jo,0.9610368171788826,1,0,0
+stretch,scope,4,6,Yuki: If Célia helps Jo.,~,~,report,Yuki Célia helps Jo,,0,0,,,,,1,1
+stretch,scope,4,7,Who does Célia help?,? Célia helps,?,ask,Célia helps,,0,1,Kim,Jo,0.9610368171788826,0,0,0
+stretch,scope,4,8,Ty: I don't know whether Célia follows Jo.,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,scope,4,9,Who does Célia follow?,? Célia follows,?,ask,Célia follows,,0,1,Pat,Pat,0.9610368171788826,1,0,0
+stretch,scope,4,10,Malek: Célia probably trusts Kim.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,4,11,Who does Célia trust?,? Célia trusts,?,ask,Célia trusts,,0,1,Jo,Jo,0.9610368171788826,1,0,0
+stretch,scope,4,12,Yuki: I wonder whether Célia helps Pat.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,4,13,Who does Célia help?,? Célia helps,?,ask,Célia helps,,0,1,Kim,Jo,0.9610368171788826,0,0,0
+stretch,scope,4,14,"Ty: Célia follows Jo, or so they say.",~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,scope,4,15,Who does Célia follow?,? Célia follows,?,ask,Célia follows,,0,1,Pat,Pat,0.9610368171788826,1,0,0
+stretch,context,4,1,Ruth: Orla likes gold.,+ Ruth Orla likes gold,+,report,Ruth Orla likes gold,,0,1,,,,,1,0
+stretch,context,4,2,Kaia: Orla is a nurse.,+ Kaia Orla works nurse,+,report,Kaia Orla works nurse,,0,1,,,,,1,0
+stretch,context,4,3,Wes: Orla lives in Perth.,+ Wes Orla lives Perth,+,report,Wes Orla lives Perth,,0,1,,,,,1,0
+stretch,context,4,4,What's her favourite colour?,? Orla likes,?,,,Missing or unsupported name.,1,0,gold,,,0,0,0
+stretch,context,4,5,Wes: She's relocated to Sydney.,+ Wes Orla lives Sydney,+,,,Use one name per role.,1,0,,,,,0,0
+stretch,context,4,6,Where does she live now?,? Orla lives,?,,,Missing or unsupported name.,1,0,Sydney,,,0,0,0
+stretch,context,4,7,"Kaia: Actually, she's a pilot now.",+ Kaia Orla works pilot,+,,,Missing or unsupported name.,1,0,,,,,0,0
+stretch,context,4,8,What does Orla do for work?,? Orla works,?,ask,Orla works,,0,1,pilot,nurse,0.9610368171788826,0,0,0
+stretch,context,4,9,Ruth: Make that red for Orla.,+ Ruth Orla likes red,+,,,Use one name per role.,1,0,,,,,0,0
+stretch,context,4,10,What colour does Orla like?,? Orla likes,?,ask,Orla likes,,0,1,red,gold,0.9610368171788826,0,0,0
+stretch,context,4,11,Where does Orla live?,? Orla lives,?,ask,Orla lives,,0,1,Sydney,Perth,0.9610368171788826,0,0,0
+stretch,context,4,12,What's her job now?,? Orla works,?,ask,her works,,0,0,pilot,Unknown,0.998872761511387,0,0,0
+core,cousins,5,1,Sabine: Irène likes green.,+ Sabine Irène likes green,+,report,Sabine Irène likes green,,0,1,,,,,1,0
+core,cousins,5,2,Alba: Irén likes red.,+ Alba Irén likes red,+,report,Alba Irén likes red,,0,1,,,,,1,0
+core,cousins,5,3,Téo: Irène likes green.,+ Téo Irène likes green,+,report,Téo Irène likes green,,0,1,,,,,1,0
+core,cousins,5,4,What colour does Irén like?,? Irén likes,?,ask,Irén likes,,0,1,red,red,0.9681163138726852,1,0,0
+core,cousins,5,5,What color does IRÈNE like?,? Irène likes,?,ask,IRÈNE likes,,0,1,green,green,0.9681163138726852,1,0,0
+core,cousins,5,6,Yann: Irène likes gold.,+ Yann Irène likes gold,+,report,Yann Irène likes gold,,0,1,,,,,1,0
+core,cousins,5,7,What colour does Irène like best?,? Irène likes,?,ask,Irène likes,,0,1,Conflict,Conflict,0.9978804965384639,1,0,0
+core,cousins,5,8,Yann: I retract my claim about Irène's favourite colour.,- Yann Irène likes,-,withdraw,Yann Irène likes,,0,1,,,,,1,0
+core,cousins,5,9,What is Irène’s favourite colour?,? Irène likes,?,ask,Irène likes,,0,1,green,green,0.9681163138726852,1,0,0
+core,cousins,5,10,"Alba: Actually, Irén likes blue.",+ Alba Irén likes blue,+,report,Alba Irén likes blue,,0,1,,,,,1,0
+core,cousins,5,11,What color does Irén like?,? Irén likes,?,ask,Irén likes,,0,1,blue,blue,0.9681163138726852,1,0,0
+core,cousins,5,12,What colour does Irina like?,? Irina likes,?,ask,Irina likes,,0,1,Unknown,Unknown,0.9988279706772311,1,0,0
+core,witnesses,5,1,Axel: Świat trusts Bea.,+ Axel Świat trusts Bea,+,report,Axel Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,5,2,Berto: Świat trusts Bea.,+ Berto Świat trusts Bea,+,report,Berto Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,5,3,Chika: Świat trusts Bea.,+ Chika Świat trusts Bea,+,report,Chika Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,5,4,Deepa: Świat trusts Bea.,+ Deepa Świat trusts Bea,+,report,Deepa Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,5,5,Eli: Świat trusts Bea.,+ Eli Świat trusts Bea,+,report,Eli Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,5,6,Frida: Świat trusts Bea.,+ Frida Świat trusts Bea,+,report,Frida Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,5,7,Gwen: Świat trusts Bea.,+ Gwen Świat trusts Bea,+,report,Gwen Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,5,8,Hamid says Świat trusts Béa.,+ Hamid Świat trusts Béa,+,report,Hamid Świat trusts Béa,,0,1,,,,,1,0
+core,witnesses,5,9,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Conflict,Conflict,0.9978804965384639,1,0,0
+core,witnesses,5,10,Chika: Świat helps Béa.,+ Chika Świat helps Béa,+,report,Chika Świat helps Béa,,0,1,,,,,1,0
+core,witnesses,5,11,Who does Świat help?,? Świat helps,?,ask,Świat helps,,0,1,Béa,Béa,0.9681163138726852,1,0,0
+core,witnesses,5,12,Hamid: I take back what I said about who Świat trusts.,- Hamid Świat trusts,-,withdraw,Hamid Świat trusts,,0,1,,,,,1,0
+core,witnesses,5,13,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Bea,Bea,0.9681163138726852,1,0,0
+core,witnesses,5,14,Axel: Świat now trusts Béa.,+ Axel Świat trusts Béa,+,report,Axel Świat trusts Béa,,0,1,,,,,1,0
+core,witnesses,5,15,Whom does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Conflict,Conflict,0.9978804965384639,1,0,0
+core,witnesses,5,16,Axel: Świat trusts Bea.,+ Axel Świat trusts Bea,+,report,Axel Świat trusts Bea,,0,1,,,,,1,0
+core,witnesses,5,17,Who does Świat trust?,? Świat trusts,?,ask,Świat trusts,,0,1,Bea,Bea,0.9681163138726852,1,0,0
+core,witnesses,5,18,Who does Béa trust?,? Béa trusts,?,ask,Béa trusts,,0,1,Unknown,Unknown,0.9988279706772311,1,0,0
+core,neighbours,5,1,Flávia: I live in Darwin.,+ Flávia Flávia lives Darwin,+,report,Flávia Flávia lives Darwin,,0,1,,,,,1,0
+core,neighbours,5,2,Tomas: Flávia works as a nurse.,+ Tomas Flávia works nurse,+,report,Tomas Flávia works nurse,,0,1,,,,,1,0
+core,neighbours,5,3,Rúnar: Flávia likes gold.,+ Rúnar Flávia likes gold,+,report,Rúnar Flávia likes gold,,0,1,,,,,1,0
+core,neighbours,5,4,Where does Flávia live?,? Flávia lives,?,ask,Flávia lives,,0,1,Darwin,Darwin,0.9681163138726852,1,0,0
+core,neighbours,5,5,What does Flávia do?,? Flávia works,?,ask,Flávia works,,0,1,nurse,nurse,0.9681163138726852,1,0,0
+core,neighbours,5,6,Flávia: I moved to Perth.,+ Flávia Flávia lives Perth,+,report,Flávia Flávia lives Perth,,0,1,,,,,1,0
+core,neighbours,5,7,Where is Flávia based?,? Flávia lives,?,ask,Flávia lives,,0,1,Perth,Perth,0.9681163138726852,1,0,0
+core,neighbours,5,8,Flávia: I am a pilot.,+ Flávia Flávia works pilot,+,report,Flávia Flávia works pilot,,0,1,,,,,1,0
+core,neighbours,5,9,What's Flávia's job?,? Flávia works,?,ask,Flávia works,,0,1,Conflict,Conflict,0.9978804965384639,1,0,0
+core,neighbours,5,10,Tomas: I withdraw my report about Flávia's job.,- Tomas Flávia works,-,withdraw,Tomas Flávia works,,0,1,,,,,1,0
+core,neighbours,5,11,What does Flávia do for work?,? Flávia works,?,ask,Flávia works,,0,1,pilot,pilot,0.9681163138726852,1,0,0
+core,neighbours,5,12,What colour does Flávia like?,? Flávia likes,?,ask,Flávia likes,,0,1,gold,gold,0.9681163138726852,1,0,0
+core,namesakes,5,1,Azriel: Maël follows Sae.,+ Azriel Maël follows Sae,+,report,Azriel Maël follows Sae,,0,1,,,,,1,0
+core,namesakes,5,2,Vân: Sae follows Maël.,+ Vân Sae follows Maël,+,report,Vân Sae follows Maël,,0,1,,,,,1,0
+core,namesakes,5,3,Lotte: Maëlle follows Sae.,+ Lotte Maëlle follows Sae,+,report,Lotte Maëlle follows Sae,,0,1,,,,,1,0
+core,namesakes,5,4,Who does Maël follow?,? Maël follows,?,ask,Maël follows,,0,1,Sae,Sae,0.9681163138726852,1,0,0
+core,namesakes,5,5,Who does Maëlle follow?,? Maëlle follows,?,ask,Maëlle follows,,0,1,Sae,Sae,0.9681163138726852,1,0,0
+core,namesakes,5,6,"Lotte: Correction, Maëlle follows Maël.",+ Lotte Maëlle follows Maël,+,report,Lotte Maëlle follows Maël,,0,1,,,,,1,0
+core,namesakes,5,7,Who does Maëlle follow?,? Maëlle follows,?,ask,Maëlle follows,,0,1,Maël,Maël,0.9681163138726852,1,0,0
+core,namesakes,5,8,Who is Sae following?,? Sae follows,?,ask,Sae follows,,0,1,Maël,Maël,0.9681163138726852,1,0,0
+core,namesakes,5,9,Vân: Maybe Maël follows Maëlle.,~,~,aside,Vân Maël follows Maëlle,,0,1,,,,,0,0
+core,namesakes,5,10,Who does Maël follow?,? Maël follows,?,ask,Maël follows,,0,1,Sae,Sae,0.9681163138726852,1,0,0
+core,namesakes,5,11,Who does Maël help?,? Maël helps,?,ask,Maël helps,,0,1,Unknown,Unknown,0.9988279706772311,1,0,0
+core,neighbourhood,5,1,Jun-Ho: Neve lives in Hobart.,+ Jun-Ho Neve lives Hobart,+,report,Jun-Ho Neve lives Hobart,,0,1,,,,,1,0
+core,neighbourhood,5,2,Róisín: Neve lives in Sydney.,+ Róisín Neve lives Sydney,+,report,Róisín Neve lives Sydney,,0,1,,,,,1,0
+core,neighbourhood,5,3,Marc: Neve lives in Sydney.,+ Marc Neve lives Sydney,+,report,Marc Neve lives Sydney,,0,1,,,,,1,0
+core,neighbourhood,5,4,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Conflict,Conflict,0.9978804965384639,1,0,0
+core,neighbourhood,5,5,Jun-Ho: I retract my claim about where Neve lives.,- Jun-Ho Neve lives,-,withdraw,Jun-Ho Neve lives,,0,1,,,,,1,0
+core,neighbourhood,5,6,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Sydney,Sydney,0.9681163138726852,1,0,0
+core,neighbourhood,5,7,Marc: Forget what I said about where Neve lives.,- Marc Neve lives,-,withdraw,Marc Neve lives,,0,1,,,,,1,0
+core,neighbourhood,5,8,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Sydney,Sydney,0.9681163138726852,1,0,0
+core,neighbourhood,5,9,Róisín: I take back what I said about Neve's location.,- Róisín Neve lives,-,withdraw,Róisín Neve lives,,0,1,,,,,1,0
+core,neighbourhood,5,10,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Unknown,Unknown,0.9988279706772311,1,0,0
+core,neighbourhood,5,11,Marc: Neve is a baker.,+ Marc Neve works baker,+,report,Marc Neve works baker,,0,1,,,,,1,0
+core,neighbourhood,5,12,What job does Neve have?,? Neve works,?,ask,Neve works,,0,1,baker,baker,0.9681163138726852,1,0,0
+core,neighbourhood,5,13,Where does Neve live?,? Neve lives,?,ask,Neve lives,,0,1,Unknown,Unknown,0.9988279706772311,1,0,0
+core,friends,5,1,Liz: O’Keefe helps Nara.,+ Liz O'Keefe helps Nara,+,report,Liz O'Keefe helps Nara,,0,1,,,,,1,0
+core,friends,5,2,Dev: O'Keefe trusts Naara.,+ Dev O'Keefe trusts Naara,+,report,Dev O'Keefe trusts Naara,,0,1,,,,,1,0
+core,friends,5,3,Rita: Nara follows Naara.,+ Rita Nara follows Naara,+,report,Rita Nara follows Naara,,0,1,,,,,1,0
+core,friends,5,4,Who does O’Keefe help?,? O'Keefe helps,?,ask,O'Keefe helps,,0,1,Nara,Nara,0.9681163138726852,1,0,0
+core,friends,5,5,Who does O'Keefe trust?,? O'Keefe trusts,?,ask,O'Keefe trusts,,0,1,Naara,Naara,0.9681163138726852,1,0,0
+core,friends,5,6,Who does Nara follow?,? Nara follows,?,ask,Nara follows,,0,1,Naara,Naara,0.9681163138726852,1,0,0
+core,friends,5,7,Dev: Perhaps Nara follows O'Keefe.,~,~,aside,Dev Nara follows O'Keefe,,0,1,,,,,0,0
+core,friends,5,8,Rita: Nara follows O’Keefe.,+ Rita Nara follows O'Keefe,+,report,Rita Nara follows O'Keefe,,0,1,,,,,1,0
+core,friends,5,9,Who does Nara follow?,? Nara follows,?,ask,Nara follows,,0,1,O'Keefe,O'Keefe,0.9681163138726852,1,0,0
+core,friends,5,10,Who does Naara follow?,? Naara follows,?,ask,Naara follows,,0,1,Unknown,Unknown,0.9988279706772311,1,0,0
+core,friends,5,11,Who does O'Keefe help?,? O'Keefe helps,?,ask,O'Keefe helps,,0,1,Nara,Nara,0.9681163138726852,1,0,0
+stretch,doubts,5,1,Salem: Zélie likes gold.,+ Salem Zélie likes gold,+,report,Salem Zélie likes gold,,0,1,,,,,1,0
+stretch,doubts,5,2,Ro: Zélie works as a teacher.,+ Ro Zélie works teacher,+,report,Ro Zélie works teacher,,0,1,,,,,1,0
+stretch,doubts,5,3,Nico: Zélie lives in Perth.,+ Nico Zélie lives Perth,+,report,Nico Zélie lives Perth,,0,1,,,,,1,0
+stretch,doubts,5,4,Salem: Zélie doesn't like blue.,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,doubts,5,5,What colour does Zélie like?,? Zélie likes,?,ask,Zélie likes,,0,1,gold,gold,0.9681163138726852,1,0,0
+stretch,doubts,5,6,"Ro: If Zélie works as a nurse, I'll be amazed.",~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,doubts,5,7,What does Zélie do for work?,? Zélie works,?,ask,Zélie works,,0,1,teacher,teacher,0.9681163138726852,1,0,0
+stretch,doubts,5,8,Nico: I doubt Zélie lives in Darwin.,~,~,,,Use one name per role.,1,1,,,,,0,0
+stretch,doubts,5,9,Where does Zélie live?,? Zélie lives,?,ask,Zélie lives,,0,1,Perth,Perth,0.9681163138726852,1,0,0
+stretch,doubts,5,10,Ro: Surely Zélie isn't a baker?,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,doubts,5,11,What is Zélie’s job?,? Zélie works,?,ask,Zélie works,,0,1,teacher,teacher,0.9681163138726852,1,0,0
+stretch,doubts,5,12,Salem: If Zélie likes red?,~,~,aside,Salem Zélie likes red,,0,1,,,,,0,0
+stretch,doubts,5,13,What colour does Zélie like?,? Zélie likes,?,ask,Zélie likes,,0,1,gold,gold,0.9681163138726852,1,0,0
+stretch,doubts,5,14,Nico: Zélie used to live in Sydney.,~,~,,,Use one name per role.,1,1,,,,,0,0
+stretch,doubts,5,15,Where does Zélie live?,? Zélie lives,?,ask,Zélie lives,,0,1,Perth,Perth,0.9681163138726852,1,0,0
+stretch,paraphrase,5,1,Aro: Ismaël earns a living as a pilot.,+ Aro Ismaël works pilot,+,,,Use one name per role.,1,0,,,,,0,0
+stretch,paraphrase,5,2,Ximena: Ismaël makes his home in Darwin.,+ Ximena Ismaël lives Darwin,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,5,3,Hugolette: Ismaël's top colour is blue.,+ Hugolette Ismaël likes blue,+,,,Use one name per role.,1,0,,,,,0,0
+stretch,paraphrase,5,4,What does Ismaël do?,? Ismaël works,?,ask,Ismaël works,,0,1,pilot,Unknown,0.9988279706772311,0,0,0
+stretch,paraphrase,5,5,Where is Ismaël based?,? Ismaël lives,?,ask,Ismaël lives,,0,1,Darwin,Unknown,0.9988279706772311,0,0,0
+stretch,paraphrase,5,6,Which colour is Ismaël's favourite?,? Ismaël likes,?,ask,Ismaël likes,,0,1,blue,Unknown,0.9988279706772311,0,0,0
+stretch,paraphrase,5,7,Aro: These days Ismaël is a teacher.,+ Aro Ismaël works teacher,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,paraphrase,5,8,What is Ismaël's line of work?,? Ismaël works,?,,,Ambiguous sentence.,1,0,teacher,,,0,0,0
+stretch,paraphrase,5,9,Where does Ismaël live these days?,? Ismaël lives,?,,,Unrecognised wording.,1,0,Darwin,,,0,0,0
+stretch,paraphrase,5,10,What colour does Ismaël like?,? Ismaël likes,?,ask,Ismaël likes,,0,1,blue,Unknown,0.9988279706772311,0,0,0
+stretch,scope,5,1,Malek: Célia trusts Jo.,+ Malek Célia trusts Jo,+,report,Malek Célia trusts Jo,,0,1,,,,,1,0
+stretch,scope,5,2,Yuki: Célia helps Kim.,+ Yuki Célia helps Kim,+,report,Yuki Célia helps Kim,,0,1,,,,,1,0
+stretch,scope,5,3,Ty: Célia follows Pat.,+ Ty Célia follows Pat,+,report,Ty Célia follows Pat,,0,1,,,,,1,0
+stretch,scope,5,4,Malek: I wish Célia trusted Kim.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,5,5,Who does Célia trust?,? Célia trusts,?,ask,Célia trusts,,0,1,Jo,Jo,0.9681163138726852,1,0,0
+stretch,scope,5,6,Yuki: If Célia helps Jo.,~,~,aside,Yuki Célia helps Jo,,0,1,,,,,0,0
+stretch,scope,5,7,Who does Célia help?,? Célia helps,?,ask,Célia helps,,0,1,Kim,Kim,0.9681163138726852,1,0,0
+stretch,scope,5,8,Ty: I don't know whether Célia follows Jo.,~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,scope,5,9,Who does Célia follow?,? Célia follows,?,ask,Célia follows,,0,1,Pat,Pat,0.9681163138726852,1,0,0
+stretch,scope,5,10,Malek: Célia probably trusts Kim.,~,~,,,Use one name per role.,1,1,,,,,0,0
+stretch,scope,5,11,Who does Célia trust?,? Célia trusts,?,ask,Célia trusts,,0,1,Jo,Jo,0.9681163138726852,1,0,0
+stretch,scope,5,12,Yuki: I wonder whether Célia helps Pat.,~,~,,,Unrecognised wording.,1,1,,,,,0,0
+stretch,scope,5,13,Who does Célia help?,? Célia helps,?,ask,Célia helps,,0,1,Kim,Kim,0.9681163138726852,1,0,0
+stretch,scope,5,14,"Ty: Célia follows Jo, or so they say.",~,~,,,Negation and combined statements are unsupported.,1,1,,,,,0,0
+stretch,scope,5,15,Who does Célia follow?,? Célia follows,?,ask,Célia follows,,0,1,Pat,Pat,0.9681163138726852,1,0,0
+stretch,context,5,1,Ruth: Orla likes gold.,+ Ruth Orla likes gold,+,report,Ruth Orla likes gold,,0,1,,,,,1,0
+stretch,context,5,2,Kaia: Orla is a nurse.,+ Kaia Orla works nurse,+,report,Kaia Orla works nurse,,0,1,,,,,1,0
+stretch,context,5,3,Wes: Orla lives in Perth.,+ Wes Orla lives Perth,+,report,Wes Orla lives Perth,,0,1,,,,,1,0
+stretch,context,5,4,What's her favourite colour?,? Orla likes,?,ask,her likes,,0,0,gold,Unknown,0.9988279706772311,0,0,0
+stretch,context,5,5,Wes: She's relocated to Sydney.,+ Wes Orla lives Sydney,+,,,Unrecognised wording.,1,0,,,,,0,0
+stretch,context,5,6,Where does she live now?,? Orla lives,?,,,Missing or unsupported name.,1,0,Sydney,,,0,0,0
+stretch,context,5,7,"Kaia: Actually, she's a pilot now.",+ Kaia Orla works pilot,+,,,Missing or unsupported name.,1,0,,,,,0,0
+stretch,context,5,8,What does Orla do for work?,? Orla works,?,ask,Orla works,,0,1,pilot,nurse,0.9681163138726852,0,0,0
+stretch,context,5,9,Ruth: Make that red for Orla.,+ Ruth Orla likes red,+,,,Use one name per role.,1,0,,,,,0,0
+stretch,context,5,10,What colour does Orla like?,? Orla likes,?,ask,Orla likes,,0,1,red,gold,0.9681163138726852,0,0,0
+stretch,context,5,11,Where does Orla live?,? Orla lives,?,ask,Orla lives,,0,1,Sydney,Perth,0.9681163138726852,0,0,0
+stretch,context,5,12,What's her job now?,? Orla works,?,ask,her works,,0,0,pilot,Unknown,0.9988279706772311,0,0,0

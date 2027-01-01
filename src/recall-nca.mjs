@@ -27,3 +27,9 @@ export const ncaRelationships=[
   'Recall NCA 1.4',
   'What does a trained grid remember when two people disagree? Edit a conversation, withdraw a report and test recall across four relationships in your browser.'
 ];
+
+export const ncaLanguage=[
+  'recall-nca-one-five',
+  'Recall NCA 1.5',
+  'Enter a short conversation, ask about unfamiliar names and test what happens when you change one cell in a trained memory grid.'
+];

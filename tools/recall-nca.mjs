@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
-import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships} from '../src/recall-nca.mjs';
+import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage} from '../src/recall-nca.mjs';
 import {loadLab} from '../experiments/recall-nca-1.0/web/inference.mjs';
 
 const [slug,title,description]=nca;
@@ -80,6 +80,10 @@ export function buildRecallRelationships(write){
   return buildViewer(write,ncaRelationships,'1.4','engine.js','challenge.csv','lab',ncaCorrections);
 }
 
+export function buildRecallLanguage(write){
+  return buildViewer(write,ncaLanguage,'1.5','engine.js','fresh/summary.csv','lab',ncaRelationships);
+}
+
 function buildViewer(write,study,version,script,results,download,previous){
   const [slug,title,description]=study;
   const source='experiments/recall-nca-'+version;
@@ -99,7 +103,7 @@ function buildViewer(write,study,version,script,results,download,previous){
 .brand{color:inherit;text-decoration:none}
 .brand:hover,footer a,.resources a{color:var(--blue)}
 footer,.resources{flex-wrap:wrap}
-.resources{display:flex;gap:12px 24px;${[ncaCorrections,ncaRelationships].includes(study)?'margin-top:24px':'padding-bottom:22px'};font-size:14px;font-weight:530}
+.resources{display:flex;gap:12px 24px;${[ncaCorrections,ncaRelationships,ncaLanguage].includes(study)?'margin-top:24px':'padding-bottom:22px'};font-size:14px;font-weight:530}
 footer a,.resources a{text-decoration:none}
 footer a:hover,.resources a:hover{text-decoration:underline}
 `);

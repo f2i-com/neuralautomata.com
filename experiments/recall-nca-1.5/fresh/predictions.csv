@@ -1,0 +1,326 @@
+style,scene,seed,turn,mode,utterance,parsed,error,gold,prediction,top_probability,correct
+direct,postcards,1,1,statement,Finley: Mireya lives in Hobart.,report Finley Mireya lives Hobart,,,,,
+direct,postcards,1,2,statement,Soraya: Della lives in Sydney.,report Soraya Della lives Sydney,,,,,
+direct,postcards,1,3,statement,Jun: Mireya works as a nurse.,report Jun Mireya works nurse,,,,,
+direct,postcards,1,4,question,Where does Mireya live?,,,Hobart,Hobart,0.96610305,1
+direct,postcards,1,5,question,What does Mireya do for work?,,,nurse,nurse,0.96610305,1
+direct,postcards,1,6,statement,Finley: Mireya moved to Perth.,report Finley Mireya lives Perth,,,,,
+direct,postcards,1,7,question,Where does Mireya live?,,,Perth,Perth,0.96610305,1
+direct,postcards,1,8,statement,Soraya: Della likes red.,report Soraya Della likes red,,,,,
+direct,postcards,1,9,question,Where does Della live?,,,Sydney,Sydney,0.96610305,1
+direct,postcards,1,10,question,What colour does Mireya like?,,,Unknown,Unknown,0.99901671,1
+direct,choir,1,1,statement,Omar: Cléo helps Inez.,report Omar Cléo helps Inez,,,,,
+direct,choir,1,2,statement,Marit: Cléo trusts Paz.,report Marit Cléo trusts Paz,,,,,
+direct,choir,1,3,statement,Blair: Cleo follows Inez.,report Blair Cleo follows Inez,,,,,
+direct,choir,1,4,question,Who does Cleo follow?,,,Inez,Inez,0.96610305,1
+direct,choir,1,5,question,Who does Cléo trust?,,,Paz,Paz,0.96610305,1
+direct,choir,1,6,question,Who does Cléo help?,,,Inez,Inez,0.96610305,1
+direct,choir,1,7,statement,Omar: Cléo helps Paz.,report Omar Cléo helps Paz,,,,,
+direct,choir,1,8,question,Who does CLÉO help?,,,Paz,Paz,0.96610305,1
+direct,choir,1,9,question,Who does Cleo trust?,,,Unknown,Unknown,0.99901671,1
+direct,reports,1,1,statement,Patrik: Astrid likes gold.,report Patrik Astrid likes gold,,,,,
+direct,reports,1,2,statement,Gwenna: Astrid likes gold.,report Gwenna Astrid likes gold,,,,,
+direct,reports,1,3,statement,Ines: Astrid likes gold.,report Ines Astrid likes gold,,,,,
+direct,reports,1,4,question,What color does Astrid like?,,,gold,gold,0.96610305,1
+direct,reports,1,5,statement,Malik: Astrid likes blue.,report Malik Astrid likes blue,,,,,
+direct,reports,1,6,question,What colour does Astrid like?,,,Conflict,Conflict,0.99790732,1
+direct,reports,1,7,statement,Patrik: Astrid is a teacher.,report Patrik Astrid works teacher,,,,,
+direct,reports,1,8,question,What is Astrid's job?,,,teacher,teacher,0.96610305,1
+direct,reports,1,9,statement,Malik: I retract my claim about Astrid's favourite colour.,withdraw Malik Astrid likes,,,,,
+direct,reports,1,10,question,What colour does Astrid like?,,,gold,gold,0.96610305,1
+direct,reports,1,11,statement,Gwenna: Maybe Astrid likes green.,aside Gwenna Astrid likes green,,,,,
+direct,reports,1,12,question,What colour does Astrid like?,,,gold,gold,0.96610305,1
+conversational,announcement,1,1,statement,Maeve: I live in Darwin.,report Maeve Maeve lives Darwin,,,,,
+conversational,announcement,1,2,statement,Vincent: Maeve is a pilot.,report Vincent Maeve works pilot,,,,,
+conversational,announcement,1,3,statement,Rufus: She likes green.,report Rufus Maeve likes green,,,,,
+conversational,announcement,1,4,question,Where does she live?,,,Darwin,Darwin,0.96610305,1
+conversational,announcement,1,5,question,What's her favorite color?,,,green,green,0.96610305,1
+conversational,announcement,1,6,statement,"Vincent: Actually, she's a baker.",report Vincent Maeve works baker,,,,,
+conversational,announcement,1,7,question,What's Maeve's job?,,,baker,baker,0.96610305,1
+conversational,announcement,1,8,statement,Rufus: I can't remember whether she ever liked gold.,,Negation and combined statements are unsupported.,,,,
+conversational,announcement,1,9,question,What colour does Maeve like?,,,green,green,0.96610305,1
+conversational,announcement,1,10,statement,Maeve: I just moved to Sydney.,report Maeve Maeve lives Sydney,,,,,
+conversational,announcement,1,11,question,Where does Maeve live?,,,Sydney,Sydney,0.96610305,1
+conversational,workshop,1,1,statement,Keiko: Anders gives Miki a hand.,report Keiko Anders helps Miki,,,,,
+conversational,workshop,1,2,statement,Freddy: Anders trusts Iván.,report Freddy Anders trusts Iván,,,,,
+conversational,workshop,1,3,statement,Beth: Miki follows Anders.,report Beth Miki follows Anders,,,,,
+conversational,workshop,1,4,question,Who does Anders help?,,,Miki,Miki,0.96610305,1
+conversational,workshop,1,5,question,Who has Anders put his trust in?,,Specify a name when the reference is ambiguous.,Iván,,,0
+conversational,workshop,1,6,statement,"Keiko: It's only a guess, but Anders might be helping Iván instead.",,Negation and combined statements are unsupported.,,,,
+conversational,workshop,1,7,question,Who does Anders help?,,,Miki,Miki,0.96610305,1
+conversational,workshop,1,8,statement,Beth: Miki follows Iván these days.,,Unrecognised wording.,,,,
+conversational,workshop,1,9,question,Who does Miki follow?,,,Iván,Anders,0.96610305,0
+conversational,workshop,1,10,statement,"Freddy: Actually, Anders trusts Miki.",report Freddy Anders trusts Miki,,,,,
+conversational,workshop,1,11,question,Who does Anders trust now?,,,Miki,Miki,0.96610305,1
+conversational,reunion,1,1,statement,"Arwen: So, Zohra's a teacher.",report Arwen Zohra works teacher,,,,,
+conversational,reunion,1,2,statement,"Jonas: Last I heard, Zohra was still a teacher.",,Unrecognised wording.,,,,
+conversational,reunion,1,3,statement,Petra: Zohra lives in Sydney.,report Petra Zohra lives Sydney,,,,,
+conversational,reunion,1,4,question,What does Zohra do for a living?,,,teacher,teacher,0.96610305,1
+conversational,reunion,1,5,question,What city does Zohra live in?,,,Sydney,Sydney,0.96610305,1
+conversational,reunion,1,6,statement,Arwen: I was wrong about Zohra's job.,,Unrecognised wording.,,,,
+conversational,reunion,1,7,statement,Jonas: Zohra now works as a nurse.,report Jonas Zohra works nurse,,,,,
+conversational,reunion,1,8,question,What is Zohra's job?,,,nurse,Conflict,0.99790732,0
+conversational,reunion,1,9,statement,Petra: Zohra's favourite colour is blue.,report Petra Zohra likes blue,,,,,
+conversational,reunion,1,10,question,What is Zohra's favourite colour?,,,blue,blue,0.96610305,1
+conversational,reunion,1,11,statement,Arwen: Zohra lives in Perth.,report Arwen Zohra lives Perth,,,,,
+conversational,reunion,1,12,question,Where does Zohra live?,,,Conflict,Conflict,0.99790732,1
+direct,postcards,2,1,statement,Finley: Mireya lives in Hobart.,report Finley Mireya lives Hobart,,,,,
+direct,postcards,2,2,statement,Soraya: Della lives in Sydney.,report Soraya Della lives Sydney,,,,,
+direct,postcards,2,3,statement,Jun: Mireya works as a nurse.,report Jun Mireya works nurse,,,,,
+direct,postcards,2,4,question,Where does Mireya live?,,,Hobart,Hobart,0.96666337,1
+direct,postcards,2,5,question,What does Mireya do for work?,,,nurse,nurse,0.96666337,1
+direct,postcards,2,6,statement,Finley: Mireya moved to Perth.,report Finley Mireya lives Perth,,,,,
+direct,postcards,2,7,question,Where does Mireya live?,,,Perth,Perth,0.96666337,1
+direct,postcards,2,8,statement,Soraya: Della likes red.,report Soraya Della likes red,,,,,
+direct,postcards,2,9,question,Where does Della live?,,,Sydney,Sydney,0.96666337,1
+direct,postcards,2,10,question,What colour does Mireya like?,,,Unknown,Unknown,0.99891364,1
+direct,choir,2,1,statement,Omar: Cléo helps Inez.,report Omar Cléo helps Inez,,,,,
+direct,choir,2,2,statement,Marit: Cléo trusts Paz.,report Marit Cléo trusts Paz,,,,,
+direct,choir,2,3,statement,Blair: Cleo follows Inez.,report Blair Cleo follows Inez,,,,,
+direct,choir,2,4,question,Who does Cleo follow?,,,Inez,Inez,0.96666337,1
+direct,choir,2,5,question,Who does Cléo trust?,,,Paz,Paz,0.96666337,1
+direct,choir,2,6,question,Who does Cléo help?,,,Inez,Inez,0.96666337,1
+direct,choir,2,7,statement,Omar: Cléo helps Paz.,report Omar Cléo helps Paz,,,,,
+direct,choir,2,8,question,Who does CLÉO help?,,,Paz,Paz,0.96666337,1
+direct,choir,2,9,question,Who does Cleo trust?,,,Unknown,Unknown,0.99891364,1
+direct,reports,2,1,statement,Patrik: Astrid likes gold.,report Patrik Astrid likes gold,,,,,
+direct,reports,2,2,statement,Gwenna: Astrid likes gold.,report Gwenna Astrid likes gold,,,,,
+direct,reports,2,3,statement,Ines: Astrid likes gold.,report Ines Astrid likes gold,,,,,
+direct,reports,2,4,question,What color does Astrid like?,,,gold,gold,0.96666337,1
+direct,reports,2,5,statement,Malik: Astrid likes blue.,report Malik Astrid likes blue,,,,,
+direct,reports,2,6,question,What colour does Astrid like?,,,Conflict,Conflict,0.99786124,1
+direct,reports,2,7,statement,Patrik: Astrid is a teacher.,report Patrik Astrid works teacher,,,,,
+direct,reports,2,8,question,What is Astrid's job?,,,teacher,teacher,0.96666337,1
+direct,reports,2,9,statement,Malik: I retract my claim about Astrid's favourite colour.,withdraw Malik Astrid likes,,,,,
+direct,reports,2,10,question,What colour does Astrid like?,,,gold,gold,0.96666337,1
+direct,reports,2,11,statement,Gwenna: Maybe Astrid likes green.,aside Gwenna Astrid likes green,,,,,
+direct,reports,2,12,question,What colour does Astrid like?,,,gold,gold,0.96666337,1
+conversational,announcement,2,1,statement,Maeve: I live in Darwin.,report Maeve Maeve lives Darwin,,,,,
+conversational,announcement,2,2,statement,Vincent: Maeve is a pilot.,report Vincent Maeve works pilot,,,,,
+conversational,announcement,2,3,statement,Rufus: She likes green.,report Rufus Maeve likes green,,,,,
+conversational,announcement,2,4,question,Where does she live?,,,Darwin,Darwin,0.96666337,1
+conversational,announcement,2,5,question,What's her favorite color?,,,green,green,0.96666337,1
+conversational,announcement,2,6,statement,"Vincent: Actually, she's a baker.",report Vincent Maeve works baker,,,,,
+conversational,announcement,2,7,question,What's Maeve's job?,,,baker,baker,0.96666337,1
+conversational,announcement,2,8,statement,Rufus: I can't remember whether she ever liked gold.,,Negation and combined statements are unsupported.,,,,
+conversational,announcement,2,9,question,What colour does Maeve like?,,,green,green,0.96666337,1
+conversational,announcement,2,10,statement,Maeve: I just moved to Sydney.,aside Maeve Maeve lives Sydney,,,,,
+conversational,announcement,2,11,question,Where does Maeve live?,,,Sydney,Darwin,0.96666337,0
+conversational,workshop,2,1,statement,Keiko: Anders gives Miki a hand.,report Keiko Anders helps Miki,,,,,
+conversational,workshop,2,2,statement,Freddy: Anders trusts Iván.,report Freddy Anders trusts Iván,,,,,
+conversational,workshop,2,3,statement,Beth: Miki follows Anders.,report Beth Miki follows Anders,,,,,
+conversational,workshop,2,4,question,Who does Anders help?,,,Miki,Miki,0.96666337,1
+conversational,workshop,2,5,question,Who has Anders put his trust in?,,Specify a name when the reference is ambiguous.,Iván,,,0
+conversational,workshop,2,6,statement,"Keiko: It's only a guess, but Anders might be helping Iván instead.",,Negation and combined statements are unsupported.,,,,
+conversational,workshop,2,7,question,Who does Anders help?,,,Miki,Miki,0.96666337,1
+conversational,workshop,2,8,statement,Beth: Miki follows Iván these days.,,Unrecognised wording.,,,,
+conversational,workshop,2,9,question,Who does Miki follow?,,,Iván,Anders,0.96666337,0
+conversational,workshop,2,10,statement,"Freddy: Actually, Anders trusts Miki.",report Freddy Anders trusts Miki,,,,,
+conversational,workshop,2,11,question,Who does Anders trust now?,,,Miki,Miki,0.96666337,1
+conversational,reunion,2,1,statement,"Arwen: So, Zohra's a teacher.",report Arwen Zohra works teacher,,,,,
+conversational,reunion,2,2,statement,"Jonas: Last I heard, Zohra was still a teacher.",,Unbound value in this sentence.,,,,
+conversational,reunion,2,3,statement,Petra: Zohra lives in Sydney.,report Petra Zohra lives Sydney,,,,,
+conversational,reunion,2,4,question,What does Zohra do for a living?,,,teacher,teacher,0.96666337,1
+conversational,reunion,2,5,question,What city does Zohra live in?,,,Sydney,Sydney,0.96666337,1
+conversational,reunion,2,6,statement,Arwen: I was wrong about Zohra's job.,,Unrecognised wording.,,,,
+conversational,reunion,2,7,statement,Jonas: Zohra now works as a nurse.,report Jonas Zohra works nurse,,,,,
+conversational,reunion,2,8,question,What is Zohra's job?,,,nurse,Conflict,0.99786124,0
+conversational,reunion,2,9,statement,Petra: Zohra's favourite colour is blue.,report Petra Zohra likes blue,,,,,
+conversational,reunion,2,10,question,What is Zohra's favourite colour?,,,blue,blue,0.96666337,1
+conversational,reunion,2,11,statement,Arwen: Zohra lives in Perth.,report Arwen Zohra lives Perth,,,,,
+conversational,reunion,2,12,question,Where does Zohra live?,,,Conflict,Conflict,0.99786124,1
+direct,postcards,3,1,statement,Finley: Mireya lives in Hobart.,report Finley Mireya lives Hobart,,,,,
+direct,postcards,3,2,statement,Soraya: Della lives in Sydney.,report Soraya Della lives Sydney,,,,,
+direct,postcards,3,3,statement,Jun: Mireya works as a nurse.,report Jun Mireya works nurse,,,,,
+direct,postcards,3,4,question,Where does Mireya live?,,,Hobart,Hobart,0.95934686,1
+direct,postcards,3,5,question,What does Mireya do for work?,,,nurse,nurse,0.95934686,1
+direct,postcards,3,6,statement,Finley: Mireya moved to Perth.,report Finley Mireya lives Perth,,,,,
+direct,postcards,3,7,question,Where does Mireya live?,,,Perth,Perth,0.95934686,1
+direct,postcards,3,8,statement,Soraya: Della likes red.,report Soraya Della likes red,,,,,
+direct,postcards,3,9,question,Where does Della live?,,,Sydney,Sydney,0.95934686,1
+direct,postcards,3,10,question,What colour does Mireya like?,,,Unknown,Unknown,0.99894542,1
+direct,choir,3,1,statement,Omar: Cléo helps Inez.,report Omar Cléo helps Inez,,,,,
+direct,choir,3,2,statement,Marit: Cléo trusts Paz.,report Marit Cléo trusts Paz,,,,,
+direct,choir,3,3,statement,Blair: Cleo follows Inez.,report Blair Cleo follows Inez,,,,,
+direct,choir,3,4,question,Who does Cleo follow?,,,Inez,Inez,0.95934686,1
+direct,choir,3,5,question,Who does Cléo trust?,,,Paz,Paz,0.95934686,1
+direct,choir,3,6,question,Who does Cléo help?,,,Inez,Inez,0.95934686,1
+direct,choir,3,7,statement,Omar: Cléo helps Paz.,report Omar Cléo helps Paz,,,,,
+direct,choir,3,8,question,Who does CLÉO help?,,,Paz,Paz,0.95934686,1
+direct,choir,3,9,question,Who does Cleo trust?,,,Unknown,Unknown,0.99894542,1
+direct,reports,3,1,statement,Patrik: Astrid likes gold.,report Patrik Astrid likes gold,,,,,
+direct,reports,3,2,statement,Gwenna: Astrid likes gold.,report Gwenna Astrid likes gold,,,,,
+direct,reports,3,3,statement,Ines: Astrid likes gold.,report Ines Astrid likes gold,,,,,
+direct,reports,3,4,question,What color does Astrid like?,,,gold,gold,0.95934686,1
+direct,reports,3,5,statement,Malik: Astrid likes blue.,report Malik Astrid likes blue,,,,,
+direct,reports,3,6,question,What colour does Astrid like?,,,Conflict,Conflict,0.99852196,1
+direct,reports,3,7,statement,Patrik: Astrid is a teacher.,report Patrik Astrid works teacher,,,,,
+direct,reports,3,8,question,What is Astrid's job?,,,teacher,teacher,0.95934686,1
+direct,reports,3,9,statement,Malik: I retract my claim about Astrid's favourite colour.,withdraw Malik Astrid likes,,,,,
+direct,reports,3,10,question,What colour does Astrid like?,,,gold,gold,0.95934686,1
+direct,reports,3,11,statement,Gwenna: Maybe Astrid likes green.,aside Gwenna Astrid likes green,,,,,
+direct,reports,3,12,question,What colour does Astrid like?,,,gold,gold,0.95934686,1
+conversational,announcement,3,1,statement,Maeve: I live in Darwin.,report Maeve Maeve lives Darwin,,,,,
+conversational,announcement,3,2,statement,Vincent: Maeve is a pilot.,report Vincent Maeve works pilot,,,,,
+conversational,announcement,3,3,statement,Rufus: She likes green.,report Rufus Maeve likes green,,,,,
+conversational,announcement,3,4,question,Where does she live?,,,Darwin,Darwin,0.95934686,1
+conversational,announcement,3,5,question,What's her favorite color?,,,green,green,0.95934686,1
+conversational,announcement,3,6,statement,"Vincent: Actually, she's a baker.",report Vincent Maeve works baker,,,,,
+conversational,announcement,3,7,question,What's Maeve's job?,,,baker,baker,0.95934686,1
+conversational,announcement,3,8,statement,Rufus: I can't remember whether she ever liked gold.,,Negation and combined statements are unsupported.,,,,
+conversational,announcement,3,9,question,What colour does Maeve like?,,,green,green,0.95934686,1
+conversational,announcement,3,10,statement,Maeve: I just moved to Sydney.,report Maeve Maeve lives Sydney,,,,,
+conversational,announcement,3,11,question,Where does Maeve live?,,,Sydney,Sydney,0.95934686,1
+conversational,workshop,3,1,statement,Keiko: Anders gives Miki a hand.,report Keiko Anders helps Miki,,,,,
+conversational,workshop,3,2,statement,Freddy: Anders trusts Iván.,report Freddy Anders trusts Iván,,,,,
+conversational,workshop,3,3,statement,Beth: Miki follows Anders.,report Beth Miki follows Anders,,,,,
+conversational,workshop,3,4,question,Who does Anders help?,,,Miki,Miki,0.95934686,1
+conversational,workshop,3,5,question,Who has Anders put his trust in?,,Specify a name when the reference is ambiguous.,Iván,,,0
+conversational,workshop,3,6,statement,"Keiko: It's only a guess, but Anders might be helping Iván instead.",,Negation and combined statements are unsupported.,,,,
+conversational,workshop,3,7,question,Who does Anders help?,,,Miki,Miki,0.95934686,1
+conversational,workshop,3,8,statement,Beth: Miki follows Iván these days.,,Unrecognised wording.,,,,
+conversational,workshop,3,9,question,Who does Miki follow?,,,Iván,Anders,0.95934686,0
+conversational,workshop,3,10,statement,"Freddy: Actually, Anders trusts Miki.",report Freddy Anders trusts Miki,,,,,
+conversational,workshop,3,11,question,Who does Anders trust now?,,,Miki,Miki,0.95934686,1
+conversational,reunion,3,1,statement,"Arwen: So, Zohra's a teacher.",,Unbound value in this sentence.,,,,
+conversational,reunion,3,2,statement,"Jonas: Last I heard, Zohra was still a teacher.",,Unrecognised wording.,,,,
+conversational,reunion,3,3,statement,Petra: Zohra lives in Sydney.,report Petra Zohra lives Sydney,,,,,
+conversational,reunion,3,4,question,What does Zohra do for a living?,,,teacher,Unknown,0.99894542,0
+conversational,reunion,3,5,question,What city does Zohra live in?,,,Sydney,Sydney,0.95934686,1
+conversational,reunion,3,6,statement,Arwen: I was wrong about Zohra's job.,,Unrecognised wording.,,,,
+conversational,reunion,3,7,statement,Jonas: Zohra now works as a nurse.,report Jonas Zohra works nurse,,,,,
+conversational,reunion,3,8,question,What is Zohra's job?,,,nurse,nurse,0.95934686,1
+conversational,reunion,3,9,statement,Petra: Zohra's favourite colour is blue.,report Petra Zohra likes blue,,,,,
+conversational,reunion,3,10,question,What is Zohra's favourite colour?,,,blue,blue,0.95934686,1
+conversational,reunion,3,11,statement,Arwen: Zohra lives in Perth.,report Arwen Zohra lives Perth,,,,,
+conversational,reunion,3,12,question,Where does Zohra live?,,,Conflict,Conflict,0.99852196,1
+direct,postcards,4,1,statement,Finley: Mireya lives in Hobart.,report Finley Mireya lives Hobart,,,,,
+direct,postcards,4,2,statement,Soraya: Della lives in Sydney.,report Soraya Della lives Sydney,,,,,
+direct,postcards,4,3,statement,Jun: Mireya works as a nurse.,report Jun Mireya works nurse,,,,,
+direct,postcards,4,4,question,Where does Mireya live?,,,Hobart,Hobart,0.96103682,1
+direct,postcards,4,5,question,What does Mireya do for work?,,,nurse,nurse,0.96103682,1
+direct,postcards,4,6,statement,Finley: Mireya moved to Perth.,report Finley Mireya lives Perth,,,,,
+direct,postcards,4,7,question,Where does Mireya live?,,,Perth,Perth,0.96103682,1
+direct,postcards,4,8,statement,Soraya: Della likes red.,report Soraya Della likes red,,,,,
+direct,postcards,4,9,question,Where does Della live?,,,Sydney,Sydney,0.96103682,1
+direct,postcards,4,10,question,What colour does Mireya like?,,,Unknown,Unknown,0.99887276,1
+direct,choir,4,1,statement,Omar: Cléo helps Inez.,report Omar Cléo helps Inez,,,,,
+direct,choir,4,2,statement,Marit: Cléo trusts Paz.,report Marit Cléo trusts Paz,,,,,
+direct,choir,4,3,statement,Blair: Cleo follows Inez.,report Blair Cleo follows Inez,,,,,
+direct,choir,4,4,question,Who does Cleo follow?,,,Inez,Inez,0.96103682,1
+direct,choir,4,5,question,Who does Cléo trust?,,,Paz,Paz,0.96103682,1
+direct,choir,4,6,question,Who does Cléo help?,,,Inez,Inez,0.96103682,1
+direct,choir,4,7,statement,Omar: Cléo helps Paz.,report Omar Cléo helps Paz,,,,,
+direct,choir,4,8,question,Who does CLÉO help?,,,Paz,Paz,0.96103682,1
+direct,choir,4,9,question,Who does Cleo trust?,,,Unknown,Unknown,0.99887276,1
+direct,reports,4,1,statement,Patrik: Astrid likes gold.,report Patrik Astrid likes gold,,,,,
+direct,reports,4,2,statement,Gwenna: Astrid likes gold.,report Gwenna Astrid likes gold,,,,,
+direct,reports,4,3,statement,Ines: Astrid likes gold.,report Ines Astrid likes gold,,,,,
+direct,reports,4,4,question,What color does Astrid like?,,,gold,gold,0.96103682,1
+direct,reports,4,5,statement,Malik: Astrid likes blue.,report Malik Astrid likes blue,,,,,
+direct,reports,4,6,question,What colour does Astrid like?,,,Conflict,Conflict,0.99826421,1
+direct,reports,4,7,statement,Patrik: Astrid is a teacher.,report Patrik Astrid works teacher,,,,,
+direct,reports,4,8,question,What is Astrid's job?,,,teacher,teacher,0.96103682,1
+direct,reports,4,9,statement,Malik: I retract my claim about Astrid's favourite colour.,withdraw Malik Astrid likes,,,,,
+direct,reports,4,10,question,What colour does Astrid like?,,,gold,gold,0.96103682,1
+direct,reports,4,11,statement,Gwenna: Maybe Astrid likes green.,aside Gwenna Astrid likes green,,,,,
+direct,reports,4,12,question,What colour does Astrid like?,,,gold,gold,0.96103682,1
+conversational,announcement,4,1,statement,Maeve: I live in Darwin.,report Maeve Maeve lives Darwin,,,,,
+conversational,announcement,4,2,statement,Vincent: Maeve is a pilot.,report Vincent Maeve works pilot,,,,,
+conversational,announcement,4,3,statement,Rufus: She likes green.,report Rufus Maeve likes green,,,,,
+conversational,announcement,4,4,question,Where does she live?,,,Darwin,Darwin,0.96103682,1
+conversational,announcement,4,5,question,What's her favorite color?,,,green,green,0.96103682,1
+conversational,announcement,4,6,statement,"Vincent: Actually, she's a baker.",report Vincent Maeve works baker,,,,,
+conversational,announcement,4,7,question,What's Maeve's job?,,,baker,baker,0.96103682,1
+conversational,announcement,4,8,statement,Rufus: I can't remember whether she ever liked gold.,,Negation and combined statements are unsupported.,,,,
+conversational,announcement,4,9,question,What colour does Maeve like?,,,green,green,0.96103682,1
+conversational,announcement,4,10,statement,Maeve: I just moved to Sydney.,aside Maeve Maeve lives Sydney,,,,,
+conversational,announcement,4,11,question,Where does Maeve live?,,,Sydney,Darwin,0.96103682,0
+conversational,workshop,4,1,statement,Keiko: Anders gives Miki a hand.,report Keiko Anders helps Miki,,,,,
+conversational,workshop,4,2,statement,Freddy: Anders trusts Iván.,report Freddy Anders trusts Iván,,,,,
+conversational,workshop,4,3,statement,Beth: Miki follows Anders.,report Beth Miki follows Anders,,,,,
+conversational,workshop,4,4,question,Who does Anders help?,,,Miki,Miki,0.96103682,1
+conversational,workshop,4,5,question,Who has Anders put his trust in?,,Specify a name when the reference is ambiguous.,Iván,,,0
+conversational,workshop,4,6,statement,"Keiko: It's only a guess, but Anders might be helping Iván instead.",,Negation and combined statements are unsupported.,,,,
+conversational,workshop,4,7,question,Who does Anders help?,,,Miki,Miki,0.96103682,1
+conversational,workshop,4,8,statement,Beth: Miki follows Iván these days.,,Unrecognised wording.,,,,
+conversational,workshop,4,9,question,Who does Miki follow?,,,Iván,Anders,0.96103682,0
+conversational,workshop,4,10,statement,"Freddy: Actually, Anders trusts Miki.",report Freddy Anders trusts Miki,,,,,
+conversational,workshop,4,11,question,Who does Anders trust now?,,,Miki,Miki,0.96103682,1
+conversational,reunion,4,1,statement,"Arwen: So, Zohra's a teacher.",report Arwen Zohra works teacher,,,,,
+conversational,reunion,4,2,statement,"Jonas: Last I heard, Zohra was still a teacher.",,Unrecognised wording.,,,,
+conversational,reunion,4,3,statement,Petra: Zohra lives in Sydney.,report Petra Zohra lives Sydney,,,,,
+conversational,reunion,4,4,question,What does Zohra do for a living?,,,teacher,teacher,0.96103682,1
+conversational,reunion,4,5,question,What city does Zohra live in?,,,Sydney,Sydney,0.96103682,1
+conversational,reunion,4,6,statement,Arwen: I was wrong about Zohra's job.,,Unrecognised wording.,,,,
+conversational,reunion,4,7,statement,Jonas: Zohra now works as a nurse.,report Jonas Zohra works nurse,,,,,
+conversational,reunion,4,8,question,What is Zohra's job?,,,nurse,Conflict,0.99826421,0
+conversational,reunion,4,9,statement,Petra: Zohra's favourite colour is blue.,report Petra Zohra likes blue,,,,,
+conversational,reunion,4,10,question,What is Zohra's favourite colour?,,,blue,blue,0.96103682,1
+conversational,reunion,4,11,statement,Arwen: Zohra lives in Perth.,report Arwen Zohra lives Perth,,,,,
+conversational,reunion,4,12,question,Where does Zohra live?,,,Conflict,Conflict,0.99826421,1
+direct,postcards,5,1,statement,Finley: Mireya lives in Hobart.,report Finley Mireya lives Hobart,,,,,
+direct,postcards,5,2,statement,Soraya: Della lives in Sydney.,report Soraya Della lives Sydney,,,,,
+direct,postcards,5,3,statement,Jun: Mireya works as a nurse.,report Jun Mireya works nurse,,,,,
+direct,postcards,5,4,question,Where does Mireya live?,,,Hobart,Hobart,0.96811631,1
+direct,postcards,5,5,question,What does Mireya do for work?,,,nurse,nurse,0.96811631,1
+direct,postcards,5,6,statement,Finley: Mireya moved to Perth.,report Finley Mireya lives Perth,,,,,
+direct,postcards,5,7,question,Where does Mireya live?,,,Perth,Perth,0.96811631,1
+direct,postcards,5,8,statement,Soraya: Della likes red.,report Soraya Della likes red,,,,,
+direct,postcards,5,9,question,Where does Della live?,,,Sydney,Sydney,0.96811631,1
+direct,postcards,5,10,question,What colour does Mireya like?,,,Unknown,Unknown,0.99882797,1
+direct,choir,5,1,statement,Omar: Cléo helps Inez.,report Omar Cléo helps Inez,,,,,
+direct,choir,5,2,statement,Marit: Cléo trusts Paz.,report Marit Cléo trusts Paz,,,,,
+direct,choir,5,3,statement,Blair: Cleo follows Inez.,report Blair Cleo follows Inez,,,,,
+direct,choir,5,4,question,Who does Cleo follow?,,,Inez,Inez,0.96811631,1
+direct,choir,5,5,question,Who does Cléo trust?,,,Paz,Paz,0.96811631,1
+direct,choir,5,6,question,Who does Cléo help?,,,Inez,Inez,0.96811631,1
+direct,choir,5,7,statement,Omar: Cléo helps Paz.,report Omar Cléo helps Paz,,,,,
+direct,choir,5,8,question,Who does CLÉO help?,,,Paz,Paz,0.96811631,1
+direct,choir,5,9,question,Who does Cleo trust?,,,Unknown,Unknown,0.99882797,1
+direct,reports,5,1,statement,Patrik: Astrid likes gold.,report Patrik Astrid likes gold,,,,,
+direct,reports,5,2,statement,Gwenna: Astrid likes gold.,report Gwenna Astrid likes gold,,,,,
+direct,reports,5,3,statement,Ines: Astrid likes gold.,report Ines Astrid likes gold,,,,,
+direct,reports,5,4,question,What color does Astrid like?,,,gold,gold,0.96811631,1
+direct,reports,5,5,statement,Malik: Astrid likes blue.,report Malik Astrid likes blue,,,,,
+direct,reports,5,6,question,What colour does Astrid like?,,,Conflict,Conflict,0.9978805,1
+direct,reports,5,7,statement,Patrik: Astrid is a teacher.,report Patrik Astrid works teacher,,,,,
+direct,reports,5,8,question,What is Astrid's job?,,,teacher,teacher,0.96811631,1
+direct,reports,5,9,statement,Malik: I retract my claim about Astrid's favourite colour.,withdraw Malik Astrid likes,,,,,
+direct,reports,5,10,question,What colour does Astrid like?,,,gold,gold,0.96811631,1
+direct,reports,5,11,statement,Gwenna: Maybe Astrid likes green.,aside Gwenna Astrid likes green,,,,,
+direct,reports,5,12,question,What colour does Astrid like?,,,gold,gold,0.96811631,1
+conversational,announcement,5,1,statement,Maeve: I live in Darwin.,report Maeve Maeve lives Darwin,,,,,
+conversational,announcement,5,2,statement,Vincent: Maeve is a pilot.,report Vincent Maeve works pilot,,,,,
+conversational,announcement,5,3,statement,Rufus: She likes green.,report Rufus Maeve likes green,,,,,
+conversational,announcement,5,4,question,Where does she live?,,,Darwin,Darwin,0.96811631,1
+conversational,announcement,5,5,question,What's her favorite color?,,,green,green,0.96811631,1
+conversational,announcement,5,6,statement,"Vincent: Actually, she's a baker.",report Vincent Maeve works baker,,,,,
+conversational,announcement,5,7,question,What's Maeve's job?,,,baker,baker,0.96811631,1
+conversational,announcement,5,8,statement,Rufus: I can't remember whether she ever liked gold.,,Negation and combined statements are unsupported.,,,,
+conversational,announcement,5,9,question,What colour does Maeve like?,,,green,green,0.96811631,1
+conversational,announcement,5,10,statement,Maeve: I just moved to Sydney.,,Ambiguous sentence.,,,,
+conversational,announcement,5,11,question,Where does Maeve live?,,,Sydney,Darwin,0.96811631,0
+conversational,workshop,5,1,statement,Keiko: Anders gives Miki a hand.,report Keiko Anders helps Miki,,,,,
+conversational,workshop,5,2,statement,Freddy: Anders trusts Iván.,report Freddy Anders trusts Iván,,,,,
+conversational,workshop,5,3,statement,Beth: Miki follows Anders.,report Beth Miki follows Anders,,,,,
+conversational,workshop,5,4,question,Who does Anders help?,,,Miki,Miki,0.96811631,1
+conversational,workshop,5,5,question,Who has Anders put his trust in?,,Specify a name when the reference is ambiguous.,Iván,,,0
+conversational,workshop,5,6,statement,"Keiko: It's only a guess, but Anders might be helping Iván instead.",,Negation and combined statements are unsupported.,,,,
+conversational,workshop,5,7,question,Who does Anders help?,,,Miki,Miki,0.96811631,1
+conversational,workshop,5,8,statement,Beth: Miki follows Iván these days.,,Unrecognised wording.,,,,
+conversational,workshop,5,9,question,Who does Miki follow?,,,Iván,Anders,0.96811631,0
+conversational,workshop,5,10,statement,"Freddy: Actually, Anders trusts Miki.",report Freddy Anders trusts Miki,,,,,
+conversational,workshop,5,11,question,Who does Anders trust now?,,,Miki,Miki,0.96811631,1
+conversational,reunion,5,1,statement,"Arwen: So, Zohra's a teacher.",report Arwen Zohra works teacher,,,,,
+conversational,reunion,5,2,statement,"Jonas: Last I heard, Zohra was still a teacher.",,Unrecognised wording.,,,,
+conversational,reunion,5,3,statement,Petra: Zohra lives in Sydney.,report Petra Zohra lives Sydney,,,,,
+conversational,reunion,5,4,question,What does Zohra do for a living?,,,teacher,teacher,0.96811631,1
+conversational,reunion,5,5,question,What city does Zohra live in?,,,Sydney,Sydney,0.96811631,1
+conversational,reunion,5,6,statement,Arwen: I was wrong about Zohra's job.,,Unrecognised wording.,,,,
+conversational,reunion,5,7,statement,Jonas: Zohra now works as a nurse.,report Jonas Zohra works nurse,,,,,
+conversational,reunion,5,8,question,What is Zohra's job?,,,nurse,Conflict,0.9978805,0
+conversational,reunion,5,9,statement,Petra: Zohra's favourite colour is blue.,report Petra Zohra likes blue,,,,,
+conversational,reunion,5,10,question,What is Zohra's favourite colour?,,,blue,blue,0.96811631,1
+conversational,reunion,5,11,statement,Arwen: Zohra lives in Perth.,report Arwen Zohra lives Perth,,,,,
+conversational,reunion,5,12,question,Where does Zohra live?,,,Conflict,Conflict,0.9978805,1
