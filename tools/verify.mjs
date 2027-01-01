@@ -167,8 +167,8 @@ assert.deepEqual(readFileSync('site/data/'+linkedLab+'.csv'),readFileSync(linked
 assert.deepEqual(readFileSync(linkedOffline),readFileSync(linkedSource+'/viewer/Recall NCA 1.8.html'));
 const linkedScripts=['baseline/viewer/engine.js','viewer/engine.js','viewer/flow.js','viewer/app.js'];
 const linkedBundle=linkedScripts.map(file=>read(linkedSource+'/'+file)).join('\n;\n');
-assert.equal(read('site/'+linkedLab+'.js'),linkedBundle.replace('new ResizeObserver(()=>layout())',
-  'new ResizeObserver(()=>requestAnimationFrame(()=>layout()))'));
+assert.equal(read('site/'+linkedLab+'.js'),linkedBundle.replace('new ResizeObserver(()=>layout()).observe(container)',
+  'window.addEventListener("resize",()=>requestAnimationFrame(()=>layout()))'));
 const conversation=read('site/experiments/recall-conversation/index.html');
 const viewer=read('site/experiments/recall-conversation/study.html');
 for(const path of ['','study.html'])assert.ok(sitemap.includes('https://neuralautomata.com/experiments/recall-conversation/'+path+'</loc>'));

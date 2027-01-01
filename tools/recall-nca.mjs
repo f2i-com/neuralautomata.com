@@ -114,10 +114,11 @@ function buildViewer(write,study,version,script,results,download,previous,extras
   }
   const engines=[script].flat().map(file=>{
     const code=text(file);
-    // With external fonts, rebuilding the graph inside its own resize callback
-    // changes its height during delivery. Let WebKit finish that frame first.
+    // The hosted graph reflows on selection, tab changes and font readiness.
+    // Track viewport changes separately. Observing the graph's own height can
+    // cause a WebKit resize loop while external fonts load.
     return study===ncaLinked&&file==='flow.js'
-      ?code.replace('new ResizeObserver(()=>layout())','new ResizeObserver(()=>requestAnimationFrame(()=>layout()))')
+      ?code.replace('new ResizeObserver(()=>layout()).observe(container)','window.addEventListener("resize",()=>requestAnimationFrame(()=>layout()))')
       :code;
   });
   write(slug+'.js',engines.concat(app,extras.map(text)).join('\n;\n'));
