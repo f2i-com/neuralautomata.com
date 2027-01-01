@@ -1,0 +1,2219 @@
+{
+  "seed": 11,
+  "rows_per_recipe": 10000,
+  "language.generate": {
+    "groups": {
+      "all": {
+        "rows": 10000,
+        "exact": 10000,
+        "link_tokens": 12718,
+        "cue_conflicts": 64,
+        "conflict_rows": 32
+      },
+      "language.build": {
+        "rows": 6766,
+        "exact": 6766,
+        "link_tokens": 9510,
+        "cue_conflicts": 0,
+        "conflict_rows": 0
+      },
+      "depth_3": {
+        "rows": 3813,
+        "exact": 3813,
+        "link_tokens": 7626,
+        "cue_conflicts": 48,
+        "conflict_rows": 24
+      },
+      "city": {
+        "rows": 1198,
+        "exact": 1198,
+        "link_tokens": 1550,
+        "cue_conflicts": 8,
+        "conflict_rows": 4
+      },
+      "depth_1": {
+        "rows": 1637,
+        "exact": 1637,
+        "link_tokens": 0,
+        "cue_conflicts": 0,
+        "conflict_rows": 0
+      },
+      "trusts": {
+        "rows": 1197,
+        "exact": 1197,
+        "link_tokens": 1488,
+        "cue_conflicts": 2,
+        "conflict_rows": 1
+      },
+      "depth_2": {
+        "rows": 2641,
+        "exact": 2641,
+        "link_tokens": 2641,
+        "cue_conflicts": 0,
+        "conflict_rows": 0
+      },
+      "helps": {
+        "rows": 1202,
+        "exact": 1202,
+        "link_tokens": 1549,
+        "cue_conflicts": 6,
+        "conflict_rows": 3
+      },
+      "inverse:helps": {
+        "rows": 284,
+        "exact": 284,
+        "link_tokens": 346,
+        "cue_conflicts": 4,
+        "conflict_rows": 2
+      },
+      "phrases.examples": {
+        "rows": 3234,
+        "exact": 3234,
+        "link_tokens": 3208,
+        "cue_conflicts": 64,
+        "conflict_rows": 32
+      },
+      "inverse:trusts": {
+        "rows": 314,
+        "exact": 314,
+        "link_tokens": 407,
+        "cue_conflicts": 4,
+        "conflict_rows": 2
+      },
+      "job": {
+        "rows": 1256,
+        "exact": 1256,
+        "link_tokens": 1575,
+        "cue_conflicts": 14,
+        "conflict_rows": 7
+      },
+      "follows": {
+        "rows": 1140,
+        "exact": 1140,
+        "link_tokens": 1449,
+        "cue_conflicts": 4,
+        "conflict_rows": 2
+      },
+      "label_order_differs_from_path": {
+        "rows": 720,
+        "exact": 720,
+        "link_tokens": 1440,
+        "cue_conflicts": 0,
+        "conflict_rows": 0
+      },
+      "word_order_differs_from_path": {
+        "rows": 744,
+        "exact": 744,
+        "link_tokens": 1488,
+        "cue_conflicts": 48,
+        "conflict_rows": 24
+      },
+      "colour": {
+        "rows": 1190,
+        "exact": 1190,
+        "link_tokens": 1521,
+        "cue_conflicts": 4,
+        "conflict_rows": 2
+      },
+      "depth_0": {
+        "rows": 1909,
+        "exact": 1909,
+        "link_tokens": 2451,
+        "cue_conflicts": 16,
+        "conflict_rows": 8
+      },
+      "reject": {
+        "rows": 1909,
+        "exact": 1909,
+        "link_tokens": 2451,
+        "cue_conflicts": 16,
+        "conflict_rows": 8
+      },
+      "inverse:follows": {
+        "rows": 310,
+        "exact": 310,
+        "link_tokens": 382,
+        "cue_conflicts": 2,
+        "conflict_rows": 1
+      }
+    },
+    "role_counts_by_id": [
+      [
+        0,
+        "skip",
+        158557
+      ],
+      [
+        1,
+        "open",
+        4087
+      ],
+      [
+        2,
+        "trusts",
+        2404
+      ],
+      [
+        3,
+        "follows",
+        2487
+      ],
+      [
+        4,
+        "helps",
+        2404
+      ],
+      [
+        5,
+        "prefix:trusts",
+        1813
+      ],
+      [
+        6,
+        "prefix:follows",
+        1805
+      ],
+      [
+        7,
+        "prefix:helps",
+        1805
+      ],
+      [
+        8,
+        "trusts",
+        1197
+      ],
+      [
+        9,
+        "city",
+        1198
+      ],
+      [
+        10,
+        "helps",
+        1202
+      ],
+      [
+        11,
+        "follows",
+        1140
+      ],
+      [
+        12,
+        "colour",
+        1190
+      ],
+      [
+        13,
+        "job",
+        1256
+      ],
+      [
+        14,
+        "inverse:trusts",
+        314
+      ],
+      [
+        15,
+        "inverse:follows",
+        310
+      ],
+      [
+        16,
+        "inverse:helps",
+        284
+      ]
+    ],
+    "distinct_valid_paths": 117,
+    "possible_valid_paths": 117,
+    "plan_mismatches": [],
+    "cue_conflicts": [
+      {
+        "row": 24,
+        "source": "phrases.examples",
+        "question": "Find out the individual helped by the person whom Lou follows and What will this individual do tomorrow please.",
+        "expected": null,
+        "decoded": null,
+        "roles": [
+          [
+            "helped",
+            "link",
+            "follows"
+          ],
+          [
+            "Lou",
+            "start",
+            "P7"
+          ],
+          [
+            "follows",
+            "link",
+            "helps"
+          ]
+        ]
+      },
+      {
+        "row": 124,
+        "source": "phrases.examples",
+        "question": "For a moment, Find the individual trusted by the one Naomi follows, then Which city did the next one live in last year?",
+        "expected": null,
+        "decoded": null,
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Naomi",
+            "start",
+            "P8"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ]
+        ]
+      },
+      {
+        "row": 264,
+        "source": "phrases.examples",
+        "question": "Could you remind me, Find the individual trusted by the friend Kerry helps. What does the next one like right now?",
+        "expected": null,
+        "decoded": null,
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "helps"
+          ],
+          [
+            "Kerry",
+            "start",
+            "P5"
+          ],
+          [
+            "helps",
+            "link",
+            "trusts"
+          ]
+        ]
+      },
+      {
+        "row": 342,
+        "source": "phrases.examples",
+        "question": "Can you tell me Find out the one helped by the person whom Art trusts and Who are the ones that trust the next one now?",
+        "expected": [
+          "P9",
+          [
+            "trusts",
+            "helps",
+            "inverse:trusts"
+          ]
+        ],
+        "decoded": [
+          "P9",
+          [
+            "trusts",
+            "helps",
+            "inverse:trusts"
+          ]
+        ],
+        "roles": [
+          [
+            "helped",
+            "link",
+            "trusts"
+          ],
+          [
+            "Art",
+            "start",
+            "P9"
+          ],
+          [
+            "trusts",
+            "link",
+            "helps"
+          ],
+          [
+            "trust",
+            "target",
+            "inverse:trusts"
+          ]
+        ]
+      },
+      {
+        "row": 802,
+        "source": "phrases.examples",
+        "question": "Could you remind me, Go to the one helped by the person whom Emil trusts. Which person helps the last person.",
+        "expected": [
+          "P2",
+          [
+            "trusts",
+            "helps",
+            "inverse:helps"
+          ]
+        ],
+        "decoded": [
+          "P2",
+          [
+            "trusts",
+            "helps",
+            "inverse:helps"
+          ]
+        ],
+        "roles": [
+          [
+            "helped",
+            "link",
+            "trusts"
+          ],
+          [
+            "Emil",
+            "start",
+            "P2"
+          ],
+          [
+            "trusts",
+            "link",
+            "helps"
+          ],
+          [
+            "helps",
+            "target",
+            "inverse:helps"
+          ]
+        ]
+      },
+      {
+        "row": 1331,
+        "source": "phrases.examples",
+        "question": "Check the one followed by the friend Otto helps and What is the latter’s job, by the way?",
+        "expected": [
+          "P6",
+          [
+            "helps",
+            "follows",
+            "job"
+          ]
+        ],
+        "decoded": [
+          "P6",
+          [
+            "helps",
+            "follows",
+            "job"
+          ]
+        ],
+        "roles": [
+          [
+            "followed",
+            "link",
+            "helps"
+          ],
+          [
+            "Otto",
+            "start",
+            "P6"
+          ],
+          [
+            "helps",
+            "link",
+            "follows"
+          ],
+          [
+            "job",
+            "target",
+            "job"
+          ]
+        ]
+      },
+      {
+        "row": 1548,
+        "source": "phrases.examples",
+        "question": "Please Find the individual trusted by the friend Zoe follows, then Who does this person believe in by the way?",
+        "expected": [
+          "P10",
+          [
+            "follows",
+            "trusts",
+            "trusts"
+          ]
+        ],
+        "decoded": [
+          "P10",
+          [
+            "follows",
+            "trusts",
+            "trusts"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Zoe",
+            "start",
+            "P10"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ],
+          [
+            "believe",
+            "target",
+            "trusts"
+          ]
+        ]
+      },
+      {
+        "row": 1660,
+        "source": "phrases.examples",
+        "question": "Can you tell me Start with the one followed by the friend Alba trusts. Who no longer follows the previous person.",
+        "expected": null,
+        "decoded": null,
+        "roles": [
+          [
+            "followed",
+            "link",
+            "trusts"
+          ],
+          [
+            "Alba",
+            "start",
+            "P10"
+          ],
+          [
+            "trusts",
+            "link",
+            "follows"
+          ]
+        ]
+      },
+      {
+        "row": 2220,
+        "source": "phrases.examples",
+        "question": "Please Take the one trusted by the person Henri follows, then Who is given help by the next one, by the way?",
+        "expected": [
+          "P1",
+          [
+            "follows",
+            "trusts",
+            "helps"
+          ]
+        ],
+        "decoded": [
+          "P1",
+          [
+            "follows",
+            "trusts",
+            "helps"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Henri",
+            "start",
+            "P1"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ],
+          [
+            "help",
+            "target",
+            "helps"
+          ]
+        ]
+      },
+      {
+        "row": 2524,
+        "source": "phrases.examples",
+        "question": "Can you tell me Next find the one helped by the one Naomi trusts, then Who is it that one follows.",
+        "expected": [
+          "P4",
+          [
+            "trusts",
+            "helps",
+            "follows"
+          ]
+        ],
+        "decoded": [
+          "P4",
+          [
+            "trusts",
+            "helps",
+            "follows"
+          ]
+        ],
+        "roles": [
+          [
+            "helped",
+            "link",
+            "trusts"
+          ],
+          [
+            "Naomi",
+            "start",
+            "P4"
+          ],
+          [
+            "trusts",
+            "link",
+            "helps"
+          ],
+          [
+            "follows",
+            "target",
+            "follows"
+          ]
+        ]
+      },
+      {
+        "row": 2918,
+        "source": "phrases.examples",
+        "question": "Please Take the one followed by the person Alba trusts, then Which job is listed for the one you just found please.",
+        "expected": [
+          "P7",
+          [
+            "trusts",
+            "follows",
+            "job"
+          ]
+        ],
+        "decoded": [
+          "P7",
+          [
+            "trusts",
+            "follows",
+            "job"
+          ]
+        ],
+        "roles": [
+          [
+            "followed",
+            "link",
+            "trusts"
+          ],
+          [
+            "Alba",
+            "start",
+            "P7"
+          ],
+          [
+            "trusts",
+            "link",
+            "follows"
+          ],
+          [
+            "job",
+            "target",
+            "job"
+          ]
+        ]
+      },
+      {
+        "row": 3289,
+        "source": "phrases.examples",
+        "question": "So, Check the one trusted by the one Iris follows and Where is the same person living now?",
+        "expected": [
+          "P4",
+          [
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "decoded": [
+          "P4",
+          [
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Iris",
+            "start",
+            "P4"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ],
+          [
+            "living",
+            "target",
+            "city"
+          ]
+        ]
+      },
+      {
+        "row": 3917,
+        "source": "phrases.examples",
+        "question": "For a moment, Take the one trusted by the friend Naomi follows, then Who is helped by that one again?",
+        "expected": [
+          "P6",
+          [
+            "follows",
+            "trusts",
+            "helps"
+          ]
+        ],
+        "decoded": [
+          "P6",
+          [
+            "follows",
+            "trusts",
+            "helps"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Naomi",
+            "start",
+            "P6"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ],
+          [
+            "helped",
+            "target",
+            "helps"
+          ]
+        ]
+      },
+      {
+        "row": 4192,
+        "source": "phrases.examples",
+        "question": "Would you mind telling me Check the one trusted by the person whom Fran helps and Which city is the same person in?",
+        "expected": [
+          "P3",
+          [
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "decoded": [
+          "P3",
+          [
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "helps"
+          ],
+          [
+            "Fran",
+            "start",
+            "P3"
+          ],
+          [
+            "helps",
+            "link",
+            "trusts"
+          ],
+          [
+            "city",
+            "target",
+            "city"
+          ]
+        ]
+      },
+      {
+        "row": 6289,
+        "source": "phrases.examples",
+        "question": "I would like to know, Find the individual trusted by the friend Art helps. Who has trusted the recipient?",
+        "expected": [
+          "P5",
+          [
+            "helps",
+            "trusts",
+            "inverse:trusts"
+          ]
+        ],
+        "decoded": [
+          "P5",
+          [
+            "helps",
+            "trusts",
+            "inverse:trusts"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "helps"
+          ],
+          [
+            "Art",
+            "start",
+            "P5"
+          ],
+          [
+            "helps",
+            "link",
+            "trusts"
+          ],
+          [
+            "trusted",
+            "target",
+            "inverse:trusts"
+          ]
+        ]
+      },
+      {
+        "row": 6689,
+        "source": "phrases.examples",
+        "question": "Quick question. Start with the one followed by the person Iris helps. Where is the recipient currently living these days?",
+        "expected": [
+          "P8",
+          [
+            "helps",
+            "follows",
+            "city"
+          ]
+        ],
+        "decoded": [
+          "P8",
+          [
+            "helps",
+            "follows",
+            "city"
+          ]
+        ],
+        "roles": [
+          [
+            "followed",
+            "link",
+            "helps"
+          ],
+          [
+            "Iris",
+            "start",
+            "P8"
+          ],
+          [
+            "helps",
+            "link",
+            "follows"
+          ],
+          [
+            "living",
+            "target",
+            "city"
+          ]
+        ]
+      },
+      {
+        "row": 6832,
+        "source": "phrases.examples",
+        "question": "Would you mind telling me First find the individual trusted by the person whom Iris follows, then What job is this individual doing?",
+        "expected": [
+          "P5",
+          [
+            "follows",
+            "trusts",
+            "job"
+          ]
+        ],
+        "decoded": [
+          "P5",
+          [
+            "follows",
+            "trusts",
+            "job"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Iris",
+            "start",
+            "P5"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ],
+          [
+            "job",
+            "target",
+            "job"
+          ]
+        ]
+      },
+      {
+        "row": 7070,
+        "source": "phrases.examples",
+        "question": "Could you remind me, Find the individual followed by the person whom Alba helps, then What does the recipient do as a job by the way?",
+        "expected": [
+          "P1",
+          [
+            "helps",
+            "follows",
+            "job"
+          ]
+        ],
+        "decoded": [
+          "P1",
+          [
+            "helps",
+            "follows",
+            "job"
+          ]
+        ],
+        "roles": [
+          [
+            "followed",
+            "link",
+            "helps"
+          ],
+          [
+            "Alba",
+            "start",
+            "P1"
+          ],
+          [
+            "helps",
+            "link",
+            "follows"
+          ],
+          [
+            "job",
+            "target",
+            "job"
+          ]
+        ]
+      },
+      {
+        "row": 7071,
+        "source": "phrases.examples",
+        "question": "I wonder, Take the individual trusted by the friend Fran helps, then Who is the last person following, by the way?",
+        "expected": [
+          "P9",
+          [
+            "helps",
+            "trusts",
+            "follows"
+          ]
+        ],
+        "decoded": [
+          "P9",
+          [
+            "helps",
+            "trusts",
+            "follows"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "helps"
+          ],
+          [
+            "Fran",
+            "start",
+            "P9"
+          ],
+          [
+            "helps",
+            "link",
+            "trusts"
+          ],
+          [
+            "following",
+            "target",
+            "follows"
+          ]
+        ]
+      },
+      {
+        "row": 7117,
+        "source": "phrases.examples",
+        "question": "Quick question. Start with the individual helped by the one Otto follows. What is the favorite color of that one again?",
+        "expected": [
+          "P2",
+          [
+            "follows",
+            "helps",
+            "colour"
+          ]
+        ],
+        "decoded": [
+          "P2",
+          [
+            "follows",
+            "helps",
+            "colour"
+          ]
+        ],
+        "roles": [
+          [
+            "helped",
+            "link",
+            "follows"
+          ],
+          [
+            "Otto",
+            "start",
+            "P2"
+          ],
+          [
+            "follows",
+            "link",
+            "helps"
+          ],
+          [
+            "color",
+            "target",
+            "colour"
+          ]
+        ]
+      },
+      {
+        "row": 7608,
+        "source": "phrases.examples",
+        "question": "Look up the one followed by the one Emil trusts. Who does the next one support now?",
+        "expected": [
+          "P3",
+          [
+            "trusts",
+            "follows",
+            "helps"
+          ]
+        ],
+        "decoded": [
+          "P3",
+          [
+            "trusts",
+            "follows",
+            "helps"
+          ]
+        ],
+        "roles": [
+          [
+            "followed",
+            "link",
+            "trusts"
+          ],
+          [
+            "Emil",
+            "start",
+            "P3"
+          ],
+          [
+            "trusts",
+            "link",
+            "follows"
+          ],
+          [
+            "support",
+            "target",
+            "helps"
+          ]
+        ]
+      },
+      {
+        "row": 7666,
+        "source": "phrases.examples",
+        "question": "I wonder, Check the individual followed by the person whom Lee trusts and Which people help that person right now?",
+        "expected": [
+          "P4",
+          [
+            "trusts",
+            "follows",
+            "inverse:helps"
+          ]
+        ],
+        "decoded": [
+          "P4",
+          [
+            "trusts",
+            "follows",
+            "inverse:helps"
+          ]
+        ],
+        "roles": [
+          [
+            "followed",
+            "link",
+            "trusts"
+          ],
+          [
+            "Lee",
+            "start",
+            "P4"
+          ],
+          [
+            "trusts",
+            "link",
+            "follows"
+          ],
+          [
+            "help",
+            "target",
+            "inverse:helps"
+          ]
+        ]
+      },
+      {
+        "row": 7802,
+        "source": "phrases.examples",
+        "question": "Could you remind me, Find out the one trusted by the one Otto follows and Who follows the last person, by the way?",
+        "expected": [
+          "P8",
+          [
+            "follows",
+            "trusts",
+            "inverse:follows"
+          ]
+        ],
+        "decoded": [
+          "P8",
+          [
+            "follows",
+            "trusts",
+            "inverse:follows"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Otto",
+            "start",
+            "P8"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ],
+          [
+            "follows",
+            "target",
+            "inverse:follows"
+          ]
+        ]
+      },
+      {
+        "row": 8036,
+        "source": "phrases.examples",
+        "question": "Quick question. Look at the individual followed by the friend Henri helps and Which colour is that one into please.",
+        "expected": [
+          "P3",
+          [
+            "helps",
+            "follows",
+            "colour"
+          ]
+        ],
+        "decoded": [
+          "P3",
+          [
+            "helps",
+            "follows",
+            "colour"
+          ]
+        ],
+        "roles": [
+          [
+            "followed",
+            "link",
+            "helps"
+          ],
+          [
+            "Henri",
+            "start",
+            "P3"
+          ],
+          [
+            "helps",
+            "link",
+            "follows"
+          ],
+          [
+            "colour",
+            "target",
+            "colour"
+          ]
+        ]
+      },
+      {
+        "row": 8175,
+        "source": "phrases.examples",
+        "question": "I wonder, Find out the individual trusted by the person Iris helps and How many people does this person trust?",
+        "expected": null,
+        "decoded": null,
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "helps"
+          ],
+          [
+            "Iris",
+            "start",
+            "P1"
+          ],
+          [
+            "helps",
+            "link",
+            "trusts"
+          ]
+        ]
+      },
+      {
+        "row": 8410,
+        "source": "phrases.examples",
+        "question": "Would you mind telling me Check the one helped by the person whom Otto follows and What type of food does the same person like",
+        "expected": null,
+        "decoded": null,
+        "roles": [
+          [
+            "helped",
+            "link",
+            "follows"
+          ],
+          [
+            "Otto",
+            "start",
+            "P11"
+          ],
+          [
+            "follows",
+            "link",
+            "helps"
+          ]
+        ]
+      },
+      {
+        "row": 8885,
+        "source": "phrases.examples",
+        "question": "Could you remind me, Find out the individual followed by the person whom Art helps and What is the favourite movie of the latter?",
+        "expected": null,
+        "decoded": null,
+        "roles": [
+          [
+            "followed",
+            "link",
+            "helps"
+          ],
+          [
+            "Art",
+            "start",
+            "P4"
+          ],
+          [
+            "helps",
+            "link",
+            "follows"
+          ]
+        ]
+      },
+      {
+        "row": 8926,
+        "source": "phrases.examples",
+        "question": "I wonder, Take the one helped by the person Fran follows, then What is the home city of the same person again?",
+        "expected": [
+          "P6",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "decoded": [
+          "P6",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "roles": [
+          [
+            "helped",
+            "link",
+            "follows"
+          ],
+          [
+            "Fran",
+            "start",
+            "P6"
+          ],
+          [
+            "follows",
+            "link",
+            "helps"
+          ],
+          [
+            "city",
+            "target",
+            "city"
+          ]
+        ]
+      },
+      {
+        "row": 9270,
+        "source": "phrases.examples",
+        "question": "Look up the individual trusted by the friend Lee helps. What does this individual do?",
+        "expected": [
+          "P6",
+          [
+            "helps",
+            "trusts",
+            "job"
+          ]
+        ],
+        "decoded": [
+          "P6",
+          [
+            "helps",
+            "trusts",
+            "job"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "helps"
+          ],
+          [
+            "Lee",
+            "start",
+            "P6"
+          ],
+          [
+            "helps",
+            "link",
+            "trusts"
+          ],
+          [
+            "do",
+            "target",
+            "job"
+          ]
+        ]
+      },
+      {
+        "row": 9314,
+        "source": "phrases.examples",
+        "question": "Find the one helped by the one Henri trusts, then What does the latter work as these days?",
+        "expected": [
+          "P1",
+          [
+            "trusts",
+            "helps",
+            "job"
+          ]
+        ],
+        "decoded": [
+          "P1",
+          [
+            "trusts",
+            "helps",
+            "job"
+          ]
+        ],
+        "roles": [
+          [
+            "helped",
+            "link",
+            "trusts"
+          ],
+          [
+            "Henri",
+            "start",
+            "P1"
+          ],
+          [
+            "trusts",
+            "link",
+            "helps"
+          ],
+          [
+            "work",
+            "target",
+            "job"
+          ]
+        ]
+      },
+      {
+        "row": 9490,
+        "source": "phrases.examples",
+        "question": "Quick question. Start with the one followed by the friend Alba trusts. Who does the previous person love by the way?",
+        "expected": null,
+        "decoded": null,
+        "roles": [
+          [
+            "followed",
+            "link",
+            "trusts"
+          ],
+          [
+            "Alba",
+            "start",
+            "P0"
+          ],
+          [
+            "trusts",
+            "link",
+            "follows"
+          ]
+        ]
+      },
+      {
+        "row": 9745,
+        "source": "phrases.examples",
+        "question": "I would like to know, Check the one trusted by the one Alba follows and How does the latter make a living again?",
+        "expected": [
+          "P4",
+          [
+            "follows",
+            "trusts",
+            "job"
+          ]
+        ],
+        "decoded": [
+          "P4",
+          [
+            "follows",
+            "trusts",
+            "job"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Alba",
+            "start",
+            "P4"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ],
+          [
+            "living",
+            "target",
+            "job"
+          ]
+        ]
+      }
+    ]
+  },
+  "variety.varied": {
+    "groups": {
+      "all": {
+        "rows": 10000,
+        "exact": 10000,
+        "link_tokens": 13810,
+        "cue_conflicts": 28,
+        "conflict_rows": 14
+      },
+      "language.build": {
+        "rows": 3585,
+        "exact": 3585,
+        "link_tokens": 5053,
+        "cue_conflicts": 0,
+        "conflict_rows": 0
+      },
+      "depth_3": {
+        "rows": 4543,
+        "exact": 4543,
+        "link_tokens": 9086,
+        "cue_conflicts": 20,
+        "conflict_rows": 10
+      },
+      "city": {
+        "rows": 1295,
+        "exact": 1295,
+        "link_tokens": 1823,
+        "cue_conflicts": 4,
+        "conflict_rows": 2
+      },
+      "variety.complex_example": {
+        "rows": 4682,
+        "exact": 4682,
+        "link_tokens": 7022,
+        "cue_conflicts": 0,
+        "conflict_rows": 0
+      },
+      "colour": {
+        "rows": 1259,
+        "exact": 1259,
+        "link_tokens": 1749,
+        "cue_conflicts": 0,
+        "conflict_rows": 0
+      },
+      "inverse:helps": {
+        "rows": 237,
+        "exact": 237,
+        "link_tokens": 320,
+        "cue_conflicts": 2,
+        "conflict_rows": 1
+      },
+      "depth_1": {
+        "rows": 1362,
+        "exact": 1362,
+        "link_tokens": 0,
+        "cue_conflicts": 0,
+        "conflict_rows": 0
+      },
+      "trusts": {
+        "rows": 1217,
+        "exact": 1217,
+        "link_tokens": 1666,
+        "cue_conflicts": 2,
+        "conflict_rows": 1
+      },
+      "job": {
+        "rows": 1321,
+        "exact": 1321,
+        "link_tokens": 1774,
+        "cue_conflicts": 4,
+        "conflict_rows": 2
+      },
+      "helps": {
+        "rows": 1291,
+        "exact": 1291,
+        "link_tokens": 1810,
+        "cue_conflicts": 4,
+        "conflict_rows": 2
+      },
+      "depth_2": {
+        "rows": 2483,
+        "exact": 2483,
+        "link_tokens": 2483,
+        "cue_conflicts": 0,
+        "conflict_rows": 0
+      },
+      "phrases.examples": {
+        "rows": 1733,
+        "exact": 1733,
+        "link_tokens": 1735,
+        "cue_conflicts": 28,
+        "conflict_rows": 14
+      },
+      "inverse:trusts": {
+        "rows": 265,
+        "exact": 265,
+        "link_tokens": 365,
+        "cue_conflicts": 2,
+        "conflict_rows": 1
+      },
+      "follows": {
+        "rows": 1242,
+        "exact": 1242,
+        "link_tokens": 1715,
+        "cue_conflicts": 2,
+        "conflict_rows": 1
+      },
+      "label_order_differs_from_path": {
+        "rows": 631,
+        "exact": 631,
+        "link_tokens": 1262,
+        "cue_conflicts": 0,
+        "conflict_rows": 0
+      },
+      "word_order_differs_from_path": {
+        "rows": 641,
+        "exact": 641,
+        "link_tokens": 1282,
+        "cue_conflicts": 20,
+        "conflict_rows": 10
+      },
+      "inverse:follows": {
+        "rows": 261,
+        "exact": 261,
+        "link_tokens": 347,
+        "cue_conflicts": 0,
+        "conflict_rows": 0
+      },
+      "depth_0": {
+        "rows": 1612,
+        "exact": 1612,
+        "link_tokens": 2241,
+        "cue_conflicts": 8,
+        "conflict_rows": 4
+      },
+      "reject": {
+        "rows": 1612,
+        "exact": 1612,
+        "link_tokens": 2241,
+        "cue_conflicts": 8,
+        "conflict_rows": 4
+      }
+    },
+    "role_counts_by_id": [
+      [
+        0,
+        "skip",
+        162665
+      ],
+      [
+        1,
+        "open",
+        4665
+      ],
+      [
+        2,
+        "trusts",
+        2823
+      ],
+      [
+        3,
+        "follows",
+        2895
+      ],
+      [
+        4,
+        "helps",
+        2767
+      ],
+      [
+        5,
+        "prefix:trusts",
+        1816
+      ],
+      [
+        6,
+        "prefix:follows",
+        1742
+      ],
+      [
+        7,
+        "prefix:helps",
+        1767
+      ],
+      [
+        8,
+        "trusts",
+        1217
+      ],
+      [
+        9,
+        "city",
+        1295
+      ],
+      [
+        10,
+        "helps",
+        1291
+      ],
+      [
+        11,
+        "follows",
+        1242
+      ],
+      [
+        12,
+        "colour",
+        1259
+      ],
+      [
+        13,
+        "job",
+        1321
+      ],
+      [
+        14,
+        "inverse:trusts",
+        265
+      ],
+      [
+        15,
+        "inverse:follows",
+        261
+      ],
+      [
+        16,
+        "inverse:helps",
+        237
+      ]
+    ],
+    "distinct_valid_paths": 117,
+    "possible_valid_paths": 117,
+    "plan_mismatches": [],
+    "cue_conflicts": [
+      {
+        "row": 44,
+        "source": "phrases.examples",
+        "question": "Find out the individual helped by the person whom Lou follows and What will this individual do tomorrow please.",
+        "expected": null,
+        "decoded": null,
+        "roles": [
+          [
+            "helped",
+            "link",
+            "follows"
+          ],
+          [
+            "Lou",
+            "start",
+            "P7"
+          ],
+          [
+            "follows",
+            "link",
+            "helps"
+          ]
+        ]
+      },
+      {
+        "row": 221,
+        "source": "phrases.examples",
+        "question": "For a moment, Find the individual trusted by the one Naomi follows, then Which city did the next one live in last year?",
+        "expected": null,
+        "decoded": null,
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Naomi",
+            "start",
+            "P8"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ]
+        ]
+      },
+      {
+        "row": 497,
+        "source": "phrases.examples",
+        "question": "Could you remind me, Find the individual trusted by the friend Kerry helps. What does the next one like right now?",
+        "expected": null,
+        "decoded": null,
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "helps"
+          ],
+          [
+            "Kerry",
+            "start",
+            "P5"
+          ],
+          [
+            "helps",
+            "link",
+            "trusts"
+          ]
+        ]
+      },
+      {
+        "row": 663,
+        "source": "phrases.examples",
+        "question": "Can you tell me Find out the one helped by the person whom Art trusts and Who are the ones that trust the next one now?",
+        "expected": [
+          "P9",
+          [
+            "trusts",
+            "helps",
+            "inverse:trusts"
+          ]
+        ],
+        "decoded": [
+          "P9",
+          [
+            "trusts",
+            "helps",
+            "inverse:trusts"
+          ]
+        ],
+        "roles": [
+          [
+            "helped",
+            "link",
+            "trusts"
+          ],
+          [
+            "Art",
+            "start",
+            "P9"
+          ],
+          [
+            "trusts",
+            "link",
+            "helps"
+          ],
+          [
+            "trust",
+            "target",
+            "inverse:trusts"
+          ]
+        ]
+      },
+      {
+        "row": 1514,
+        "source": "phrases.examples",
+        "question": "Could you remind me, Go to the one helped by the person whom Emil trusts. Which person helps the last person.",
+        "expected": [
+          "P2",
+          [
+            "trusts",
+            "helps",
+            "inverse:helps"
+          ]
+        ],
+        "decoded": [
+          "P2",
+          [
+            "trusts",
+            "helps",
+            "inverse:helps"
+          ]
+        ],
+        "roles": [
+          [
+            "helped",
+            "link",
+            "trusts"
+          ],
+          [
+            "Emil",
+            "start",
+            "P2"
+          ],
+          [
+            "trusts",
+            "link",
+            "helps"
+          ],
+          [
+            "helps",
+            "target",
+            "inverse:helps"
+          ]
+        ]
+      },
+      {
+        "row": 2489,
+        "source": "phrases.examples",
+        "question": "Check the one followed by the friend Otto helps and What is the latter’s job, by the way?",
+        "expected": [
+          "P6",
+          [
+            "helps",
+            "follows",
+            "job"
+          ]
+        ],
+        "decoded": [
+          "P6",
+          [
+            "helps",
+            "follows",
+            "job"
+          ]
+        ],
+        "roles": [
+          [
+            "followed",
+            "link",
+            "helps"
+          ],
+          [
+            "Otto",
+            "start",
+            "P6"
+          ],
+          [
+            "helps",
+            "link",
+            "follows"
+          ],
+          [
+            "job",
+            "target",
+            "job"
+          ]
+        ]
+      },
+      {
+        "row": 2882,
+        "source": "phrases.examples",
+        "question": "Please Find the individual trusted by the friend Zoe follows, then Who does this person believe in by the way?",
+        "expected": [
+          "P10",
+          [
+            "follows",
+            "trusts",
+            "trusts"
+          ]
+        ],
+        "decoded": [
+          "P10",
+          [
+            "follows",
+            "trusts",
+            "trusts"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Zoe",
+            "start",
+            "P10"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ],
+          [
+            "believe",
+            "target",
+            "trusts"
+          ]
+        ]
+      },
+      {
+        "row": 3094,
+        "source": "phrases.examples",
+        "question": "Can you tell me Start with the one followed by the friend Alba trusts. Who no longer follows the previous person.",
+        "expected": null,
+        "decoded": null,
+        "roles": [
+          [
+            "followed",
+            "link",
+            "trusts"
+          ],
+          [
+            "Alba",
+            "start",
+            "P10"
+          ],
+          [
+            "trusts",
+            "link",
+            "follows"
+          ]
+        ]
+      },
+      {
+        "row": 4169,
+        "source": "phrases.examples",
+        "question": "Please Take the one trusted by the person Henri follows, then Who is given help by the next one, by the way?",
+        "expected": [
+          "P1",
+          [
+            "follows",
+            "trusts",
+            "helps"
+          ]
+        ],
+        "decoded": [
+          "P1",
+          [
+            "follows",
+            "trusts",
+            "helps"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Henri",
+            "start",
+            "P1"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ],
+          [
+            "help",
+            "target",
+            "helps"
+          ]
+        ]
+      },
+      {
+        "row": 4740,
+        "source": "phrases.examples",
+        "question": "Can you tell me Next find the one helped by the one Naomi trusts, then Who is it that one follows.",
+        "expected": [
+          "P4",
+          [
+            "trusts",
+            "helps",
+            "follows"
+          ]
+        ],
+        "decoded": [
+          "P4",
+          [
+            "trusts",
+            "helps",
+            "follows"
+          ]
+        ],
+        "roles": [
+          [
+            "helped",
+            "link",
+            "trusts"
+          ],
+          [
+            "Naomi",
+            "start",
+            "P4"
+          ],
+          [
+            "trusts",
+            "link",
+            "helps"
+          ],
+          [
+            "follows",
+            "target",
+            "follows"
+          ]
+        ]
+      },
+      {
+        "row": 5507,
+        "source": "phrases.examples",
+        "question": "Please Take the one followed by the person Alba trusts, then Which job is listed for the one you just found please.",
+        "expected": [
+          "P7",
+          [
+            "trusts",
+            "follows",
+            "job"
+          ]
+        ],
+        "decoded": [
+          "P7",
+          [
+            "trusts",
+            "follows",
+            "job"
+          ]
+        ],
+        "roles": [
+          [
+            "followed",
+            "link",
+            "trusts"
+          ],
+          [
+            "Alba",
+            "start",
+            "P7"
+          ],
+          [
+            "trusts",
+            "link",
+            "follows"
+          ],
+          [
+            "job",
+            "target",
+            "job"
+          ]
+        ]
+      },
+      {
+        "row": 6195,
+        "source": "phrases.examples",
+        "question": "So, Check the one trusted by the one Iris follows and Where is the same person living now?",
+        "expected": [
+          "P4",
+          [
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "decoded": [
+          "P4",
+          [
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Iris",
+            "start",
+            "P4"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ],
+          [
+            "living",
+            "target",
+            "city"
+          ]
+        ]
+      },
+      {
+        "row": 7348,
+        "source": "phrases.examples",
+        "question": "For a moment, Take the one trusted by the friend Naomi follows, then Who is helped by that one again?",
+        "expected": [
+          "P6",
+          [
+            "follows",
+            "trusts",
+            "helps"
+          ]
+        ],
+        "decoded": [
+          "P6",
+          [
+            "follows",
+            "trusts",
+            "helps"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "follows"
+          ],
+          [
+            "Naomi",
+            "start",
+            "P6"
+          ],
+          [
+            "follows",
+            "link",
+            "trusts"
+          ],
+          [
+            "helped",
+            "target",
+            "helps"
+          ]
+        ]
+      },
+      {
+        "row": 7850,
+        "source": "phrases.examples",
+        "question": "Would you mind telling me Check the one trusted by the person whom Fran helps and Which city is the same person in?",
+        "expected": [
+          "P3",
+          [
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "decoded": [
+          "P3",
+          [
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "roles": [
+          [
+            "trusted",
+            "link",
+            "helps"
+          ],
+          [
+            "Fran",
+            "start",
+            "P3"
+          ],
+          [
+            "helps",
+            "link",
+            "trusts"
+          ],
+          [
+            "city",
+            "target",
+            "city"
+          ]
+        ]
+      }
+    ]
+  }
+}
