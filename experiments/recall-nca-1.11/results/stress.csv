@@ -1,0 +1,61 @@
+scenario,form,version,trials,exact,expected_n,extra_n,missing_n,errors_n,board_ok,target_ok,target_n
+All,All,1.10,1500,960,3480,0,600,2020,960,2520,3120
+All,All,1.11,1500,1500,3480,0,0,60,1500,3120,3120
+All,Deferred,1.10,300,0,900,0,360,720,0,300,660
+All,Deferred,1.11,300,300,900,0,0,60,300,660,660
+All,Explicit,1.10,360,360,1140,0,0,0,360,780,780
+All,Explicit,1.11,360,360,1140,0,0,0,360,780,780
+All,Immediate,1.10,240,0,720,0,240,440,0,240,480
+All,Immediate,1.11,240,240,720,0,0,0,240,480,480
+All,No transfer,1.10,600,600,720,0,0,860,600,1200,1200
+All,No transfer,1.11,600,600,720,0,0,0,600,1200,1200
+Both agree,No transfer,1.10,60,60,120,0,0,110,60,120,120
+Both agree,No transfer,1.11,60,60,120,0,0,0,60,120,120
+Both differ,No transfer,1.10,60,60,120,0,0,110,60,120,120
+Both differ,No transfer,1.11,60,60,120,0,0,0,60,120,120
+Both unknown,No transfer,1.10,60,60,0,0,0,110,60,120,120
+Both unknown,No transfer,1.11,60,60,0,0,0,0,60,120,120
+Chain,Deferred,1.10,60,0,180,0,120,220,0,60,180
+Chain,Deferred,1.11,60,60,180,0,0,0,60,180,180
+Chain,Explicit,1.10,60,60,180,0,0,0,60,180,180
+Chain,Explicit,1.11,60,60,180,0,0,0,60,180,180
+Direct,Explicit,1.10,60,60,120,0,0,0,60,120,120
+Direct,Explicit,1.11,60,60,120,0,0,0,60,120,120
+Direct,Immediate,1.10,60,0,120,0,60,110,0,60,120
+Direct,Immediate,1.11,60,60,120,0,0,0,60,120,120
+Dispute resolved,Deferred,1.10,60,0,240,0,60,110,0,60,120
+Dispute resolved,Deferred,1.11,60,60,240,0,0,0,60,120,120
+Dispute resolved,Explicit,1.10,60,60,240,0,0,0,60,120,120
+Dispute resolved,Explicit,1.11,60,60,240,0,0,0,60,120,120
+Disputed,No transfer,1.10,60,60,120,0,0,110,60,120,120
+Disputed,No transfer,1.11,60,60,120,0,0,0,60,120,120
+Distractors,Explicit,1.10,60,60,240,0,0,0,60,120,120
+Distractors,Explicit,1.11,60,60,240,0,0,0,60,120,120
+Distractors,Immediate,1.10,60,0,240,0,60,110,0,60,120
+Distractors,Immediate,1.11,60,60,240,0,0,0,60,120,120
+Edit after,Explicit,1.10,60,60,180,0,0,0,60,120,120
+Edit after,Explicit,1.11,60,60,180,0,0,0,60,120,120
+Edit after,Immediate,1.10,60,0,180,0,60,110,0,60,120
+Edit after,Immediate,1.11,60,60,180,0,0,0,60,120,120
+Edit before,Explicit,1.10,60,60,180,0,0,0,60,120,120
+Edit before,Explicit,1.11,60,60,180,0,0,0,60,120,120
+Edit before,Immediate,1.10,60,0,180,0,60,110,0,60,120
+Edit before,Immediate,1.11,60,60,180,0,0,0,60,120,120
+Evidence later,Deferred,1.10,60,0,120,0,60,110,0,60,120
+Evidence later,Deferred,1.11,60,60,120,0,0,0,60,120,120
+Negated,No transfer,1.10,60,60,60,0,0,0,60,120,120
+Negated,No transfer,1.11,60,60,60,0,0,0,60,120,120
+Other endpoint,Deferred,1.10,60,0,240,0,60,110,0,60,120
+Other endpoint,Deferred,1.11,60,60,240,0,0,0,60,120,120
+Other speaker tries to cancel,Deferred,1.10,60,0,120,0,60,170,0,60,120
+Other speaker tries to cancel,Deferred,1.11,60,60,120,0,0,60,60,120,120
+Question,No transfer,1.10,60,60,60,0,0,30,60,120,120
+Question,No transfer,1.11,60,60,60,0,0,0,60,120,120
+Speaker cancels,No transfer,1.10,60,60,60,0,0,170,60,120,120
+Speaker cancels,No transfer,1.11,60,60,60,0,0,0,60,120,120
+Uncertain,No transfer,1.10,60,60,60,0,0,0,60,120,120
+Uncertain,No transfer,1.11,60,60,60,0,0,0,60,120,120
+Unrelated evidence,No transfer,1.10,60,60,120,0,0,110,60,120,120
+Unrelated evidence,No transfer,1.11,60,60,120,0,0,0,60,120,120
+Weak evidence,No transfer,1.10,60,60,0,0,0,110,60,120,120
+Weak evidence,No transfer,1.11,60,60,0,0,0,0,60,120,120

@@ -118,7 +118,8 @@ def check(browser, base, width, entry):
         page.wait_for_selector(link)
         labs=page.locator('a[href*="experiments/recall-nca-one-"]').evaluate_all(
             'links=>links.map(a=>a.getAttribute("href").split("/").at(-2))')
-        assert labs[:2]==[SLUG,'recall-nca-one-nine'],labs
+        start=labs.index(SLUG)
+        assert labs[start:start+2]==[SLUG,'recall-nca-one-nine'],labs
         layout()
         press(link)
         exercise()

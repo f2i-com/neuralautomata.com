@@ -1,0 +1,1124 @@
+[
+  {
+    "id": "blind-01",
+    "facts": [
+      "Anya: Leila works as a baker.",
+      "Leif: Keiko trusts Mateo.",
+      "Félix: Nikolai helps Héloïse.",
+      "Félix: Katya works as a nurse.",
+      "Inez: Leila trusts Héloïse.",
+      "Inez: Héloïse follows Mateo."
+    ],
+    "question": "Who does the person Leila trusts follow?",
+    "start": "Leila",
+    "fields": [
+      "trusts",
+      "follows"
+    ],
+    "expected": "Mateo"
+  },
+  {
+    "id": "blind-02",
+    "facts": [
+      "André: Maren helps Róisín.",
+      "André: Róisín helps Zain.",
+      "Mónica: Luka lives in Darwin.",
+      "Mónica: Zain helps Inès.",
+      "Mónica: Esme likes blue.",
+      "André: Róisín helps Esme."
+    ],
+    "question": "Who does the one Róisín helps trust?",
+    "start": "Róisín",
+    "fields": [
+      "helps",
+      "trusts"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "blind-03",
+    "facts": [
+      "Daria: Nils lives in Sydney.",
+      "Daria: Zain follows Özlem.",
+      "Zora: Nils trusts Özlem.",
+      "Akira: Nils lives in Sydney.",
+      "Zora: Vito likes blue.",
+      "Hugo: Özlem helps Nils.",
+      "Zora: Aïcha follows Nils."
+    ],
+    "question": "Where does the person Aïcha follows live?",
+    "start": "Aïcha",
+    "fields": [
+      "follows",
+      "lives"
+    ],
+    "expected": "Sydney"
+  },
+  {
+    "id": "blind-04",
+    "facts": [
+      "Jón: Joël works as a nurse.",
+      "Ivan: Joël trusts Talia.",
+      "Elio: Xavi trusts Ewan.",
+      "Ivan: Ewan trusts Joël.",
+      "José: Joël trusts Xavi.",
+      "Ivan: Talia helps Renée."
+    ],
+    "question": "Who does the person that Joël trusts help?",
+    "start": "Joël",
+    "fields": [
+      "trusts",
+      "helps"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "blind-05",
+    "facts": [
+      "Aïcha: Asa lives in Hobart.",
+      "Soraya: Niko trusts Maren.",
+      "Inès: Pål follows Niko.",
+      "Soraya: Róisín works as a pilot.",
+      "Inès: Maren follows Bela.",
+      "Soraya: Pål lives in Darwin.",
+      "Inès: Pål follows Róisín."
+    ],
+    "question": "What is the person Pål follows's job?",
+    "start": "Pål",
+    "fields": [
+      "follows",
+      "works"
+    ],
+    "expected": "pilot"
+  },
+  {
+    "id": "blind-06",
+    "facts": [
+      "Héloïse: Selma lives in Perth.",
+      "Héloïse: Søren helps Cian.",
+      "Tarek: Cian works as a pilot.",
+      "Róisín: Anouk helps Cian.",
+      "Róisín: Cian helps Amina.",
+      "Tarek: José follows Aïcha."
+    ],
+    "question": "Who does the person Søren helps help?",
+    "start": "Søren",
+    "fields": [
+      "helps",
+      "helps"
+    ],
+    "expected": "Amina"
+  },
+  {
+    "id": "blind-07",
+    "facts": [
+      "Soraya: Anouk trusts Benoît.",
+      "Léon: Anouk trusts Benoît.",
+      "Dávid: Benoît likes gold.",
+      "Dávid: Saira trusts Niko.",
+      "Astrid: Benoît helps Ulla.",
+      "Léon: Benoît likes red.",
+      "Nélia: Musa lives in Perth."
+    ],
+    "question": "What colour does the person Anouk trusts like?",
+    "start": "Anouk",
+    "fields": [
+      "trusts",
+      "likes"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "blind-08",
+    "facts": [
+      "Niko: Raúl trusts Rémi.",
+      "Niko: Hugo follows Adèle.",
+      "Astrid: Adèle helps Kai.",
+      "Maren: Hugo helps Kai.",
+      "Niko: Hugo follows Raúl.",
+      "Zara: Éva follows Anouk."
+    ],
+    "question": "Who does the person whom Hugo follows trust?",
+    "start": "Hugo",
+    "fields": [
+      "follows",
+      "trusts"
+    ],
+    "expected": "Rémi"
+  },
+  {
+    "id": "blind-09",
+    "facts": [
+      "Jón: Ravi follows Ada.",
+      "Mónica: Maëlle trusts Ivan.",
+      "Jón: Zora works as a baker.",
+      "Cora: Oona helps Ada.",
+      "Jón: Özlem lives in Sydney."
+    ],
+    "question": "Who does the person Özlem helps follow?",
+    "start": "Özlem",
+    "fields": [
+      "helps",
+      "follows"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "blind-10",
+    "facts": [
+      "Daria: Anja helps Sofía.",
+      "André: Priya lives in Darwin.",
+      "Joël: Sofía likes green.",
+      "André: Anja works as a pilot.",
+      "Joël: Yara helps Elio."
+    ],
+    "question": "What is the person Anja helps's favourite colour?",
+    "start": "Anja",
+    "fields": [
+      "helps",
+      "likes"
+    ],
+    "expected": "green"
+  },
+  {
+    "id": "blind-11",
+    "facts": [
+      "Maren: Elif follows Milan.",
+      "Petra: Milan follows Tarek.",
+      "Petra: Raúl helps Inès.",
+      "Katya: Farid follows Inès.",
+      "Bríd: Ada trusts Raúl.",
+      "Petra: Ada trusts Elif.",
+      "Petra: Milan follows Ada.",
+      "Petra: Ada works as a teacher."
+    ],
+    "question": "Who does the person the person Milan follows trusts help?",
+    "start": "Milan",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "blind-12",
+    "facts": [
+      "Farid: Hugo helps Ewan.",
+      "Raúl: Ewan likes gold.",
+      "Farid: Niamh follows Léon.",
+      "Farid: Léon works as a baker.",
+      "Raúl: Léon likes green.",
+      "Asa: Niko trusts Hugo.",
+      "Leif: Tarek helps Niamh.",
+      "Farid: Tarek helps Niamh."
+    ],
+    "question": "What is the job of the person the person Tarek helps follows?",
+    "start": "Tarek",
+    "fields": [
+      "helps",
+      "follows",
+      "works"
+    ],
+    "expected": "baker"
+  },
+  {
+    "id": "blind-13",
+    "facts": [
+      "Ravi: Bríd trusts Musa.",
+      "Liên: Salomé trusts Amina.",
+      "Liên: Musa follows Daria.",
+      "Ravi: Björn trusts Bríd.",
+      "Ravi: Björn helps Aylin.",
+      "Ravi: Amina follows Aylin."
+    ],
+    "question": "Who does the person the person Björn trusts trusts follow?",
+    "start": "Björn",
+    "fields": [
+      "trusts",
+      "trusts",
+      "follows"
+    ],
+    "expected": "Daria"
+  },
+  {
+    "id": "blind-14",
+    "facts": [
+      "Mireille: Talia helps Maren.",
+      "Benoît: Elio trusts Maren.",
+      "Amélie: Maëlle works as a nurse.",
+      "Zélie: Maren follows Ivan.",
+      "Mireille: Enzo trusts Ivan.",
+      "Zélie: Félix trusts Talia.",
+      "Mireille: Talia helps Elio."
+    ],
+    "question": "In which city does the person the person Félix trusts helps live?",
+    "start": "Félix",
+    "fields": [
+      "trusts",
+      "helps",
+      "lives"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "blind-15",
+    "facts": [
+      "Björn: Musa likes gold.",
+      "Ewan: Saira helps Musa.",
+      "Éva: Zain follows Arlo.",
+      "Yara: Arlo lives in Hobart.",
+      "Yara: Amélie follows Saira.",
+      "Éva: Saira lives in Darwin."
+    ],
+    "question": "What colour does the person the person Amélie follows helps like?",
+    "start": "Amélie",
+    "fields": [
+      "follows",
+      "helps",
+      "likes"
+    ],
+    "expected": "gold"
+  },
+  {
+    "id": "blind-16",
+    "facts": [
+      "Mónica: Milan follows László.",
+      "Nikolai: Rémi follows Amélie.",
+      "Maëlle: Teo works as a baker.",
+      "Mónica: Amélie helps Álvaro.",
+      "Maëlle: Renée helps Björn.",
+      "Mónica: Renée helps Björn.",
+      "Maëlle: Álvaro helps Amélie.",
+      "Anya: Björn trusts László.",
+      "Maëlle: Rémi helps Renée."
+    ],
+    "question": "Who does the one the person Rémi helps helps trust?",
+    "start": "Rémi",
+    "fields": [
+      "helps",
+      "helps",
+      "trusts"
+    ],
+    "expected": "László"
+  },
+  {
+    "id": "blind-17",
+    "facts": [
+      "Talia: Lucía trusts Anya.",
+      "Talia: Zora trusts Maëlle.",
+      "Talia: Maëlle follows Cora.",
+      "Héloïse: Cora helps Maëlle.",
+      "Talia: Keiko trusts Vito.",
+      "Joël: Leila trusts Keiko.",
+      "Joël: Leila works as a nurse.",
+      "Talia: Maëlle follows Leila.",
+      "Dávid: Leila works as a teacher."
+    ],
+    "question": "What is the job of the person the person Zora trusts follows?",
+    "start": "Zora",
+    "fields": [
+      "trusts",
+      "follows",
+      "works"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "blind-18",
+    "facts": [
+      "Cian: Otto works as a teacher.",
+      "Adèle: Omar helps Liên.",
+      "Cian: Vito follows Anouk.",
+      "Cian: José likes gold.",
+      "Ravi: Asa follows Héloïse.",
+      "Adèle: Anouk follows Saira.",
+      "Zélie: Héloïse works as a baker."
+    ],
+    "question": "Who does the person the person Asa follows follows help?",
+    "start": "Asa",
+    "fields": [
+      "follows",
+      "follows",
+      "helps"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "blind-19",
+    "facts": [
+      "Cora: Daria follows Françoise.",
+      "Cora: Daria likes gold.",
+      "Cora: Marcel helps Pia.",
+      "Priya: Renée helps Zora.",
+      "Priya: Zora trusts Daria.",
+      "Zahra: Maren trusts Pia."
+    ],
+    "question": "Who does the person the person Renée helps trusts follow?",
+    "start": "Renée",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows"
+    ],
+    "expected": "Françoise"
+  },
+  {
+    "id": "blind-20",
+    "facts": [
+      "Milan: Niko likes gold.",
+      "Rémi: Liên trusts Kaja.",
+      "Astrid: Liên trusts Tove.",
+      "Éva: Tove follows Hugo.",
+      "Éva: Hugo lives in Hobart.",
+      "Rémi: Liên follows Amina.",
+      "Rémi: Liên trusts Tove.",
+      "Rémi: Kaja trusts Zélie."
+    ],
+    "question": "Where does the person that the person Liên trusts follows live?",
+    "start": "Liên",
+    "fields": [
+      "trusts",
+      "follows",
+      "lives"
+    ],
+    "expected": "Hobart"
+  },
+  {
+    "id": "blind-21",
+    "facts": [
+      "Zélie: Musa works as a nurse.",
+      "Niko: Anja helps Kai.",
+      "Zélie: Aïcha follows Kai.",
+      "Mireille: Uma follows Anja.",
+      "Cora: Omar trusts José.",
+      "Leila: José follows Musa.",
+      "Cora: José helps Uma.",
+      "Leila: Maren trusts Musa.",
+      "Zélie: Uma follows Anja."
+    ],
+    "question": "Who does the one the person the person Omar trusts helps follows help?",
+    "start": "Omar",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows",
+      "helps"
+    ],
+    "expected": "Kai"
+  },
+  {
+    "id": "blind-22",
+    "facts": [
+      "Talia: Nélia works as a baker.",
+      "Maren: Aylin follows Ulla.",
+      "Célia: Félix likes red.",
+      "Priya: Cian follows José.",
+      "Özlem: José helps Uma.",
+      "Özlem: Ulla follows Nélia.",
+      "Maren: Lucía follows Cian."
+    ],
+    "question": "What colour does the person the person the person Lucía follows follows trusts like?",
+    "start": "Lucía",
+    "fields": [
+      "follows",
+      "follows",
+      "trusts",
+      "likes"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "blind-23",
+    "facts": [
+      "Célia: Elif helps Amélie.",
+      "Niamh: Salomé works as a pilot.",
+      "Niamh: Zora lives in Darwin.",
+      "Teo: Liên lives in Sydney.",
+      "Teo: José follows Zora.",
+      "Niamh: Liên follows Zora.",
+      "Teo: Joël helps Amélie.",
+      "Célia: Elif helps Lena.",
+      "Célia: Lena trusts Liên.",
+      "Niamh: Amélie trusts Vito."
+    ],
+    "question": "In which city does the person the person the person Elif helps trusts follows live?",
+    "start": "Elif",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows",
+      "lives"
+    ],
+    "expected": "Darwin"
+  },
+  {
+    "id": "blind-24",
+    "facts": [
+      "Sofía: Omar helps Joël.",
+      "Sofía: Joël helps Lucía.",
+      "Sofía: Tarek trusts Kai.",
+      "Petra: Liên likes green.",
+      "Petra: Juna follows Omar.",
+      "Katya: Lucía trusts Kai.",
+      "Petra: Lucía trusts Elif.",
+      "Petra: Elif follows Søren.",
+      "Petra: Lucía follows Tarek.",
+      "Léon: Idris follows Søren."
+    ],
+    "question": "Who does the person the person the person Juna follows helps helps trust?",
+    "start": "Juna",
+    "fields": [
+      "follows",
+      "helps",
+      "helps",
+      "trusts"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "blind-25",
+    "facts": [
+      "Mónica: Naïma likes blue.",
+      "Vito: Naïma follows Bela.",
+      "László: Lucía trusts Adèle.",
+      "Nélia: Bela follows Bríd.",
+      "Mónica: Adèle works as a baker.",
+      "Vito: Bela follows Bríd.",
+      "Nélia: Léon trusts Naïma.",
+      "Nélia: Bríd works as a nurse."
+    ],
+    "question": "What does the person the person the person Léon trusts follows follows work as?",
+    "start": "Léon",
+    "fields": [
+      "trusts",
+      "follows",
+      "follows",
+      "works"
+    ],
+    "expected": "nurse"
+  },
+  {
+    "id": "blind-26",
+    "facts": [
+      "Astrid: Álvaro trusts Petra.",
+      "Benoît: Inès follows Amélie.",
+      "Uma: Talia works as a pilot.",
+      "Maëlle: Petra helps Ema.",
+      "Maëlle: Ema likes red.",
+      "Astrid: Íris helps Bela.",
+      "Maëlle: Petra helps Nélia.",
+      "Maëlle: Bela lives in Hobart.",
+      "Róisín: Enzo helps Talia."
+    ],
+    "question": "Who does the person that the person the person Íris helps trusts trusts help?",
+    "start": "Íris",
+    "fields": [
+      "helps",
+      "trusts",
+      "trusts",
+      "helps"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "blind-27",
+    "facts": [
+      "Bela: Amélie helps Mateo.",
+      "Oona: Amélie trusts Anja.",
+      "Oona: Søren helps Ivo.",
+      "Bela: Edda helps Françoise.",
+      "Minh: Françoise follows Ada.",
+      "Ishan: André works as a pilot.",
+      "Ishan: Ada trusts Amélie."
+    ],
+    "question": "Who does the person the person the person Edda helps follows trusts trust?",
+    "start": "Edda",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "trusts"
+    ],
+    "expected": "Anja"
+  },
+  {
+    "id": "blind-28",
+    "facts": [
+      "Juna: Tove trusts Minh.",
+      "Ulla: Éva likes blue.",
+      "Juna: Minh trusts Amina.",
+      "André: Amina follows Éva.",
+      "Juna: László trusts Tove.",
+      "André: Zora likes blue.",
+      "André: Tove works as a teacher."
+    ],
+    "question": "What is the favourite colour of the person the person the person Tove trusts trusts follows?",
+    "start": "Tove",
+    "fields": [
+      "trusts",
+      "trusts",
+      "follows",
+      "likes"
+    ],
+    "expected": "blue"
+  },
+  {
+    "id": "blind-29",
+    "facts": [
+      "Saira: Leif follows Petra.",
+      "Saira: Petra helps Sofía.",
+      "Saira: Sofía follows Elif.",
+      "Róisín: André helps Elif.",
+      "Saira: Elif lives in Sydney.",
+      "Niko: Rémi follows Sofía.",
+      "Róisín: Petra helps Rémi.",
+      "Jón: Petra trusts André.",
+      "Róisín: Milan works as a nurse.",
+      "Niko: Yara lives in Sydney.",
+      "Niko: Sofía follows Yara.",
+      "Saira: Sofía follows Yara."
+    ],
+    "question": "Where does the person whom the person the person Leif follows helps follows live?",
+    "start": "Leif",
+    "fields": [
+      "follows",
+      "helps",
+      "follows",
+      "lives"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "blind-30",
+    "facts": [
+      "Elif: Dóra works as a teacher.",
+      "Félix: László trusts Yara.",
+      "Cian: Zélie trusts Ema.",
+      "Elif: Tove trusts Nikolai.",
+      "Amira: Ema trusts Yara.",
+      "Amira: Edda helps Dóra.",
+      "Elif: Yara follows Edda.",
+      "Elif: Dóra follows Ulla."
+    ],
+    "question": "Who does the person the person the person Ema trusts follows helps follow?",
+    "start": "Ema",
+    "fields": [
+      "trusts",
+      "follows",
+      "helps",
+      "follows"
+    ],
+    "expected": "Ulla"
+  },
+  {
+    "id": "blind-31",
+    "facts": [
+      "Bela: Ulla trusts Héloïse.",
+      "Niamh: Sofía lives in Hobart.",
+      "Soraya: Raúl helps Ulla.",
+      "Minh: Kaja helps Oona.",
+      "Bela: Ivan helps Pia.",
+      "Minh: Oona helps Raúl.",
+      "Bríd: Héloïse follows Kaja.",
+      "Bela: Róisín follows Sofía.",
+      "Bríd: Pia trusts Héloïse."
+    ],
+    "question": "Who does the person the person the person the person Ivan helps trusts follows helps trust?",
+    "start": "Ivan",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows",
+      "helps",
+      "trusts"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "blind-32",
+    "facts": [
+      "Zora: Inès follows Ema.",
+      "Zélie: Aylin follows Zahra.",
+      "Omar: Tove trusts Álvaro.",
+      "Ivan: Ema helps Elio.",
+      "José: Elio follows Tove.",
+      "Zélie: Aylin likes red.",
+      "Zélie: Zahra follows Aylin.",
+      "Zora: Íris follows Zahra.",
+      "Omar: Tove trusts Aylin."
+    ],
+    "question": "What colour does the person the person the person the person Inès follows helps follows trusts like?",
+    "start": "Inès",
+    "fields": [
+      "follows",
+      "helps",
+      "follows",
+      "trusts",
+      "likes"
+    ],
+    "expected": "red"
+  },
+  {
+    "id": "blind-33",
+    "facts": [
+      "Amira: Arlo trusts Inès.",
+      "Haru: Inès trusts Oona.",
+      "Haru: Arlo helps Aïcha.",
+      "Haru: Anouk trusts Oona.",
+      "Haru: Françoise trusts Ishan.",
+      "Anil: Arlo helps Pia.",
+      "Amira: Pia trusts Françoise.",
+      "Haru: Pål follows Arlo.",
+      "Haru: Kai trusts Pål."
+    ],
+    "question": "Who does the one the person the person the person Kai trusts follows helps trusts trust?",
+    "start": "Kai",
+    "fields": [
+      "trusts",
+      "follows",
+      "helps",
+      "trusts",
+      "trusts"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "blind-34",
+    "facts": [
+      "Cora: Björn follows Ada.",
+      "Astrid: László follows Zahra.",
+      "Renée: László follows Zahra.",
+      "Leif: Hugo trusts Haru.",
+      "Cora: Kenji trusts Íris.",
+      "Astrid: Róisín works as a baker.",
+      "Cora: Haru follows Björn.",
+      "Cora: Björn trusts László.",
+      "Cora: Íris helps Haru.",
+      "Cora: Yara trusts Íris.",
+      "Renée: Ada lives in Sydney."
+    ],
+    "question": "Who does the person that the person the person the person Kenji trusts helps follows trusts follow?",
+    "start": "Kenji",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows",
+      "trusts",
+      "follows"
+    ],
+    "expected": "Zahra"
+  },
+  {
+    "id": "blind-35",
+    "facts": [
+      "Kai: André follows Bríd.",
+      "Róisín: Xavi follows Tove.",
+      "Zara: Tove helps Álvaro.",
+      "Asa: Álvaro trusts André.",
+      "Asa: Amélie trusts André.",
+      "Kai: André follows Pia.",
+      "Zara: Mateo follows Kaja.",
+      "Róisín: Pia helps Félix.",
+      "Zara: Kenji helps Félix.",
+      "Zara: Álvaro works as a nurse."
+    ],
+    "question": "Who does the person the person the person the person Xavi follows helps trusts follows help?",
+    "start": "Xavi",
+    "fields": [
+      "follows",
+      "helps",
+      "trusts",
+      "follows",
+      "helps"
+    ],
+    "expected": "Félix"
+  },
+  {
+    "id": "blind-36",
+    "facts": [
+      "Mónica: Héloïse helps Nikolai.",
+      "Mónica: Nikolai follows Raúl.",
+      "Íris: Yara lives in Sydney.",
+      "Katya: Dávid helps Tómas.",
+      "Mónica: Raúl follows Joël.",
+      "Mónica: Yara lives in Hobart.",
+      "Ivo: Tómas lives in Sydney.",
+      "Katya: Yara helps Dávid.",
+      "Íris: Joël trusts Yara."
+    ],
+    "question": "Where does the person the person the person the person Héloïse helps follows follows trusts live?",
+    "start": "Héloïse",
+    "fields": [
+      "helps",
+      "follows",
+      "follows",
+      "trusts",
+      "lives"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "blind-37",
+    "facts": [
+      "Tarek: Uma follows Benoît.",
+      "Haru: Kai helps Benoît.",
+      "Tarek: Minh works as a teacher.",
+      "Tarek: Anja works as a teacher.",
+      "Yara: Esme helps Anja.",
+      "Tarek: Anja trusts Amina.",
+      "Haru: André works as a teacher.",
+      "Haru: Amina trusts Nélia.",
+      "Célia: Nélia helps André."
+    ],
+    "question": "What is the job of the person the person the person the person Esme helps trusts trusts helps?",
+    "start": "Esme",
+    "fields": [
+      "helps",
+      "trusts",
+      "trusts",
+      "helps",
+      "works"
+    ],
+    "expected": "teacher"
+  },
+  {
+    "id": "blind-38",
+    "facts": [
+      "Tarek: Amira follows Inez.",
+      "Aylin: Otto helps Rémi.",
+      "Musa: Kaspar trusts José.",
+      "Musa: Raúl lives in Perth.",
+      "Aylin: Sofía follows Rémi.",
+      "Musa: José trusts Edda.",
+      "Jón: Kaspar follows Tómas.",
+      "Tarek: Haru follows Kaspar.",
+      "Tarek: Rémi trusts Amira.",
+      "Musa: Kaspar trusts Otto.",
+      "Dávid: Kaspar trusts Otto."
+    ],
+    "question": "Who does the person who the person the person the person Haru follows trusts helps trusts follow?",
+    "start": "Haru",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps",
+      "trusts",
+      "follows"
+    ],
+    "expected": "Inez"
+  },
+  {
+    "id": "blind-39",
+    "facts": [
+      "Priya: Musa works as a nurse.",
+      "Juna: Inès trusts Musa.",
+      "Ema: Talia helps Luka.",
+      "Héloïse: Leila trusts Bela.",
+      "Juna: Keiko trusts Inès.",
+      "Héloïse: Renée likes gold.",
+      "Cian: Arlo trusts Talia.",
+      "Cian: Bela helps Talia.",
+      "Juna: Luka helps Inès."
+    ],
+    "question": "What is the favourite colour of the person the person the person the person Arlo trusts helps helps follows?",
+    "start": "Arlo",
+    "fields": [
+      "trusts",
+      "helps",
+      "helps",
+      "follows",
+      "likes"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "blind-40",
+    "facts": [
+      "Giulia: Pia lives in Perth.",
+      "Hugo: Amina works as a nurse.",
+      "Cian: László trusts Luka.",
+      "Soraya: Talia helps Pia.",
+      "Giulia: László follows Leif.",
+      "Hugo: Katya helps László.",
+      "Hugo: Leif trusts Talia.",
+      "Hugo: Luka helps Pia."
+    ],
+    "question": "Where does the person the person the person the person Katya helps follows trusts helps live?",
+    "start": "Katya",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "helps",
+      "lives"
+    ],
+    "expected": "Perth"
+  },
+  {
+    "id": "blind-41",
+    "facts": [
+      "Adèle: Ewan trusts Leif.",
+      "Adèle: Niko trusts Hugo.",
+      "Léon: Amélie trusts Niko.",
+      "Adèle: Raúl helps Elif.",
+      "José: Hugo follows Idris.",
+      "Adèle: Leif trusts Niko.",
+      "Adèle: Ewan follows Soraya.",
+      "Adèle: Raúl helps Marcel.",
+      "José: Elif trusts Hugo.",
+      "José: Ewan trusts Raúl.",
+      "Inez: Marcel works as a baker.",
+      "Léon: Idris helps Ewan."
+    ],
+    "question": "What does the person the person the person the person the person Niko trusts follows helps trusts helps work as?",
+    "start": "Niko",
+    "fields": [
+      "trusts",
+      "follows",
+      "helps",
+      "trusts",
+      "helps",
+      "works"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "blind-42",
+    "facts": [
+      "Álvaro: Tómas lives in Sydney.",
+      "Nikolai: Uma works as a baker.",
+      "Katya: Otto helps Amélie.",
+      "Álvaro: Emil follows Tómas.",
+      "Ishan: Jón follows Amina.",
+      "Hugo: Amina trusts Uma.",
+      "Nikolai: Oleg likes green.",
+      "Katya: Teo helps Jón.",
+      "Álvaro: Uma follows Emil.",
+      "Nikolai: Zora lives in Perth."
+    ],
+    "question": "In which city does the person the person the person the person the person Teo helps follows trusts follows follows live?",
+    "start": "Teo",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "follows",
+      "follows",
+      "lives"
+    ],
+    "expected": "Sydney"
+  },
+  {
+    "id": "blind-43",
+    "facts": [
+      "Ivo: Ravi follows Ivan.",
+      "Ada: José trusts Anil.",
+      "Ada: Lucía helps José.",
+      "Anja: Lucía helps José.",
+      "Rémi: Anouk likes gold.",
+      "Ada: Róisín helps Lucía.",
+      "Rémi: Ivan trusts Róisín.",
+      "Ada: Elif follows Leila.",
+      "Anja: Anil follows Zain.",
+      "Katya: Leila works as a pilot.",
+      "Ivo: Yara likes red.",
+      "Rémi: Lucía works as a baker."
+    ],
+    "question": "Who does the person the person the person the person the person Ravi follows trusts helps helps trusts follow?",
+    "start": "Ravi",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps",
+      "helps",
+      "trusts",
+      "follows"
+    ],
+    "expected": "Zain"
+  },
+  {
+    "id": "blind-44",
+    "facts": [
+      "Kaspar: Ravi helps Aïcha.",
+      "Omar: Pål follows Zara.",
+      "Nikolai: Saira follows Pål.",
+      "Nikolai: Yara follows Ravi.",
+      "Xavi: Zara helps Anil.",
+      "Éva: Oleg follows Yara.",
+      "Omar: Aïcha lives in Hobart.",
+      "Kaspar: Ravi helps Naïma.",
+      "Omar: Anil helps Yara.",
+      "Kaspar: Bela trusts Aïcha.",
+      "Éva: Petra trusts Saira."
+    ],
+    "question": "Who does the one the person the person the person the person Petra trusts follows follows helps trusts help?",
+    "start": "Petra",
+    "fields": [
+      "trusts",
+      "follows",
+      "follows",
+      "helps",
+      "trusts",
+      "helps"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "blind-45",
+    "facts": [
+      "Elio: Milan follows Esme.",
+      "Elio: Enzo helps Inez.",
+      "Léon: Marcel helps Benoît.",
+      "Inès: Enzo works as a baker.",
+      "Kai: Zain follows Daria.",
+      "Léon: Amira likes gold.",
+      "Kai: Inez trusts Milan.",
+      "Edda: Petra helps Esme.",
+      "Inès: Benoît likes green.",
+      "Inès: Daria lives in Hobart.",
+      "Léon: Esme trusts Marcel."
+    ],
+    "question": "What is the favourite colour of the person the person the person the person the person Enzo helps trusts follows trusts helps?",
+    "start": "Enzo",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows",
+      "trusts",
+      "helps",
+      "likes"
+    ],
+    "expected": "green"
+  },
+  {
+    "id": "blind-46",
+    "facts": [
+      "Teo: Sofía trusts Özlem.",
+      "Tómas: Yara follows Omar.",
+      "Juna: Pål helps Tove.",
+      "Tómas: Leif helps Omar.",
+      "Tómas: Enzo follows Yara.",
+      "Ivo: Tove follows Sofía.",
+      "Tómas: Yara helps Pål.",
+      "Eira: Minh helps Enzo.",
+      "Juna: Ravi helps Özlem."
+    ],
+    "question": "Who does the person the person the person the person the person Minh helps follows helps helps follows trust?",
+    "start": "Minh",
+    "fields": [
+      "helps",
+      "follows",
+      "helps",
+      "helps",
+      "follows",
+      "trusts"
+    ],
+    "expected": "Özlem"
+  },
+  {
+    "id": "blind-47",
+    "facts": [
+      "Róisín: Mónica helps Lucía.",
+      "Elio: Benoît helps Edda.",
+      "Rémi: Adèle trusts Asa.",
+      "Róisín: Inez works as a nurse.",
+      "Rémi: Lucía works as a baker.",
+      "Nikolai: Edda trusts Omar.",
+      "Rémi: Mónica helps Inès.",
+      "Róisín: Mónica helps Inès.",
+      "Elio: Pia trusts Benoît.",
+      "Joël: Pål likes green.",
+      "Róisín: Omar follows Mónica.",
+      "Rémi: Inès helps Pål."
+    ],
+    "question": "What does the person the person the person the person the person Pia trusts helps trusts follows helps work as?",
+    "start": "Pia",
+    "fields": [
+      "trusts",
+      "helps",
+      "trusts",
+      "follows",
+      "helps",
+      "works"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "blind-48",
+    "facts": [
+      "Liên: Nikolai trusts Niamh.",
+      "Aïcha: Amina helps Xavi.",
+      "Liên: Enzo trusts Amina.",
+      "Nélia: Aylin follows Dóra.",
+      "Nélia: Léon follows Amina.",
+      "Oona: Nikolai trusts Benoît.",
+      "Liên: Nikolai follows Aylin.",
+      "Oona: Xavi trusts Dóra.",
+      "Liên: Dóra helps Nikolai.",
+      "Oona: Mateo follows Léon."
+    ],
+    "question": "Who does the person that the person the person the person the person Mateo follows follows helps trusts helps trust?",
+    "start": "Mateo",
+    "fields": [
+      "follows",
+      "follows",
+      "helps",
+      "trusts",
+      "helps",
+      "trusts"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "blind-49",
+    "facts": [
+      "Anouk: Søren trusts Nélia.",
+      "Maren: Giulia helps Søren.",
+      "Anouk: Mireille trusts Jón.",
+      "Niamh: Naïma helps Jón.",
+      "Aïcha: Nélia helps Amélie.",
+      "Aïcha: Jón works as a pilot.",
+      "Maren: Amélie follows Mireille.",
+      "Maren: Salomé lives in Hobart.",
+      "Niamh: Amélie helps Tarek."
+    ],
+    "question": "What does the person the person the person the person the person Giulia helps trusts helps follows trusts work as?",
+    "start": "Giulia",
+    "fields": [
+      "helps",
+      "trusts",
+      "helps",
+      "follows",
+      "trusts",
+      "works"
+    ],
+    "expected": "pilot"
+  },
+  {
+    "id": "blind-50",
+    "facts": [
+      "Zora: Kaspar trusts Álvaro.",
+      "Marcel: Søren helps Maren.",
+      "Elif: Maren follows Kaspar.",
+      "Zora: Otto likes blue.",
+      "Luka: Célia trusts Søren.",
+      "Luka: Daria follows José.",
+      "Zora: Katya trusts Søren.",
+      "Elif: José helps Ivo.",
+      "Zora: Kaspar trusts Daria.",
+      "Elif: Daria likes gold."
+    ],
+    "question": "Who does the person whom the person the person the person the person Célia trusts helps follows trusts follows help?",
+    "start": "Célia",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows",
+      "trusts",
+      "follows",
+      "helps"
+    ],
+    "expected": "Ivo"
+  }
+]

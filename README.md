@@ -12,6 +12,16 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Recall NCA 1.11
+
+[Run the interactive lab](https://neuralautomata.com/experiments/recall-nca-one-eleven/) · [Read the comparison study](experiments/recall-nca-1.11/README.md) · [Explore multi-hop recall](experiments/recall-nca-1.11/MULTIHOP.md) · [Reproduce the results](experiments/recall-nca-1.11/REPRODUCE.md)
+
+Rafi and Edda follow the same person. Tell the lab who either one follows and watch it resolve the other name. Then select **Try multi-hop** to see how Lance’s answer leads to a second question about Alice. Change whom Alice trusts and follow the new answer through the grid.
+
+Across 16 scripted conversations and five checkpoints, Recall NCA 1.11 answered [472 of 480 questions](experiments/recall-nca-1.11/results/answers.csv) correctly, up from 309 for 1.10. On a separate [40-question multi-hop replication](experiments/recall-nca-1.11/results/replication.json), every checkpoint answered all 40 correctly. Direct input-cell retrieval and fixed stopping rules tied the full model on that set.
+
+With the preview running, `python -B tools/recall-nca-symmetry-check.py` checks the hosted lab, downloads and offline inference.
+
 ## Recall NCA 1.10
 
 [Run the comparison lab](https://neuralautomata.com/experiments/recall-nca-one-ten/) · [Read the study](experiments/recall-nca-1.10/README.md) · [Reproduce the results](experiments/recall-nca-1.10/REPRODUCE.md)

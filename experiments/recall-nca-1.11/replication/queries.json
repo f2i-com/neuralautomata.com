@@ -1,0 +1,877 @@
+[
+  {
+    "id": "rep-2-01",
+    "facts": [
+      "Uma: Lance trusts Theo.",
+      "Ryan: Cleo trusts Theo.",
+      "Zara: Theo trusts Lance.",
+      "Otis: Paul trusts Lance."
+    ],
+    "question": "Who does the person Lance trusts trust?",
+    "start": "Lance",
+    "fields": [
+      "trusts",
+      "trusts"
+    ],
+    "expected": "Lance"
+  },
+  {
+    "id": "rep-2-02",
+    "facts": [
+      "Zara: Léa helps Lance.",
+      "Zara: Léa helps Sara.",
+      "Vera: Eli lives in Sydney.",
+      "Otis: Sara lives in Perth.",
+      "Ryan: Rahim helps Sara.",
+      "Otis: Ada lives in Perth."
+    ],
+    "question": "Which city does the person whom Léa helps live in?",
+    "start": "Léa",
+    "fields": [
+      "helps",
+      "lives"
+    ],
+    "expected": "Perth"
+  },
+  {
+    "id": "rep-2-03",
+    "facts": [
+      "Ryan: Paul works as a pilot.",
+      "Ryan: Saul works as a nurse.",
+      "Ryan: Paul works as a nurse.",
+      "Otis: Sofía follows Tess.",
+      "Vera: Kai follows Tess.",
+      "Uma: Theo works as a baker.",
+      "Otis: Tess follows Paul."
+    ],
+    "question": "What does the person who is followed by Tess work as?",
+    "start": "Tess",
+    "fields": [
+      "follows",
+      "works"
+    ],
+    "expected": "nurse"
+  },
+  {
+    "id": "rep-2-04",
+    "facts": [
+      "Otis: Hana likes green.",
+      "Vera: June likes green.",
+      "Ryan: Niko helps June.",
+      "Otis: June likes green.",
+      "Ryan: Zoe helps Niko."
+    ],
+    "question": "What colour does the person that Niko helps like?",
+    "start": "Niko",
+    "fields": [
+      "helps",
+      "likes"
+    ],
+    "expected": "green"
+  },
+  {
+    "id": "rep-2-05",
+    "facts": [
+      "Uma: Inez trusts June.",
+      "Vera: June follows João.",
+      "Ryan: Bo trusts Inez.",
+      "Uma: Inez trusts Nina.",
+      "Otis: Lin follows Inez."
+    ],
+    "question": "Who does the person whom João follows trust?",
+    "start": "João",
+    "fields": [
+      "follows",
+      "trusts"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "rep-2-06",
+    "facts": [
+      "Uma: Ari helps João.",
+      "Uma: Pavel helps Ari.",
+      "Vera: João works as a pilot.",
+      "Uma: Ari helps Niko.",
+      "Otis: Rahim works as a pilot.",
+      "Ryan: Eric helps Ari."
+    ],
+    "question": "What does the person who is helped by Ari work as?",
+    "start": "Ari",
+    "fields": [
+      "helps",
+      "works"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "rep-2-07",
+    "facts": [
+      "Ryan: Rahim trusts Zoe.",
+      "Otis: Inez trusts João.",
+      "Zara: Rahim trusts João.",
+      "Otis: João helps Tess.",
+      "Ryan: Ruby helps Rahim."
+    ],
+    "question": "Who is helped by the person Rahim trusts?",
+    "start": "Rahim",
+    "fields": [
+      "trusts",
+      "helps"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "rep-2-08",
+    "facts": [
+      "Otis: Ava follows Amira.",
+      "Uma: João lives in Darwin.",
+      "Ryan: João lives in Hobart.",
+      "Vera: Renée lives in Hobart.",
+      "Ryan: Max follows Ava.",
+      "Otis: Amira lives in Hobart.",
+      "Otis: Ava follows João.",
+      "Zara: João lives in Hobart."
+    ],
+    "question": "Which city does the person that Ava follows live in?",
+    "start": "Ava",
+    "fields": [
+      "follows",
+      "lives"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "rep-3-01",
+    "facts": [
+      "Uma: Boris helps Luca.",
+      "Uma: Boris helps Inez.",
+      "Vera: Anita follows Boris.",
+      "Ryan: Tess trusts Boris.",
+      "Ryan: Boris trusts Anita.",
+      "Uma: Lance helps Boris.",
+      "Vera: Pia follows Boris.",
+      "Otis: Luca helps Boris."
+    ],
+    "question": "Who does the person the person whom Boris trusts follows help?",
+    "start": "Boris",
+    "fields": [
+      "trusts",
+      "follows",
+      "helps"
+    ],
+    "expected": "Inez"
+  },
+  {
+    "id": "rep-3-02",
+    "facts": [
+      "Uma: Luca trusts Paul.",
+      "Zara: Paul works as a nurse.",
+      "Ryan: Ed trusts Luca.",
+      "Vera: Lin helps Luca.",
+      "Otis: Óscar helps Paul."
+    ],
+    "question": "What does the person the person who is helped by Lin trusts work as?",
+    "start": "Lin",
+    "fields": [
+      "helps",
+      "trusts",
+      "works"
+    ],
+    "expected": "nurse"
+  },
+  {
+    "id": "rep-3-03",
+    "facts": [
+      "Otis: Omar likes red.",
+      "Otis: Paul follows Mei.",
+      "Otis: Omar likes green.",
+      "Uma: Mei follows Anita.",
+      "Ryan: Hana likes blue.",
+      "Vera: Renée follows Mei.",
+      "Zara: Anita follows Omar."
+    ],
+    "question": "What colour does the person that the person Mei follows follows like?",
+    "start": "Mei",
+    "fields": [
+      "follows",
+      "follows",
+      "likes"
+    ],
+    "expected": "green"
+  },
+  {
+    "id": "rep-3-04",
+    "facts": [
+      "Zara: Zoe trusts Naomi.",
+      "Ryan: Max trusts Ben.",
+      "Uma: Naomi lives in Perth.",
+      "Otis: Boris lives in Sydney.",
+      "Zara: Zoe trusts Ed.",
+      "Vera: Lance helps Ed.",
+      "Otis: Ed helps Ben.",
+      "Uma: Ed helps Ben.",
+      "Ryan: Ben lives in Darwin."
+    ],
+    "question": "Which city does the person the person whom Zoe trusts helps live in?",
+    "start": "Zoe",
+    "fields": [
+      "trusts",
+      "helps",
+      "lives"
+    ],
+    "expected": "Darwin"
+  },
+  {
+    "id": "rep-3-05",
+    "facts": [
+      "Ryan: Kofi helps Lin.",
+      "Ryan: Lin helps Omar.",
+      "Vera: Omar trusts Eric.",
+      "Otis: Ada helps Rina."
+    ],
+    "question": "Which person does the person who is helped by the person Rina helps trust?",
+    "start": "Rina",
+    "fields": [
+      "helps",
+      "helps",
+      "trusts"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "rep-3-06",
+    "facts": [
+      "Ryan: Sven follows Mia.",
+      "Otis: Nina trusts Bo.",
+      "Vera: Rahim trusts Bo.",
+      "Ryan: Sven follows Rahim.",
+      "Ryan: Mia likes gold.",
+      "Vera: Iris follows Sven."
+    ],
+    "question": "What colour does the person the person Sven follows trusts like?",
+    "start": "Sven",
+    "fields": [
+      "follows",
+      "trusts",
+      "likes"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "rep-3-07",
+    "facts": [
+      "Zara: Pavel follows Ruby.",
+      "Vera: Saul helps Óscar.",
+      "Uma: Rahim follows Pia.",
+      "Vera: Óscar trusts Pia.",
+      "Zara: Óscar trusts Ava.",
+      "Zara: Pavel follows Theo.",
+      "Uma: Pia helps Pavel.",
+      "Ryan: Ava trusts Pavel.",
+      "Otis: Ruby follows Pavel."
+    ],
+    "question": "Who does the person that the person Óscar trusts helps follow?",
+    "start": "Óscar",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "rep-3-08",
+    "facts": [
+      "Vera: Anita helps Inez.",
+      "Ryan: June helps Nina.",
+      "Uma: Nina follows Anita.",
+      "Zara: Anita helps Inez.",
+      "Vera: Inez lives in Perth.",
+      "Otis: Sofía follows Anita.",
+      "Otis: Inez lives in Darwin."
+    ],
+    "question": "Where does the person the person Nina follows helps live?",
+    "start": "Nina",
+    "fields": [
+      "follows",
+      "helps",
+      "lives"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "rep-4-01",
+    "facts": [
+      "Vera: Pia follows Ada.",
+      "Otis: Nora follows Dana.",
+      "Vera: Sven trusts Pia.",
+      "Ryan: Dana trusts Pia.",
+      "Zara: Dana helps Nora.",
+      "Ryan: Ada follows Pia.",
+      "Vera: Pia follows Cleo.",
+      "Otis: Ben helps Nora."
+    ],
+    "question": "Who does the person the person the person who is helped by Dana follows trusts follow?",
+    "start": "Dana",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "follows"
+    ],
+    "expected": "Cleo"
+  },
+  {
+    "id": "rep-4-02",
+    "facts": [
+      "Otis: Hana trusts Ada.",
+      "Otis: Hana trusts Pia.",
+      "Ryan: Pia trusts Ben.",
+      "Vera: Ada likes gold.",
+      "Uma: Iris trusts Hana.",
+      "Vera: Ben follows Theo.",
+      "Uma: Theo likes green.",
+      "Ryan: Mei follows Ben.",
+      "Otis: Mia trusts Theo."
+    ],
+    "question": "What colour does the person that the person the person Hana trusts trusts follows like?",
+    "start": "Hana",
+    "fields": [
+      "trusts",
+      "trusts",
+      "follows",
+      "likes"
+    ],
+    "expected": "green"
+  },
+  {
+    "id": "rep-4-03",
+    "facts": [
+      "Zara: Niko lives in Darwin.",
+      "Ryan: Mina follows Tom.",
+      "Uma: Rina helps Niko.",
+      "Otis: Tess helps Tom.",
+      "Vera: Tom trusts Rina.",
+      "Ryan: Finn lives in Darwin."
+    ],
+    "question": "Which city does the person the person the person whom Mina follows trusts helps live in?",
+    "start": "Mina",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps",
+      "lives"
+    ],
+    "expected": "Darwin"
+  },
+  {
+    "id": "rep-4-04",
+    "facts": [
+      "Vera: Tom helps Sara.",
+      "Ryan: Bo helps João.",
+      "Ryan: Niko helps Tom.",
+      "Uma: Bo helps João.",
+      "Vera: Sara helps Tom.",
+      "Zara: João follows Iris.",
+      "Otis: Aida works as a baker.",
+      "Vera: Tom helps Bo.",
+      "Otis: Iris works as a pilot."
+    ],
+    "question": "What does the person who is followed by the person the person Tom helps helps work as?",
+    "start": "Tom",
+    "fields": [
+      "helps",
+      "helps",
+      "follows",
+      "works"
+    ],
+    "expected": "pilot"
+  },
+  {
+    "id": "rep-4-05",
+    "facts": [
+      "Ryan: João lives in Hobart.",
+      "Otis: Iris follows Sara.",
+      "Uma: Cleo lives in Hobart.",
+      "Vera: Eli helps Inez.",
+      "Otis: Inez helps João.",
+      "Ryan: Dana follows Sara.",
+      "Ryan: João lives in Sydney.",
+      "Zara: Kai follows Inez."
+    ],
+    "question": "Where does the person the person the person Sara follows follows helps live?",
+    "start": "Sara",
+    "fields": [
+      "follows",
+      "follows",
+      "helps",
+      "lives"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "rep-4-06",
+    "facts": [
+      "Zara: Inez trusts Nora.",
+      "Otis: Saul helps Nora.",
+      "Ryan: Jay trusts Niko.",
+      "Otis: Nora helps Lin.",
+      "Ryan: Lin trusts Niko."
+    ],
+    "question": "Who does the person that the person the person Inez trusts helps trusts follow?",
+    "start": "Inez",
+    "fields": [
+      "trusts",
+      "helps",
+      "trusts",
+      "follows"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "rep-4-07",
+    "facts": [
+      "Uma: Pia likes green.",
+      "Otis: Louis trusts Eli.",
+      "Vera: Boris follows Ben.",
+      "Ryan: Ben helps Eli.",
+      "Uma: Pia likes blue.",
+      "Vera: Eli trusts Pia.",
+      "Otis: Anita follows Ben.",
+      "Ryan: Max likes green.",
+      "Uma: Ben helps Louis."
+    ],
+    "question": "What colour does the person the person the person Anita follows helps trusts like?",
+    "start": "Anita",
+    "fields": [
+      "follows",
+      "helps",
+      "trusts",
+      "likes"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "rep-4-08",
+    "facts": [
+      "Ryan: Bo trusts Kai.",
+      "Vera: Dana helps Leo.",
+      "Ryan: Finn trusts Kai.",
+      "Uma: Rina helps Bo.",
+      "Ryan: Bo trusts Dana.",
+      "Otis: Dana helps Leo.",
+      "Otis: Kai trusts Bo.",
+      "Zara: Finn trusts Kofi.",
+      "Vera: Sven helps Dana.",
+      "Ryan: Mira trusts Finn.",
+      "Uma: Leo helps Finn."
+    ],
+    "question": "Who does the person the person the person whom Bo trusts helps helps trust?",
+    "start": "Bo",
+    "fields": [
+      "trusts",
+      "helps",
+      "helps",
+      "trusts"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "rep-5-01",
+    "facts": [
+      "Otis: Finn helps Eli.",
+      "Zara: Sofía trusts Eli.",
+      "Ryan: Mia trusts Omar.",
+      "Vera: Eli trusts Omar.",
+      "Uma: Omar helps Sofía.",
+      "Ryan: Naomi helps Mina.",
+      "Otis: Eli follows Naomi."
+    ],
+    "question": "Which person does the person that the person the person the person Eli trusts helps trusts follows help?",
+    "start": "Eli",
+    "fields": [
+      "trusts",
+      "helps",
+      "trusts",
+      "follows",
+      "helps"
+    ],
+    "expected": "Mina"
+  },
+  {
+    "id": "rep-5-02",
+    "facts": [
+      "Uma: Kofi follows Omar.",
+      "Otis: Ari helps Óscar.",
+      "Zara: Mina helps Ari.",
+      "Vera: Theo works as a baker.",
+      "Vera: Boris helps Mina.",
+      "Uma: Kofi follows Mina.",
+      "Ryan: Óscar follows Theo.",
+      "Otis: Ruby follows Ari.",
+      "Ryan: Eli helps Ari."
+    ],
+    "question": "What job does the person the person the person the person whom Kofi follows helps helps follows have?",
+    "start": "Kofi",
+    "fields": [
+      "follows",
+      "helps",
+      "helps",
+      "follows",
+      "works"
+    ],
+    "expected": "baker"
+  },
+  {
+    "id": "rep-5-03",
+    "facts": [
+      "Uma: Lance lives in Hobart.",
+      "Uma: Nina lives in Sydney.",
+      "Ryan: Mina follows Naomi.",
+      "Otis: Vic trusts Naomi.",
+      "Vera: Theo trusts Lance.",
+      "Otis: Omar trusts Ava.",
+      "Uma: Lance lives in Perth.",
+      "Ryan: Ava follows Theo.",
+      "Zara: Naomi helps Omar.",
+      "Vera: Ari trusts Naomi."
+    ],
+    "question": "In what city does the person who is trusted by the person the person the person Naomi helps trusts follows live?",
+    "start": "Naomi",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows",
+      "trusts",
+      "lives"
+    ],
+    "expected": "Perth"
+  },
+  {
+    "id": "rep-5-04",
+    "facts": [
+      "Otis: Sven helps Eric.",
+      "Ryan: Eric follows Yann.",
+      "Zara: Eric follows Yann.",
+      "Otis: Finn trusts Eric.",
+      "Ryan: Pia follows Nina.",
+      "Uma: Nina follows João.",
+      "Vera: Yann helps Nina.",
+      "Zara: João likes red."
+    ],
+    "question": "What colour does the person the person the person the person Finn trusts follows helps follows like?",
+    "start": "Finn",
+    "fields": [
+      "trusts",
+      "follows",
+      "helps",
+      "follows",
+      "likes"
+    ],
+    "expected": "red"
+  },
+  {
+    "id": "rep-5-05",
+    "facts": [
+      "Otis: Nina lives in Darwin.",
+      "Vera: Yann trusts Luca.",
+      "Otis: Rahim follows Ivan.",
+      "Zara: Rina follows Nina.",
+      "Otis: Nina lives in Hobart.",
+      "Ryan: Pavel lives in Perth.",
+      "Uma: Luca trusts Rina.",
+      "Vera: Leo helps Luca."
+    ],
+    "question": "Which city does the person that the person the person the person Ivan helps trusts trusts follows live in?",
+    "start": "Ivan",
+    "fields": [
+      "helps",
+      "trusts",
+      "trusts",
+      "follows",
+      "lives"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "rep-5-06",
+    "facts": [
+      "Vera: Noé follows Mira.",
+      "Vera: Theo follows Iris.",
+      "Vera: Noé follows Saul.",
+      "Otis: Jay helps Iris.",
+      "Uma: Nia trusts Saul.",
+      "Otis: Mira follows Saul.",
+      "Zara: Sven trusts Jay.",
+      "Ryan: Pia follows Iris.",
+      "Uma: Saul follows Sven."
+    ],
+    "question": "Who does the person the person the person the person Noé follows follows trusts helps follow?",
+    "start": "Noé",
+    "fields": [
+      "follows",
+      "follows",
+      "trusts",
+      "helps",
+      "follows"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "rep-5-07",
+    "facts": [
+      "Zara: Remy helps Naomi.",
+      "Uma: Aida trusts Remy.",
+      "Ryan: Mei helps Iris.",
+      "Vera: Naomi follows Pavel.",
+      "Otis: Naomi follows Mei.",
+      "Ryan: Cleo helps Aida.",
+      "Vera: Iris works as a pilot.",
+      "Otis: Nina trusts Naomi."
+    ],
+    "question": "What job does the person the person the person the person whom Aida trusts helps follows helps have?",
+    "start": "Aida",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows",
+      "helps",
+      "works"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "rep-5-08",
+    "facts": [
+      "Zara: Mira follows Aida.",
+      "Uma: Zoe trusts Renée.",
+      "Ryan: Renée trusts Eli.",
+      "Vera: Eli helps Boris.",
+      "Vera: Ari helps Mira.",
+      "Uma: Boris helps Ivan.",
+      "Otis: Zoe trusts Renée.",
+      "Zara: Mira follows Zoe.",
+      "Otis: Ed trusts Mira.",
+      "Otis: Boris helps Ari.",
+      "Ryan: Aida trusts Eli."
+    ],
+    "question": "Who does the person the person the person the person who is followed by Mira trusts trusts helps help?",
+    "start": "Mira",
+    "fields": [
+      "follows",
+      "trusts",
+      "trusts",
+      "helps",
+      "helps"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "rep-6-01",
+    "facts": [
+      "Otis: Ed follows Sofía.",
+      "Uma: Remy follows Yann.",
+      "Otis: Ben trusts Paul.",
+      "Ryan: Sofía helps Theo.",
+      "Otis: Yann follows Paul.",
+      "Vera: Sara trusts Ed.",
+      "Ryan: Paul follows Yann.",
+      "Otis: Ed follows Finn.",
+      "Uma: Theo helps Mia.",
+      "Vera: Yann trusts Theo.",
+      "Zara: Mia trusts Ed."
+    ],
+    "question": "Who does the person the person the person the person the person whom Yann follows follows trusts helps trusts follow?",
+    "start": "Yann",
+    "fields": [
+      "follows",
+      "follows",
+      "trusts",
+      "helps",
+      "trusts",
+      "follows"
+    ],
+    "expected": "Finn"
+  },
+  {
+    "id": "rep-6-02",
+    "facts": [
+      "Zara: Kofi follows Anita.",
+      "Otis: Cleo follows Noé.",
+      "Vera: Mia helps Noé.",
+      "Ryan: Max trusts Mia.",
+      "Ryan: Remy lives in Perth.",
+      "Uma: Noé trusts Kofi.",
+      "Otis: Anita helps Remy.",
+      "Ryan: Ed helps Noé."
+    ],
+    "question": "In what city does the person who is helped by the person the person the person the person Max trusts helps trusts follows live?",
+    "start": "Max",
+    "fields": [
+      "trusts",
+      "helps",
+      "trusts",
+      "follows",
+      "helps",
+      "lives"
+    ],
+    "expected": "Perth"
+  },
+  {
+    "id": "rep-6-03",
+    "facts": [
+      "Vera: João likes green.",
+      "Ryan: Leo likes green.",
+      "Otis: Sven follows Mina.",
+      "Ryan: Mina trusts João.",
+      "Vera: Cleo helps Paul.",
+      "Vera: Omar helps Louis.",
+      "Uma: Louis helps Paul.",
+      "Zara: Paul trusts Sven.",
+      "Otis: Sara trusts Sven.",
+      "Vera: João likes red."
+    ],
+    "question": "What colour does the person the person the person the person the person Omar helps helps trusts follows trusts like?",
+    "start": "Omar",
+    "fields": [
+      "helps",
+      "helps",
+      "trusts",
+      "follows",
+      "trusts",
+      "likes"
+    ],
+    "expected": "red"
+  },
+  {
+    "id": "rep-6-04",
+    "facts": [
+      "Uma: Pavel follows Ben.",
+      "Uma: Ben follows Tess.",
+      "Zara: Naomi trusts Ava.",
+      "Vera: Finn follows Tess.",
+      "Ryan: Pavel helps Finn.",
+      "Vera: Naomi trusts Ava.",
+      "Otis: Ava follows Pavel.",
+      "Uma: Pavel follows Naomi.",
+      "Ryan: Leo follows Finn.",
+      "Vera: Noé trusts Pavel.",
+      "Otis: Lin works as a teacher.",
+      "Uma: Tess works as a teacher."
+    ],
+    "question": "What job does the person that the person the person the person the person Pavel follows trusts follows helps follows have?",
+    "start": "Pavel",
+    "fields": [
+      "follows",
+      "trusts",
+      "follows",
+      "helps",
+      "follows",
+      "works"
+    ],
+    "expected": "teacher"
+  },
+  {
+    "id": "rep-6-05",
+    "facts": [
+      "Zara: Nia helps Mei.",
+      "Vera: Paul trusts Niko.",
+      "Zara: Mina follows Eli.",
+      "Otis: Louis helps Niko.",
+      "Ryan: Saul trusts Mina.",
+      "Ryan: Hana follows Paul.",
+      "Uma: Niko helps Mina."
+    ],
+    "question": "Who does the person the person the person the person the person Nia helps trusts follows trusts helps follow?",
+    "start": "Nia",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows",
+      "trusts",
+      "helps",
+      "follows"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "rep-6-06",
+    "facts": [
+      "Otis: Vic trusts Ivan.",
+      "Otis: Vic trusts Rina.",
+      "Zara: Nia helps Ruby.",
+      "Ryan: Rina follows Eli.",
+      "Uma: Lin helps Nia.",
+      "Vera: Mei helps Nia.",
+      "Vera: Eli trusts Lin.",
+      "Otis: Ivan follows Lin.",
+      "Ryan: Lance trusts Vic."
+    ],
+    "question": "Which colour does the person the person the person the person the person whom Vic trusts follows trusts helps helps like?",
+    "start": "Vic",
+    "fields": [
+      "trusts",
+      "follows",
+      "trusts",
+      "helps",
+      "helps",
+      "likes"
+    ],
+    "expected": "Unknown"
+  },
+  {
+    "id": "rep-6-07",
+    "facts": [
+      "Ryan: Tom works as a teacher.",
+      "Otis: Ruby helps Bo.",
+      "Ryan: Tom works as a nurse.",
+      "Zara: Bo trusts Pia.",
+      "Otis: Pia follows Tom.",
+      "Uma: Theo helps Bo.",
+      "Ryan: Cleo follows Ari.",
+      "Ryan: Sara trusts Ari.",
+      "Ryan: Bo trusts Yann.",
+      "Vera: Yann follows Pia.",
+      "Vera: Ari helps Theo.",
+      "Uma: Omar works as a nurse."
+    ],
+    "question": "What does the person the person the person the person the person who is followed by Cleo helps helps trusts follows work as?",
+    "start": "Cleo",
+    "fields": [
+      "follows",
+      "helps",
+      "helps",
+      "trusts",
+      "follows",
+      "works"
+    ],
+    "expected": "Conflict"
+  },
+  {
+    "id": "rep-6-08",
+    "facts": [
+      "Ryan: Bo trusts Tom.",
+      "Zara: Sara follows Rahim.",
+      "Uma: Mei trusts Sara.",
+      "Otis: Rahim helps Bo.",
+      "Vera: Ed trusts Mei.",
+      "Zara: Tom helps Yann.",
+      "Otis: Jay helps Mei.",
+      "Vera: Tom helps Noé.",
+      "Ryan: Kofi trusts Rahim.",
+      "Ryan: Mei trusts Sara."
+    ],
+    "question": "Which person does the person that the person the person the person the person Ed trusts trusts follows helps trusts help?",
+    "start": "Ed",
+    "fields": [
+      "trusts",
+      "trusts",
+      "follows",
+      "helps",
+      "trusts",
+      "helps"
+    ],
+    "expected": "Conflict"
+  }
+]

@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
-import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection,ncaLinked,ncaShared,ncaComparison} from '../src/recall-nca.mjs';
+import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection,ncaLinked,ncaShared,ncaComparison,ncaSymmetry} from '../src/recall-nca.mjs';
 import {loadLab} from '../experiments/recall-nca-1.0/web/inference.mjs';
 
 const [slug,title,description]=nca;
@@ -108,6 +108,12 @@ export function buildRecallComparison(write){
   return buildViewer(write,ncaComparison,'1.10',engines,'results/answers.csv','lab',ncaShared);
 }
 
+export function buildRecallSymmetry(write){
+  const engines=['../previous/viewer/engine.js','engine.js','flow.js','sharing.js','comparison.js','symmetric.js','hops.js'];
+  write('data/'+ncaSymmetry[0]+'-hops.csv',readFileSync('experiments/recall-nca-1.11/results/replication.csv'));
+  return buildViewer(write,ncaSymmetry,'1.11',engines,'results/answers.csv','lab',ncaComparison);
+}
+
 function buildViewer(write,study,version,script,results,download,previous,extras=[]){
   const [slug,title,description]=study;
   const source='experiments/recall-nca-'+version;
@@ -127,7 +133,7 @@ function buildViewer(write,study,version,script,results,download,previous,extras
     // The hosted graph reflows on selection, tab changes and font readiness.
     // Track viewport changes separately. Observing the graph's own height can
     // cause a WebKit resize loop while external fonts load.
-    return [ncaLinked,ncaShared,ncaComparison].includes(study)&&file==='flow.js'
+    return [ncaLinked,ncaShared,ncaComparison,ncaSymmetry].includes(study)&&file==='flow.js'
       ?code.replace('new ResizeObserver(()=>layout()).observe(container)','window.addEventListener("resize",()=>requestAnimationFrame(()=>layout()))')
       :code;
   });
@@ -136,7 +142,7 @@ function buildViewer(write,study,version,script,results,download,previous,extras
 .brand{color:inherit;text-decoration:none}
 .brand:hover,footer a,.resources a{color:var(--blue)}
 footer,.resources{flex-wrap:wrap}
-.resources{display:flex;gap:12px 24px;${[ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection,ncaLinked,ncaShared,ncaComparison].includes(study)?'margin-top:24px':'padding-bottom:22px'};font-size:14px;font-weight:530}
+.resources{display:flex;gap:12px 24px;${[ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection,ncaLinked,ncaShared,ncaComparison,ncaSymmetry].includes(study)?'margin-top:24px':'padding-bottom:22px'};font-size:14px;font-weight:530}
 footer a,.resources a{text-decoration:none}
 footer a:hover,.resources a:hover{text-decoration:underline}
 `);
@@ -155,7 +161,9 @@ footer a:hover,.resources a:hover{text-decoration:underline}
     .replace(/<div class="brand">(.+?)<\/div>/,'<a class="brand" href="../../index.html">$1</a>')
     .replace(/<footer[^>]*>/,footer=>`<div class="resources">
       <a href="../../downloads/${slug}.html" download="${title}.html">Save offline ${download} · HTML ↓</a>
-      <a href="../../data/${slug}.csv" download>Results · CSV ↓</a>
+      <a href="../../data/${slug}.csv" download>${study===ncaSymmetry?'Comparisons':'Results'} · CSV ↓</a>${study===ncaSymmetry?`
+      <a href="../../data/${slug}-hops.csv" download>Multi-hop · CSV ↓</a>
+      <a href="${repo}/blob/main/${source}/MULTIHOP.md">Multi-hop study ↗</a>`:''}
       <a href="${repo}/blob/main/${source}/README.md">Study ↗</a>
       <a href="${repo}/tree/main/${source}">Code and checkpoints ↗</a>
       <a href="../${previous[0]}/index.html">${previous===ncaReplay?'Replay':'Try'} ${previous[1]} →</a>

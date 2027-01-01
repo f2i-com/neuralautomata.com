@@ -1,0 +1,191 @@
+# target a01
+Nell: From the morning list, Éva follows Rafi and Sora likes blue.
+? Rafi | Who does Éva follow?
+Tess: Niko follows the same person as Éva.
+? Rafi | Who does Niko follow?
+? blue | What colour does Sora like?
+Nell: I read the wrong row. Éva follows Zoë.
+? Rafi | Who does Niko follow?
+Tess: One last thing. Kiri follows whoever Éva follows.
+? Zoë | Who does Kiri follow?
+? Zoë | Who does Éva follow?
+
+# target a02
+Gabe: For Saturday, Cian helps Lúcia. Edda is a baker.
+? baker | What is Edda's job?
+Uma: Anouk and Cian help the same person.
+? Lúcia | Who does Anouk help?
+? Lúcia | Who does Cian help?
+Gabe: On the other team, Tavi helps Edda.
+? Edda | Who does Tavi help?
+Uma: Maël helps the same person Tavi helps.
+? Edda | Who does Maël help?
+? Lúcia | Who does Anouk help?
+
+# target a03
+Dax: Noé trusts Zuri. He put it in writing.
+? Zuri | Who does Noé trust?
+Lark: The person Noé trusts is also the one Inez trusts.
+? Zuri | Who does Inez trust?
+Dax: I've got the other two entries. Aro trusts Kiri, and Zuri lives in Darwin.
+? Darwin | Where does Zuri live?
+? Kiri | Who does Aro trust?
+Lark: Sora trusts the same person as Aro does.
+? Kiri | Who does Sora trust?
+? Zuri | Who does Inez trust?
+
+# target a04
+Uma: At the club, Rafi follows Anouk but helps Niko.
+? Anouk | Who does Rafi follow?
+? Niko | Who does Rafi help?
+Nell: Rafi and Edda follow the same person.
+? Anouk | Who does Edda follow?
+Uma: Edda helps the same person as Rafi, too.
+? Niko | Who does Edda help?
+Nell: I checked the new list. Lúcia follows the same person as Edda, but Lúcia helps Zoë.
+? Anouk | Who does Lúcia follow?
+? Zoë | Who does Lúcia help?
+
+# attributes b01
+Tess: For the careers panel, Maël is a pilot. Anouk lives in Perth.
+? pilot | What is Maël's job?
+Gabe: Zoë has the same job as Maël.
+? pilot | What is Zoë's job?
+? Perth | Where does Anouk live?
+Tess: I just heard from Kiri. Kiri is a nurse.
+? nurse | What is Kiri's job?
+Gabe: Kiri and Aro have the same job.
+? nurse | What is Aro's job?
+? pilot | What is Zoë's job?
+
+# attributes b02
+Lark: Cian lives in Hobart and Éva lives in Sydney.
+? Sydney | Where does Éva live?
+Dax: Edda lives in the same city as Cian.
+? Hobart | Where does Edda live?
+Lark: One detail for the invitation. Cian likes gold.
+? gold | What colour does Cian like?
+? Hobart | Where does Cian live?
+Dax: Rafi lives where Éva lives.
+? Sydney | Where does Rafi live?
+? Hobart | Where does Edda live?
+
+# attributes b03
+Nell: For the shirts, Inez likes green and Tavi likes red.
+? green | What colour does Inez like?
+? red | What colour does Tavi like?
+Uma: Sora likes the same colour as Tavi.
+? red | What colour does Sora like?
+Nell: I had an old order form. Tavi likes blue now.
+? red | What colour does Sora like?
+Uma: Zuri and Tavi like the same colour.
+? blue | What colour does Zuri like?
+? blue | What colour does Tavi like?
+
+# attributes b04
+Gabe: The directory says Lúcia is a teacher and lives in Darwin.
+? Darwin | Where does Lúcia live?
+Lark: Noé does the same job as Lúcia.
+? teacher | What is Noé's job?
+? teacher | What is Lúcia's job?
+Gabe: I found the other address. Noé lives in Perth.
+? Perth | Where does Noé live?
+Lark: Niko lives in the same city as Noé and has the same job as Lúcia.
+? Perth | Where does Niko live?
+? teacher | What is Niko's job?
+
+# context c01
+Dax: On the roster, Zoë helps Cian. Maël lives in Sydney.
+? Cian | Who does Zoë help?
+Tess: For the badges, Cian likes blue and Rafi likes green.
+? green | What colour does Rafi like?
+Dax: I need to fix the address. Maël lives in Hobart. Rafi is a pilot.
+? Hobart | Where does Maël live?
+? pilot | What is Rafi's job?
+Tess: Back to the roster. Anouk helps the same person as Zoë.
+? Cian | Who does Anouk help?
+? blue | What colour does Cian like?
+
+# context c02
+Uma: Inez trusts Éva. Sora is a nurse.
+? Éva | Who does Inez trust?
+Gabe: Kiri trusts the same person as Inez. Kiri lives in Darwin.
+? Éva | Who does Kiri trust?
+? Darwin | Where does Kiri live?
+Uma: Sorry, I mixed up two names. Inez trusts Tavi.
+? Tavi | Who does Inez trust?
+Gabe: Noé trusts whoever Kiri trusts.
+? Éva | Who does Noé trust?
+? nurse | What is Sora's job?
+
+# context c03
+Lark: Aro lives in Perth, works as a baker and likes gold.
+? baker | What is Aro's job?
+Nell: Zuri lives in the same city as Aro. Zuri is a pilot.
+? Perth | Where does Zuri live?
+? pilot | What is Zuri's job?
+Lark: That's the old address on my copy. Aro lives in Sydney now.
+? Sydney | Where does Aro live?
+Nell: Lúcia lives in the same city as Zuri and likes the same colour as Aro.
+? Perth | Where does Lúcia live?
+? gold | What colour does Lúcia like?
+
+# context c04
+Tess: Edda follows Noé. For the weekend shift, Edda helps Anouk.
+? Noé | Who does Edda follow?
+? Anouk | Who does Edda help?
+Dax: Niko follows the same person as Edda. Maël is a teacher.
+? Noé | Who does Niko follow?
+Tess: There's been a change to the shift. Edda helps Maël now.
+? Maël | Who does Edda help?
+Dax: Éva follows the same person as Niko and helps the same person as Edda.
+? Noé | Who does Éva follow?
+? Maël | Who does Éva help?
+
+# evidence d01
+Nell: My notes say Sora trusts Cian.
+? Cian | Who does Sora trust?
+Dax: I heard Sora trusts Rafi.
+? Conflict | Who does Sora trust?
+Uma: All I know is that Zoë trusts the same person as Sora.
+? Unknown | Who does Zoë trust?
+? Conflict | Who does Sora trust?
+Dax: I take back my claim that Sora trusts Rafi. That was a guess.
+? Cian | Who does Sora trust?
+? Unknown | Who does Zoë trust?
+
+# evidence d02
+Gabe: My address book has Tavi living in Hobart. Tavi is a nurse.
+? Hobart | Where does Tavi live?
+Lark: Kiri lives in the same city as Tavi.
+? Hobart | Where does Kiri live?
+Tess: The new form says Tavi lives in Darwin.
+? Conflict | Where does Tavi live?
+? Hobart | Where does Kiri live?
+Gabe: Please disregard my report about where Tavi lives. The address book is out of date.
+? Darwin | Where does Tavi live?
+? nurse | What is Tavi's job?
+
+# evidence d03
+Uma: Noé helps the same person as Zuri. I don't have the name.
+? Unknown | Who does Noé help?
+? Unknown | Who does Zuri help?
+Nell: I found a pencil note saying Zuri helps Edda.
+? Edda | Who does Zuri help?
+Gabe: I can confirm that Maël helps the same person as Zuri.
+? Edda | Who does Maël help?
+Nell: That note was for another group. I withdraw my claim that Zuri helps Edda.
+? Unknown | Who does Zuri help?
+? Edda | Who does Maël help?
+
+# evidence d04
+Lark: For the scarves, Éva likes red and Anouk likes blue.
+? red | What colour does Éva like?
+Tess: I have Éva down as liking green.
+? Conflict | What colour does Éva like?
+? blue | What colour does Anouk like?
+Gabe: Lúcia likes the same colour as Éva.
+? Unknown | What colour does Lúcia like?
+Lark: I take back what I said about Anouk's colour. I couldn't read the handwriting.
+? Unknown | What colour does Anouk like?
+? Conflict | What colour does Éva like?

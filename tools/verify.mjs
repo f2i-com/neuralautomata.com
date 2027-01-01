@@ -41,7 +41,11 @@ const sharedSource='experiments/recall-nca-1.9';
 const comparisonLab='recall-nca-one-ten';
 const comparisonOffline=resolve(root,'downloads/'+comparisonLab+'.html');
 const comparisonSource='experiments/recall-nca-1.10';
+const symmetryLab='recall-nca-one-eleven';
+const symmetryOffline=resolve(root,'downloads/'+symmetryLab+'.html');
+const symmetrySource='experiments/recall-nca-1.11';
 const embeddedApps=new Map([
+  [symmetryOffline,['app.js','flow.js','sharing.js','comparison.js','symmetric.js','hops.js'].map(file=>read(symmetrySource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [comparisonOffline,['app.js','flow.js','sharing.js','comparison.js'].map(file=>read(comparisonSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [sharedOffline,['app.js','flow.js','sharing.js'].map(file=>read(sharedSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [linkedOffline,['app.js','flow.js'].map(file=>read(linkedSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
@@ -67,7 +71,7 @@ for (const page of html) {
   const tags=text.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,'$1</script>');
   for(const [,link] of tags.matchAll(/\s(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('https:'))continue;
-    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline,linkedOffline,sharedOffline,comparisonOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
+    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline,linkedOffline,sharedOffline,comparisonOffline,symmetryOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
     const [asset,hash]=link.split('#');
     const [url,query]=asset.split('?');
     const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
@@ -99,7 +103,7 @@ assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),read
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const replaySource='experiments/recall-nca-1.1';
 const replayPage=read(`site/experiments/${replay}/index.html`);
-for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab,comparisonLab]){
+for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab,comparisonLab,symmetryLab]){
   assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+slug+'/</loc>'));
   for(const path of ['','research/','experiments/']){
     assert.ok(read('site/'+path+'index.html').includes('experiments/'+slug+'/index.html'));
@@ -199,6 +203,20 @@ const comparisonScripts=['previous/viewer/engine.js','viewer/engine.js','viewer/
 const comparisonBundle=comparisonScripts.map(file=>read(comparisonSource+'/'+file)).join('\n;\n');
 assert.equal(read('site/'+comparisonLab+'.js'),comparisonBundle.replace('new ResizeObserver(()=>layout()).observe(container)',
   'window.addEventListener("resize",()=>requestAnimationFrame(()=>layout()))'));
+const symmetryPage=read('site/experiments/'+symmetryLab+'/index.html');
+assert.ok(symmetryPage.includes('downloads/'+symmetryLab+'.html" download='));
+assert.ok(symmetryPage.includes(symmetrySource+'/README.md')&&symmetryPage.includes('id="askForm"'));
+assert.ok(symmetryPage.includes('../'+comparisonLab+'/index.html'));
+assert.ok(!/<(?:style|script)>| style="/.test(symmetryPage));
+assert.deepEqual(readFileSync('site/data/'+symmetryLab+'.csv'),readFileSync(symmetrySource+'/results/answers.csv'));
+assert.deepEqual(readFileSync(symmetryOffline),readFileSync(symmetrySource+'/viewer/Recall NCA 1.11.html'));
+const symmetryScripts=['previous/viewer/engine.js','viewer/engine.js','viewer/flow.js','viewer/sharing.js','viewer/comparison.js','viewer/symmetric.js','viewer/hops.js','viewer/app.js'];
+const symmetryBundle=symmetryScripts.map(file=>read(symmetrySource+'/'+file)).join('\n;\n');
+assert.equal(read('site/'+symmetryLab+'.js'),symmetryBundle.replace('new ResizeObserver(()=>layout()).observe(container)',
+  'window.addEventListener("resize",()=>requestAnimationFrame(()=>layout()))'));
+assert.ok(symmetryPage.includes('id="hopList"')&&symmetryPage.includes(symmetrySource+'/MULTIHOP.md'));
+assert.ok(symmetryPage.includes('data/'+symmetryLab+'-hops.csv" download'));
+assert.deepEqual(readFileSync('site/data/'+symmetryLab+'-hops.csv'),readFileSync(symmetrySource+'/results/replication.csv'));
 const conversation=read('site/experiments/recall-conversation/index.html');
 const viewer=read('site/experiments/recall-conversation/study.html');
 for(const path of ['','study.html'])assert.ok(sitemap.includes('https://neuralautomata.com/experiments/recall-conversation/'+path+'</loc>'));

@@ -63,3 +63,9 @@ export const ncaComparison=[
   'Recall NCA 1.10',
   'If Orla follows the same person as Mara, who does Orla follow? Trace the lookup through the memory grid and see how changing one word changes the answer.'
 ];
+
+export const ncaSymmetry=[
+  'recall-nca-one-eleven',
+  'Recall NCA 1.11',
+  'Rafi and Edda follow the same person. Add a clue to find out who, then trace how one answer guides the next lookup through the memory grid.'
+];

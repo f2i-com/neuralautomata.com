@@ -1,0 +1,191 @@
+# symmetric a01
+Lumi: Ívar follows Tova. Yara lives in Perth.
+? Unknown | Who does Yara follow?
+Beno: Ívar and Yara follow the same person. Ívar and Yara live in the same city.
+? Tova | Who does Yara follow?
+? Perth | Where does Ívar live?
+Lumi: Ívar now follows Enzo. Yara now lives in Darwin.
+? Tova | Who does Yara follow?
+? Perth | Where does Ívar live?
+Beno: Yara follows Enzo.
+? Enzo | Who does Yara follow?
+
+# symmetric a02
+Maël: Nola likes gold. Tarek works as a nurse.
+? Unknown | What colour does Tarek like?
+Ulla: Tarek and Nola like the same colour.
+? gold | What colour does Tarek like?
+Zeno: Tarek and Nola have the same job.
+? nurse | What is Nola's job?
+? gold | What colour does Nola like?
+Maël: I was mistaken. Nola likes blue and Tarek is a baker.
+? gold | What colour does Tarek like?
+? nurse | What is Nola's job?
+
+# symmetric a03
+Kiri: Eloi trusts Maja. Sölvi helps Zuri.
+? Unknown | Who does Eloi help?
+Runa: Sölvi and Eloi trust the same person.
+? Maja | Who does Sölvi trust?
+Vito: Sölvi and Eloi help the same person.
+? Zuri | Who does Eloi help?
+? Zuri | Who does Sölvi help?
+Runa: Sölvi trusts Anja. Eloi helps Anja.
+? Anja | Who does Sölvi trust?
+? Conflict | Who does Eloi help?
+
+# symmetric a04
+Neve: Oisín lives in Hobart and follows Inez.
+? Hobart | Where does Oisín live?
+Idris: Kato and Oisín live in the same city.
+? Hobart | Where does Kato live?
+? Unknown | Who does Kato follow?
+Pia: Oisín and Kato follow the same person.
+? Inez | Who does Kato follow?
+Idris: Kato lives in Sydney. Kato follows Ludo.
+? Sydney | Where does Kato live?
+? Conflict | Who does Kato follow?
+
+# delayed b01
+Gita: Aïda and Vesa like the same colour.
+? Unknown | What colour does Aïda like?
+? Unknown | What colour does Vesa like?
+Sami: Vesa and Bojan like the same colour.
+? Unknown | What colour does Bojan like?
+Lena: Bojan likes green.
+? green | What colour does Aïda like?
+? green | What colour does Vesa like?
+Lena: Bojan actually likes red.
+? green | What colour does Aïda like?
+
+# delayed b02
+Tala: Ewan and Lía help the same person.
+? Unknown | Who does Lía help?
+Jonas: Ewan helps Timo.
+? Timo | Who does Lía help?
+Jonas: Ewan now helps Hani.
+? Hani | Who does Ewan help?
+? Timo | Who does Lía help?
+Tala: Lía helps Ravi.
+? Ravi | Who does Lía help?
+? Hani | Who does Ewan help?
+
+# delayed b03
+Irma: Noé and Sena have the same job. Noé and Sena live in the same city.
+? Unknown | What is Noé's job?
+? Unknown | Where does Sena live?
+Adil: Sena is a teacher.
+? teacher | What is Noé's job?
+Freya: Noé lives in Darwin.
+? Darwin | Where does Sena live?
+Irma: I have a correction. Noé is a pilot and Sena lives in Sydney.
+? pilot | What is Noé's job?
+? Sydney | Where does Sena live?
+
+# delayed b04
+Otis: Niko and Éva trust the same person.
+? Unknown | Who does Niko trust?
+Kaya: Niko and Ilya trust the same person.
+? Unknown | Who does Ilya trust?
+Lin: Éva trusts Cato.
+? Cato | Who does Ilya trust?
+? Cato | Who does Niko trust?
+Otis: Niko trusts Oona.
+? Oona | Who does Niko trust?
+? Cato | Who does Ilya trust?
+
+# evidence c01
+Tess: A note says that Zélie follows Hugo.
+? Hugo | Who does Zélie follow?
+? Unknown | Who does Lars follow?
+Rami: I heard that Zélie follows Amil.
+? Conflict | Who does Zélie follow?
+Marit: Lars follows the same person as Zélie.
+? Unknown | Who does Lars follow?
+Rami: I withdraw my report that Zélie follows Amil.
+? Hugo | Who does Zélie follow?
+? Unknown | Who does Lars follow?
+
+# evidence c02
+Nils: According to the register, Lale lives in Hobart.
+? Hobart | Where does Lale live?
+Elif: Pavel told me that Lale lives in Perth.
+? Conflict | Where does Lale live?
+? Unknown | Where does Esme live?
+Yaël: Lale and Esme live in the same city.
+? Unknown | Where does Esme live?
+Nils: I retract my claim that Lale lives in Hobart.
+? Perth | Where does Lale live?
+? Perth | Where does Esme live?
+
+# evidence c03
+Bora: My notes say that Leif trusts Suri and that Inès likes red.
+? red | What colour does Inès like?
+Alba: Inès trusts the same person as Leif.
+? Suri | Who does Inès trust?
+Marek: Dara says that Inès likes green.
+? Conflict | What colour does Inès like?
+Bora: I withdraw my report that Inès likes red. Leif trusts Uma.
+? green | What colour does Inès like?
+? Uma | Who does Leif trust?
+? Suri | Who does Inès trust?
+
+# evidence c04
+Omar: A letter says that Björn is a pilot.
+? pilot | What is Björn's job?
+Lea: I was told that Björn is a pilot.
+? pilot | What is Björn's job?
+Omar: I take back my statement that Björn is a pilot.
+? pilot | What is Björn's job?
+? Unknown | What is Yoni's job?
+Reva: The roster lists Björn as a nurse. Yoni has the same job as Björn.
+? Conflict | What is Björn's job?
+? Unknown | What is Yoni's job?
+
+# guard d01
+Gwen: Davi follows Orla. Davi lives in Perth.
+? Orla | Who does Davi follow?
+Béla: Maybe Davi and Jori follow the same person.
+? Unknown | Who does Jori follow?
+Lina: Jori and Davi do not live in the same city.
+? Unknown | Where does Jori live?
+? Perth | Where does Davi live?
+Béla: If Jori and Davi follow the same person, they could walk together.
+? Unknown | Who does Jori follow?
+? Unknown | Where does Jori live?
+
+# guard d02
+Xavi: Rika helps Olek. Zoya helps Anaïs. Rika likes red. Zoya likes red.
+? Olek | Who does Rika help?
+Orin: Rika and Zoya help the same person.
+? Olek | Who does Rika help?
+? Anaïs | Who does Zoya help?
+Orin: Rika and Zoya like the same colour.
+? red | What colour does Rika like?
+Xavi: Rika now likes green.
+? green | What colour does Rika like?
+? red | What colour does Zoya like?
+
+# guard d03
+Safa: Bríd likes blue.
+? blue | What colour does Bríd like?
+? Unknown | What colour does Moira like?
+Edda: Bríd likes blue too.
+? blue | What colour does Bríd like?
+Ilan: Bríd and Moira like the same colour.
+? blue | What colour does Moira like?
+Safa: Bríd likes gold.
+? Conflict | What colour does Bríd like?
+? blue | What colour does Moira like?
+
+# guard d04
+Tariq: A note suggests that Hugo might be a baker.
+? Unknown | What is Hugo's job?
+Juno: Félix and Hugo do not have the same job.
+? Unknown | What is Félix's job?
+Maia: Félix is a nurse.
+? nurse | What is Félix's job?
+? Unknown | What is Hugo's job?
+Juno: I doubt that Hugo has the same job as Félix.
+? Unknown | What is Hugo's job?
+? nurse | What is Félix's job?

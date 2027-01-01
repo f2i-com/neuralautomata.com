@@ -1,0 +1,160 @@
+# direct new_neighbours
+Mira: Asha lives in Perth.
+Theo: Niko lives in Darwin.
+Mira: Asha works as a nurse.
+? Perth | Where does Asha live?
+Theo: Niko likes gold.
+? gold | What color does Niko like?
+Mira: Asha helps Niko.
+Theo: Niko trusts Asha.
+? nurse | What does Asha do for work?
+? Asha | Who does Niko trust?
+? Niko | Who does Asha help?
+
+# direct flight_school
+Jade: Cian works as a pilot.
+Jade: Ruth works as a teacher.
+Finn: Ruth lives in Hobart.
+? pilot | What does Cian do for work?
+? Unknown | Where does Cian live?
+Jade: Cian follows Ruth.
+Finn: Ruth trusts Cian.
+? Ruth | Who does Cian follow?
+Jade: Ruth likes blue.
+? blue | What color does Ruth like?
+? Cian | Who does Ruth trust?
+
+# direct bakery_shift
+Theo: Zoë works as a baker.
+Mira: Zoë lives in Sydney.
+Theo: Zoë lives in Perth.
+? Conflict | Where does Zoë live?
+? baker | What does Zoë do for work?
+Mira: Dev helps Zoë.
+Theo: Dev follows Omar.
+Mira: Omar likes red.
+? Zoë | Who does Dev help?
+? Omar | Who does Dev follow?
+? red | What color does Omar like?
+
+# paraphrase local_connections
+Finn: Yara calls Darwin home.
+Jade: Green is Yara's favorite color.
+? Darwin | Which city does Yara live in?
+? green | Which color is Yara's favorite?
+Finn: Yara puts her trust in Lars.
+Jade: Lars gives Bex a hand.
+Finn: Bex follows Yara.
+? Lars | Who has Yara's trust?
+? Bex | Who does Lars help out?
+? Yara | Who is Bex following?
+
+# paraphrase staff_profiles
+Mira: Étienne is a teacher.
+Theo: Inez is a nurse by profession.
+? nurse | What's Inez's job?
+Mira: Étienne's favourite colour is gold.
+? gold | What colour does Étienne like best?
+Theo: Inez is a follower of Étienne.
+Mira: Étienne helps out Omar.
+? Étienne | Who does Inez follow?
+? Omar | Who gets a hand from Étienne?
+? Unknown | Who does Omar trust?
+
+# paraphrase around_town
+Jade: Bex makes a living as a baker.
+Finn: Bex lives in Sydney.
+? baker | What does Bex do for a living?
+? Sydney | What city does Bex call home?
+Jade: Omar has faith in Bex.
+Finn: Omar lends a hand to Asha.
+Jade: Asha is following Omar.
+? Bex | Who does Omar trust?
+? Asha | Who does Omar give a hand to?
+? Omar | Who does Asha follow?
+
+# pronouns school_friends
+Theo: Ruth lives in Hobart.
+Theo: She works as a teacher.
+? teacher | What does Ruth do for work?
+? Hobart | Where does she live?
+Mira: Cian trusts Ruth.
+Mira: He helps her.
+? Ruth | Who does Cian help?
+? Ruth | Who does Cian trust?
+Theo: Ruth likes green.
+Theo: She follows Yara.
+? Yara | Who does Ruth follow?
+
+# pronouns mutual_aid
+Finn: Niko likes red.
+Finn: He lives in Sydney.
+? Sydney | Where does Niko live?
+? red | What color does he like?
+Jade: Asha trusts Niko.
+Jade: He helps her.
+? Niko | Who does Asha trust?
+? Asha | Who does Niko help?
+Finn: Asha lives in Perth.
+Finn: She follows Zoë.
+? Zoë | Who does Asha follow?
+
+# pronouns changing_subjects
+Mira: Étienne works as a pilot.
+? pilot | What does he do for work?
+Mira: Yara works as a nurse.
+Mira: She likes blue.
+? blue | What color does Yara like?
+Theo: Omar follows Yara.
+Theo: She trusts him.
+? Omar | Who does Yara trust?
+? Yara | Who does Omar follow?
+Mira: Omar lives in Perth.
+Mira: He helps Dev.
+? Dev | Who does Omar help?
+
+# correction moving_day
+Jade: Inez lives in Hobart.
+Finn: Inez lives in Darwin.
+? Conflict | Where does Inez live?
+Jade: Sorry, Inez actually lives in Darwin.
+? Darwin | Where does Inez live?
+Finn: Inez likes green.
+? green | What color does Inez like?
+Finn: Actually, Inez likes gold.
+? gold | What color does Inez like?
+Jade: Inez works as a teacher.
+Jade: I take back my claim that Inez works as a teacher.
+? Unknown | What does Inez do for work?
+
+# correction mixed_up_names
+Mira: Dev helps Cian.
+Theo: Dev helps Lars.
+? Conflict | Who does Dev help?
+Theo: I take back my claim that Dev helps Lars.
+? Cian | Who does Dev help?
+Mira: Lars follows Cian.
+? Cian | Who does Lars follow?
+Mira: Sorry, Lars follows Dev.
+? Dev | Who does Lars follow?
+Theo: Dev trusts Cian.
+Theo: I meant Dev trusts Lars.
+? Lars | Who does Dev trust?
+
+# correction checking_the_details
+Finn: Zoë works as a pilot.
+Jade: Zoë works as a pilot.
+Finn: Actually, Zoë works as a nurse.
+? Conflict | What does Zoë do for work?
+Jade: I withdraw my claim that Zoë works as a pilot.
+? nurse | What does Zoë do for work?
+Finn: Zoë lives in Perth.
+Finn: I meant to say that Zoë lives in Sydney.
+? Sydney | Where does Zoë live?
+Jade: Zoë likes blue.
+Jade: I take that back.
+? Unknown | What color does Zoë like?
+Finn: Zoë trusts Bex.
+Jade: Zoë trusts Bex.
+Finn: I take back my claim that Zoë trusts Bex.
+? Bex | Who does Zoë trust?
