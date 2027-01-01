@@ -1,0 +1,38 @@
+"""Assemble the offline model without a server, external scripts or remote assets."""
+import base64
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "Language NCA 1.1.html"
+
+
+def image(file, mime):
+    data = base64.b64encode((HERE / "assets" / file).read_bytes()).decode("ascii")
+    return "data:" + mime + ";base64," + data
+
+
+def render():
+    html = (HERE / "index.html").read_text(encoding="utf8")
+    css = (HERE / "style.css").read_text(encoding="utf8")
+    for name in ["geist.woff2", "plex.woff2"]:
+        css = css.replace("assets/" + name, image(name, "font/woff2"))
+    html = html.replace("assets/mark.svg", image("mark.svg", "image/svg+xml"))
+    html = html.replace('<link rel="stylesheet" href="style.css">', "<style>"+css+"</style>")
+    for file in ["weights.js", "cells.js", "engine.js", "middle.js", "app.js"]:
+        js = (HERE / file).read_text(encoding="utf8")
+        if "</script" in js.lower():
+            raise ValueError("Unexpected script terminator in " + file)
+        html = html.replace('<script src="' + file + '"></script>', "<script>" + js + "</script>")
+    licences = "\n".join(f.read_text(encoding="utf8") for f in sorted((HERE / "assets").glob("*LICENSE.txt")))
+    html = html.replace("</body>",'<script id="licences" type="text/plain">'+licences+"</script>\n</body>")
+    return html.encode("utf8")
+
+
+def pack():
+    OUT.write_bytes(render())
+    print(OUT.name, OUT.stat().st_size,"bytes")
+    return OUT
+
+
+if __name__ == "__main__":
+    pack()
