@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
-import {nca} from '../src/recall-nca.mjs';
+import {nca,ncaReplay} from '../src/recall-nca.mjs';
 import {loadLab} from '../experiments/recall-nca-1.0/web/inference.mjs';
 
 const [slug,title,description]=nca;
@@ -59,5 +59,49 @@ export async function buildRecallNca(write){
     <a href="${repo}/tree/main/${source}">GitHub ↗</a>
   </footer>`)
     .replace('type="module" src="ui.mjs"',`defer src="../../${slug}.js"`);
+  return [dir+'/index.html',html];
+}
+
+// Production serves only external scripts and styles. Keep the standalone
+// offline download byte-identical to the licensed bundle from viewer/pack.py.
+export function buildRecallReplay(write){
+  const [slug,title,description]=ncaReplay;
+  const source='experiments/recall-nca-1.1';
+  const dir='experiments/'+slug;
+  const url='https://neuralautomata.com/'+dir+'/';
+  const asset=name=>readFileSync(source+'/viewer/'+name);
+  const text=name=>asset(name).toString('utf8');
+  write(slug+'.js',text('traces.js')+'\n;\n'+text('app.js'));
+  write(slug+'.css',text('style.css').replaceAll('url("assets/','url("fonts/')+`
+.brand{color:inherit;text-decoration:none}
+.brand:hover,footer a,.resources a{color:var(--blue)}
+footer,.resources{flex-wrap:wrap}
+.resources{display:flex;gap:12px 24px;padding-bottom:22px;font-size:14px;font-weight:530}
+footer a,.resources a{text-decoration:none}
+footer a:hover,.resources a:hover{text-decoration:underline}
+`);
+  write('downloads/'+slug+'.html',asset('Recall NCA 1.1.html'));
+  write('data/'+slug+'.csv',readFileSync(source+'/summary.csv'));
+  const html=text('index.html')
+    .replace('<title>',`<meta name="description" content="${description}">
+  <link rel="canonical" href="${url}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${title} · Neural Automata">
+  <meta property="og:description" content="${description}">
+  <meta property="og:image" content="https://neuralautomata.com/share.jpg">
+  <title>`)
+    .replaceAll('assets/mark.svg','../../mark.svg')
+    .replace('href="style.css"',`href="../../${slug}.css"`)
+    .replace(/<div class="brand">(.+?)<\/div>/,'<a class="brand" href="../../index.html">$1</a>')
+    .replace('<footer>',`<div class="resources">
+      <a href="../../downloads/${slug}.html" download="Recall NCA 1.1.html">Save offline replay · HTML ↓</a>
+      <a href="../../data/${slug}.csv" download>Results · CSV ↓</a>
+      <a href="${repo}/blob/main/${source}/README.md">Study ↗</a>
+      <a href="${repo}/tree/main/${source}">Code and checkpoints ↗</a>
+      <a href="../${nca[0]}/index.html">Try ${nca[1]} →</a>
+    </div>
+    <footer>`)
+    .replace(/<script src="traces.js"><\/script>\s*<script src="app.js"><\/script>/,
+      `<script defer src="../../${slug}.js"></script>`);
   return [dir+'/index.html',html];
 }

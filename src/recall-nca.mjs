@@ -3,3 +3,9 @@ export const nca=[
   'Recall NCA 1.0',
   'Will likes red. Bill likes gold. Can two neural grids keep their colours apart? Step through a sentence, erase memory cells and compare the learned rules.'
 ];
+
+export const ncaReplay=[
+  'recall-nca-one-one',
+  'Recall NCA 1.1',
+  'Follow a question across six cell connections. Replay measured runs, change the queried name and see what happens when the cells cannot communicate.'
+];

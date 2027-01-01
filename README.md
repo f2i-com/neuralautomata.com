@@ -12,6 +12,16 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Recall NCA 1.1
+
+[Open the recorded replay](https://neuralautomata.com/experiments/recall-nca-one-one/) · [Read the study](experiments/recall-nca-1.1/README.md) · [Reproduce the experiments](experiments/recall-nca-1.1/REPRODUCE.md)
+
+Watch a question travel from one corner of a grid to the other. Switch the name at tick 7 and step forward six times. Try the same run with the links cut. The viewer replays measured traces, including failures. Use **Save offline replay** to keep the whole experiment viewer in one HTML file.
+
+The one-rule dual grid averaged 94.4% on held-out questions about familiar pairs of names. Blocking communication reduced accuracy to 25%. When whole name pairs were withheld from training, the same architecture reached only 62.3%, about the score from ignoring the question. The [source and measurements](experiments/recall-nca-1.1/) include 133 checkpoints, tests of the slow memory and an analysis of the 1.0 corner model.
+
+With the site preview running, `python tools/recall-nca-replay-check.py` tests the playback controls, results and offline download.
+
 ## Recall NCA 1.0
 
 [Open the ZIPP experiment](https://neuralautomata.com/experiments/recall-nca-one/) · [Run in SoftN](https://neuralautomata.com/softn/#recall-nca-one) · [Download the app](https://neuralautomata.com/downloads/recall-nca-one.softn) · [Research report](experiments/recall-nca-1.0/STUDY.md)

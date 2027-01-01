@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>Recall NCA 1.1 · Neural Automata</title>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="assets/mark.svg" alt="" width="30" height="30">Neural Automata</div>
+      <nav aria-label="Experiment sections">
+        <button aria-controls="experiment" aria-pressed="true">Experiment</button>
+        <button aria-controls="results" aria-pressed="false">Results</button>
+        <button aria-controls="guide" aria-pressed="false">Guide</button>
+      </nav>
+      <span class="status"><i></i>Recorded replay</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>Recall NCA 1.1<span></span></h1>
+      <p>Can the grid carry a question from one corner to the other?</p>
+    </div>
+    <p id="loading" role="status">Loading the recorded trials…</p>
+    <div id="lab" hidden>
+      <section id="experiment" aria-label="Experiment">
+        <div class="workbench">
+          <div class="config">
+            <label>Model<select id="model"></select></label>
+            <label>Facts<select id="example"></select></label>
+            <div>Ask about
+              <div class="switch" role="group" aria-label="Change queried name">
+                <button id="askA" aria-pressed="true"></button>
+                <button id="askB" aria-pressed="false"></button>
+              </div>
+            </div>
+            <label class="cut"><input type="checkbox" id="cut"><span></span>Cut links</label>
+          </div>
+          <div class="workspace">
+            <div class="trace">
+              <div class="line">
+                <h2 id="fieldTitle">Query effect</h2>
+                <span id="reach"></span>
+              </div>
+              <div class="stage">
+                <div>
+                  <div class="corners"><span>Input ↘</span><span id="cornerName"></span></div>
+                  <div id="grid" role="group" aria-label="Inspect a cell"></div>
+                  <div class="corners"><span id="gridScale"></span><span>↘ Readout</span></div>
+                </div>
+                <div id="fields" role="group" aria-label="Choose a field"></div>
+              </div>
+              <div class="inspection">
+                <div class="line"><b id="location"></b><span id="cellValue"></span></div>
+                <div id="gateBar"></div>
+                <div id="gateValues"></div>
+              </div>
+              <div class="playback">
+                <div id="strip" role="group" aria-label="Go to a recorded tick"></div>
+                <div class="transport">
+                  <button id="play" class="primary"><svg viewBox="0 0 20 20"><path d="M5 3.5l11 6.5-11 6.5Z"/></svg><span>Replay</span></button>
+                  <button id="back" aria-label="Previous tick"><svg viewBox="0 0 20 20"><path d="M16 4l-8 6 8 6zM4 4v12"/></svg></button>
+                  <button id="step"><svg viewBox="0 0 20 20"><path d="M4 4l8 6-8 6zM16 4v12"/></svg>Step</button>
+                  <label class="speed"><span>Speed</span>
+                    <select id="speed" aria-label="Playback speed"><option value="1500">0.5×</option><option value="750" selected>1×</option><option value="375">2×</option><option value="188">4×</option></select>
+                  </label>
+                  <span id="tick" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+            <aside>
+              <div class="line"><h2 id="question"></h2><span id="expected"></span></div>
+              <div id="prob" aria-label="Colour probabilities"></div>
+              <div class="line timelineHead"><h3>Effect at readout</h3><strong id="effect"></strong></div>
+              <svg id="chart" viewBox="0 0 300 66" preserveAspectRatio="none" role="img" aria-label="RMS difference at the far corner for each recorded tick"></svg>
+              <div class="axis"><span>1</span><span>Query · 7</span><span>13</span><span>15</span></div>
+              <div class="compareHead"><h3>Both questions</h3><span id="timing"></span></div>
+              <table class="comparison"><thead id="compareHeader"></thead><tbody id="compareRows"></tbody></table>
+            </aside>
+          </div>
+        </div>
+        <div class="notes">
+          <div><h3>Follow the question</h3><p id="context"></p></div>
+          <div><h3 id="modelName"></h3><p id="description"></p></div>
+        </div>
+      </section>
+      <section id="results" hidden>
+        <div class="panel">
+          <h2>Corner-to-corner recall</h2>
+          <p>Each seed faces the same 240 held-out questions. A paired trial counts only when both questions about two different colours are correct. There are 96 such pairs per seed.</p>
+          <div class="table" tabindex="0" role="region" aria-label="Accuracy by model">
+            <table><thead><tr><th>Model</th><th>Accuracy</th><th>Paired</th><th>Links cut</th><th>Seeds</th></tr></thead><tbody id="scores"></tbody></table>
+          </div>
+          <p id="summary"></p>
+        </div>
+        <div class="notes">
+          <div><h3>Why 60% matters</h3><p>Both names have the same colour on 48 of the 240 questions. On the remaining 192, ignoring the question and always choosing the last colour gets exactly half right. That adds up to 60% overall and 0% paired.</p></div>
+          <div><h3>What cutting links tests</h3><p>Cutting neighbour messages for the whole sequence prevents input from reaching the reader. A score near 25% is consistent with guessing. A drop tells us the model used communication. Paired accuracy tests whether it used the correct name.</p></div>
+        </div>
+        <div class="panel">
+          <h2>What survives a reset?</h2>
+          <p>In a separate ten-seed study, the delay between facts and question grew from zero to six ticks during training. In half the final training examples we erased all processing and signal channels just before the question. Only memory could carry the facts across that reset.</p>
+          <div class="table" tabindex="0" role="region" aria-label="Delayed recall with both fields intact or only the slow field">
+            <table><thead><tr><th>Model</th><th>Intact · 6 ticks</th><th>Reset · 6</th><th>Reset · 12</th><th>Reset · 24</th><th>Shuffled · 6</th></tr></thead><tbody id="memoryScores"></tbody></table>
+          </div>
+          <p>Shuffling exchanges the remaining memories between contexts after the reset. Performance falls to around chance, showing that the slow state carries information specific to the two facts.</p>
+        </div>
+        <div class="notes">
+          <div><h3>Does it generalise?</h3><p>The main test uses names that appeared together during training. When we held out entire name pairs instead, the one-rule dual grid got 62.3% over three seeds. Ignoring the question gets 62.5% on that split.</p></div>
+          <div><h3>Does it need two dimensions?</h3><p>With a single input corner, cells at the same distance receive identical messages. The grid can act like a chain. The link test establishes a need for communication, but cannot establish a need for two dimensions.</p></div>
+        </div>
+      </section>
+      <section id="guide" hidden>
+        <div class="panel">
+          <h2>A six-hop journey</h2>
+          <p>Two facts enter the top-left cell over six ticks. The queried name enters on tick 7, followed by “likes” on tick 8. Seven silent updates give information time to travel. Only the bottom-right cell can answer.</p>
+          <p>Choose <b>Query effect</b> and step from tick 7. The shortest path spans six links, so the earliest possible effect on the reader is tick 13. Try <b>Cut links</b> during playback. It switches to a recording where links were cut from the beginning.</p>
+        </div>
+        <div class="notes">
+          <div><h3>What the colours mean</h3><p>Query effect measures the root mean square (RMS) difference between two runs with identical facts and different queried names, across the recorded state channels in each cell. A zero value is pale grey. The logarithmic scale reveals small differences down to 10⁻⁸. The readout chart uses this same scale.</p></div>
+          <div><h3>What moves</h3><p>Processing, memory and signal views show per-cell RMS activity when those fields are available. Rule colours mark the most heavily weighted processing rule. Select a cell to see its full mixture. A single-rule model always gives its one rule 100%.</p></div>
+          <div><h3>Reading a prediction</h3><p>The four bars show the reader’s probabilities on the selected tick. The comparison shows the leading colour for both questions, with a check beside a correct answer. Only the final tick is scored. A change in activity does not guarantee a change in prediction.</p></div>
+          <div><h3>Recorded experiments</h3><p>Every frame comes from a measured checkpoint. The seven examples include a colour swap, a failure for each new model and a same-colour pair. Results use the full held-out split. One replay can differ substantially from the seed averages.</p></div>
+        </div>
+      </section>
+    </div>
+    <footer><span>Neural Automata · Recall NCA 1.1</span><span id="source"></span></footer>
+  </main>
+  <script src="traces.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

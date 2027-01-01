@@ -14,6 +14,8 @@ process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const root=resolve('site');
 const read=path=>readFileSync(path,'utf8');
 const html=readdirSync(root,{recursive:true}).filter(name=>name.endsWith('.html'));
+const replay='recall-nca-one-one';
+const offline=resolve(root,'downloads/'+replay+'.html');
 assert.ok(html.length>=11,'Run npm run build first.');
 let links=0;
 for (const page of html) {
@@ -23,6 +25,7 @@ for (const page of html) {
   assert.ok(!text.includes('@/')&&!text.includes('undefined')&&!text.includes('localhost:'),page);
   for(const [,link] of text.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('https:'))continue;
+    if(resolve(root,page)===offline&&link.startsWith('data:image/svg+xml;base64,'))continue;
     const [asset,hash]=link.split('#');
     const [url,query]=asset.split('?');
     const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
@@ -52,6 +55,21 @@ assert.ok(read('site/'+nca+'.js').includes('ZIPP GPU Lab'));
 assert.deepEqual(readFileSync('site/downloads/'+nca+'.softn'),readFileSync(ncaSource+'/web/recall-nca-1.0.softn'));
 assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),readFileSync(ncaSource+'/web/zipp/kernels.wasm'));
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
+const replaySource='experiments/recall-nca-1.1';
+const replayPage=read(`site/experiments/${replay}/index.html`);
+assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+replay+'/</loc>'));
+for(const path of ['','research/','experiments/']){
+  assert.ok(read('site/'+path+'index.html').includes('experiments/'+replay+'/index.html'));
+}
+assert.ok(replayPage.includes('downloads/'+replay+'.html" download='));
+assert.ok(replayPage.includes(replaySource+'/README.md')&&replayPage.includes('id="memoryScores"'));
+assert.ok(!/<(?:style|script)>/.test(replayPage));
+assert.equal(read('site/data/'+replay+'.csv'),read(replaySource+'/summary.csv'));
+assert.deepEqual(readFileSync(offline),readFileSync(replaySource+'/viewer/Recall NCA 1.1.html'));
+const replayBundle=read('site/'+replay+'.js');
+for(const script of ['traces.js','app.js']){
+  assert.ok(replayBundle.includes(read(replaySource+'/viewer/'+script)));
+}
 const conversation=read('site/experiments/recall-conversation/index.html');
 const viewer=read('site/experiments/recall-conversation/study.html');
 for(const path of ['','study.html'])assert.ok(sitemap.includes('https://neuralautomata.com/experiments/recall-conversation/'+path+'</loc>'));

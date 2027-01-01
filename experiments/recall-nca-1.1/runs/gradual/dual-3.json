@@ -1,0 +1,286 @@
+{
+  "model": "dual",
+  "seed": 3,
+  "params": 5644,
+  "config": {
+    "width": 13,
+    "rules": 3,
+    "dual": true,
+    "transport": "residual",
+    "side": 4,
+    "signal": 8,
+    "slow_rate": 0.5,
+    "split_sources": false
+  },
+  "options": {
+    "out": "gradual",
+    "device": "cuda:0",
+    "updates": 1200,
+    "seeds": "1,2,3",
+    "models": "single,multi,dual1,dual",
+    "gap": 6,
+    "interrupt": false,
+    "ramp": true,
+    "relay_only": false,
+    "eager": false,
+    "split_sources": false,
+    "split": "pilot",
+    "transport": "residual",
+    "width": null,
+    "lr": 0.008
+  },
+  "torch": "2.11.0+cu128",
+  "hardware": "NVIDIA GeForce RTX 5090",
+  "seconds": 4.745088900002884,
+  "peak_allocated": 44071936,
+  "trace": [
+    [
+      1,
+      1.3850219249725342
+    ],
+    [
+      100,
+      0.5846782326698303
+    ],
+    [
+      200,
+      0.4439604580402374
+    ],
+    [
+      300,
+      0.504246711730957
+    ],
+    [
+      400,
+      0.4999089241027832
+    ],
+    [
+      500,
+      0.4737793505191803
+    ],
+    [
+      600,
+      0.512779951095581
+    ],
+    [
+      601,
+      0.5496594905853271
+    ],
+    [
+      700,
+      0.4937928318977356
+    ],
+    [
+      800,
+      0.4377118945121765
+    ],
+    [
+      801,
+      0.47189122438430786
+    ],
+    [
+      900,
+      0.36019188165664673
+    ],
+    [
+      1000,
+      0.4848007559776306
+    ],
+    [
+      1001,
+      0.3969329297542572
+    ],
+    [
+      1100,
+      0.42076897621154785
+    ],
+    [
+      1200,
+      0.4362565279006958
+    ]
+  ],
+  "scores": {
+    "test": {
+      "correct": 170,
+      "total": 240,
+      "accuracy": 0.7083333333333334,
+      "pair_count": 96,
+      "pairs": 28,
+      "paired": 0.2916666666666667,
+      "all_four": 0.25,
+      "changed": 0.3125,
+      "query_tv": 0.24696409702301025,
+      "first": 0.8083333333333333,
+      "second": 0.6083333333333333
+    },
+    "train": {
+      "correct": 536,
+      "total": 720,
+      "accuracy": 0.7444444444444445,
+      "pair_count": 264,
+      "pairs": 83,
+      "paired": 0.3143939393939394,
+      "all_four": 0.2878787878787879,
+      "changed": 0.32575757575757575,
+      "query_tv": 0.27457743883132935,
+      "first": 0.7916666666666666,
+      "second": 0.6972222222222222
+    },
+    "cut": {
+      "correct": 60,
+      "total": 240,
+      "accuracy": 0.25,
+      "pair_count": 96,
+      "pairs": 0,
+      "paired": 0.0,
+      "all_four": 0.0,
+      "changed": 0.0,
+      "query_tv": 0.0,
+      "first": 0.25,
+      "second": 0.25
+    },
+    "no_signal": {
+      "correct": 74,
+      "total": 240,
+      "accuracy": 0.30833333333333335,
+      "pair_count": 96,
+      "pairs": 0,
+      "paired": 0.0,
+      "all_four": 0.0,
+      "changed": 0.0,
+      "query_tv": 0.0074511561542749405,
+      "first": 0.325,
+      "second": 0.2916666666666667
+    },
+    "only_signal": {
+      "correct": 148,
+      "total": 240,
+      "accuracy": 0.6166666666666667,
+      "pair_count": 96,
+      "pairs": 7,
+      "paired": 0.07291666666666667,
+      "all_four": 0.0,
+      "changed": 0.10416666666666667,
+      "query_tv": 0.08305362612009048,
+      "first": 0.6166666666666667,
+      "second": 0.6166666666666667
+    },
+    "uniform": {
+      "correct": 107,
+      "total": 240,
+      "accuracy": 0.44583333333333336,
+      "pair_count": 96,
+      "pairs": 5,
+      "paired": 0.052083333333333336,
+      "all_four": 0.0,
+      "changed": 0.09375,
+      "query_tv": 0.09644653648138046,
+      "first": 0.4583333333333333,
+      "second": 0.43333333333333335
+    },
+    "short": {
+      "correct": 144,
+      "total": 240,
+      "accuracy": 0.6,
+      "pair_count": 96,
+      "pairs": 0,
+      "paired": 0.0,
+      "all_four": 0.0,
+      "changed": 0.0,
+      "query_tv": 0.0,
+      "first": 0.7,
+      "second": 0.5
+    },
+    "no_memory": {
+      "correct": 142,
+      "total": 240,
+      "accuracy": 0.5916666666666667,
+      "pair_count": 96,
+      "pairs": 12,
+      "paired": 0.125,
+      "all_four": 0.041666666666666664,
+      "changed": 0.1875,
+      "query_tv": 0.1706317663192749,
+      "first": 0.6,
+      "second": 0.5833333333333334
+    },
+    "gap0": {
+      "correct": 167,
+      "total": 240,
+      "accuracy": 0.6958333333333333,
+      "pair_count": 96,
+      "pairs": 25,
+      "paired": 0.2604166666666667,
+      "all_four": 0.20833333333333334,
+      "changed": 0.28125,
+      "query_tv": 0.24174343049526215,
+      "first": 0.6916666666666667,
+      "second": 0.7
+    },
+    "clear6": {
+      "correct": 141,
+      "total": 240,
+      "accuracy": 0.5875,
+      "pair_count": 96,
+      "pairs": 8,
+      "paired": 0.08333333333333333,
+      "all_four": 0.0,
+      "changed": 0.11458333333333333,
+      "query_tv": 0.11139470338821411,
+      "first": 0.5916666666666667,
+      "second": 0.5833333333333334
+    },
+    "gap12": {
+      "correct": 170,
+      "total": 240,
+      "accuracy": 0.7083333333333334,
+      "pair_count": 96,
+      "pairs": 26,
+      "paired": 0.2708333333333333,
+      "all_four": 0.25,
+      "changed": 0.2708333333333333,
+      "query_tv": 0.2465549111366272,
+      "first": 0.775,
+      "second": 0.6416666666666667
+    },
+    "clear12": {
+      "correct": 138,
+      "total": 240,
+      "accuracy": 0.575,
+      "pair_count": 96,
+      "pairs": 6,
+      "paired": 0.0625,
+      "all_four": 0.0,
+      "changed": 0.08333333333333333,
+      "query_tv": 0.10761421173810959,
+      "first": 0.575,
+      "second": 0.575
+    },
+    "gap24": {
+      "correct": 166,
+      "total": 240,
+      "accuracy": 0.6916666666666667,
+      "pair_count": 96,
+      "pairs": 24,
+      "paired": 0.25,
+      "all_four": 0.20833333333333334,
+      "changed": 0.2708333333333333,
+      "query_tv": 0.22797401249408722,
+      "first": 0.7583333333333333,
+      "second": 0.625
+    },
+    "clear24": {
+      "correct": 132,
+      "total": 240,
+      "accuracy": 0.55,
+      "pair_count": 96,
+      "pairs": 4,
+      "paired": 0.041666666666666664,
+      "all_four": 0.0,
+      "changed": 0.0625,
+      "query_tv": 0.09371531009674072,
+      "first": 0.55,
+      "second": 0.55
+    }
+  }
+}
