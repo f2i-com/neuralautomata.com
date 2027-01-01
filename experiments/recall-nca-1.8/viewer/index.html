@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<title>Recall NCA 1.8 · Neural Automata</title>
+</head>
+<body>
+<header><div class="wrap line">
+  <div class="brand"><img src="assets/mark.svg" alt="" width="31" height="31">Neural Automata</div>
+  <div class="local"><i></i>Local inference</div>
+  <button class="link" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9c.6-3.7 6.1-2.8 5.3.6-.4 1.8-2.7 4-2.7 5M12 17v.05"/></svg>How it works</button>
+</div></header>
+<main class="wrap">
+  <div class="heading line">
+    <div><h1>Recall NCA 1.8<span></span></h1><p id="subtitle">How many facts can one sentence carry?</p></div>
+    <label id="pick">Conversation<span class="choice"><select id="preset"></select></span></label>
+  </div>
+  <p role="alert" id="loading">Loading the local models…</p>
+  <section id="lab" hidden aria-label="Recall experiments">
+    <nav aria-label="Lab views">
+      <button data-view="conversation" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v12H9l-6 4V5a1 1 0 0 1 1-1zM8 9h8m-8 4h5"/></svg>Conversation</button>
+      <button data-view="people" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16m6-16v16M3 15h18"/></svg>People &amp; facts</button>
+      <button data-view="grid" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></svg>Grid probe</button>
+    </nav>
+    <div id="alert" role="alert" hidden></div>
+    <section class="panel" id="conversation" aria-label="Conversation">
+      <div class="transcript">
+        <div class="line"><h2>Transcript</h2><button class="link" id="editAll"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L20 7l-3-3L5 16zm10-13 3 3"/></svg>Edit text</button></div>
+        <ol id="turns" aria-label="Select a turn to inspect its meaning"></ol>
+        <div id="related"><h3>Questions to try</h3><div class="queryLinks" id="queries"></div></div>
+        <form id="addForm" class="inputbar"><input id="message" aria-label="Add a speaker and sentence" autocomplete="off" placeholder="Jin: I take that back." required><button type="submit" aria-label="Add line" id="add"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></form>
+        <div class="line"><p id="lineInfo"></p><button id="parse" class="link">All readings →</button></div>
+      </div>
+      <div class="reading">
+        <div class="line">
+          <h2>Linked facts</h2><button class="link" id="inspect">Compare readings</button>
+        </div>
+        <div id="map" aria-label="Facts in selected turn">
+          <div class="line"><span class="mono" id="selection"></span><span id="mapHint">Select a link to ask</span></div>
+          <div id="graph"></div>
+        </div>
+        <div class="line" id="rewrite"><div id="clause" aria-live="polite"></div><button class="link" id="details">Inspect clause</button></div>
+        <form id="askForm">
+          <label for="ask">Ask the grid</label>
+          <div class="inputbar"><input id="ask" autocomplete="off" placeholder="What does Baran do for work?" required><button type="submit" class="primary">Ask <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+        </form>
+        <div id="answers" class="pair" aria-live="polite"></div>
+        <div id="sources"></div>
+      </div>
+    </section>
+    <section class="panel block" id="people" hidden aria-label="People and facts">
+      <div class="line"><h2>Remembered facts</h2><span id="counts" class="mono"></span></div>
+      <p>Ask about any field by selecting it. Each cell shows the answer from 1.8. Shading marks a difference from 1.7.</p>
+      <div class="scroll" tabindex="0" aria-label="Current answers"><table id="facts"></table></div>
+      <div class="line"><h3>Speaker slots</h3><span class="mono" id="slots"></span></div><div id="registry"></div>
+      <p>People and speakers get separate slots. Asking about someone new leaves the registry unchanged.</p>
+    </section>
+    <section class="panel" id="grid" hidden aria-label="Memory grid">
+      <div class="transcript">
+        <div class="line"><h2>Corner to corner</h2><button class="link" id="reset">Reset</button></div>
+        <p id="probeHelp"></p>
+        <div id="cells"></div>
+        <div class="line"><span class="mono">↖ Input</span><span class="mono">Readout ↘</span></div>
+        <div id="options">
+          <div class="line"><label for="mode">Selected cells</label><span class="choice"><select id="mode">
+            <option value="erase">Erase once</option><option value="clamp">Hold at zero</option>
+          </select></span></div>
+          <div class="line"><label for="wait">Silent ticks before asking</label><output class="mono" id="ticks" for="wait"></output></div>
+          <input id="wait" type="range" min="0" max="64" value="0">
+          <div class="queryLinks">
+            <button id="readout">Readout only</button><button id="all">All cells</button><button id="none">Clear</button>
+          </div>
+        </div>
+      </div>
+      <div class="reading">
+        <div class="line"><h2>Question in memory</h2><button class="link" id="back">Back to chat</button></div>
+        <p id="gridQuestion"></p>
+        <div class="pair" id="trial" aria-live="polite"></div>
+        <div id="evidence"></div>
+      </div>
+    </section>
+    <div class="line after"><p id="tip"></p><button id="save" class="link"><svg viewBox="0 0 24 24"><path d="M12 3v12m-6-6 6 6 6-6M4 16v4h16v-4"/></svg>Export setup</button></div>
+  </section>
+  <footer class="line"><span>Neural Automata · Recall NCA 1.8</span><span>Linked facts and memory</span></footer>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle">
+  <div class="line"><h2 id="detailTitle"></h2><button class="link close" aria-label="Close">×</button></div>
+  <div id="content"></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+  <div class="line"><h2 id="editTitle">Edit transcript</h2><button class="link close" aria-label="Close">×</button></div>
+  <p>Use one turn per line. Give each speaker a name followed by a colon.</p>
+  <form id="editForm">
+    <textarea id="draft" rows="9" aria-label="Conversation text" spellcheck="false"></textarea>
+    <div class="line"><button type="button" id="restore" class="link">Restore example</button><button type="submit" id="apply" class="primary">Apply changes</button></div>
+  </form>
+</dialog>
+<script src="../baseline/viewer/engine.js"></script>
+<script src="engine.js"></script>
+<script src="flow.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

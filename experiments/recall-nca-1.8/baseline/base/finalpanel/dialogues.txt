@@ -1,0 +1,164 @@
+# direct late_shift
+Núria: Zeki lives in Darwin.
+Ola: Flóra works as a nurse.
+Núria: Zeki helps Flóra.
+Ola: Flóra likes green.
+? Darwin | Where does Zeki live?
+? Flóra | Who does Zeki help?
+Ola: Zeki works as a pilot.
+Núria: Flóra trusts Zeki.
+? nurse | What does Flóra do for work?
+? green | What colour does Flóra like?
+? Unknown | Who does Zeki follow?
+
+# direct shared_house
+Yuki: Léon likes gold.
+Pınar: Bảo likes red.
+Yuki: Léon follows Bảo.
+Temi: Bảo trusts Pınar.
+? Bảo | Who does Léon follow?
+? red | What colour does Bảo like?
+Pınar: Léon lives in Perth.
+Yuki: Léon lives in Sydney.
+? Conflict | Where does Léon live?
+? Pınar | Who does Bảo trust?
+Temi: Léon works as a baker.
+? baker | What is Léon's job?
+
+# direct morning_call
+Łucja: Nils helps Işıl.
+Edo: Işıl lives in Hobart.
+Łucja: Nils trusts Edo.
+Edo: Nils follows Işıl.
+? Edo | Who does Nils trust?
+? Unknown | Where does Nils live?
+Łucja: Işıl works as a teacher.
+Edo: Işıl works as a teacher.
+? teacher | What does Işıl do for a living?
+? Işıl | Who does Nils help?
+Łucja: Işıl follows Edo.
+? Edo | Who does Işıl follow?
+
+# paraphrase newcomers
+Sami: Tünde calls Perth home.
+Jia: Arón earns a living as a baker.
+Sami: Tünde's favourite colour is blue.
+? Perth | Which city is Tünde based in?
+? baker | What does Arón do for a living?
+Jia: Arón lends Tünde a hand.
+Sami: Tünde puts her trust in Jia.
+? blue | Which colour does Tünde prefer?
+? Tünde | Who gets a helping hand from Arón?
+? Jia | Who has Tünde's trust?
+
+# paraphrase contact_sheet
+Rūta: Davi is a pilot by trade.
+Ken: Gold is the colour Maël likes best.
+Rūta: Davi makes his home in Sydney.
+Ken: Davi is the one Maël follows.
+? pilot | What's Davi's occupation?
+? Davi | Who does Maël follow?
+? Unknown | Which city does Maël call home?
+Rūta: Maël's favourite colour is green.
+? Conflict | Which colour is Maël's favourite?
+Ken: Davi gives Rūta a hand.
+? Rūta | Who does Davi help out?
+
+# paraphrase weekend_visitors
+Ece: Åsa is a teacher by profession.
+Kofi: Iván has a home address in Hobart.
+Ece: Åsa lends Iván a helping hand.
+Kofi: Iván places his trust in Ece.
+? Ece | Who does Iván trust?
+? teacher | What line of work is Åsa in?
+? Hobart | Where is Iván's home?
+Ece: Of all the colours, Iván likes red best.
+Kofi: Åsa's city of residence is Darwin.
+? red | What's Iván's favourite colour?
+? Iván | Who does Åsa lend a hand to?
+
+# pronouns introductions
+Kārlis: I work as a nurse.
+Mina: I live in Perth.
+Kārlis: My favourite colour is blue.
+? nurse | What does Kārlis do for work?
+? Perth | Where does Mina live?
+Mina: I trust Kārlis.
+Kārlis: I help Mina.
+? Kārlis | Who does Mina trust?
+? blue | What colour does Kārlis like?
+Mina: I follow Renée.
+? Mina | Who does Kārlis help?
+
+# pronouns new_colleagues
+Emre: Zoë lives in Sydney.
+Emre: She works as a pilot.
+Emre: She follows Mārtiņš.
+? pilot | What's Zoë's job?
+? Mārtiņš | Who does Zoë follow?
+Nia: Mārtiņš lives in Hobart.
+Nia: He likes green.
+Nia: He trusts Emre.
+? green | Which colour does Mārtiņš like?
+? Emre | Who does Mārtiņš trust?
+Emre: Zoë likes gold.
+Emre: She helps Nia.
+? Nia | Who does Zoë help?
+
+# pronouns local_guide
+Ravi: Noa works as a baker.
+Ravi: They live in Darwin.
+Ravi: Their favourite colour is red.
+? Darwin | Where does Noa live?
+? red | What colour does Noa like?
+Sơn: I help Noa.
+Sơn: I follow Özlem.
+? Özlem | Who does Sơn follow?
+Ravi: Özlem lives in Perth.
+Ravi: She trusts Noa.
+? Noa | Who does Özlem trust?
+Sơn: Noa works as a teacher.
+? Conflict | What is Noa's job?
+
+# correction address_book
+Līga: Taro lives in Perth.
+Omar: Taro lives in Darwin.
+Līga: Yến lives in Sydney.
+? Conflict | Where does Taro live?
+Līga: Sorry, I meant Taro lives in Darwin.
+? Darwin | Where does Taro live?
+Omar: I take back what I said about where Taro lives.
+? Darwin | Where does Taro live?
+Līga: I withdraw my claim that Yến lives in Sydney.
+? Unknown | Where does Yến live?
+Līga: Actually, Yến lives in Hobart.
+? Hobart | Where does Yến live?
+
+# correction mixed_up_names
+Jón: Meera trusts Félix.
+Salma: Meera trusts Anıl.
+Jón: Meera helps Anıl.
+? Conflict | Who does Meera trust?
+Salma: I take back my claim that Meera trusts Anıl.
+? Félix | Who does Meera trust?
+Jón: Sorry, Meera helps Félix, not Anıl.
+? Félix | Who does Meera help?
+Salma: Meera follows Anıl.
+Jón: I take back what I said about who Meera trusts.
+? Unknown | Who does Meera trust?
+? Anıl | Who does Meera follow?
+
+# correction signup_list
+Nélia: Ivo works as a teacher.
+Dara: Ivo works as a nurse.
+Nélia: Ivo likes blue.
+Dara: Ivo likes blue.
+? Conflict | What does Ivo do for a living?
+Dara: I was wrong about Ivo's job, so I retract that claim.
+? teacher | What is Ivo's job?
+Nélia: I take back what I said about Ivo's favourite colour.
+? blue | What colour does Ivo like?
+Dara: Sorry, Ivo likes gold, not blue.
+? gold | What colour does Ivo like?
+Nélia: I meant that Ivo works as a pilot.
+? pilot | What is Ivo's job?

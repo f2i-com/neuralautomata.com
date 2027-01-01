@@ -32,7 +32,11 @@ const contextSource='experiments/recall-nca-1.6';
 const directionLab='recall-nca-one-seven';
 const directionOffline=resolve(root,'downloads/'+directionLab+'.html');
 const directionSource='experiments/recall-nca-1.7';
+const linkedLab='recall-nca-one-eight';
+const linkedOffline=resolve(root,'downloads/'+linkedLab+'.html');
+const linkedSource='experiments/recall-nca-1.8';
 const embeddedApps=new Map([
+  [linkedOffline,['app.js','flow.js'].map(file=>read(linkedSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [directionOffline,['app.js','pool.js'].map(file=>read(directionSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [contextOffline,read(contextSource+'/viewer/app.js').replaceAll('\r\n','\n')],
   [languageOffline,read(languageSource+'/viewer/app.js').replaceAll('\r\n','\n')],
@@ -55,7 +59,7 @@ for (const page of html) {
   const tags=text.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,'$1</script>');
   for(const [,link] of tags.matchAll(/\s(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('https:'))continue;
-    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
+    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline,linkedOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
     const [asset,hash]=link.split('#');
     const [url,query]=asset.split('?');
     const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
@@ -87,7 +91,7 @@ assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),read
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const replaySource='experiments/recall-nca-1.1';
 const replayPage=read(`site/experiments/${replay}/index.html`);
-for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab]){
+for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab]){
   assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+slug+'/</loc>'));
   for(const path of ['','research/','experiments/']){
     assert.ok(read('site/'+path+'index.html').includes('experiments/'+slug+'/index.html'));
@@ -154,6 +158,17 @@ assert.deepEqual(readFileSync('site/data/'+directionLab+'.csv'),readFileSync(dir
 assert.deepEqual(readFileSync(directionOffline),readFileSync(directionSource+'/viewer/Recall NCA 1.7.html'));
 const directionScripts=['base/viewer/engine.js','viewer/engine.js','readers/engine.js','viewer/app.js','viewer/pool.js'];
 assert.equal(read('site/'+directionLab+'.js'),directionScripts.map(file=>read(directionSource+'/'+file)).join('\n;\n'));
+const linkedPage=read('site/experiments/'+linkedLab+'/index.html');
+assert.ok(linkedPage.includes('downloads/'+linkedLab+'.html" download='));
+assert.ok(linkedPage.includes(linkedSource+'/README.md')&&linkedPage.includes('id="askForm"'));
+assert.ok(linkedPage.includes('../'+directionLab+'/index.html'));
+assert.ok(!/<(?:style|script)>| style="/.test(linkedPage));
+assert.deepEqual(readFileSync('site/data/'+linkedLab+'.csv'),readFileSync(linkedSource+'/results/answers.csv'));
+assert.deepEqual(readFileSync(linkedOffline),readFileSync(linkedSource+'/viewer/Recall NCA 1.8.html'));
+const linkedScripts=['baseline/viewer/engine.js','viewer/engine.js','viewer/flow.js','viewer/app.js'];
+const linkedBundle=linkedScripts.map(file=>read(linkedSource+'/'+file)).join('\n;\n');
+assert.equal(read('site/'+linkedLab+'.js'),linkedBundle.replace('new ResizeObserver(()=>layout())',
+  'new ResizeObserver(()=>requestAnimationFrame(()=>layout()))'));
 const conversation=read('site/experiments/recall-conversation/index.html');
 const viewer=read('site/experiments/recall-conversation/study.html');
 for(const path of ['','study.html'])assert.ok(sitemap.includes('https://neuralautomata.com/experiments/recall-conversation/'+path+'</loc>'));

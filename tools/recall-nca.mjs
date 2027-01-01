@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
-import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection} from '../src/recall-nca.mjs';
+import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection,ncaLinked} from '../src/recall-nca.mjs';
 import {loadLab} from '../experiments/recall-nca-1.0/web/inference.mjs';
 
 const [slug,title,description]=nca;
@@ -93,6 +93,11 @@ export function buildRecallDirection(write){
   return buildViewer(write,ncaDirection,'1.7',engines,'results/questions.csv','lab',ncaContext,['pool.js']);
 }
 
+export function buildRecallLinked(write){
+  const engines=['../baseline/viewer/engine.js','engine.js','flow.js'];
+  return buildViewer(write,ncaLinked,'1.8',engines,'results/answers.csv','lab',ncaDirection);
+}
+
 function buildViewer(write,study,version,script,results,download,previous,extras=[]){
   const [slug,title,description]=study;
   const source='experiments/recall-nca-'+version;
@@ -107,12 +112,20 @@ function buildViewer(write,study,version,script,results,download,previous,extras
     app=app.replace(` style="--dot:'+dots[i]+'"`,'')
       .replace("el.style.setProperty('--fill',","el.style.setProperty('--dot',dots[i]);\n      el.style.setProperty('--fill',");
   }
-  write(slug+'.js',[script].flat().map(text).concat(app,extras.map(text)).join('\n;\n'));
+  const engines=[script].flat().map(file=>{
+    const code=text(file);
+    // With external fonts, rebuilding the graph inside its own resize callback
+    // changes its height during delivery. Let WebKit finish that frame first.
+    return study===ncaLinked&&file==='flow.js'
+      ?code.replace('new ResizeObserver(()=>layout())','new ResizeObserver(()=>requestAnimationFrame(()=>layout()))')
+      :code;
+  });
+  write(slug+'.js',engines.concat(app,extras.map(text)).join('\n;\n'));
   write(slug+'.css',text('style.css').replaceAll('url("assets/','url("fonts/')+`
 .brand{color:inherit;text-decoration:none}
 .brand:hover,footer a,.resources a{color:var(--blue)}
 footer,.resources{flex-wrap:wrap}
-.resources{display:flex;gap:12px 24px;${[ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection].includes(study)?'margin-top:24px':'padding-bottom:22px'};font-size:14px;font-weight:530}
+.resources{display:flex;gap:12px 24px;${[ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection,ncaLinked].includes(study)?'margin-top:24px':'padding-bottom:22px'};font-size:14px;font-weight:530}
 footer a,.resources a{text-decoration:none}
 footer a:hover,.resources a:hover{text-decoration:underline}
 `);

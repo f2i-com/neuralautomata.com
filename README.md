@@ -12,6 +12,16 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Recall NCA 1.8
+
+[Run the linked facts lab](https://neuralautomata.com/experiments/recall-nca-one-eight/) · [Read the study](experiments/recall-nca-1.8/README.md) · [Reproduce the results](experiments/recall-nca-1.8/REPRODUCE.md)
+
+Try “Baran lives in Hobart, where he works as a baker.” Select either link to ask about Baran’s home or job. Open **Grid probe** to erase a memory cell and ask again. **Save offline lab** includes the trained models and controls.
+
+On 96 questions in 16 new conversations, repeated across five checkpoints, 1.8 answered [408 of 480 questions](experiments/recall-nca-1.8/results/answers.csv) correctly. Version 1.7 answered 214 correctly. When we checked every update in each sentence, 1.8 got [234 of 320 sentences](experiments/recall-nca-1.8/results/sentences.csv) entirely right, up from 92 for 1.7.
+
+With the preview running, `python -B tools/recall-nca-linked-check.py` checks the hosted lab, both downloads and offline inference.
+
 ## Recall NCA 1.7
 
 [Run the conversation and reader lab](https://neuralautomata.com/experiments/recall-nca-one-seven/) · [Read the study](experiments/recall-nca-1.7/README.md) · [Reproduce the results](experiments/recall-nca-1.7/REPRODUCE.md)

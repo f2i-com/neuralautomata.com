@@ -45,3 +45,9 @@ export const ncaDirection=[
   'Recall NCA 1.7',
   'Ask who follows whom, reverse a question and compare the answers. See how three readers interpret the same memory when speakers disagree.'
 ];
+
+export const ncaLinked=[
+  'recall-nca-one-eight',
+  'Recall NCA 1.8',
+  'Give the grid several facts in one sentence. Inspect which names it links to each fact and see what it remembers after you erase a cell.'
+];
