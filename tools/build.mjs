@@ -5,6 +5,7 @@ import {dirname} from 'node:path';
 import {build} from 'esbuild';
 import {pages,mark} from '../src/pages.mjs';
 import {buildTrials} from './trials.mjs';
+import {buildLanguageNca11} from './language-nca.mjs';
 import {buildLanguageNca} from '../experiments/language-nca-1.0/viewer/build.mjs';
 import {buildRecallNca,buildRecallReplay,buildRecallBinding,buildRecallCorrections,buildRecallRelationships,buildRecallLanguage,buildRecallContext,buildRecallDirection,buildRecallLinked,buildRecallShared,buildRecallComparison,buildRecallSymmetry} from './recall-nca.mjs';
 import {previews} from './previews.mjs';
@@ -38,7 +39,7 @@ function versioned(html){
     return attr+'="'+base+file+'?v='+revisions.get(file)+'"';
   });
 }
-const docs=[...pages(),conversationStudy,await buildRecallNca(write),buildRecallReplay(write),buildRecallBinding(write),buildRecallCorrections(write),buildRecallRelationships(write),buildRecallLanguage(write),buildRecallContext(write),buildRecallDirection(write),buildRecallLinked(write),buildRecallShared(write),buildRecallComparison(write),buildRecallSymmetry(write),buildLanguageNca(write)];
+const docs=[...pages(),conversationStudy,await buildRecallNca(write),buildRecallReplay(write),buildRecallBinding(write),buildRecallCorrections(write),buildRecallRelationships(write),buildRecallLanguage(write),buildRecallContext(write),buildRecallDirection(write),buildRecallLinked(write),buildRecallShared(write),buildRecallComparison(write),buildRecallSymmetry(write),buildLanguageNca(write),buildLanguageNca11(write)];
 for(const [path,html] of docs){
   write(path,versioned(path==='404.html'?html.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">'):html));
 }

@@ -45,6 +45,8 @@ const comparisonSource='experiments/recall-nca-1.10';
 const symmetryLab='recall-nca-one-eleven';
 const symmetryOffline=resolve(root,'downloads/'+symmetryLab+'.html');
 const symmetrySource='experiments/recall-nca-1.11';
+const languageNca11='language-nca-one-one';
+const languageDownload11=resolve(root,'downloads/'+languageNca11+'.html');
 const languageNca='language-nca-one';
 const languageDownload=resolve(root,'downloads/'+languageNca+'.html');
 const embeddedApps=new Map([
@@ -63,7 +65,7 @@ let links=0;
 for (const page of html) {
   const document=read(resolve(root,page));
   // Binary weights and tokenizer literals in the self-contained model are data.
-  const text=resolve(root,page)===languageDownload
+  const text=[languageDownload,languageDownload11].includes(resolve(root,page))
     ?document.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,'$1</script>'):document;
   const ids=[...text.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,'Duplicate ID on '+page);
@@ -77,7 +79,7 @@ for (const page of html) {
   const tags=text.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,'$1</script>');
   for(const [,link] of tags.matchAll(/\s(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('https:'))continue;
-    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline,linkedOffline,sharedOffline,comparisonOffline,symmetryOffline,languageDownload].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
+    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline,linkedOffline,sharedOffline,comparisonOffline,symmetryOffline,languageDownload,languageDownload11].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
     const [asset,hash]=link.split('#');
     const [url,query]=asset.split('?');
     const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
@@ -109,7 +111,7 @@ assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),read
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const replaySource='experiments/recall-nca-1.1';
 const replayPage=read(`site/experiments/${replay}/index.html`);
-for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab,comparisonLab,symmetryLab,languageNca]){
+for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab,comparisonLab,symmetryLab,languageNca,languageNca11]){
   assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+slug+'/</loc>'));
   for(const path of ['','research/','experiments/']){
     assert.ok(read('site/'+path+'index.html').includes('experiments/'+slug+'/index.html'));
@@ -122,6 +124,20 @@ assert.ok(languageHosted.includes('id="question"')&&languageHosted.includes('id=
 assert.ok(!/<(?:style|script)>| style="/.test(languageHosted));
 assert.equal(read(languageDownload),languageStandalone());
 assert.equal(read('site/'+languageNca+'.js'),languageBundle());
+const hosted11=read('site/experiments/'+languageNca11+'/index.html');
+const viewer11='experiments/language-nca-1.1/viewer/';
+assert.ok(hosted11.includes('rel="canonical" href="https://neuralautomata.com/experiments/'+languageNca11+'/"'));
+assert.ok(hosted11.includes('blob/main/experiments/language-nca-1.1/README.md')&&hosted11.includes('tree/main/experiments/language-nca-1.1'));
+assert.ok(hosted11.includes('downloads/'+languageNca11+'.html" download=')&&hosted11.includes('../'+languageNca+'/index.html'));
+assert.ok(hosted11.includes('id="middle"')&&hosted11.includes('data-depth="6"')&&hosted11.includes('id="cells"'));
+assert.ok(!/<(?:style|script)>| style="/.test(hosted11));
+assert.ok(hosted11.includes(languageNca11+'.js?v=')&&hosted11.includes(languageNca11+'.css?v='));
+assert.deepEqual(readFileSync(languageDownload11),readFileSync(viewer11+'Language NCA 1.1.html'));
+const scripts11=['weights.js','cells.js','engine.js','middle.js','app.js'].map(file=>read(viewer11+file).replaceAll('\r\n','\n'));
+assert.equal(read('site/'+languageNca11+'.js'),scripts11.join('\n;\n'));
+for(const font of ['geist.woff2','plex.woff2']){
+  assert.deepEqual(readFileSync('site/fonts/'+font),readFileSync(viewer11+'assets/'+font));
+}
 assert.ok(replayPage.includes('downloads/'+replay+'.html" download='));
 assert.ok(replayPage.includes(replaySource+'/README.md')&&replayPage.includes('id="memoryScores"'));
 assert.ok(!/<(?:style|script)>/.test(replayPage));
