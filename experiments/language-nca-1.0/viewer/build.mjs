@@ -40,7 +40,7 @@ export function buildLanguageNca(write){
     .replaceAll('assets/mark.svg','../../mark.svg')
     .replace('href="style.css"','href="../../'+slug+'.css"')
     .replace(/<div class="brand">(.+?)<\/div>/,'<a class="brand" href="../../index.html">$1</a>')
-    .replace('<!-- resources -->','<div class="resources"><a href="../../downloads/'+slug+'.html" download="Language NCA 1.0.html">Save offline lab ↓</a><a href="../recall-nca-one-eleven/index.html">Recall NCA 1.11 →</a></div>')
+    .replace('<!-- resources -->','<div class="resources"><a href="../../downloads/'+slug+'.html" download="Language NCA 1.0.html">Save offline lab ↓</a><a href="https://github.com/f2i-com/neuralautomata.com/blob/main/experiments/language-nca-1.0/README.md">Read the study ↗</a><a href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/language-nca-1.0">Code and results ↗</a><a href="../recall-nca-one-eleven/index.html">Recall NCA 1.11 →</a></div>')
     .replace('<!-- payload -->','<script defer src="../../'+slug+'.js"></script>');
   return [page,html];
 }

@@ -116,6 +116,7 @@ for(const slug of [replay,binding,corrections,relationships,languageLab,contextL
   }
 }
 const languageHosted=read('site/experiments/'+languageNca+'/index.html');
+assert.ok(languageHosted.includes('blob/main/experiments/language-nca-1.0/README.md')&&languageHosted.includes('tree/main/experiments/language-nca-1.0'));
 assert.ok(languageHosted.includes('downloads/'+languageNca+'.html" download='));
 assert.ok(languageHosted.includes('id="question"')&&languageHosted.includes('id="change"'));
 assert.ok(!/<(?:style|script)>| style="/.test(languageHosted));
