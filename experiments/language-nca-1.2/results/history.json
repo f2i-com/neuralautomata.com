@@ -1,0 +1,6735 @@
+{
+  "inputs": {
+    "weights/extended-11.npz": "c195ab595af28bb3f949be24193bbdc4c047cf52e905234e376bdc0238dcff4e",
+    "weights/pooled-11.npz": "3168aa8f7475c4eaac315f235fb4b0510201e13a39ee0917e2b034adf0f1e43a",
+    "expanded/pooled_multi-11.npz": "fc55cff4dc157035e6301e1313c7dc18ff17c0814dd298f0b6fba78813453c30",
+    "fixtures/old.jsonl.gz": "6f42af2ef7f733b98fbc549a2f061588c97d8630b47701012ee207167b8f4318",
+    "weights/cells.json": "007058ddabe2eb40004a6af3e8bb2adb0c6cfe7bd39a39bb26c10419d1701b0a",
+    "eval/archive_worlds.py": "7a21453009b064e1b2b6715998b964715f28485f3e3eb0929286ec185edf2aae",
+    "eval/history.py": "51d0879270b95dad3b04d9f6ea89a5cf58c48fae45223152cf7b82bd97c352aa",
+    "decoder_export_first_line": "732a3732be76bae6082658ee1e6b4f853f39f4353622461f75e70a3dbbf0ae5e"
+  },
+  "totals": {
+    "worlds": 600,
+    "branches": 3000,
+    "incorrect_writes": 53,
+    "pilot_plans": 298,
+    "pilot_exact": {
+      "pairs": 288,
+      "pair_traces": 288,
+      "full_traces": 1467,
+      "all_five_traces": 288,
+      "answers": {
+        "original": 293,
+        "edited": 293,
+        "erased": 600,
+        "disputed": 290,
+        "distractor": 293
+      },
+      "traces": {
+        "original": 293,
+        "edited": 293,
+        "erased": 298,
+        "disputed": 290,
+        "distractor": 293
+      }
+    },
+    "extended-11": {
+      "pairs": 583,
+      "pair_traces": 583,
+      "full_traces": 2962,
+      "all_five_traces": 582,
+      "answers": {
+        "original": 591,
+        "edited": 592,
+        "erased": 600,
+        "disputed": 588,
+        "distractor": 591
+      },
+      "traces": {
+        "original": 591,
+        "edited": 592,
+        "erased": 600,
+        "disputed": 588,
+        "distractor": 591
+      },
+      "plans": 600,
+      "no_plan": 0
+    },
+    "pooled-11": {
+      "pairs": 436,
+      "pair_traces": 436,
+      "full_traces": 2219,
+      "all_five_traces": 435,
+      "answers": {
+        "original": 443,
+        "edited": 443,
+        "erased": 600,
+        "disputed": 440,
+        "distractor": 443
+      },
+      "traces": {
+        "original": 443,
+        "edited": 443,
+        "erased": 450,
+        "disputed": 440,
+        "distractor": 443
+      },
+      "plans": 450,
+      "no_plan": 150
+    },
+    "pooled_multi-11": {
+      "pairs": 583,
+      "pair_traces": 583,
+      "full_traces": 2962,
+      "all_five_traces": 582,
+      "answers": {
+        "original": 591,
+        "edited": 592,
+        "erased": 600,
+        "disputed": 588,
+        "distractor": 591
+      },
+      "traces": {
+        "original": 591,
+        "edited": 592,
+        "erased": 600,
+        "disputed": 588,
+        "distractor": 591
+      },
+      "plans": 600,
+      "no_plan": 0
+    },
+    "supplied_plan": {
+      "pairs": 583,
+      "pair_traces": 583,
+      "full_traces": 2962,
+      "all_five_traces": 582,
+      "answers": {
+        "original": 591,
+        "edited": 592,
+        "erased": 600,
+        "disputed": 588,
+        "distractor": 591
+      },
+      "traces": {
+        "original": 591,
+        "edited": 592,
+        "erased": 600,
+        "disputed": 588,
+        "distractor": 591
+      }
+    },
+    "pilot_grid": {
+      "pairs": 0,
+      "pair_traces": 0,
+      "full_traces": 100,
+      "all_five_traces": 0,
+      "answers": {
+        "original": 0,
+        "edited": 0,
+        "erased": 475,
+        "disputed": 125,
+        "distractor": 0
+      },
+      "traces": {
+        "original": 0,
+        "edited": 0,
+        "erased": 0,
+        "disputed": 100,
+        "distractor": 0
+      }
+    }
+  },
+  "by_depth": {
+    "1": {
+      "worlds": 100,
+      "branches": 500,
+      "incorrect_writes": 10,
+      "pilot_plans": 100,
+      "pilot_exact": {
+        "pairs": 96,
+        "pair_traces": 96,
+        "full_traces": 492,
+        "all_five_traces": 96,
+        "answers": {
+          "original": 99,
+          "edited": 97,
+          "erased": 100,
+          "disputed": 97,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 97,
+          "erased": 100,
+          "disputed": 97,
+          "distractor": 99
+        }
+      },
+      "extended-11": {
+        "pairs": 96,
+        "pair_traces": 96,
+        "full_traces": 492,
+        "all_five_traces": 96,
+        "answers": {
+          "original": 99,
+          "edited": 97,
+          "erased": 100,
+          "disputed": 97,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 97,
+          "erased": 100,
+          "disputed": 97,
+          "distractor": 99
+        },
+        "plans": 100,
+        "no_plan": 0
+      },
+      "pooled-11": {
+        "pairs": 72,
+        "pair_traces": 72,
+        "full_traces": 368,
+        "all_five_traces": 72,
+        "answers": {
+          "original": 74,
+          "edited": 73,
+          "erased": 100,
+          "disputed": 72,
+          "distractor": 74
+        },
+        "traces": {
+          "original": 74,
+          "edited": 73,
+          "erased": 75,
+          "disputed": 72,
+          "distractor": 74
+        },
+        "plans": 75,
+        "no_plan": 25
+      },
+      "pooled_multi-11": {
+        "pairs": 96,
+        "pair_traces": 96,
+        "full_traces": 492,
+        "all_five_traces": 96,
+        "answers": {
+          "original": 99,
+          "edited": 97,
+          "erased": 100,
+          "disputed": 97,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 97,
+          "erased": 100,
+          "disputed": 97,
+          "distractor": 99
+        },
+        "plans": 100,
+        "no_plan": 0
+      },
+      "supplied_plan": {
+        "pairs": 96,
+        "pair_traces": 96,
+        "full_traces": 492,
+        "all_five_traces": 96,
+        "answers": {
+          "original": 99,
+          "edited": 97,
+          "erased": 100,
+          "disputed": 97,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 97,
+          "erased": 100,
+          "disputed": 97,
+          "distractor": 99
+        }
+      },
+      "pilot_grid": {
+        "pairs": 0,
+        "pair_traces": 0,
+        "full_traces": 100,
+        "all_five_traces": 0,
+        "answers": {
+          "original": 0,
+          "edited": 0,
+          "erased": 0,
+          "disputed": 100,
+          "distractor": 0
+        },
+        "traces": {
+          "original": 0,
+          "edited": 0,
+          "erased": 0,
+          "disputed": 100,
+          "distractor": 0
+        }
+      }
+    },
+    "2": {
+      "worlds": 100,
+      "branches": 500,
+      "incorrect_writes": 17,
+      "pilot_plans": 100,
+      "pilot_exact": {
+        "pairs": 95,
+        "pair_traces": 95,
+        "full_traces": 488,
+        "all_five_traces": 95,
+        "answers": {
+          "original": 97,
+          "edited": 98,
+          "erased": 100,
+          "disputed": 96,
+          "distractor": 97
+        },
+        "traces": {
+          "original": 97,
+          "edited": 98,
+          "erased": 100,
+          "disputed": 96,
+          "distractor": 97
+        }
+      },
+      "extended-11": {
+        "pairs": 95,
+        "pair_traces": 95,
+        "full_traces": 488,
+        "all_five_traces": 95,
+        "answers": {
+          "original": 97,
+          "edited": 98,
+          "erased": 100,
+          "disputed": 96,
+          "distractor": 97
+        },
+        "traces": {
+          "original": 97,
+          "edited": 98,
+          "erased": 100,
+          "disputed": 96,
+          "distractor": 97
+        },
+        "plans": 100,
+        "no_plan": 0
+      },
+      "pooled-11": {
+        "pairs": 72,
+        "pair_traces": 72,
+        "full_traces": 369,
+        "all_five_traces": 72,
+        "answers": {
+          "original": 74,
+          "edited": 73,
+          "erased": 100,
+          "disputed": 73,
+          "distractor": 74
+        },
+        "traces": {
+          "original": 74,
+          "edited": 73,
+          "erased": 75,
+          "disputed": 73,
+          "distractor": 74
+        },
+        "plans": 75,
+        "no_plan": 25
+      },
+      "pooled_multi-11": {
+        "pairs": 95,
+        "pair_traces": 95,
+        "full_traces": 488,
+        "all_five_traces": 95,
+        "answers": {
+          "original": 97,
+          "edited": 98,
+          "erased": 100,
+          "disputed": 96,
+          "distractor": 97
+        },
+        "traces": {
+          "original": 97,
+          "edited": 98,
+          "erased": 100,
+          "disputed": 96,
+          "distractor": 97
+        },
+        "plans": 100,
+        "no_plan": 0
+      },
+      "supplied_plan": {
+        "pairs": 95,
+        "pair_traces": 95,
+        "full_traces": 488,
+        "all_five_traces": 95,
+        "answers": {
+          "original": 97,
+          "edited": 98,
+          "erased": 100,
+          "disputed": 96,
+          "distractor": 97
+        },
+        "traces": {
+          "original": 97,
+          "edited": 98,
+          "erased": 100,
+          "disputed": 96,
+          "distractor": 97
+        }
+      },
+      "pilot_grid": {
+        "pairs": 0,
+        "pair_traces": 0,
+        "full_traces": 0,
+        "all_five_traces": 0,
+        "answers": {
+          "original": 0,
+          "edited": 0,
+          "erased": 95,
+          "disputed": 5,
+          "distractor": 0
+        },
+        "traces": {
+          "original": 0,
+          "edited": 0,
+          "erased": 0,
+          "disputed": 0,
+          "distractor": 0
+        }
+      }
+    },
+    "3": {
+      "worlds": 100,
+      "branches": 500,
+      "incorrect_writes": 4,
+      "pilot_plans": 98,
+      "pilot_exact": {
+        "pairs": 97,
+        "pair_traces": 97,
+        "full_traces": 487,
+        "all_five_traces": 97,
+        "answers": {
+          "original": 97,
+          "edited": 98,
+          "erased": 100,
+          "disputed": 97,
+          "distractor": 97
+        },
+        "traces": {
+          "original": 97,
+          "edited": 98,
+          "erased": 98,
+          "disputed": 97,
+          "distractor": 97
+        }
+      },
+      "extended-11": {
+        "pairs": 99,
+        "pair_traces": 99,
+        "full_traces": 497,
+        "all_five_traces": 99,
+        "answers": {
+          "original": 99,
+          "edited": 100,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 100,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 99
+        },
+        "plans": 100,
+        "no_plan": 0
+      },
+      "pooled-11": {
+        "pairs": 74,
+        "pair_traces": 74,
+        "full_traces": 372,
+        "all_five_traces": 74,
+        "answers": {
+          "original": 74,
+          "edited": 75,
+          "erased": 100,
+          "disputed": 74,
+          "distractor": 74
+        },
+        "traces": {
+          "original": 74,
+          "edited": 75,
+          "erased": 75,
+          "disputed": 74,
+          "distractor": 74
+        },
+        "plans": 75,
+        "no_plan": 25
+      },
+      "pooled_multi-11": {
+        "pairs": 99,
+        "pair_traces": 99,
+        "full_traces": 497,
+        "all_five_traces": 99,
+        "answers": {
+          "original": 99,
+          "edited": 100,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 100,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 99
+        },
+        "plans": 100,
+        "no_plan": 0
+      },
+      "supplied_plan": {
+        "pairs": 99,
+        "pair_traces": 99,
+        "full_traces": 497,
+        "all_five_traces": 99,
+        "answers": {
+          "original": 99,
+          "edited": 100,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 100,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 99
+        }
+      },
+      "pilot_grid": {
+        "pairs": 0,
+        "pair_traces": 0,
+        "full_traces": 0,
+        "all_five_traces": 0,
+        "answers": {
+          "original": 0,
+          "edited": 0,
+          "erased": 94,
+          "disputed": 6,
+          "distractor": 0
+        },
+        "traces": {
+          "original": 0,
+          "edited": 0,
+          "erased": 0,
+          "disputed": 0,
+          "distractor": 0
+        }
+      }
+    },
+    "4": {
+      "worlds": 100,
+      "branches": 500,
+      "incorrect_writes": 6,
+      "pilot_plans": 0,
+      "pilot_exact": {
+        "pairs": 0,
+        "pair_traces": 0,
+        "full_traces": 0,
+        "all_five_traces": 0,
+        "answers": {
+          "original": 0,
+          "edited": 0,
+          "erased": 100,
+          "disputed": 0,
+          "distractor": 0
+        },
+        "traces": {
+          "original": 0,
+          "edited": 0,
+          "erased": 0,
+          "disputed": 0,
+          "distractor": 0
+        }
+      },
+      "extended-11": {
+        "pairs": 98,
+        "pair_traces": 98,
+        "full_traces": 495,
+        "all_five_traces": 97,
+        "answers": {
+          "original": 99,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 98,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 98,
+          "distractor": 99
+        },
+        "plans": 100,
+        "no_plan": 0
+      },
+      "pooled-11": {
+        "pairs": 73,
+        "pair_traces": 73,
+        "full_traces": 370,
+        "all_five_traces": 72,
+        "answers": {
+          "original": 74,
+          "edited": 74,
+          "erased": 100,
+          "disputed": 73,
+          "distractor": 74
+        },
+        "traces": {
+          "original": 74,
+          "edited": 74,
+          "erased": 75,
+          "disputed": 73,
+          "distractor": 74
+        },
+        "plans": 75,
+        "no_plan": 25
+      },
+      "pooled_multi-11": {
+        "pairs": 98,
+        "pair_traces": 98,
+        "full_traces": 495,
+        "all_five_traces": 97,
+        "answers": {
+          "original": 99,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 98,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 98,
+          "distractor": 99
+        },
+        "plans": 100,
+        "no_plan": 0
+      },
+      "supplied_plan": {
+        "pairs": 98,
+        "pair_traces": 98,
+        "full_traces": 495,
+        "all_five_traces": 97,
+        "answers": {
+          "original": 99,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 98,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 98,
+          "distractor": 99
+        }
+      },
+      "pilot_grid": {
+        "pairs": 0,
+        "pair_traces": 0,
+        "full_traces": 0,
+        "all_five_traces": 0,
+        "answers": {
+          "original": 0,
+          "edited": 0,
+          "erased": 95,
+          "disputed": 5,
+          "distractor": 0
+        },
+        "traces": {
+          "original": 0,
+          "edited": 0,
+          "erased": 0,
+          "disputed": 0,
+          "distractor": 0
+        }
+      }
+    },
+    "5": {
+      "worlds": 100,
+      "branches": 500,
+      "incorrect_writes": 11,
+      "pilot_plans": 0,
+      "pilot_exact": {
+        "pairs": 0,
+        "pair_traces": 0,
+        "full_traces": 0,
+        "all_five_traces": 0,
+        "answers": {
+          "original": 0,
+          "edited": 0,
+          "erased": 100,
+          "disputed": 0,
+          "distractor": 0
+        },
+        "traces": {
+          "original": 0,
+          "edited": 0,
+          "erased": 0,
+          "disputed": 0,
+          "distractor": 0
+        }
+      },
+      "extended-11": {
+        "pairs": 97,
+        "pair_traces": 97,
+        "full_traces": 494,
+        "all_five_traces": 97,
+        "answers": {
+          "original": 98,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 98
+        },
+        "traces": {
+          "original": 98,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 98
+        },
+        "plans": 100,
+        "no_plan": 0
+      },
+      "pooled-11": {
+        "pairs": 72,
+        "pair_traces": 72,
+        "full_traces": 369,
+        "all_five_traces": 72,
+        "answers": {
+          "original": 73,
+          "edited": 74,
+          "erased": 100,
+          "disputed": 74,
+          "distractor": 73
+        },
+        "traces": {
+          "original": 73,
+          "edited": 74,
+          "erased": 75,
+          "disputed": 74,
+          "distractor": 73
+        },
+        "plans": 75,
+        "no_plan": 25
+      },
+      "pooled_multi-11": {
+        "pairs": 97,
+        "pair_traces": 97,
+        "full_traces": 494,
+        "all_five_traces": 97,
+        "answers": {
+          "original": 98,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 98
+        },
+        "traces": {
+          "original": 98,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 98
+        },
+        "plans": 100,
+        "no_plan": 0
+      },
+      "supplied_plan": {
+        "pairs": 97,
+        "pair_traces": 97,
+        "full_traces": 494,
+        "all_five_traces": 97,
+        "answers": {
+          "original": 98,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 98
+        },
+        "traces": {
+          "original": 98,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 98
+        }
+      },
+      "pilot_grid": {
+        "pairs": 0,
+        "pair_traces": 0,
+        "full_traces": 0,
+        "all_five_traces": 0,
+        "answers": {
+          "original": 0,
+          "edited": 0,
+          "erased": 97,
+          "disputed": 3,
+          "distractor": 0
+        },
+        "traces": {
+          "original": 0,
+          "edited": 0,
+          "erased": 0,
+          "disputed": 0,
+          "distractor": 0
+        }
+      }
+    },
+    "6": {
+      "worlds": 100,
+      "branches": 500,
+      "incorrect_writes": 5,
+      "pilot_plans": 0,
+      "pilot_exact": {
+        "pairs": 0,
+        "pair_traces": 0,
+        "full_traces": 0,
+        "all_five_traces": 0,
+        "answers": {
+          "original": 0,
+          "edited": 0,
+          "erased": 100,
+          "disputed": 0,
+          "distractor": 0
+        },
+        "traces": {
+          "original": 0,
+          "edited": 0,
+          "erased": 0,
+          "disputed": 0,
+          "distractor": 0
+        }
+      },
+      "extended-11": {
+        "pairs": 98,
+        "pair_traces": 98,
+        "full_traces": 496,
+        "all_five_traces": 98,
+        "answers": {
+          "original": 99,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 99
+        },
+        "plans": 100,
+        "no_plan": 0
+      },
+      "pooled-11": {
+        "pairs": 73,
+        "pair_traces": 73,
+        "full_traces": 371,
+        "all_five_traces": 73,
+        "answers": {
+          "original": 74,
+          "edited": 74,
+          "erased": 100,
+          "disputed": 74,
+          "distractor": 74
+        },
+        "traces": {
+          "original": 74,
+          "edited": 74,
+          "erased": 75,
+          "disputed": 74,
+          "distractor": 74
+        },
+        "plans": 75,
+        "no_plan": 25
+      },
+      "pooled_multi-11": {
+        "pairs": 98,
+        "pair_traces": 98,
+        "full_traces": 496,
+        "all_five_traces": 98,
+        "answers": {
+          "original": 99,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 99
+        },
+        "plans": 100,
+        "no_plan": 0
+      },
+      "supplied_plan": {
+        "pairs": 98,
+        "pair_traces": 98,
+        "full_traces": 496,
+        "all_five_traces": 98,
+        "answers": {
+          "original": 99,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 99
+        },
+        "traces": {
+          "original": 99,
+          "edited": 99,
+          "erased": 100,
+          "disputed": 99,
+          "distractor": 99
+        }
+      },
+      "pilot_grid": {
+        "pairs": 0,
+        "pair_traces": 0,
+        "full_traces": 0,
+        "all_five_traces": 0,
+        "answers": {
+          "original": 0,
+          "edited": 0,
+          "erased": 94,
+          "disputed": 6,
+          "distractor": 0
+        },
+        "traces": {
+          "original": 0,
+          "edited": 0,
+          "erased": 0,
+          "disputed": 0,
+          "distractor": 0
+        }
+      }
+    }
+  },
+  "versus_extended_11": {
+    "pooled-11": {
+      "pairs": {
+        "lost": [
+          "test-1-001",
+          "test-1-005",
+          "test-1-009",
+          "test-1-013",
+          "test-1-017",
+          "test-1-021",
+          "test-1-025",
+          "test-1-033",
+          "test-1-037",
+          "test-1-041",
+          "test-1-045",
+          "test-1-049",
+          "test-1-053",
+          "test-1-057",
+          "test-1-061",
+          "test-1-065",
+          "test-1-069",
+          "test-1-073",
+          "test-1-077",
+          "test-1-081",
+          "test-1-085",
+          "test-1-089",
+          "test-1-093",
+          "test-1-097",
+          "test-2-001",
+          "test-2-005",
+          "test-2-013",
+          "test-2-017",
+          "test-2-021",
+          "test-2-025",
+          "test-2-029",
+          "test-2-033",
+          "test-2-037",
+          "test-2-041",
+          "test-2-045",
+          "test-2-049",
+          "test-2-053",
+          "test-2-057",
+          "test-2-061",
+          "test-2-065",
+          "test-2-069",
+          "test-2-073",
+          "test-2-077",
+          "test-2-081",
+          "test-2-085",
+          "test-2-093",
+          "test-2-097",
+          "test-3-001",
+          "test-3-005",
+          "test-3-009",
+          "test-3-013",
+          "test-3-017",
+          "test-3-021",
+          "test-3-025",
+          "test-3-029",
+          "test-3-033",
+          "test-3-037",
+          "test-3-041",
+          "test-3-045",
+          "test-3-049",
+          "test-3-053",
+          "test-3-057",
+          "test-3-061",
+          "test-3-065",
+          "test-3-069",
+          "test-3-073",
+          "test-3-077",
+          "test-3-081",
+          "test-3-085",
+          "test-3-089",
+          "test-3-093",
+          "test-3-097",
+          "test-4-001",
+          "test-4-005",
+          "test-4-009",
+          "test-4-013",
+          "test-4-017",
+          "test-4-021",
+          "test-4-025",
+          "test-4-029",
+          "test-4-033",
+          "test-4-037",
+          "test-4-041",
+          "test-4-045",
+          "test-4-049",
+          "test-4-053",
+          "test-4-057",
+          "test-4-061",
+          "test-4-065",
+          "test-4-069",
+          "test-4-073",
+          "test-4-077",
+          "test-4-081",
+          "test-4-085",
+          "test-4-089",
+          "test-4-093",
+          "test-4-097",
+          "test-5-001",
+          "test-5-005",
+          "test-5-009",
+          "test-5-013",
+          "test-5-017",
+          "test-5-021",
+          "test-5-025",
+          "test-5-029",
+          "test-5-033",
+          "test-5-037",
+          "test-5-041",
+          "test-5-045",
+          "test-5-049",
+          "test-5-053",
+          "test-5-057",
+          "test-5-061",
+          "test-5-065",
+          "test-5-069",
+          "test-5-073",
+          "test-5-077",
+          "test-5-081",
+          "test-5-085",
+          "test-5-089",
+          "test-5-093",
+          "test-5-097",
+          "test-6-001",
+          "test-6-005",
+          "test-6-009",
+          "test-6-013",
+          "test-6-017",
+          "test-6-021",
+          "test-6-025",
+          "test-6-029",
+          "test-6-033",
+          "test-6-037",
+          "test-6-041",
+          "test-6-045",
+          "test-6-049",
+          "test-6-053",
+          "test-6-057",
+          "test-6-061",
+          "test-6-065",
+          "test-6-069",
+          "test-6-073",
+          "test-6-077",
+          "test-6-081",
+          "test-6-085",
+          "test-6-089",
+          "test-6-093",
+          "test-6-097"
+        ],
+        "gained": []
+      },
+      "pair_traces": {
+        "lost": [
+          "test-1-001",
+          "test-1-005",
+          "test-1-009",
+          "test-1-013",
+          "test-1-017",
+          "test-1-021",
+          "test-1-025",
+          "test-1-033",
+          "test-1-037",
+          "test-1-041",
+          "test-1-045",
+          "test-1-049",
+          "test-1-053",
+          "test-1-057",
+          "test-1-061",
+          "test-1-065",
+          "test-1-069",
+          "test-1-073",
+          "test-1-077",
+          "test-1-081",
+          "test-1-085",
+          "test-1-089",
+          "test-1-093",
+          "test-1-097",
+          "test-2-001",
+          "test-2-005",
+          "test-2-013",
+          "test-2-017",
+          "test-2-021",
+          "test-2-025",
+          "test-2-029",
+          "test-2-033",
+          "test-2-037",
+          "test-2-041",
+          "test-2-045",
+          "test-2-049",
+          "test-2-053",
+          "test-2-057",
+          "test-2-061",
+          "test-2-065",
+          "test-2-069",
+          "test-2-073",
+          "test-2-077",
+          "test-2-081",
+          "test-2-085",
+          "test-2-093",
+          "test-2-097",
+          "test-3-001",
+          "test-3-005",
+          "test-3-009",
+          "test-3-013",
+          "test-3-017",
+          "test-3-021",
+          "test-3-025",
+          "test-3-029",
+          "test-3-033",
+          "test-3-037",
+          "test-3-041",
+          "test-3-045",
+          "test-3-049",
+          "test-3-053",
+          "test-3-057",
+          "test-3-061",
+          "test-3-065",
+          "test-3-069",
+          "test-3-073",
+          "test-3-077",
+          "test-3-081",
+          "test-3-085",
+          "test-3-089",
+          "test-3-093",
+          "test-3-097",
+          "test-4-001",
+          "test-4-005",
+          "test-4-009",
+          "test-4-013",
+          "test-4-017",
+          "test-4-021",
+          "test-4-025",
+          "test-4-029",
+          "test-4-033",
+          "test-4-037",
+          "test-4-041",
+          "test-4-045",
+          "test-4-049",
+          "test-4-053",
+          "test-4-057",
+          "test-4-061",
+          "test-4-065",
+          "test-4-069",
+          "test-4-073",
+          "test-4-077",
+          "test-4-081",
+          "test-4-085",
+          "test-4-089",
+          "test-4-093",
+          "test-4-097",
+          "test-5-001",
+          "test-5-005",
+          "test-5-009",
+          "test-5-013",
+          "test-5-017",
+          "test-5-021",
+          "test-5-025",
+          "test-5-029",
+          "test-5-033",
+          "test-5-037",
+          "test-5-041",
+          "test-5-045",
+          "test-5-049",
+          "test-5-053",
+          "test-5-057",
+          "test-5-061",
+          "test-5-065",
+          "test-5-069",
+          "test-5-073",
+          "test-5-077",
+          "test-5-081",
+          "test-5-085",
+          "test-5-089",
+          "test-5-093",
+          "test-5-097",
+          "test-6-001",
+          "test-6-005",
+          "test-6-009",
+          "test-6-013",
+          "test-6-017",
+          "test-6-021",
+          "test-6-025",
+          "test-6-029",
+          "test-6-033",
+          "test-6-037",
+          "test-6-041",
+          "test-6-045",
+          "test-6-049",
+          "test-6-053",
+          "test-6-057",
+          "test-6-061",
+          "test-6-065",
+          "test-6-069",
+          "test-6-073",
+          "test-6-077",
+          "test-6-081",
+          "test-6-085",
+          "test-6-089",
+          "test-6-093",
+          "test-6-097"
+        ],
+        "gained": []
+      },
+      "full_traces": {
+        "lost": [
+          "test-1-001/original",
+          "test-1-001/edited",
+          "test-1-001/erased",
+          "test-1-001/disputed",
+          "test-1-001/distractor",
+          "test-1-005/original",
+          "test-1-005/edited",
+          "test-1-005/erased",
+          "test-1-005/disputed",
+          "test-1-005/distractor",
+          "test-1-009/original",
+          "test-1-009/edited",
+          "test-1-009/erased",
+          "test-1-009/disputed",
+          "test-1-009/distractor",
+          "test-1-013/original",
+          "test-1-013/edited",
+          "test-1-013/erased",
+          "test-1-013/disputed",
+          "test-1-013/distractor",
+          "test-1-017/original",
+          "test-1-017/edited",
+          "test-1-017/erased",
+          "test-1-017/disputed",
+          "test-1-017/distractor",
+          "test-1-021/original",
+          "test-1-021/edited",
+          "test-1-021/erased",
+          "test-1-021/disputed",
+          "test-1-021/distractor",
+          "test-1-025/original",
+          "test-1-025/edited",
+          "test-1-025/erased",
+          "test-1-025/disputed",
+          "test-1-025/distractor",
+          "test-1-029/original",
+          "test-1-029/erased",
+          "test-1-029/disputed",
+          "test-1-029/distractor",
+          "test-1-033/original",
+          "test-1-033/edited",
+          "test-1-033/erased",
+          "test-1-033/disputed",
+          "test-1-033/distractor",
+          "test-1-037/original",
+          "test-1-037/edited",
+          "test-1-037/erased",
+          "test-1-037/disputed",
+          "test-1-037/distractor",
+          "test-1-041/original",
+          "test-1-041/edited",
+          "test-1-041/erased",
+          "test-1-041/disputed",
+          "test-1-041/distractor",
+          "test-1-045/original",
+          "test-1-045/edited",
+          "test-1-045/erased",
+          "test-1-045/disputed",
+          "test-1-045/distractor",
+          "test-1-049/original",
+          "test-1-049/edited",
+          "test-1-049/erased",
+          "test-1-049/disputed",
+          "test-1-049/distractor",
+          "test-1-053/original",
+          "test-1-053/edited",
+          "test-1-053/erased",
+          "test-1-053/disputed",
+          "test-1-053/distractor",
+          "test-1-057/original",
+          "test-1-057/edited",
+          "test-1-057/erased",
+          "test-1-057/disputed",
+          "test-1-057/distractor",
+          "test-1-061/original",
+          "test-1-061/edited",
+          "test-1-061/erased",
+          "test-1-061/disputed",
+          "test-1-061/distractor",
+          "test-1-065/original",
+          "test-1-065/edited",
+          "test-1-065/erased",
+          "test-1-065/disputed",
+          "test-1-065/distractor",
+          "test-1-069/original",
+          "test-1-069/edited",
+          "test-1-069/erased",
+          "test-1-069/disputed",
+          "test-1-069/distractor",
+          "test-1-073/original",
+          "test-1-073/edited",
+          "test-1-073/erased",
+          "test-1-073/disputed",
+          "test-1-073/distractor",
+          "test-1-077/original",
+          "test-1-077/edited",
+          "test-1-077/erased",
+          "test-1-077/disputed",
+          "test-1-077/distractor",
+          "test-1-081/original",
+          "test-1-081/edited",
+          "test-1-081/erased",
+          "test-1-081/disputed",
+          "test-1-081/distractor",
+          "test-1-085/original",
+          "test-1-085/edited",
+          "test-1-085/erased",
+          "test-1-085/disputed",
+          "test-1-085/distractor",
+          "test-1-089/original",
+          "test-1-089/edited",
+          "test-1-089/erased",
+          "test-1-089/disputed",
+          "test-1-089/distractor",
+          "test-1-093/original",
+          "test-1-093/edited",
+          "test-1-093/erased",
+          "test-1-093/disputed",
+          "test-1-093/distractor",
+          "test-1-097/original",
+          "test-1-097/edited",
+          "test-1-097/erased",
+          "test-1-097/disputed",
+          "test-1-097/distractor",
+          "test-2-001/original",
+          "test-2-001/edited",
+          "test-2-001/erased",
+          "test-2-001/disputed",
+          "test-2-001/distractor",
+          "test-2-005/original",
+          "test-2-005/edited",
+          "test-2-005/erased",
+          "test-2-005/disputed",
+          "test-2-005/distractor",
+          "test-2-009/edited",
+          "test-2-009/erased",
+          "test-2-013/original",
+          "test-2-013/edited",
+          "test-2-013/erased",
+          "test-2-013/disputed",
+          "test-2-013/distractor",
+          "test-2-017/original",
+          "test-2-017/edited",
+          "test-2-017/erased",
+          "test-2-017/disputed",
+          "test-2-017/distractor",
+          "test-2-021/original",
+          "test-2-021/edited",
+          "test-2-021/erased",
+          "test-2-021/disputed",
+          "test-2-021/distractor",
+          "test-2-025/original",
+          "test-2-025/edited",
+          "test-2-025/erased",
+          "test-2-025/disputed",
+          "test-2-025/distractor",
+          "test-2-029/original",
+          "test-2-029/edited",
+          "test-2-029/erased",
+          "test-2-029/disputed",
+          "test-2-029/distractor",
+          "test-2-033/original",
+          "test-2-033/edited",
+          "test-2-033/erased",
+          "test-2-033/disputed",
+          "test-2-033/distractor",
+          "test-2-037/original",
+          "test-2-037/edited",
+          "test-2-037/erased",
+          "test-2-037/disputed",
+          "test-2-037/distractor",
+          "test-2-041/original",
+          "test-2-041/edited",
+          "test-2-041/erased",
+          "test-2-041/disputed",
+          "test-2-041/distractor",
+          "test-2-045/original",
+          "test-2-045/edited",
+          "test-2-045/erased",
+          "test-2-045/disputed",
+          "test-2-045/distractor",
+          "test-2-049/original",
+          "test-2-049/edited",
+          "test-2-049/erased",
+          "test-2-049/disputed",
+          "test-2-049/distractor",
+          "test-2-053/original",
+          "test-2-053/edited",
+          "test-2-053/erased",
+          "test-2-053/disputed",
+          "test-2-053/distractor",
+          "test-2-057/original",
+          "test-2-057/edited",
+          "test-2-057/erased",
+          "test-2-057/disputed",
+          "test-2-057/distractor",
+          "test-2-061/original",
+          "test-2-061/edited",
+          "test-2-061/erased",
+          "test-2-061/disputed",
+          "test-2-061/distractor",
+          "test-2-065/original",
+          "test-2-065/edited",
+          "test-2-065/erased",
+          "test-2-065/disputed",
+          "test-2-065/distractor",
+          "test-2-069/original",
+          "test-2-069/edited",
+          "test-2-069/erased",
+          "test-2-069/disputed",
+          "test-2-069/distractor",
+          "test-2-073/original",
+          "test-2-073/edited",
+          "test-2-073/erased",
+          "test-2-073/disputed",
+          "test-2-073/distractor",
+          "test-2-077/original",
+          "test-2-077/edited",
+          "test-2-077/erased",
+          "test-2-077/disputed",
+          "test-2-077/distractor",
+          "test-2-081/original",
+          "test-2-081/edited",
+          "test-2-081/erased",
+          "test-2-081/disputed",
+          "test-2-081/distractor",
+          "test-2-085/original",
+          "test-2-085/edited",
+          "test-2-085/erased",
+          "test-2-085/disputed",
+          "test-2-085/distractor",
+          "test-2-089/edited",
+          "test-2-089/erased",
+          "test-2-093/original",
+          "test-2-093/edited",
+          "test-2-093/erased",
+          "test-2-093/disputed",
+          "test-2-093/distractor",
+          "test-2-097/original",
+          "test-2-097/edited",
+          "test-2-097/erased",
+          "test-2-097/disputed",
+          "test-2-097/distractor",
+          "test-3-001/original",
+          "test-3-001/edited",
+          "test-3-001/erased",
+          "test-3-001/disputed",
+          "test-3-001/distractor",
+          "test-3-005/original",
+          "test-3-005/edited",
+          "test-3-005/erased",
+          "test-3-005/disputed",
+          "test-3-005/distractor",
+          "test-3-009/original",
+          "test-3-009/edited",
+          "test-3-009/erased",
+          "test-3-009/disputed",
+          "test-3-009/distractor",
+          "test-3-013/original",
+          "test-3-013/edited",
+          "test-3-013/erased",
+          "test-3-013/disputed",
+          "test-3-013/distractor",
+          "test-3-017/original",
+          "test-3-017/edited",
+          "test-3-017/erased",
+          "test-3-017/disputed",
+          "test-3-017/distractor",
+          "test-3-021/original",
+          "test-3-021/edited",
+          "test-3-021/erased",
+          "test-3-021/disputed",
+          "test-3-021/distractor",
+          "test-3-025/original",
+          "test-3-025/edited",
+          "test-3-025/erased",
+          "test-3-025/disputed",
+          "test-3-025/distractor",
+          "test-3-029/original",
+          "test-3-029/edited",
+          "test-3-029/erased",
+          "test-3-029/disputed",
+          "test-3-029/distractor",
+          "test-3-033/original",
+          "test-3-033/edited",
+          "test-3-033/erased",
+          "test-3-033/disputed",
+          "test-3-033/distractor",
+          "test-3-037/original",
+          "test-3-037/edited",
+          "test-3-037/erased",
+          "test-3-037/disputed",
+          "test-3-037/distractor",
+          "test-3-041/original",
+          "test-3-041/edited",
+          "test-3-041/erased",
+          "test-3-041/disputed",
+          "test-3-041/distractor",
+          "test-3-045/original",
+          "test-3-045/edited",
+          "test-3-045/erased",
+          "test-3-045/disputed",
+          "test-3-045/distractor",
+          "test-3-049/original",
+          "test-3-049/edited",
+          "test-3-049/erased",
+          "test-3-049/disputed",
+          "test-3-049/distractor",
+          "test-3-053/original",
+          "test-3-053/edited",
+          "test-3-053/erased",
+          "test-3-053/disputed",
+          "test-3-053/distractor",
+          "test-3-057/original",
+          "test-3-057/edited",
+          "test-3-057/erased",
+          "test-3-057/disputed",
+          "test-3-057/distractor",
+          "test-3-061/original",
+          "test-3-061/edited",
+          "test-3-061/erased",
+          "test-3-061/disputed",
+          "test-3-061/distractor",
+          "test-3-065/original",
+          "test-3-065/edited",
+          "test-3-065/erased",
+          "test-3-065/disputed",
+          "test-3-065/distractor",
+          "test-3-069/original",
+          "test-3-069/edited",
+          "test-3-069/erased",
+          "test-3-069/disputed",
+          "test-3-069/distractor",
+          "test-3-073/original",
+          "test-3-073/edited",
+          "test-3-073/erased",
+          "test-3-073/disputed",
+          "test-3-073/distractor",
+          "test-3-077/original",
+          "test-3-077/edited",
+          "test-3-077/erased",
+          "test-3-077/disputed",
+          "test-3-077/distractor",
+          "test-3-081/original",
+          "test-3-081/edited",
+          "test-3-081/erased",
+          "test-3-081/disputed",
+          "test-3-081/distractor",
+          "test-3-085/original",
+          "test-3-085/edited",
+          "test-3-085/erased",
+          "test-3-085/disputed",
+          "test-3-085/distractor",
+          "test-3-089/original",
+          "test-3-089/edited",
+          "test-3-089/erased",
+          "test-3-089/disputed",
+          "test-3-089/distractor",
+          "test-3-093/original",
+          "test-3-093/edited",
+          "test-3-093/erased",
+          "test-3-093/disputed",
+          "test-3-093/distractor",
+          "test-3-097/original",
+          "test-3-097/edited",
+          "test-3-097/erased",
+          "test-3-097/disputed",
+          "test-3-097/distractor",
+          "test-4-001/original",
+          "test-4-001/edited",
+          "test-4-001/erased",
+          "test-4-001/disputed",
+          "test-4-001/distractor",
+          "test-4-005/original",
+          "test-4-005/edited",
+          "test-4-005/erased",
+          "test-4-005/disputed",
+          "test-4-005/distractor",
+          "test-4-009/original",
+          "test-4-009/edited",
+          "test-4-009/erased",
+          "test-4-009/disputed",
+          "test-4-009/distractor",
+          "test-4-013/original",
+          "test-4-013/edited",
+          "test-4-013/erased",
+          "test-4-013/disputed",
+          "test-4-013/distractor",
+          "test-4-017/original",
+          "test-4-017/edited",
+          "test-4-017/erased",
+          "test-4-017/disputed",
+          "test-4-017/distractor",
+          "test-4-021/original",
+          "test-4-021/edited",
+          "test-4-021/erased",
+          "test-4-021/disputed",
+          "test-4-021/distractor",
+          "test-4-025/original",
+          "test-4-025/edited",
+          "test-4-025/erased",
+          "test-4-025/disputed",
+          "test-4-025/distractor",
+          "test-4-029/original",
+          "test-4-029/edited",
+          "test-4-029/erased",
+          "test-4-029/disputed",
+          "test-4-029/distractor",
+          "test-4-033/original",
+          "test-4-033/edited",
+          "test-4-033/erased",
+          "test-4-033/disputed",
+          "test-4-033/distractor",
+          "test-4-037/original",
+          "test-4-037/edited",
+          "test-4-037/erased",
+          "test-4-037/disputed",
+          "test-4-037/distractor",
+          "test-4-041/original",
+          "test-4-041/edited",
+          "test-4-041/erased",
+          "test-4-041/disputed",
+          "test-4-041/distractor",
+          "test-4-045/original",
+          "test-4-045/edited",
+          "test-4-045/erased",
+          "test-4-045/disputed",
+          "test-4-045/distractor",
+          "test-4-049/original",
+          "test-4-049/edited",
+          "test-4-049/erased",
+          "test-4-049/disputed",
+          "test-4-049/distractor",
+          "test-4-053/original",
+          "test-4-053/edited",
+          "test-4-053/erased",
+          "test-4-053/disputed",
+          "test-4-053/distractor",
+          "test-4-057/original",
+          "test-4-057/edited",
+          "test-4-057/erased",
+          "test-4-057/disputed",
+          "test-4-057/distractor",
+          "test-4-061/original",
+          "test-4-061/edited",
+          "test-4-061/erased",
+          "test-4-061/disputed",
+          "test-4-061/distractor",
+          "test-4-065/original",
+          "test-4-065/edited",
+          "test-4-065/erased",
+          "test-4-065/disputed",
+          "test-4-065/distractor",
+          "test-4-069/original",
+          "test-4-069/edited",
+          "test-4-069/erased",
+          "test-4-069/disputed",
+          "test-4-069/distractor",
+          "test-4-073/original",
+          "test-4-073/edited",
+          "test-4-073/erased",
+          "test-4-073/disputed",
+          "test-4-073/distractor",
+          "test-4-077/original",
+          "test-4-077/edited",
+          "test-4-077/erased",
+          "test-4-077/disputed",
+          "test-4-077/distractor",
+          "test-4-081/original",
+          "test-4-081/edited",
+          "test-4-081/erased",
+          "test-4-081/disputed",
+          "test-4-081/distractor",
+          "test-4-085/original",
+          "test-4-085/edited",
+          "test-4-085/erased",
+          "test-4-085/disputed",
+          "test-4-085/distractor",
+          "test-4-089/original",
+          "test-4-089/edited",
+          "test-4-089/erased",
+          "test-4-089/disputed",
+          "test-4-089/distractor",
+          "test-4-093/original",
+          "test-4-093/edited",
+          "test-4-093/erased",
+          "test-4-093/disputed",
+          "test-4-093/distractor",
+          "test-4-097/original",
+          "test-4-097/edited",
+          "test-4-097/erased",
+          "test-4-097/disputed",
+          "test-4-097/distractor",
+          "test-5-001/original",
+          "test-5-001/edited",
+          "test-5-001/erased",
+          "test-5-001/disputed",
+          "test-5-001/distractor",
+          "test-5-005/original",
+          "test-5-005/edited",
+          "test-5-005/erased",
+          "test-5-005/disputed",
+          "test-5-005/distractor",
+          "test-5-009/original",
+          "test-5-009/edited",
+          "test-5-009/erased",
+          "test-5-009/disputed",
+          "test-5-009/distractor",
+          "test-5-013/original",
+          "test-5-013/edited",
+          "test-5-013/erased",
+          "test-5-013/disputed",
+          "test-5-013/distractor",
+          "test-5-017/original",
+          "test-5-017/edited",
+          "test-5-017/erased",
+          "test-5-017/disputed",
+          "test-5-017/distractor",
+          "test-5-021/original",
+          "test-5-021/edited",
+          "test-5-021/erased",
+          "test-5-021/disputed",
+          "test-5-021/distractor",
+          "test-5-025/original",
+          "test-5-025/edited",
+          "test-5-025/erased",
+          "test-5-025/disputed",
+          "test-5-025/distractor",
+          "test-5-029/original",
+          "test-5-029/edited",
+          "test-5-029/erased",
+          "test-5-029/disputed",
+          "test-5-029/distractor",
+          "test-5-033/original",
+          "test-5-033/edited",
+          "test-5-033/erased",
+          "test-5-033/disputed",
+          "test-5-033/distractor",
+          "test-5-037/original",
+          "test-5-037/edited",
+          "test-5-037/erased",
+          "test-5-037/disputed",
+          "test-5-037/distractor",
+          "test-5-041/original",
+          "test-5-041/edited",
+          "test-5-041/erased",
+          "test-5-041/disputed",
+          "test-5-041/distractor",
+          "test-5-045/original",
+          "test-5-045/edited",
+          "test-5-045/erased",
+          "test-5-045/disputed",
+          "test-5-045/distractor",
+          "test-5-049/original",
+          "test-5-049/edited",
+          "test-5-049/erased",
+          "test-5-049/disputed",
+          "test-5-049/distractor",
+          "test-5-053/original",
+          "test-5-053/edited",
+          "test-5-053/erased",
+          "test-5-053/disputed",
+          "test-5-053/distractor",
+          "test-5-057/original",
+          "test-5-057/edited",
+          "test-5-057/erased",
+          "test-5-057/disputed",
+          "test-5-057/distractor",
+          "test-5-061/original",
+          "test-5-061/edited",
+          "test-5-061/erased",
+          "test-5-061/disputed",
+          "test-5-061/distractor",
+          "test-5-065/original",
+          "test-5-065/edited",
+          "test-5-065/erased",
+          "test-5-065/disputed",
+          "test-5-065/distractor",
+          "test-5-069/original",
+          "test-5-069/edited",
+          "test-5-069/erased",
+          "test-5-069/disputed",
+          "test-5-069/distractor",
+          "test-5-073/original",
+          "test-5-073/edited",
+          "test-5-073/erased",
+          "test-5-073/disputed",
+          "test-5-073/distractor",
+          "test-5-077/original",
+          "test-5-077/edited",
+          "test-5-077/erased",
+          "test-5-077/disputed",
+          "test-5-077/distractor",
+          "test-5-081/original",
+          "test-5-081/edited",
+          "test-5-081/erased",
+          "test-5-081/disputed",
+          "test-5-081/distractor",
+          "test-5-085/original",
+          "test-5-085/edited",
+          "test-5-085/erased",
+          "test-5-085/disputed",
+          "test-5-085/distractor",
+          "test-5-089/original",
+          "test-5-089/edited",
+          "test-5-089/erased",
+          "test-5-089/disputed",
+          "test-5-089/distractor",
+          "test-5-093/original",
+          "test-5-093/edited",
+          "test-5-093/erased",
+          "test-5-093/disputed",
+          "test-5-093/distractor",
+          "test-5-097/original",
+          "test-5-097/edited",
+          "test-5-097/erased",
+          "test-5-097/disputed",
+          "test-5-097/distractor",
+          "test-6-001/original",
+          "test-6-001/edited",
+          "test-6-001/erased",
+          "test-6-001/disputed",
+          "test-6-001/distractor",
+          "test-6-005/original",
+          "test-6-005/edited",
+          "test-6-005/erased",
+          "test-6-005/disputed",
+          "test-6-005/distractor",
+          "test-6-009/original",
+          "test-6-009/edited",
+          "test-6-009/erased",
+          "test-6-009/disputed",
+          "test-6-009/distractor",
+          "test-6-013/original",
+          "test-6-013/edited",
+          "test-6-013/erased",
+          "test-6-013/disputed",
+          "test-6-013/distractor",
+          "test-6-017/original",
+          "test-6-017/edited",
+          "test-6-017/erased",
+          "test-6-017/disputed",
+          "test-6-017/distractor",
+          "test-6-021/original",
+          "test-6-021/edited",
+          "test-6-021/erased",
+          "test-6-021/disputed",
+          "test-6-021/distractor",
+          "test-6-025/original",
+          "test-6-025/edited",
+          "test-6-025/erased",
+          "test-6-025/disputed",
+          "test-6-025/distractor",
+          "test-6-029/original",
+          "test-6-029/edited",
+          "test-6-029/erased",
+          "test-6-029/disputed",
+          "test-6-029/distractor",
+          "test-6-033/original",
+          "test-6-033/edited",
+          "test-6-033/erased",
+          "test-6-033/disputed",
+          "test-6-033/distractor",
+          "test-6-037/original",
+          "test-6-037/edited",
+          "test-6-037/erased",
+          "test-6-037/disputed",
+          "test-6-037/distractor",
+          "test-6-041/original",
+          "test-6-041/edited",
+          "test-6-041/erased",
+          "test-6-041/disputed",
+          "test-6-041/distractor",
+          "test-6-045/original",
+          "test-6-045/edited",
+          "test-6-045/erased",
+          "test-6-045/disputed",
+          "test-6-045/distractor",
+          "test-6-049/original",
+          "test-6-049/edited",
+          "test-6-049/erased",
+          "test-6-049/disputed",
+          "test-6-049/distractor",
+          "test-6-053/original",
+          "test-6-053/edited",
+          "test-6-053/erased",
+          "test-6-053/disputed",
+          "test-6-053/distractor",
+          "test-6-057/original",
+          "test-6-057/edited",
+          "test-6-057/erased",
+          "test-6-057/disputed",
+          "test-6-057/distractor",
+          "test-6-061/original",
+          "test-6-061/edited",
+          "test-6-061/erased",
+          "test-6-061/disputed",
+          "test-6-061/distractor",
+          "test-6-065/original",
+          "test-6-065/edited",
+          "test-6-065/erased",
+          "test-6-065/disputed",
+          "test-6-065/distractor",
+          "test-6-069/original",
+          "test-6-069/edited",
+          "test-6-069/erased",
+          "test-6-069/disputed",
+          "test-6-069/distractor",
+          "test-6-073/original",
+          "test-6-073/edited",
+          "test-6-073/erased",
+          "test-6-073/disputed",
+          "test-6-073/distractor",
+          "test-6-077/original",
+          "test-6-077/edited",
+          "test-6-077/erased",
+          "test-6-077/disputed",
+          "test-6-077/distractor",
+          "test-6-081/original",
+          "test-6-081/edited",
+          "test-6-081/erased",
+          "test-6-081/disputed",
+          "test-6-081/distractor",
+          "test-6-085/original",
+          "test-6-085/edited",
+          "test-6-085/erased",
+          "test-6-085/disputed",
+          "test-6-085/distractor",
+          "test-6-089/original",
+          "test-6-089/edited",
+          "test-6-089/erased",
+          "test-6-089/disputed",
+          "test-6-089/distractor",
+          "test-6-093/original",
+          "test-6-093/edited",
+          "test-6-093/erased",
+          "test-6-093/disputed",
+          "test-6-093/distractor",
+          "test-6-097/original",
+          "test-6-097/edited",
+          "test-6-097/erased",
+          "test-6-097/disputed",
+          "test-6-097/distractor"
+        ],
+        "gained": []
+      }
+    },
+    "pooled_multi-11": {
+      "pairs": {
+        "lost": [],
+        "gained": []
+      },
+      "pair_traces": {
+        "lost": [],
+        "gained": []
+      },
+      "full_traces": {
+        "lost": [],
+        "gained": []
+      }
+    }
+  },
+  "plan_errors": [
+    {
+      "world": "test-1-001",
+      "expected": [
+        "P0",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P0",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P0",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-005",
+      "expected": [
+        "P8",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-009",
+      "expected": [
+        "P8",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-013",
+      "expected": [
+        "P6",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-017",
+      "expected": [
+        "P4",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-021",
+      "expected": [
+        "P3",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-025",
+      "expected": [
+        "P11",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-029",
+      "expected": [
+        "P11",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-033",
+      "expected": [
+        "P6",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-037",
+      "expected": [
+        "P0",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P0",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P0",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-041",
+      "expected": [
+        "P1",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P1",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P1",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-045",
+      "expected": [
+        "P8",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-049",
+      "expected": [
+        "P3",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-053",
+      "expected": [
+        "P8",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-057",
+      "expected": [
+        "P5",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P5",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P5",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-061",
+      "expected": [
+        "P1",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P1",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P1",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-065",
+      "expected": [
+        "P11",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-069",
+      "expected": [
+        "P4",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-073",
+      "expected": [
+        "P5",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P5",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P5",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-077",
+      "expected": [
+        "P3",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-081",
+      "expected": [
+        "P3",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-085",
+      "expected": [
+        "P7",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P7",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P7",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-089",
+      "expected": [
+        "P4",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-093",
+      "expected": [
+        "P8",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-1-097",
+      "expected": [
+        "P4",
+        [
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-001",
+      "expected": [
+        "P4",
+        [
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-005",
+      "expected": [
+        "P10",
+        [
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P10",
+          [
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P10",
+          [
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-009",
+      "expected": [
+        "P2",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P2",
+          [
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P2",
+          [
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-013",
+      "expected": [
+        "P4",
+        [
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-017",
+      "expected": [
+        "P3",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-021",
+      "expected": [
+        "P8",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-025",
+      "expected": [
+        "P7",
+        [
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P7",
+          [
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P7",
+          [
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-029",
+      "expected": [
+        "P1",
+        [
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P1",
+          [
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P1",
+          [
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-033",
+      "expected": [
+        "P3",
+        [
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-037",
+      "expected": [
+        "P3",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-041",
+      "expected": [
+        "P0",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P0",
+          [
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P0",
+          [
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-045",
+      "expected": [
+        "P10",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P10",
+          [
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P10",
+          [
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-049",
+      "expected": [
+        "P8",
+        [
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-053",
+      "expected": [
+        "P6",
+        [
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-057",
+      "expected": [
+        "P11",
+        [
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-061",
+      "expected": [
+        "P11",
+        [
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-065",
+      "expected": [
+        "P9",
+        [
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P9",
+          [
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P9",
+          [
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-069",
+      "expected": [
+        "P3",
+        [
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-073",
+      "expected": [
+        "P3",
+        [
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-077",
+      "expected": [
+        "P0",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P0",
+          [
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P0",
+          [
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-081",
+      "expected": [
+        "P11",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-085",
+      "expected": [
+        "P3",
+        [
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-089",
+      "expected": [
+        "P5",
+        [
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P5",
+          [
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P5",
+          [
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-093",
+      "expected": [
+        "P4",
+        [
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-2-097",
+      "expected": [
+        "P1",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P1",
+          [
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P1",
+          [
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-001",
+      "expected": [
+        "P2",
+        [
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P2",
+          [
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P2",
+          [
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-005",
+      "expected": [
+        "P11",
+        [
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-009",
+      "expected": [
+        "P10",
+        [
+          "helps",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P10",
+          [
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P10",
+          [
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-013",
+      "expected": [
+        "P9",
+        [
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P9",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P9",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-017",
+      "expected": [
+        "P3",
+        [
+          "follows",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "follows",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "follows",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-021",
+      "expected": [
+        "P9",
+        [
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P9",
+          [
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P9",
+          [
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-025",
+      "expected": [
+        "P7",
+        [
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P7",
+          [
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P7",
+          [
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-029",
+      "expected": [
+        "P8",
+        [
+          "trusts",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-033",
+      "expected": [
+        "P11",
+        [
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-037",
+      "expected": [
+        "P8",
+        [
+          "trusts",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "trusts",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "trusts",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-041",
+      "expected": [
+        "P8",
+        [
+          "follows",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "follows",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "follows",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-045",
+      "expected": [
+        "P11",
+        [
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-049",
+      "expected": [
+        "P1",
+        [
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P1",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P1",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-053",
+      "expected": [
+        "P9",
+        [
+          "helps",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P9",
+          [
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P9",
+          [
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-057",
+      "expected": [
+        "P6",
+        [
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-061",
+      "expected": [
+        "P11",
+        [
+          "trusts",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "trusts",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "trusts",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-065",
+      "expected": [
+        "P10",
+        [
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P10",
+          [
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P10",
+          [
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-069",
+      "expected": [
+        "P0",
+        [
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P0",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P0",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-073",
+      "expected": [
+        "P5",
+        [
+          "helps",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P5",
+          [
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P5",
+          [
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-077",
+      "expected": [
+        "P5",
+        [
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P5",
+          [
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P5",
+          [
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-081",
+      "expected": [
+        "P6",
+        [
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-085",
+      "expected": [
+        "P4",
+        [
+          "follows",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "follows",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "follows",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-089",
+      "expected": [
+        "P10",
+        [
+          "follows",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P10",
+          [
+            "follows",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P10",
+          [
+            "follows",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-093",
+      "expected": [
+        "P2",
+        [
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P2",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P2",
+          [
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-3-097",
+      "expected": [
+        "P7",
+        [
+          "trusts",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P7",
+          [
+            "trusts",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P7",
+          [
+            "trusts",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-001",
+      "expected": [
+        "P0",
+        [
+          "follows",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P0",
+          [
+            "follows",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P0",
+          [
+            "follows",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-005",
+      "expected": [
+        "P0",
+        [
+          "helps",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P0",
+          [
+            "helps",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P0",
+          [
+            "helps",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-009",
+      "expected": [
+        "P8",
+        [
+          "trusts",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "trusts",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "trusts",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-013",
+      "expected": [
+        "P6",
+        [
+          "trusts",
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "trusts",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "trusts",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-017",
+      "expected": [
+        "P7",
+        [
+          "follows",
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P7",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P7",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-021",
+      "expected": [
+        "P10",
+        [
+          "trusts",
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P10",
+          [
+            "trusts",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P10",
+          [
+            "trusts",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-025",
+      "expected": [
+        "P6",
+        [
+          "trusts",
+          "follows",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "trusts",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "trusts",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-029",
+      "expected": [
+        "P0",
+        [
+          "follows",
+          "follows",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P0",
+          [
+            "follows",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P0",
+          [
+            "follows",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-033",
+      "expected": [
+        "P7",
+        [
+          "helps",
+          "helps",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P7",
+          [
+            "helps",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P7",
+          [
+            "helps",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-037",
+      "expected": [
+        "P7",
+        [
+          "follows",
+          "helps",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P7",
+          [
+            "follows",
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P7",
+          [
+            "follows",
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-041",
+      "expected": [
+        "P3",
+        [
+          "helps",
+          "follows",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "helps",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "helps",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-045",
+      "expected": [
+        "P1",
+        [
+          "follows",
+          "trusts",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P1",
+          [
+            "follows",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P1",
+          [
+            "follows",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-049",
+      "expected": [
+        "P5",
+        [
+          "trusts",
+          "follows",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P5",
+          [
+            "trusts",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P5",
+          [
+            "trusts",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-053",
+      "expected": [
+        "P6",
+        [
+          "trusts",
+          "follows",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "trusts",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "trusts",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-057",
+      "expected": [
+        "P8",
+        [
+          "helps",
+          "trusts",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "helps",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "helps",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-061",
+      "expected": [
+        "P2",
+        [
+          "trusts",
+          "trusts",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P2",
+          [
+            "trusts",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P2",
+          [
+            "trusts",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-065",
+      "expected": [
+        "P10",
+        [
+          "follows",
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P10",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P10",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-069",
+      "expected": [
+        "P4",
+        [
+          "follows",
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-073",
+      "expected": [
+        "P4",
+        [
+          "follows",
+          "helps",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "follows",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "follows",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-077",
+      "expected": [
+        "P1",
+        [
+          "follows",
+          "trusts",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P1",
+          [
+            "follows",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P1",
+          [
+            "follows",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-081",
+      "expected": [
+        "P1",
+        [
+          "helps",
+          "follows",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P1",
+          [
+            "helps",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P1",
+          [
+            "helps",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-085",
+      "expected": [
+        "P9",
+        [
+          "trusts",
+          "trusts",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P9",
+          [
+            "trusts",
+            "trusts",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P9",
+          [
+            "trusts",
+            "trusts",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-089",
+      "expected": [
+        "P4",
+        [
+          "helps",
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "helps",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "helps",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-093",
+      "expected": [
+        "P2",
+        [
+          "helps",
+          "follows",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P2",
+          [
+            "helps",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P2",
+          [
+            "helps",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-4-097",
+      "expected": [
+        "P6",
+        [
+          "trusts",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "trusts",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "trusts",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-001",
+      "expected": [
+        "P7",
+        [
+          "trusts",
+          "trusts",
+          "trusts",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P7",
+          [
+            "trusts",
+            "trusts",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P7",
+          [
+            "trusts",
+            "trusts",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-005",
+      "expected": [
+        "P1",
+        [
+          "helps",
+          "helps",
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P1",
+          [
+            "helps",
+            "helps",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P1",
+          [
+            "helps",
+            "helps",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-009",
+      "expected": [
+        "P7",
+        [
+          "follows",
+          "trusts",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P7",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P7",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-013",
+      "expected": [
+        "P3",
+        [
+          "helps",
+          "follows",
+          "follows",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "helps",
+            "follows",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "helps",
+            "follows",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-017",
+      "expected": [
+        "P10",
+        [
+          "helps",
+          "helps",
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P10",
+          [
+            "helps",
+            "helps",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P10",
+          [
+            "helps",
+            "helps",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-021",
+      "expected": [
+        "P10",
+        [
+          "helps",
+          "follows",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P10",
+          [
+            "helps",
+            "follows",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P10",
+          [
+            "helps",
+            "follows",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-025",
+      "expected": [
+        "P9",
+        [
+          "follows",
+          "helps",
+          "helps",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P9",
+          [
+            "follows",
+            "helps",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P9",
+          [
+            "follows",
+            "helps",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-029",
+      "expected": [
+        "P10",
+        [
+          "trusts",
+          "helps",
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P10",
+          [
+            "trusts",
+            "helps",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P10",
+          [
+            "trusts",
+            "helps",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-033",
+      "expected": [
+        "P2",
+        [
+          "follows",
+          "follows",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P2",
+          [
+            "follows",
+            "follows",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P2",
+          [
+            "follows",
+            "follows",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-037",
+      "expected": [
+        "P9",
+        [
+          "helps",
+          "trusts",
+          "helps",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P9",
+          [
+            "helps",
+            "trusts",
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P9",
+          [
+            "helps",
+            "trusts",
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-041",
+      "expected": [
+        "P7",
+        [
+          "helps",
+          "trusts",
+          "helps",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P7",
+          [
+            "helps",
+            "trusts",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P7",
+          [
+            "helps",
+            "trusts",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-045",
+      "expected": [
+        "P3",
+        [
+          "trusts",
+          "helps",
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "trusts",
+            "helps",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "trusts",
+            "helps",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-049",
+      "expected": [
+        "P6",
+        [
+          "helps",
+          "follows",
+          "follows",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "helps",
+            "follows",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "helps",
+            "follows",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-053",
+      "expected": [
+        "P9",
+        [
+          "follows",
+          "follows",
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P9",
+          [
+            "follows",
+            "follows",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P9",
+          [
+            "follows",
+            "follows",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-057",
+      "expected": [
+        "P3",
+        [
+          "follows",
+          "trusts",
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "follows",
+            "trusts",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "follows",
+            "trusts",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-061",
+      "expected": [
+        "P6",
+        [
+          "helps",
+          "follows",
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "helps",
+            "follows",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "helps",
+            "follows",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-065",
+      "expected": [
+        "P9",
+        [
+          "helps",
+          "follows",
+          "helps",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P9",
+          [
+            "helps",
+            "follows",
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P9",
+          [
+            "helps",
+            "follows",
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-069",
+      "expected": [
+        "P2",
+        [
+          "helps",
+          "helps",
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P2",
+          [
+            "helps",
+            "helps",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P2",
+          [
+            "helps",
+            "helps",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-073",
+      "expected": [
+        "P0",
+        [
+          "follows",
+          "helps",
+          "follows",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P0",
+          [
+            "follows",
+            "helps",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P0",
+          [
+            "follows",
+            "helps",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-077",
+      "expected": [
+        "P6",
+        [
+          "follows",
+          "helps",
+          "trusts",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "follows",
+            "helps",
+            "trusts",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "follows",
+            "helps",
+            "trusts",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-081",
+      "expected": [
+        "P2",
+        [
+          "follows",
+          "follows",
+          "helps",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P2",
+          [
+            "follows",
+            "follows",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P2",
+          [
+            "follows",
+            "follows",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-085",
+      "expected": [
+        "P4",
+        [
+          "follows",
+          "helps",
+          "trusts",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "follows",
+            "helps",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "follows",
+            "helps",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-089",
+      "expected": [
+        "P8",
+        [
+          "follows",
+          "helps",
+          "helps",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "follows",
+            "helps",
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "follows",
+            "helps",
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-093",
+      "expected": [
+        "P9",
+        [
+          "helps",
+          "trusts",
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P9",
+          [
+            "helps",
+            "trusts",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P9",
+          [
+            "helps",
+            "trusts",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-5-097",
+      "expected": [
+        "P9",
+        [
+          "follows",
+          "trusts",
+          "follows",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P9",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P9",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-001",
+      "expected": [
+        "P2",
+        [
+          "follows",
+          "trusts",
+          "follows",
+          "follows",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P2",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P2",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-005",
+      "expected": [
+        "P1",
+        [
+          "helps",
+          "helps",
+          "helps",
+          "helps",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P1",
+          [
+            "helps",
+            "helps",
+            "helps",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P1",
+          [
+            "helps",
+            "helps",
+            "helps",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-009",
+      "expected": [
+        "P5",
+        [
+          "trusts",
+          "follows",
+          "helps",
+          "follows",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P5",
+          [
+            "trusts",
+            "follows",
+            "helps",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P5",
+          [
+            "trusts",
+            "follows",
+            "helps",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-013",
+      "expected": [
+        "P7",
+        [
+          "follows",
+          "helps",
+          "helps",
+          "helps",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P7",
+          [
+            "follows",
+            "helps",
+            "helps",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P7",
+          [
+            "follows",
+            "helps",
+            "helps",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-017",
+      "expected": [
+        "P6",
+        [
+          "follows",
+          "trusts",
+          "helps",
+          "helps",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "follows",
+            "trusts",
+            "helps",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "follows",
+            "trusts",
+            "helps",
+            "helps",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-021",
+      "expected": [
+        "P5",
+        [
+          "trusts",
+          "helps",
+          "helps",
+          "trusts",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P5",
+          [
+            "trusts",
+            "helps",
+            "helps",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P5",
+          [
+            "trusts",
+            "helps",
+            "helps",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-025",
+      "expected": [
+        "P11",
+        [
+          "helps",
+          "trusts",
+          "trusts",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "helps",
+            "trusts",
+            "trusts",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "helps",
+            "trusts",
+            "trusts",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-029",
+      "expected": [
+        "P3",
+        [
+          "follows",
+          "helps",
+          "helps",
+          "helps",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "follows",
+            "helps",
+            "helps",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "follows",
+            "helps",
+            "helps",
+            "helps",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-033",
+      "expected": [
+        "P5",
+        [
+          "trusts",
+          "helps",
+          "helps",
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P5",
+          [
+            "trusts",
+            "helps",
+            "helps",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P5",
+          [
+            "trusts",
+            "helps",
+            "helps",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-037",
+      "expected": [
+        "P11",
+        [
+          "trusts",
+          "trusts",
+          "trusts",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "trusts",
+            "trusts",
+            "trusts",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "trusts",
+            "trusts",
+            "trusts",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-041",
+      "expected": [
+        "P6",
+        [
+          "trusts",
+          "trusts",
+          "follows",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "trusts",
+            "trusts",
+            "follows",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "trusts",
+            "trusts",
+            "follows",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-045",
+      "expected": [
+        "P3",
+        [
+          "trusts",
+          "helps",
+          "follows",
+          "follows",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "trusts",
+            "helps",
+            "follows",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "trusts",
+            "helps",
+            "follows",
+            "follows",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-049",
+      "expected": [
+        "P3",
+        [
+          "follows",
+          "follows",
+          "trusts",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "follows",
+            "follows",
+            "trusts",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "follows",
+            "follows",
+            "trusts",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-053",
+      "expected": [
+        "P5",
+        [
+          "follows",
+          "follows",
+          "helps",
+          "follows",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P5",
+          [
+            "follows",
+            "follows",
+            "helps",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P5",
+          [
+            "follows",
+            "follows",
+            "helps",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-057",
+      "expected": [
+        "P4",
+        [
+          "trusts",
+          "trusts",
+          "follows",
+          "trusts",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "trusts",
+            "trusts",
+            "follows",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "trusts",
+            "trusts",
+            "follows",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-061",
+      "expected": [
+        "P0",
+        [
+          "trusts",
+          "trusts",
+          "helps",
+          "trusts",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P0",
+          [
+            "trusts",
+            "trusts",
+            "helps",
+            "trusts",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P0",
+          [
+            "trusts",
+            "trusts",
+            "helps",
+            "trusts",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-065",
+      "expected": [
+        "P3",
+        [
+          "trusts",
+          "trusts",
+          "trusts",
+          "trusts",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P3",
+          [
+            "trusts",
+            "trusts",
+            "trusts",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P3",
+          [
+            "trusts",
+            "trusts",
+            "trusts",
+            "trusts",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-069",
+      "expected": [
+        "P8",
+        [
+          "follows",
+          "follows",
+          "follows",
+          "follows",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P8",
+          [
+            "follows",
+            "follows",
+            "follows",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P8",
+          [
+            "follows",
+            "follows",
+            "follows",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-073",
+      "expected": [
+        "P2",
+        [
+          "helps",
+          "helps",
+          "helps",
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P2",
+          [
+            "helps",
+            "helps",
+            "helps",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P2",
+          [
+            "helps",
+            "helps",
+            "helps",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-077",
+      "expected": [
+        "P0",
+        [
+          "follows",
+          "trusts",
+          "follows",
+          "trusts",
+          "follows",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P0",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P0",
+          [
+            "follows",
+            "trusts",
+            "follows",
+            "trusts",
+            "follows",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-081",
+      "expected": [
+        "P9",
+        [
+          "helps",
+          "trusts",
+          "follows",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P9",
+          [
+            "helps",
+            "trusts",
+            "follows",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P9",
+          [
+            "helps",
+            "trusts",
+            "follows",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-085",
+      "expected": [
+        "P6",
+        [
+          "follows",
+          "helps",
+          "helps",
+          "follows",
+          "helps",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P6",
+          [
+            "follows",
+            "helps",
+            "helps",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P6",
+          [
+            "follows",
+            "helps",
+            "helps",
+            "follows",
+            "helps",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-089",
+      "expected": [
+        "P11",
+        [
+          "trusts",
+          "helps",
+          "follows",
+          "helps",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P11",
+          [
+            "trusts",
+            "helps",
+            "follows",
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P11",
+          [
+            "trusts",
+            "helps",
+            "follows",
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-093",
+      "expected": [
+        "P4",
+        [
+          "helps",
+          "follows",
+          "follows",
+          "follows",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P4",
+          [
+            "helps",
+            "follows",
+            "follows",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P4",
+          [
+            "helps",
+            "follows",
+            "follows",
+            "follows",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    },
+    {
+      "world": "test-6-097",
+      "expected": [
+        "P0",
+        [
+          "trusts",
+          "trusts",
+          "helps",
+          "helps",
+          "trusts",
+          "city"
+        ]
+      ],
+      "plans": {
+        "extended-11": [
+          "P0",
+          [
+            "trusts",
+            "trusts",
+            "helps",
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ],
+        "pooled-11": null,
+        "pooled_multi-11": [
+          "P0",
+          [
+            "trusts",
+            "trusts",
+            "helps",
+            "helps",
+            "trusts",
+            "city"
+          ]
+        ]
+      }
+    }
+  ]
+}

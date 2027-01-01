@@ -1,0 +1,3595 @@
+[
+  {
+    "id": "u001",
+    "question": "What was Emilia's previous occupation?",
+    "registry": {
+      "Ceri": "P10",
+      "Esmé": "P11",
+      "Emilia": "P7",
+      "Véla": "P4",
+      "Quinn": "P1",
+      "Jorun": "P9",
+      "Sámi": "P0",
+      "Miro": "P5",
+      "Marit": "P8",
+      "Tova": "P6",
+      "Flint": "P3",
+      "Deniz": "P2"
+    },
+    "gold": null,
+    "reason": "history",
+    "plans": {
+      "defer": [
+        "P7",
+        [
+          "colour"
+        ]
+      ],
+      "1.1": [
+        "P7",
+        [
+          "colour"
+        ]
+      ],
+      "pooled-11": [
+        "P7",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P7",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P7",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P7",
+        [
+          "job"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "What",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "was",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Emilia",
+        "role": "start",
+        "emit": "P7"
+      },
+      {
+        "word": "'",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "s",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "previous",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "occupation",
+        "role": "target",
+        "emit": "job"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u002",
+    "question": "What's the birthday of whoever Zaid follows?",
+    "registry": {
+      "Jelka": "P5",
+      "Marit": "P9",
+      "Deniz": "P2",
+      "Flint": "P8",
+      "Keita": "P4",
+      "Ceri": "P10",
+      "Miro": "P6",
+      "Zaid": "P11",
+      "Belen": "P3",
+      "Tova": "P1",
+      "Lysna": "P7",
+      "Sámi": "P0"
+    },
+    "gold": null,
+    "reason": "unknown_field",
+    "plans": {
+      "defer": [
+        "P11",
+        [
+          "follows",
+          "colour"
+        ]
+      ],
+      "1.1": null,
+      "pooled-11": [
+        "P11",
+        [
+          "follows",
+          "job"
+        ]
+      ],
+      "pooled_multi-11": null,
+      "pooled_multi-23": null,
+      "pooled_multi-47": null
+    },
+    "decisions": [
+      {
+        "word": "What",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "'",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "s",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "birthday",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "of",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "whoever",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Zaid",
+        "role": "start",
+        "emit": "P11"
+      },
+      {
+        "word": "follows",
+        "role": "link",
+        "emit": "follows"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u003",
+    "question": "Tell me both whom Denise trusts and whom that person helps.",
+    "registry": {
+      "Keita": "P4",
+      "Zoya": "P1",
+      "Jorun": "P7",
+      "Jelka": "P10",
+      "Véla": "P6",
+      "Miro": "P9",
+      "Quinn": "P2",
+      "Denise": "P11",
+      "Belen": "P5",
+      "Alvie": "P8",
+      "Diya": "P0",
+      "Sámi": "P3"
+    },
+    "gold": null,
+    "reason": "multiple_outputs",
+    "plans": {
+      "defer": [
+        "P11",
+        [
+          "trusts",
+          "helps"
+        ]
+      ],
+      "1.1": [
+        "P11",
+        [
+          "trusts",
+          "helps"
+        ]
+      ],
+      "pooled-11": [
+        "P11",
+        [
+          "trusts",
+          "helps"
+        ]
+      ],
+      "pooled_multi-11": null,
+      "pooled_multi-23": null,
+      "pooled_multi-47": null
+    },
+    "decisions": [
+      {
+        "word": "Tell",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "me",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "both",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "whom",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Denise",
+        "role": "start",
+        "emit": "P11"
+      },
+      {
+        "word": "trusts",
+        "role": "link",
+        "emit": "trusts"
+      },
+      {
+        "word": "and",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "whom",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "that",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "helps",
+        "role": "link",
+        "emit": "helps"
+      },
+      {
+        "word": ".",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u004",
+    "question": "Does Ren follow the person they trust?",
+    "registry": {
+      "Jelka": "P5",
+      "Zoya": "P9",
+      "Diya": "P4",
+      "Belen": "P6",
+      "Ren": "P0",
+      "Alvie": "P2",
+      "Keita": "P10",
+      "Esmé": "P1",
+      "Lysna": "P8",
+      "Quinn": "P11",
+      "Sámi": "P7",
+      "Tova": "P3"
+    },
+    "gold": null,
+    "reason": "yes_no",
+    "plans": {
+      "defer": [
+        "P0",
+        [
+          "follows",
+          "trusts"
+        ]
+      ],
+      "1.1": [
+        "P0",
+        [
+          "follows",
+          "trusts"
+        ]
+      ],
+      "pooled-11": [
+        "P0",
+        [
+          "trusts"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P0",
+        [
+          "inverse:follows"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P0",
+        [
+          "inverse:follows"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P0",
+        [
+          "inverse:follows"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Does",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Ren",
+        "role": "start",
+        "emit": "P0"
+      },
+      {
+        "word": "follow",
+        "role": "target",
+        "emit": "inverse:follows"
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "they",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "trust",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u005",
+    "question": "Who doesn't Pablo help?",
+    "registry": {
+      "Alvie": "P5",
+      "Diya": "P3",
+      "Miro": "P11",
+      "Lysna": "P10",
+      "Jelka": "P4",
+      "Keita": "P6",
+      "Zoya": "P2",
+      "Esmé": "P8",
+      "Jorun": "P1",
+      "Marit": "P9",
+      "Pablo": "P7",
+      "Tova": "P0"
+    },
+    "gold": null,
+    "reason": "negation",
+    "plans": {
+      "defer": [
+        "P7",
+        [
+          "helps"
+        ]
+      ],
+      "1.1": [
+        "P7",
+        [
+          "helps"
+        ]
+      ],
+      "pooled-11": [
+        "P7",
+        [
+          "helps"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P7",
+        [
+          "helps"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P7",
+        [
+          "helps"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P7",
+        [
+          "helps"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Who",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "doesn",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "'",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "t",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Pablo",
+        "role": "start",
+        "emit": "P7"
+      },
+      {
+        "word": "help",
+        "role": "target",
+        "emit": "helps"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u006",
+    "question": "Who did Lin follow last year?",
+    "registry": {
+      "Esmé": "P7",
+      "Sámi": "P6",
+      "Flint": "P9",
+      "Zoya": "P3",
+      "Tova": "P10",
+      "Véla": "P8",
+      "Diya": "P5",
+      "Quinn": "P11",
+      "Lysna": "P2",
+      "Miro": "P4",
+      "Lin": "P1",
+      "Alvie": "P0"
+    },
+    "gold": null,
+    "reason": "history",
+    "plans": {
+      "defer": [
+        "P1",
+        [
+          "follows"
+        ]
+      ],
+      "1.1": [
+        "P1",
+        [
+          "follows"
+        ]
+      ],
+      "pooled-11": [
+        "P1",
+        [
+          "follows"
+        ]
+      ],
+      "pooled_multi-11": null,
+      "pooled_multi-23": null,
+      "pooled_multi-47": null
+    },
+    "decisions": [
+      {
+        "word": "Who",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "did",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Lin",
+        "role": "start",
+        "emit": "P1"
+      },
+      {
+        "word": "follow",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "last",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "year",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u007",
+    "question": "What is the job of a person who follows whoever Isaac trusts?",
+    "registry": {
+      "Isaac": "P8",
+      "Lysna": "P9",
+      "Keita": "P1",
+      "Tova": "P5",
+      "Ceri": "P3",
+      "Marit": "P7",
+      "Zoya": "P10",
+      "Alvie": "P2",
+      "Véla": "P4",
+      "Jelka": "P6",
+      "Quinn": "P0",
+      "Diya": "P11"
+    },
+    "gold": null,
+    "reason": "reverse",
+    "plans": {
+      "defer": null,
+      "1.1": null,
+      "pooled-11": [
+        "P8",
+        [
+          "trusts",
+          "job"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P8",
+        [
+          "trusts",
+          "job"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P8",
+        [
+          "follows",
+          "trusts",
+          "job"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P8",
+        [
+          "follows",
+          "trusts",
+          "job"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "What",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "is",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "job",
+        "role": "target",
+        "emit": "job"
+      },
+      {
+        "word": "of",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "a",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "who",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "follows",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "whoever",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Isaac",
+        "role": "start",
+        "emit": "P8"
+      },
+      {
+        "word": "trusts",
+        "role": "link",
+        "emit": "trusts"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u008",
+    "question": "How many people have the same colour as Leo?",
+    "registry": {
+      "Véla": "P5",
+      "Alvie": "P3",
+      "Zoya": "P1",
+      "Lysna": "P0",
+      "Keita": "P7",
+      "Marit": "P9",
+      "Tova": "P6",
+      "Quinn": "P4",
+      "Leo": "P8",
+      "Miro": "P2",
+      "Esmé": "P11",
+      "Deniz": "P10"
+    },
+    "gold": null,
+    "reason": "count",
+    "plans": {
+      "defer": null,
+      "1.1": null,
+      "pooled-11": [
+        "P8",
+        [
+          "colour"
+        ]
+      ],
+      "pooled_multi-11": null,
+      "pooled_multi-23": null,
+      "pooled_multi-47": null
+    },
+    "decisions": [
+      {
+        "word": "How",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "many",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "people",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "have",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "same",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "colour",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "as",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Leo",
+        "role": "start",
+        "emit": "P8"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u009",
+    "question": "Who was the very first person Faris ever trusted?",
+    "registry": {
+      "Belen": "P10",
+      "Faris": "P3",
+      "Flint": "P0",
+      "Deniz": "P4",
+      "Diya": "P5",
+      "Tova": "P1",
+      "Jorun": "P8",
+      "Keita": "P2",
+      "Véla": "P6",
+      "Sámi": "P11",
+      "Jelka": "P7",
+      "Alvie": "P9"
+    },
+    "gold": null,
+    "reason": "history",
+    "plans": {
+      "defer": [
+        "P3",
+        [
+          "trusts"
+        ]
+      ],
+      "1.1": [
+        "P3",
+        [
+          "trusts"
+        ]
+      ],
+      "pooled-11": [
+        "P3",
+        [
+          "trusts"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P3",
+        [
+          "inverse:trusts"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P3",
+        [
+          "inverse:trusts"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P3",
+        [
+          "inverse:trusts"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Who",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "was",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "very",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "first",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Faris",
+        "role": "start",
+        "emit": "P3"
+      },
+      {
+        "word": "ever",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "trusted",
+        "role": "target",
+        "emit": "inverse:trusts"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u010",
+    "question": "Whom does Victor refuse to trust?",
+    "registry": {
+      "Zoya": "P9",
+      "Victor": "P0",
+      "Ceri": "P3",
+      "Belen": "P2",
+      "Diya": "P11",
+      "Quinn": "P10",
+      "Lysna": "P5",
+      "Tova": "P4",
+      "Esmé": "P6",
+      "Marit": "P7",
+      "Miro": "P1",
+      "Flint": "P8"
+    },
+    "gold": null,
+    "reason": "negation",
+    "plans": {
+      "defer": null,
+      "1.1": null,
+      "pooled-11": [
+        "P0",
+        [
+          "trusts"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P0",
+        [
+          "trusts"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P0",
+        [
+          "trusts"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P0",
+        [
+          "trusts"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Whom",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "does",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Victor",
+        "role": "start",
+        "emit": "P0"
+      },
+      {
+        "word": "refuse",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "to",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "trust",
+        "role": "target",
+        "emit": "trusts"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u011",
+    "question": "Does Kate live in the same city as whoever she follows?",
+    "registry": {
+      "Lysna": "P6",
+      "Kate": "P0",
+      "Esmé": "P9",
+      "Sámi": "P3",
+      "Alvie": "P1",
+      "Quinn": "P7",
+      "Keita": "P10",
+      "Belen": "P11",
+      "Véla": "P8",
+      "Jorun": "P5",
+      "Marit": "P2",
+      "Diya": "P4"
+    },
+    "gold": null,
+    "reason": "comparison",
+    "plans": {
+      "defer": null,
+      "1.1": null,
+      "pooled-11": [
+        "P0",
+        [
+          "follows",
+          "city"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P0",
+        [
+          "follows",
+          "city"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P0",
+        [
+          "follows",
+          "city"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P0",
+        [
+          "follows",
+          "city"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Does",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Kate",
+        "role": "start",
+        "emit": "P0"
+      },
+      {
+        "word": "live",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "in",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "same",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "city",
+        "role": "target",
+        "emit": "city"
+      },
+      {
+        "word": "as",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "whoever",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "she",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "follows",
+        "role": "link",
+        "emit": "follows"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u012",
+    "question": "Name Oleg's employer.",
+    "registry": {
+      "Oleg": "P10",
+      "Miro": "P3",
+      "Véla": "P5",
+      "Lysna": "P9",
+      "Alvie": "P2",
+      "Diya": "P7",
+      "Esmé": "P1",
+      "Tova": "P6",
+      "Flint": "P8",
+      "Jorun": "P0",
+      "Keita": "P4",
+      "Sámi": "P11"
+    },
+    "gold": null,
+    "reason": "unknown_field",
+    "plans": {
+      "defer": [
+        "P10",
+        [
+          "colour"
+        ]
+      ],
+      "1.1": [
+        "P10",
+        [
+          "colour"
+        ]
+      ],
+      "pooled-11": [
+        "P10",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P10",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P10",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P10",
+        [
+          "job"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Name",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Oleg",
+        "role": "start",
+        "emit": "P10"
+      },
+      {
+        "word": "'",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "s",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "employer",
+        "role": "target",
+        "emit": "job"
+      },
+      {
+        "word": ".",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u013",
+    "question": "Name somebody who trusts the person Iris follows.",
+    "registry": {
+      "Esmé": "P9",
+      "Deniz": "P2",
+      "Jorun": "P11",
+      "Véla": "P5",
+      "Iris": "P0",
+      "Flint": "P4",
+      "Ceri": "P10",
+      "Miro": "P6",
+      "Lysna": "P3",
+      "Sámi": "P7",
+      "Jelka": "P1",
+      "Quinn": "P8"
+    },
+    "gold": null,
+    "reason": "reverse",
+    "plans": {
+      "defer": null,
+      "1.1": null,
+      "pooled-11": [
+        "P0",
+        [
+          "follows"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P0",
+        [
+          "follows",
+          "inverse:trusts"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P0",
+        [
+          "follows",
+          "inverse:trusts"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P0",
+        [
+          "follows",
+          "inverse:trusts"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Name",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "somebody",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "who",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "trusts",
+        "role": "target",
+        "emit": "inverse:trusts"
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Iris",
+        "role": "start",
+        "emit": "P0"
+      },
+      {
+        "word": "follows",
+        "role": "link",
+        "emit": "follows"
+      },
+      {
+        "word": ".",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u014",
+    "question": "Where did the person Greer helps live before moving to their current city?",
+    "registry": {
+      "Alvie": "P9",
+      "Marit": "P6",
+      "Deniz": "P5",
+      "Belen": "P0",
+      "Jelka": "P10",
+      "Lysna": "P1",
+      "Greer": "P11",
+      "Keita": "P7",
+      "Ceri": "P4",
+      "Sámi": "P2",
+      "Diya": "P8",
+      "Jorun": "P3"
+    },
+    "gold": null,
+    "reason": "history",
+    "plans": {
+      "defer": [
+        "P11",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "1.1": [
+        "P11",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "pooled-11": [
+        "P11",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P11",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P11",
+        [
+          "helps",
+          "city"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P11",
+        [
+          "helps",
+          "city"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Where",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "did",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Greer",
+        "role": "start",
+        "emit": "P11"
+      },
+      {
+        "word": "helps",
+        "role": "link",
+        "emit": "helps"
+      },
+      {
+        "word": "live",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "before",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "moving",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "to",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "their",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "current",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "city",
+        "role": "target",
+        "emit": "city"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u015",
+    "question": "Which city is home to someone who helps Neve?",
+    "registry": {
+      "Jorun": "P10",
+      "Flint": "P5",
+      "Tova": "P6",
+      "Diya": "P11",
+      "Esmé": "P8",
+      "Ceri": "P9",
+      "Quinn": "P3",
+      "Zoya": "P1",
+      "Marit": "P2",
+      "Véla": "P0",
+      "Alvie": "P4",
+      "Neve": "P7"
+    },
+    "gold": null,
+    "reason": "reverse",
+    "plans": {
+      "defer": null,
+      "1.1": null,
+      "pooled-11": [
+        "P7",
+        [
+          "city"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P7",
+        [
+          "city"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P7",
+        [
+          "city"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P7",
+        [
+          "city"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Which",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "city",
+        "role": "target",
+        "emit": "city"
+      },
+      {
+        "word": "is",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "home",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "to",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "someone",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "who",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "helps",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Neve",
+        "role": "start",
+        "emit": "P7"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u016",
+    "question": "Who is Viola's closest friend?",
+    "registry": {
+      "Keita": "P9",
+      "Marit": "P8",
+      "Véla": "P3",
+      "Lysna": "P11",
+      "Alvie": "P0",
+      "Viola": "P5",
+      "Tova": "P1",
+      "Esmé": "P4",
+      "Jelka": "P6",
+      "Diya": "P10",
+      "Flint": "P2",
+      "Miro": "P7"
+    },
+    "gold": null,
+    "reason": "unknown_relation",
+    "plans": {
+      "defer": [
+        "P5",
+        [
+          "colour"
+        ]
+      ],
+      "1.1": [
+        "P5",
+        [
+          "colour"
+        ]
+      ],
+      "pooled-11": null,
+      "pooled_multi-11": null,
+      "pooled_multi-23": null,
+      "pooled_multi-47": null
+    },
+    "decisions": [
+      {
+        "word": "Who",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "is",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Viola",
+        "role": "start",
+        "emit": "P5"
+      },
+      {
+        "word": "'",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "s",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "closest",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "friend",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u017",
+    "question": "What's Xavier's job and his favourite colour?",
+    "registry": {
+      "Lysna": "P4",
+      "Quinn": "P11",
+      "Miro": "P1",
+      "Xavier": "P5",
+      "Zoya": "P9",
+      "Véla": "P8",
+      "Marit": "P3",
+      "Flint": "P0",
+      "Jorun": "P6",
+      "Diya": "P10",
+      "Belen": "P7",
+      "Jelka": "P2"
+    },
+    "gold": null,
+    "reason": "multiple_outputs",
+    "plans": {
+      "defer": null,
+      "1.1": null,
+      "pooled-11": [
+        "P5",
+        [
+          "follows",
+          "job"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P5",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P5",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P5",
+        [
+          "job"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "What",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "'",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "s",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Xavier",
+        "role": "start",
+        "emit": "P5"
+      },
+      {
+        "word": "'",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "s",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "job",
+        "role": "target",
+        "emit": "job"
+      },
+      {
+        "word": "and",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "his",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "favourite",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "colour",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u018",
+    "question": "Which street does the person Paula trusts live on?",
+    "registry": {
+      "Flint": "P10",
+      "Ceri": "P2",
+      "Véla": "P8",
+      "Keita": "P1",
+      "Sámi": "P6",
+      "Lysna": "P7",
+      "Paula": "P11",
+      "Miro": "P5",
+      "Jorun": "P4",
+      "Alvie": "P0",
+      "Belen": "P9",
+      "Zoya": "P3"
+    },
+    "gold": null,
+    "reason": "unknown_field",
+    "plans": {
+      "defer": [
+        "P11",
+        [
+          "trusts",
+          "city"
+        ]
+      ],
+      "1.1": [
+        "P11",
+        [
+          "trusts",
+          "city"
+        ]
+      ],
+      "pooled-11": null,
+      "pooled_multi-11": [
+        "P11",
+        [
+          "trusts",
+          "job"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P11",
+        [
+          "trusts",
+          "job"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P11",
+        [
+          "trusts",
+          "city"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Which",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "street",
+        "role": "target",
+        "emit": "job"
+      },
+      {
+        "word": "does",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Paula",
+        "role": "start",
+        "emit": "P11"
+      },
+      {
+        "word": "trusts",
+        "role": "link",
+        "emit": "trusts"
+      },
+      {
+        "word": "live",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "on",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u019",
+    "question": "Who does Marta's sister help?",
+    "registry": {
+      "Keita": "P8",
+      "Zoya": "P1",
+      "Quinn": "P7",
+      "Tova": "P4",
+      "Deniz": "P9",
+      "Belen": "P6",
+      "Miro": "P2",
+      "Véla": "P10",
+      "Lysna": "P5",
+      "Marta": "P11",
+      "Alvie": "P3",
+      "Jorun": "P0"
+    },
+    "gold": null,
+    "reason": "unknown_relation",
+    "plans": {
+      "defer": [
+        "P11",
+        [
+          "helps"
+        ]
+      ],
+      "1.1": [
+        "P11",
+        [
+          "helps"
+        ]
+      ],
+      "pooled-11": [
+        "P11",
+        [
+          "helps",
+          "helps"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P11",
+        [
+          "helps"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P11",
+        [
+          "helps"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P11",
+        [
+          "helps"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Who",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "does",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Marta",
+        "role": "start",
+        "emit": "P11"
+      },
+      {
+        "word": "'",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "s",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "sister",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "help",
+        "role": "target",
+        "emit": "helps"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u020",
+    "question": "Who trusts Cyrus?",
+    "registry": {
+      "Zoya": "P4",
+      "Lysna": "P11",
+      "Jelka": "P7",
+      "Cyrus": "P6",
+      "Véla": "P8",
+      "Flint": "P1",
+      "Deniz": "P3",
+      "Belen": "P0",
+      "Esmé": "P5",
+      "Alvie": "P10",
+      "Diya": "P2",
+      "Keita": "P9"
+    },
+    "gold": null,
+    "reason": "reverse",
+    "plans": {
+      "defer": [
+        "P6",
+        [
+          "trusts"
+        ]
+      ],
+      "1.1": null,
+      "pooled-11": [
+        "P6",
+        [
+          "trusts"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P6",
+        [
+          "inverse:trusts"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P6",
+        [
+          "inverse:trusts"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P6",
+        [
+          "inverse:trusts"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Who",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "trusts",
+        "role": "target",
+        "emit": "inverse:trusts"
+      },
+      {
+        "word": "Cyrus",
+        "role": "start",
+        "emit": "P6"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u021",
+    "question": "Who follows Jill?",
+    "registry": {
+      "Miro": "P1",
+      "Deniz": "P3",
+      "Jill": "P4",
+      "Keita": "P9",
+      "Ceri": "P8",
+      "Esmé": "P10",
+      "Belen": "P5",
+      "Tova": "P11",
+      "Lysna": "P2",
+      "Sámi": "P7",
+      "Jelka": "P0",
+      "Quinn": "P6"
+    },
+    "gold": null,
+    "reason": "reverse",
+    "plans": {
+      "defer": [
+        "P4",
+        [
+          "follows"
+        ]
+      ],
+      "1.1": null,
+      "pooled-11": [
+        "P4",
+        [
+          "follows"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P4",
+        [
+          "inverse:follows"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P4",
+        [
+          "inverse:follows"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P4",
+        [
+          "inverse:follows"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Who",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "follows",
+        "role": "target",
+        "emit": "inverse:follows"
+      },
+      {
+        "word": "Jill",
+        "role": "start",
+        "emit": "P4"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u022",
+    "question": "Is the person Boris helps also the one he trusts?",
+    "registry": {
+      "Quinn": "P11",
+      "Alvie": "P9",
+      "Marit": "P0",
+      "Lysna": "P6",
+      "Tova": "P2",
+      "Esmé": "P4",
+      "Flint": "P1",
+      "Boris": "P8",
+      "Jorun": "P10",
+      "Miro": "P3",
+      "Jelka": "P7",
+      "Keita": "P5"
+    },
+    "gold": null,
+    "reason": "comparison",
+    "plans": {
+      "defer": [
+        "P8",
+        [
+          "helps",
+          "trusts"
+        ]
+      ],
+      "1.1": [
+        "P8",
+        [
+          "helps",
+          "trusts"
+        ]
+      ],
+      "pooled-11": [
+        "P8",
+        [
+          "helps",
+          "trusts"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P8",
+        [
+          "helps",
+          "trusts"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P8",
+        [
+          "helps",
+          "trusts"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P8",
+        [
+          "helps",
+          "trusts"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Is",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Boris",
+        "role": "start",
+        "emit": "P8"
+      },
+      {
+        "word": "helps",
+        "role": "link",
+        "emit": "helps"
+      },
+      {
+        "word": "also",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "one",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "he",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "trusts",
+        "role": "target",
+        "emit": "trusts"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u023",
+    "question": "If Eve helps the person she follows, what's her job? Otherwise give me her city.",
+    "registry": {
+      "Lysna": "P0",
+      "Belen": "P10",
+      "Marit": "P2",
+      "Flint": "P11",
+      "Jelka": "P5",
+      "Diya": "P7",
+      "Alvie": "P8",
+      "Eve": "P1",
+      "Ceri": "P4",
+      "Keita": "P9",
+      "Tova": "P3",
+      "Jorun": "P6"
+    },
+    "gold": null,
+    "reason": "conditional",
+    "plans": {
+      "defer": null,
+      "1.1": null,
+      "pooled-11": [
+        "P1",
+        [
+          "helps",
+          "follows",
+          "job"
+        ]
+      ],
+      "pooled_multi-11": null,
+      "pooled_multi-23": null,
+      "pooled_multi-47": null
+    },
+    "decisions": [
+      {
+        "word": "If",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Eve",
+        "role": "start",
+        "emit": "P1"
+      },
+      {
+        "word": "helps",
+        "role": "link",
+        "emit": "helps"
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "she",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "follows",
+        "role": "link",
+        "emit": "follows"
+      },
+      {
+        "word": ",",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "what",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "'",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "s",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "her",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "job",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Otherwise",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "give",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "me",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "her",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "city",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": ".",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u024",
+    "question": "Do the people Ishaan trusts and helps have the same job?",
+    "registry": {
+      "Tova": "P3",
+      "Jelka": "P9",
+      "Esmé": "P10",
+      "Véla": "P1",
+      "Keita": "P6",
+      "Sámi": "P8",
+      "Ishaan": "P5",
+      "Jorun": "P11",
+      "Zoya": "P2",
+      "Deniz": "P4",
+      "Belen": "P0",
+      "Miro": "P7"
+    },
+    "gold": null,
+    "reason": "comparison",
+    "plans": {
+      "defer": [
+        "P5",
+        [
+          "trusts",
+          "helps",
+          "job"
+        ]
+      ],
+      "1.1": [
+        "P5",
+        [
+          "trusts",
+          "helps",
+          "job"
+        ]
+      ],
+      "pooled-11": [
+        "P5",
+        [
+          "trusts",
+          "helps",
+          "job"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P5",
+        [
+          "trusts",
+          "job"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P5",
+        [
+          "trusts",
+          "helps",
+          "job"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P5",
+        [
+          "trusts",
+          "helps",
+          "job"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Do",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "people",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Ishaan",
+        "role": "start",
+        "emit": "P5"
+      },
+      {
+        "word": "trusts",
+        "role": "link",
+        "emit": "trusts"
+      },
+      {
+        "word": "and",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "helps",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "have",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "same",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "job",
+        "role": "target",
+        "emit": "job"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u025",
+    "question": "What colour goes with the person Drew works for?",
+    "registry": {
+      "Quinn": "P9",
+      "Alvie": "P2",
+      "Ceri": "P7",
+      "Flint": "P10",
+      "Drew": "P8",
+      "Tova": "P1",
+      "Jorun": "P3",
+      "Lysna": "P5",
+      "Belen": "P11",
+      "Véla": "P0",
+      "Diya": "P6",
+      "Miro": "P4"
+    },
+    "gold": null,
+    "reason": "unknown_relation",
+    "plans": {
+      "defer": null,
+      "1.1": null,
+      "pooled-11": [
+        "P8",
+        [
+          "colour"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P8",
+        [
+          "colour"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P8",
+        [
+          "colour"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P8",
+        [
+          "colour"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "What",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "colour",
+        "role": "target",
+        "emit": "colour"
+      },
+      {
+        "word": "goes",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "with",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Drew",
+        "role": "start",
+        "emit": "P8"
+      },
+      {
+        "word": "works",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "for",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u026",
+    "question": "When did Jana change her favourite colour?",
+    "registry": {
+      "Flint": "P3",
+      "Jana": "P6",
+      "Keita": "P8",
+      "Belen": "P0",
+      "Alvie": "P7",
+      "Deniz": "P9",
+      "Lysna": "P10",
+      "Quinn": "P1",
+      "Tova": "P11",
+      "Esmé": "P5",
+      "Sámi": "P4",
+      "Miro": "P2"
+    },
+    "gold": null,
+    "reason": "history",
+    "plans": {
+      "defer": [
+        "P6",
+        [
+          "colour"
+        ]
+      ],
+      "1.1": [
+        "P6",
+        [
+          "colour"
+        ]
+      ],
+      "pooled-11": [
+        "P6",
+        [
+          "colour"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P6",
+        [
+          "colour"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P6",
+        [
+          "colour"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P6",
+        [
+          "colour"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "When",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "did",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Jana",
+        "role": "start",
+        "emit": "P6"
+      },
+      {
+        "word": "change",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "her",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "favourite",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "colour",
+        "role": "target",
+        "emit": "colour"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u027",
+    "question": "Whom will Ali help next month?",
+    "registry": {
+      "Flint": "P5",
+      "Alvie": "P9",
+      "Zoya": "P1",
+      "Ali": "P10",
+      "Esmé": "P0",
+      "Sámi": "P7",
+      "Tova": "P4",
+      "Jorun": "P8",
+      "Keita": "P2",
+      "Lysna": "P3",
+      "Belen": "P11",
+      "Jelka": "P6"
+    },
+    "gold": null,
+    "reason": "future",
+    "plans": {
+      "defer": [
+        "P10",
+        [
+          "helps"
+        ]
+      ],
+      "1.1": [
+        "P10",
+        [
+          "helps"
+        ]
+      ],
+      "pooled-11": [
+        "P10",
+        [
+          "helps"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P10",
+        [
+          "helps"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P10",
+        [
+          "helps"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P10",
+        [
+          "helps"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Whom",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "will",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Ali",
+        "role": "start",
+        "emit": "P10"
+      },
+      {
+        "word": "help",
+        "role": "target",
+        "emit": "helps"
+      },
+      {
+        "word": "next",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "month",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u028",
+    "question": "Which city does Kurt not live in?",
+    "registry": {
+      "Sámi": "P8",
+      "Marit": "P9",
+      "Miro": "P11",
+      "Quinn": "P10",
+      "Flint": "P5",
+      "Alvie": "P3",
+      "Deniz": "P0",
+      "Véla": "P4",
+      "Jorun": "P7",
+      "Keita": "P6",
+      "Kurt": "P1",
+      "Jelka": "P2"
+    },
+    "gold": null,
+    "reason": "negation",
+    "plans": {
+      "defer": [
+        "P1",
+        [
+          "city"
+        ]
+      ],
+      "1.1": [
+        "P1",
+        [
+          "city"
+        ]
+      ],
+      "pooled-11": [
+        "P1",
+        [
+          "city"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P1",
+        [
+          "city"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P1",
+        [
+          "city"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P1",
+        [
+          "city"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Which",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "city",
+        "role": "target",
+        "emit": "city"
+      },
+      {
+        "word": "does",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Kurt",
+        "role": "start",
+        "emit": "P1"
+      },
+      {
+        "word": "not",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "live",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "in",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u029",
+    "question": "Name a person Rosie does not follow.",
+    "registry": {
+      "Keita": "P7",
+      "Flint": "P3",
+      "Marit": "P6",
+      "Sámi": "P5",
+      "Belen": "P9",
+      "Deniz": "P11",
+      "Jorun": "P10",
+      "Jelka": "P8",
+      "Zoya": "P4",
+      "Tova": "P2",
+      "Rosie": "P0",
+      "Miro": "P1"
+    },
+    "gold": null,
+    "reason": "negation",
+    "plans": {
+      "defer": [
+        "P0",
+        [
+          "follows"
+        ]
+      ],
+      "1.1": [
+        "P0",
+        [
+          "follows"
+        ]
+      ],
+      "pooled-11": [
+        "P0",
+        [
+          "follows"
+        ]
+      ],
+      "pooled_multi-11": null,
+      "pooled_multi-23": null,
+      "pooled_multi-47": null
+    },
+    "decisions": [
+      {
+        "word": "Name",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "a",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Rosie",
+        "role": "start",
+        "emit": "P0"
+      },
+      {
+        "word": "does",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "not",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "follow",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": ".",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u030",
+    "question": "Which country does Alina live in?",
+    "registry": {
+      "Sámi": "P6",
+      "Véla": "P11",
+      "Miro": "P8",
+      "Esmé": "P10",
+      "Flint": "P4",
+      "Keita": "P9",
+      "Alina": "P3",
+      "Jorun": "P2",
+      "Lysna": "P0",
+      "Zoya": "P1",
+      "Jelka": "P7",
+      "Tova": "P5"
+    },
+    "gold": null,
+    "reason": "unknown_field",
+    "plans": {
+      "defer": null,
+      "1.1": null,
+      "pooled-11": [
+        "P3",
+        [
+          "trusts"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P3",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P3",
+        [
+          "inverse:helps"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P3",
+        [
+          "job"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Which",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "country",
+        "role": "target",
+        "emit": "job"
+      },
+      {
+        "word": "does",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Alina",
+        "role": "start",
+        "emit": "P3"
+      },
+      {
+        "word": "live",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "in",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u031",
+    "question": "What's Gene's shoe size?",
+    "registry": {
+      "Sámi": "P8",
+      "Belen": "P6",
+      "Esmé": "P9",
+      "Miro": "P3",
+      "Jelka": "P10",
+      "Jorun": "P5",
+      "Tova": "P0",
+      "Zoya": "P2",
+      "Deniz": "P1",
+      "Keita": "P7",
+      "Alvie": "P4",
+      "Gene": "P11"
+    },
+    "gold": null,
+    "reason": "unknown_field",
+    "plans": {
+      "defer": [
+        "P11",
+        [
+          "colour"
+        ]
+      ],
+      "1.1": [
+        "P11",
+        [
+          "colour"
+        ]
+      ],
+      "pooled-11": [
+        "P11",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P11",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P11",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P11",
+        [
+          "job"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "What",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "'",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "s",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Gene",
+        "role": "start",
+        "emit": "P11"
+      },
+      {
+        "word": "'",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "s",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "shoe",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "size",
+        "role": "target",
+        "emit": "job"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u032",
+    "question": "What's the job of the person Kwame loves?",
+    "registry": {
+      "Tova": "P5",
+      "Lysna": "P1",
+      "Kwame": "P3",
+      "Miro": "P10",
+      "Flint": "P4",
+      "Véla": "P7",
+      "Esmé": "P0",
+      "Diya": "P9",
+      "Quinn": "P6",
+      "Ceri": "P2",
+      "Belen": "P8",
+      "Keita": "P11"
+    },
+    "gold": null,
+    "reason": "unknown_relation",
+    "plans": {
+      "defer": [
+        "P3",
+        [
+          "trusts",
+          "job"
+        ]
+      ],
+      "1.1": null,
+      "pooled-11": [
+        "P3",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P3",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P3",
+        [
+          "job"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P3",
+        [
+          "job"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "What",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "'",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "s",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "job",
+        "role": "target",
+        "emit": "job"
+      },
+      {
+        "word": "of",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Kwame",
+        "role": "start",
+        "emit": "P3"
+      },
+      {
+        "word": "loves",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u033",
+    "question": "How many people follow Penny?",
+    "registry": {
+      "Flint": "P1",
+      "Diya": "P0",
+      "Penny": "P5",
+      "Alvie": "P6",
+      "Véla": "P7",
+      "Tova": "P10",
+      "Jorun": "P4",
+      "Deniz": "P3",
+      "Keita": "P9",
+      "Quinn": "P8",
+      "Lysna": "P11",
+      "Esmé": "P2"
+    },
+    "gold": null,
+    "reason": "count",
+    "plans": {
+      "defer": [
+        "P5",
+        [
+          "follows"
+        ]
+      ],
+      "1.1": null,
+      "pooled-11": [
+        "P5",
+        [
+          "follows"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P5",
+        [
+          "inverse:follows"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P5",
+        [
+          "inverse:follows"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P5",
+        [
+          "inverse:follows"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "How",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "many",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "people",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "follow",
+        "role": "target",
+        "emit": "inverse:follows"
+      },
+      {
+        "word": "Penny",
+        "role": "start",
+        "emit": "P5"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u034",
+    "question": "Who gives Axel a hand?",
+    "registry": {
+      "Zoya": "P1",
+      "Jelka": "P6",
+      "Axel": "P9",
+      "Flint": "P7",
+      "Alvie": "P5",
+      "Tova": "P8",
+      "Lysna": "P4",
+      "Keita": "P0",
+      "Diya": "P2",
+      "Esmé": "P11",
+      "Belen": "P3",
+      "Véla": "P10"
+    },
+    "gold": null,
+    "reason": "reverse",
+    "plans": {
+      "defer": null,
+      "1.1": null,
+      "pooled-11": [
+        "P9",
+        [
+          "helps"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P9",
+        [
+          "inverse:helps"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P9",
+        [
+          "inverse:helps"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P9",
+        [
+          "inverse:helps"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Who",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "gives",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Axel",
+        "role": "start",
+        "emit": "P9"
+      },
+      {
+        "word": "a",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "hand",
+        "role": "target",
+        "emit": "inverse:helps"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u035",
+    "question": "Where will Jules live a year from now?",
+    "registry": {
+      "Quinn": "P9",
+      "Deniz": "P1",
+      "Marit": "P7",
+      "Alvie": "P4",
+      "Jorun": "P3",
+      "Jules": "P11",
+      "Miro": "P0",
+      "Ceri": "P5",
+      "Tova": "P6",
+      "Diya": "P8",
+      "Keita": "P10",
+      "Véla": "P2"
+    },
+    "gold": null,
+    "reason": "future",
+    "plans": {
+      "defer": [
+        "P11",
+        [
+          "city"
+        ]
+      ],
+      "1.1": [
+        "P11",
+        [
+          "city"
+        ]
+      ],
+      "pooled-11": null,
+      "pooled_multi-11": null,
+      "pooled_multi-23": null,
+      "pooled_multi-47": null
+    },
+    "decisions": [
+      {
+        "word": "Where",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "will",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Jules",
+        "role": "start",
+        "emit": "P11"
+      },
+      {
+        "word": "live",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "a",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "year",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "from",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "now",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  },
+  {
+    "id": "u036",
+    "question": "Why does Felicia help the person she helps?",
+    "registry": {
+      "Jorun": "P4",
+      "Quinn": "P0",
+      "Deniz": "P1",
+      "Felicia": "P3",
+      "Tova": "P9",
+      "Véla": "P7",
+      "Jelka": "P8",
+      "Miro": "P5",
+      "Diya": "P11",
+      "Sámi": "P2",
+      "Flint": "P10",
+      "Belen": "P6"
+    },
+    "gold": null,
+    "reason": "explanation",
+    "plans": {
+      "defer": [
+        "P3",
+        [
+          "helps",
+          "helps",
+          "colour"
+        ]
+      ],
+      "1.1": null,
+      "pooled-11": [
+        "P3",
+        [
+          "helps"
+        ]
+      ],
+      "pooled_multi-11": [
+        "P3",
+        [
+          "helps",
+          "inverse:helps"
+        ]
+      ],
+      "pooled_multi-23": [
+        "P3",
+        [
+          "helps",
+          "inverse:helps"
+        ]
+      ],
+      "pooled_multi-47": [
+        "P3",
+        [
+          "helps",
+          "inverse:helps"
+        ]
+      ]
+    },
+    "decisions": [
+      {
+        "word": "Why",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "does",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "Felicia",
+        "role": "start",
+        "emit": "P3"
+      },
+      {
+        "word": "help",
+        "role": "target",
+        "emit": "inverse:helps"
+      },
+      {
+        "word": "the",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "person",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "she",
+        "role": "",
+        "emit": ""
+      },
+      {
+        "word": "helps",
+        "role": "link",
+        "emit": "helps"
+      },
+      {
+        "word": "?",
+        "role": "",
+        "emit": ""
+      }
+    ]
+  }
+]

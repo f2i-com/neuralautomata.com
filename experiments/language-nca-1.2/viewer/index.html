@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rephrase the same question, compare decoded plans and follow up to six linked reads through cellular memory.">
+  <title>Language NCA 1.2 · Neural Automata</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><img src="assets/mark.svg" alt="" width="32" height="32">Neural Automata</div>
+  <div id="status" class="status">Loading</div>
+  <button id="guide" class="quiet" aria-label="Guide"><span data-icon="info"></span>Guide</button>
+</div></header>
+<main class="wrap">
+  <div class="intro row">
+    <div><h1>Language NCA 1.2<span></span></h1>
+      <p>Can the model follow all six facts when the wording changes?</p>
+    </div>
+    <div class="model"><span data-icon="lock"></span><div><strong>Frozen weights</strong><small>Local inference</small></div></div>
+  </div>
+  <nav aria-label="Experiment views">
+    <button data-view="experiment" aria-pressed="true"><span data-icon="branch"></span>Experiment</button>
+    <button data-view="evidence" aria-pressed="false"><span data-icon="ledger"></span>Evidence</button>
+    <button data-view="grid" aria-pressed="false"><span data-icon="grid"></span>Cell grid</button>
+    <button id="save" class="quiet" aria-label="Save trace"><span data-icon="save"></span>Save trace</button>
+  </nav>
+  <noscript>Please enable JavaScript to run this model.</noscript>
+  <p id="notice" role="alert" hidden></p>
+  <div id="lab" hidden>
+    <section id="experiment" aria-label="Question and memory">
+      <div class="panel workbench">
+        <aside>
+          <div class="row"><h2>Experiment</h2><button class="link" id="reset"><span data-icon="reset"></span>Reset</button></div>
+          <div class="modes" id="presets" role="group" aria-label="Choose an experiment">
+            <button id="linked" aria-label="Linked facts">Paths</button>
+            <button id="middle" aria-label="Middle read">Middle</button>
+            <button id="direction">Direction</button>
+          </div>
+          <div id="linkOptions">
+          <h3 id="depthTitle">Number of reads</h3>
+          <div id="depth" role="group" aria-labelledby="depthTitle">
+            <button data-depth="2">2</button><button data-depth="3">3</button><button data-depth="4">4</button><button data-depth="5">5</button><button data-depth="6">6</button>
+          </div>
+          <div class="braces" aria-hidden="true"><span>Short paths</span><span>Long paths</span></div>
+          <h3 id="editTitle">Edit the evidence</h3>
+          <div id="edits" role="group" aria-labelledby="editTitle">
+            <button id="city" data-edit="city" aria-pressed="false"><span data-icon="city"></span><span>Change city<small></small></span><i></i></button>
+            <button id="reroute" data-edit="reroute" aria-pressed="false"><span data-icon="branch"></span><span>Reroute<small></small></span><i></i></button>
+            <button id="missing" data-edit="missing" aria-pressed="false"><span data-icon="break"></span><span>Remove link<small></small></span><i></i></button>
+            <button id="disputed" data-edit="disputed" aria-pressed="false"><span data-icon="conflict"></span><span>Add conflict<small></small></span><i></i></button>
+          </div>
+          </div>
+          <div id="middleOptions" hidden>
+            <h3 id="verbTitle">Change the middle verb</h3>
+            <div id="verbs" role="group" aria-labelledby="verbTitle">
+              <button data-verb="helps">helps</button>
+              <button data-verb="trusts">trusts</button>
+              <button data-verb="follows">follows</button>
+            </div>
+            <h3>Does the answer change?</h3>
+            <p>The reports stay fixed. Each verb sends the second read to a different person.</p>
+            <div id="shortInfo">
+              <h3>Skip the second read</h3>
+              <p>The control goes from Lance to Alice, follows Alice’s link to Mara and reads Mara’s city. It uses the same three steps for all three verbs.</p>
+              <strong id="shortResult"></strong>
+            </div>
+          </div>
+          <div id="directionOptions" hidden>
+            <h3 id="examplesTitle">Questions about Alice</h3>
+            <div id="examples" role="group" aria-labelledby="examplesTitle">
+              <button data-example="active">Who does Alice trust?</button>
+              <button data-example="passive">Who is trusted by Alice?</button>
+              <button data-example="inverse">Who trusts Alice?</button>
+              <button data-example="where">Where does the person Alice follows live?</button>
+              <button data-example="home">What city does the person Alice follows call home?</button>
+            </div>
+            <button id="plural" aria-pressed="false"><span>Add another match<small>Orla trusts Alice.</small></span><i></i></button>
+          </div>
+          <div id="difference"><h3>Plan comparison</h3><p id="insight"></p></div>
+        </aside>
+        <div class="focus">
+          <div class="row questionHead">
+            <label for="question">Question</label>
+            <div id="wording" class="modes" role="group" aria-label="Question wording">
+              <button data-form="original">Original</button>
+              <button data-form="home">Call home</button>
+              <button data-form="city">Home city</button>
+              <button data-form="living">Living</button>
+            </div>
+            <button id="default" class="link" aria-label="Reset question" title="Reset question" disabled><span data-icon="reset"></span></button>
+          </div>
+          <form id="ask">
+            <textarea id="question" rows="1" maxlength="245" required spellcheck="false" aria-label="Ask a question"></textarea>
+            <button id="submit" class="primary" aria-label="Ask" title="Ask"><span data-icon="ask"></span></button>
+          </form>
+          <p id="draft" role="status" hidden>Press Enter to run your edited question.</p>
+          <div class="row planHead"><h3>Decoded plans</h3><h3>Exact store</h3></div>
+          <div id="plans" aria-label="Decoded plans and answers from the exact store" role="group">
+            <div class="summary"><b>1.2</b><div id="currentPath"></div><strong id="currentAnswer"></strong></div>
+            <div class="summary"><b>1.1</b><div id="priorPath"></div><strong id="priorAnswer"></strong></div>
+          </div>
+          <div class="row mapHead">
+            <h2>1.2 memory path</h2>
+            <button id="play" class="link"><span data-icon="play"></span><span>Replay reads</span></button>
+          </div>
+          <div class="map" id="map" role="group" aria-label="Memory path. Select a read to inspect it.">
+            <svg id="wires" aria-hidden="true"></svg>
+            <div id="nodes"></div>
+          </div>
+          <div class="mapFoot row">
+            <div class="legend"><i></i>Read<i></i>Other facts</div>
+            <button id="viewFacts" class="link">See evidence<span data-icon="right"></span></button>
+          </div>
+          <p id="scope" hidden></p>
+          <div class="result row">
+            <div aria-live="polite" aria-atomic="true"><small id="readLabel"></small><strong id="reply"></strong><p id="readNote"></p></div>
+            <div class="steps"><button id="prev" aria-label="Previous read" title="Previous read"><span data-icon="left"></span></button><button id="next" aria-label="Next read" title="Next read"><span data-icon="right"></span></button></div>
+          </div>
+        </div>
+      </div>
+      <section class="compare">
+        <div class="row"><h2>Compare readers</h2><button class="link" id="viewGrid"><span data-icon="grid"></span>Replay a write<span data-icon="right"></span></button></div>
+        <p id="comparison"></p>
+        <div id="readers" class="panel"></div>
+        <p>The presets use constructed questions. Version 1.2 saw “call home” in training on shorter paths. Six-read questions were held out.</p>
+      </section>
+    </section>
+    <section id="evidence" class="panel evidence" hidden aria-label="Reports and decoder">
+      <div class="records">
+        <div class="row"><h2>Source reports</h2><small id="reportCount"></small></div>
+        <p>The experiment supplies these records directly to both memories.</p>
+        <ol id="reports"></ol>
+      </div>
+      <div class="inspect">
+        <h2>Question decoder</h2>
+        <p id="inspected"></p>
+        <h3>Language NCA 1.2</h3>
+        <div id="plan" class="program"></div>
+        <h3>Language NCA 1.1</h3>
+        <div id="oldPlan" class="program"></div>
+        <div id="shortPlanBlock" hidden>
+          <h3>Control · second read skipped</h3>
+          <div id="shortPlan" class="program"></div>
+        </div>
+        <h3>Decoder outputs</h3>
+        <div class="modes" id="decoders" role="group" aria-label="Inspect decoder output">
+          <button data-decoder="decisions">1.2 · Context</button>
+          <button data-decoder="oldDecisions">1.1 · Word by word</button>
+        </div>
+        <div id="decisions"></div>
+        <p id="decisionHint"></p>
+        <button id="back" class="link"><span data-icon="left"></span>Change the question</button>
+      </div>
+    </section>
+    <section id="grid" class="panel replay" hidden aria-label="Cell grid replay">
+      <div class="board">
+        <div class="row"><h2>Cell grid</h2><small id="clock"></small></div>
+        <p>Choose a signal and a cell to see how its value changes across seven ticks.</p>
+        <div class="modes" role="group" aria-label="Signal to inspect">
+          <button data-signal="frames">Stored value</button>
+          <button data-signal="pulses">Travelling pulse</button>
+        </div>
+        <div id="cells" role="group" aria-label="Activation by row and column"></div>
+        <div class="scale"><small>0</small><i></i><small>1</small></div>
+        <div class="clockButtons"><button id="tickPlay" class="primary" aria-label="Replay ticks"><span data-icon="play"></span></button><input aria-label="Replay tick" type="range" id="tick" min="1" step="1" max="7"><button id="tickBack" aria-label="Previous tick"><span data-icon="left"></span></button><button id="tickNext" aria-label="Next tick"><span data-icon="right"></span></button></div>
+      </div>
+      <div class="inspect">
+        <h2>Follow one write</h2>
+        <div class="write" id="probe"></div>
+        <p>Each source, person and field selects a separate grid. For this final write, the top-left cell receives the signal on tick one. A read samples the bottom-right cell.</p>
+        <div class="signals">
+          <div><h3>Input</h3><strong id="nw"></strong></div><div><h3>Output</h3><strong id="se"></strong></div>
+        </div>
+        <div class="detail">
+          <h3 id="where"></h3>
+          <strong id="channel"></strong>
+          <div id="history" aria-label="Selected cell signal by tick"></div>
+        </div>
+        <p id="signalHint"></p>
+        <button class="link" id="return"><span data-icon="left"></span>Return to the experiment</button>
+      </div>
+    </section>
+  </div>
+  <!-- resources -->
+  <footer class="row"><span>Neural Automata · Language NCA 1.2</span><span>Runs locally in this tab</span></footer>
+</main>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="row"><h2 id="helpTitle">How to use this lab</h2><button id="close" aria-label="Close guide"><span data-icon="close"></span></button></div>
+  <h3>Change just the question</h3>
+  <p>Switch between Original, Call home, Home city and Living. All four ask for the same city using identical evidence. The rows under the question show each decoder’s plan and the answer from an exact store. The blue graph shows what 1.2 reads from the cell grid.</p>
+  <h3>Try a longer path</h3>
+  <p>Choose two reads, then try six. The presets are constructed examples. Training included “call home” on shorter paths and excluded six-read questions. Edit a question and press Enter to try your own wording.</p>
+  <h3>Test an edit</h3>
+  <p>Change the city on Alice’s route. Reroute the first link through Dana and try the same edit. A missing or disputed link should stop the reader.</p>
+  <h3>Inspect the evidence</h3>
+  <p>The blue path follows the grid’s actual reads. Grey paths show other facts. Select a step to inspect its source. Try typing “Who does Lance trust?” and press Enter.</p>
+  <h3>Catch a skipped read</h3>
+  <p>Choose Middle. Switch between helps, trusts and follows. A separate control always skips the second step in the preset question.</p>
+  <h3>Check direction</h3>
+  <p>Choose Direction and compare “Who is trusted by Alice?” with “Who trusts Alice?” Add Orla’s report to see two people returned by one inverse read. It scans the registered records and can only return known matches.</p>
+  <h3>Separate language from memory</h3>
+  <p>The model decodes the question. The lab supplies the writes, follows the plan and formats replies. A correct answer on these constrained examples does not establish general conversation ability.</p>
+  <button id="done" class="primary">Try the experiment</button>
+</dialog>
+<!-- scripts -->
+<script src="weights.js"></script>
+<script src="expanded.js"></script>
+<script src="cells.js"></script>
+<script src="browser.js"></script>
+<script src="routes.js"></script>
+<script src="direction.js"></script>
+<script src="app.js"></script>
+<!-- end scripts -->
+</body>
+</html>
