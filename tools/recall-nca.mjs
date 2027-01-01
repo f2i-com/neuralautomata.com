@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
-import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,ncaContext} from '../src/recall-nca.mjs';
+import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection} from '../src/recall-nca.mjs';
 import {loadLab} from '../experiments/recall-nca-1.0/web/inference.mjs';
 
 const [slug,title,description]=nca;
@@ -88,7 +88,12 @@ export function buildRecallContext(write){
   return buildViewer(write,ncaContext,'1.6',['engine.js','../transition/engine.js'],'results/final.csv','lab',ncaLanguage);
 }
 
-function buildViewer(write,study,version,script,results,download,previous){
+export function buildRecallDirection(write){
+  const engines=['../base/viewer/engine.js','engine.js','../readers/engine.js'];
+  return buildViewer(write,ncaDirection,'1.7',engines,'results/questions.csv','lab',ncaContext,['pool.js']);
+}
+
+function buildViewer(write,study,version,script,results,download,previous,extras=[]){
   const [slug,title,description]=study;
   const source='experiments/recall-nca-'+version;
   const dir='experiments/'+slug;
@@ -102,12 +107,12 @@ function buildViewer(write,study,version,script,results,download,previous){
     app=app.replace(` style="--dot:'+dots[i]+'"`,'')
       .replace("el.style.setProperty('--fill',","el.style.setProperty('--dot',dots[i]);\n      el.style.setProperty('--fill',");
   }
-  write(slug+'.js',[script].flat().map(text).concat(app).join('\n;\n'));
+  write(slug+'.js',[script].flat().map(text).concat(app,extras.map(text)).join('\n;\n'));
   write(slug+'.css',text('style.css').replaceAll('url("assets/','url("fonts/')+`
 .brand{color:inherit;text-decoration:none}
 .brand:hover,footer a,.resources a{color:var(--blue)}
 footer,.resources{flex-wrap:wrap}
-.resources{display:flex;gap:12px 24px;${[ncaCorrections,ncaRelationships,ncaLanguage,ncaContext].includes(study)?'margin-top:24px':'padding-bottom:22px'};font-size:14px;font-weight:530}
+.resources{display:flex;gap:12px 24px;${[ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection].includes(study)?'margin-top:24px':'padding-bottom:22px'};font-size:14px;font-weight:530}
 footer a,.resources a{text-decoration:none}
 footer a:hover,.resources a:hover{text-decoration:underline}
 `);
@@ -132,7 +137,7 @@ footer a:hover,.resources a:hover{text-decoration:underline}
       <a href="../${previous[0]}/index.html">${previous===ncaReplay?'Replay':'Try'} ${previous[1]} →</a>
     </div>
     ${footer}`)
-    .replace(/<script src="(?:traces|engine)\.js"><\/script>\s*(?:<script src="\.\.\/transition\/engine\.js"><\/script>\s*)?<script src="app\.js"><\/script>/,
+    .replace(/(?:<script src="[^"]+\.js"><\/script>\s*)*<script src="[^"]+\.js"><\/script>/,
       `<script defer src="../../${slug}.js"></script>`);
   return [dir+'/index.html',html];
 }

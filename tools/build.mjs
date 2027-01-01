@@ -5,7 +5,7 @@ import {dirname} from 'node:path';
 import {build} from 'esbuild';
 import {pages,mark} from '../src/pages.mjs';
 import {buildTrials} from './trials.mjs';
-import {buildRecallNca,buildRecallReplay,buildRecallBinding,buildRecallCorrections,buildRecallRelationships,buildRecallLanguage,buildRecallContext} from './recall-nca.mjs';
+import {buildRecallNca,buildRecallReplay,buildRecallBinding,buildRecallCorrections,buildRecallRelationships,buildRecallLanguage,buildRecallContext,buildRecallDirection} from './recall-nca.mjs';
 import {previews} from './previews.mjs';
 import {art} from '../src/illustrations.mjs';
 
@@ -37,7 +37,7 @@ function versioned(html){
     return attr+'="'+base+file+'?v='+revisions.get(file)+'"';
   });
 }
-const docs=[...pages(),conversationStudy,await buildRecallNca(write),buildRecallReplay(write),buildRecallBinding(write),buildRecallCorrections(write),buildRecallRelationships(write),buildRecallLanguage(write),buildRecallContext(write)];
+const docs=[...pages(),conversationStudy,await buildRecallNca(write),buildRecallReplay(write),buildRecallBinding(write),buildRecallCorrections(write),buildRecallRelationships(write),buildRecallLanguage(write),buildRecallContext(write),buildRecallDirection(write)];
 for(const [path,html] of docs){
   write(path,versioned(path==='404.html'?html.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">'):html));
 }

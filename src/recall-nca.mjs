@@ -39,3 +39,9 @@ export const ncaContext=[
   'Recall NCA 1.6',
   'Try pronouns and corrections in a short conversation. Swap a memory cell between two grids and watch how the answer changes over time.'
 ];
+
+export const ncaDirection=[
+  'recall-nca-one-seven',
+  'Recall NCA 1.7',
+  'Ask who follows whom, reverse a question and compare the answers. See how three readers interpret the same memory when speakers disagree.'
+];

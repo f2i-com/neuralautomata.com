@@ -29,7 +29,11 @@ const languageSource='experiments/recall-nca-1.5';
 const contextLab='recall-nca-one-six';
 const contextOffline=resolve(root,'downloads/'+contextLab+'.html');
 const contextSource='experiments/recall-nca-1.6';
+const directionLab='recall-nca-one-seven';
+const directionOffline=resolve(root,'downloads/'+directionLab+'.html');
+const directionSource='experiments/recall-nca-1.7';
 const embeddedApps=new Map([
+  [directionOffline,['app.js','pool.js'].map(file=>read(directionSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [contextOffline,read(contextSource+'/viewer/app.js').replaceAll('\r\n','\n')],
   [languageOffline,read(languageSource+'/viewer/app.js').replaceAll('\r\n','\n')],
   [correctionsOffline,read('experiments/recall-nca-1.3/viewer/app.js')],
@@ -43,12 +47,15 @@ for (const page of html) {
   assert.equal(new Set(ids).size,ids.length,'Duplicate ID on '+page);
   // The offline lab embeds the JS source, where undefined is a valid value.
   // Exclude only that exact source from the unresolved-template check.
-  const app=embeddedApps.get(resolve(root,page));
-  const markup=app?text.replace(app,''):text;
+  const embedded=embeddedApps.get(resolve(root,page))||[];
+  const markup=[embedded].flat().reduce((page,script)=>page.replace(script,''),text);
   assert.ok(!text.includes('@/')&&!markup.includes('undefined')&&!text.includes('localhost:'),page);
-  for(const [,link] of text.matchAll(/(?:href|src)="([^"]+)"/g)){
+  // Inline JavaScript in the standalone labs also assigns variables like src="Narrator".
+  // Keep opening tags for real script URLs and skip only JavaScript bodies.
+  const tags=text.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,'$1</script>');
+  for(const [,link] of tags.matchAll(/\s(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('https:'))continue;
-    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
+    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
     const [asset,hash]=link.split('#');
     const [url,query]=asset.split('?');
     const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
@@ -80,7 +87,7 @@ assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),read
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const replaySource='experiments/recall-nca-1.1';
 const replayPage=read(`site/experiments/${replay}/index.html`);
-for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab]){
+for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab]){
   assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+slug+'/</loc>'));
   for(const path of ['','research/','experiments/']){
     assert.ok(read('site/'+path+'index.html').includes('experiments/'+slug+'/index.html'));
@@ -138,6 +145,15 @@ assert.ok(!/<(?:style|script)>| style="/.test(contextPage));
 assert.deepEqual(readFileSync('site/data/'+contextLab+'.csv'),readFileSync(contextSource+'/results/final.csv'));
 assert.deepEqual(readFileSync(contextOffline),readFileSync(contextSource+'/viewer/Recall NCA 1.6.html'));
 assert.equal(read('site/'+contextLab+'.js'),read(contextSource+'/viewer/engine.js')+'\n;\n'+read(contextSource+'/transition/engine.js')+'\n;\n'+read(contextSource+'/viewer/app.js'));
+const directionPage=read('site/experiments/'+directionLab+'/index.html');
+assert.ok(directionPage.includes('downloads/'+directionLab+'.html" download='));
+assert.ok(directionPage.includes(directionSource+'/README.md')&&directionPage.includes('id="askForm"'));
+assert.ok(directionPage.includes('../'+contextLab+'/index.html'));
+assert.ok(!/<(?:style|script)>| style="/.test(directionPage));
+assert.deepEqual(readFileSync('site/data/'+directionLab+'.csv'),readFileSync(directionSource+'/results/questions.csv'));
+assert.deepEqual(readFileSync(directionOffline),readFileSync(directionSource+'/viewer/Recall NCA 1.7.html'));
+const directionScripts=['base/viewer/engine.js','viewer/engine.js','readers/engine.js','viewer/app.js','viewer/pool.js'];
+assert.equal(read('site/'+directionLab+'.js'),directionScripts.map(file=>read(directionSource+'/'+file)).join('\n;\n'));
 const conversation=read('site/experiments/recall-conversation/index.html');
 const viewer=read('site/experiments/recall-conversation/study.html');
 for(const path of ['','study.html'])assert.ok(sitemap.includes('https://neuralautomata.com/experiments/recall-conversation/'+path+'</loc>'));

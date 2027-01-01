@@ -3,7 +3,7 @@ import {catalogue} from './catalogue.mjs';
 import {labNav} from './lab-nav.mjs';
 import {trials} from './trials.mjs';
 import {followups} from './followups.mjs';
-import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,ncaContext} from './recall-nca.mjs';
+import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection} from './recall-nca.mjs';
 const previewType=id=>isRecallStudy(id)||followups.some(([name])=>name===id)?'svg':'png';
 const experiments=[
   ['bloom','Bloom','Cut a petal away and watch a flower rebuild from the surviving cells.'],
@@ -21,7 +21,7 @@ export function patternHeader(current=''){
     ${labNav(links,current||'bloom')}`;
 }
 function recallLinks(icon,compact=false){
-  return [ncaContext,ncaLanguage,ncaRelationships,ncaCorrections,ncaBinding,ncaReplay,nca].map(([slug,title],i)=>{
+  return [ncaDirection,ncaContext,ncaLanguage,ncaRelationships,ncaCorrections,ncaBinding,ncaReplay,nca].map(([slug,title],i)=>{
     const action=slug===ncaReplay[0]?'Replay':'Try';
     const label=compact&&i?title.replace('Recall NCA ',''):title;
     return `<a href="@/experiments/${slug}/index.html"${compact?` aria-label="${title}"`:' class="more"'}>${compact?'':action+' '}${label} ${icon('right',compact?14:18)}</a>`;
