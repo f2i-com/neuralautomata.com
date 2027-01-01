@@ -6,7 +6,8 @@ const github='https://github.com/f2i-com/neuralautomata.com';
 export function buildLanguageLabs(write){
   return [
     hosted(write,'1.1','language-nca-one-one','1.0','language-nca-one'),
-    hosted(write,'1.2','language-nca-one-two','1.1','language-nca-one-one')
+    hosted(write,'1.2','language-nca-one-two','1.1','language-nca-one-one'),
+    hosted(write,'1.3','language-nca-one-three','1.2','language-nca-one-two')
   ];
 }
 
