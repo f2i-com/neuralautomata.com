@@ -1,0 +1,23 @@
+{
+  "id": "fresh-1",
+  "validationSeed": 728149,
+  "testSeed": 591837,
+  "validationPerDepth": 20,
+  "testPerDepth": 100,
+  "bootstrap": 10000,
+  "selection": "Prefer a 1M browser model with >=0.85 checked conversation responses on original and >=0.80 appropriate Unknown after erasure, within two points of best validation pair success. Break ties by exact trace then lower validation PPL. If none qualify select highest 1M validation pair rate for demonstration only.",
+  "variants": [
+    "original",
+    "edited",
+    "erased",
+    "disputed",
+    "distractor"
+  ],
+  "measure": "Both original and edited city queries must be correct. Independently score full traces, plans, writes, erasure and disagreements. Bootstrap worlds, never individual edits.",
+  "ticks": [
+    1,
+    4,
+    7,
+    14
+  ]
+}

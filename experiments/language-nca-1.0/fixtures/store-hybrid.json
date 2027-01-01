@@ -1,0 +1,45 @@
+{
+  "v":1,
+  "routing":{
+    "dialogue":["Mia: Lance trusts Alice.","Mia: Alice trusts Vera.","Mia: Dana trusts Otis."],
+    "question":"Who does the person Lance trusts trust?",
+    "paths":{
+      "original":[["Lance","trusts","Alice"],["Alice","trusts","Vera"]],
+      "switch":[["Lance","trusts","Dana"],["Dana","trusts","Otis"]],
+      "erase_input":null,
+      "erase_output":null,
+      "hold_input":null,
+      "hold_output":null,
+      "edit_input":null,
+      "edit_output":null,
+      "erase_grid":null
+    }
+  },
+  "cities":{
+    "question":"Where does the person Lance trusts live?",
+    "worlds":{
+      "original":[["Mia: Lance trusts Alice.","Mia: Alice lives in Perth."],"Alice","Perth"],
+      "edited":[["Mia: Lance trusts Alice.","Mia: Alice lives in Perth.","Mia: Alice has moved to Hobart."],"Alice","Hobart"],
+      "erased":[["Mia: Lance trusts Alice."],"Alice","Unknown"],
+      "disputed":[["Mia: Lance trusts Alice.","Mia: Alice lives in Perth.","Jin: Alice lives in Hobart."],"Alice","Conflict"],
+      "distractor":[["Mia: Lance trusts Alice.","Mia: Alice lives in Perth.","Mia: Dana lives in Darwin."],"Alice","Perth"],
+      "blocked":[["Mia: Lance trusts Alice.","Uma: Lance trusts Dana.","Mia: Alice lives in Perth."],"Conflict",null]
+    }
+  },
+  "links":[
+    ["left",["Nell: Rafi and Edda follow the same person.","Uma: Rafi follows Anouk."],"Edda","Anouk"],
+    ["right",["Nell: Rafi and Edda follow the same person.","Uma: Edda follows Anouk."],"Rafi","Anouk"],
+    ["chain",["Nell: Rafi and Edda follow the same person.","Jin: Edda and Orla follow the same person.","Uma: Rafi follows Anouk."],"Orla","Anouk"],
+    ["dispute",["Uma: Rafi follows Anouk.","Mia: Rafi follows Dana.","Nell: Rafi and Edda follow the same person."],"Edda","Unknown"],
+    ["withdraw",["Uma: Rafi follows Anouk.","Mia: Rafi follows Dana.","Nell: Rafi and Edda follow the same person.","Mia: I take back that Rafi follows Dana."],"Edda","Anouk"],
+    ["snapshot",["Uma: Rafi follows Anouk.","Nell: Rafi and Edda follow the same person.","Uma: Rafi follows Dana."],"Edda","Anouk"]
+  ],
+  "messenger":[
+    ["Mia","Pavel","Lale","Perth"],
+    ["Mia","Lale","Pavel","Hobart"],
+    ["Lale","Pavel","Mia","Sydney"],
+    ["Pavel","Mia","Lale","Darwin"],
+    ["Pavel","Lale","Mia","Hobart"],
+    ["Lale","Mia","Pavel","Perth"]
+  ]
+}

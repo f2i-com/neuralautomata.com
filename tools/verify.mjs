@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import {studies} from '../src/content.mjs';
 import {selected} from '../src/playground.mjs';
 import {apps} from '../src/softn.mjs';
+import {standalone as languageStandalone,bundle as languageBundle} from '../experiments/language-nca-1.0/viewer/build.mjs';
 
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
 const root=resolve('site');
@@ -44,6 +45,8 @@ const comparisonSource='experiments/recall-nca-1.10';
 const symmetryLab='recall-nca-one-eleven';
 const symmetryOffline=resolve(root,'downloads/'+symmetryLab+'.html');
 const symmetrySource='experiments/recall-nca-1.11';
+const languageNca='language-nca-one';
+const languageDownload=resolve(root,'downloads/'+languageNca+'.html');
 const embeddedApps=new Map([
   [symmetryOffline,['app.js','flow.js','sharing.js','comparison.js','symmetric.js','hops.js'].map(file=>read(symmetrySource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [comparisonOffline,['app.js','flow.js','sharing.js','comparison.js'].map(file=>read(comparisonSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
@@ -58,7 +61,10 @@ const embeddedApps=new Map([
 assert.ok(html.length>=11,'Run npm run build first.');
 let links=0;
 for (const page of html) {
-  const text=read(resolve(root,page));
+  const document=read(resolve(root,page));
+  // Binary weights and tokenizer literals in the self-contained model are data.
+  const text=resolve(root,page)===languageDownload
+    ?document.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,'$1</script>'):document;
   const ids=[...text.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,'Duplicate ID on '+page);
   // The offline lab embeds the JS source, where undefined is a valid value.
@@ -71,7 +77,7 @@ for (const page of html) {
   const tags=text.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,'$1</script>');
   for(const [,link] of tags.matchAll(/\s(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('https:'))continue;
-    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline,linkedOffline,sharedOffline,comparisonOffline,symmetryOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
+    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline,linkedOffline,sharedOffline,comparisonOffline,symmetryOffline,languageDownload].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
     const [asset,hash]=link.split('#');
     const [url,query]=asset.split('?');
     const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
@@ -103,12 +109,18 @@ assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),read
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const replaySource='experiments/recall-nca-1.1';
 const replayPage=read(`site/experiments/${replay}/index.html`);
-for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab,comparisonLab,symmetryLab]){
+for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab,comparisonLab,symmetryLab,languageNca]){
   assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+slug+'/</loc>'));
   for(const path of ['','research/','experiments/']){
     assert.ok(read('site/'+path+'index.html').includes('experiments/'+slug+'/index.html'));
   }
 }
+const languageHosted=read('site/experiments/'+languageNca+'/index.html');
+assert.ok(languageHosted.includes('downloads/'+languageNca+'.html" download='));
+assert.ok(languageHosted.includes('id="question"')&&languageHosted.includes('id="change"'));
+assert.ok(!/<(?:style|script)>| style="/.test(languageHosted));
+assert.equal(read(languageDownload),languageStandalone());
+assert.equal(read('site/'+languageNca+'.js'),languageBundle());
 assert.ok(replayPage.includes('downloads/'+replay+'.html" download='));
 assert.ok(replayPage.includes(replaySource+'/README.md')&&replayPage.includes('id="memoryScores"'));
 assert.ok(!/<(?:style|script)>/.test(replayPage));
@@ -269,6 +281,7 @@ for(const name of [...newStudies.map(s=>s.id+'.js'),'recall.js','automaton.js','
   assert.ok(read(resolve(root,name)).includes('ZIPP GPU Lab'));
 }
 console.log('Checked '+html.length+' HTML files and '+links+' local links.');
+if(process.argv.includes('--site-only'))process.exit(0);
 const conversationTests=['free/check','adapting/fresh','adapting/test','reading/check','reading/guard-check','chains/test','chains/benchmark','social/check','adapting/benchmark','recurrent/check','prose/test','story/test','story/benchmark','discovery/test','discovery/benchmark','writer/check','text/check','model/evaluate','tools/verify','tools/open-check','evaluation/run','association/check','association/followup','memory/test','memory/benchmark']
   .map(name=>'experiments/recall-conversation/'+name+'.mjs');
 for(const file of [...conversationTests,...collections.map(([folder])=>'experiments/'+folder+'/test.mjs'),'experiments/recall/test.mjs','experiments/recall/repair-test.mjs','experiments/phrasing/test.mjs','experiments/phrasing/input-test.mjs','experiments/phrasing/probe.mjs','experiments/discourse/test.mjs','experiments/discourse/lexicon-test.mjs','experiments/discourse/probe.mjs','experiments/discourse/protect-test.mjs','experiments/conversation/test.mjs','experiments/conversation/lexicon-test.mjs','experiments/conversation/probe.mjs','experiments/conversation/probe.mjs --protected','experiments/conversation/attribution-test.mjs','experiments/conversation/clarification-test.mjs','experiments/conversation/clarify-probe.mjs','experiments/conversation/trust-test.mjs','experiments/conversation/trust-probe.mjs','experiments/conversation/trust-recovery.mjs','experiments/conversation/change-test.mjs','experiments/conversation/trust-probe.mjs --early','experiments/conversation/trust-recovery.mjs --early','experiments/conversation/change-probe.mjs','experiments/conversation/change-noise.mjs',...['pair-test','contradiction-test','contradiction-fit','association-test','association-measure','dreaming-test','dreaming-measure'].map(name=>'experiments/recall-labs/'+name+'.mjs'),'engine/tools/test.mjs','engine/tools/test-zipp.mjs','texture/tools/verify.mjs','texture/tools/verify-zipp.mjs','experiments/bloom/verify.mjs','experiments/afterimage/test.mjs','experiments/pulse/test-zipp.mjs','experiments/pulse/measure.mjs','experiments/swap/test.mjs','experiments/freeze/verify.mjs','experiments/maze/test.mjs','experiments/reach/test.mjs','experiments/relay/test.mjs','experiments/influence/test.mjs','experiments/traffic/test.mjs','experiments/clock/test.mjs','experiments/ink/test.mjs','experiments/jam/test.mjs','experiments/pile/test.mjs','experiments/snow/test.mjs','experiments/sync/test.mjs','experiments/vote/test.mjs','experiments/copy/test.mjs','experiments/sort/test.mjs','experiments/chase/test.mjs']){

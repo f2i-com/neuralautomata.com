@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Change one record and follow the answer through a dictionary and a neural cellular automaton, using a small language model trained from scratch.">
+  <title>Language NCA 1.0 · Neural Automata</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <div class="brand"><img src="assets/mark.svg" alt="" width="32" height="32">Neural Automata</div>
+    <span id="status" class="status">Loading</span>
+    <button id="guide" class="quiet"><span data-icon="info"></span>Guide</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading row">
+    <div><h1>Language NCA 1.0<span></span></h1>
+      <p>Can a language model follow a fact that changes after training?</p>
+    </div>
+    <div class="modelBox"><span data-icon="lock"></span><div><strong id="model">Local model</strong><small id="weights">Checking weights</small></div></div>
+  </div>
+  <nav aria-label="Experiment views">
+    <button data-view="experiment" aria-pressed="true"><span data-icon="path"></span>Experiment</button>
+    <button data-view="evidence" aria-pressed="false"><span data-icon="ledger"></span>Evidence</button>
+    <button data-view="grid" aria-pressed="false"><span data-icon="grid"></span><span>Cell </span>grid</button>
+    <button data-view="language" aria-pressed="false"><span data-icon="language"></span>Language</button>
+    <button data-view="scaling" aria-pressed="false"><span data-icon="bars"></span>Scaling</button>
+  </nav>
+  <noscript>This lab runs locally with JavaScript. Enable JavaScript to start the model.</noscript>
+  <div id="notice" role="alert" hidden></div>
+  <div id="lab" hidden>
+    <section id="experiment" class="panel" aria-label="Change a fact">
+      <div class="world">
+        <div class="row"><h2>Source reports</h2><button id="names" class="link"><span data-icon="edit"></span>Edit names</button></div>
+        <div class="notes" id="notes"></div>
+        <div class="buttons">
+          <button id="change" class="primary"><span data-icon="swap"></span>Change city</button>
+          <button id="remove"><span data-icon="remove"></span>Remove fact</button>
+          <button id="restore" class="link"><span data-icon="reset"></span>Restore</button>
+        </div>
+        <div class="row toggle">
+          <label><input type="checkbox" id="dispute">Add a conflicting report</label>
+          <button class="link" id="showEvidence">See writes <span data-icon="right"></span></button>
+        </div>
+        <p class="footnote"><span data-icon="history"></span><span id="whatChanged">Only the memory changes. The model weights stay fixed.</span></p>
+      </div>
+      <div class="answer">
+        <form id="ask">
+          <div class="row"><label for="question">Question</label><button type="button" id="default" class="link">Reset question</button></div>
+          <div class="askbox"><textarea id="question" required maxlength="160" rows="1" autocomplete="off" spellcheck="false"></textarea><button class="primary" title="Ask" aria-label="Ask"><span data-icon="ask"></span></button></div>
+        </form>
+        <div class="row pathway"><h3>Memory reads</h3>
+          <div class="choice" role="group" aria-label="Memory for the read diagram">
+            <button data-mode="exact" aria-pressed="true">Exact store</button><button data-mode="grid" aria-pressed="false">Cell grid</button>
+          </div>
+        </div>
+        <div id="diagram" aria-label="Sequence of memory reads"></div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="row resultHead"><h3>Checked reply</h3><span class="mono" id="readCount"></span></div>
+          <p id="reply"></p>
+        </div>
+      </div>
+    </section>
+    <section id="compare" aria-label="Compare replies">
+      <div class="row sectionLine"><h2>Same question, two memories</h2><button id="seeGrid" class="link">Explore cells <span data-icon="right"></span></button></div>
+      <div class="pair"><article id="exactCard"></article><article id="gridCard"></article></div>
+      <p class="note">A draft is the model’s own wording. The checked reply uses a template filled from the final read. A template can still repeat a wrong read.</p>
+    </section>
+    <section id="evidence" class="paper" hidden>
+      <div class="row"><h2>Interpreted claims</h2><button id="save" class="link"><span data-icon="save"></span>Save trace</button></div>
+      <p>Compare the original report with the model’s proposed operation. Check which person, field and value it chose.</p>
+      <div id="claims"></div>
+      <div class="row sectionLine"><h2>Question plan</h2><button class="link back">Edit question <span data-icon="right"></span></button></div>
+      <p id="querySummary"></p><div id="plan" class="mono"></div>
+      <details id="tokens"><summary>Decoded action tokens</summary><pre id="operations"></pre></details>
+      <div class="pair"><article id="exactSteps"></article><article id="gridSteps"></article></div>
+      <div class="row sectionLine"><h2>Snapshot</h2></div>
+      <p>Each run rebuilds memory from the reports. The decoder starts each command without the earlier text or attention cache. The memory code is an FNV-1a checksum of decoded edits, separate from the weights and cell states.</p>
+      <dl id="digests"></dl>
+      <p class="note">Only a downloaded trace persists. No records are uploaded.</p>
+    </section>
+    <section id="grid" class="paper" hidden>
+      <div class="row"><h2>Inside the cellular memory</h2><button class="link back">Edit the facts <span data-icon="right"></span></button></div>
+      <p>Each cell holds 32 numbers. The command enters at the top left. Only the bottom right cell sends a signal back to the decoder.</p>
+      <div class="two">
+        <div>
+          <div class="row"><label for="ticks">Ticks per command</label>
+            <select id="ticks"><option>1</option><option>4</option><option selected>7</option><option>14</option></select>
+          </div>
+          <div class="row gridHead"><span class="mono">↘ Input</span><span id="frameNo" class="mono"></span></div>
+          <div id="command" class="mono"></div>
+          <div id="cells" role="group" aria-label="Select a cell for its 32 channel values"></div>
+          <div class="row gridFoot"><div class="legend"><span id="low">−0.15</span><span class="spectrum"></span><span id="high">+0.15</span></div><span class="mono">Output ↘</span></div>
+          <div id="timeline" class="row"><button id="play"><span data-icon="play"></span>Replay</button><input type="range" id="frame" min="0" max="1" aria-label="Frame of the current run"></div>
+        </div>
+        <div class="details">
+          <h3>Cell grid reply</h3><p id="gridReply"></p><p class="note" id="updates"></p>
+          <div class="row sectionLine"><h2 id="cellName"></h2><span class="mono" id="cellMean"></span></div>
+          <p class="note">Channels run left to right. Blue means positive and orange means negative. Colours saturate at the selected limit. The numbers stay unscaled.</p>
+          <div class="row scale"><label for="range">Colour limit</label><select id="range"><option value="0.05">±0.05</option><option value="0.15" selected>±0.15</option><option value="1">±1</option></select></div>
+          <ol id="channels" aria-label="Signed cell values by channel, starting at 1"></ol>
+          <p class="note" id="tickNote"></p>
+        </div>
+      </div>
+    </section>
+    <section id="language" class="paper" hidden>
+      <div class="row"><h2>Keep the sentence, change the world</h2><span class="mono">Illustration</span></div>
+      <p>A fixed story can teach a model both how a sentence works and which facts go together. The training comparison changes some names and places while keeping the relationships intact.</p>
+      <div class="two">
+        <div class="example"><h3>Original wording</h3><p><mark>Rosa</mark> worked in <mark>Adelaide</mark> before she moved to <mark>Perth</mark>.</p></div>
+        <div class="example"><h3>Reassigned facts</h3><p id="changedText"></p><button id="swapWords" class="link"><span data-icon="swap"></span>Reassign again</button></div>
+      </div>
+      <div class="sectionLine"><h2>What stayed the same?</h2></div>
+      <p id="structure">The person worked in the first city and later moved to the second one. “She” still refers to that person.</p>
+      <p class="note">This invented example illustrates the training idea. It is separate from both the model’s prediction and the WikiText evaluation.</p>
+      <button class="link" id="seeScaling">View measured runs <span data-icon="right"></span></button>
+    </section>
+    <section id="scaling" class="paper" hidden>
+      <div class="row"><h2>Model sizes</h2><span class="mono" id="count"></span></div>
+      <p>The bars show how often both answers in an edited pair were correct. Validation covers 120 worlds and questions from one to six reads. Lower phase 1 perplexity (PPL) means better next-token prediction on the selected text.</p>
+      <p class="note">These are recorded results. The browser runs only the small model identified under Evidence.</p>
+      <div class="key"><span>Exact store</span><span>Cell grid</span></div>
+      <div id="runs"></div>
+      <p class="note">Empty measurements are pending. Repeated seeds can share the same questions. Compare scores only when the data, token budget and evaluation are matched.</p>
+    </section>
+  </div>
+  <!-- resources -->
+  <footer class="row"><span>Neural Automata · Language NCA 1.0</span><span>Local experiment</span></footer>
+</main>
+<dialog id="editor">
+  <div class="row"><h2>Edit names</h2><button class="quiet close" aria-label="Close"><span data-icon="close"></span></button></div>
+  <form id="rename">
+    <label>Who trusts someone?<input name="subject" id="subject" required maxlength="24" autocomplete="off"></label>
+    <label>Whom do they trust?<input name="target" id="target" required maxlength="24" autocomplete="off"></label>
+    <p class="note">Use two distinct single names. Applying them also restores the two-step question.</p>
+    <button class="primary">Apply names</button>
+  </form>
+</dialog>
+<dialog id="help">
+  <div class="row"><h2>Try the experiment</h2><button class="quiet close" aria-label="Close"><span data-icon="close"></span></button></div>
+  <ol>
+    <li><strong>Change city.</strong> Check whether the second answer changes while the first person stays the same.</li>
+    <li><strong>Remove fact.</strong> Does either memory still return a city? Use Restore to get the original reports back.</li>
+    <li><strong>Check the evidence.</strong> A wrong answer might start with a wrong write, a faulty question plan or a failed read. Inspect each separately.</li>
+    <li><strong>Try a shorter route.</strong> Ask “Who does Lance trust?” Then compare the cell grid at one and seven ticks.</li>
+  </ol>
+  <p>This small model was trained on a limited set of tasks. It may misinterpret new phrasing. Changing names or asking a different question can expose those errors.</p>
+</dialog>
+<!-- scripts -->
+<script src="weights.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<!-- end scripts -->
+</body>
+</html>

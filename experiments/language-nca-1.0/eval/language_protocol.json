@@ -1,0 +1,50 @@
+{
+  "protocol": "language-v1",
+  "checkpoint": "phase1.pt",
+  "text": "All raw validation rows, in canonical article order. Test is separate and explicit. Read each nonempty line as a separate sequence including line-ending whitespace. Predict every target from BOS or previous tokens. Restart long lines after 512 targets with only the previous token. No memory.",
+  "screening": "All original prompts. Balanced singular/plural, present/past auxiliaries and male/female antecedents across lexical frames. Score full sentence log probabilities. Count exact ties as half. Aggregate by family and macro-average the four families. Include unfamiliar names selected before any checkpoint evaluation. Scores near 50% can result from preferring one form in both contexts.",
+  "subjects": [
+    "pilot",
+    "artist",
+    "runner",
+    "teacher",
+    "doctor",
+    "visitor",
+    "driver",
+    "reader",
+    "clerk",
+    "farmer",
+    "singer",
+    "painter"
+  ],
+  "attractors": [
+    "students",
+    "friends",
+    "dogs",
+    "writers",
+    "children",
+    "guides",
+    "cats",
+    "students",
+    "pilots",
+    "horses",
+    "dancers",
+    "nurses"
+  ],
+  "names": [
+    "Qavira",
+    "Brélun",
+    "Vezhda",
+    "Rümako",
+    "Eylindra",
+    "Dóvani",
+    "Aruvin",
+    "Pëzara",
+    "Kavitsu",
+    "Ongela",
+    "Jālivo",
+    "Yveril"
+  ],
+  "facts": "Up to 48 distinct, length-matched raw versus reassigned city continuations. Scan the first 64 shared training articles of epoch zero in the model seed order, taking at most one occurrence per city and article pair. Require both complete views in budget, a common unaltered 48-character context and no answer in that context. Probe both models on identical text, predict only the next city with all memory off. Report raw and swapped preference separately. No novel-fact or causal-memorisation claim.",
+  "uncertainty": "10,000 whole-article bootstraps for perplexity, and whole lexical-frame bootstraps for grammar, seed 12311. Keep minimal pairs in each frame together. Pooled comparisons over frames are descriptive. Model seeds are separate."
+}

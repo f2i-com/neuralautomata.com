@@ -6,6 +6,8 @@
     "build":"node tools/build.mjs",
     "start":"node tools/preview.mjs",
     "test":"node tools/verify.mjs",
+    "build:language-nca":"node experiments/language-nca-1.0/viewer/build.mjs",
+    "test:language-nca":"python -B -X utf8 experiments/language-nca-1.0/viewer/test_viewer.py",
     "test:recall-six":"node experiments/recall-six/test.mjs",
     "eval:recall-six":"node experiments/recall-six/eval/run.mjs",
     "train:recall-six":"python -B experiments/recall-six/selector/train.py",

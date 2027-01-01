@@ -12,6 +12,14 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Language NCA 1.0
+
+Can a model use a fact that changes after training? In the [browser lab](experiments/language-nca-1.0/viewer/README.md), change Alice’s city and ask where the person Lance trusts lives. Inspect the reads made by a dictionary and a 4 × 4 neural cellular automaton. Compare the model’s draft with a reply assembled from the result.
+
+[Study and local commands](experiments/language-nca-1.0/README.md) · [Standalone lab](experiments/language-nca-1.0/viewer/Language%20NCA%201.0.html)
+
+Run `npm run build` and `npm start`, then open `/experiments/language-nca-one/` on the preview server. Use `npm run test:language-nca` in another terminal for the browser checks.
+
 ## Recall NCA 1.11
 
 [Run the interactive lab](https://neuralautomata.com/experiments/recall-nca-one-eleven/) · [Read the comparison study](experiments/recall-nca-1.11/README.md) · [Explore multi-hop recall](experiments/recall-nca-1.11/MULTIHOP.md) · [Reproduce the results](experiments/recall-nca-1.11/REPRODUCE.md)

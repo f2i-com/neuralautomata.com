@@ -1,0 +1,931 @@
+{
+  "worlds": 600,
+  "event_exact": 0.9823333333333333,
+  "plan_exact": 0.49666666666666665,
+  "exact": {
+    "pair": 0.48,
+    "trace": 0.489,
+    "original": 0.48833333333333334,
+    "edited": 0.48833333333333334,
+    "erased": 1.0,
+    "disputed": 0.48333333333333334,
+    "distractor": 0.48833333333333334
+  },
+  "gold_writes": {
+    "pair": 0.49666666666666665,
+    "trace": 0.49666666666666665,
+    "original": 0.49666666666666665,
+    "edited": 0.49666666666666665,
+    "erased": 1.0,
+    "disputed": 0.49666666666666665,
+    "distractor": 0.49666666666666665
+  },
+  "gold_plan": {
+    "pair": 0.9716666666666667,
+    "trace": 0.9873333333333333,
+    "original": 0.985,
+    "edited": 0.9866666666666667,
+    "erased": 1.0,
+    "disputed": 0.98,
+    "distractor": 0.985
+  },
+  "oracle": {
+    "pair": 1.0,
+    "trace": 1.0,
+    "original": 1.0,
+    "edited": 1.0,
+    "erased": 1.0,
+    "disputed": 1.0,
+    "distractor": 1.0
+  },
+  "grid": {
+    "pair": 0.0,
+    "trace": 0.03333333333333333,
+    "original": 0.0,
+    "edited": 0.0,
+    "erased": 0.7916666666666666,
+    "disputed": 0.20833333333333334,
+    "distractor": 0.0
+  },
+  "disconnected": {
+    "pair": 0.0,
+    "trace": 0.03333333333333333,
+    "original": 0.0,
+    "edited": 0.0,
+    "erased": 0.7916666666666666,
+    "disputed": 0.20833333333333334,
+    "distractor": 0.0
+  },
+  "restart_grid": {
+    "pair": 0.0,
+    "trace": 0.03333333333333333,
+    "original": 0.0,
+    "edited": 0.0,
+    "erased": 0.7916666666666666,
+    "disputed": 0.20833333333333334,
+    "distractor": 0.0
+  },
+  "combined": {
+    "pair": 0.30333333333333334,
+    "trace": 0.341,
+    "original": 0.30666666666666664,
+    "edited": 0.30833333333333335,
+    "erased": 0.7916666666666666,
+    "disputed": 0.5133333333333333,
+    "distractor": 0.30666666666666664
+  },
+  "shuffled": {
+    "pair": 0.0,
+    "trace": 0.036333333333333336,
+    "original": 0.0,
+    "edited": 0.0016666666666666668,
+    "erased": 1.0,
+    "disputed": 0.015,
+    "distractor": 0.0033333333333333335
+  },
+  "by_depth": {
+    "1": {
+      "worlds": 100,
+      "event_exact": 0.98,
+      "plan_exact": 1.0,
+      "exact": {
+        "pair": 0.96,
+        "trace": 0.984,
+        "original": 0.99,
+        "edited": 0.97,
+        "erased": 1.0,
+        "disputed": 0.97,
+        "distractor": 0.99
+      },
+      "gold_writes": {
+        "pair": 1.0,
+        "trace": 1.0,
+        "original": 1.0,
+        "edited": 1.0,
+        "erased": 1.0,
+        "disputed": 1.0,
+        "distractor": 1.0
+      },
+      "gold_plan": {
+        "pair": 0.96,
+        "trace": 0.984,
+        "original": 0.99,
+        "edited": 0.97,
+        "erased": 1.0,
+        "disputed": 0.97,
+        "distractor": 0.99
+      },
+      "oracle": {
+        "pair": 1.0,
+        "trace": 1.0,
+        "original": 1.0,
+        "edited": 1.0,
+        "erased": 1.0,
+        "disputed": 1.0,
+        "distractor": 1.0
+      },
+      "grid": {
+        "pair": 0.0,
+        "trace": 0.2,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.0,
+        "disputed": 1.0,
+        "distractor": 0.0
+      },
+      "disconnected": {
+        "pair": 0.0,
+        "trace": 0.2,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.0,
+        "disputed": 1.0,
+        "distractor": 0.0
+      },
+      "restart_grid": {
+        "pair": 0.0,
+        "trace": 0.2,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.0,
+        "disputed": 1.0,
+        "distractor": 0.0
+      },
+      "combined": {
+        "pair": 0.0,
+        "trace": 0.2,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.0,
+        "disputed": 1.0,
+        "distractor": 0.0
+      },
+      "shuffled": {
+        "pair": 0.0,
+        "trace": 0.218,
+        "original": 0.0,
+        "edited": 0.01,
+        "erased": 1.0,
+        "disputed": 0.06,
+        "distractor": 0.02
+      }
+    },
+    "2": {
+      "worlds": 100,
+      "event_exact": 0.966,
+      "plan_exact": 1.0,
+      "exact": {
+        "pair": 0.95,
+        "trace": 0.976,
+        "original": 0.97,
+        "edited": 0.98,
+        "erased": 1.0,
+        "disputed": 0.96,
+        "distractor": 0.97
+      },
+      "gold_writes": {
+        "pair": 1.0,
+        "trace": 1.0,
+        "original": 1.0,
+        "edited": 1.0,
+        "erased": 1.0,
+        "disputed": 1.0,
+        "distractor": 1.0
+      },
+      "gold_plan": {
+        "pair": 0.95,
+        "trace": 0.976,
+        "original": 0.97,
+        "edited": 0.98,
+        "erased": 1.0,
+        "disputed": 0.96,
+        "distractor": 0.97
+      },
+      "oracle": {
+        "pair": 1.0,
+        "trace": 1.0,
+        "original": 1.0,
+        "edited": 1.0,
+        "erased": 1.0,
+        "disputed": 1.0,
+        "distractor": 1.0
+      },
+      "grid": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.95,
+        "disputed": 0.05,
+        "distractor": 0.0
+      },
+      "disconnected": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.95,
+        "disputed": 0.05,
+        "distractor": 0.0
+      },
+      "restart_grid": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.95,
+        "disputed": 0.05,
+        "distractor": 0.0
+      },
+      "combined": {
+        "pair": 0.91,
+        "trace": 0.932,
+        "original": 0.93,
+        "edited": 0.93,
+        "erased": 0.95,
+        "disputed": 0.97,
+        "distractor": 0.93
+      },
+      "shuffled": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 1.0,
+        "disputed": 0.01,
+        "distractor": 0.0
+      }
+    },
+    "3": {
+      "worlds": 100,
+      "event_exact": 0.992,
+      "plan_exact": 0.98,
+      "exact": {
+        "pair": 0.97,
+        "trace": 0.974,
+        "original": 0.97,
+        "edited": 0.98,
+        "erased": 1.0,
+        "disputed": 0.97,
+        "distractor": 0.97
+      },
+      "gold_writes": {
+        "pair": 0.98,
+        "trace": 0.98,
+        "original": 0.98,
+        "edited": 0.98,
+        "erased": 1.0,
+        "disputed": 0.98,
+        "distractor": 0.98
+      },
+      "gold_plan": {
+        "pair": 0.99,
+        "trace": 0.994,
+        "original": 0.99,
+        "edited": 1.0,
+        "erased": 1.0,
+        "disputed": 0.99,
+        "distractor": 0.99
+      },
+      "oracle": {
+        "pair": 1.0,
+        "trace": 1.0,
+        "original": 1.0,
+        "edited": 1.0,
+        "erased": 1.0,
+        "disputed": 1.0,
+        "distractor": 1.0
+      },
+      "grid": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.94,
+        "disputed": 0.06,
+        "distractor": 0.0
+      },
+      "disconnected": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.94,
+        "disputed": 0.06,
+        "distractor": 0.0
+      },
+      "restart_grid": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.94,
+        "disputed": 0.06,
+        "distractor": 0.0
+      },
+      "combined": {
+        "pair": 0.91,
+        "trace": 0.914,
+        "original": 0.91,
+        "edited": 0.92,
+        "erased": 0.94,
+        "disputed": 0.97,
+        "distractor": 0.91
+      },
+      "shuffled": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 1.0,
+        "disputed": 0.0,
+        "distractor": 0.0
+      }
+    },
+    "4": {
+      "worlds": 100,
+      "event_exact": 0.988,
+      "plan_exact": 0.0,
+      "exact": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 1.0,
+        "disputed": 0.0,
+        "distractor": 0.0
+      },
+      "gold_writes": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 1.0,
+        "disputed": 0.0,
+        "distractor": 0.0
+      },
+      "gold_plan": {
+        "pair": 0.98,
+        "trace": 0.99,
+        "original": 0.99,
+        "edited": 0.99,
+        "erased": 1.0,
+        "disputed": 0.98,
+        "distractor": 0.99
+      },
+      "oracle": {
+        "pair": 1.0,
+        "trace": 1.0,
+        "original": 1.0,
+        "edited": 1.0,
+        "erased": 1.0,
+        "disputed": 1.0,
+        "distractor": 1.0
+      },
+      "grid": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.95,
+        "disputed": 0.05,
+        "distractor": 0.0
+      },
+      "disconnected": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.95,
+        "disputed": 0.05,
+        "distractor": 0.0
+      },
+      "restart_grid": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.95,
+        "disputed": 0.05,
+        "distractor": 0.0
+      },
+      "combined": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.95,
+        "disputed": 0.05,
+        "distractor": 0.0
+      },
+      "shuffled": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 1.0,
+        "disputed": 0.0,
+        "distractor": 0.0
+      }
+    },
+    "5": {
+      "worlds": 100,
+      "event_exact": 0.978,
+      "plan_exact": 0.0,
+      "exact": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 1.0,
+        "disputed": 0.0,
+        "distractor": 0.0
+      },
+      "gold_writes": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 1.0,
+        "disputed": 0.0,
+        "distractor": 0.0
+      },
+      "gold_plan": {
+        "pair": 0.97,
+        "trace": 0.988,
+        "original": 0.98,
+        "edited": 0.99,
+        "erased": 1.0,
+        "disputed": 0.99,
+        "distractor": 0.98
+      },
+      "oracle": {
+        "pair": 1.0,
+        "trace": 1.0,
+        "original": 1.0,
+        "edited": 1.0,
+        "erased": 1.0,
+        "disputed": 1.0,
+        "distractor": 1.0
+      },
+      "grid": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.97,
+        "disputed": 0.03,
+        "distractor": 0.0
+      },
+      "disconnected": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.97,
+        "disputed": 0.03,
+        "distractor": 0.0
+      },
+      "restart_grid": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.97,
+        "disputed": 0.03,
+        "distractor": 0.0
+      },
+      "combined": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.97,
+        "disputed": 0.03,
+        "distractor": 0.0
+      },
+      "shuffled": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 1.0,
+        "disputed": 0.0,
+        "distractor": 0.0
+      }
+    },
+    "6": {
+      "worlds": 100,
+      "event_exact": 0.99,
+      "plan_exact": 0.0,
+      "exact": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 1.0,
+        "disputed": 0.0,
+        "distractor": 0.0
+      },
+      "gold_writes": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 1.0,
+        "disputed": 0.0,
+        "distractor": 0.0
+      },
+      "gold_plan": {
+        "pair": 0.98,
+        "trace": 0.992,
+        "original": 0.99,
+        "edited": 0.99,
+        "erased": 1.0,
+        "disputed": 0.99,
+        "distractor": 0.99
+      },
+      "oracle": {
+        "pair": 1.0,
+        "trace": 1.0,
+        "original": 1.0,
+        "edited": 1.0,
+        "erased": 1.0,
+        "disputed": 1.0,
+        "distractor": 1.0
+      },
+      "grid": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.94,
+        "disputed": 0.06,
+        "distractor": 0.0
+      },
+      "disconnected": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.94,
+        "disputed": 0.06,
+        "distractor": 0.0
+      },
+      "restart_grid": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.94,
+        "disputed": 0.06,
+        "distractor": 0.0
+      },
+      "combined": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 0.94,
+        "disputed": 0.06,
+        "distractor": 0.0
+      },
+      "shuffled": {
+        "pair": 0.0,
+        "trace": 0.0,
+        "original": 0.0,
+        "edited": 0.0,
+        "erased": 1.0,
+        "disputed": 0.02,
+        "distractor": 0.0
+      }
+    }
+  },
+  "run": "pilot-1M-swapped-11-base",
+  "split": "test",
+  "seconds": 9.05664739999338,
+  "exact_95": [
+    0.44,
+    0.52
+  ],
+  "grid_95": [
+    0.0,
+    0.0
+  ],
+  "paired_difference_95": [
+    0.44,
+    0.52
+  ],
+  "draft_copies_value": 1.0,
+  "privileged_grid_probes": [
+    {
+      "ticks": 1,
+      "mode": "far",
+      "n": 200,
+      "query_seconds": 0.00973849999718368,
+      "correct": 0,
+      "exact_trace": 0
+    },
+    {
+      "ticks": 4,
+      "mode": "far",
+      "n": 200,
+      "query_seconds": 0.014048800017917529,
+      "correct": 0,
+      "exact_trace": 0
+    },
+    {
+      "ticks": 7,
+      "mode": "far",
+      "n": 200,
+      "query_seconds": 0.017551800003275275,
+      "correct": 0,
+      "exact_trace": 0
+    },
+    {
+      "ticks": 7,
+      "mode": "input",
+      "n": 200,
+      "query_seconds": 0.01548869998077862,
+      "correct": 0,
+      "exact_trace": 0
+    },
+    {
+      "ticks": 7,
+      "mode": "block",
+      "n": 200,
+      "query_seconds": 0.018854100024327636,
+      "correct": 0,
+      "exact_trace": 0
+    },
+    {
+      "ticks": 14,
+      "mode": "far",
+      "n": 200,
+      "query_seconds": 0.03479989999323152,
+      "correct": 0,
+      "exact_trace": 0
+    }
+  ],
+  "example": [
+    {
+      "commands": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P2",
+          "city",
+          "Perth",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "city",
+        "STOP"
+      ],
+      "exact": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P2",
+          "field": "city",
+          "value": "Perth",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Unknown",
+          "sources": []
+        }
+      ],
+      "digest": "4eb215148c2d13f69ee8867abb4c15be7df3261e3973847d1e8e2bb29dcc545e"
+    },
+    {
+      "commands": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P2",
+          "city",
+          "Hobart",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "city",
+        "STOP"
+      ],
+      "exact": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P2",
+          "field": "city",
+          "value": "Hobart",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Unknown",
+          "sources": []
+        }
+      ],
+      "digest": "46923cb914f78bd00dbd758412f843356a9674b26806fcd0409d4b17dc51de71"
+    },
+    {
+      "commands": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P2",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "city",
+        "STOP"
+      ],
+      "exact": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P2",
+          "field": "city",
+          "value": "Unknown",
+          "sources": []
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Unknown",
+          "sources": []
+        }
+      ],
+      "digest": "7ca5116f397bce15f0238b724e517f62ca0fdf88cb88845400121fa323797cba"
+    },
+    {
+      "commands": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P2",
+          "city",
+          "Perth",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P2",
+          "city",
+          "Sydney",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "city",
+        "STOP"
+      ],
+      "exact": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P2",
+          "field": "city",
+          "value": "Conflict",
+          "sources": [
+            "S0",
+            "S1"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Unknown",
+          "sources": []
+        }
+      ],
+      "digest": "55d48208945fc0c404735f9c2a9e7702e2b05242651ca3c48135fc312e577b68"
+    },
+    {
+      "commands": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P2",
+          "city",
+          "Perth",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "city",
+        "STOP"
+      ],
+      "exact": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P2",
+          "field": "city",
+          "value": "Perth",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Unknown",
+          "sources": []
+        }
+      ],
+      "digest": "4eb215148c2d13f69ee8867abb4c15be7df3261e3973847d1e8e2bb29dcc545e"
+    }
+  ]
+}

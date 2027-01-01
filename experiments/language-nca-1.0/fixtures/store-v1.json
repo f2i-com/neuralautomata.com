@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "root": [
+    {"v":1,"op":"WRITE","source":"Mia","person":"Lance","field":"trusts","value":"Alice","span":[5,24]},
+    {"v":1,"op":"WRITE","source":"Mia","person":"Alice","field":"city","value":"Perth","span":[25,46]}
+  ],
+  "start": "Lance",
+  "fields": ["trusts","city"],
+  "branches": [
+    {"id":"original","actions":[],"answer":"Perth","sources":["Mia"]},
+    {"id":"edited","actions":[{"op":"MOVE","source":"Mia","person":"Alice","field":"city","value":"Hobart"}],"answer":"Hobart","sources":["Mia"]},
+    {"id":"erased","actions":[{"op":"RETRACT","source":"Mia","person":"Alice","field":"city"}],"answer":"Unknown","sources":[]},
+    {"id":"disputed","actions":[{"op":"WRITE","source":"Jin","person":"Alice","field":"city","value":"Hobart"}],"answer":"Conflict","sources":["Jin","Mia"]},
+    {"id":"distractor","actions":[{"op":"WRITE","source":"Mia","person":"Dana","field":"city","value":"Darwin"}],"answer":"Perth","sources":["Mia"]}
+  ]
+}

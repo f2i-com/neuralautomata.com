@@ -1,0 +1,333 @@
+{
+  "run": "pilot-10M-raw-11-base",
+  "checkpoint": "2621a2ab9c82f69ba2fe073fe9d59441dc791a7031af86a9fabf5ac14e6388a2",
+  "model": "8e988ad9f6ed2feb5636c2208addd0778935c68d2d00a8213de85632b38e57a9",
+  "tokenizer": "e649993ffecfcedd7674165e61ce0f3ceafde1a12c727f54cbc1a0bb77f8a95f",
+  "code": {
+    "runtime": "8a6c93385386b0e9fecf0b66bdb86d9b257a925c40d152dbc7e56822e15d32fd",
+    "store": "c9b24162d7fba5a1423d8049f32ba4925c3d67bf3ac336d32286dc15c94ac03f",
+    "tokens": "c9bcc933352bdedacf21b7b67d6d51295384995dc924aa91c4ea0d3419df5b43",
+    "tasks": "526a9355c86b37800deabf3e4d8a4063e3b2e22f09b12221ee08201ee52566dd",
+    "grid": "15fc91afa52ced6a52a0447fa6a602de5c5dcbf542862450a3ef79f1a8df4e69",
+    "model": "bb095ec0854ffb44ddc9c1235540561ed832a08381c7887896ead01c2b10f8e1"
+  },
+  "protocol": "b47605d4e7ef006d71eae45a86a38c818c8362c91a0075d01d2a91e478c6cbe7",
+  "world_seed": 200107,
+  "bootstrap_seed": 200124,
+  "threads": 2,
+  "controls": [
+    "exact",
+    "grid"
+  ],
+  "ticks": 7,
+  "depth": 1,
+  "dialogues": 100,
+  "dataset": "b5c2b660f95cf221b1a5b2c990c92aa10e42fceaf88dd9e6d91b9d894594d128",
+  "actions": "7afafc1174d7121aeed50c77f831d1a1446119f3fb00809bafb8667a1f7b7ae4",
+  "questions": "9263a0adda002516878a19087b7ce2f08b0951b4db23b01a089c6bb634884e9d",
+  "scores": {
+    "dialogues": 100,
+    "by_turn": {
+      "after": {
+        "n": 100,
+        "exact": 100,
+        "writes": 0,
+        "reads": 100
+      },
+      "ambiguous": {
+        "n": 100,
+        "exact": 100,
+        "writes": 0,
+        "reads": 0
+      },
+      "aside": {
+        "n": 25,
+        "exact": 25,
+        "writes": 25,
+        "reads": 0
+      },
+      "before": {
+        "n": 100,
+        "exact": 100,
+        "writes": 0,
+        "reads": 100
+      },
+      "correction": {
+        "n": 100,
+        "exact": 33,
+        "writes": 33,
+        "reads": 0
+      },
+      "final": {
+        "n": 100,
+        "exact": 100,
+        "writes": 0,
+        "reads": 100
+      },
+      "gift": {
+        "n": 53,
+        "exact": null,
+        "writes": 53,
+        "reads": 0
+      },
+      "hello": {
+        "n": 49,
+        "exact": null,
+        "writes": 0,
+        "reads": 0
+      },
+      "initial": {
+        "n": 100,
+        "exact": 100,
+        "writes": 100,
+        "reads": 0
+      },
+      "loan": {
+        "n": 47,
+        "exact": null,
+        "writes": 47,
+        "reads": 0
+      },
+      "messenger": {
+        "n": 100,
+        "exact": 87,
+        "writes": 87,
+        "reads": 0
+      },
+      "negative": {
+        "n": 100,
+        "exact": 100,
+        "writes": 0,
+        "reads": 0
+      },
+      "other_source": {
+        "n": 50,
+        "exact": 50,
+        "writes": 50,
+        "reads": 0
+      },
+      "relative": {
+        "n": 100,
+        "exact": 100,
+        "writes": 100,
+        "reads": 0
+      },
+      "reported": {
+        "n": 100,
+        "exact": 100,
+        "writes": 0,
+        "reads": 100
+      },
+      "retraction": {
+        "n": 50,
+        "exact": 0,
+        "writes": 50,
+        "reads": 0
+      },
+      "reverse": {
+        "n": 100,
+        "exact": 100,
+        "writes": 100,
+        "reads": 0
+      },
+      "thanks": {
+        "n": 51,
+        "exact": null,
+        "writes": 25,
+        "reads": 0
+      },
+      "uncertain": {
+        "n": 100,
+        "exact": 84,
+        "writes": 16,
+        "reads": 0
+      }
+    },
+    "events": [
+      495,
+      625
+    ],
+    "slot_precision": [
+      2080,
+      2744
+    ],
+    "slot_recall": [
+      2080,
+      2450
+    ],
+    "extra_writes": [
+      141,
+      900
+    ],
+    "reverse": [
+      0,
+      200
+    ],
+    "history": [
+      0,
+      100
+    ],
+    "final_state": [
+      9,
+      100
+    ],
+    "polite": [
+      75,
+      100
+    ],
+    "social_phrases": {
+      "hi!": 49,
+      "": 25,
+      "no worries.": 26
+    },
+    "replies": {
+      "exact": {
+        "grounded": [
+          240,
+          400
+        ],
+        "correct_both": [
+          23,
+          100
+        ],
+        "answerable": [
+          215,
+          350
+        ],
+        "coverage": [
+          304,
+          400
+        ],
+        "unsupported": [
+          89,
+          304
+        ],
+        "stale_after_correction": [
+          58,
+          100
+        ],
+        "verified": [
+          240,
+          400
+        ],
+        "draft": [
+          240,
+          400
+        ],
+        "repairs": [
+          0,
+          400
+        ],
+        "source_exact": [
+          237,
+          400
+        ],
+        "unknown": [
+          0,
+          25
+        ],
+        "conflict": [
+          25,
+          25
+        ],
+        "final_by_family": {
+          "unrelated": [
+            5,
+            25
+          ],
+          "withdrawal": [
+            0,
+            25
+          ],
+          "dispute": [
+            25,
+            25
+          ],
+          "resolved": [
+            0,
+            25
+          ]
+        }
+      },
+      "grid": {
+        "grounded": [
+          25,
+          400
+        ],
+        "correct_both": [
+          0,
+          100
+        ],
+        "answerable": [
+          0,
+          350
+        ],
+        "coverage": [
+          0,
+          400
+        ],
+        "unsupported": [
+          0,
+          0
+        ],
+        "stale_after_correction": [
+          0,
+          100
+        ],
+        "verified": [
+          25,
+          400
+        ],
+        "draft": [
+          25,
+          400
+        ],
+        "repairs": [
+          0,
+          400
+        ],
+        "source_exact": null,
+        "unknown": [
+          0,
+          25
+        ],
+        "conflict": [
+          25,
+          25
+        ],
+        "final_by_family": {
+          "unrelated": [
+            0,
+            25
+          ],
+          "withdrawal": [
+            0,
+            25
+          ],
+          "dispute": [
+            25,
+            25
+          ],
+          "resolved": [
+            0,
+            25
+          ]
+        }
+      }
+    },
+    "exact_minus_grid_pp": {
+      "delta": 53.75,
+      "ci95": [
+        50.5,
+        57.25
+      ]
+    },
+    "exact_minus_grid_pair_pp": {
+      "delta": 23.0,
+      "ci95": [
+        15.0,
+        31.024999999999636
+      ]
+    }
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "backend": "memory",
+  "label": "Gold operations and plan",
+  "events": [
+    {
+      "seq": 1,
+      "op": "WRITE",
+      "source": "Mia",
+      "person": "Lance",
+      "field": "trusts",
+      "value": "Alice",
+      "v": 1,
+      "span": [
+        5,
+        24
+      ],
+      "messenger": null,
+      "polarity": 1,
+      "time": "current",
+      "certainty": "confirmed",
+      "reason": "statement",
+      "supersedes": null,
+      "evidence": []
+    },
+    {
+      "seq": 2,
+      "op": "WRITE",
+      "source": "Mia",
+      "person": "Alice",
+      "field": "city",
+      "value": "Perth",
+      "v": 1,
+      "span": [
+        25,
+        46
+      ],
+      "messenger": null,
+      "polarity": 1,
+      "time": "current",
+      "certainty": "confirmed",
+      "reason": "statement",
+      "supersedes": null,
+      "evidence": []
+    }
+  ],
+  "rows": [
+    {
+      "branch": "original",
+      "trace": [
+        {
+          "person": "Lance",
+          "field": "trusts",
+          "value": "Alice",
+          "sources": [
+            "Mia"
+          ]
+        },
+        {
+          "person": "Alice",
+          "field": "city",
+          "value": "Perth",
+          "sources": [
+            "Mia"
+          ]
+        }
+      ],
+      "active_sha256": "3cb526a5e88ec96c2521f772243b531ea87ab53b0377135dd71f905842e83723",
+      "ledger_sha256": "e650592e0f2d31ed74b1450c3ecd65da16ec3c5804b726ea00bcda61d30f37a7",
+      "updates": []
+    },
+    {
+      "branch": "edited",
+      "trace": [
+        {
+          "person": "Lance",
+          "field": "trusts",
+          "value": "Alice",
+          "sources": [
+            "Mia"
+          ]
+        },
+        {
+          "person": "Alice",
+          "field": "city",
+          "value": "Hobart",
+          "sources": [
+            "Mia"
+          ]
+        }
+      ],
+      "active_sha256": "15f2ad4c2858541bbab17f350ccef1f8747e7009ddf9b5c6e2a31e62d344aede",
+      "ledger_sha256": "1fb071547b19e72902fe14844b2950ea8fea3a93182e34be78aecfc366f3e315",
+      "updates": [
+        {
+          "seq": 3,
+          "op": "WRITE",
+          "source": "Mia",
+          "person": "Alice",
+          "field": "city",
+          "value": "Hobart",
+          "v": 1,
+          "span": null,
+          "messenger": null,
+          "polarity": 1,
+          "time": "current",
+          "certainty": "confirmed",
+          "reason": "move",
+          "supersedes": 2,
+          "evidence": []
+        }
+      ],
+      "restored_active_sha256": "3cb526a5e88ec96c2521f772243b531ea87ab53b0377135dd71f905842e83723",
+      "restored_ledger_sha256": "3be08e965b26acd82eb556958b18a9cb560029e225de336014bec0c9032ab90d"
+    },
+    {
+      "branch": "erased",
+      "trace": [
+        {
+          "person": "Lance",
+          "field": "trusts",
+          "value": "Alice",
+          "sources": [
+            "Mia"
+          ]
+        },
+        {
+          "person": "Alice",
+          "field": "city",
+          "value": "Unknown",
+          "sources": []
+        }
+      ],
+      "active_sha256": "b1de3e375a98863e110dcec3e3ab5b0bd7e652cba1372e7beaef12406bc558d1",
+      "ledger_sha256": "d1b6a2e0911bd78dfc1fa6d2a1ca9d22f1f425fcd37a313301d286a3e9d3a209",
+      "updates": [
+        {
+          "seq": 3,
+          "op": "RETRACT",
+          "source": "Mia",
+          "person": "Alice",
+          "field": "city",
+          "value": null,
+          "v": 1,
+          "span": null,
+          "messenger": null,
+          "polarity": 1,
+          "time": "current",
+          "certainty": "confirmed",
+          "reason": "withdrawal",
+          "supersedes": 2,
+          "evidence": []
+        }
+      ],
+      "restored_active_sha256": "3cb526a5e88ec96c2521f772243b531ea87ab53b0377135dd71f905842e83723",
+      "restored_ledger_sha256": "f5f62c4781867dc1b2a95677c36b155359710365ce37deff166a18813d89a029"
+    },
+    {
+      "branch": "disputed",
+      "trace": [
+        {
+          "person": "Lance",
+          "field": "trusts",
+          "value": "Alice",
+          "sources": [
+            "Mia"
+          ]
+        },
+        {
+          "person": "Alice",
+          "field": "city",
+          "value": "Conflict",
+          "sources": [
+            "Jin",
+            "Mia"
+          ]
+        }
+      ],
+      "active_sha256": "122da8ee269f5b6e84b44d87843a05c14b20f952f018d374ec08eb48515d8452",
+      "ledger_sha256": "db28089a4e6f417cf9e1111d094fbdc110a6618dd0883586648f2250214c3233",
+      "updates": [
+        {
+          "seq": 3,
+          "op": "WRITE",
+          "source": "Jin",
+          "person": "Alice",
+          "field": "city",
+          "value": "Hobart",
+          "v": 1,
+          "span": null,
+          "messenger": null,
+          "polarity": 1,
+          "time": "current",
+          "certainty": "confirmed",
+          "reason": "statement",
+          "supersedes": null,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "branch": "distractor",
+      "trace": [
+        {
+          "person": "Lance",
+          "field": "trusts",
+          "value": "Alice",
+          "sources": [
+            "Mia"
+          ]
+        },
+        {
+          "person": "Alice",
+          "field": "city",
+          "value": "Perth",
+          "sources": [
+            "Mia"
+          ]
+        }
+      ],
+      "active_sha256": "8cdf5f07ab88fc0cdf7aa5b0f0ceb57eb745cad115b36ed2e516cf63f0ef5895",
+      "ledger_sha256": "54c3d27732a4aa9ea4ec36ee6518eaaaba1ae8be0640aae14d5b566f40704e00",
+      "updates": [
+        {
+          "seq": 3,
+          "op": "WRITE",
+          "source": "Mia",
+          "person": "Dana",
+          "field": "city",
+          "value": "Darwin",
+          "v": 1,
+          "span": null,
+          "messenger": null,
+          "polarity": 1,
+          "time": "current",
+          "certainty": "confirmed",
+          "reason": "statement",
+          "supersedes": null,
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

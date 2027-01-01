@@ -1,0 +1,21 @@
+{
+  "name": "pilot-10M-swapped-11-base",
+  "method": "FP32 runtime, row-wise 2-bit packed decoder linears",
+  "native": {
+    "questions": 240,
+    "cpu_seconds": 4.00454140000511,
+    "plans": 104,
+    "fp32_parameter_bytes": 40103168
+  },
+  "quantized": {
+    "questions": 240,
+    "cpu_seconds": 6.668254699994577,
+    "plans": 104,
+    "fp32_parameter_bytes": 40103168
+  },
+  "unpack_seconds": 0.06520620000083,
+  "checkpoint_bytes": 40118549,
+  "packed_bytes": 7680790,
+  "packed_sha": "3173cdd2826b57cbacb903226d3ae6cbfde8ebafb051b77b28ef33d492516a97",
+  "original_sha": "bc05c776d292925e57a6a4bdf5fd0185ebdb17ca6b7f0a3d1a4f629246751b99"
+}

@@ -1,0 +1,4532 @@
+{
+  "name": "pilot-10M-raw-11-base",
+  "state": "6455f652a1d156fb3ce814f3d8202a00d929f624015adc7178d898177ee7e573",
+  "modes": {
+    "far-1": {
+      "correct": 0,
+      "total": 192,
+      "histogram": {
+        "Conflict": 192
+      }
+    },
+    "far-4": {
+      "correct": 0,
+      "total": 192,
+      "histogram": {
+        "Conflict": 192
+      }
+    },
+    "far-7": {
+      "correct": 0,
+      "total": 192,
+      "histogram": {
+        "Conflict": 192
+      }
+    },
+    "input-7": {
+      "correct": 0,
+      "total": 192,
+      "histogram": {
+        "Conflict": 192
+      }
+    },
+    "erased-7": {
+      "correct": 0,
+      "total": 192,
+      "histogram": {
+        "Conflict": 192
+      }
+    },
+    "blocked-7": {
+      "correct": 0,
+      "total": 192,
+      "histogram": {
+        "Conflict": 192
+      }
+    },
+    "shuffled-7": {
+      "correct": 0,
+      "total": 192,
+      "histogram": {
+        "Conflict": 192
+      }
+    },
+    "far-14": {
+      "correct": 0,
+      "total": 192,
+      "histogram": {
+        "Conflict": 192
+      }
+    },
+    "precision": {
+      "condition": "BF16 vs FP32 write, identical FP32 read",
+      "max_state_delta": 1.4863908290863037e-06,
+      "decisions_changed": 0
+    },
+    "exact": {
+      "correct": 192,
+      "total": 192,
+      "histogram": {
+        "Perth": 48,
+        "Hobart": 48,
+        "Sydney": 48,
+        "Darwin": 48
+      }
+    },
+    "closed": {
+      "correct": 48,
+      "total": 192,
+      "histogram": {
+        "Sydney": 192
+      }
+    },
+    "visible": {
+      "correct": 52,
+      "total": 192,
+      "histogram": {
+        "Perth": 151,
+        "Sydney": 41
+      }
+    }
+  },
+  "signal": {
+    "1": {
+      "input_max_delta": 0.0019911909475922585,
+      "output_max_delta": 0.0
+    },
+    "4": {
+      "input_max_delta": 0.0002453997731208801,
+      "output_max_delta": 0.0
+    },
+    "7": {
+      "input_max_delta": 3.906339406967163e-05,
+      "output_max_delta": 7.450580596923828e-09
+    },
+    "14": {
+      "input_max_delta": 4.6193599700927734e-07,
+      "output_max_delta": 7.450580596923828e-09
+    }
+  },
+  "routing_pairs": {
+    "exact_ok": 32,
+    "grid_ok": 0
+  },
+  "reroutes": [
+    {
+      "i": 0,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P3",
+        "Alice": "P7",
+        "Dana": "P11",
+        "Vera": "P0",
+        "Otis": "P1"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P0",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P11",
+          "trusts",
+          "P1",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P7",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P3",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P0",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 0,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P3",
+        "Alice": "P7",
+        "Dana": "P11",
+        "Vera": "P0",
+        "Otis": "P1"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P0",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P11",
+          "trusts",
+          "P1",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P11",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P3",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "P11",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P11",
+          "field": "trusts",
+          "value": "P1",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 1,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P7",
+        "Alice": "P8",
+        "Dana": "P4",
+        "Vera": "P6",
+        "Otis": "P9"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P6",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P8",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "P6",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 1,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P7",
+        "Alice": "P8",
+        "Dana": "P4",
+        "Vera": "P6",
+        "Otis": "P9"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P6",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P4",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P4",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P9",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 2,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P1",
+        "Alice": "P8",
+        "Dana": "P0",
+        "Vera": "P7",
+        "Otis": "P10"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P7",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P8",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P1",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 2,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P1",
+        "Alice": "P8",
+        "Dana": "P0",
+        "Vera": "P7",
+        "Otis": "P10"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P7",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P0",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P1",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P0",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "P10",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 3,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P9",
+        "Alice": "P0",
+        "Dana": "P4",
+        "Vera": "P3",
+        "Otis": "P6"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P3",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P6",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P9",
+          "trusts",
+          "P0",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P9",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P9",
+          "field": "trusts",
+          "value": "P0",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "P3",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P9",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 3,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P9",
+        "Alice": "P0",
+        "Dana": "P4",
+        "Vera": "P3",
+        "Otis": "P6"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P3",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P6",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P9",
+          "trusts",
+          "P4",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P9",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P9",
+          "field": "trusts",
+          "value": "P4",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P6",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P9",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 4,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P4",
+        "Alice": "P3",
+        "Dana": "P2",
+        "Vera": "P10",
+        "Otis": "P7"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P2",
+          "trusts",
+          "P7",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P3",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P4",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P3",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "P10",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 4,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P4",
+        "Alice": "P3",
+        "Dana": "P2",
+        "Vera": "P10",
+        "Otis": "P7"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P2",
+          "trusts",
+          "P7",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P2",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P4",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P2",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 5,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P8",
+        "Alice": "P10",
+        "Dana": "P2",
+        "Vera": "P0",
+        "Otis": "P9"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P0",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P2",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P10",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P8",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "P10",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "P0",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 5,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P8",
+        "Alice": "P10",
+        "Dana": "P2",
+        "Vera": "P0",
+        "Otis": "P9"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P0",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P2",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P2",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P8",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P2",
+          "field": "trusts",
+          "value": "P9",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 6,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P1",
+        "Alice": "P8",
+        "Dana": "P4",
+        "Vera": "P0",
+        "Otis": "P9"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P0",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P8",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P1",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "P0",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 6,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P1",
+        "Alice": "P8",
+        "Dana": "P4",
+        "Vera": "P0",
+        "Otis": "P9"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P0",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P4",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P1",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P4",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P9",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 7,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P1",
+        "Alice": "P4",
+        "Dana": "P7",
+        "Vera": "P8",
+        "Otis": "P11"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P8",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P11",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P4",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P1",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P4",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 7,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P1",
+        "Alice": "P4",
+        "Dana": "P7",
+        "Vera": "P8",
+        "Otis": "P11"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P8",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P11",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P7",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P1",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P11",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 8,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P6",
+        "Alice": "P10",
+        "Dana": "P9",
+        "Vera": "P1",
+        "Otis": "P2"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P1",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P9",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P6",
+          "trusts",
+          "P10",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P6",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "P10",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "P1",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 8,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P6",
+        "Alice": "P10",
+        "Dana": "P9",
+        "Vera": "P1",
+        "Otis": "P2"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P1",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P9",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P6",
+          "trusts",
+          "P9",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P6",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "P9",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P9",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 9,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P7",
+        "Alice": "P11",
+        "Dana": "P8",
+        "Vera": "P3",
+        "Otis": "P10"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P11",
+          "trusts",
+          "P3",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P11",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P11",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P11",
+          "field": "trusts",
+          "value": "P3",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 9,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P7",
+        "Alice": "P11",
+        "Dana": "P8",
+        "Vera": "P3",
+        "Otis": "P10"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P11",
+          "trusts",
+          "P3",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P8",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "P10",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 10,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P1",
+        "Alice": "P8",
+        "Dana": "P11",
+        "Vera": "P10",
+        "Otis": "P5"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P11",
+          "trusts",
+          "P5",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P8",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P1",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "P10",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 10,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P1",
+        "Alice": "P8",
+        "Dana": "P11",
+        "Vera": "P10",
+        "Otis": "P5"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P11",
+          "trusts",
+          "P5",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P11",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P1",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P11",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P11",
+          "field": "trusts",
+          "value": "P5",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 11,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P0",
+        "Alice": "P6",
+        "Dana": "P7",
+        "Vera": "P10",
+        "Otis": "P1"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P6",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P1",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P6",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P0",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "P6",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "P10",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 11,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P0",
+        "Alice": "P6",
+        "Dana": "P7",
+        "Vera": "P10",
+        "Otis": "P1"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P6",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P1",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P7",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P0",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P1",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 12,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P1",
+        "Alice": "P4",
+        "Dana": "P0",
+        "Vera": "P11",
+        "Otis": "P7"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P11",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P7",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P4",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P1",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P4",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P11",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 12,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P1",
+        "Alice": "P4",
+        "Dana": "P0",
+        "Vera": "P11",
+        "Otis": "P7"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P11",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P7",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P0",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P1",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P0",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 13,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P5",
+        "Alice": "P0",
+        "Dana": "P11",
+        "Vera": "P6",
+        "Otis": "P2"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P6",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P11",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P5",
+          "trusts",
+          "P0",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P5",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P5",
+          "field": "trusts",
+          "value": "P0",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "P6",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P5",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 13,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P5",
+        "Alice": "P0",
+        "Dana": "P11",
+        "Vera": "P6",
+        "Otis": "P2"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P6",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P11",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P5",
+          "trusts",
+          "P11",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P5",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P5",
+          "field": "trusts",
+          "value": "P11",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P11",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P5",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 14,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P0",
+        "Alice": "P7",
+        "Dana": "P4",
+        "Vera": "P1",
+        "Otis": "P8"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P1",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P8",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P7",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P0",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P1",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 14,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P0",
+        "Alice": "P7",
+        "Dana": "P4",
+        "Vera": "P1",
+        "Otis": "P8"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P1",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P8",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P4",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P0",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "P4",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 15,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P10",
+        "Alice": "P8",
+        "Dana": "P5",
+        "Vera": "P0",
+        "Otis": "P7"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P0",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P5",
+          "trusts",
+          "P7",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P8",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P10",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "P0",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 15,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P10",
+        "Alice": "P8",
+        "Dana": "P5",
+        "Vera": "P0",
+        "Otis": "P7"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P0",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P5",
+          "trusts",
+          "P7",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P5",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P10",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "P5",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P5",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 16,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P10",
+        "Alice": "P2",
+        "Dana": "P3",
+        "Vera": "P5",
+        "Otis": "P9"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P2",
+          "trusts",
+          "P5",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P2",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P10",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P2",
+          "field": "trusts",
+          "value": "P5",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 16,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P10",
+        "Alice": "P2",
+        "Dana": "P3",
+        "Vera": "P5",
+        "Otis": "P9"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P2",
+          "trusts",
+          "P5",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P3",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P10",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "P3",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "P9",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 17,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P3",
+        "Alice": "P7",
+        "Dana": "P8",
+        "Vera": "P0",
+        "Otis": "P11"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P0",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P11",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P7",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P3",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P0",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 17,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P3",
+        "Alice": "P7",
+        "Dana": "P8",
+        "Vera": "P0",
+        "Otis": "P11"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P0",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P11",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P8",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P3",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "P11",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 18,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P10",
+        "Alice": "P9",
+        "Dana": "P7",
+        "Vera": "P5",
+        "Otis": "P3"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P9",
+          "trusts",
+          "P5",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P3",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P9",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P10",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "P9",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P9",
+          "field": "trusts",
+          "value": "P5",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 18,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P10",
+        "Alice": "P9",
+        "Dana": "P7",
+        "Vera": "P5",
+        "Otis": "P3"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P9",
+          "trusts",
+          "P5",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P3",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P7",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P10",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P3",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 19,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P7",
+        "Alice": "P6",
+        "Dana": "P5",
+        "Vera": "P9",
+        "Otis": "P2"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P6",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P5",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P6",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P6",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "P9",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 19,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P7",
+        "Alice": "P6",
+        "Dana": "P5",
+        "Vera": "P9",
+        "Otis": "P2"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P6",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P5",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P5",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P5",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P5",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 20,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P4",
+        "Alice": "P6",
+        "Dana": "P5",
+        "Vera": "P11",
+        "Otis": "P7"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P6",
+          "trusts",
+          "P11",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P5",
+          "trusts",
+          "P7",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P6",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P4",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P6",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "P11",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 20,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P4",
+        "Alice": "P6",
+        "Dana": "P5",
+        "Vera": "P11",
+        "Otis": "P7"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P6",
+          "trusts",
+          "P11",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P5",
+          "trusts",
+          "P7",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P5",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P4",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P5",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P5",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 21,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P9",
+        "Alice": "P10",
+        "Dana": "P4",
+        "Vera": "P2",
+        "Otis": "P3"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P3",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P9",
+          "trusts",
+          "P10",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P9",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P9",
+          "field": "trusts",
+          "value": "P10",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P9",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 21,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P9",
+        "Alice": "P10",
+        "Dana": "P4",
+        "Vera": "P2",
+        "Otis": "P3"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P3",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P9",
+          "trusts",
+          "P4",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P9",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P9",
+          "field": "trusts",
+          "value": "P4",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P3",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P9",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 22,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P4",
+        "Alice": "P8",
+        "Dana": "P11",
+        "Vera": "P1",
+        "Otis": "P10"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P1",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P11",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P8",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P4",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "P1",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 22,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P4",
+        "Alice": "P8",
+        "Dana": "P11",
+        "Vera": "P1",
+        "Otis": "P10"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P1",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P11",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P11",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P4",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P11",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P11",
+          "field": "trusts",
+          "value": "P10",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 23,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P6",
+        "Alice": "P7",
+        "Dana": "P3",
+        "Vera": "P2",
+        "Otis": "P0"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P0",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P6",
+          "trusts",
+          "P7",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P6",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 23,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P6",
+        "Alice": "P7",
+        "Dana": "P3",
+        "Vera": "P2",
+        "Otis": "P0"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P0",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P6",
+          "trusts",
+          "P3",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P6",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "P3",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "P0",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 24,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P3",
+        "Alice": "P1",
+        "Dana": "P7",
+        "Vera": "P2",
+        "Otis": "P10"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P1",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P3",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "P1",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 24,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P3",
+        "Alice": "P1",
+        "Dana": "P7",
+        "Vera": "P2",
+        "Otis": "P10"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P10",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P7",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P3",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P10",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 25,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P2",
+        "Alice": "P4",
+        "Dana": "P1",
+        "Vera": "P8",
+        "Otis": "P5"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P8",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P5",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P2",
+          "trusts",
+          "P4",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P2",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P2",
+          "field": "trusts",
+          "value": "P4",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P2",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 25,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P2",
+        "Alice": "P4",
+        "Dana": "P1",
+        "Vera": "P8",
+        "Otis": "P5"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P8",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P5",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P2",
+          "trusts",
+          "P1",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P2",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P2",
+          "field": "trusts",
+          "value": "P1",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P5",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P2",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 26,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P4",
+        "Alice": "P2",
+        "Dana": "P10",
+        "Vera": "P8",
+        "Otis": "P9"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P2",
+          "trusts",
+          "P8",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P2",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P4",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P2",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 26,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P4",
+        "Alice": "P2",
+        "Dana": "P10",
+        "Vera": "P8",
+        "Otis": "P9"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P2",
+          "trusts",
+          "P8",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P10",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P10",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P4",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P10",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P10",
+          "field": "trusts",
+          "value": "P9",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 27,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P6",
+        "Alice": "P1",
+        "Dana": "P8",
+        "Vera": "P9",
+        "Otis": "P2"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P6",
+          "trusts",
+          "P1",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P6",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "P1",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P9",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 27,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P6",
+        "Alice": "P1",
+        "Dana": "P8",
+        "Vera": "P9",
+        "Otis": "P2"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P9",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P6",
+          "trusts",
+          "P8",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P6",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P6",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 28,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P4",
+        "Alice": "P0",
+        "Dana": "P1",
+        "Vera": "P6",
+        "Otis": "P8"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P6",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P8",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P0",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P4",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P0",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "P6",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 28,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P4",
+        "Alice": "P0",
+        "Dana": "P1",
+        "Vera": "P6",
+        "Otis": "P8"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P6",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P1",
+          "trusts",
+          "P8",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P1",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P4",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P1",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P1",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 29,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P3",
+        "Alice": "P4",
+        "Dana": "P7",
+        "Vera": "P5",
+        "Otis": "P6"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P5",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P6",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P4",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P3",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "P4",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P5",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 29,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P3",
+        "Alice": "P4",
+        "Dana": "P7",
+        "Vera": "P5",
+        "Otis": "P6"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P5",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P6",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P3",
+          "trusts",
+          "P7",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P3",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "P7",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P6",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P3",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 30,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P4",
+        "Alice": "P9",
+        "Dana": "P0",
+        "Vera": "P6",
+        "Otis": "P2"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P9",
+          "trusts",
+          "P6",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P9",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P4",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P9",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P9",
+          "field": "trusts",
+          "value": "P6",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 30,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P4",
+        "Alice": "P9",
+        "Dana": "P0",
+        "Vera": "P6",
+        "Otis": "P2"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P9",
+          "trusts",
+          "P6",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P0",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P4",
+          "trusts",
+          "P0",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P4",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "P0",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P0",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P4",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 31,
+      "target": "Alice",
+      "registry": {
+        "Lance": "P7",
+        "Alice": "P9",
+        "Dana": "P8",
+        "Vera": "P2",
+        "Otis": "P5"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P9",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P5",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P9",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P9",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P9",
+          "field": "trusts",
+          "value": "P2",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    },
+    {
+      "i": 31,
+      "target": "Dana",
+      "registry": {
+        "Lance": "P7",
+        "Alice": "P9",
+        "Dana": "P8",
+        "Vera": "P2",
+        "Otis": "P5"
+      },
+      "ops": [
+        [
+          "WRITE",
+          "P9",
+          "trusts",
+          "P2",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P8",
+          "trusts",
+          "P5",
+          "STOP"
+        ],
+        [
+          "WRITE",
+          "P7",
+          "trusts",
+          "P8",
+          "STOP"
+        ]
+      ],
+      "plan": [
+        "READ",
+        "P7",
+        "trusts",
+        "trusts",
+        "STOP"
+      ],
+      "path": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "P8",
+          "sources": [
+            "S0"
+          ]
+        },
+        {
+          "person": "P8",
+          "field": "trusts",
+          "value": "P5",
+          "sources": [
+            "S0"
+          ]
+        }
+      ],
+      "grid": [
+        {
+          "person": "P7",
+          "field": "trusts",
+          "value": "Conflict",
+          "sources": []
+        }
+      ],
+      "exact_ok": true,
+      "grid_ok": false
+    }
+  ]
+}

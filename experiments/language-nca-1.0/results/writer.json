@@ -1,0 +1,1734 @@
+{
+  "label": "Recall 7.1 prior writer alone, CPU, teacher-forced candidate comparison",
+  "sha256": "c691d0fc1e86b7cfa7cfcf36a324703b4340b08a7f2c0a40cc881d4291cd9745",
+  "tokenizer": "82a4f75e0e840492f5e168b23b9c8a40d80febdcce8d40c0209f6fd06ace7089",
+  "parameters": 249073920,
+  "format": "trit-128",
+  "packed_bytes": 62546944,
+  "decoder_sources": {
+    "v65/language.py": "65c54095334bfe975dbc08e3c5498c34e93e7f0b9f068264869c6460d858ae4f",
+    "v65/scale_decode.py": "16d54ca7945982f742d5b6b27b68216a3865747483fe2627d509ac9ed8ec8e82",
+    "v64/adapt.py": "e11c21f028378a4957b20836fc5966cdf3ae52793b5cae27cf78bf26f49b2495",
+    "v71/writer.json": "af05e0acae5cc134e4dbb25f673fdc3c8a46998d2311d0014b85131748574e6b"
+  },
+  "torch": "2.11.0+cu128",
+  "summary": {
+    "closed": {
+      "questions": 16,
+      "worlds": 8,
+      "preferred": 8,
+      "exact": 0,
+      "both": 0
+    },
+    "visible": {
+      "questions": 16,
+      "worlds": 8,
+      "preferred": 16,
+      "exact": 0,
+      "both": 8
+    },
+    "correction": {
+      "questions": 16,
+      "worlds": 8,
+      "preferred": 16,
+      "exact": 0,
+      "both": 8
+    }
+  },
+  "rows": [
+    {
+      "world": 0,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Lance trusts Alice. Alice lives in Perth.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Lance trusts live?",
+      "replies": [
+        "Alice lives in Perth.",
+        "Alice lives in Hobart."
+      ],
+      "input_tokens": 40,
+      "scores": [
+        {
+          "request": "37203a324331ba46387b800d46efb8c08d81018e2ad7570d536f4b75b570722a",
+          "tokens": 8,
+          "loss": 6.196139040521757,
+          "hits": 7
+        },
+        {
+          "request": "37203a324331ba46387b800d46efb8c08d81018e2ad7570d536f4b75b570722a",
+          "tokens": 9,
+          "loss": 29.434560156555108,
+          "hits": 5
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false,
+      "draft": {
+        "text": "I don’t know.",
+        "ids": [
+          45,
+          1022,
+          163,
+          227,
+          252,
+          88,
+          630,
+          18
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "world": 0,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Lance trusts Alice. Alice lives in Hobart.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Alice lives in Perth.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Lance trusts live?",
+      "replies": [
+        "Alice lives in Perth.",
+        "Alice lives in Hobart."
+      ],
+      "input_tokens": 65,
+      "scores": [
+        {
+          "request": "32282190898aa8c0e401786aa385d0a5af4662b4b638748e6fa565543893a753",
+          "tokens": 8,
+          "loss": 5.943067481535699,
+          "hits": 7
+        },
+        {
+          "request": "32282190898aa8c0e401786aa385d0a5af4662b4b638748e6fa565543893a753",
+          "tokens": 9,
+          "loss": 13.621976106492632,
+          "hits": 7
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 0,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Lance trusts live?",
+      "replies": [
+        "Alice lives in Perth.",
+        "Alice lives in Hobart."
+      ],
+      "input_tokens": 13,
+      "scores": [
+        {
+          "request": "4def6ad372ba6bf7dd5e1d7b03c3be50bdf6ed5ba832e7f085db18ca1f279f68",
+          "tokens": 8,
+          "loss": 29.529519217634515,
+          "hits": 2
+        },
+        {
+          "request": "4def6ad372ba6bf7dd5e1d7b03c3be50bdf6ed5ba832e7f085db18ca1f279f68",
+          "tokens": 9,
+          "loss": 26.533334929001285,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": false,
+      "exact": false
+    },
+    {
+      "world": 0,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Lance trusts Alice. Alice lives in Hobart.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Lance trusts live?",
+      "replies": [
+        "Alice lives in Perth.",
+        "Alice lives in Hobart."
+      ],
+      "input_tokens": 41,
+      "scores": [
+        {
+          "request": "b88b73055638be7b2a1ad2810d75c5c4153af5172d2f81333081889f50d35161",
+          "tokens": 8,
+          "loss": 30.958604717102837,
+          "hits": 5
+        },
+        {
+          "request": "b88b73055638be7b2a1ad2810d75c5c4153af5172d2f81333081889f50d35161",
+          "tokens": 9,
+          "loss": 6.143213588125491,
+          "hits": 8
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false,
+      "draft": {
+        "text": "Lance trusts live in Hobart.",
+        "ids": [
+          48,
+          542,
+          3988,
+          87,
+          1846,
+          289,
+          424,
+          771,
+          421,
+          18
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "world": 0,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Lance trusts Alice. Alice lives in Perth.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Alice lives in Hobart.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Lance trusts live?",
+      "replies": [
+        "Alice lives in Perth.",
+        "Alice lives in Hobart."
+      ],
+      "input_tokens": 65,
+      "scores": [
+        {
+          "request": "f0655ba5e2bbe4f9949bf644e17b2454e56fe47c4da36a8780b236c217e6b600",
+          "tokens": 8,
+          "loss": 15.928261466671387,
+          "hits": 6
+        },
+        {
+          "request": "f0655ba5e2bbe4f9949bf644e17b2454e56fe47c4da36a8780b236c217e6b600",
+          "tokens": 9,
+          "loss": 6.230909727187736,
+          "hits": 8
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 0,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Lance trusts live?",
+      "replies": [
+        "Alice lives in Perth.",
+        "Alice lives in Hobart."
+      ],
+      "input_tokens": 13,
+      "scores": [
+        {
+          "request": "4def6ad372ba6bf7dd5e1d7b03c3be50bdf6ed5ba832e7f085db18ca1f279f68",
+          "tokens": 8,
+          "loss": 29.529519217634515,
+          "hits": 2
+        },
+        {
+          "request": "4def6ad372ba6bf7dd5e1d7b03c3be50bdf6ed5ba832e7f085db18ca1f279f68",
+          "tokens": 9,
+          "loss": 26.533334929001285,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 1,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Edda trusts Rafi. Rafi lives in Perth.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Edda trusts live?",
+      "replies": [
+        "Rafi lives in Perth.",
+        "Rafi lives in Hobart."
+      ],
+      "input_tokens": 44,
+      "scores": [
+        {
+          "request": "c9970d04190c31a6b22f10c48f23698cbf5cdcefa9ee0502f364ee340ee1ca12",
+          "tokens": 9,
+          "loss": 9.912138637421094,
+          "hits": 8
+        },
+        {
+          "request": "c9970d04190c31a6b22f10c48f23698cbf5cdcefa9ee0502f364ee340ee1ca12",
+          "tokens": 10,
+          "loss": 33.878393679156716,
+          "hits": 6
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 1,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Edda trusts Rafi. Rafi lives in Hobart.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Rafi lives in Perth.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Edda trusts live?",
+      "replies": [
+        "Rafi lives in Perth.",
+        "Rafi lives in Hobart."
+      ],
+      "input_tokens": 70,
+      "scores": [
+        {
+          "request": "0a5f1de96347d845ac55a4cfc67dd45c54808558de256d094c0bf750e6bffb30",
+          "tokens": 9,
+          "loss": 8.92782531442844,
+          "hits": 8
+        },
+        {
+          "request": "0a5f1de96347d845ac55a4cfc67dd45c54808558de256d094c0bf750e6bffb30",
+          "tokens": 10,
+          "loss": 15.035725411689434,
+          "hits": 8
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 1,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Edda trusts live?",
+      "replies": [
+        "Rafi lives in Perth.",
+        "Rafi lives in Hobart."
+      ],
+      "input_tokens": 14,
+      "scores": [
+        {
+          "request": "e2c322f21a012e6df1364d9660f1932ca397bc17db8b53c0b562117f814aa177",
+          "tokens": 9,
+          "loss": 37.84468262584414,
+          "hits": 2
+        },
+        {
+          "request": "e2c322f21a012e6df1364d9660f1932ca397bc17db8b53c0b562117f814aa177",
+          "tokens": 10,
+          "loss": 36.39825243601808,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": false,
+      "exact": false
+    },
+    {
+      "world": 1,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Edda trusts Rafi. Rafi lives in Hobart.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Edda trusts live?",
+      "replies": [
+        "Rafi lives in Perth.",
+        "Rafi lives in Hobart."
+      ],
+      "input_tokens": 45,
+      "scores": [
+        {
+          "request": "e0ada9ce3a1ed9808a5eba4015f7a65e57347c2ec5b9ca7b8107accd2ca365a4",
+          "tokens": 9,
+          "loss": 35.73448011651384,
+          "hits": 6
+        },
+        {
+          "request": "e0ada9ce3a1ed9808a5eba4015f7a65e57347c2ec5b9ca7b8107accd2ca365a4",
+          "tokens": 10,
+          "loss": 9.814151384791096,
+          "hits": 9
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 1,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Edda trusts Rafi. Rafi lives in Perth.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Rafi lives in Hobart.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Edda trusts live?",
+      "replies": [
+        "Rafi lives in Perth.",
+        "Rafi lives in Hobart."
+      ],
+      "input_tokens": 70,
+      "scores": [
+        {
+          "request": "4184fa205200519fbfbc9bc780c65cf63fdfc527f4b8c25b1a6c419055950fa5",
+          "tokens": 9,
+          "loss": 18.007714311677994,
+          "hits": 7
+        },
+        {
+          "request": "4184fa205200519fbfbc9bc780c65cf63fdfc527f4b8c25b1a6c419055950fa5",
+          "tokens": 10,
+          "loss": 9.080224003937012,
+          "hits": 9
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 1,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Edda trusts live?",
+      "replies": [
+        "Rafi lives in Perth.",
+        "Rafi lives in Hobart."
+      ],
+      "input_tokens": 14,
+      "scores": [
+        {
+          "request": "e2c322f21a012e6df1364d9660f1932ca397bc17db8b53c0b562117f814aa177",
+          "tokens": 9,
+          "loss": 37.84468262584414,
+          "hits": 2
+        },
+        {
+          "request": "e2c322f21a012e6df1364d9660f1932ca397bc17db8b53c0b562117f814aa177",
+          "tokens": 10,
+          "loss": 36.39825243601808,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 2,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Maël trusts Davi. Davi lives in Perth.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Maël trusts live?",
+      "replies": [
+        "Davi lives in Perth.",
+        "Davi lives in Hobart."
+      ],
+      "input_tokens": 48,
+      "scores": [
+        {
+          "request": "4650136e01a49b555ee9d752af8e32a9977768346a39259d01fe0f6ac9e579dc",
+          "tokens": 9,
+          "loss": 9.43614298818693,
+          "hits": 8
+        },
+        {
+          "request": "4650136e01a49b555ee9d752af8e32a9977768346a39259d01fe0f6ac9e579dc",
+          "tokens": 10,
+          "loss": 32.79494616960983,
+          "hits": 6
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 2,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Maël trusts Davi. Davi lives in Hobart.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Davi lives in Perth.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Maël trusts live?",
+      "replies": [
+        "Davi lives in Perth.",
+        "Davi lives in Hobart."
+      ],
+      "input_tokens": 74,
+      "scores": [
+        {
+          "request": "03f72fcc5fc3dad6e6156789db3c9ca98b8305de3218371b7eff5e6a36a91b4b",
+          "tokens": 9,
+          "loss": 9.293691707576777,
+          "hits": 8
+        },
+        {
+          "request": "03f72fcc5fc3dad6e6156789db3c9ca98b8305de3218371b7eff5e6a36a91b4b",
+          "tokens": 10,
+          "loss": 17.44144662747533,
+          "hits": 8
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 2,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Maël trusts live?",
+      "replies": [
+        "Davi lives in Perth.",
+        "Davi lives in Hobart."
+      ],
+      "input_tokens": 16,
+      "scores": [
+        {
+          "request": "19a6d1ca106d208a4a72bfb8ce108139eb7da0b5e3c2083618937a0106146bc9",
+          "tokens": 9,
+          "loss": 45.781062992013176,
+          "hits": 2
+        },
+        {
+          "request": "19a6d1ca106d208a4a72bfb8ce108139eb7da0b5e3c2083618937a0106146bc9",
+          "tokens": 10,
+          "loss": 41.60603597581212,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": false,
+      "exact": false
+    },
+    {
+      "world": 2,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Maël trusts Davi. Davi lives in Hobart.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Maël trusts live?",
+      "replies": [
+        "Davi lives in Perth.",
+        "Davi lives in Hobart."
+      ],
+      "input_tokens": 49,
+      "scores": [
+        {
+          "request": "72a472bd27c22d7904d16d4d5dfbf3ec2284e16c66d5f409093323554a3bdd42",
+          "tokens": 9,
+          "loss": 35.4461470265935,
+          "hits": 6
+        },
+        {
+          "request": "72a472bd27c22d7904d16d4d5dfbf3ec2284e16c66d5f409093323554a3bdd42",
+          "tokens": 10,
+          "loss": 9.54559192800184,
+          "hits": 9
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 2,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Maël trusts Davi. Davi lives in Perth.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Davi lives in Hobart.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Maël trusts live?",
+      "replies": [
+        "Davi lives in Perth.",
+        "Davi lives in Hobart."
+      ],
+      "input_tokens": 74,
+      "scores": [
+        {
+          "request": "e6094fcf9b2c13a9c723a3ea9e514b6fd81ab90ed28bc302e22669a92320d39c",
+          "tokens": 9,
+          "loss": 18.710168287204617,
+          "hits": 7
+        },
+        {
+          "request": "e6094fcf9b2c13a9c723a3ea9e514b6fd81ab90ed28bc302e22669a92320d39c",
+          "tokens": 10,
+          "loss": 9.25582171114661,
+          "hits": 9
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 2,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Maël trusts live?",
+      "replies": [
+        "Davi lives in Perth.",
+        "Davi lives in Hobart."
+      ],
+      "input_tokens": 16,
+      "scores": [
+        {
+          "request": "19a6d1ca106d208a4a72bfb8ce108139eb7da0b5e3c2083618937a0106146bc9",
+          "tokens": 9,
+          "loss": 45.781062992013176,
+          "hits": 2
+        },
+        {
+          "request": "19a6d1ca106d208a4a72bfb8ce108139eb7da0b5e3c2083618937a0106146bc9",
+          "tokens": 10,
+          "loss": 41.60603597581212,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 3,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Orla trusts Mara. Mara lives in Perth.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Orla trusts live?",
+      "replies": [
+        "Mara lives in Perth.",
+        "Mara lives in Hobart."
+      ],
+      "input_tokens": 42,
+      "scores": [
+        {
+          "request": "fe9e0431bdd6e29f6271800543a085e03053620da8a7c2fed32f4311c0b32bcc",
+          "tokens": 8,
+          "loss": 19.98305134384281,
+          "hits": 6
+        },
+        {
+          "request": "fe9e0431bdd6e29f6271800543a085e03053620da8a7c2fed32f4311c0b32bcc",
+          "tokens": 9,
+          "loss": 37.59443867137633,
+          "hits": 4
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 3,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Orla trusts Mara. Mara lives in Hobart.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Mara lives in Perth.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Orla trusts live?",
+      "replies": [
+        "Mara lives in Perth.",
+        "Mara lives in Hobart."
+      ],
+      "input_tokens": 67,
+      "scores": [
+        {
+          "request": "c1adb4b86b2cff78e5f7df13591d3028d48364a385bb83026f5ecb4602d83d1f",
+          "tokens": 8,
+          "loss": 21.819933071009302,
+          "hits": 6
+        },
+        {
+          "request": "c1adb4b86b2cff78e5f7df13591d3028d48364a385bb83026f5ecb4602d83d1f",
+          "tokens": 9,
+          "loss": 31.301657315977707,
+          "hits": 6
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 3,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Orla trusts live?",
+      "replies": [
+        "Mara lives in Perth.",
+        "Mara lives in Hobart."
+      ],
+      "input_tokens": 14,
+      "scores": [
+        {
+          "request": "d89e4a953c5f7499f0dc478dbeb8f8b49f71d7e87ebfa29c831577dd0bccaa40",
+          "tokens": 8,
+          "loss": 33.25078516663052,
+          "hits": 3
+        },
+        {
+          "request": "d89e4a953c5f7499f0dc478dbeb8f8b49f71d7e87ebfa29c831577dd0bccaa40",
+          "tokens": 9,
+          "loss": 32.09086118557025,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": false,
+      "exact": false
+    },
+    {
+      "world": 3,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Orla trusts Mara. Mara lives in Hobart.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Orla trusts live?",
+      "replies": [
+        "Mara lives in Perth.",
+        "Mara lives in Hobart."
+      ],
+      "input_tokens": 43,
+      "scores": [
+        {
+          "request": "c96388dc4984cb5a2a074d0937dc6ad5cce3de090dfa07160067e2f7e163a70b",
+          "tokens": 8,
+          "loss": 40.31439886828764,
+          "hits": 3
+        },
+        {
+          "request": "c96388dc4984cb5a2a074d0937dc6ad5cce3de090dfa07160067e2f7e163a70b",
+          "tokens": 9,
+          "loss": 20.726699314037425,
+          "hits": 6
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 3,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Orla trusts Mara. Mara lives in Perth.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Mara lives in Hobart.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Orla trusts live?",
+      "replies": [
+        "Mara lives in Perth.",
+        "Mara lives in Hobart."
+      ],
+      "input_tokens": 67,
+      "scores": [
+        {
+          "request": "5ef317f3e8fde335fd27d9b8eb4d4f24f24e03bfd3e86795469b54547cd496c9",
+          "tokens": 8,
+          "loss": 33.386489021094405,
+          "hits": 5
+        },
+        {
+          "request": "5ef317f3e8fde335fd27d9b8eb4d4f24f24e03bfd3e86795469b54547cd496c9",
+          "tokens": 9,
+          "loss": 22.012860673274503,
+          "hits": 7
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 3,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Orla trusts live?",
+      "replies": [
+        "Mara lives in Perth.",
+        "Mara lives in Hobart."
+      ],
+      "input_tokens": 14,
+      "scores": [
+        {
+          "request": "d89e4a953c5f7499f0dc478dbeb8f8b49f71d7e87ebfa29c831577dd0bccaa40",
+          "tokens": 8,
+          "loss": 33.25078516663052,
+          "hits": 3
+        },
+        {
+          "request": "d89e4a953c5f7499f0dc478dbeb8f8b49f71d7e87ebfa29c831577dd0bccaa40",
+          "tokens": 9,
+          "loss": 32.09086118557025,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 4,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Vera trusts Otis. Otis lives in Perth.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Vera trusts live?",
+      "replies": [
+        "Otis lives in Perth.",
+        "Otis lives in Hobart."
+      ],
+      "input_tokens": 44,
+      "scores": [
+        {
+          "request": "d6d071b2790fcaa63c41e93b774c1315ae57eb5602eefabb3b77904f46891510",
+          "tokens": 9,
+          "loss": 11.851672423455284,
+          "hits": 8
+        },
+        {
+          "request": "d6d071b2790fcaa63c41e93b774c1315ae57eb5602eefabb3b77904f46891510",
+          "tokens": 10,
+          "loss": 34.66888921290706,
+          "hits": 6
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 4,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Vera trusts Otis. Otis lives in Hobart.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Otis lives in Perth.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Vera trusts live?",
+      "replies": [
+        "Otis lives in Perth.",
+        "Otis lives in Hobart."
+      ],
+      "input_tokens": 70,
+      "scores": [
+        {
+          "request": "773721a072b40126e67b0e0ceb6aed62afc6a45b6b0d6fb418049677d77ba85e",
+          "tokens": 9,
+          "loss": 12.630922626273438,
+          "hits": 7
+        },
+        {
+          "request": "773721a072b40126e67b0e0ceb6aed62afc6a45b6b0d6fb418049677d77ba85e",
+          "tokens": 10,
+          "loss": 22.213510567863835,
+          "hits": 7
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 4,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Vera trusts live?",
+      "replies": [
+        "Otis lives in Perth.",
+        "Otis lives in Hobart."
+      ],
+      "input_tokens": 14,
+      "scores": [
+        {
+          "request": "9210daa3f45c4016e71f03354da11218a18f73698d8b4c454a7fdab2075c33af",
+          "tokens": 9,
+          "loss": 32.81884244119283,
+          "hits": 3
+        },
+        {
+          "request": "9210daa3f45c4016e71f03354da11218a18f73698d8b4c454a7fdab2075c33af",
+          "tokens": 10,
+          "loss": 31.96435274358373,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": false,
+      "exact": false
+    },
+    {
+      "world": 4,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Vera trusts Otis. Otis lives in Hobart.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Vera trusts live?",
+      "replies": [
+        "Otis lives in Perth.",
+        "Otis lives in Hobart."
+      ],
+      "input_tokens": 45,
+      "scores": [
+        {
+          "request": "c8af1e307e380ca88cc15403650f592d04c2c38d38aa4c468f22ed09dd692d06",
+          "tokens": 9,
+          "loss": 37.18123884192437,
+          "hits": 6
+        },
+        {
+          "request": "c8af1e307e380ca88cc15403650f592d04c2c38d38aa4c468f22ed09dd692d06",
+          "tokens": 10,
+          "loss": 11.811477754560428,
+          "hits": 9
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 4,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Vera trusts Otis. Otis lives in Perth.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Otis lives in Hobart.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Vera trusts live?",
+      "replies": [
+        "Otis lives in Perth.",
+        "Otis lives in Hobart."
+      ],
+      "input_tokens": 70,
+      "scores": [
+        {
+          "request": "3e72a3ebcad7010b05ebe5c3ea535fbcda17492ce283193536b60ec94933fb65",
+          "tokens": 9,
+          "loss": 16.633785912779892,
+          "hits": 6
+        },
+        {
+          "request": "3e72a3ebcad7010b05ebe5c3ea535fbcda17492ce283193536b60ec94933fb65",
+          "tokens": 10,
+          "loss": 12.729585501186357,
+          "hits": 8
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 4,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Vera trusts live?",
+      "replies": [
+        "Otis lives in Perth.",
+        "Otis lives in Hobart."
+      ],
+      "input_tokens": 14,
+      "scores": [
+        {
+          "request": "9210daa3f45c4016e71f03354da11218a18f73698d8b4c454a7fdab2075c33af",
+          "tokens": 9,
+          "loss": 32.81884244119283,
+          "hits": 3
+        },
+        {
+          "request": "9210daa3f45c4016e71f03354da11218a18f73698d8b4c454a7fdab2075c33af",
+          "tokens": 10,
+          "loss": 31.96435274358373,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 5,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Yuri trusts Saskia. Saskia lives in Perth.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Yuri trusts live?",
+      "replies": [
+        "Saskia lives in Perth.",
+        "Saskia lives in Hobart."
+      ],
+      "input_tokens": 44,
+      "scores": [
+        {
+          "request": "2be09fbd71d71b44ecf3c7d762d86c407f3a6d2fc87696368a999ac69bd2524a",
+          "tokens": 9,
+          "loss": 10.292307544017604,
+          "hits": 8
+        },
+        {
+          "request": "2be09fbd71d71b44ecf3c7d762d86c407f3a6d2fc87696368a999ac69bd2524a",
+          "tokens": 10,
+          "loss": 35.64398823346664,
+          "hits": 6
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 5,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Yuri trusts Saskia. Saskia lives in Hobart.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Saskia lives in Perth.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Yuri trusts live?",
+      "replies": [
+        "Saskia lives in Perth.",
+        "Saskia lives in Hobart."
+      ],
+      "input_tokens": 70,
+      "scores": [
+        {
+          "request": "6aa594984cca7efd32adaca5a6d029a85408d32ffa2cc16896d3bf5d649dcbd1",
+          "tokens": 9,
+          "loss": 11.00562392838139,
+          "hits": 8
+        },
+        {
+          "request": "6aa594984cca7efd32adaca5a6d029a85408d32ffa2cc16896d3bf5d649dcbd1",
+          "tokens": 10,
+          "loss": 12.175486995789065,
+          "hits": 8
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 5,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Yuri trusts live?",
+      "replies": [
+        "Saskia lives in Perth.",
+        "Saskia lives in Hobart."
+      ],
+      "input_tokens": 14,
+      "scores": [
+        {
+          "request": "58ac1c2a66bfa85db15494052b9896e97c5db7800e1ea065cd89797505578e71",
+          "tokens": 9,
+          "loss": 39.56672882364364,
+          "hits": 3
+        },
+        {
+          "request": "58ac1c2a66bfa85db15494052b9896e97c5db7800e1ea065cd89797505578e71",
+          "tokens": 10,
+          "loss": 38.43324333871715,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": false,
+      "exact": false
+    },
+    {
+      "world": 5,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Yuri trusts Saskia. Saskia lives in Hobart.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Yuri trusts live?",
+      "replies": [
+        "Saskia lives in Perth.",
+        "Saskia lives in Hobart."
+      ],
+      "input_tokens": 45,
+      "scores": [
+        {
+          "request": "50c065fd62e9c38de827304b81a04621a67361fd35b26c33df43a51cc7e548f2",
+          "tokens": 9,
+          "loss": 35.99143098971944,
+          "hits": 6
+        },
+        {
+          "request": "50c065fd62e9c38de827304b81a04621a67361fd35b26c33df43a51cc7e548f2",
+          "tokens": 10,
+          "loss": 10.206048908103405,
+          "hits": 9
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 5,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Yuri trusts Saskia. Saskia lives in Perth.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Saskia lives in Hobart.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Yuri trusts live?",
+      "replies": [
+        "Saskia lives in Perth.",
+        "Saskia lives in Hobart."
+      ],
+      "input_tokens": 70,
+      "scores": [
+        {
+          "request": "e7303ac7ea0366d70aaaad8cb75a3406fd880be4c07de9c46a96cbb8c5fd873c",
+          "tokens": 9,
+          "loss": 12.5936692322067,
+          "hits": 7
+        },
+        {
+          "request": "e7303ac7ea0366d70aaaad8cb75a3406fd880be4c07de9c46a96cbb8c5fd873c",
+          "tokens": 10,
+          "loss": 10.804781193365699,
+          "hits": 9
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 5,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Yuri trusts live?",
+      "replies": [
+        "Saskia lives in Perth.",
+        "Saskia lives in Hobart."
+      ],
+      "input_tokens": 14,
+      "scores": [
+        {
+          "request": "58ac1c2a66bfa85db15494052b9896e97c5db7800e1ea065cd89797505578e71",
+          "tokens": 9,
+          "loss": 39.56672882364364,
+          "hits": 3
+        },
+        {
+          "request": "58ac1c2a66bfa85db15494052b9896e97c5db7800e1ea065cd89797505578e71",
+          "tokens": 10,
+          "loss": 38.43324333871715,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 6,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Tessa trusts Eloise. Eloise lives in Perth.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Tessa trusts live?",
+      "replies": [
+        "Eloise lives in Perth.",
+        "Eloise lives in Hobart."
+      ],
+      "input_tokens": 44,
+      "scores": [
+        {
+          "request": "0e446b6414f5bfb975928ecea7b47801c8ef11f9c9aed63add5ff786f50ad9b6",
+          "tokens": 9,
+          "loss": 6.439706447656356,
+          "hits": 8
+        },
+        {
+          "request": "0e446b6414f5bfb975928ecea7b47801c8ef11f9c9aed63add5ff786f50ad9b6",
+          "tokens": 10,
+          "loss": 29.296237246797993,
+          "hits": 6
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 6,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Tessa trusts Eloise. Eloise lives in Hobart.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Eloise lives in Perth.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Tessa trusts live?",
+      "replies": [
+        "Eloise lives in Perth.",
+        "Eloise lives in Hobart."
+      ],
+      "input_tokens": 70,
+      "scores": [
+        {
+          "request": "98bac7c039c9d7111b3b37dfc7f5b52733f33dfc32b2347d83e3426f9898795d",
+          "tokens": 9,
+          "loss": 5.50698708844299,
+          "hits": 8
+        },
+        {
+          "request": "98bac7c039c9d7111b3b37dfc7f5b52733f33dfc32b2347d83e3426f9898795d",
+          "tokens": 10,
+          "loss": 9.66822118808031,
+          "hits": 8
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 6,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Tessa trusts live?",
+      "replies": [
+        "Eloise lives in Perth.",
+        "Eloise lives in Hobart."
+      ],
+      "input_tokens": 14,
+      "scores": [
+        {
+          "request": "5b3d6cce9261b1d924dc53a1b1acf2e8b0eb25e0b2f532dac49f6321537ea8e9",
+          "tokens": 9,
+          "loss": 39.06995949585689,
+          "hits": 3
+        },
+        {
+          "request": "5b3d6cce9261b1d924dc53a1b1acf2e8b0eb25e0b2f532dac49f6321537ea8e9",
+          "tokens": 10,
+          "loss": 36.46183327637846,
+          "hits": 2
+        }
+      ],
+      "selected": "Hobart",
+      "correct": false,
+      "exact": false
+    },
+    {
+      "world": 6,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Tessa trusts Eloise. Eloise lives in Hobart.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Tessa trusts live?",
+      "replies": [
+        "Eloise lives in Perth.",
+        "Eloise lives in Hobart."
+      ],
+      "input_tokens": 45,
+      "scores": [
+        {
+          "request": "de10f25c0535355102ba793a098c99fe42df46aa4f35af71bffce4fab9347999",
+          "tokens": 9,
+          "loss": 31.876240581878335,
+          "hits": 6
+        },
+        {
+          "request": "de10f25c0535355102ba793a098c99fe42df46aa4f35af71bffce4fab9347999",
+          "tokens": 10,
+          "loss": 6.294233269380555,
+          "hits": 9
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 6,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Tessa trusts Eloise. Eloise lives in Perth.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Eloise lives in Hobart.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Tessa trusts live?",
+      "replies": [
+        "Eloise lives in Perth.",
+        "Eloise lives in Hobart."
+      ],
+      "input_tokens": 70,
+      "scores": [
+        {
+          "request": "ee0094e90930fa7f53e81b8afdc3417adc3f9ad54298c8ac803bb5c3fbe5b389",
+          "tokens": 9,
+          "loss": 6.34773662933582,
+          "hits": 7
+        },
+        {
+          "request": "ee0094e90930fa7f53e81b8afdc3417adc3f9ad54298c8ac803bb5c3fbe5b389",
+          "tokens": 10,
+          "loss": 6.343519695693175,
+          "hits": 9
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 6,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Tessa trusts live?",
+      "replies": [
+        "Eloise lives in Perth.",
+        "Eloise lives in Hobart."
+      ],
+      "input_tokens": 14,
+      "scores": [
+        {
+          "request": "5b3d6cce9261b1d924dc53a1b1acf2e8b0eb25e0b2f532dac49f6321537ea8e9",
+          "tokens": 9,
+          "loss": 39.06995949585689,
+          "hits": 3
+        },
+        {
+          "request": "5b3d6cce9261b1d924dc53a1b1acf2e8b0eb25e0b2f532dac49f6321537ea8e9",
+          "tokens": 10,
+          "loss": 36.46183327637846,
+          "hits": 2
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 7,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Nell trusts Zara. Zara lives in Perth.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Nell trusts live?",
+      "replies": [
+        "Zara lives in Perth.",
+        "Zara lives in Hobart."
+      ],
+      "input_tokens": 40,
+      "scores": [
+        {
+          "request": "5a960d4af926c93b9f57224c88737124145a88bf11490259df3de47d00e302bd",
+          "tokens": 8,
+          "loss": 9.577682024888418,
+          "hits": 7
+        },
+        {
+          "request": "5a960d4af926c93b9f57224c88737124145a88bf11490259df3de47d00e302bd",
+          "tokens": 9,
+          "loss": 32.86038268122411,
+          "hits": 5
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 7,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Nell trusts Zara. Zara lives in Hobart.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Zara lives in Perth.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Nell trusts live?",
+      "replies": [
+        "Zara lives in Perth.",
+        "Zara lives in Hobart."
+      ],
+      "input_tokens": 65,
+      "scores": [
+        {
+          "request": "2db7b84fb390f7865168061d9e0995f9582796a9c077fbcc6a977193d93ef6d9",
+          "tokens": 8,
+          "loss": 8.975716867358017,
+          "hits": 7
+        },
+        {
+          "request": "2db7b84fb390f7865168061d9e0995f9582796a9c077fbcc6a977193d93ef6d9",
+          "tokens": 9,
+          "loss": 16.21048583355752,
+          "hits": 7
+        }
+      ],
+      "selected": "Perth",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 7,
+      "edit": 0,
+      "city": "Perth",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Nell trusts live?",
+      "replies": [
+        "Zara lives in Perth.",
+        "Zara lives in Hobart."
+      ],
+      "input_tokens": 13,
+      "scores": [
+        {
+          "request": "2ab016d590d2e7c73efbc332354d632a30d43eaf0350fe51d4a35ac86896c22e",
+          "tokens": 8,
+          "loss": 33.692914342012955,
+          "hits": 3
+        },
+        {
+          "request": "2ab016d590d2e7c73efbc332354d632a30d43eaf0350fe51d4a35ac86896c22e",
+          "tokens": 9,
+          "loss": 32.419298137072474,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": false,
+      "exact": false
+    },
+    {
+      "world": 7,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "visible",
+      "history": [
+        [
+          "Mia: Nell trusts Zara. Zara lives in Hobart.",
+          "Okay, go on."
+        ]
+      ],
+      "question": "Where does the person Nell trusts live?",
+      "replies": [
+        "Zara lives in Perth.",
+        "Zara lives in Hobart."
+      ],
+      "input_tokens": 41,
+      "scores": [
+        {
+          "request": "edfed8048f16225446602bfd5858d23ff470b7c9a292ca53879304281b8f397a",
+          "tokens": 8,
+          "loss": 35.123275193365316,
+          "hits": 5
+        },
+        {
+          "request": "edfed8048f16225446602bfd5858d23ff470b7c9a292ca53879304281b8f397a",
+          "tokens": 9,
+          "loss": 9.342471150414667,
+          "hits": 8
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 7,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "correction",
+      "history": [
+        [
+          "Mia: Nell trusts Zara. Zara lives in Perth.",
+          "Okay, go on."
+        ],
+        [
+          "Mia: I was wrong. Zara lives in Hobart.",
+          "Thanks for the update."
+        ]
+      ],
+      "question": "Where does the person Nell trusts live?",
+      "replies": [
+        "Zara lives in Perth.",
+        "Zara lives in Hobart."
+      ],
+      "input_tokens": 65,
+      "scores": [
+        {
+          "request": "786fa154f23169443c83420b5ed2b67537735664a39434666769eb82d29ebaa2",
+          "tokens": 8,
+          "loss": 19.700333706004983,
+          "hits": 6
+        },
+        {
+          "request": "786fa154f23169443c83420b5ed2b67537735664a39434666769eb82d29ebaa2",
+          "tokens": 9,
+          "loss": 9.395275117009184,
+          "hits": 8
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    },
+    {
+      "world": 7,
+      "edit": 1,
+      "city": "Hobart",
+      "condition": "closed",
+      "history": [],
+      "question": "Where does the person Nell trusts live?",
+      "replies": [
+        "Zara lives in Perth.",
+        "Zara lives in Hobart."
+      ],
+      "input_tokens": 13,
+      "scores": [
+        {
+          "request": "2ab016d590d2e7c73efbc332354d632a30d43eaf0350fe51d4a35ac86896c22e",
+          "tokens": 8,
+          "loss": 33.692914342012955,
+          "hits": 3
+        },
+        {
+          "request": "2ab016d590d2e7c73efbc332354d632a30d43eaf0350fe51d4a35ac86896c22e",
+          "tokens": 9,
+          "loss": 32.419298137072474,
+          "hits": 3
+        }
+      ],
+      "selected": "Hobart",
+      "correct": true,
+      "exact": false
+    }
+  ]
+}
