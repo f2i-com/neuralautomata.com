@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>Recall NCA 1.4 · Neural Automata</title>
+</head>
+<body>
+  <header>
+    <div class="wrap line">
+      <div class="brand"><img src="assets/mark.svg" alt="" width="31" height="31">Neural Automata</div>
+      <div class="offline"><i></i>Local inference</div>
+      <button class="link" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9c.6-3.7 6.1-2.8 5.3.6-.4 1.7-2.7 1.6-2.7 4M12 17v.05"/></svg>How it works</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading line">
+      <div>
+        <h1>Recall NCA 1.4<span></span></h1>
+        <p>Can the grid tell who trusts whom when two sources disagree?</p>
+      </div>
+      <div class="selectors">
+        <div class="example">
+          <label for="preset">Conversation</label>
+          <div class="choice">
+            <select id="preset">
+              <option value="conflict">Two sources disagree</option>
+              <option value="resolve">A correction</option>
+              <option value="relations">Four relationships</option>
+              <option value="withdraw">A retraction</option>
+              <option value="unknown">Only rumours</option>
+              <option value="long">96 turns</option>
+              <option value="single">One report</option>
+              <option value="custom" disabled hidden>Custom conversation</option>
+            </select>
+          </div>
+        </div>
+        <div class="example">
+          <label for="mode">Test</label>
+          <div class="choice">
+            <select id="mode">
+              <option value="normal">Intact grid</option>
+              <option value="cut">Cut messages</option>
+              <option value="erase">Erase all state</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p id="loading" role="alert">Loading the trained model…</p>
+    <section id="lab" hidden aria-label="Test recall">
+      <div class="bench">
+        <div class="input">
+          <div class="line"><h2>Conversation</h2><span id="stats"></span></div>
+          <ol id="turns" aria-label="Conversation, oldest first"></ol>
+          <div class="tools">
+            <button id="add"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Add turn</button>
+            <button id="noise" class="link"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2V7a2 2 0 0 1 2-2zM8 11h.1m3.9 0h.1m3.9 0h.1"/></svg>Add distractions</button>
+          </div>
+          <p id="hint">Select a line to edit it, or its number to jump to that tick.</p>
+        </div>
+        <div class="experiment">
+          <div class="question">
+            <div class="ask">
+              <label for="person">Ask about</label>
+              <div class="choice"><select id="person" aria-label="Person to ask about"></select></div>
+              <div class="choice"><select id="relation" aria-label="Relationship to ask about"></select></div>
+            </div>
+            <button id="check" class="link">Check all four<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </div>
+          <div class="fields">
+            <div class="panel">
+              <h3>Messages</h3>
+              <div class="grid" id="fast" role="group" aria-label="Incoming message key"></div>
+              <div class="scale">0<i></i>1</div>
+            </div>
+            <div class="panel">
+              <h3>Memory</h3>
+              <div class="grid" id="slow" role="group" aria-label="Memory cells"></div>
+              <div class="scale green">0<i></i>1</div>
+            </div>
+            <div class="prediction">
+              <div class="line"><h3 id="predTitle">Model answer</h3><strong id="answer"></strong></div>
+              <div id="bars"></div>
+              <button class="link" id="showAll">All 22 probabilities<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div id="inspection" class="inspect" aria-live="polite"></div>
+          <div id="evidence">
+            <div class="line">
+              <h3 id="prompt"></h3>
+              <div class="expect">Expected <strong id="expected"></strong></div>
+            </div>
+            <div id="sources"></div>
+            <p id="explain"></p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="transport">
+            <button id="play" class="primary"></button>
+            <button id="prev" aria-label="Previous tick"><svg viewBox="0 0 20 20"><path d="M16 4l-8 6 8 6zM4 4v12"/></svg></button>
+            <button id="next" aria-label="Next tick"><svg viewBox="0 0 20 20"><path d="M4 4l8 6-8 6zM16 4v12"/></svg></button>
+            <label class="choice"><select id="speed" aria-label="Playback speed"><option value="1000">0.5×</option><option value="500" selected>1×</option><option value="250">2×</option><option value="125">4×</option><option value="62">8×</option></select></label>
+          </div>
+          <div class="scrubber">
+            <div class="line"><span id="word"></span><span id="clock"></span></div>
+            <div class="track">
+              <div id="segments" aria-hidden="true"></div>
+              <input type="range" id="tick" min="1" aria-label="Simulation tick">
+            </div>
+          </div>
+          <button id="last" title="Go to final prediction">Final tick<svg viewBox="0 0 20 20"><path d="M4 4l8 6-8 6zM16 4v12"/></svg></button>
+        </div>
+      </div>
+      <p id="tip"></p>
+    </section>
+    <footer class="line"><span>Neural Automata · Recall NCA 1.4</span><span>Relationships and conflict</span></footer>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editTitle">
+    <form id="compose">
+      <div class="line"><h2 id="editTitle">Edit turn</h2><button type="button" class="link close" aria-label="Close editor"></button></div>
+      <div id="inputs">
+        <label>Type of turn<span class="choice"><select id="act">
+          <option value="0">A reports</option>
+          <option value="1">B reports</option>
+          <option value="2">A retracts</option>
+          <option value="3">B retracts</option>
+          <option value="4">Maybe</option>
+          <option value="5">Asks</option>
+          <option value="6">Jokes</option>
+          <option value="7">Chat</option>
+        </select></span></label>
+        <label>Person<span class="choice"><select id="subject"></select></span></label>
+        <label>Relationship<span class="choice"><select id="verb"></select></span></label>
+        <label id="targetLabel">Value<span class="choice"><select id="target"></select></span></label>
+      </div>
+      <p id="draft"></p>
+      <p id="rule"></p>
+      <div class="bottom line">
+        <button id="remove" type="button" class="link">Delete turn</button>
+        <button id="cancel" type="button" class="link">Cancel</button>
+        <button id="apply" type="submit" class="primary">Save turn</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="review" aria-labelledby="reviewTitle">
+    <div class="line"><h2 id="reviewTitle">Four relationships</h2><button class="link close" aria-label="Close results"></button></div>
+    <p id="score"></p>
+    <table><thead><tr><th>Relation</th><th>Model</th><th>Expected</th></tr></thead><tbody id="results"></tbody></table>
+    <p>Each row uses the same conversation and test. Select a relationship to inspect the final tick.</p>
+  </dialog>
+  <dialog id="all" aria-labelledby="allTitle">
+    <div class="line"><h2 id="allTitle">Model probabilities</h2><button class="link close" aria-label="Close probabilities"></button></div>
+    <p id="distribution"></p>
+    <div id="allBars"></div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="line"><h2 id="guideTitle">How it works</h2><button class="link close" aria-label="Close guide"></button></div>
+    <h3>What does a report mean?</h3>
+    <p>This experiment uses a fixed vocabulary of 16 names and four colours. A person likes a colour and trusts, helps or follows a person. Each source can give one answer to each of these four questions per person. A new report replaces only that source’s previous answer to the same question.</p>
+    <h3>What if sources disagree?</h3>
+    <p>One report is enough to answer. Two matching reports give the same answer. Two different current reports mean Conflict. Either source can retract its own report. With no current report the answer is Unknown.</p>
+    <h3>What counts as a distraction?</h3>
+    <p>Maybe, Asks, Jokes and Chat are unconfirmed mentions. They should leave the answer unchanged. Select Add distractions to append up to eight turns, including reports about other people or relationships. Try this on a conflict, then check all four relationships.</p>
+    <h3>What does the model see?</h3>
+    <p>Each turn has a type, person, relationship and optional value. The grid uses a fixed key for each person and relationship. Learned gates control how the two memory matrices in each cell change. A trained reader predicts a name, colour, Unknown or Conflict. The interface separately checks the latest report from each source to calculate the expected answer.</p>
+    <h3>How do I read the grids?</h3>
+    <p>One turn enters the upper-left cell per tick. Blue shows the length of the incoming key. Teal shows the combined memory magnitude m scaled to m / (1 + m). Select a cell to see its two readings. The lower-right corner gives a prediction six hops after the question arrives at the input.</p>
+    <h3>What does playback show?</h3>
+    <p>Only the final answer is scored. Earlier probabilities are intermediate readings. The source records always describe the full conversation. The chart shows the two highest-scoring names or colours, Unknown, Conflict and the combined probability of all other names and colours.</p>
+    <h3>How can I test communication?</h3>
+    <p>Cut messages disables every link throughout the run. Erase all state clears the signals and memory just before the final question enters. Each new query replays the same conversation from an empty grid. Everything runs in this browser.</p>
+  </dialog>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

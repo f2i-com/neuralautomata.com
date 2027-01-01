@@ -12,6 +12,16 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Recall NCA 1.4
+
+[Run the relationships and conflict lab](https://neuralautomata.com/experiments/recall-nca-one-four/) · [Read the study](experiments/recall-nca-1.4/README.md) · [Reproduce the results](experiments/recall-nca-1.4/REPRODUCE.md)
+
+One source says Will trusts Maya. The other says he trusts Bill. Retract one report, add distractions and use **Check all four** to see what the grid remembers about Will’s other relationships. **Save offline lab** downloads the trained model and controls together.
+
+Across five seeds, the main model answered all 96 [test histories](experiments/recall-nca-1.4/challenge.csv) correctly after 512 distracting turns. The lab accepts up to 96 structured turns with two labelled sources, 16 names and four relationships. Each source can hold one current answer per person and relationship.
+
+With the preview running, `python tools/recall-nca-relationships-check.py` checks the hosted lab, both downloads and offline inference.
+
 ## Recall NCA 1.3
 
 [Run the memory and corrections lab](https://neuralautomata.com/experiments/recall-nca-one-three/) · [Read the study](experiments/recall-nca-1.3/README.md) · [Reproduce the results](experiments/recall-nca-1.3/REPRODUCE.md)

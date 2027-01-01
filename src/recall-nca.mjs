@@ -21,3 +21,9 @@ export const ncaCorrections=[
   'Recall NCA 1.3',
   'Change one person’s favourite colour and check what a trained grid remembers about everyone else. Test corrections, delays and memory resets in your browser.'
 ];
+
+export const ncaRelationships=[
+  'recall-nca-one-four',
+  'Recall NCA 1.4',
+  'What does a trained grid remember when two people disagree? Edit a conversation, withdraw a report and test recall across four relationships in your browser.'
+];

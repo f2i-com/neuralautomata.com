@@ -20,6 +20,13 @@ const binding='recall-nca-one-two';
 const bindingOffline=resolve(root,'downloads/'+binding+'.html');
 const corrections='recall-nca-one-three';
 const correctionsOffline=resolve(root,'downloads/'+corrections+'.html');
+const relationships='recall-nca-one-four';
+const relationshipsOffline=resolve(root,'downloads/'+relationships+'.html');
+const relationshipsSource='experiments/recall-nca-1.4';
+const embeddedApps=new Map([
+  [correctionsOffline,read('experiments/recall-nca-1.3/viewer/app.js')],
+  [relationshipsOffline,read(relationshipsSource+'/viewer/app.js').replaceAll('\r\n','\n')]
+]);
 assert.ok(html.length>=11,'Run npm run build first.');
 let links=0;
 for (const page of html) {
@@ -28,12 +35,12 @@ for (const page of html) {
   assert.equal(new Set(ids).size,ids.length,'Duplicate ID on '+page);
   // The offline lab embeds the JS source, where undefined is a valid value.
   // Exclude only that exact source from the unresolved-template check.
-  const markup=resolve(root,page)===correctionsOffline
-    ?text.replace(read('experiments/recall-nca-1.3/viewer/app.js'),''):text;
+  const app=embeddedApps.get(resolve(root,page));
+  const markup=app?text.replace(app,''):text;
   assert.ok(!text.includes('@/')&&!markup.includes('undefined')&&!text.includes('localhost:'),page);
   for(const [,link] of text.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('https:'))continue;
-    if([offline,bindingOffline,correctionsOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
+    if([offline,bindingOffline,correctionsOffline,relationshipsOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
     const [asset,hash]=link.split('#');
     const [url,query]=asset.split('?');
     const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
@@ -65,7 +72,7 @@ assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),read
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const replaySource='experiments/recall-nca-1.1';
 const replayPage=read(`site/experiments/${replay}/index.html`);
-for(const slug of [replay,binding,corrections]){
+for(const slug of [replay,binding,corrections,relationships]){
   assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+slug+'/</loc>'));
   for(const path of ['','research/','experiments/']){
     assert.ok(read('site/'+path+'index.html').includes('experiments/'+slug+'/index.html'));
@@ -99,6 +106,14 @@ assert.deepEqual(readFileSync('site/data/'+corrections+'.csv'),readFileSync(corr
 assert.deepEqual(readFileSync(correctionsOffline),readFileSync(correctionsSource+'/viewer/Recall NCA 1.3.html'));
 const correctionsBundle=read('site/'+corrections+'.js');
 assert.equal(correctionsBundle,read(correctionsSource+'/viewer/engine.js')+'\n;\n'+read(correctionsSource+'/viewer/app.js'));
+const relationshipsPage=read('site/experiments/'+relationships+'/index.html');
+assert.ok(relationshipsPage.includes('downloads/'+relationships+'.html" download='));
+assert.ok(relationshipsPage.includes(relationshipsSource+'/README.md')&&relationshipsPage.includes('id="check"'));
+assert.ok(relationshipsPage.includes('../'+corrections+'/index.html'));
+assert.ok(!/<(?:style|script)>| style="/.test(relationshipsPage));
+assert.deepEqual(readFileSync('site/data/'+relationships+'.csv'),readFileSync(relationshipsSource+'/challenge.csv'));
+assert.deepEqual(readFileSync(relationshipsOffline),readFileSync(relationshipsSource+'/viewer/Recall NCA 1.4.html'));
+assert.equal(read('site/'+relationships+'.js'),read(relationshipsSource+'/viewer/engine.js')+'\n;\n'+read(relationshipsSource+'/viewer/app.js'));
 const conversation=read('site/experiments/recall-conversation/index.html');
 const viewer=read('site/experiments/recall-conversation/study.html');
 for(const path of ['','study.html'])assert.ok(sitemap.includes('https://neuralautomata.com/experiments/recall-conversation/'+path+'</loc>'));
