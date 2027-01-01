@@ -1,16 +1,23 @@
 // Publish a hosted copy without changing the frozen offline experiment.
 import {readFileSync} from 'node:fs';
 
-const viewer=new URL('../experiments/language-nca-1.1/viewer/',import.meta.url);
-const asset=file=>readFileSync(new URL(file,viewer));
-const text=file=>asset(file).toString('utf8').replaceAll('\r\n','\n');
-const slug='language-nca-one-one';
 const github='https://github.com/f2i-com/neuralautomata.com';
 
-export function buildLanguageNca11(write){
-  const scripts=['weights.js','cells.js','engine.js','middle.js','app.js'];
+export function buildLanguageLabs(write){
+  return [
+    hosted(write,'1.1','language-nca-one-one','1.0','language-nca-one'),
+    hosted(write,'1.2','language-nca-one-two','1.1','language-nca-one-one')
+  ];
+}
+
+function hosted(write,version,slug,previous,previousSlug){
+  const viewer=new URL(`../experiments/language-nca-${version}/viewer/`,import.meta.url);
+  const asset=file=>readFileSync(new URL(file,viewer));
+  const text=file=>asset(file).toString('utf8').replaceAll('\r\n','\n');
+  const source=text('index.html');
+  const scripts=[...source.matchAll(/<script src="([\w-]+\.js)"><\/script>/g)].map(m=>m[1]);
   write(slug+'.js',scripts.map(text).join('\n;\n'));
-  write('downloads/'+slug+'.html',asset('Language NCA 1.1.html'));
+  write('downloads/'+slug+'.html',asset('Language NCA '+version+'.html'));
   write(slug+'.css',text('style.css').replaceAll('url("assets/','url("fonts/')+`
 a.brand{color:var(--ink);text-decoration:none}
 a.brand:hover{color:var(--blue)}
@@ -18,14 +25,14 @@ a.brand:hover{color:var(--blue)}
 .resources a:hover{text-decoration:underline;text-underline-offset:3px}
 `);
   const links=`<div class="resources">
-    <a href="../../downloads/${slug}.html" download="Language NCA 1.1.html">Save offline lab ↓</a>
-    <a href="${github}/blob/main/experiments/language-nca-1.1/README.md">Read the study ↗</a>
-    <a href="${github}/tree/main/experiments/language-nca-1.1">Code and results ↗</a>
-    <a href="../language-nca-one/index.html">Language NCA 1.0 →</a>
+    <a href="../../downloads/${slug}.html" download="Language NCA ${version}.html">Save offline lab ↓</a>
+    <a href="${github}/blob/main/experiments/language-nca-${version}/README.md">Read the study ↗</a>
+    <a href="${github}/tree/main/experiments/language-nca-${version}">Code and results ↗</a>
+    <a href="../${previousSlug}/index.html">Language NCA ${previous} →</a>
     <a href="../recall-nca-one-eleven/index.html">Recall NCA 1.11 →</a>
   </div>`;
   const path='experiments/'+slug+'/';
-  const html=text('index.html')
+  const html=source
     .replace('<title>', '<link rel="canonical" href="https://neuralautomata.com/'+path+'">\n  <title>')
     .replaceAll('assets/mark.svg','../../mark.svg')
     .replace('href="style.css"','href="../../'+slug+'.css"')

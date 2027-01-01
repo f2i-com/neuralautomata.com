@@ -21,11 +21,12 @@ export function patternHeader(current=''){
     ${labNav(links,current||'bloom')}`;
 }
 function recallLinks(icon,compact=false){
-  const latest=['language-nca-one-one','Language NCA 1.1'];
+  const latest=['language-nca-one-two','Language NCA 1.2'];
+  const linked=['language-nca-one-one','Language NCA 1.1'];
   const language=['language-nca-one','Language NCA 1.0'];
-  return [latest,language,ncaSymmetry,ncaComparison,ncaShared,ncaLinked,ncaDirection,ncaContext,ncaLanguage,ncaRelationships,ncaCorrections,ncaBinding,ncaReplay,nca].map(([slug,title],i)=>{
+  return [latest,linked,language,ncaSymmetry,ncaComparison,ncaShared,ncaLinked,ncaDirection,ncaContext,ncaLanguage,ncaRelationships,ncaCorrections,ncaBinding,ncaReplay,nca].map(([slug,title])=>{
     const action=slug===ncaReplay[0]?'Replay':'Try';
-    const label=compact&&i>2?title.replace('Recall NCA ',''):title;
+    const label=compact&&slug!==ncaSymmetry[0]?title.replace('Recall NCA ',''):title;
     return `<a href="@/experiments/${slug}/index.html"${compact?` aria-label="${title}"`:' class="more"'}>${compact?'':action+' '}${label} ${icon('right',compact?14:18)}</a>`;
   }).join('');
 }
