@@ -12,6 +12,16 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Recall NCA 1.6
+
+[Compare the two models](https://neuralautomata.com/experiments/recall-nca-one-six/) · [Read the study](experiments/recall-nca-1.6/README.md) · [Reproduce the results](experiments/recall-nca-1.6/REPRODUCE.md)
+
+Try a correction after another speaker interrupts. Ask where Zoë lives, then check whether her job stayed the same. In the [transplant experiment](experiments/recall-nca-1.6/transition/README.md), swap memory cells and vary the wait before reading the answer. **Save offline lab** includes both experiments.
+
+On [60 questions in 12 new dialogues](experiments/recall-nca-1.6/finalpanel/README.md), each tested across five training seeds, Recall NCA 1.6 answered 293 of 300 correctly. Version 1.5 answered 168 of 300 correctly. Unfamiliar phrasing can still reverse who follows whom.
+
+With the preview running, `python -B tools/recall-nca-context-check.py` checks the hosted lab, both downloads and offline inference.
+
 ## Recall NCA 1.5
 
 [Run the English conversation lab](https://neuralautomata.com/experiments/recall-nca-one-five/) · [Read the study](experiments/recall-nca-1.5/README.md) · [Reproduce the results](experiments/recall-nca-1.5/REPRODUCE.md)

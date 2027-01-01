@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<title>Recall NCA 1.6 · Neural Automata</title>
+</head>
+<body>
+<header><div class="wrap line">
+  <div class="brand"><img src="assets/mark.svg" alt="" width="31" height="31">Neural Automata</div>
+  <div class="local"><i></i>Local inference</div>
+  <button class="link" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9c.6-3.7 6.1-2.8 5.3.6-.4 1.7-2.7 4-2.7 5M12 17v.05"/></svg>How it works</button>
+</div></header>
+<main class="wrap">
+  <div class="heading line">
+    <div><h1>Recall NCA 1.6<span></span></h1><p id="subtitle">Can the grid follow a correction when the speaker leaves out the name?</p></div>
+    <label id="pick">Conversation<span class="choice"><select id="preset" aria-label="Example conversation"></select></span></label>
+    <label id="scenario" hidden>Experiment<span class="choice"><select id="mode">
+      <option value="both">Edit both reports</option>
+      <option value="A">Edit source A only</option>
+      <option value="B">Edit source B only</option>
+      <option value="real">Genuine disagreement</option>
+      <option value="correction">Ordinary correction</option>
+      <option value="clone">Stable mixed copy</option>
+      <option value="missing">Both reports withdrawn</option>
+    </select></span></label>
+  </div>
+  <p role="alert" id="loading">Loading the local models…</p>
+  <section id="lab" hidden aria-label="Recall experiments">
+    <nav aria-label="Lab views">
+      <button data-view="conversation" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v12H9l-6 4V5a1 1 0 0 1 1-1zM8 9h8m-8 4h5"/></svg>Conversation</button>
+      <button data-view="people" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16m6-16v16M3 15h18"/></svg>People &amp; facts</button>
+      <button data-view="transplant" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></svg>Transplants</button>
+    </nav>
+    <div id="alert" role="alert" hidden></div>
+    <section class="panel" id="conversation" aria-label="Conversation">
+      <div class="transcript">
+        <div class="line"><h2>Transcript</h2><button class="link" id="editAll"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L20 7l-3-3L5 16zm10-13 3 3"/></svg>Edit text</button></div>
+        <ol id="turns" aria-label="Select a line to inspect its meaning"></ol>
+        <form id="addForm" class="inputbar"><input id="message" aria-label="Add a speaker and sentence" autocomplete="off" placeholder="Jin: I take that back." required><button type="submit" aria-label="Add line" id="add"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></form>
+        <div class="line"><p id="lineInfo"></p><button id="parse" class="link">Inspect all turns <span>→</span></button></div>
+      </div>
+      <div class="reading">
+        <form id="askForm">
+          <label for="ask">Ask the grid</label>
+          <div class="inputbar"><input id="ask" autocomplete="off" placeholder="Where does Zoë live?" required><button type="submit" class="primary">Ask <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+        </form>
+        <div id="answers" class="pair" aria-live="polite"></div>
+        <div class="line rowHead"><h3>Active reports in 1.6</h3><span class="mono" id="field"></span></div>
+        <div id="sources"></div>
+        <div class="line rowHead"><h3 id="contextTitle">Interpretation</h3><button id="inspect" class="link">Compare readings</button></div>
+        <div id="reason" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="panel block" id="people" hidden aria-label="People and facts">
+      <div class="line"><h2>Remembered facts</h2><span id="counts" class="mono"></span></div>
+      <p>Select a field to ask about it. The table shows current answers from 1.6. A shaded cell marks a different answer in 1.5.</p>
+      <div class="scroll" tabindex="0" aria-label="Current answers"><table id="facts"></table></div>
+      <div class="line"><h3>Speaker slots</h3><span class="mono" id="slots"></span></div><div id="registry"></div>
+      <p>Speakers and people have separate slots. Names are allocated as reports arrive. A question alone adds no one to memory.</p>
+    </section>
+    <section class="panel" id="transplant" hidden aria-label="Memory transplants">
+      <div id="controls">
+        <div class="line"><h2>Who does Will trust?</h2><button class="link" id="reset">Reset</button></div>
+        <p id="scenarioText"></p>
+        <div class="pair" id="settings"><label>Frozen model<span class="choice"><select id="seed"><option value="1">Seed 1</option><option value="2">Seed 2</option><option value="3">Seed 3</option><option value="4">Seed 4</option><option value="5">Seed 5</option></select></span></label>
+          <label>Mixing rate<span class="choice"><select id="rate"><option value="0">0%</option><option value="0.1">10%</option><option value="0.2" selected>20%</option><option value="0.4">40%</option></select></span></label></div>
+        <div id="options">
+          <div class="line"><label for="mask">Edited cells</label><button class="link" id="invert">Invert mask</button></div>
+          <span class="choice"><select id="mask">
+            <option value="input">Input only</option><option value="reader">Reader only</option>
+            <option value="inverse">All except input</option><option value="all">All 16 cells</option>
+            <option value="none">No cells</option><option value="custom" hidden disabled>Custom</option>
+          </select></span>
+          <label class="line" for="strength">Edit strength<output class="mono" id="alpha"></output></label>
+          <input id="strength" type="range" min="0" max="1" step=".25" value="1">
+        </div>
+        <div class="line"><h3 id="gridTitle">Before the question</h3><span class="mono" id="gridClock"></span></div>
+        <div class="pair" id="grids">
+          <div><div class="grid" id="gridA" role="group" aria-label="Source A cells"></div><h4>Source A</h4></div>
+          <div><div class="grid" id="gridB" role="group" aria-label="Source B cells"></div><h4>Source B</h4></div>
+        </div>
+        <p class="note" id="gridHint"></p>
+        <div class="line" id="maskInfo"><span id="selected" class="mono"></span><button class="link" id="undo">Undo mask</button></div>
+      </div>
+      <div id="timelines">
+        <div class="line" id="clockLine"><h2 id="clock">Wait 21 ticks</h2><div class="line" id="jump"><button data-lag="0">0</button><button data-lag="21">21</button><button data-lag="64">64</button></div></div>
+        <div class="line playback">
+          <button class="primary" id="play">Play</button>
+          <button class="step" id="prev" aria-label="One tick earlier">−</button>
+          <input type="range" min="0" max="64" value="21" id="wait" aria-label="Quiet ticks before asking">
+          <button class="step" id="next" aria-label="One tick later">+</button>
+        </div>
+        <p id="readClock" class="mono"></p>
+        <div class="pair" id="judgement" aria-live="polite"></div>
+        <div class="line rowHead"><h3>Inside the reader</h3><button id="allScores" class="link">Inspect scores</button></div>
+        <div class="masses" id="mass"></div>
+        <div class="line trend"><h3>Scores by wait</h3><span class="mono">Quiet ticks</span></div>
+        <div id="plot" role="img" aria-label="Predictions over 65 waits"></div>
+        <div class="key"><span>Frozen Conflict</span><span>New Conflict</span><span>Unsettled</span></div>
+        <div class="line summary"><p id="explanation"></p><button id="seeds" class="link">All five seeds →</button></div>
+      </div>
+    </section>
+    <div class="line after"><p id="tip"></p>
+      <button id="save" class="link"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16"/></svg>Export setup</button>
+    </div>
+  </section>
+  <footer class="line"><span>Neural Automata · Recall NCA 1.6</span><span>Conversation and memory</span></footer>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <form id="editorForm">
+    <div class="line"><h2 id="editorTitle">Edit transcript</h2><button type="button" class="link close" aria-label="Close">×</button></div>
+    <p>Write one sentence per line. Put the speaker’s name before a colon. A skipped line leaves memory unchanged.</p>
+    <textarea id="draft" rows="11" aria-label="Transcript" required></textarea><p id="editorNotice" role="alert" hidden></p>
+    <div class="line"><button type="button" class="close">Cancel</button><button id="apply" class="primary" type="submit">Use transcript</button></div>
+  </form>
+</dialog>
+<dialog id="detail" aria-labelledby="title">
+  <div class="line"><h2 id="title"></h2><button class="link close" aria-label="Close">×</button></div>
+  <div id="content"></div>
+</dialog>
+<script src="engine.js"></script>
+<script src="../transition/engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

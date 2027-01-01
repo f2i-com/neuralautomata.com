@@ -26,7 +26,11 @@ const relationshipsSource='experiments/recall-nca-1.4';
 const languageLab='recall-nca-one-five';
 const languageOffline=resolve(root,'downloads/'+languageLab+'.html');
 const languageSource='experiments/recall-nca-1.5';
+const contextLab='recall-nca-one-six';
+const contextOffline=resolve(root,'downloads/'+contextLab+'.html');
+const contextSource='experiments/recall-nca-1.6';
 const embeddedApps=new Map([
+  [contextOffline,read(contextSource+'/viewer/app.js').replaceAll('\r\n','\n')],
   [languageOffline,read(languageSource+'/viewer/app.js').replaceAll('\r\n','\n')],
   [correctionsOffline,read('experiments/recall-nca-1.3/viewer/app.js')],
   [relationshipsOffline,read(relationshipsSource+'/viewer/app.js').replaceAll('\r\n','\n')]
@@ -44,7 +48,7 @@ for (const page of html) {
   assert.ok(!text.includes('@/')&&!markup.includes('undefined')&&!text.includes('localhost:'),page);
   for(const [,link] of text.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('https:'))continue;
-    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
+    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
     const [asset,hash]=link.split('#');
     const [url,query]=asset.split('?');
     const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
@@ -76,7 +80,7 @@ assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),read
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const replaySource='experiments/recall-nca-1.1';
 const replayPage=read(`site/experiments/${replay}/index.html`);
-for(const slug of [replay,binding,corrections,relationships,languageLab]){
+for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab]){
   assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+slug+'/</loc>'));
   for(const path of ['','research/','experiments/']){
     assert.ok(read('site/'+path+'index.html').includes('experiments/'+slug+'/index.html'));
@@ -126,6 +130,14 @@ assert.ok(!/<(?:style|script)>| style="/.test(languagePage));
 assert.deepEqual(readFileSync('site/data/'+languageLab+'.csv'),readFileSync(languageSource+'/fresh/summary.csv'));
 assert.deepEqual(readFileSync(languageOffline),readFileSync(languageSource+'/viewer/Recall NCA 1.5.html'));
 assert.equal(read('site/'+languageLab+'.js'),read(languageSource+'/viewer/engine.js')+'\n;\n'+read(languageSource+'/viewer/app.js'));
+const contextPage=read('site/experiments/'+contextLab+'/index.html');
+assert.ok(contextPage.includes('downloads/'+contextLab+'.html" download='));
+assert.ok(contextPage.includes(contextSource+'/README.md')&&contextPage.includes('id="askForm"'));
+assert.ok(contextPage.includes('../'+languageLab+'/index.html'));
+assert.ok(!/<(?:style|script)>| style="/.test(contextPage));
+assert.deepEqual(readFileSync('site/data/'+contextLab+'.csv'),readFileSync(contextSource+'/results/final.csv'));
+assert.deepEqual(readFileSync(contextOffline),readFileSync(contextSource+'/viewer/Recall NCA 1.6.html'));
+assert.equal(read('site/'+contextLab+'.js'),read(contextSource+'/viewer/engine.js')+'\n;\n'+read(contextSource+'/transition/engine.js')+'\n;\n'+read(contextSource+'/viewer/app.js'));
 const conversation=read('site/experiments/recall-conversation/index.html');
 const viewer=read('site/experiments/recall-conversation/study.html');
 for(const path of ['','study.html'])assert.ok(sitemap.includes('https://neuralautomata.com/experiments/recall-conversation/'+path+'</loc>'));

@@ -33,3 +33,9 @@ export const ncaLanguage=[
   'Recall NCA 1.5',
   'Enter a short conversation, ask about unfamiliar names and test what happens when you change one cell in a trained memory grid.'
 ];
+
+export const ncaContext=[
+  'recall-nca-one-six',
+  'Recall NCA 1.6',
+  'Try pronouns and corrections in a short conversation. Swap a memory cell between two grids and watch how the answer changes over time.'
+];
