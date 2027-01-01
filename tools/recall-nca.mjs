@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
-import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection,ncaLinked} from '../src/recall-nca.mjs';
+import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection,ncaLinked,ncaShared} from '../src/recall-nca.mjs';
 import {loadLab} from '../experiments/recall-nca-1.0/web/inference.mjs';
 
 const [slug,title,description]=nca;
@@ -98,6 +98,11 @@ export function buildRecallLinked(write){
   return buildViewer(write,ncaLinked,'1.8',engines,'results/answers.csv','lab',ncaDirection);
 }
 
+export function buildRecallShared(write){
+  const engines=['../previous/viewer/engine.js','engine.js','flow.js','sharing.js'];
+  return buildViewer(write,ncaShared,'1.9',engines,'results/answers.csv','lab',ncaLinked);
+}
+
 function buildViewer(write,study,version,script,results,download,previous,extras=[]){
   const [slug,title,description]=study;
   const source='experiments/recall-nca-'+version;
@@ -117,7 +122,7 @@ function buildViewer(write,study,version,script,results,download,previous,extras
     // The hosted graph reflows on selection, tab changes and font readiness.
     // Track viewport changes separately. Observing the graph's own height can
     // cause a WebKit resize loop while external fonts load.
-    return study===ncaLinked&&file==='flow.js'
+    return (study===ncaLinked||study===ncaShared)&&file==='flow.js'
       ?code.replace('new ResizeObserver(()=>layout()).observe(container)','window.addEventListener("resize",()=>requestAnimationFrame(()=>layout()))')
       :code;
   });
@@ -126,7 +131,7 @@ function buildViewer(write,study,version,script,results,download,previous,extras
 .brand{color:inherit;text-decoration:none}
 .brand:hover,footer a,.resources a{color:var(--blue)}
 footer,.resources{flex-wrap:wrap}
-.resources{display:flex;gap:12px 24px;${[ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection,ncaLinked].includes(study)?'margin-top:24px':'padding-bottom:22px'};font-size:14px;font-weight:530}
+.resources{display:flex;gap:12px 24px;${[ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection,ncaLinked,ncaShared].includes(study)?'margin-top:24px':'padding-bottom:22px'};font-size:14px;font-weight:530}
 footer a,.resources a{text-decoration:none}
 footer a:hover,.resources a:hover{text-decoration:underline}
 `);

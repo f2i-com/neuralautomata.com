@@ -1,0 +1,147 @@
+# roles r01
+Jori: At the depot, Elvan is helped by Maëlys.
+? Maëlys | Who helps Elvan?
+Siv: Elvan, in turn, helps Rúnar.
+? Rúnar | Who does Elvan help?
+Jori: As for Maëlys, she's the one Rúnar trusts.
+? Maëlys | Who does Rúnar trust?
+Siv: On the way home, it's Elvan that Maëlys follows.
+? Unknown | Who follows Maëlys?
+Jori: Rúnar is followed by Elvan.
+? Elvan | Who follows Rúnar?
+
+# roles r02
+Hedda: The one person Olek trusts is Zélie.
+? Zélie | Who does Olek trust?
+Nerin: Well, Olek's trusted by Zélie too.
+? Olek | Who does Zélie trust?
+Hedda: It's Olek that Basim helps on busy days.
+? Basim | Who helps Olek?
+Nerin: And Basim is the one Zélie helps.
+? Basim | Who does Zélie help?
+Aino: I heard a different story from the night crew. Olek trusts Basim.
+? Conflict | Who does Olek trust?
+
+# roles r03
+Lumi: In that long line of bikes, Nuala is followed by Dário and Dário is followed by Keshet.
+? Dário | Who follows Nuala?
+Iven: I can just make out the last rider.
+Lumi: That's Vesa at the back. Keshet's the one Vesa follows.
+? Keshet | Who does Vesa follow?
+Iven: Dário's the one Nuala helps with repairs.
+? Nuala | Who helps Dário?
+Lumi: As for Vesa, he's helped by Keshet.
+? Unknown | Who does Vesa help?
+Iven: With directions, the person Dário trusts is Vesa.
+? Vesa | Who does Dário trust?
+
+# chat c01
+Ravi: I've got six mugs left for the cousins.
+Zora: I finally heard from Tómas. He lives in Darwin now and works as a baker.
+? Darwin | Where does Tómas live?
+Ravi: I keep getting those cousins mixed up. Mireia lives in Perth, but she's a pilot just like Umut.
+? pilot | What does Mireia do for work?
+Zora: Umut's in Hobart for the weekend. Home for him is Sydney.
+? Sydney | Which city does Umut live in?
+Ravi: For the new mugs, Tómas likes green and Mireia likes gold.
+? green | Which colour does Tómas like?
+Zora: I've put one aside for each. Umut asked for a plain mug, no lettering.
+? Unknown | What colour does Umut like?
+
+# chat c02
+Mika: The red van is borrowed. Lærke likes blue, and she works as a nurse.
+? blue | What colour does Lærke like?
+Anouk: Lærke helps Ilyas with forms, while Ilyas helps Sora with the shopping.
+? Sora | Who does Ilyas help?
+Mika: Sora lives in Hobart and works as a teacher. Ilyas works as a baker.
+? teacher | What job does Sora have?
+Anouk: Hold on, Sora's a nurse. The teacher is Lærke.
+? Conflict | What does Sora do for a living?
+Mika: We'll sort it out after lunch. Ilyas lives in Darwin, by the way.
+? Lærke | Who helps Ilyas?
+
+# chat c03
+Pınar: That photo was taken in Sydney. Eero lives in Perth and his sister Olena lives in Darwin.
+? Darwin | Where does Olena live?
+Miro: Eero is a pilot and Olena a baker. I love those matching aprons.
+? pilot | What is Eero's job?
+Pınar: The red one's for Fahri. Olena prefers blue, but Eero's favourite colour is gold.
+? blue | Which colour does Olena prefer?
+Miro: I spoke to Fahri in Perth yesterday. He lives in Hobart and works as a teacher.
+? Hobart | Where's home for Fahri?
+Pınar: Olena helps Eero out most weekends and trusts Fahri with the keys.
+? Fahri | Who does Olena trust?
+
+# revisions v01
+Tove: I've got the address book open. Nélio lives in Darwin.
+? Darwin | Where does Nélio live?
+Maren: Hang on, Nélio lives in Perth.
+? Conflict | Where is Nélio living?
+Tove: Ah, wrong address book. Scratch what I said about where Nélio lives.
+? Perth | Where does Nélio live?
+Maren: Actually I've muddled the street names too. Nélio lives in Sydney, not Perth.
+? Sydney | Which city does Nélio live in?
+Maren: You know what, I take back my whole claim about Nélio's address. I'm guessing.
+? Unknown | Where does Nélio live?
+
+# revisions v02
+Gabi: Here's what I've got. Zsófi helps Elio and follows Malou.
+? Elio | Who does Zsófi help?
+Declan: That's half right. Zsófi follows Elio.
+? Conflict | Who does Zsófi follow?
+Gabi: Oh, yep. Swap those two on my list. Zsófi follows Elio and helps Malou.
+? Malou | Who gets help from Zsófi?
+Declan: Forget what I said about who Zsófi follows. I wasn't there.
+? Elio | Who does Zsófi follow?
+Gabi: I take back the bit about who Zsófi helps. That column was blank.
+? Unknown | Who does Zsófi help?
+
+# revisions v03
+Siân: Imani works as a nurse, and her favourite colour's red.
+? nurse | What does Imani do for work?
+Anja: Nope, Imani's a pilot. We do agree she likes red.
+? Conflict | What is Imani's job?
+Siân: I was looking at the wrong badge. Imani's a pilot, you're right.
+? pilot | What does Imani do for a living?
+Anja: My mistake about the colour though. Imani likes green now.
+? Conflict | What colour does Imani like?
+Siân: Fair enough. I retract my claim that Imani likes red.
+? green | What colour does Imani like?
+
+# mixed m01
+Kito: Of the two who got off in Hobart, Áine is a nurse and Brais is a baker.
+? baker | Which job does Brais have?
+Alva: Neither lives there. Áine calls Perth home, Brais calls Darwin home.
+? Perth | In which city does Áine live?
+Kito: Brais is the one Áine trusts, even though it's Nika she helps.
+? Nika | Who does Áine help?
+Alva: Nika, for her part, trusts Áine and follows Brais.
+? Áine | Who is trusted by Nika?
+Kito: I got their jobs backwards. Áine bakes for a living and Brais works as a nurse.
+? nurse | What's Brais's job now?
+
+# mixed m02
+Raisa: When the track splits, Sölvi follows Tarek, who follows Yara.
+? Sölvi | Who follows Tarek?
+Yori: Yara's the one Tarek trusts. Sölvi, on the other hand, trusts Edda.
+? Yara | Who does Tarek trust?
+Raisa: Wait, I got the order wrong. Tarek follows Edda. Sölvi still follows Tarek.
+? Unknown | Who follows Yara?
+Yori: Edda's helped by Yara, while Sölvi gets help from Edda.
+? Edda | Who helps Sölvi?
+Raisa: It's Tarek who helps Yara down the steep bits.
+? Yara | Who helps Edda?
+
+# mixed m03
+Bela: The one with the blue scarf is Núria. Red's her favourite colour, though.
+? red | What's Núria's favourite colour?
+Oren: As for Ludo and Núria, they live in Hobart and Sydney, respectively.
+? Hobart | Where does Ludo live?
+Bela: That flight was out of Perth.
+Oren: That's a long trip.
+Bela: Yep. Núria lives in Darwin.
+? Conflict | What city is Núria's home?
+Oren: Hang on, drop my bit about where Núria lives. Ludo's address stands.
+? Darwin | Where does Núria live?
+Bela: Ludo, incidentally, is a teacher. He trusts Núria, who trusts Pål.
+? Núria | Who does Ludo trust?

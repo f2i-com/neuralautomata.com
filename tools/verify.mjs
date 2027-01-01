@@ -35,7 +35,11 @@ const directionSource='experiments/recall-nca-1.7';
 const linkedLab='recall-nca-one-eight';
 const linkedOffline=resolve(root,'downloads/'+linkedLab+'.html');
 const linkedSource='experiments/recall-nca-1.8';
+const sharedLab='recall-nca-one-nine';
+const sharedOffline=resolve(root,'downloads/'+sharedLab+'.html');
+const sharedSource='experiments/recall-nca-1.9';
 const embeddedApps=new Map([
+  [sharedOffline,['app.js','flow.js','sharing.js'].map(file=>read(sharedSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [linkedOffline,['app.js','flow.js'].map(file=>read(linkedSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [directionOffline,['app.js','pool.js'].map(file=>read(directionSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [contextOffline,read(contextSource+'/viewer/app.js').replaceAll('\r\n','\n')],
@@ -59,7 +63,7 @@ for (const page of html) {
   const tags=text.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,'$1</script>');
   for(const [,link] of tags.matchAll(/\s(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('https:'))continue;
-    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline,linkedOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
+    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline,linkedOffline,sharedOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
     const [asset,hash]=link.split('#');
     const [url,query]=asset.split('?');
     const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
@@ -91,7 +95,7 @@ assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),read
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const replaySource='experiments/recall-nca-1.1';
 const replayPage=read(`site/experiments/${replay}/index.html`);
-for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab]){
+for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab]){
   assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+slug+'/</loc>'));
   for(const path of ['','research/','experiments/']){
     assert.ok(read('site/'+path+'index.html').includes('experiments/'+slug+'/index.html'));
@@ -168,6 +172,17 @@ assert.deepEqual(readFileSync(linkedOffline),readFileSync(linkedSource+'/viewer/
 const linkedScripts=['baseline/viewer/engine.js','viewer/engine.js','viewer/flow.js','viewer/app.js'];
 const linkedBundle=linkedScripts.map(file=>read(linkedSource+'/'+file)).join('\n;\n');
 assert.equal(read('site/'+linkedLab+'.js'),linkedBundle.replace('new ResizeObserver(()=>layout()).observe(container)',
+  'window.addEventListener("resize",()=>requestAnimationFrame(()=>layout()))'));
+const sharedPage=read('site/experiments/'+sharedLab+'/index.html');
+assert.ok(sharedPage.includes('downloads/'+sharedLab+'.html" download='));
+assert.ok(sharedPage.includes(sharedSource+'/README.md')&&sharedPage.includes('id="askForm"'));
+assert.ok(sharedPage.includes('../'+linkedLab+'/index.html'));
+assert.ok(!/<(?:style|script)>| style="/.test(sharedPage));
+assert.deepEqual(readFileSync('site/data/'+sharedLab+'.csv'),readFileSync(sharedSource+'/results/answers.csv'));
+assert.deepEqual(readFileSync(sharedOffline),readFileSync(sharedSource+'/viewer/Recall NCA 1.9.html'));
+const sharedScripts=['previous/viewer/engine.js','viewer/engine.js','viewer/flow.js','viewer/sharing.js','viewer/app.js'];
+const sharedBundle=sharedScripts.map(file=>read(sharedSource+'/'+file)).join('\n;\n');
+assert.equal(read('site/'+sharedLab+'.js'),sharedBundle.replace('new ResizeObserver(()=>layout()).observe(container)',
   'window.addEventListener("resize",()=>requestAnimationFrame(()=>layout()))'));
 const conversation=read('site/experiments/recall-conversation/index.html');
 const viewer=read('site/experiments/recall-conversation/study.html');

@@ -59,3 +59,8 @@ experiments/recall-nca-1.8/** -text whitespace=cr-at-eol
 # Preserve the original blank line in the app and its standalone copy.
 experiments/recall-nca-1.8/viewer/app.js -text whitespace=cr-at-eol,-blank-at-eol
 "experiments/recall-nca-1.8/viewer/Recall NCA 1.8.html" -text whitespace=cr-at-eol,-blank-at-eol
+experiments/recall-nca-1.9/** -text whitespace=cr-at-eol
+# Preserve the Markdown hard break and embedded JavaScript from the archive.
+experiments/recall-nca-1.9/README.md -text whitespace=cr-at-eol,-blank-at-eol
+experiments/recall-nca-1.9/viewer/app.js -text whitespace=cr-at-eol,-blank-at-eol
+"experiments/recall-nca-1.9/viewer/Recall NCA 1.9.html" -text whitespace=cr-at-eol,-blank-at-eol

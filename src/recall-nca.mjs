@@ -51,3 +51,9 @@ export const ncaLinked=[
   'Recall NCA 1.8',
   'Give the grid several facts in one sentence. Inspect which names it links to each fact and see what it remembers after you erase a cell.'
 ];
+
+export const ncaShared=[
+  'recall-nca-one-nine',
+  'Recall NCA 1.9',
+  'Try shared wording across speakers. Trace which fact the model copies from memory and compare its answers with Recall NCA 1.8.'
+];
