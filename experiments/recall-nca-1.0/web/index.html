@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recall NCA 1.0 · Neural Automata</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<main class="nca">
+  <header>
+    <div class="wrap mast">
+      <div class="brand"><img src="assets/mark.svg" width="32" height="32" alt="">Neural Automata</div>
+      <nav aria-label="Recall NCA 1.0">
+        <button id="experimentTab" aria-controls="experiment" aria-pressed="true">Experiment</button>
+        <button id="benchmarksTab" aria-controls="benchmarks" aria-pressed="false">Benchmarks</button>
+        <button id="guideTab" aria-controls="guide" aria-pressed="false">Guide</button>
+      </nav>
+      <div class="runtime"><i id="dot"></i><span id="backend" role="status">Loading models…</span></div>
+    </div>
+  </header>
+  <section class="wrap" id="experiment">
+    <div class="intro">
+      <h1>Recall NCA 1.0<span class="period"></span></h1>
+      <p>Can two neural grids remember who likes which colour?</p>
+    </div>
+    <div class="instrument">
+      <div class="monitor">
+        <div class="topline">
+          <h2>Dual grid<small id="mode" hidden>Interrupted</small></h2>
+          <div class="switch" role="group" aria-label="Show grid data">
+            <button id="activation" aria-pressed="true">Activation</button>
+            <button id="rules" aria-pressed="false">Rule selection</button>
+          </div>
+        </div>
+        <div class="stage">
+          <figure>
+            <figcaption><span><i class="blueKey"></i>Processing</span><small>4 × 4</small></figcaption>
+            <canvas id="fast" width="512" height="512" tabindex="0" aria-label="Processing cells. Tap a cell or use the arrow keys to inspect it."></canvas>
+          </figure>
+          <svg class="bridge" viewBox="0 0 38 26" aria-hidden="true">
+            <path d="M2 7h33l-6-6m6 18H2l6 6"/>
+          </svg>
+          <figure>
+            <figcaption><span><i class="tealKey"></i>Memory</span><small>4 × 4</small></figcaption>
+            <canvas id="slow" width="512" height="512" tabindex="0" aria-label="Memory cells. Tap a cell or use the arrow keys to inspect it."></canvas>
+          </figure>
+        </div>
+        <div class="scale" id="legend">
+          <span id="activationKey">−1 <i class="scaleBar"></i> +1</span>
+          <span id="ruleKey" hidden><i class="rule1"></i>Rule 1<i class="rule2"></i>Rule 2<i class="rule3"></i>Rule 3</span>
+          <span id="hint">Select a cell to inspect it</span>
+        </div>
+        <div class="inspector" id="inspector" hidden>
+          <button id="close" aria-label="Close inspector">×</button>
+          <h3 id="inspectTitle"></h3>
+          <p id="inspectGates"></p>
+          <p id="inspectState"></p>
+        </div>
+        <div class="transport">
+          <div class="strip">
+            <div class="tokens" id="tokens" role="group" aria-label="Jump to a token and replay from a clean grid"></div>
+            <span class="mono" id="count"></span>
+          </div>
+          <div class="controls">
+            <button id="play" class="primary" disabled>
+              <svg id="playIcon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5l11 6.5-11 6.5Z"/></svg>
+              <svg id="pauseIcon" hidden viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h3v12H5zM12 4h3v12h-3z"/></svg>
+              <span id="playText">Play</span>
+            </button>
+            <button id="step" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l8 6-8 6zM15 4v12"/></svg>Step</button>
+            <button id="reset" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 1 6"/></svg>Reset</button>
+            <label for="speed">Speed</label>
+            <select id="speed" aria-label="Playback speed">
+              <option value="1500">0.5×</option>
+              <option value="750" selected>1×</option>
+              <option value="375">2×</option>
+              <option value="188">4×</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <aside>
+        <div class="compose">
+          <div class="topline">
+            <h2><label for="entry">Input sequence</label></h2>
+            <select id="examples" aria-label="Load example">
+              <option value="">Examples</option>
+              <option value="will">Ask Will</option>
+              <option value="bill">Ask Bill</option>
+              <option value="swap">Swap colours</option>
+              <option value="correct">Correction</option>
+              <option value="delay">Distraction</option>
+              <option value="triple">Third person</option>
+              <option value="passive">New phrasing</option>
+              <option value="unknown">New names</option>
+            </select>
+          </div>
+          <textarea id="entry" rows="2" maxlength="240" spellcheck="false" autocomplete="off" aria-describedby="scope">Will likes red. Bill likes gold. Will likes</textarea>
+          <div class="runbar">
+            <span id="scope" role="status">Loading…</span>
+            <button id="run" disabled>Run<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="pred">
+          <h2>Colour probabilities</h2>
+          <div id="distribution"></div>
+        </div>
+        <div class="compare">
+          <h2>Model comparison</h2>
+          <div id="comparison" aria-live="polite"></div>
+        </div>
+      </aside>
+    </div>
+    <section class="intervene">
+      <div class="memoryTitle">
+        <h2>Memory test</h2>
+        <div class="switch" role="group" aria-label="Dual grid training">
+          <button id="standard" aria-pressed="true">Standard</button>
+          <button id="interrupted" aria-pressed="false">Interrupted</button>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="clearFast" disabled>Clear fast</button>
+        <select id="fraction" aria-label="Fraction of memory cells to erase">
+          <option value="0.125">12.5%</option><option selected value="0.25">25%</option>
+          <option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option>
+        </select>
+        <button id="damage" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 12h5v5h-5zM3 12h5v5H3zM12 3l5 5m0-5l-5 5"/></svg>Damage</button>
+        <button id="sleep" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 12A7.4 7.4 0 0 1 8 3a7.3 7.3 0 1 0 9 9Z"/></svg>Sleep</button>
+        <button id="undo" disabled>Restore</button>
+      </div>
+      <p id="change" role="status">Select the sixth token, then clear the fast grid. Can the memory grid carry the answer?</p>
+    </section>
+  </section>
+  <section class="wrap" id="benchmarks" hidden>
+    <div class="intro">
+      <h1>Benchmarks<span class="period"></span></h1>
+      <p>Which models can answer both questions about the same pair of people?</p>
+    </div>
+    <div class="results">
+      <h2>Two names, two colours</h2>
+      <p>Each test uses 240 held-out questions. Paired accuracy counts only the 96 contexts with different colours. A pair scores one point when the model gets both names right.</p>
+      <p class="scrollHint">Scroll across the table for model size and speed.</p>
+      <div class="tablewrap" tabindex="0" aria-label="Model benchmark results">
+        <table>
+          <thead><tr><th>Model</th><th>Accuracy</th><th>Paired</th><th>Parameters</th><th>Seeds</th><th>Train tok/s</th><th>Infer tok/s</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="method"></p>
+      <p>Training and inference throughput come from the recorded runs. A dash marks an unavailable or inapplicable measurement.</p>
+    </div>
+    <section class="results study">
+      <div class="topline">
+        <h2>Dual grid training</h2>
+        <div class="switch" role="group" aria-label="Compare objectives">
+          <button id="retention" aria-pressed="true">Retention</button>
+          <button id="novel" aria-pressed="false">New inputs</button>
+          <button id="training" aria-pressed="false">Training loss</button>
+        </div>
+      </div>
+      <p id="studyNote"></p>
+      <div class="chartKey"><span><i class="blueKey"></i>Standard</span><span><i class="tealKey"></i>Interrupted</span><span><i class="rule3"></i>Interrupted without sleep</span></div>
+      <div id="chart"></div>
+      <p id="studyResult"></p>
+    </section>
+    <div class="notes">
+      <div><h2>The last-colour shortcut</h2><p>Predicting the second colour every time gets 60% of these questions right. That strategy fails every distinct-colour pair. Try changing the final name while keeping the two facts fixed.</p></div>
+      <div><h2>What the controls know</h2><p>The programmed stores receive structured facts and queries. They can read a value directly. The neural grids see tokens and have to learn the association from examples.</p></div>
+    </div>
+  </section>
+  <section class="wrap" id="guide" hidden>
+    <div class="intro">
+      <h1>Experiment guide<span class="period"></span></h1>
+      <p>All three cellular models run on this device. Each predicts one of four colours.</p>
+    </div>
+    <div class="notes">
+      <div>
+        <h2>Change the question</h2>
+        <p>Enter two facts and finish with a name followed by “likes”. Try Will, Bill, Maya, Tess, Luca or Noor with red, blue, green or gold. Select Run, then change just the last name and run again.</p>
+        <p>Examples include a correction, a distraction and new phrasing. Unknown words share the token &lt;unk&gt;. The model cannot tell two unseen names apart. Punctuation and case have no effect.</p>
+      </div>
+      <div>
+        <h2>Follow the cells</h2>
+        <p>Each grid has 16 cells. The smaller tiles within a cell show its signed channel values in row order. Pale tiles are negative and deep shades are positive. Contrast increases near zero to show small changes.</p>
+        <p>Rule selection shows the most strongly weighted rule in each cell. The three stripes show the full mixture. Select a cell for its channel values, root mean square (RMS) activity and gate probabilities.</p>
+      </div>
+      <div>
+        <h2>Replay a sequence</h2>
+        <p>Step advances by one token. Pause to inspect the current prediction. Selecting a word rebuilds the sequence through that word, clearing any interventions. Reset clears both grids and keeps the input.</p>
+        <p>Colour probabilities come from the dual grid. Model comparison gives each architecture’s top prediction at the same token. Intermediate predictions are exploratory because the question may still be incomplete.</p>
+      </div>
+      <div>
+        <h2>Test the memory</h2>
+        <p>Select the sixth word to pause just before the question. Clear fast erases the processing grid. Damage zeros a selected share of the memory cells. Sleep updates only the slow grid, without adding a word. Finish the question, then select Restore to replay without interventions.</p>
+        <p>Interrupted training cleared the fast grid, dropped an average of 25% of memory cells and ran one sleep cycle before the query in half the training examples. Switching checkpoints replays the current tokens from a clean state. The slow grid holds numerical patterns during a run. No dictionary supplies the answers.</p>
+      </div>
+    </div>
+  </section>
+  <footer class="wrap" id="localLinks">
+    <span>Neural Automata · Recall NCA 1.0</span>
+    <a href="player.html">Open in SoftN ↗</a><a href="recall-nca-1.0.softn" download>Download .softn ↓</a>
+  </footer>
+</main>
+<script type="module" src="ui.mjs"></script>
+</body>
+</html>

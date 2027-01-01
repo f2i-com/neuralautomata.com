@@ -1,0 +1,801 @@
+{
+  "input": "privileged structured triples and relation paths",
+  "probeSha256": "caacf9c64fba3fe8e48d4e983e12bf3b7911d672ac301a30bdfd53e218422ed7",
+  "node": "v24.19.0",
+  "platform": "win32",
+  "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor          ",
+  "models": {
+    "recall": {
+      "scores": {
+        "pilot": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1,
+          "paired": 1,
+          "pairedCorrect": 96,
+          "pairedTotal": 96
+        },
+        "identity": {
+          "correct": 16,
+          "total": 16,
+          "accuracy": 1
+        },
+        "swap": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "repeat": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "delay": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "long": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "triple": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "correction": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "syntax": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "fresh": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "hop": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "one": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1
+        },
+        "replay": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1,
+          "paired": 1,
+          "pairedCorrect": 96,
+          "pairedTotal": 96
+        },
+        "interference": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1,
+          "paired": 1,
+          "pairedCorrect": 96,
+          "pairedTotal": 96
+        },
+        "sleep": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1,
+          "paired": 1,
+          "pairedCorrect": 96,
+          "pairedTotal": 96
+        },
+        "damage": {
+          "correct": 225,
+          "total": 240,
+          "accuracy": 0.9375,
+          "paired": 0.8854166666666666,
+          "pairedCorrect": 85,
+          "pairedTotal": 96
+        },
+        "repair": {
+          "correct": 225,
+          "total": 240,
+          "accuracy": 0.9375,
+          "paired": 0.8854166666666666,
+          "pairedCorrect": 85,
+          "pairedTotal": 96
+        },
+        "erased": {
+          "correct": 0,
+          "total": 240,
+          "accuracy": 0,
+          "paired": 0,
+          "pairedCorrect": 0,
+          "pairedTotal": 96
+        }
+      },
+      "damage": {
+        "seeds": [
+          {
+            "seed": 1,
+            "awake": 173,
+            "consolidated": 224,
+            "repaired": 224,
+            "second": 148,
+            "secondRepaired": 202
+          },
+          {
+            "seed": 2,
+            "awake": 188,
+            "consolidated": 232,
+            "repaired": 232,
+            "second": 163,
+            "secondRepaired": 218
+          },
+          {
+            "seed": 3,
+            "awake": 181,
+            "consolidated": 220,
+            "repaired": 220,
+            "second": 154,
+            "secondRepaired": 207
+          },
+          {
+            "seed": 4,
+            "awake": 187,
+            "consolidated": 223,
+            "repaired": 223,
+            "second": 162,
+            "secondRepaired": 205
+          },
+          {
+            "seed": 5,
+            "awake": 181,
+            "consolidated": 224,
+            "repaired": 224,
+            "second": 163,
+            "secondRepaired": 212
+          },
+          {
+            "seed": 6,
+            "awake": 182,
+            "consolidated": 232,
+            "repaired": 232,
+            "second": 171,
+            "secondRepaired": 220
+          },
+          {
+            "seed": 7,
+            "awake": 185,
+            "consolidated": 227,
+            "repaired": 227,
+            "second": 164,
+            "secondRepaired": 211
+          },
+          {
+            "seed": 8,
+            "awake": 175,
+            "consolidated": 224,
+            "repaired": 224,
+            "second": 154,
+            "secondRepaired": 203
+          },
+          {
+            "seed": 9,
+            "awake": 185,
+            "consolidated": 220,
+            "repaired": 220,
+            "second": 152,
+            "secondRepaired": 202
+          },
+          {
+            "seed": 10,
+            "awake": 182,
+            "consolidated": 232,
+            "repaired": 232,
+            "second": 172,
+            "secondRepaired": 220
+          }
+        ],
+        "aggregate": {
+          "awake": {
+            "correct": 1819,
+            "total": 2400,
+            "accuracy": 0.7579166666666667
+          },
+          "consolidated": {
+            "correct": 2258,
+            "total": 2400,
+            "accuracy": 0.9408333333333333
+          },
+          "repaired": {
+            "correct": 2258,
+            "total": 2400,
+            "accuracy": 0.9408333333333333
+          },
+          "second": {
+            "correct": 1603,
+            "total": 2400,
+            "accuracy": 0.6679166666666667
+          },
+          "secondRepaired": {
+            "correct": 2100,
+            "total": 2400,
+            "accuracy": 0.875
+          }
+        },
+        "copiesOnly": {
+          "awake": {
+            "correct": 1819,
+            "total": 2400,
+            "accuracy": 0.7579166666666667
+          },
+          "consolidated": {
+            "correct": 2258,
+            "total": 2400,
+            "accuracy": 0.9408333333333333
+          },
+          "repaired": {
+            "correct": 2258,
+            "total": 2400,
+            "accuracy": 0.9408333333333333
+          },
+          "second": {
+            "correct": 1603,
+            "total": 2400,
+            "accuracy": 0.6679166666666667
+          },
+          "secondRepaired": {
+            "correct": 2100,
+            "total": 2400,
+            "accuracy": 0.875
+          }
+        }
+      },
+      "performance": {
+        "readsPerSecond": 306654,
+        "contextsPerSecond": 848,
+        "snapshotBytes": 52283,
+        "reads": {
+          "rounds": 64,
+          "samplesMs": [
+            39.43600000000151,
+            59.02039999999761,
+            44.08150000000023,
+            50.08899999999994,
+            52.92329999999856
+          ],
+          "medianMs": 50.08899999999994
+        },
+        "endToEnd": {
+          "rounds": 1,
+          "samplesMs": [
+            153.73719999999958,
+            148.45260000000053,
+            139.12430000000313,
+            136.13460000000123,
+            141.5548000000017
+          ],
+          "medianMs": 141.5548000000017
+        },
+        "peakProcessKiB": 224548,
+        "processCpuSeconds": 19.656
+      }
+    },
+    "kv": {
+      "scores": {
+        "pilot": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1,
+          "paired": 1,
+          "pairedCorrect": 96,
+          "pairedTotal": 96
+        },
+        "identity": {
+          "correct": 16,
+          "total": 16,
+          "accuracy": 1
+        },
+        "swap": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "repeat": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "delay": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "long": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "triple": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "correction": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "syntax": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "fresh": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "hop": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "one": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1
+        },
+        "replay": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1,
+          "paired": 1,
+          "pairedCorrect": 96,
+          "pairedTotal": 96
+        },
+        "interference": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1,
+          "paired": 1,
+          "pairedCorrect": 96,
+          "pairedTotal": 96
+        },
+        "sleep": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1,
+          "paired": 1,
+          "pairedCorrect": 96,
+          "pairedTotal": 96
+        },
+        "damage": {
+          "correct": 180,
+          "total": 240,
+          "accuracy": 0.75,
+          "paired": 0.5520833333333334,
+          "pairedCorrect": 53,
+          "pairedTotal": 96
+        },
+        "repair": {
+          "correct": 180,
+          "total": 240,
+          "accuracy": 0.75,
+          "paired": 0.5520833333333334,
+          "pairedCorrect": 53,
+          "pairedTotal": 96
+        },
+        "erased": {
+          "correct": 0,
+          "total": 240,
+          "accuracy": 0,
+          "paired": 0,
+          "pairedCorrect": 0,
+          "pairedTotal": 96
+        }
+      },
+      "damage": {
+        "seeds": [
+          {
+            "seed": 1,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 54,
+            "secondRepaired": 54
+          },
+          {
+            "seed": 2,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 50,
+            "secondRepaired": 50
+          },
+          {
+            "seed": 3,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 66,
+            "secondRepaired": 66
+          },
+          {
+            "seed": 4,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 60,
+            "secondRepaired": 60
+          },
+          {
+            "seed": 5,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 56,
+            "secondRepaired": 56
+          },
+          {
+            "seed": 6,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 49,
+            "secondRepaired": 49
+          },
+          {
+            "seed": 7,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 65,
+            "secondRepaired": 65
+          },
+          {
+            "seed": 8,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 62,
+            "secondRepaired": 62
+          },
+          {
+            "seed": 9,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 61,
+            "secondRepaired": 61
+          },
+          {
+            "seed": 10,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 66,
+            "secondRepaired": 66
+          }
+        ],
+        "aggregate": {
+          "awake": {
+            "correct": 1200,
+            "total": 2400,
+            "accuracy": 0.5
+          },
+          "consolidated": {
+            "correct": 1200,
+            "total": 2400,
+            "accuracy": 0.5
+          },
+          "repaired": {
+            "correct": 1200,
+            "total": 2400,
+            "accuracy": 0.5
+          },
+          "second": {
+            "correct": 589,
+            "total": 2400,
+            "accuracy": 0.24541666666666667
+          },
+          "secondRepaired": {
+            "correct": 589,
+            "total": 2400,
+            "accuracy": 0.24541666666666667
+          }
+        }
+      },
+      "performance": {
+        "readsPerSecond": 2422570,
+        "contextsPerSecond": 510128,
+        "snapshotBytes": 65,
+        "reads": {
+          "rounds": 512,
+          "samplesMs": [
+            50.722999999999985,
+            57.55329999999998,
+            50.385400000000004,
+            53.80630000000002,
+            44.73079999999999
+          ],
+          "medianMs": 50.722999999999985
+        },
+        "endToEnd": {
+          "rounds": 256,
+          "samplesMs": [
+            53.66179999999997,
+            51.43629999999996,
+            65.4959,
+            71.20910000000003,
+            60.22019999999998
+          ],
+          "medianMs": 60.22019999999998
+        },
+        "peakProcessKiB": 80212,
+        "processCpuSeconds": 0.937
+      }
+    },
+    "graph": {
+      "scores": {
+        "pilot": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1,
+          "paired": 1,
+          "pairedCorrect": 96,
+          "pairedTotal": 96
+        },
+        "identity": {
+          "correct": 16,
+          "total": 16,
+          "accuracy": 1
+        },
+        "swap": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "repeat": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "delay": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "long": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "triple": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "correction": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "syntax": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "fresh": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "hop": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1
+        },
+        "one": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1
+        },
+        "replay": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1,
+          "paired": 1,
+          "pairedCorrect": 96,
+          "pairedTotal": 96
+        },
+        "interference": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1,
+          "paired": 1,
+          "pairedCorrect": 96,
+          "pairedTotal": 96
+        },
+        "sleep": {
+          "correct": 240,
+          "total": 240,
+          "accuracy": 1,
+          "paired": 1,
+          "pairedCorrect": 96,
+          "pairedTotal": 96
+        },
+        "damage": {
+          "correct": 180,
+          "total": 240,
+          "accuracy": 0.75,
+          "paired": 0.5520833333333334,
+          "pairedCorrect": 53,
+          "pairedTotal": 96
+        },
+        "repair": {
+          "correct": 180,
+          "total": 240,
+          "accuracy": 0.75,
+          "paired": 0.5520833333333334,
+          "pairedCorrect": 53,
+          "pairedTotal": 96
+        },
+        "erased": {
+          "correct": 0,
+          "total": 240,
+          "accuracy": 0,
+          "paired": 0,
+          "pairedCorrect": 0,
+          "pairedTotal": 96
+        }
+      },
+      "damage": {
+        "seeds": [
+          {
+            "seed": 1,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 54,
+            "secondRepaired": 54
+          },
+          {
+            "seed": 2,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 50,
+            "secondRepaired": 50
+          },
+          {
+            "seed": 3,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 66,
+            "secondRepaired": 66
+          },
+          {
+            "seed": 4,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 60,
+            "secondRepaired": 60
+          },
+          {
+            "seed": 5,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 56,
+            "secondRepaired": 56
+          },
+          {
+            "seed": 6,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 49,
+            "secondRepaired": 49
+          },
+          {
+            "seed": 7,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 65,
+            "secondRepaired": 65
+          },
+          {
+            "seed": 8,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 62,
+            "secondRepaired": 62
+          },
+          {
+            "seed": 9,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 61,
+            "secondRepaired": 61
+          },
+          {
+            "seed": 10,
+            "awake": 120,
+            "consolidated": 120,
+            "repaired": 120,
+            "second": 66,
+            "secondRepaired": 66
+          }
+        ],
+        "aggregate": {
+          "awake": {
+            "correct": 1200,
+            "total": 2400,
+            "accuracy": 0.5
+          },
+          "consolidated": {
+            "correct": 1200,
+            "total": 2400,
+            "accuracy": 0.5
+          },
+          "repaired": {
+            "correct": 1200,
+            "total": 2400,
+            "accuracy": 0.5
+          },
+          "second": {
+            "correct": 589,
+            "total": 2400,
+            "accuracy": 0.24541666666666667
+          },
+          "secondRepaired": {
+            "correct": 589,
+            "total": 2400,
+            "accuracy": 0.24541666666666667
+          }
+        }
+      },
+      "performance": {
+        "readsPerSecond": 822339,
+        "contextsPerSecond": 173165,
+        "snapshotBytes": 225,
+        "reads": {
+          "rounds": 256,
+          "samplesMs": [
+            76.13530000000003,
+            72.05830000000003,
+            61.351200000000006,
+            81.9411,
+            74.7136999999999
+          ],
+          "medianMs": 74.7136999999999
+        },
+        "endToEnd": {
+          "rounds": 128,
+          "samplesMs": [
+            116.52970000000005,
+            93.75080000000003,
+            86.42110000000002,
+            86.9022,
+            88.70140000000015
+          ],
+          "medianMs": 88.70140000000015
+        },
+        "peakProcessKiB": 79948,
+        "processCpuSeconds": 1.468
+      }
+    }
+  }
+}

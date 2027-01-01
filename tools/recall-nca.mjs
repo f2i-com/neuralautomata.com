@@ -1,0 +1,63 @@
+import {readFileSync} from 'node:fs';
+import {build} from 'esbuild';
+import {nca} from '../src/recall-nca.mjs';
+import {loadLab} from '../experiments/recall-nca-1.0/web/inference.mjs';
+
+const [slug,title,description]=nca;
+const source='experiments/recall-nca-1.0';
+const web=source+'/web';
+const dir='experiments/'+slug;
+const repo='https://github.com/f2i-com/neuralautomata.com';
+const url='https://neuralautomata.com/'+dir+'/';
+
+// Use the same final state as the opening example. Each tile shows one channel.
+async function preview(){
+  const {models:[dual],tokenize}=await loadLab({portable:true});
+  for(const token of tokenize('Will likes red. Bill likes gold. Will likes'))dual.step(token);
+  const {fast,slow}=dual.snapshot();
+  const grid=(cells,left,hue)=>cells.map(({state},i)=>state.map((v,j)=>{
+    const x=left+(i%4)*42+j%4*10;
+    const y=13+Math.floor(i/4)*42+Math.floor(j/4)*13;
+    const light=Math.round(69-33*Math.sign(v)*Math.sqrt(Math.abs(v)));
+    return `<rect x="${x}" y="${y}" width="9" height="12" fill="hsl(${hue},80%,${light}%)"/>`;
+  }).join('')).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190">${grid(fast,20,224)}${grid(slow,215,171)}</svg>`;
+}
+
+// Only ship the UI, inference weights, prepared results and the portable bundle.
+export async function buildRecallNca(write){
+  const asset=name=>readFileSync(web+'/'+name);
+  const text=name=>asset(name).toString('utf8');
+  const bundled=await build({
+    entryPoints:[web+'/ui.mjs'],bundle:true,minify:true,write:false,target:'es2022',format:'iife',
+    define:{NCA_PORTABLE:'false','import.meta.url':'document.baseURI'},
+    banner:{js:'/*! ZIPP GPU Lab WASM (Apache-2.0). See zipp-NOTICE.txt and zipp-LICENSE.txt. */'}
+  });
+  write(slug+'.js',bundled.outputFiles[0].contents);
+  write(slug+'.css',text('lab.css').replaceAll('url("assets/','url("fonts/')+
+    '\n.brand{color:inherit;text-decoration:none}.brand:hover{color:var(--blue)}\n');
+  write(dir+'/zipp/kernels.wasm',asset('zipp/kernels.wasm'));
+  write('downloads/'+slug+'.softn',asset('recall-nca-1.0.softn'));
+  write('data/'+slug+'.csv',readFileSync(source+'/benchmarks.csv'));
+  write('figures/'+slug+'.svg',await preview());
+
+  const html=text('index.html')
+    .replace('<title>',`<meta name="description" content="${description}">
+  <link rel="canonical" href="${url}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${title} · Neural Automata">
+  <meta property="og:description" content="${description}">
+  <meta property="og:image" content="https://neuralautomata.com/share.jpg">
+  <title>`)
+    .replaceAll('assets/mark.svg','../../mark.svg')
+    .replace('href="lab.css"',`href="../../${slug}.css"`)
+    .replace(/<div class="brand">(.+?)<\/div>/,'<a class="brand" href="../../index.html">$1</a>')
+    .replace('href="player.html"',`href="../../softn/index.html#${slug}"`)
+    .replace('href="recall-nca-1.0.softn"',`href="../../downloads/${slug}.softn"`)
+    .replace('</footer>',`<a href="../../data/${slug}.csv" download>Benchmarks · CSV ↓</a>
+    <a href="${repo}/blob/main/${source}/STUDY.md">Study ↗</a>
+    <a href="${repo}/tree/main/${source}">GitHub ↗</a>
+  </footer>`)
+    .replace('type="module" src="ui.mjs"',`defer src="../../${slug}.js"`);
+  return [dir+'/index.html',html];
+}

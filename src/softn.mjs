@@ -1,4 +1,5 @@
 import {recallApps,isLab,conversation} from './recall-lab-index.mjs';
+import {nca} from './recall-nca.mjs';
 import {catalogue} from './catalogue.mjs';
 import {selected,selectedApps} from './playground.mjs';
 import {series,collectionFor} from './series.mjs';
@@ -17,6 +18,7 @@ const fiveDescription={
 export const apps=[
   ...selectedApps,
   entry,
+  nca,
   ['recall-chat','Recall Chat','Chat with a 49.75M-parameter model trained from scratch. Change the plan, hide the history and see how its answer changes. Runs on ZIPP in SoftN. The download includes the model.'],
   ...(hasSixThree?[['recall-six-three','Recall 6.3','Take a detour in a longer chat, then ask about an earlier detail in your own words. See which message supplied the answer. Runs on your device with ZIPP in SoftN.']]:[]),
   ...(hasSevenOne?[['recall-seven-one','Recall 7.1','Experimental. Rename a project, interrupt the conversation and come back to it. See which details the reader passes to the writer. Save one chat here and return after reloading. Runs locally in SoftN on ZIPP.']]:[]),
@@ -49,6 +51,9 @@ const detail={
   relay:`<h3>What does the clock cost?</h3><p>A sensor launches a pulse into 102 wired cells across three layers. A cell can fire once per pulse. Updates read the preceding step, so a signal cannot travel an entire wire in a single tick. Alternating phases let only one colour of a checkerboard accept a signal at each step.</p><p>With both bridges available the first arrival takes 34 steps. Turn off the direct bridge and the alternative takes 56. Disabling the alternating clock saves two steps in both cases. Removing both bridges disconnects the motor. We also cut each of the 100 intermediate relays in turn. With both bridges available, 19 cuts broke the connection. With only the direct bridge, 29 cuts broke it. These are fixed routes. No learning or intelligence is implied.</p><p>For an example of trained local updates with asynchronous timing, see <a href="https://arxiv.org/abs/2609.36126">Reasoning with Neural Cellular Automata</a>.</p>`
 };
 function links(key,icon){
+  if(key===nca[0])return `<a class="more" href="@/experiments/${key}/index.html">Open ZIPP experiment ${icon('right',15)}</a>
+    <a class="more" href="https://github.com/f2i-com/neuralautomata.com/blob/main/experiments/recall-nca-1.0/STUDY.md">Read the findings ${icon('external',15)}</a>
+    <a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/recall-nca-1.0">Training and source ${icon('external',15)}</a>`;
   if(key==='recall-seven-one'||key==='recall-seven'||key==='recall-six-nine'||key==='recall-six-eight'||key==='recall-six-seven'||key==='recall-six-six'||fiveEditions.some(e=>e.slug===key)){
     const others=fiveEditions.filter(e=>e.slug!==key).map(e=>[e.slug,e.title]);
     if(key==='recall-six-six'||key==='recall-six-seven'||key==='recall-six-eight'||key==='recall-six-nine'||key==='recall-seven'||key==='recall-seven-one')others.reverse();

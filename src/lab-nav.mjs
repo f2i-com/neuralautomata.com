@@ -1,6 +1,7 @@
 import {selectedApps} from './playground.mjs';
 import {series} from './series.mjs';
 import {isRecallStudy} from './recall-lab-index.mjs';
+import {nca} from './recall-nca.mjs';
 import {topics} from './catalogue.mjs';
 import {writerIds} from './recall-writers.mjs';
 // Keep a direct link to each experiment, even if scripts are disabled.
@@ -9,7 +10,7 @@ export function labNav(items,current,app=false){
   const selected=directory.get(current);
   const groups=topics(app);
   const shelf=id=>{
-    if(writerIds.includes(id)||isRecallStudy(id))return 3;
+    if(id===nca[0]||writerIds.includes(id)||isRecallStudy(id))return 3;
     if(id==='recall'||series.some(([key])=>key===id))return 0;
     return selectedApps.some(([key])=>key===id)?2:1;
   };

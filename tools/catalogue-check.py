@@ -27,6 +27,7 @@ five_titles=[title for folder,title in [('v65','Recall 6.5'),('v65/large','Recal
     if (Path(__file__).resolve().parents[1]/'experiments/recall-six'/folder/'recall.bin').is_file()]
 writer_titles = ['Recall Chat'] + (['Recall 6.3'] if six_three else []) + (['Recall 7.1'] if seven_one else []) + (['Recall 7.0'] if seven else []) + (['Recall 6.9'] if six_nine else []) + (['Recall 6.8'] if six_eight else []) + (['Recall 6.7'] if six_seven else []) + (['Recall 6.6'] if six_six else []) + five_titles + (['Recall 6.4'] if six_four else []) + (['Recall 6.2'] if six_two else []) + (['Recall 6.1'] if six_one else []) + ['Recall 6']
 labs = ['Recall Conversation'] + ['Recall · ' + name for name in ('Sleep', 'Contradiction', 'Forgetting', 'Association', 'Dreaming')]
+softn_labs = ['Recall NCA 1.0'] + writer_titles + labs
 
 
 def check(browser, width):
@@ -191,23 +192,26 @@ def check(browser, width):
                     find('Recall 6.5 compact' if title=='Recall 6.5' else title,[title])
             if six_four:
                 find('Recall 6.4', ['Recall 6.4'])
-                find('will bill', ['Recall 6.4'])
+                find('will bill', ['Recall NCA 1.0', 'Recall 6.4'])
                 find('semantic parser', ['Recall 6.4'])
         find('continual reasoning', ['Recall Conversation'])
         click(clear)
         category.select_option(label='Recall labs')
-        first_labs = (writer_titles + labs)[:6] if path == 'softn/' else labs
+        first_labs = softn_labs[:6] if path == 'softn/' else labs
         expect(cards.locator('h3')).to_have_text(first_labs)
         images = cards.locator('img').evaluate_all('images => images.map(img => new URL(img.src).pathname)')
         assert len(images) == len(labs)
         for image, lab in zip(images, first_labs):
             suffix = {'Recall 6':'six','Recall 6.1':'six-one','Recall 6.2':'six-two','Recall 6.3':'six-three','Recall 6.4':'six-four','Recall 7.1':'seven-one','Recall 7.0':'seven','Recall 6.9':'six-nine','Recall 6.8':'six-eight','Recall 6.7':'six-seven','Recall 6.6':'six-six','Recall 6.5':'six-five','Recall 6.5 Q4':'six-five-large','Recall 6.5 Ternary':'six-five-ternary'}.get(lab, lab.split()[-1].lower())
+            if lab == 'Recall NCA 1.0':
+                suffix = 'nca-one'
             assert image.endswith('/figures/recall-' + suffix + '.svg'), image
         find('reCall', first_labs)
         if path == 'softn/':
-            for pos in range(6,len(writer_titles)+len(labs),6):
+            for pos in range(6,len(softn_labs),6):
                 click(next_page)
-                expect(cards.locator('h3')).to_have_text((writer_titles+labs)[pos:pos+6])
+                expect(cards.locator('h3')).to_have_text(softn_labs[pos:pos+6])
+            find('dual grid', ['Recall NCA 1.0'])
         find('Recall-Dreaming', [labs[-1]])
         click(clear)
         expect(cards.locator('h3')).to_have_text(seen[:6])
@@ -255,7 +259,7 @@ def check(browser, width):
     try:
         home = catalogue('', 40)
         assert catalogue('research/', 40) == home
-        catalogue('softn/', 43 + len(writer_titles))
+        catalogue('softn/', 44 + len(writer_titles))
         for panel, slug, _ in studies:
             page.goto(base + 'playground/#' + panel)
             demo = page.locator('[data-demo="' + panel + '"]')

@@ -12,6 +12,14 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Recall NCA 1.0
+
+[Open the ZIPP experiment](https://neuralautomata.com/experiments/recall-nca-one/) · [Run in SoftN](https://neuralautomata.com/softn/#recall-nca-one) · [Download the app](https://neuralautomata.com/downloads/recall-nca-one.softn) · [Research report](experiments/recall-nca-1.0/STUDY.md)
+
+Will likes red. Bill likes gold. Change the question and inspect the cells that predict the next colour. Try clearing the processing grid before the question, then damage the separate memory grid. A dual grid answered 91.7% of held-out questions on one sentence template. A control trained without neighbour messages answered 92.2%. The [code and measurements](experiments/recall-nca-1.0/) include the original pilot, the limits of this task and the effect of training with interruptions.
+
+The build uses the supplied inference weights and portable archive. Run `node experiments/recall-nca-1.0/verify.mjs` to compare both inference backends against PyTorch fixtures. With the site preview running, `python tools/recall-nca-check.py` exercises the site and SoftN player.
+
 ## Pattern lab
 
 [Open the Pattern lab](https://neuralautomata.com/experiments/). The 40 experiments use ZIPP in the browser and link to their methods, papers and downloadable measurements. Choose **Browse all 40** for the grouped directory or use Previous and Next. On canvas experiments, use **Keep result** to compare a frame with the next run and **Save PNG** for a copy of both results. The [research programme](https://neuralautomata.com/research/roadmap/) connects the three series to a [persistent-memory benchmark](https://neuralautomata.com/experiments/recall/#benchmark). Each of the 15 series studies can share an exact configuration and step by URL. The [local rules](experiments/LocalRules.md), [neighbourhood experiments](experiments/Neighbours.md) and [guide to emergence](experiments/Emergence.md) include short demonstrations. Each trio has a ZIP with its models, tests, ZIPP and SoftN projects in `site/downloads/`.
@@ -49,7 +57,7 @@ Run `python tools/pattern-check.py` to test the controls, touch and keyboard inp
 **[Try Recall 7.1](https://neuralautomata.com/softn/#recall-seven-one)** · Give a project a name, change it, then come back to it after a detour. Inspect what the writer actually saw and which details the checker supplied. [Download the SoftN app](https://neuralautomata.com/downloads/recall-seven-one.softn) or read the [research report](experiments/recall-six/v71/README.md). The writer runs on your device with ZIPP. Use fictional details. A privacy request can reset recent context but does not remove older saved copies or approved facts.
 
 
-The [SoftN directory](https://neuralautomata.com/softn/) lists 48 projects in eight categories. Search by title or description, choose a category and browse six apps per page. The URL keeps filters and page number. The compact Pattern lab and player menus also search by title.
+The [SoftN directory](https://neuralautomata.com/softn/) lists 59 projects in eight categories. Search by title or description, choose a category and browse six apps per page. The URL keeps filters and page number. The compact Pattern lab and player menus also search by title.
 
 **[Chat with Recall 6.3](https://neuralautomata.com/softn/#recall-six-three)** · Say “I’m based in Perth. Nora calls Cairns home.” Ask about Nora, chat about a hobby for a while, then come back to your question. [Download the offline SoftN app](https://neuralautomata.com/downloads/recall-six-three.softn) or read the [training and benchmark notes](experiments/recall-six/v63/README.md). The ZIPP writer and memory run on your device. Only details you review and approve can carry over into a new chat.
 

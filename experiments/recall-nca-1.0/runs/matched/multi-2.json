@@ -1,0 +1,210 @@
+{
+  "model": "multi",
+  "seed": 2,
+  "params": 5384,
+  "config": {
+    "vocab": 22,
+    "outputs": 4,
+    "size": 4,
+    "width": 19,
+    "rules": 3,
+    "dual": false,
+    "steps": 1,
+    "neighbours": 4,
+    "coarse": false,
+    "rate": 0.5
+  },
+  "options": {
+    "out": "matched",
+    "models": "dual,multi,single,gru,transformer",
+    "seeds": "1,2,3",
+    "updates": 1200,
+    "schedule": "pilot",
+    "batch": 64,
+    "lr": 0.008,
+    "device": "cuda:0",
+    "size": 4,
+    "propagate": 1,
+    "neighbours": 4,
+    "rate": 0.5,
+    "width": null,
+    "rules": null,
+    "coarse": false,
+    "robust": false,
+    "eager": false
+  },
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "python": "3.11.6",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "graph": true,
+  "updates": 1200,
+  "tokens": 614400,
+  "train_seconds": 0.8323632999963593,
+  "train_tps": 738139.2235850468,
+  "latency_ms": 3.7887100013904274,
+  "infer_tps": 2111.5366436238355,
+  "peak_allocated_bytes": 25369600,
+  "scores": {
+    "pilot": {
+      "accuracy": 0.9416667222976685,
+      "correct": 226,
+      "total": 240,
+      "nll": 0.1592986285686493,
+      "paired": 0.875,
+      "first": 0.9250000715255737,
+      "second": 0.9583333730697632,
+      "distinct": 0.9270833730697632,
+      "changed": 0.8958333730697632
+    },
+    "train": {
+      "accuracy": 0.987500011920929,
+      "correct": 711,
+      "total": 720,
+      "nll": 0.037482552230358124
+    },
+    "identity": {
+      "accuracy": 1.0,
+      "correct": 16,
+      "total": 16,
+      "nll": 0.0007229741895571351
+    },
+    "swap": {
+      "accuracy": 0.9416667222976685,
+      "correct": 226,
+      "total": 240,
+      "nll": 0.1592986136674881,
+      "all_four": 0.7916666666666666
+    },
+    "repeat": {
+      "accuracy": 0.6250000596046448,
+      "correct": 150,
+      "total": 240,
+      "nll": 2.474200487136841
+    },
+    "delay": {
+      "accuracy": 0.5625,
+      "correct": 135,
+      "total": 240,
+      "nll": 2.3106980323791504
+    },
+    "long": {
+      "accuracy": 0.42916667461395264,
+      "correct": 103,
+      "total": 240,
+      "nll": 4.274389743804932
+    },
+    "triple": {
+      "accuracy": 0.5458333492279053,
+      "correct": 131,
+      "total": 240,
+      "nll": 2.7530858516693115
+    },
+    "correction": {
+      "accuracy": 0.34166669845581055,
+      "correct": 82,
+      "total": 240,
+      "nll": 3.1969008445739746
+    },
+    "syntax": {
+      "accuracy": 0.4791666865348816,
+      "correct": 115,
+      "total": 240,
+      "nll": 2.9391109943389893
+    },
+    "fresh": {
+      "accuracy": 0.6000000238418579,
+      "correct": 144,
+      "total": 240,
+      "nll": 1.1775153875350952
+    },
+    "hop": {
+      "accuracy": 0.5625,
+      "correct": 135,
+      "total": 240,
+      "nll": 2.147021532058716
+    },
+    "one": {
+      "accuracy": 1.0,
+      "correct": 6,
+      "total": 6,
+      "nll": 0.09081097692251205
+    },
+    "no_neighbours": {
+      "accuracy": 0.737500011920929,
+      "correct": 177,
+      "total": 240,
+      "nll": 1.0286847352981567
+    },
+    "uniform": {
+      "accuracy": 0.6291667222976685,
+      "correct": 151,
+      "total": 240,
+      "nll": 1.3415967226028442
+    }
+  },
+  "trace": [
+    {
+      "task": "pilot",
+      "loss": [
+        [
+          1,
+          1.377066731452942
+        ],
+        [
+          6,
+          1.3226754665374756
+        ],
+        [
+          100,
+          0.4789718985557556
+        ],
+        [
+          200,
+          0.5316471457481384
+        ],
+        [
+          300,
+          0.505735456943512
+        ],
+        [
+          400,
+          0.3439154028892517
+        ],
+        [
+          500,
+          0.11982282996177673
+        ],
+        [
+          600,
+          0.07939666509628296
+        ],
+        [
+          700,
+          0.061420850455760956
+        ],
+        [
+          800,
+          0.06707453727722168
+        ],
+        [
+          900,
+          0.06609218567609787
+        ],
+        [
+          1000,
+          0.07591331005096436
+        ],
+        [
+          1100,
+          0.054208915680646896
+        ],
+        [
+          1200,
+          0.027291245758533478
+        ]
+      ]
+    }
+  ]
+}

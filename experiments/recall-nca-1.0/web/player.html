@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recall NCA 1.0 · SoftN</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="lab.css">
+  <style>
+    #guest {width:100%; height:100vh}
+    #status {padding:28px;font:500 16px Geist,sans-serif}
+  </style>
+</head><body>
+<div id="status" role="status">Opening Recall NCA 1.0 in SoftN…</div>
+<div id="guest"></div>
+<script type="module">
+  const status = document.getElementById('status')
+  const host = document.getElementById('guest')
+  try {
+    const {mountSoftNContainer} = await import('./softn/runtime/softn.js')
+    const app = await mountSoftNContainer(host, {
+      source: new URL('recall-nca-1.0.softn', location.href).href,
+      appId: 'com.neuralautomata.recall-nca-one',
+      runtimeUrl: new URL('softn/runtime/', location.href).href
+    })
+    status.hidden = true
+    const root = app.shadowRoot
+    const content = root.querySelector('main')
+    const fit = () => {
+      host.style.height = Math.max(innerHeight, Math.ceil(content.getBoundingClientRect().height) + 2) + 'px'
+    }
+    new ResizeObserver(fit).observe(content)
+    fit()
+    host.setAttribute('data-engine', app.engineTier)
+  } catch (error) {
+    status.textContent = 'SoftN could not open the package. Serve this directory over local HTTP. ' + error.message
+    console.error(error)
+  }
+</script></body></html>

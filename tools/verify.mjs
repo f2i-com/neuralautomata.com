@@ -39,6 +39,19 @@ for (const page of html) {
   }
 }
 const sitemap=read('site/sitemap.xml');
+const nca='recall-nca-one';
+const ncaSource='experiments/recall-nca-1.0';
+const ncaPage=read(`site/experiments/${nca}/index.html`);
+assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+nca+'/</loc>'));
+for(const path of ['','research/','experiments/','softn/']){
+  assert.ok(read('site/'+path+'index.html').includes('experiments/'+nca+'/index.html'));
+}
+assert.ok(ncaPage.includes('softn/index.html#'+nca)&&ncaPage.includes('downloads/'+nca+'.softn?v='));
+assert.ok(ncaPage.includes('recall-nca-1.0/STUDY.md')&&ncaPage.includes('id="slow"'));
+assert.ok(read('site/'+nca+'.js').includes('ZIPP GPU Lab'));
+assert.deepEqual(readFileSync('site/downloads/'+nca+'.softn'),readFileSync(ncaSource+'/web/recall-nca-1.0.softn'));
+assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),readFileSync(ncaSource+'/web/zipp/kernels.wasm'));
+assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const conversation=read('site/experiments/recall-conversation/index.html');
 const viewer=read('site/experiments/recall-conversation/study.html');
 for(const path of ['','study.html'])assert.ok(sitemap.includes('https://neuralautomata.com/experiments/recall-conversation/'+path+'</loc>'));

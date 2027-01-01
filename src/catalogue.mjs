@@ -2,13 +2,14 @@ import {selected} from './playground.mjs';
 import {collections} from './series.mjs';
 import {followups} from './followups.mjs';
 import {recallApps,conversation,isRecallStudy} from './recall-lab-index.mjs';
+import {nca} from './recall-nca.mjs';
 import {writerIds} from './recall-writers.mjs';
 
 export function topics(app){
   const groups=collections.map(([,title,items])=>[title,items.map(s=>s.id)]);
   groups[0][1].push('recall');
   return [...groups,
-    ['Recall labs',[...(app?writerIds:[]),...[conversation,...recallApps].map(([id])=>id)]],
+    ['Recall labs',[...(app?[nca[0],...writerIds]:[]),...[conversation,...recallApps].map(([id])=>id)]],
     ['Growth & patterns',app?['copy','snow','ink','pile','freeze','pulse']:['copy','snow','ink','bloom','pile','freeze']],
     ['Memory & order',app?['sort','vote','swap','clock','reach','influence']:['sort','vote','swap','afterimage','clock','influence']],
     ['Signals & motion',app?['chase','sync','jam','maze','traffic','relay']:['chase','sync','jam','maze','traffic','pulse']],
@@ -17,7 +18,7 @@ export function topics(app){
 }
 
 function image(id){
-  if(writerIds.includes(id))return `<div class="art"><img loading="lazy" src="@/figures/${id}.svg" alt=""></div>`;
+  if(id===nca[0]||writerIds.includes(id))return `<div class="art"><img loading="lazy" src="@/figures/${id}.svg" alt=""></div>`;
   const study=selected.find(s=>s.slug===id);
   if(study||id==='relay'||id==='reach')return '<div class="art"><img loading="lazy" src="@/figures/'+(study?.id||(id==='relay'?'relay':'stories'))+'.svg" alt=""></div>';
   const type=isRecallStudy(id)||followups.some(([key])=>key===id)?'svg':'png';
@@ -43,6 +44,7 @@ export function catalogue(icon,items,app=false){
     <div class="cards">${items.map(([id,title,description,href])=>{
       if(!categories.has(id))throw Error('Missing category for '+id);
       const aliases=id===conversation[0]?' data-keywords="sleep repair transformer custom fields guided chat relationship hypothesis concepts GRU write training text discovery patterns predictions recurrent persistent cellular memory prose correction train chit chat dialogue reasoning extraction multi-step continual learning"':
+        id===nca[0]?' data-keywords="neural cellular automata dual grid learning persistent memory colour color binding damage sleep PyTorch ZIPP"':
         id==='recall-chat'?' data-keywords="50M language model transformer dialogue fineweb corrections context offline local AI"':
         id==='recall-seven-one'?' data-keywords="7.1 seven 249M 250M 1.58 bit trit direct decoder ternary weights longer conversations reminders interrupted projects saved chats thread topic tracking ZIPP"':
         id==='recall-seven'?' data-keywords="7.0 seven 249M 250M 1.58 bit trit direct decoder ternary weights sustained chat context cue earlier detail suggestions baking bread photography turns approved memory ZIPP"':

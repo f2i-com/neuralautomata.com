@@ -1,0 +1,382 @@
+{
+  "vocab": [
+    "<unk>",
+    "will",
+    "bill",
+    "maya",
+    "tess",
+    "luca",
+    "noor",
+    "red",
+    "blue",
+    "green",
+    "gold",
+    "likes",
+    "knows",
+    "how",
+    "are",
+    "you",
+    "i",
+    "am",
+    "fine",
+    "is",
+    "liked",
+    "by",
+    "<bos>",
+    "<eos>",
+    ".",
+    ":",
+    "?",
+    "a",
+    "and",
+    "assistant",
+    "at",
+    "can",
+    "choose",
+    "chose",
+    "colour",
+    "did",
+    "do",
+    "does",
+    "draw",
+    "flew",
+    "fly",
+    "go",
+    "goodbye",
+    "hello",
+    "kite",
+    "kites",
+    "like",
+    "make",
+    "me",
+    "mix",
+    "over",
+    "park",
+    "see",
+    "story",
+    "tell",
+    "thank",
+    "the",
+    "to",
+    "user",
+    "walk",
+    "we",
+    "welcome",
+    "what",
+    "where",
+    "yellow",
+    "yes"
+  ],
+  "config": {
+    "vocab": 66,
+    "outputs": 66,
+    "size": 4,
+    "width": 12,
+    "rules": 3,
+    "dual": true,
+    "steps": 1,
+    "neighbours": 4,
+    "coarse": false,
+    "rate": 0.5,
+    "independent": false,
+    "corner": false,
+    "blanks": 0
+  },
+  "seed": 1,
+  "options": {
+    "source": "lessons",
+    "out": "words_replay",
+    "extra": null,
+    "device": "cuda:0",
+    "updates": 160,
+    "replay": true,
+    "seeds": "1,2,3",
+    "prompt": null,
+    "temperature": 0.0
+  },
+  "parameters": 7644,
+  "stages": [
+    {
+      "task": "completion",
+      "loss": [
+        [
+          1,
+          4.467764854431152
+        ],
+        [
+          6,
+          4.093971252441406
+        ],
+        [
+          100,
+          1.494048833847046
+        ],
+        [
+          160,
+          0.9854425191879272
+        ]
+      ],
+      "seconds": 1.6401705000025686,
+      "test": {
+        "completion": {
+          "prompts": 240,
+          "targets": 3120,
+          "nll": 0.9906781315803528,
+          "perplexity": 2.693060102373822,
+          "token_accuracy": 0.6355769634246826,
+          "first_accuracy": 0.1666666716337204,
+          "exact": 0.0
+        },
+        "reading": {
+          "prompts": 240,
+          "targets": 480,
+          "nll": 3.386993408203125,
+          "perplexity": 29.576892811434046,
+          "token_accuracy": 0.004166666883975267,
+          "first_accuracy": 0.0,
+          "exact": 0.0
+        },
+        "chat": {
+          "prompts": 240,
+          "targets": 1200,
+          "nll": 1.5177143812179565,
+          "perplexity": 4.5617867650406,
+          "token_accuracy": 0.67166668176651,
+          "first_accuracy": 0.0,
+          "exact": 0.0
+        },
+        "paraphrase": {
+          "prompts": 240,
+          "targets": 480,
+          "nll": 3.2985737323760986,
+          "perplexity": 27.07399660525915,
+          "token_accuracy": 0.0,
+          "first_accuracy": 0.0,
+          "exact": 0.0
+        },
+        "conversation": {
+          "prompts": 4,
+          "targets": 29,
+          "nll": 7.295378684997559,
+          "perplexity": 1473.4747780508537,
+          "token_accuracy": 0.06896551698446274,
+          "first_accuracy": 0.0,
+          "exact": 0.0
+        }
+      },
+      "peak_allocated_bytes": 26266624,
+      "samples": [
+        {
+          "prompt": "user: hello. how are you? assistant:",
+          "expected": "i am fine.",
+          "generated": "likes green."
+        },
+        {
+          "prompt": "user: i like to draw. what do you like? assistant:",
+          "expected": "i like to draw kites.",
+          "generated": "likes green."
+        },
+        {
+          "prompt": "user: can we go to the park? assistant:",
+          "expected": "yes. we can fly a kite.",
+          "generated": "likes green."
+        },
+        {
+          "prompt": "user: what can we draw? assistant:",
+          "expected": "we can draw a gold kite.",
+          "generated": "likes blue."
+        }
+      ],
+      "train_positions": 66560,
+      "train_targets": 66560
+    },
+    {
+      "task": "reading",
+      "loss": [
+        [
+          1,
+          1.4822206497192383
+        ],
+        [
+          6,
+          1.1697055101394653
+        ],
+        [
+          100,
+          0.7987708449363708
+        ],
+        [
+          160,
+          0.750163197517395
+        ]
+      ],
+      "seconds": 0.9454437000094913,
+      "test": {
+        "completion": {
+          "prompts": 240,
+          "targets": 3120,
+          "nll": 0.790803074836731,
+          "perplexity": 2.2051666291887835,
+          "token_accuracy": 0.6544871926307678,
+          "first_accuracy": 0.1666666716337204,
+          "exact": 0.0
+        },
+        "reading": {
+          "prompts": 240,
+          "targets": 480,
+          "nll": 0.500665009021759,
+          "perplexity": 1.6498180498631092,
+          "token_accuracy": 0.8062500357627869,
+          "first_accuracy": 0.612500011920929,
+          "exact": 0.612500011920929
+        },
+        "chat": {
+          "prompts": 240,
+          "targets": 1200,
+          "nll": 2.1775689125061035,
+          "perplexity": 8.82482623469626,
+          "token_accuracy": 0.4716666638851166,
+          "first_accuracy": 0.0,
+          "exact": 0.0
+        },
+        "paraphrase": {
+          "prompts": 240,
+          "targets": 480,
+          "nll": 0.6559821963310242,
+          "perplexity": 1.9270343141994914,
+          "token_accuracy": 0.7750000357627869,
+          "first_accuracy": 0.5625,
+          "exact": 0.550000011920929
+        },
+        "conversation": {
+          "prompts": 4,
+          "targets": 29,
+          "nll": 8.464984893798828,
+          "perplexity": 4745.655722475251,
+          "token_accuracy": 0.03448275849223137,
+          "first_accuracy": 0.0,
+          "exact": 0.0
+        }
+      },
+      "peak_allocated_bytes": 30389760,
+      "samples": [
+        {
+          "prompt": "user: hello. how are you? assistant:",
+          "expected": "i am fine.",
+          "generated": "likes blue"
+        },
+        {
+          "prompt": "user: i like to draw. what do you like? assistant:",
+          "expected": "i like to draw kites.",
+          "generated": "likes gold"
+        },
+        {
+          "prompt": "user: can we go to the park? assistant:",
+          "expected": "yes. we can fly a kite.",
+          "generated": "likes blue"
+        },
+        {
+          "prompt": "user: what can we draw? assistant:",
+          "expected": "we can draw a gold kite.",
+          "generated": "likes blue"
+        }
+      ],
+      "train_positions": 102400,
+      "train_targets": 39049
+    },
+    {
+      "task": "chat",
+      "loss": [
+        [
+          1,
+          1.6870169639587402
+        ],
+        [
+          6,
+          3.6715030670166016
+        ],
+        [
+          100,
+          0.9341283440589905
+        ],
+        [
+          160,
+          0.6921960115432739
+        ]
+      ],
+      "seconds": 0.9514321000024211,
+      "test": {
+        "completion": {
+          "prompts": 240,
+          "targets": 3120,
+          "nll": 0.7506933212280273,
+          "perplexity": 2.118468286596485,
+          "token_accuracy": 0.6560897827148438,
+          "first_accuracy": 0.1666666716337204,
+          "exact": 0.0
+        },
+        "reading": {
+          "prompts": 240,
+          "targets": 480,
+          "nll": 0.5350033640861511,
+          "perplexity": 1.7074539862668587,
+          "token_accuracy": 0.7729167342185974,
+          "first_accuracy": 0.5458333492279053,
+          "exact": 0.5458333492279053
+        },
+        "chat": {
+          "prompts": 240,
+          "targets": 1200,
+          "nll": 0.6032674312591553,
+          "perplexity": 1.8280821854867593,
+          "token_accuracy": 0.7641667127609253,
+          "first_accuracy": 0.21250000596046448,
+          "exact": 0.1458333432674408
+        },
+        "paraphrase": {
+          "prompts": 240,
+          "targets": 480,
+          "nll": 0.9382953643798828,
+          "perplexity": 2.5556213000789842,
+          "token_accuracy": 0.6291667222976685,
+          "first_accuracy": 0.47083336114883423,
+          "exact": 0.47083336114883423
+        },
+        "conversation": {
+          "prompts": 4,
+          "targets": 29,
+          "nll": 2.541842460632324,
+          "perplexity": 12.703054300245535,
+          "token_accuracy": 0.4482758641242981,
+          "first_accuracy": 0.25,
+          "exact": 0.0
+        }
+      },
+      "peak_allocated_bytes": 32348672,
+      "samples": [
+        {
+          "prompt": "user: hello. how are you? assistant:",
+          "expected": "i am fine.",
+          "generated": "we can fly a kite."
+        },
+        {
+          "prompt": "user: i like to draw. what do you like? assistant:",
+          "expected": "i like to draw kites.",
+          "generated": "we can fly"
+        },
+        {
+          "prompt": "user: can we go to the park? assistant:",
+          "expected": "yes. we can fly a kite.",
+          "generated": "we can fly park."
+        },
+        {
+          "prompt": "user: what can we draw? assistant:",
+          "expected": "we can draw a gold kite.",
+          "generated": "we can walk to the park."
+        }
+      ],
+      "train_positions": 112640,
+      "train_targets": 33774
+    }
+  ]
+}

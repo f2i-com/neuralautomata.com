@@ -1,0 +1,1559 @@
+{
+  "python": "3.11.6",
+  "numpy": "2.4.3",
+  "node": "v24.19.0",
+  "archived_lines_verified": 20,
+  "summary": {
+    "1": {
+      "train": 0.7516666666666667,
+      "test": 0.6962499999999999,
+      "different": 0.6411458333333333,
+      "cut": 0.25,
+      "equal_mix": 0.6962499999999999,
+      "distinct_pairs_both": 0.35520833333333335,
+      "both_queries_both_assignments": 0.2333333333333333,
+      "query_changes_choice": 0.38437499999999997,
+      "first_fact_correct": 0.6541666666666667,
+      "second_fact_correct": 0.6281249999999999,
+      "predicts_last_colour": 0.4635416666666667,
+      "no_facts": 0.25,
+      "no_names": 0.565,
+      "four_tick_delay": 0.48874999999999996,
+      "changed_order": 0.5729166666666666,
+      "will_bill": 0.56875,
+      "median": 0.7,
+      "sample_sd": 0.1875920555913487,
+      "low": 0.25,
+      "high": 0.925
+    },
+    "3": {
+      "train": 0.8297222222222221,
+      "test": 0.7608333333333334,
+      "different": 0.7020833333333334,
+      "cut": 0.25,
+      "equal_mix": 0.5408333333333334,
+      "distinct_pairs_both": 0.42812500000000003,
+      "both_queries_both_assignments": 0.30624999999999997,
+      "query_changes_choice": 0.45208333333333334,
+      "first_fact_correct": 0.7145833333333332,
+      "second_fact_correct": 0.6895833333333333,
+      "predicts_last_colour": 0.4875,
+      "no_facts": 0.25,
+      "no_names": 0.5966666666666666,
+      "four_tick_delay": 0.4766666666666667,
+      "changed_order": 0.58,
+      "will_bill": 0.69375,
+      "median": 0.7270833333333333,
+      "sample_sd": 0.12802210939453842,
+      "low": 0.6041666666666666,
+      "high": 0.9375
+    },
+    "three_minus_one": {
+      "mean": 0.06458333333333334,
+      "wins": 4,
+      "losses": 5,
+      "ties": 1,
+      "exact_two_sided_sign_flip": 0.5078125,
+      "leave_one_seed_out": [
+        0.04861111111111111,
+        0.07175925925925926,
+        0.07731481481481482,
+        0.05509259259259259,
+        -0.0013888888888888887,
+        0.07361111111111111,
+        0.09351851851851851,
+        0.07546296296296297,
+        0.053703703703703705,
+        0.09814814814814815
+      ]
+    }
+  },
+  "denominators": {
+    "train": 720,
+    "test": 240,
+    "different": 192,
+    "cut": 240,
+    "equal_mix": 240,
+    "distinct_pairs_both": 96,
+    "both_queries_both_assignments": 48,
+    "query_changes_choice": 96,
+    "first_fact_correct": 96,
+    "second_fact_correct": 96,
+    "predicts_last_colour": 192,
+    "no_facts": 240,
+    "no_names": 240,
+    "four_tick_delay": 240,
+    "changed_order": 240,
+    "will_bill": 16
+  },
+  "models": [
+    {
+      "file": "r1h22s1.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 1,
+      "steps": 750,
+      "parameters": 2750,
+      "train": [
+        480,
+        768
+      ],
+      "test": [
+        120,
+        192
+      ],
+      "different": [
+        72,
+        144
+      ],
+      "cut": [
+        48,
+        192
+      ],
+      "equal_mix": [
+        120,
+        192
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.0,
+      "always_in_pair": true,
+      "last_colour_count": 116,
+      "retrained_correct": 120,
+      "identical_retraining": true
+    },
+    {
+      "file": "r1h22s2.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 2,
+      "steps": 750,
+      "parameters": 2750,
+      "train": [
+        480,
+        768
+      ],
+      "test": [
+        120,
+        192
+      ],
+      "different": [
+        72,
+        144
+      ],
+      "cut": [
+        48,
+        192
+      ],
+      "equal_mix": [
+        120,
+        192
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.0,
+      "always_in_pair": true,
+      "last_colour_count": 106,
+      "retrained_correct": 120,
+      "identical_retraining": true
+    },
+    {
+      "file": "r1h22s3.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 3,
+      "steps": 750,
+      "parameters": 2750,
+      "train": [
+        480,
+        768
+      ],
+      "test": [
+        120,
+        192
+      ],
+      "different": [
+        72,
+        144
+      ],
+      "cut": [
+        48,
+        192
+      ],
+      "equal_mix": [
+        120,
+        192
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.0,
+      "always_in_pair": true,
+      "last_colour_count": 120,
+      "retrained_correct": 120,
+      "identical_retraining": true
+    },
+    {
+      "file": "r3h12s1.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 1,
+      "steps": 750,
+      "parameters": 2817,
+      "train": [
+        480,
+        768
+      ],
+      "test": [
+        120,
+        192
+      ],
+      "different": [
+        72,
+        144
+      ],
+      "cut": [
+        48,
+        192
+      ],
+      "equal_mix": [
+        110,
+        192
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.0,
+      "always_in_pair": true,
+      "last_colour_count": 120,
+      "retrained_correct": 120,
+      "identical_retraining": true
+    },
+    {
+      "file": "r3h12s2.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 2,
+      "steps": 750,
+      "parameters": 2817,
+      "train": [
+        480,
+        768
+      ],
+      "test": [
+        120,
+        192
+      ],
+      "different": [
+        72,
+        144
+      ],
+      "cut": [
+        48,
+        192
+      ],
+      "equal_mix": [
+        119,
+        192
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.0,
+      "always_in_pair": true,
+      "last_colour_count": 126,
+      "retrained_correct": 120,
+      "identical_retraining": false
+    },
+    {
+      "file": "r3h12s3.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 3,
+      "steps": 750,
+      "parameters": 2817,
+      "train": [
+        480,
+        768
+      ],
+      "test": [
+        120,
+        192
+      ],
+      "different": [
+        72,
+        144
+      ],
+      "cut": [
+        48,
+        192
+      ],
+      "equal_mix": [
+        104,
+        192
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.0,
+      "always_in_pair": true,
+      "last_colour_count": 110,
+      "retrained_correct": 120,
+      "identical_retraining": true
+    },
+    {
+      "file": "more/r1h22s1.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 1,
+      "steps": 750,
+      "parameters": 2750,
+      "train": [
+        536,
+        768
+      ],
+      "test": [
+        123,
+        192
+      ],
+      "different": [
+        75,
+        144
+      ],
+      "cut": [
+        48,
+        192
+      ],
+      "equal_mix": [
+        123,
+        192
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.36446627974510193,
+      "always_in_pair": true,
+      "last_colour_count": 113,
+      "retrained_correct": 123,
+      "identical_retraining": true
+    },
+    {
+      "file": "more/r1h22s2.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 2,
+      "steps": 750,
+      "parameters": 2750,
+      "train": [
+        490,
+        768
+      ],
+      "test": [
+        119,
+        192
+      ],
+      "different": [
+        71,
+        144
+      ],
+      "cut": [
+        48,
+        192
+      ],
+      "equal_mix": [
+        119,
+        192
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.06715735793113708,
+      "always_in_pair": true,
+      "last_colour_count": 67,
+      "retrained_correct": 119,
+      "identical_retraining": true
+    },
+    {
+      "file": "more/r1h22s3.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 3,
+      "steps": 750,
+      "parameters": 2750,
+      "train": [
+        700,
+        768
+      ],
+      "test": [
+        153,
+        192
+      ],
+      "different": [
+        105,
+        144
+      ],
+      "cut": [
+        48,
+        192
+      ],
+      "equal_mix": [
+        153,
+        192
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.9524797201156616,
+      "always_in_pair": true,
+      "last_colour_count": 127,
+      "retrained_correct": 153,
+      "identical_retraining": true
+    },
+    {
+      "file": "more/r3h12s1.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 1,
+      "steps": 750,
+      "parameters": 2817,
+      "train": [
+        503,
+        768
+      ],
+      "test": [
+        123,
+        192
+      ],
+      "different": [
+        75,
+        144
+      ],
+      "cut": [
+        48,
+        192
+      ],
+      "equal_mix": [
+        114,
+        192
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.4558767080307007,
+      "always_in_pair": true,
+      "last_colour_count": 121,
+      "retrained_correct": 123,
+      "identical_retraining": true
+    },
+    {
+      "file": "more/r3h12s2.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 2,
+      "steps": 750,
+      "parameters": 2817,
+      "train": [
+        576,
+        768
+      ],
+      "test": [
+        126,
+        192
+      ],
+      "different": [
+        78,
+        144
+      ],
+      "cut": [
+        48,
+        192
+      ],
+      "equal_mix": [
+        121,
+        192
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.5814126133918762,
+      "always_in_pair": true,
+      "last_colour_count": 96,
+      "retrained_correct": 128,
+      "identical_retraining": false
+    },
+    {
+      "file": "more/r3h12s3.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 3,
+      "steps": 750,
+      "parameters": 2817,
+      "train": [
+        504,
+        768
+      ],
+      "test": [
+        124,
+        192
+      ],
+      "different": [
+        76,
+        144
+      ],
+      "cut": [
+        48,
+        192
+      ],
+      "equal_mix": [
+        104,
+        192
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.19376718997955322,
+      "always_in_pair": true,
+      "last_colour_count": 122,
+      "retrained_correct": 120,
+      "identical_retraining": false
+    },
+    {
+      "file": "replay/r1h22s1.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 1,
+      "steps": 2400,
+      "parameters": 2750,
+      "train": [
+        563,
+        720
+      ],
+      "test": [
+        175,
+        240
+      ],
+      "different": [
+        127,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        175,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.5776596069335938,
+      "always_in_pair": true,
+      "last_colour_count": 125,
+      "distinct_pairs_both": 34,
+      "both_queries_both_assignments": 8,
+      "query_changes_choice": 37,
+      "mean_query_tv": 0.12469147890806198,
+      "first_fact_correct": 73,
+      "second_fact_correct": 54,
+      "predicts_last_colour": 77,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 124,
+      "changed_order": 147,
+      "will_bill": 10,
+      "class_counts": [
+        49,
+        67,
+        67,
+        57
+      ],
+      "mean_max_probability": 0.6912729740142822,
+      "retrained_correct": 175,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r1h22s2.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 2,
+      "steps": 2400,
+      "parameters": 2750,
+      "train": [
+        498,
+        720
+      ],
+      "test": [
+        155,
+        240
+      ],
+      "different": [
+        107,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        155,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.6177359819412231,
+      "always_in_pair": true,
+      "last_colour_count": 137,
+      "distinct_pairs_both": 14,
+      "both_queries_both_assignments": 0,
+      "query_changes_choice": 17,
+      "mean_query_tv": 0.05291364714503288,
+      "first_fact_correct": 57,
+      "second_fact_correct": 50,
+      "predicts_last_colour": 89,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 136,
+      "changed_order": 142,
+      "will_bill": 8,
+      "class_counts": [
+        33,
+        77,
+        57,
+        73
+      ],
+      "mean_max_probability": 0.6562961339950562,
+      "retrained_correct": 155,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r1h22s3.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 3,
+      "steps": 2400,
+      "parameters": 2750,
+      "train": [
+        587,
+        720
+      ],
+      "test": [
+        168,
+        240
+      ],
+      "different": [
+        120,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        168,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.7921165227890015,
+      "always_in_pair": true,
+      "last_colour_count": 134,
+      "distinct_pairs_both": 31,
+      "both_queries_both_assignments": 4,
+      "query_changes_choice": 38,
+      "mean_query_tv": 0.1945304274559021,
+      "first_fact_correct": 65,
+      "second_fact_correct": 55,
+      "predicts_last_colour": 86,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 121,
+      "changed_order": 147,
+      "will_bill": 6,
+      "class_counts": [
+        57,
+        67,
+        51,
+        65
+      ],
+      "mean_max_probability": 0.7202794551849365,
+      "retrained_correct": 168,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r1h22s4.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 4,
+      "steps": 2400,
+      "parameters": 2750,
+      "train": [
+        522,
+        720
+      ],
+      "test": [
+        164,
+        240
+      ],
+      "different": [
+        116,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        164,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.7049922347068787,
+      "always_in_pair": true,
+      "last_colour_count": 148,
+      "distinct_pairs_both": 20,
+      "both_queries_both_assignments": 4,
+      "query_changes_choice": 20,
+      "mean_query_tv": 0.07956084609031677,
+      "first_fact_correct": 56,
+      "second_fact_correct": 60,
+      "predicts_last_colour": 100,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 139,
+      "changed_order": 143,
+      "will_bill": 9,
+      "class_counts": [
+        40,
+        77,
+        34,
+        89
+      ],
+      "mean_max_probability": 0.665713906288147,
+      "retrained_correct": 164,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r1h22s5.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 5,
+      "steps": 2400,
+      "parameters": 2750,
+      "train": [
+        180,
+        720
+      ],
+      "test": [
+        60,
+        240
+      ],
+      "different": [
+        52,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        60,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 5.066394805908203e-07,
+      "always_in_pair": false,
+      "last_colour_count": 60,
+      "distinct_pairs_both": 0,
+      "both_queries_both_assignments": 0,
+      "query_changes_choice": 0,
+      "mean_query_tv": 2.287172975456997e-07,
+      "first_fact_correct": 26,
+      "second_fact_correct": 26,
+      "predicts_last_colour": 52,
+      "no_facts": 60,
+      "no_names": 60,
+      "four_tick_delay": 60,
+      "changed_order": 60,
+      "will_bill": 4,
+      "class_counts": [
+        160,
+        80,
+        0,
+        0
+      ],
+      "mean_max_probability": 0.26635289192199707,
+      "retrained_correct": 60,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r1h22s6.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 6,
+      "steps": 2400,
+      "parameters": 2750,
+      "train": [
+        696,
+        720
+      ],
+      "test": [
+        222,
+        240
+      ],
+      "different": [
+        174,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        222,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.9983705282211304,
+      "always_in_pair": true,
+      "last_colour_count": 144,
+      "distinct_pairs_both": 79,
+      "both_queries_both_assignments": 36,
+      "query_changes_choice": 80,
+      "mean_query_tv": 0.7845236659049988,
+      "first_fact_correct": 87,
+      "second_fact_correct": 87,
+      "predicts_last_colour": 96,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 102,
+      "changed_order": 158,
+      "will_bill": 16,
+      "class_counts": [
+        61,
+        61,
+        66,
+        52
+      ],
+      "mean_max_probability": 0.9506113529205322,
+      "retrained_correct": 222,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r1h22s7.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 7,
+      "steps": 2400,
+      "parameters": 2750,
+      "train": [
+        636,
+        720
+      ],
+      "test": [
+        192,
+        240
+      ],
+      "different": [
+        144,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        192,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.9975043535232544,
+      "always_in_pair": false,
+      "last_colour_count": 137,
+      "distinct_pairs_both": 52,
+      "both_queries_both_assignments": 23,
+      "query_changes_choice": 57,
+      "mean_query_tv": 0.49279823899269104,
+      "first_fact_correct": 75,
+      "second_fact_correct": 69,
+      "predicts_last_colour": 89,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 120,
+      "changed_order": 150,
+      "will_bill": 8,
+      "class_counts": [
+        69,
+        58,
+        68,
+        45
+      ],
+      "mean_max_probability": 0.8359426259994507,
+      "retrained_correct": 192,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r1h22s8.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 8,
+      "steps": 2400,
+      "parameters": 2750,
+      "train": [
+        538,
+        720
+      ],
+      "test": [
+        168,
+        240
+      ],
+      "different": [
+        120,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        168,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.9224353432655334,
+      "always_in_pair": true,
+      "last_colour_count": 150,
+      "distinct_pairs_both": 26,
+      "both_queries_both_assignments": 5,
+      "query_changes_choice": 28,
+      "mean_query_tv": 0.1744120717048645,
+      "first_fact_correct": 57,
+      "second_fact_correct": 63,
+      "predicts_last_colour": 102,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 133,
+      "changed_order": 142,
+      "will_bill": 10,
+      "class_counts": [
+        35,
+        68,
+        57,
+        80
+      ],
+      "mean_max_probability": 0.73591548204422,
+      "retrained_correct": 168,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r1h22s9.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 9,
+      "steps": 2400,
+      "parameters": 2750,
+      "train": [
+        500,
+        720
+      ],
+      "test": [
+        149,
+        240
+      ],
+      "different": [
+        101,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        149,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.5693374872207642,
+      "always_in_pair": true,
+      "last_colour_count": 161,
+      "distinct_pairs_both": 11,
+      "both_queries_both_assignments": 2,
+      "query_changes_choice": 17,
+      "mean_query_tv": 0.0563742071390152,
+      "first_fact_correct": 42,
+      "second_fact_correct": 59,
+      "predicts_last_colour": 113,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 122,
+      "changed_order": 142,
+      "will_bill": 7,
+      "class_counts": [
+        60,
+        52,
+        69,
+        59
+      ],
+      "mean_max_probability": 0.6633699536323547,
+      "retrained_correct": 149,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r1h22s10.json",
+      "rules": 1,
+      "width": 22,
+      "seed": 10,
+      "steps": 2400,
+      "parameters": 2750,
+      "train": [
+        692,
+        720
+      ],
+      "test": [
+        218,
+        240
+      ],
+      "different": [
+        170,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        218,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.9955123662948608,
+      "always_in_pair": false,
+      "last_colour_count": 134,
+      "distinct_pairs_both": 74,
+      "both_queries_both_assignments": 30,
+      "query_changes_choice": 75,
+      "mean_query_tv": 0.7304741740226746,
+      "first_fact_correct": 90,
+      "second_fact_correct": 80,
+      "predicts_last_colour": 86,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 116,
+      "changed_order": 144,
+      "will_bill": 13,
+      "class_counts": [
+        58,
+        65,
+        60,
+        57
+      ],
+      "mean_max_probability": 0.9349067807197571,
+      "retrained_correct": 218,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r3h12s1.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 1,
+      "steps": 2400,
+      "parameters": 2817,
+      "train": [
+        711,
+        720
+      ],
+      "test": [
+        225,
+        240
+      ],
+      "different": [
+        178,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        151,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.9990425705909729,
+      "always_in_pair": false,
+      "last_colour_count": 139,
+      "distinct_pairs_both": 82,
+      "both_queries_both_assignments": 37,
+      "query_changes_choice": 82,
+      "mean_query_tv": 0.8326506614685059,
+      "first_fact_correct": 91,
+      "second_fact_correct": 87,
+      "predicts_last_colour": 92,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 118,
+      "changed_order": 148,
+      "will_bill": 16,
+      "class_counts": [
+        63,
+        56,
+        59,
+        62
+      ],
+      "mean_max_probability": 0.9657418131828308,
+      "retrained_correct": 220,
+      "identical_retraining": false
+    },
+    {
+      "file": "replay/r3h12s2.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 2,
+      "steps": 2400,
+      "parameters": 2817,
+      "train": [
+        529,
+        720
+      ],
+      "test": [
+        155,
+        240
+      ],
+      "different": [
+        107,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        137,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.5319763422012329,
+      "always_in_pair": true,
+      "last_colour_count": 147,
+      "distinct_pairs_both": 15,
+      "both_queries_both_assignments": 1,
+      "query_changes_choice": 19,
+      "mean_query_tv": 0.05935092270374298,
+      "first_fact_correct": 52,
+      "second_fact_correct": 55,
+      "predicts_last_colour": 99,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 108,
+      "changed_order": 129,
+      "will_bill": 9,
+      "class_counts": [
+        63,
+        47,
+        62,
+        68
+      ],
+      "mean_max_probability": 0.6526277661323547,
+      "retrained_correct": 155,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r3h12s3.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 3,
+      "steps": 2400,
+      "parameters": 2817,
+      "train": [
+        512,
+        720
+      ],
+      "test": [
+        156,
+        240
+      ],
+      "different": [
+        108,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        129,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.4689483046531677,
+      "always_in_pair": true,
+      "last_colour_count": 140,
+      "distinct_pairs_both": 22,
+      "both_queries_both_assignments": 5,
+      "query_changes_choice": 32,
+      "mean_query_tv": 0.08088988810777664,
+      "first_fact_correct": 56,
+      "second_fact_correct": 52,
+      "predicts_last_colour": 92,
+      "no_facts": 60,
+      "no_names": 136,
+      "four_tick_delay": 123,
+      "changed_order": 140,
+      "will_bill": 9,
+      "class_counts": [
+        69,
+        68,
+        44,
+        59
+      ],
+      "mean_max_probability": 0.6525099873542786,
+      "retrained_correct": 156,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r3h12s4.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 4,
+      "steps": 2400,
+      "parameters": 2817,
+      "train": [
+        653,
+        720
+      ],
+      "test": [
+        200,
+        240
+      ],
+      "different": [
+        152,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        160,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.9927429556846619,
+      "always_in_pair": true,
+      "last_colour_count": 160,
+      "distinct_pairs_both": 59,
+      "both_queries_both_assignments": 28,
+      "query_changes_choice": 62,
+      "mean_query_tv": 0.6051731705665588,
+      "first_fact_correct": 68,
+      "second_fact_correct": 84,
+      "predicts_last_colour": 112,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 123,
+      "changed_order": 159,
+      "will_bill": 10,
+      "class_counts": [
+        60,
+        54,
+        69,
+        57
+      ],
+      "mean_max_probability": 0.878824770450592,
+      "retrained_correct": 200,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r3h12s5.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 5,
+      "steps": 2400,
+      "parameters": 2817,
+      "train": [
+        704,
+        720
+      ],
+      "test": [
+        218,
+        240
+      ],
+      "different": [
+        170,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        140,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.9992622137069702,
+      "always_in_pair": true,
+      "last_colour_count": 134,
+      "distinct_pairs_both": 74,
+      "both_queries_both_assignments": 30,
+      "query_changes_choice": 74,
+      "mean_query_tv": 0.7172262072563171,
+      "first_fact_correct": 90,
+      "second_fact_correct": 80,
+      "predicts_last_colour": 86,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 110,
+      "changed_order": 135,
+      "will_bill": 14,
+      "class_counts": [
+        58,
+        63,
+        61,
+        58
+      ],
+      "mean_max_probability": 0.9210385680198669,
+      "retrained_correct": 213,
+      "identical_retraining": false
+    },
+    {
+      "file": "replay/r3h12s6.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 6,
+      "steps": 2400,
+      "parameters": 2817,
+      "train": [
+        708,
+        720
+      ],
+      "test": [
+        218,
+        240
+      ],
+      "different": [
+        171,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        136,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.998222291469574,
+      "always_in_pair": false,
+      "last_colour_count": 134,
+      "distinct_pairs_both": 75,
+      "both_queries_both_assignments": 33,
+      "query_changes_choice": 75,
+      "mean_query_tv": 0.7243364453315735,
+      "first_fact_correct": 90,
+      "second_fact_correct": 81,
+      "predicts_last_colour": 87,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 79,
+      "changed_order": 157,
+      "will_bill": 15,
+      "class_counts": [
+        61,
+        60,
+        63,
+        56
+      ],
+      "mean_max_probability": 0.9249848127365112,
+      "retrained_correct": 218,
+      "identical_retraining": true
+    },
+    {
+      "file": "replay/r3h12s7.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 7,
+      "steps": 2400,
+      "parameters": 2817,
+      "train": [
+        484,
+        720
+      ],
+      "test": [
+        145,
+        240
+      ],
+      "different": [
+        97,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        93,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.5446355938911438,
+      "always_in_pair": true,
+      "last_colour_count": 153,
+      "distinct_pairs_both": 3,
+      "both_queries_both_assignments": 0,
+      "query_changes_choice": 5,
+      "mean_query_tv": 0.025360433384776115,
+      "first_fact_correct": 44,
+      "second_fact_correct": 53,
+      "predicts_last_colour": 105,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 144,
+      "changed_order": 133,
+      "will_bill": 8,
+      "class_counts": [
+        86,
+        43,
+        72,
+        39
+      ],
+      "mean_max_probability": 0.6515311002731323,
+      "retrained_correct": 144,
+      "identical_retraining": false
+    },
+    {
+      "file": "replay/r3h12s8.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 8,
+      "steps": 2400,
+      "parameters": 2817,
+      "train": [
+        517,
+        720
+      ],
+      "test": [
+        160,
+        240
+      ],
+      "different": [
+        112,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        139,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.5047898888587952,
+      "always_in_pair": true,
+      "last_colour_count": 128,
+      "distinct_pairs_both": 18,
+      "both_queries_both_assignments": 3,
+      "query_changes_choice": 20,
+      "mean_query_tv": 0.0635647177696228,
+      "first_fact_correct": 64,
+      "second_fact_correct": 48,
+      "predicts_last_colour": 80,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 93,
+      "changed_order": 140,
+      "will_bill": 8,
+      "class_counts": [
+        41,
+        50,
+        60,
+        89
+      ],
+      "mean_max_probability": 0.665035605430603,
+      "retrained_correct": 158,
+      "identical_retraining": false
+    },
+    {
+      "file": "replay/r3h12s9.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 9,
+      "steps": 2400,
+      "parameters": 2817,
+      "train": [
+        630,
+        720
+      ],
+      "test": [
+        188,
+        240
+      ],
+      "different": [
+        140,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        130,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.9946465492248535,
+      "always_in_pair": true,
+      "last_colour_count": 152,
+      "distinct_pairs_both": 45,
+      "both_queries_both_assignments": 9,
+      "query_changes_choice": 46,
+      "mean_query_tv": 0.36749085783958435,
+      "first_fact_correct": 66,
+      "second_fact_correct": 74,
+      "predicts_last_colour": 104,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 126,
+      "changed_order": 149,
+      "will_bill": 14,
+      "class_counts": [
+        61,
+        68,
+        65,
+        46
+      ],
+      "mean_max_probability": 0.8112696409225464,
+      "retrained_correct": 192,
+      "identical_retraining": false
+    },
+    {
+      "file": "replay/r3h12s10.json",
+      "rules": 3,
+      "width": 12,
+      "seed": 10,
+      "steps": 2400,
+      "parameters": 2817,
+      "train": [
+        526,
+        720
+      ],
+      "test": [
+        161,
+        240
+      ],
+      "different": [
+        113,
+        192
+      ],
+      "cut": [
+        60,
+        240
+      ],
+      "equal_mix": [
+        83,
+        240
+      ],
+      "max_probability_error": 0.0,
+      "max_query_probability_change": 0.6299564242362976,
+      "always_in_pair": true,
+      "last_colour_count": 127,
+      "distinct_pairs_both": 18,
+      "both_queries_both_assignments": 1,
+      "query_changes_choice": 19,
+      "mean_query_tv": 0.11911574751138687,
+      "first_fact_correct": 65,
+      "second_fact_correct": 48,
+      "predicts_last_colour": 79,
+      "no_facts": 60,
+      "no_names": 144,
+      "four_tick_delay": 120,
+      "changed_order": 102,
+      "will_bill": 8,
+      "class_counts": [
+        85,
+        42,
+        76,
+        37
+      ],
+      "mean_max_probability": 0.700995683670044,
+      "retrained_correct": 161,
+      "identical_retraining": true
+    }
+  ]
+}

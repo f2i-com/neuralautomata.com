@@ -28,12 +28,12 @@ async def trial(b,app,w):
   nav=p.locator('.lab-nav')
   entries=await nav.locator('a[data-key]').evaluate_all('(items)=>items.map(a=>[a.dataset.key,a.href,a.textContent])')
   total=len(entries)
-  assert total==len(set(a[0] for a in entries)) and total==(43+len(writer_titles) if app else 40),entries
+  assert total==len(set(a[0] for a in entries)) and total==(44+len(writer_titles) if app else 40),entries
   assert entries[0][0]=='selective'
   labels=await nav.locator('.shelves button').all_text_contents()
-  assert labels==['Studies · 16','Original lab · 18']+(['Research · 3',f'Recall · {6+len(writer_titles)}'] if app else ['Recall · 6']),labels
+  assert labels==['Studies · 16','Original lab · 18']+(['Research · 3',f'Recall · {7+len(writer_titles)}'] if app else ['Recall · 6']),labels
   labs=await nav.locator('[data-shelf="3"] a').all_text_contents()
-  assert labs==(writer_titles if app else [])+['Recall Conversation']+['Recall · '+name for name in ('Sleep','Contradiction','Forgetting','Association','Dreaming')],labs
+  assert labs==(['Recall NCA 1.0']+writer_titles if app else [])+['Recall Conversation']+['Recall · '+name for name in ('Sleep','Contradiction','Forgetting','Association','Dreaming')],labs
   async def reveal(key):
    link=nav.locator('a[data-key="'+key+'"]')
    if not await link.is_visible():
