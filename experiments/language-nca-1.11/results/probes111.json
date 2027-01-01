@@ -1,0 +1,364 @@
+{
+  "known": {
+    "1.10": {
+      "ordinal": {
+        "pairs": 120,
+        "correct": 120
+      },
+      "ordinal_contrast": {
+        "pairs": 120,
+        "correct": 0
+      },
+      "field_contrast": {
+        "pairs": 120,
+        "correct": 0
+      },
+      "field_swapped": {
+        "pairs": 120,
+        "correct": 0
+      }
+    },
+    "1.11": {
+      "ordinal": {
+        "pairs": 120,
+        "correct": 120
+      },
+      "ordinal_contrast": {
+        "pairs": 120,
+        "correct": 120
+      },
+      "field_contrast": {
+        "pairs": 120,
+        "correct": 120
+      },
+      "field_swapped": {
+        "pairs": 120,
+        "correct": 120
+      }
+    }
+  },
+  "longer": {
+    "2": {
+      "all": {
+        "n": 384,
+        "exact": 384,
+        "pairs": 192,
+        "paired": 192
+      },
+      "field": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      },
+      "position": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      },
+      "person": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      },
+      "value": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      }
+    },
+    "3": {
+      "all": {
+        "n": 384,
+        "exact": 384,
+        "pairs": 192,
+        "paired": 192
+      },
+      "field": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      },
+      "position": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      },
+      "person": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      },
+      "value": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      }
+    },
+    "4": {
+      "all": {
+        "n": 384,
+        "exact": 384,
+        "pairs": 192,
+        "paired": 192
+      },
+      "field": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      },
+      "position": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      },
+      "person": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      },
+      "value": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      }
+    },
+    "6": {
+      "all": {
+        "n": 384,
+        "exact": 384,
+        "pairs": 192,
+        "paired": 192
+      },
+      "field": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      },
+      "position": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      },
+      "person": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      },
+      "value": {
+        "n": 96,
+        "exact": 96,
+        "pairs": 48,
+        "paired": 48
+      }
+    }
+  },
+  "examples": [
+    {
+      "earlier": [
+        "Ada lives in Perth.",
+        "Bea lives in Hobart."
+      ],
+      "later": "I am unsure about the city.",
+      "expected": [
+        "ASK",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "earlier": [
+        "Ada lives in Perth.",
+        "Bea lives in Hobart."
+      ],
+      "later": "I am unsure about the city for Bea.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "earlier": [
+        "Ada lives in Perth.",
+        "Ada likes red."
+      ],
+      "later": "I am unsure about Ada.",
+      "expected": [
+        "ASK",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "earlier": [
+        "Ada lives in Perth.",
+        "Ada likes red."
+      ],
+      "later": "I am unsure about Ada’s colour.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "earlier": [
+        "Ada trusts Bea.",
+        "Bea helps Cara."
+      ],
+      "later": "I am unsure about the claim involving Bea.",
+      "expected": [
+        "ASK",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "earlier": [
+        "Ada trusts Bea.",
+        "Bea helps Cara."
+      ],
+      "later": "I am unsure about who Bea helps.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "earlier": [
+        "Ada lives in Perth.",
+        "Bea likes red."
+      ],
+      "later": "One of the claims might be wrong.",
+      "expected": [
+        "ASK",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "earlier": [
+        "Ada lives in Perth.",
+        "Bea likes red."
+      ],
+      "later": "I am unsure about the time.",
+      "expected": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "earlier": [
+        "Ada lives in Perth.",
+        "Bea likes red."
+      ],
+      "later": "I am not convinced about the field trip.",
+      "expected": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "earlier": [
+        "Ada lives in Perth.",
+        "Bea likes red."
+      ],
+      "later": "The first claim is false.",
+      "expected": [
+        "HOLD",
+        "REVIEW"
+      ],
+      "actual": [
+        "HOLD",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "earlier": [
+        "Maybe Ada lives in Perth.",
+        "Bea likes red."
+      ],
+      "later": "The second claim is correct.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "earlier": [
+        "It is false that Ada lives in Perth.",
+        "Bea likes red."
+      ],
+      "later": "I am sure about both facts.",
+      "expected": [
+        "HOLD",
+        "REVIEW"
+      ],
+      "actual": [
+        "HOLD",
+        "REVIEW"
+      ],
+      "reason": ""
+    }
+  ]
+}

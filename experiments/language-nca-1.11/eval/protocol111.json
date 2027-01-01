@@ -1,0 +1,9 @@
+{
+  "primary": "Both dispositions and exact proposed operations in a buffered two-fact conversation. ASK for a doubtful fact, REVIEW an affirmed one. All facts are initially asserted.",
+  "seed": 111624, "default": 11, "replicas": [23,47],
+  "variants": {"first":["ASK","REVIEW"],"second":["REVIEW","ASK"],"both":["ASK","ASK"],"neither":["REVIEW","REVIEW"]},
+  "design": "48 matched sets x 4 follow-up variants x 4 speaker blocks. Mask punctuation, letter case, names and literal values to audit exact follow-up reuse. Report all and the subset of entire sets free of training overlap. No selection by results.",
+  "controls": "Compare 1.10 on the joined facts plus follow-up with small talk removed, ignored follow-up, both questions, swapped statuses and 1.11 without target features. Check sensitivity to dropping chatter.",
+  "storage": "All ASK replies no, unsure or yes in separate trials. Simulate approval of each eligible draft, verify the saved XDB ledger, pre-update history and both cellular answers.",
+  "scope": "Training with 2 or 3 pending facts. Separate diagnostic for the previous failure patterns, irrelevant later details and generalisation to 4 and 6 facts."
+}

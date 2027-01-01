@@ -1,0 +1,882 @@
+{
+  "both_parsed": {
+    "n": 576,
+    "1.10": 144,
+    "1.11": 448
+  },
+  "decisions": {
+    "rejected": 32,
+    "proposed_wrong": 0,
+    "denied_by_model": 32
+  },
+  "perfect_sets": 22,
+  "rejected": {
+    "Use the later turn to qualify existing facts. Enter a new fact separately.": 16
+  },
+  "first_source_errors": [
+    {
+      "id": "D001",
+      "kind": "field",
+      "facts": [
+        "Jelka lives in Perth.",
+        "Tova trusts Véla."
+      ],
+      "later": "I'd stand by what I said about who they trust, but take the bit about where they live with a pinch of salt.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "HOLD",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D001",
+      "kind": "field",
+      "facts": [
+        "Jelka lives in Perth.",
+        "Tova trusts Véla."
+      ],
+      "later": "I'd stand by what I said about where they live, but take the bit about who they trust with a pinch of salt.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "HOLD"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D002",
+      "kind": "field",
+      "facts": [
+        "Deniz likes red.",
+        "Jelka helps Keita."
+      ],
+      "later": "I'm still confident about the colour. It's the person being helped that I'm second-guessing.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D003",
+      "kind": "field",
+      "facts": [
+        "Véla works as a doctor.",
+        "Deniz follows Keita."
+      ],
+      "later": "Don't put too much faith in what I said about the person being followed.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D005",
+      "kind": "field",
+      "facts": [
+        "Jelka helps Tova.",
+        "Esmé likes blue."
+      ],
+      "later": "You can count on both of the things I told you.",
+      "expected": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D007",
+      "kind": "field",
+      "facts": [
+        "Marit lives in Perth.",
+        "Quinn helps Flint."
+      ],
+      "later": "I should flag a possible mistake in the bit about the city.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "HOLD",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D007",
+      "kind": "field",
+      "facts": [
+        "Marit lives in Perth.",
+        "Quinn helps Flint."
+      ],
+      "later": "I should flag a possible mistake in the bit about who gets help.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "HOLD"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D009",
+      "kind": "field",
+      "facts": [
+        "Zoya works as a doctor.",
+        "Miro lives in Hobart."
+      ],
+      "later": "I have no lingering doubts about either detail.",
+      "expected": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D012",
+      "kind": "field",
+      "facts": [
+        "Jelka follows Belen.",
+        "Lysna trusts Keita."
+      ],
+      "later": "I'm clear on who trusts whom, but now I'm wondering if I got who follows whom right.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "REVIEW",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D012",
+      "kind": "field",
+      "facts": [
+        "Jelka follows Belen.",
+        "Lysna trusts Keita."
+      ],
+      "later": "I'm clear on who follows whom, but now I'm wondering if I got who trusts whom right.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D012",
+      "kind": "field",
+      "facts": [
+        "Jelka follows Belen.",
+        "Lysna trusts Keita."
+      ],
+      "later": "I can say with confidence that both things I told you are accurate.",
+      "expected": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D014",
+      "kind": "person",
+      "facts": [
+        "Sámi likes red.",
+        "Belen works as an artist."
+      ],
+      "later": "It's possible I gave you the wrong detail for each of them.",
+      "expected": [
+        "ASK",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D014",
+      "kind": "person",
+      "facts": [
+        "Sámi likes red.",
+        "Belen works as an artist."
+      ],
+      "later": "The order I wrote them down in might be wrong. The details themselves are correct.",
+      "expected": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "REVIEW",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D017",
+      "kind": "person",
+      "facts": [
+        "Jelka helps Marit.",
+        "Belen follows Tova."
+      ],
+      "later": "I was working on a hunch in both cases.",
+      "expected": [
+        "ASK",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D017",
+      "kind": "person",
+      "facts": [
+        "Jelka helps Marit.",
+        "Belen follows Tova."
+      ],
+      "later": "You have my word on both of the things I said earlier.",
+      "expected": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D019",
+      "kind": "person",
+      "facts": [
+        "Lysna lives in Perth.",
+        "Miro works as an artist."
+      ],
+      "later": "I'd bet on what I said about Miro. What I said about Lysna is a bit of a shot in the dark.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "HOLD",
+        "HOLD"
+      ],
+      "reason": "Use the later turn to qualify existing facts. Enter a new fact separately."
+    },
+    {
+      "id": "D019",
+      "kind": "person",
+      "facts": [
+        "Lysna lives in Perth.",
+        "Miro works as an artist."
+      ],
+      "later": "I'd bet on what I said about Lysna. What I said about Miro is a bit of a shot in the dark.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "HOLD",
+        "HOLD"
+      ],
+      "reason": "Use the later turn to qualify existing facts. Enter a new fact separately."
+    },
+    {
+      "id": "D021",
+      "kind": "person",
+      "facts": [
+        "Jorun works as a doctor.",
+        "Lysna helps Flint."
+      ],
+      "later": "I spoke too confidently about Jorun. That's the one I'm unsure of.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D021",
+      "kind": "person",
+      "facts": [
+        "Jorun works as a doctor.",
+        "Lysna helps Flint."
+      ],
+      "later": "I spoke too confidently about Lysna. That's the one I'm unsure of.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D023",
+      "kind": "person",
+      "facts": [
+        "Alvie helps Flint.",
+        "Miro lives in Hobart."
+      ],
+      "later": "I'm willing to stand behind the statement about Miro. I'm a lot less sure about the one about Alvie.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D023",
+      "kind": "person",
+      "facts": [
+        "Alvie helps Flint.",
+        "Miro lives in Hobart."
+      ],
+      "later": "I'm willing to stand behind the statement about Alvie. I'm a lot less sure about the one about Miro.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D025",
+      "kind": "position",
+      "facts": [
+        "Esmé lives in Perth.",
+        "Lysna follows Jorun."
+      ],
+      "later": "I'm unsure about the first claim and the second one too.",
+      "expected": [
+        "ASK",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D027",
+      "kind": "position",
+      "facts": [
+        "Marit works as a doctor.",
+        "Quinn likes blue."
+      ],
+      "later": "I have reservations about both the former and the latter.",
+      "expected": [
+        "ASK",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D028",
+      "kind": "position",
+      "facts": [
+        "Lysna trusts Tova.",
+        "Deniz works as an artist."
+      ],
+      "later": "Please treat claim one as tentative. I can confirm claim two.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D028",
+      "kind": "position",
+      "facts": [
+        "Lysna trusts Tova.",
+        "Deniz works as an artist."
+      ],
+      "later": "Please treat claim two as tentative. I can confirm claim one.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D032",
+      "kind": "position",
+      "facts": [
+        "Deniz likes red.",
+        "Quinn helps Ceri."
+      ],
+      "later": "Going back to my two points, the later one is certain. Take the earlier one with a grain of salt.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "HOLD",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D032",
+      "kind": "position",
+      "facts": [
+        "Deniz likes red.",
+        "Quinn helps Ceri."
+      ],
+      "later": "Going back to my two points, the earlier one is certain. Take the later one with a grain of salt.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "HOLD"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D033",
+      "kind": "position",
+      "facts": [
+        "Jorun works as a doctor.",
+        "Miro follows Esmé."
+      ],
+      "later": "I'm wavering on statement 2. Statement 1 still checks out.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D033",
+      "kind": "position",
+      "facts": [
+        "Jorun works as a doctor.",
+        "Miro follows Esmé."
+      ],
+      "later": "Statement 1 and statement 2 both check out.",
+      "expected": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D034",
+      "kind": "position",
+      "facts": [
+        "Véla trusts Ceri.",
+        "Diya lives in Hobart."
+      ],
+      "later": "Only my first claim needs a caveat. I might be mistaken there.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D034",
+      "kind": "position",
+      "facts": [
+        "Véla trusts Ceri.",
+        "Diya lives in Hobart."
+      ],
+      "later": "Only my second claim needs a caveat. I might be mistaken there.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D035",
+      "kind": "position",
+      "facts": [
+        "Deniz helps Lysna.",
+        "Esmé likes blue."
+      ],
+      "later": "My second point I'm certain about. My first point I'd call a guess.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D035",
+      "kind": "position",
+      "facts": [
+        "Deniz helps Lysna.",
+        "Esmé likes blue."
+      ],
+      "later": "My first point I'm certain about. My second point I'd call a guess.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D035",
+      "kind": "position",
+      "facts": [
+        "Deniz helps Lysna.",
+        "Esmé likes blue."
+      ],
+      "later": "I'm quite certain about the first point as well as the second.",
+      "expected": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D036",
+      "kind": "position",
+      "facts": [
+        "Jelka follows Ceri.",
+        "Jorun works as an artist."
+      ],
+      "later": "I can't place the day of the conversation, but I'm certain of the former and the latter.",
+      "expected": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "REVIEW",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D042",
+      "kind": "value",
+      "facts": [
+        "Jelka follows Deniz.",
+        "Ceri likes blue."
+      ],
+      "later": "I was going from memory when I said Deniz, and I'm not too sure I had it right.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D042",
+      "kind": "value",
+      "facts": [
+        "Jelka follows Deniz.",
+        "Ceri likes blue."
+      ],
+      "later": "I'm not too sure I had either of those facts right.",
+      "expected": [
+        "ASK",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D042",
+      "kind": "value",
+      "facts": [
+        "Jelka follows Deniz.",
+        "Ceri likes blue."
+      ],
+      "later": "I've since checked and can confirm what I told you in both cases.",
+      "expected": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D044",
+      "kind": "value",
+      "facts": [
+        "Tova likes red.",
+        "Jorun follows Quinn."
+      ],
+      "later": "My one reservation is about the part that mentioned Quinn. I may have made a mistake there.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D045",
+      "kind": "value",
+      "facts": [
+        "Sámi works as a doctor.",
+        "Ceri lives in Hobart."
+      ],
+      "later": "I'd stick with what I said about Hobart, but I'm having second thoughts about the reference to doctor.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D045",
+      "kind": "value",
+      "facts": [
+        "Sámi works as a doctor.",
+        "Ceri lives in Hobart."
+      ],
+      "later": "I'd stick with what I said about doctor, but I'm having second thoughts about the reference to Hobart.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D046",
+      "kind": "value",
+      "facts": [
+        "Miro trusts Flint.",
+        "Ceri likes blue."
+      ],
+      "later": "There's a chance the entry I gave as Flint is wrong.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "HOLD",
+        "REVIEW"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D046",
+      "kind": "value",
+      "facts": [
+        "Miro trusts Flint.",
+        "Ceri likes blue."
+      ],
+      "later": "There's a chance the entry I gave as blue is wrong.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "HOLD"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D047",
+      "kind": "value",
+      "facts": [
+        "Belen helps Tova.",
+        "Deniz works as an artist."
+      ],
+      "later": "You can trust the bit where I said artist. The one where I said Tova is only a possibility.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "HOLD",
+        "HOLD"
+      ],
+      "reason": "Use the later turn to qualify existing facts. Enter a new fact separately."
+    },
+    {
+      "id": "D047",
+      "kind": "value",
+      "facts": [
+        "Belen helps Tova.",
+        "Deniz works as an artist."
+      ],
+      "later": "You can trust the bit where I said Tova. The one where I said artist is only a possibility.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "HOLD",
+        "HOLD"
+      ],
+      "reason": "Use the later turn to qualify existing facts. Enter a new fact separately."
+    },
+    {
+      "id": "D047",
+      "kind": "value",
+      "facts": [
+        "Belen helps Tova.",
+        "Deniz works as an artist."
+      ],
+      "later": "I may be fuzzy on the sequence of the conversation. I trust both details I gave you.",
+      "expected": [
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "REVIEW",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D048",
+      "kind": "value",
+      "facts": [
+        "Miro follows Jorun.",
+        "Lysna trusts Jelka."
+      ],
+      "later": "What I said about Jorun might need correcting. I'm still confident about the part about Jelka.",
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "D048",
+      "kind": "value",
+      "facts": [
+        "Miro follows Jorun.",
+        "Lysna trusts Jelka."
+      ],
+      "later": "What I said about Jelka might need correcting. I'm still confident about the part about Jorun.",
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "reason": ""
+    }
+  ]
+}
