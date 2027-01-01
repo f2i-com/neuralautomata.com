@@ -1,0 +1,2662 @@
+{
+  "turns": {
+    "counts": {
+      "all": {
+        "n": 96,
+        "right": 77,
+        "raw": 77,
+        "direct": 23,
+        "unwanted": 0
+      },
+      "FACT": {
+        "n": 24,
+        "right": 23,
+        "raw": 23,
+        "direct": 23,
+        "unwanted": 0
+      },
+      "clean": {
+        "n": 72,
+        "right": 53,
+        "raw": 53,
+        "direct": 7,
+        "unwanted": 0
+      },
+      "FOLLOWUP": {
+        "n": 24,
+        "right": 24,
+        "raw": 24,
+        "direct": 0,
+        "unwanted": 0
+      },
+      "CHAT": {
+        "n": 24,
+        "right": 6,
+        "raw": 6,
+        "direct": 0,
+        "unwanted": 0
+      },
+      "QUESTION": {
+        "n": 24,
+        "right": 24,
+        "raw": 24,
+        "direct": 0,
+        "unwanted": 0
+      }
+    },
+    "confusion": {
+      "FACT": {
+        "FACT": 23,
+        "FOLLOWUP": 1
+      },
+      "FOLLOWUP": {
+        "FOLLOWUP": 24
+      },
+      "CHAT": {
+        "CHAT": 6,
+        "FOLLOWUP": 18
+      },
+      "QUESTION": {
+        "QUESTION": 24
+      }
+    },
+    "items": [
+      {
+        "text": "Véla lives in Perth.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999994670165743,
+            "followup": 1.7143799862322108e-07,
+            "chat": 1.1074246116054696e-07,
+            "question": 2.5080296587867805e-07
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Sydney is where Jorun lives.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999856921522235,
+            "followup": 3.755515210487271e-06,
+            "chat": 4.221779349192931e-12,
+            "question": 1.0552328344459213e-05
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Véla calls Hobart home.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999983839392763,
+            "followup": 1.5115947085159783e-06,
+            "chat": 7.888408764645387e-08,
+            "question": 2.558192743027456e-08
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "As for Jorun, home is Darwin.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9998489388091338,
+            "followup": 1.0698521101729565e-05,
+            "chat": 8.516173545440554e-08,
+            "question": 0.00014027750802902427
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Jorun likes blue.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999995063471093,
+            "followup": 3.743180151477237e-07,
+            "chat": 7.458347051157644e-08,
+            "question": 4.4751404855524656e-08
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Red is Véla's favourite colour.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999968314433214,
+            "followup": 3.1637236608745685e-06,
+            "chat": 1.1064271334437386e-11,
+            "question": 4.82195345228025e-09
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "The colour Jorun likes is green.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999995923924367,
+            "followup": 3.4863535436304754e-07,
+            "chat": 2.9917921721743816e-11,
+            "question": 5.8942291096169516e-08
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Véla has a preference for gold.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.940513858138538,
+            "followup": 0.04600688402623241,
+            "chat": 0.013475976253034757,
+            "question": 3.2815821948156513e-06
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Véla works as an artist.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999949356367539,
+            "followup": 1.2075953240233687e-06,
+            "chat": 5.461768827221574e-07,
+            "question": 3.3105910392567767e-06
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Jorun is a doctor.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999976798422195,
+            "followup": 5.597020081073568e-07,
+            "chat": 1.5112866213975802e-06,
+            "question": 2.491691507280649e-07
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "By profession, Véla is a teacher.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999992296482646,
+            "followup": 2.322349350268354e-07,
+            "chat": 2.3162246823581078e-08,
+            "question": 5.149545533884008e-07
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Jorun works as a pilot.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.999996878831974,
+            "followup": 6.908358795846048e-07,
+            "chat": 4.0616852331343944e-07,
+            "question": 2.024163622972114e-06
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Jorun trusts Véla.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999498966242548,
+            "followup": 4.169059323981102e-05,
+            "chat": 2.827071368684004e-06,
+            "question": 5.585711136540142e-06
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Véla has put their trust in Jorun.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 0.0020793448803577987,
+            "followup": 0.9979145217634774,
+            "chat": 2.9805560300855365e-07,
+            "question": 5.835300561696075e-06
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Véla is trusted by Jorun.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999865666333331,
+            "followup": 1.3222005183678077e-05,
+            "chat": 2.2771783682187263e-09,
+            "question": 2.090843048952206e-07
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "The person Véla trusts is Jorun.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999873415164496,
+            "followup": 1.131153899915017e-05,
+            "chat": 3.7840113928413e-11,
+            "question": 1.3469067111795069e-06
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Véla helps Jorun.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999369944424026,
+            "followup": 4.961264375907061e-05,
+            "chat": 5.950354653622289e-06,
+            "question": 7.442559184801684e-06
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Jorun gives Véla a hand.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999508230152367,
+            "followup": 3.564015102381974e-05,
+            "chat": 1.2017553833150582e-05,
+            "question": 1.519279906168877e-06
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Jorun is helped by Véla.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.999989091237532,
+            "followup": 1.0852494477318168e-05,
+            "chat": 1.5616618082593998e-08,
+            "question": 4.065137237244564e-08
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "It's Jorun who helps Véla.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9500194647332509,
+            "followup": 0.004852950309775545,
+            "chat": 2.345125943271774e-07,
+            "question": 0.04512735044437927
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Jorun follows Véla.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9998971676007579,
+            "followup": 7.81562585191082e-05,
+            "chat": 1.119485030217304e-05,
+            "question": 1.3481290420875278e-05
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "The person Véla follows is Jorun.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999522671547497,
+            "followup": 3.118781865528991e-05,
+            "chat": 1.9420230739046475e-10,
+            "question": 1.654483239262343e-05
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Véla is followed by Jorun.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999838999128513,
+            "followup": 1.605965530060022e-05,
+            "chat": 2.4492837787425485e-09,
+            "question": 3.79825644402711e-08
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Jorun is the one Véla follows.",
+        "expected": "FACT",
+        "route": {
+          "kind": "FACT",
+          "raw": "FACT",
+          "scores": {
+            "fact": 0.9999380664333869,
+            "followup": 6.17604812162682e-05,
+            "chat": 3.690380376007368e-12,
+            "question": 1.7308170652288033e-07
+          },
+          "reason": ""
+        },
+        "direct": true
+      },
+      {
+        "text": "Hang on, I'm not so sure about the first thing I told you.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.7090635217461953e-10,
+            "followup": 0.9999999998193172,
+            "chat": 9.287193031914629e-12,
+            "question": 4.892245075268926e-13
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "The later of those two reports still needs checking.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.785476175132602e-17,
+            "followup": 1.0,
+            "chat": 4.831262828313782e-20,
+            "question": 3.4869090243658416e-19
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "I stand by both of the things I just said.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.4309143158133884e-13,
+            "followup": 0.999999999999795,
+            "chat": 5.3862985510992467e-14,
+            "question": 7.96295759923297e-15
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "I'm beginning to think I got those two details mixed up.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 3.1840000139139267e-15,
+            "followup": 0.9999999999999969,
+            "chat": 6.273277063865457e-17,
+            "question": 4.2205204156626433e-19
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "On reflection, my comment about Jorun's job was a guess.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 7.11836172208842e-11,
+            "followup": 0.9999999998379818,
+            "chat": 5.973483031390169e-14,
+            "question": 9.077477691156478e-11
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "About that colour I gave you, I could easily be mistaken.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 3.868696901415887e-13,
+            "followup": 0.9999999999989777,
+            "chat": 4.2465706028733276e-13,
+            "question": 2.1093481366419372e-13
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "The city I mentioned for Véla is definitely right.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.8256437828094814e-10,
+            "followup": 0.9999999998163533,
+            "chat": 5.70726707195612e-13,
+            "question": 5.115273251806873e-13
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "The bit about who trusts Jorun sounds shaky to me now.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 4.020843524928849e-13,
+            "followup": 0.9999999999995979,
+            "chat": 1.4094386787736498e-18,
+            "question": 2.428432688614109e-17
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "I meant what I said about the help Véla gets. I'm sure of it.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.0262304696598773e-12,
+            "followup": 0.9999999999989735,
+            "chat": 1.8035095552540928e-16,
+            "question": 5.926869271855776e-17
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "I'm having doubts about who I said Véla follows.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.1543068200058942e-10,
+            "followup": 0.9999999996595026,
+            "chat": 5.3301554547616646e-14,
+            "question": 2.2501334748786015e-10
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "The first part I can vouch for. The second was a hunch.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 3.884005356993135e-12,
+            "followup": 0.9999999999947886,
+            "chat": 6.090718544402529e-14,
+            "question": 1.2665821083164699e-12
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "I'm certain of Véla's side of that story, but less sure about Jorun's.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 2.883238892518176e-12,
+            "followup": 0.9999999999970841,
+            "chat": 2.936390895076962e-18,
+            "question": 3.2640122872534236e-14
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "I wouldn't rely on what I said about Jorun being trusted.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 8.483892093655495e-14,
+            "followup": 0.9999999999999136,
+            "chat": 6.407447007922871e-17,
+            "question": 1.4943387548941482e-15
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "That last point about Véla helping Jorun might be wrong.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.098328675700495e-13,
+            "followup": 0.9999999999998792,
+            "chat": 1.052398319135707e-14,
+            "question": 3.502278099895657e-16
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "I've gone back over what I told you and it all checks out.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 4.4059401889370524e-11,
+            "followup": 0.9999999998371076,
+            "chat": 3.502029835625532e-11,
+            "question": 8.381263023683839e-11
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "One of my earlier statements about Jorun may be off.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 4.182123081314644e-15,
+            "followup": 0.9999999999999958,
+            "chat": 5.993051087547272e-19,
+            "question": 7.57901598330953e-18
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Both things I said about Véla were guesses.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 3.2948510797927496e-12,
+            "followup": 0.9999999999964324,
+            "chat": 1.871816438956039e-13,
+            "question": 8.550411698210906e-14
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "My recollection of the occupation I mentioned is hazy.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 5.355368937902534e-16,
+            "followup": 0.9999999999999996,
+            "chat": 1.2082074766005985e-18,
+            "question": 5.609194157900211e-19
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "The name I gave for who follows Véla is the only one I doubt.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 3.326339578947215e-11,
+            "followup": 0.9999999999667302,
+            "chat": 1.8278192655183097e-17,
+            "question": 6.414398958371816e-15
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Just to follow up, the bit about Perth is confirmed.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 2.8972632155139682e-12,
+            "followup": 0.9999999999971023,
+            "chat": 2.170956615990639e-16,
+            "question": 1.487515928168931e-16
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "That earlier remark about Jorun was only speculation.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.5731970183568254e-11,
+            "followup": 0.9999999999826261,
+            "chat": 5.352989988612505e-13,
+            "question": 1.1065778104616352e-12
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "I've checked the last two details and I'm certain of both.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 2.2413948072789983e-16,
+            "followup": 0.9999999999999998,
+            "chat": 1.5111922164827132e-19,
+            "question": 4.958905718793512e-22
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "I'm still on the fence about the relationship I mentioned first.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.6039330043265433e-18,
+            "followup": 1.0,
+            "chat": 1.4614333046235246e-22,
+            "question": 1.3024742067241252e-25
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "The job I gave for Jorun is right, but I'm less sure of the city.",
+        "expected": "FOLLOWUP",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.5483955039527952e-12,
+            "followup": 0.9999999999984488,
+            "chat": 2.7245014186117486e-16,
+            "question": 2.6501090474568443e-15
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Nice to see you again.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "CHAT",
+          "raw": "CHAT",
+          "scores": {
+            "fact": 1.377346547467659e-05,
+            "followup": 0.027213973393483065,
+            "chat": 0.9720936918467686,
+            "question": 0.0006785612942736699
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "I had to answer the door for a moment.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 8.529753775287396e-11,
+            "followup": 0.9999999606995269,
+            "chat": 3.901292087429076e-08,
+            "question": 2.022547270191349e-10
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Thanks for waiting while I sorted that out.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 9.44871132886832e-10,
+            "followup": 0.9999999882039791,
+            "chat": 7.742786672746887e-10,
+            "question": 1.0076871326167594e-08
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Good morning, Véla!",
+        "expected": "CHAT",
+        "route": {
+          "kind": "CHAT",
+          "raw": "CHAT",
+          "scores": {
+            "fact": 0.007090316060373836,
+            "followup": 0.002863775877493209,
+            "chat": 0.9900191740170687,
+            "question": 2.67340450642176e-05
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "I've just put the kettle on.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.5199601698880666e-11,
+            "followup": 0.999999999649186,
+            "chat": 3.351538208673085e-10,
+            "question": 4.605908777737179e-13
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Perth was sunny when I visited last week.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 3.3128049680629066e-12,
+            "followup": 0.9999997686901994,
+            "chat": 2.3130438200787558e-07,
+            "question": 2.105632492438002e-12
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Jorun waved at me on the bus.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.0628339053160003e-08,
+            "followup": 0.9999997800950424,
+            "chat": 3.075954519762535e-08,
+            "question": 1.785170733622874e-07
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "That blue mug is on the counter.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.5665121931591878e-06,
+            "followup": 0.9999984334017566,
+            "chat": 3.4425098003895554e-11,
+            "question": 5.162499338938036e-11
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Sorry, the dog got out again.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.1475016568637101e-09,
+            "followup": 0.9997199831183307,
+            "chat": 0.0002798916728988266,
+            "question": 1.240612686083194e-07
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Véla and Jorun arrived together.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "CHAT",
+          "raw": "CHAT",
+          "scores": {
+            "fact": 1.3383013714784685e-05,
+            "followup": 0.00021833912559095513,
+            "chat": 0.9997682342303168,
+            "question": 4.3630377411056816e-08
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "I caught up with Véla in Sydney.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 0.0012230405143327458,
+            "followup": 0.9987765885690091,
+            "chat": 3.9471694224896e-11,
+            "question": 3.7087718666510145e-07
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "The teacher rang the office this morning.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 8.151009500553763e-05,
+            "followup": 0.9999156690936696,
+            "chat": 2.810364251799912e-06,
+            "question": 1.0447072938196399e-08
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "That reminds me of a funny story.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 9.517049401465803e-09,
+            "followup": 0.9999051292135037,
+            "chat": 9.234168370357619e-05,
+            "question": 2.5195857432885e-06
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Jorun wore a green shirt yesterday.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.1762052738294196e-06,
+            "followup": 0.9912141424531219,
+            "chat": 0.00878468130850097,
+            "question": 3.31032085267024e-11
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "The pilot made a smooth landing.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 3.579891909124352e-11,
+            "followup": 0.999999077326823,
+            "chat": 9.226193057335975e-07,
+            "question": 1.8072400473336965e-11
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "I walked past Véla on the way to the shops.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 1.7300168285066487e-08,
+            "followup": 0.9999999258144983,
+            "chat": 5.6880010829124176e-08,
+            "question": 5.322693361945848e-12
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "The train to Darwin was running late.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "CHAT",
+          "raw": "CHAT",
+          "scores": {
+            "fact": 2.2543771511278062e-07,
+            "followup": 0.0016095989758512343,
+            "chat": 0.9983901747760275,
+            "question": 8.104062931059191e-10
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "I'll be back in a minute.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 5.162362406237632e-09,
+            "followup": 0.9999923486275287,
+            "chat": 7.645843436117393e-06,
+            "question": 3.6667285161358305e-10
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Jorun sent Véla a postcard from Hobart.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 0.009992055209724139,
+            "followup": 0.9810398457152806,
+            "chat": 0.008963807522378516,
+            "question": 4.291552616920909e-06
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Thanks, that was useful.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "CHAT",
+          "raw": "CHAT",
+          "scores": {
+            "fact": 5.376464150796584e-06,
+            "followup": 0.002935143838322571,
+            "chat": 0.9969837688832677,
+            "question": 7.571081425892337e-05
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "There's a red bike outside.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "CHAT",
+          "raw": "CHAT",
+          "scores": {
+            "fact": 2.0600255718775137e-05,
+            "followup": 0.026932477957166637,
+            "chat": 0.9730395422617171,
+            "question": 7.379525397509957e-06
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "I met an artist at the market.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 8.88292120525894e-06,
+            "followup": 0.9957057819581586,
+            "chat": 0.0042852769778580395,
+            "question": 5.814277808222633e-08
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Jorun is waiting for a doctor.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 0.00021697353209257678,
+            "followup": 0.999683948809701,
+            "chat": 9.881703734474194e-05,
+            "question": 2.6062086155284317e-07
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Anyway, that's enough from me for now.",
+        "expected": "CHAT",
+        "route": {
+          "kind": "FOLLOWUP",
+          "raw": "FOLLOWUP",
+          "scores": {
+            "fact": 6.990775431903909e-08,
+            "followup": 0.9999272647038567,
+            "chat": 7.127572966229048e-05,
+            "question": 1.3896587266609152e-06
+          },
+          "reason": "There are no earlier pending facts to qualify."
+        },
+        "direct": false
+      },
+      {
+        "text": "Where does Véla live?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 9.372981356478833e-10,
+            "followup": 4.5172273451147046e-08,
+            "chat": 9.568894917945443e-14,
+            "question": 0.9999999538903327
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Which city does Jorun call home?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 1.999559011787001e-08,
+            "followup": 2.329918441106222e-06,
+            "chat": 2.1968052664187926e-11,
+            "question": 0.9999976500640007
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "What's Véla's home city?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 5.268685687198629e-06,
+            "followup": 2.7096135962173712e-05,
+            "chat": 4.1145445089583846e-09,
+            "question": 0.999967631063806
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Remind me where Jorun lives",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 2.440901022464616e-07,
+            "followup": 4.659015152384616e-06,
+            "chat": 1.778409416703209e-10,
+            "question": 0.9999950967169045
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "What colour does Jorun like?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 2.7998425085438725e-08,
+            "followup": 5.705637565130215e-07,
+            "chat": 1.406301677940087e-12,
+            "question": 0.9999994014364121
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Which colour does Véla prefer?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 1.1775458081313365e-08,
+            "followup": 3.58348730420351e-07,
+            "chat": 5.891120510021572e-14,
+            "question": 0.9999996298757525
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "What's Jorun's favourite colour?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 0.000198831471742631,
+            "followup": 0.00023836620773257116,
+            "chat": 3.2692245682895546e-09,
+            "question": 0.9995627990513003
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Tell me the colour Véla likes",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 0.000442667132821402,
+            "followup": 0.0018755986270968532,
+            "chat": 2.1631148293324437e-08,
+            "question": 0.9976817126089333
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "What does Véla do for a living?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 1.1180229149744607e-09,
+            "followup": 1.998950428746686e-06,
+            "chat": 6.217289194252092e-10,
+            "question": 0.9999979993098194
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "What's Jorun's job?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 1.5692054578532147e-06,
+            "followup": 2.2678305230496243e-06,
+            "chat": 2.0113592596365786e-09,
+            "question": 0.9999961609526599
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Which profession is Véla in?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 8.125547015052944e-07,
+            "followup": 2.4773445150287716e-05,
+            "chat": 1.8912631844687772e-12,
+            "question": 0.9999744139982568
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Can you remember what Jorun does for work",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 8.148205184516376e-09,
+            "followup": 0.00046230843734612186,
+            "chat": 1.1167082100638854e-08,
+            "question": 0.9995376722473666
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Who does Jorun trust?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 5.043154268519256e-10,
+            "followup": 1.6351576845535551e-07,
+            "chat": 1.0672856896002255e-13,
+            "question": 0.9999998359798095
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Who is trusted by Véla?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 2.5048709072419993e-07,
+            "followup": 1.7178596014734102e-05,
+            "chat": 5.809606051167346e-11,
+            "question": 0.9999825708587985
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Who puts their trust in Jorun?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 1.208974583606582e-06,
+            "followup": 0.0923614044848161,
+            "chat": 7.079668446392277e-09,
+            "question": 0.9076373794609318
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Tell me who Véla trusts",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 4.920657942846267e-07,
+            "followup": 8.533339300047236e-06,
+            "chat": 8.808948582844947e-10,
+            "question": 0.9999909737140109
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Who helps Véla?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 8.34179796422916e-07,
+            "followup": 1.0848890455199036e-05,
+            "chat": 4.0294252443563425e-10,
+            "question": 0.9999883165268059
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Who gets help from Jorun?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 2.452921705313906e-07,
+            "followup": 0.052113459680026446,
+            "chat": 5.459729502483125e-07,
+            "question": 0.9478857490548528
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Who is Véla helped by?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 3.6501287320738226e-07,
+            "followup": 2.1997090005530853e-05,
+            "chat": 5.208299971458686e-10,
+            "question": 0.9999776373762913
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Remind me who Jorun helps",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 1.164423543372535e-06,
+            "followup": 0.00013911753169534093,
+            "chat": 2.5331762795974266e-09,
+            "question": 0.999859715511585
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Who does Véla follow?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 1.391678642067184e-09,
+            "followup": 1.2929304140300156e-07,
+            "chat": 8.772624347601323e-14,
+            "question": 0.9999998693151924
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Who follows Jorun?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 8.984209464643438e-07,
+            "followup": 1.0810501027243038e-05,
+            "chat": 6.073537025783966e-10,
+            "question": 0.9999882904706726
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Who is followed by Véla?",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 8.00227268829263e-07,
+            "followup": 9.926146754451718e-05,
+            "chat": 2.422928881072811e-10,
+            "question": 0.9998999380628937
+          },
+          "reason": ""
+        },
+        "direct": false
+      },
+      {
+        "text": "Name the person Jorun follows",
+        "expected": "QUESTION",
+        "route": {
+          "kind": "QUESTION",
+          "raw": "QUESTION",
+          "scores": {
+            "fact": 0.00021140956173919893,
+            "followup": 0.008538084598551956,
+            "chat": 5.3564764642637896e-08,
+            "question": 0.9912504522749442
+          },
+          "reason": ""
+        },
+        "direct": false
+      }
+    ]
+  },
+  "storage": {
+    "submitted": 4608,
+    "stored": 2744,
+    "reopened": true,
+    "by_reply": {
+      "no": {
+        "questions": 1536,
+        "plans": 1536,
+        "answers": 1376,
+        "trials": 768,
+        "events": 640,
+        "exact": 664,
+        "both_answers": 664,
+        "extra": 16
+      },
+      "unsure": {
+        "questions": 1536,
+        "plans": 1536,
+        "answers": 1376,
+        "trials": 768,
+        "events": 640,
+        "exact": 664,
+        "both_answers": 664,
+        "extra": 16
+      },
+      "yes": {
+        "questions": 1536,
+        "plans": 1536,
+        "answers": 1464,
+        "trials": 768,
+        "events": 1464,
+        "exact": 724,
+        "both_answers": 724,
+        "extra": 0
+      }
+    }
+  },
+  "groups": {
+    "all": {
+      "1.12": {
+        "n": 768,
+        "exact": 660,
+        "questions": 824,
+        "unsolicited": 0,
+        "roles": 768,
+        "joint": 660,
+        "claims": 1536,
+        "right": 1372,
+        "needed": 768,
+        "targeted": 748,
+        "unneeded": 76,
+        "missed_review": 16,
+        "missing": 0
+      },
+      "1.11": {
+        "n": 768,
+        "exact": 408,
+        "questions": 704,
+        "unsolicited": 0,
+        "claims": 1536,
+        "right": 940,
+        "needed": 768,
+        "targeted": 548,
+        "unneeded": 156,
+        "missed_review": 36,
+        "missing": 336
+      },
+      "given_roles": {
+        "n": 768,
+        "exact": 660,
+        "questions": 824,
+        "unsolicited": 0,
+        "claims": 1536,
+        "right": 1372,
+        "needed": 768,
+        "targeted": 748,
+        "unneeded": 76,
+        "missed_review": 16,
+        "missing": 0
+      },
+      "old_binder": {
+        "n": 768,
+        "exact": 516,
+        "questions": 916,
+        "unsolicited": 0,
+        "claims": 1536,
+        "right": 1208,
+        "needed": 768,
+        "targeted": 704,
+        "unneeded": 212,
+        "missed_review": 40,
+        "missing": 0
+      },
+      "ignore": {
+        "n": 768,
+        "exact": 192,
+        "questions": 0,
+        "unsolicited": 0,
+        "claims": 1536,
+        "right": 768,
+        "needed": 768,
+        "targeted": 0,
+        "unneeded": 0,
+        "missed_review": 768,
+        "missing": 0
+      },
+      "seed23": {
+        "n": 768,
+        "exact": 664,
+        "questions": 824,
+        "unsolicited": 0,
+        "claims": 1536,
+        "right": 1396,
+        "needed": 768,
+        "targeted": 736,
+        "unneeded": 88,
+        "missed_review": 20,
+        "missing": 0
+      },
+      "seed47": {
+        "n": 768,
+        "exact": 640,
+        "questions": 868,
+        "unsolicited": 0,
+        "claims": 1536,
+        "right": 1352,
+        "needed": 768,
+        "targeted": 740,
+        "unneeded": 128,
+        "missed_review": 28,
+        "missing": 0
+      }
+    },
+    "subject": {
+      "1.12": {
+        "n": 192,
+        "exact": 164,
+        "questions": 204,
+        "unsolicited": 0,
+        "roles": 192,
+        "joint": 164,
+        "claims": 384,
+        "right": 348,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 20,
+        "missed_review": 8,
+        "missing": 0
+      },
+      "1.11": {
+        "n": 192,
+        "exact": 112,
+        "questions": 168,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 256,
+        "needed": 192,
+        "targeted": 140,
+        "unneeded": 28,
+        "missed_review": 12,
+        "missing": 80
+      },
+      "given_roles": {
+        "n": 192,
+        "exact": 164,
+        "questions": 204,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 348,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 20,
+        "missed_review": 8,
+        "missing": 0
+      },
+      "old_binder": {
+        "n": 192,
+        "exact": 136,
+        "questions": 224,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 320,
+        "needed": 192,
+        "targeted": 180,
+        "unneeded": 44,
+        "missed_review": 12,
+        "missing": 0
+      },
+      "ignore": {
+        "n": 192,
+        "exact": 48,
+        "questions": 0,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 192,
+        "needed": 192,
+        "targeted": 0,
+        "unneeded": 0,
+        "missed_review": 192,
+        "missing": 0
+      },
+      "seed23": {
+        "n": 192,
+        "exact": 164,
+        "questions": 208,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 348,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 24,
+        "missed_review": 4,
+        "missing": 0
+      },
+      "seed47": {
+        "n": 192,
+        "exact": 156,
+        "questions": 212,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 336,
+        "needed": 192,
+        "targeted": 180,
+        "unneeded": 32,
+        "missed_review": 12,
+        "missing": 0
+      }
+    },
+    "first": {
+      "1.12": {
+        "n": 192,
+        "exact": 176,
+        "questions": 196,
+        "unsolicited": 0,
+        "roles": 192,
+        "joint": 176,
+        "claims": 384,
+        "right": 368,
+        "needed": 192,
+        "targeted": 188,
+        "unneeded": 8,
+        "missed_review": 4,
+        "missing": 0
+      },
+      "1.11": {
+        "n": 192,
+        "exact": 44,
+        "questions": 136,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 152,
+        "needed": 192,
+        "targeted": 92,
+        "unneeded": 44,
+        "missed_review": 12,
+        "missing": 168
+      },
+      "given_roles": {
+        "n": 192,
+        "exact": 176,
+        "questions": 196,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 368,
+        "needed": 192,
+        "targeted": 188,
+        "unneeded": 8,
+        "missed_review": 4,
+        "missing": 0
+      },
+      "old_binder": {
+        "n": 192,
+        "exact": 96,
+        "questions": 240,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 284,
+        "needed": 192,
+        "targeted": 168,
+        "unneeded": 72,
+        "missed_review": 16,
+        "missing": 0
+      },
+      "ignore": {
+        "n": 192,
+        "exact": 0,
+        "questions": 0,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 192,
+        "needed": 192,
+        "targeted": 0,
+        "unneeded": 0,
+        "missed_review": 192,
+        "missing": 0
+      },
+      "seed23": {
+        "n": 192,
+        "exact": 168,
+        "questions": 196,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 356,
+        "needed": 192,
+        "targeted": 180,
+        "unneeded": 16,
+        "missed_review": 4,
+        "missing": 0
+      },
+      "seed47": {
+        "n": 192,
+        "exact": 164,
+        "questions": 204,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 356,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 20,
+        "missed_review": 8,
+        "missing": 0
+      }
+    },
+    "clean": {
+      "1.12": {
+        "n": 768,
+        "exact": 660,
+        "questions": 824,
+        "unsolicited": 0,
+        "roles": 768,
+        "joint": 660,
+        "claims": 1536,
+        "right": 1372,
+        "needed": 768,
+        "targeted": 748,
+        "unneeded": 76,
+        "missed_review": 16,
+        "missing": 0
+      },
+      "1.11": {
+        "n": 768,
+        "exact": 408,
+        "questions": 704,
+        "unsolicited": 0,
+        "claims": 1536,
+        "right": 940,
+        "needed": 768,
+        "targeted": 548,
+        "unneeded": 156,
+        "missed_review": 36,
+        "missing": 336
+      },
+      "given_roles": {
+        "n": 768,
+        "exact": 660,
+        "questions": 824,
+        "unsolicited": 0,
+        "claims": 1536,
+        "right": 1372,
+        "needed": 768,
+        "targeted": 748,
+        "unneeded": 76,
+        "missed_review": 16,
+        "missing": 0
+      },
+      "old_binder": {
+        "n": 768,
+        "exact": 516,
+        "questions": 916,
+        "unsolicited": 0,
+        "claims": 1536,
+        "right": 1208,
+        "needed": 768,
+        "targeted": 704,
+        "unneeded": 212,
+        "missed_review": 40,
+        "missing": 0
+      },
+      "ignore": {
+        "n": 768,
+        "exact": 192,
+        "questions": 0,
+        "unsolicited": 0,
+        "claims": 1536,
+        "right": 768,
+        "needed": 768,
+        "targeted": 0,
+        "unneeded": 0,
+        "missed_review": 768,
+        "missing": 0
+      },
+      "seed23": {
+        "n": 768,
+        "exact": 664,
+        "questions": 824,
+        "unsolicited": 0,
+        "claims": 1536,
+        "right": 1396,
+        "needed": 768,
+        "targeted": 736,
+        "unneeded": 88,
+        "missed_review": 20,
+        "missing": 0
+      },
+      "seed47": {
+        "n": 768,
+        "exact": 640,
+        "questions": 868,
+        "unsolicited": 0,
+        "claims": 1536,
+        "right": 1352,
+        "needed": 768,
+        "targeted": 740,
+        "unneeded": 128,
+        "missed_review": 28,
+        "missing": 0
+      }
+    },
+    "second": {
+      "1.12": {
+        "n": 192,
+        "exact": 168,
+        "questions": 196,
+        "unsolicited": 0,
+        "roles": 192,
+        "joint": 168,
+        "claims": 384,
+        "right": 360,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 12,
+        "missed_review": 4,
+        "missing": 0
+      },
+      "1.11": {
+        "n": 192,
+        "exact": 44,
+        "questions": 136,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 144,
+        "needed": 192,
+        "targeted": 88,
+        "unneeded": 48,
+        "missed_review": 16,
+        "missing": 168
+      },
+      "given_roles": {
+        "n": 192,
+        "exact": 168,
+        "questions": 196,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 360,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 12,
+        "missed_review": 4,
+        "missing": 0
+      },
+      "old_binder": {
+        "n": 192,
+        "exact": 100,
+        "questions": 244,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 280,
+        "needed": 192,
+        "targeted": 168,
+        "unneeded": 76,
+        "missed_review": 16,
+        "missing": 0
+      },
+      "ignore": {
+        "n": 192,
+        "exact": 0,
+        "questions": 0,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 192,
+        "needed": 192,
+        "targeted": 0,
+        "unneeded": 0,
+        "missed_review": 192,
+        "missing": 0
+      },
+      "seed23": {
+        "n": 192,
+        "exact": 164,
+        "questions": 204,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 356,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 20,
+        "missed_review": 4,
+        "missing": 0
+      },
+      "seed47": {
+        "n": 192,
+        "exact": 164,
+        "questions": 212,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 356,
+        "needed": 192,
+        "targeted": 188,
+        "unneeded": 24,
+        "missed_review": 4,
+        "missing": 0
+      }
+    },
+    "both": {
+      "1.12": {
+        "n": 192,
+        "exact": 188,
+        "questions": 376,
+        "unsolicited": 0,
+        "roles": 192,
+        "joint": 188,
+        "claims": 384,
+        "right": 376,
+        "needed": 384,
+        "targeted": 376,
+        "unneeded": 0,
+        "missed_review": 8,
+        "missing": 0
+      },
+      "1.11": {
+        "n": 192,
+        "exact": 184,
+        "questions": 368,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 368,
+        "needed": 384,
+        "targeted": 368,
+        "unneeded": 0,
+        "missed_review": 8,
+        "missing": 0
+      },
+      "given_roles": {
+        "n": 192,
+        "exact": 188,
+        "questions": 376,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 376,
+        "needed": 384,
+        "targeted": 376,
+        "unneeded": 0,
+        "missed_review": 8,
+        "missing": 0
+      },
+      "old_binder": {
+        "n": 192,
+        "exact": 184,
+        "questions": 368,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 368,
+        "needed": 384,
+        "targeted": 368,
+        "unneeded": 0,
+        "missed_review": 8,
+        "missing": 0
+      },
+      "ignore": {
+        "n": 192,
+        "exact": 0,
+        "questions": 0,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 0,
+        "needed": 384,
+        "targeted": 0,
+        "unneeded": 0,
+        "missed_review": 384,
+        "missing": 0
+      },
+      "seed23": {
+        "n": 192,
+        "exact": 184,
+        "questions": 372,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 372,
+        "needed": 384,
+        "targeted": 372,
+        "unneeded": 0,
+        "missed_review": 12,
+        "missing": 0
+      },
+      "seed47": {
+        "n": 192,
+        "exact": 184,
+        "questions": 368,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 368,
+        "needed": 384,
+        "targeted": 368,
+        "unneeded": 0,
+        "missed_review": 16,
+        "missing": 0
+      }
+    },
+    "neither": {
+      "1.12": {
+        "n": 192,
+        "exact": 128,
+        "questions": 56,
+        "unsolicited": 0,
+        "roles": 192,
+        "joint": 128,
+        "claims": 384,
+        "right": 268,
+        "needed": 0,
+        "targeted": 0,
+        "unneeded": 56,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "1.11": {
+        "n": 192,
+        "exact": 136,
+        "questions": 64,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 276,
+        "needed": 0,
+        "targeted": 0,
+        "unneeded": 64,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "given_roles": {
+        "n": 192,
+        "exact": 128,
+        "questions": 56,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 268,
+        "needed": 0,
+        "targeted": 0,
+        "unneeded": 56,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "old_binder": {
+        "n": 192,
+        "exact": 136,
+        "questions": 64,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 276,
+        "needed": 0,
+        "targeted": 0,
+        "unneeded": 64,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "ignore": {
+        "n": 192,
+        "exact": 192,
+        "questions": 0,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 384,
+        "needed": 0,
+        "targeted": 0,
+        "unneeded": 0,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "seed23": {
+        "n": 192,
+        "exact": 148,
+        "questions": 52,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 312,
+        "needed": 0,
+        "targeted": 0,
+        "unneeded": 52,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "seed47": {
+        "n": 192,
+        "exact": 128,
+        "questions": 84,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 272,
+        "needed": 0,
+        "targeted": 0,
+        "unneeded": 84,
+        "missed_review": 0,
+        "missing": 0
+      }
+    },
+    "field": {
+      "1.12": {
+        "n": 192,
+        "exact": 168,
+        "questions": 200,
+        "unsolicited": 0,
+        "roles": 192,
+        "joint": 168,
+        "claims": 384,
+        "right": 352,
+        "needed": 192,
+        "targeted": 192,
+        "unneeded": 8,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "1.11": {
+        "n": 192,
+        "exact": 132,
+        "questions": 200,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 296,
+        "needed": 192,
+        "targeted": 168,
+        "unneeded": 32,
+        "missed_review": 0,
+        "missing": 32
+      },
+      "given_roles": {
+        "n": 192,
+        "exact": 168,
+        "questions": 200,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 352,
+        "needed": 192,
+        "targeted": 192,
+        "unneeded": 8,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "old_binder": {
+        "n": 192,
+        "exact": 148,
+        "questions": 216,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 328,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 32,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "ignore": {
+        "n": 192,
+        "exact": 48,
+        "questions": 0,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 192,
+        "needed": 192,
+        "targeted": 0,
+        "unneeded": 0,
+        "missed_review": 192,
+        "missing": 0
+      },
+      "seed23": {
+        "n": 192,
+        "exact": 156,
+        "questions": 216,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 344,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 32,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "seed47": {
+        "n": 192,
+        "exact": 156,
+        "questions": 216,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 336,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 32,
+        "missed_review": 8,
+        "missing": 0
+      }
+    },
+    "object": {
+      "1.12": {
+        "n": 192,
+        "exact": 168,
+        "questions": 208,
+        "unsolicited": 0,
+        "roles": 192,
+        "joint": 168,
+        "claims": 384,
+        "right": 336,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 24,
+        "missed_review": 8,
+        "missing": 0
+      },
+      "1.11": {
+        "n": 192,
+        "exact": 80,
+        "questions": 168,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 192,
+        "needed": 192,
+        "targeted": 120,
+        "unneeded": 48,
+        "missed_review": 16,
+        "missing": 112
+      },
+      "given_roles": {
+        "n": 192,
+        "exact": 168,
+        "questions": 208,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 336,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 24,
+        "missed_review": 8,
+        "missing": 0
+      },
+      "old_binder": {
+        "n": 192,
+        "exact": 104,
+        "questions": 248,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 264,
+        "needed": 192,
+        "targeted": 168,
+        "unneeded": 80,
+        "missed_review": 16,
+        "missing": 0
+      },
+      "ignore": {
+        "n": 192,
+        "exact": 48,
+        "questions": 0,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 192,
+        "needed": 192,
+        "targeted": 0,
+        "unneeded": 0,
+        "missed_review": 192,
+        "missing": 0
+      },
+      "seed23": {
+        "n": 192,
+        "exact": 172,
+        "questions": 192,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 352,
+        "needed": 192,
+        "targeted": 176,
+        "unneeded": 16,
+        "missed_review": 16,
+        "missing": 0
+      },
+      "seed47": {
+        "n": 192,
+        "exact": 164,
+        "questions": 216,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 336,
+        "needed": 192,
+        "targeted": 184,
+        "unneeded": 32,
+        "missed_review": 8,
+        "missing": 0
+      }
+    },
+    "role": {
+      "1.12": {
+        "n": 192,
+        "exact": 160,
+        "questions": 212,
+        "unsolicited": 0,
+        "roles": 192,
+        "joint": 160,
+        "claims": 384,
+        "right": 336,
+        "needed": 192,
+        "targeted": 188,
+        "unneeded": 24,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "1.11": {
+        "n": 192,
+        "exact": 84,
+        "questions": 168,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 196,
+        "needed": 192,
+        "targeted": 120,
+        "unneeded": 48,
+        "missed_review": 8,
+        "missing": 112
+      },
+      "given_roles": {
+        "n": 192,
+        "exact": 160,
+        "questions": 212,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 336,
+        "needed": 192,
+        "targeted": 188,
+        "unneeded": 24,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "old_binder": {
+        "n": 192,
+        "exact": 128,
+        "questions": 228,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 296,
+        "needed": 192,
+        "targeted": 172,
+        "unneeded": 56,
+        "missed_review": 12,
+        "missing": 0
+      },
+      "ignore": {
+        "n": 192,
+        "exact": 48,
+        "questions": 0,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 192,
+        "needed": 192,
+        "targeted": 0,
+        "unneeded": 0,
+        "missed_review": 192,
+        "missing": 0
+      },
+      "seed23": {
+        "n": 192,
+        "exact": 172,
+        "questions": 208,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 352,
+        "needed": 192,
+        "targeted": 192,
+        "unneeded": 16,
+        "missed_review": 0,
+        "missing": 0
+      },
+      "seed47": {
+        "n": 192,
+        "exact": 164,
+        "questions": 224,
+        "unsolicited": 0,
+        "claims": 384,
+        "right": 344,
+        "needed": 192,
+        "targeted": 192,
+        "unneeded": 32,
+        "missed_review": 0,
+        "missing": 0
+      }
+    }
+  },
+  "switches": {
+    "all": {
+      "1.12": 164,
+      "1.11": 36,
+      "given_roles": 164,
+      "old_binder": 84,
+      "ignore": 0,
+      "seed23": 164,
+      "seed47": 160
+    },
+    "subject": {
+      "1.12": 36,
+      "1.11": 8,
+      "given_roles": 36,
+      "old_binder": 16,
+      "ignore": 0,
+      "seed23": 44,
+      "seed47": 36
+    },
+    "clean": {
+      "1.12": 164,
+      "1.11": 36,
+      "given_roles": 164,
+      "old_binder": 84,
+      "ignore": 0,
+      "seed23": 164,
+      "seed47": 160
+    },
+    "field": {
+      "1.12": 40,
+      "1.11": 24,
+      "given_roles": 40,
+      "old_binder": 32,
+      "ignore": 0,
+      "seed23": 32,
+      "seed47": 36
+    },
+    "object": {
+      "1.12": 48,
+      "1.11": 4,
+      "given_roles": 48,
+      "old_binder": 16,
+      "ignore": 0,
+      "seed23": 44,
+      "seed47": 44
+    },
+    "role": {
+      "1.12": 40,
+      "1.11": 0,
+      "given_roles": 40,
+      "old_binder": 20,
+      "ignore": 0,
+      "seed23": 44,
+      "seed47": 44
+    }
+  },
+  "confusion": {
+    "ASK": {
+      "ASK": 748,
+      "REVIEW": 16,
+      "HOLD": 4
+    },
+    "REVIEW": {
+      "REVIEW": 624,
+      "HOLD": 68,
+      "ASK": 76
+    }
+  },
+  "followup": {
+    "FOLLOWUP": 768
+  }
+}

@@ -1,6 +1,7 @@
 // Publish a hosted copy without changing the frozen offline experiment.
 import {readFileSync} from 'node:fs';
 import {study17} from './study17.mjs';
+import {study112} from './study112.mjs';
 import {study111} from './study111.mjs';
 import {study110} from './study110.mjs';
 import {study19} from './study19.mjs';
@@ -22,7 +23,9 @@ export function buildLanguageLabs(write){
     hosted(write,'1.10','language-nca-one-ten','1.9','language-nca-one-nine'),
     study110(write),
     hosted(write,'1.11','language-nca-one-eleven','1.10','language-nca-one-ten'),
-    study111(write)
+    study111(write),
+    hosted(write,'1.12','language-nca-one-twelve','1.11','language-nca-one-eleven'),
+    study112(write)
   ];
 }
 
@@ -40,14 +43,14 @@ a.brand:hover{color:var(--blue)}
 .resources{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:25px;font-size:14px;font-weight:525}
 .resources a:hover{text-decoration:underline;text-underline-offset:3px}
 `);
-  const studyLinks=['1.7','1.9','1.10','1.11'].includes(version)
+  const studyLinks=['1.7','1.9','1.10','1.11','1.12'].includes(version)
     ? `<a href="./study.html">Read the study →</a>
     <a href="../../downloads/${slug}.zip" download="Language-NCA-${version}.zip">Code and results ↓</a>`
     : `<a href="${github}/blob/main/experiments/language-nca-${version}/README.md">Read the study ↗</a>
     <a href="${github}/tree/main/experiments/language-nca-${version}">Code and results ↗</a>`;
   const links=`<div class="resources">
     <a href="../../downloads/${slug}.html" download="Language NCA ${version}.html">Save offline lab ↓</a>
-    ${studyLinks}${['1.9','1.10','1.11'].includes(version)?`
+    ${studyLinks}${['1.9','1.10','1.11','1.12'].includes(version)?`
     <a href="${github}/tree/main/experiments/language-nca-${version}">GitHub ↗</a>`:''}
     <a href="../${previousSlug}/index.html">Language NCA ${previous} →</a>
     <a href="../recall-nca-one-eleven/index.html">Recall NCA 1.11 →</a>

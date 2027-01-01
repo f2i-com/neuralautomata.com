@@ -1,0 +1,8 @@
+{
+ "seed":112624,"default":11,"replicas":[23,47],
+ "primary":"Both claims receive the correct decision and exact proposed operation. Score the entire transcript without supplying a message role. Also report when every assigned turn type is correct.",
+ "variants":{"first":["ASK","REVIEW"],"second":["REVIEW","ASK"],"both":["ASK","ASK"],"neither":["REVIEW","REVIEW"]},
+ "design":"48 independent sets, 4 variants and 4 speaker blocks. Shared subject, shared field, shared relationship object, or a person in different roles. Each block includes a question and a social message, with the qualification in different positions after the two facts. Report the full and clean sets after masking complete follow-up overlap.",
+ "controls":"Give the previous 1.11 model both facts and the designated later turn directly. Also score 1.12 with known message roles, 1.12 with the previous binder and known roles, and ignoring the last qualifier. Measure turn classification separately on 96 independent standalone messages.",
+ "trials":"Simulate all yes, no and unsure answers separately. Approve each eligible action to measure errors. Check XDB readback and current and historical cellular memory. Real conversations require a separate explicit approval."
+}

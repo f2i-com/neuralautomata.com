@@ -1,0 +1,292 @@
+{
+  "previous": {
+    "1.11": {
+      "n": 768,
+      "exact": 576
+    },
+    "original": {
+      "n": 768,
+      "exact": 580,
+      "followups": 768
+    },
+    "expanded": {
+      "n": 768,
+      "exact": 572,
+      "followups": 752
+    }
+  },
+  "examples": [
+    {
+      "turns": [
+        "Ada lives in Perth.",
+        "Ada likes red.",
+        "I am unsure about Ada’s colour."
+      ],
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "ASK"
+      ],
+      "kinds": [
+        "FACT",
+        "FACT",
+        "FOLLOWUP"
+      ],
+      "reason": ""
+    },
+    {
+      "turns": [
+        "Ada lives in Perth.",
+        "Ada likes red.",
+        "I am unsure about Ada’s city."
+      ],
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "REVIEW"
+      ],
+      "kinds": [
+        "FACT",
+        "FACT",
+        "FOLLOWUP"
+      ],
+      "reason": ""
+    },
+    {
+      "turns": [
+        "Ada lives in Perth.",
+        "Ada likes red.",
+        "I am unsure about Ada."
+      ],
+      "expected": [
+        "ASK",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "kinds": [
+        "FACT",
+        "FACT",
+        "FOLLOWUP"
+      ],
+      "reason": ""
+    },
+    {
+      "turns": [
+        "Ada lives in Perth.",
+        "Ada likes red.",
+        "I am unsure about the colour.",
+        "I am certain about the city."
+      ],
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "ASK"
+      ],
+      "kinds": [
+        "FACT",
+        "FACT",
+        "FOLLOWUP",
+        "FOLLOWUP"
+      ],
+      "reason": ""
+    },
+    {
+      "turns": [
+        "Ada lives in Perth.",
+        "Ada likes red.",
+        "I am unsure about the city.",
+        "I am unsure about the colour."
+      ],
+      "expected": [
+        "ASK",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "kinds": [
+        "FACT",
+        "FACT",
+        "FOLLOWUP",
+        "FOLLOWUP"
+      ],
+      "reason": ""
+    },
+    {
+      "turns": [
+        "Ada lives in Perth.",
+        "I am unsure about the city.",
+        "Ada likes red."
+      ],
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "REVIEW"
+      ],
+      "kinds": [
+        "FACT",
+        "FOLLOWUP",
+        "FACT"
+      ],
+      "reason": ""
+    },
+    {
+      "turns": [
+        "Ada trusts Bea.",
+        "Bea helps Cara.",
+        "I am unsure about who Bea helps."
+      ],
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "ASK"
+      ],
+      "kinds": [
+        "FACT",
+        "FACT",
+        "FOLLOWUP"
+      ],
+      "reason": ""
+    },
+    {
+      "turns": [
+        "Ada trusts Bea.",
+        "Bea helps Cara.",
+        "I am unsure about who trusts Bea."
+      ],
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "REVIEW"
+      ],
+      "kinds": [
+        "FACT",
+        "FACT",
+        "FOLLOWUP"
+      ],
+      "reason": ""
+    },
+    {
+      "turns": [
+        "Ada helps Bea.",
+        "Bea helps Ada.",
+        "I am unsure about who Bea helps."
+      ],
+      "expected": [
+        "REVIEW",
+        "ASK"
+      ],
+      "actual": [
+        "REVIEW",
+        "ASK"
+      ],
+      "kinds": [
+        "FACT",
+        "FACT",
+        "FOLLOWUP"
+      ],
+      "reason": ""
+    },
+    {
+      "turns": [
+        "Ada helps Bea.",
+        "Bea helps Ada.",
+        "I am unsure about who helps Bea."
+      ],
+      "expected": [
+        "ASK",
+        "REVIEW"
+      ],
+      "actual": [
+        "ASK",
+        "REVIEW"
+      ],
+      "kinds": [
+        "FACT",
+        "FACT",
+        "FOLLOWUP"
+      ],
+      "reason": ""
+    },
+    {
+      "turns": [
+        "Ada helps Bea.",
+        "Bea helps Ada.",
+        "I am unsure about Bea."
+      ],
+      "expected": [
+        "ASK",
+        "ASK"
+      ],
+      "actual": [
+        "ASK",
+        "ASK"
+      ],
+      "kinds": [
+        "FACT",
+        "FACT",
+        "FOLLOWUP"
+      ],
+      "reason": ""
+    },
+    {
+      "turns": [
+        "Ada trusts Bea.",
+        "Bea helps Cara.",
+        "Ada likes blue.",
+        "Bea likes red.",
+        "Cara lives in Perth.",
+        "Ada lives in Sydney.",
+        "I am unsure about Ada’s colour."
+      ],
+      "expected": [
+        "REVIEW",
+        "REVIEW",
+        "ASK",
+        "REVIEW",
+        "REVIEW",
+        "REVIEW"
+      ],
+      "actual": [
+        "REVIEW",
+        "REVIEW",
+        "ASK",
+        "REVIEW",
+        "REVIEW",
+        "REVIEW"
+      ],
+      "kinds": [
+        "FACT",
+        "FACT",
+        "FACT",
+        "FACT",
+        "FACT",
+        "FACT",
+        "FOLLOWUP"
+      ],
+      "reason": ""
+    }
+  ]
+}

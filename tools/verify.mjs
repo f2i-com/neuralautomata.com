@@ -46,6 +46,8 @@ const comparisonSource='experiments/recall-nca-1.10';
 const symmetryLab='recall-nca-one-eleven';
 const symmetryOffline=resolve(root,'downloads/'+symmetryLab+'.html');
 const symmetrySource='experiments/recall-nca-1.11';
+const languageNca112='language-nca-one-twelve';
+const languageDownload112=resolve(root,'downloads/'+languageNca112+'.html');
 const languageNca111='language-nca-one-eleven';
 const languageDownload111=resolve(root,'downloads/'+languageNca111+'.html');
 const languageNca110='language-nca-one-ten';
@@ -68,7 +70,7 @@ const languageNca11='language-nca-one-one';
 const languageDownload11=resolve(root,'downloads/'+languageNca11+'.html');
 const languageNca='language-nca-one';
 const languageDownload=resolve(root,'downloads/'+languageNca+'.html');
-const languageDownloads=[languageDownload,languageDownload11,languageDownload12,languageDownload13,languageDownload14,languageDownload15,languageDownload16,languageDownload17,languageDownload19,languageDownload110,languageDownload111];
+const languageDownloads=[languageDownload,languageDownload11,languageDownload12,languageDownload13,languageDownload14,languageDownload15,languageDownload16,languageDownload17,languageDownload19,languageDownload110,languageDownload111,languageDownload112];
 const embeddedApps=new Map([
   [symmetryOffline,['app.js','flow.js','sharing.js','comparison.js','symmetric.js','hops.js'].map(file=>read(symmetrySource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [comparisonOffline,['app.js','flow.js','sharing.js','comparison.js'].map(file=>read(comparisonSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
@@ -131,7 +133,7 @@ assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),read
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const replaySource='experiments/recall-nca-1.1';
 const replayPage=read(`site/experiments/${replay}/index.html`);
-for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab,comparisonLab,symmetryLab,languageNca,languageNca11,languageNca12,languageNca13,languageNca14,languageNca15,languageNca16,languageNca17,languageNca19,languageNca110,languageNca111]){
+for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab,comparisonLab,symmetryLab,languageNca,languageNca11,languageNca12,languageNca13,languageNca14,languageNca15,languageNca16,languageNca17,languageNca19,languageNca110,languageNca111,languageNca112]){
   assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+slug+'/</loc>'));
   for(const path of ['research/','experiments/']){
     assert.ok(read('site/'+path+'index.html').includes('experiments/'+slug+'/index.html'));
@@ -140,7 +142,7 @@ for(const slug of [replay,binding,corrections,relationships,languageLab,contextL
 const home=read('site/index.html');
 assert.ok(home.includes('href="experiments/index.html#app-versions"'));
 assert.ok(!home.includes('href="experiments/recall/index.html"'));
-assert.deepEqual([...home.matchAll(/href="experiments\/((?:language|recall)-nca-[\w-]+)\/index.html"/g)].map(m=>m[1]),[languageNca111,symmetryLab]);
+assert.deepEqual([...home.matchAll(/href="experiments\/((?:language|recall)-nca-[\w-]+)\/index.html"/g)].map(m=>m[1]),[languageNca112,symmetryLab]);
 for(const path of ['','research/','experiments/']){
   const html=read('site/'+path+'index.html');
   assert.ok(html.includes('app-groups.css?v=')&&html.includes('id="app-versions"'));
@@ -149,14 +151,15 @@ for(const path of ['','research/','experiments/']){
   assert.equal((section.match(/<details>/g)||[]).length,path?3:0);
   const exposed=section.replace(/<details>[\s\S]*?<\/details>/g,'');
   assert.equal((exposed.match(/class="app-launch"/g)||[]).length,3);
-  assert.ok(exposed.includes('experiments/'+languageNca111+'/study.html'));
-  assert.ok(!exposed.includes('Language NCA 1.9')&&!exposed.includes('Language NCA 1.10'));
-  assert.ok(exposed.includes('Language NCA 1.11')&&exposed.includes('Recall NCA 1.11'));
+  assert.ok(exposed.includes('experiments/'+languageNca112+'/study.html'));
+  assert.ok(!exposed.includes('Language NCA 1.9')&&!exposed.includes('Language NCA 1.10')&&!exposed.includes('Language NCA 1.11'));
+  assert.ok(exposed.includes('Language NCA 1.12')&&exposed.includes('Recall NCA 1.11'));
   if(existsSync('experiments/recall-six/v71/recall.bin'))assert.ok(exposed.includes('softn/index.html#recall-seven-one'));
   if(path){
     assert.ok(section.includes('experiments/recall/index.html'));
     const history=section.split('class="app-history">')[1].split('</div>')[0];
-    assert.equal([...history.matchAll(/<a href=/g)].length,10);
+    assert.equal([...history.matchAll(/<a href=/g)].length,11);
+    assert.ok(history.includes('experiments/'+languageNca111+'/index.html'));
     assert.ok(history.includes('experiments/'+languageNca110+'/index.html'));
     assert.ok(history.includes('experiments/'+languageNca19+'/index.html'));
     for(const id of writerIds)assert.ok(section.includes('softn/index.html#'+id+'"'));
@@ -179,21 +182,23 @@ for(const [version,slug,download,previous,files] of [
   ['1.7',languageNca17,languageDownload17,languageNca16,['weights.js','expanded.js','cells.js','browser.js','syntax.js','reason.js','learned.js','policy.js','heads15.js','reader15.js','heads16.js','reader16.js','heads17.js','reader17.js','history.js','app.js']],
   ['1.9',languageNca19,languageDownload19,languageNca17,['weights.js','expanded.js','cells.js','browser.js','syntax.js','reason.js','learned.js','policy.js','heads15.js','reader15.js','heads16.js','reader16.js','heads17.js','reader17.js','heads18.js','writer18.js','heads19.js','writer19.js','review/heads.js','review/detail.js','xdb18.js','app.js']],
   ['1.10',languageNca110,languageDownload110,languageNca19,['weights.js','expanded.js','cells.js','browser.js','syntax.js','reason.js','learned.js','policy.js','heads15.js','reader15.js','heads16.js','reader16.js','heads17.js','reader17.js','heads18.js','writer18.js','heads19.js','writer19.js','review/heads.js','review/detail.js','heads110.js','writer110.js','xdb18.js','app.js']],
-  ['1.11',languageNca111,languageDownload111,languageNca110,['weights.js','expanded.js','cells.js','browser.js','syntax.js','reason.js','learned.js','policy.js','heads15.js','reader15.js','heads16.js','reader16.js','heads17.js','reader17.js','heads18.js','writer18.js','heads19.js','writer19.js','review/heads.js','review/detail.js','heads110.js','writer110.js','heads111.js','writer111.js','xdb18.js','app.js']]
+  ['1.11',languageNca111,languageDownload111,languageNca110,['weights.js','expanded.js','cells.js','browser.js','syntax.js','reason.js','learned.js','policy.js','heads15.js','reader15.js','heads16.js','reader16.js','heads17.js','reader17.js','heads18.js','writer18.js','heads19.js','writer19.js','review/heads.js','review/detail.js','heads110.js','writer110.js','heads111.js','writer111.js','xdb18.js','app.js']],
+  ['1.12',languageNca112,languageDownload112,languageNca111,['weights.js','expanded.js','cells.js','browser.js','syntax.js','reason.js','learned.js','policy.js','heads15.js','reader15.js','heads16.js','reader16.js','heads17.js','reader17.js','heads18.js','writer18.js','heads19.js','writer19.js','review/heads.js','review/detail.js','heads110.js','writer110.js','heads111.js','writer111.js','automatic/heads112.js','writer112.js','xdb18.js','app.js']]
 ]){
   const hosted=read('site/experiments/'+slug+'/index.html');
   const source='experiments/language-nca-'+version;
   const viewer=source+'/viewer/';
   assert.ok(hosted.includes('rel="canonical" href="https://neuralautomata.com/experiments/'+slug+'/"'));
-  if(['1.7','1.9','1.10','1.11'].includes(version)){
+  if(['1.7','1.9','1.10','1.11','1.12'].includes(version)){
     const studyPath='experiments/'+slug+'/study.html';
     const study=read('site/'+studyPath);
     const archive='downloads/'+slug+'.zip';
     assert.ok(sitemap.includes('https://neuralautomata.com/'+studyPath+'</loc>'));
     assert.ok(hosted.includes('href="./study.html"')&&hosted.includes('href="../../'+archive+'" download='));
-    if(['1.9','1.10','1.11'].includes(version)){
+    if(['1.9','1.10','1.11','1.12'].includes(version)){
       for(const html of [study,hosted])assert.ok(html.includes('github.com/f2i-com/neuralautomata.com/tree/main/'+source));
       const results=version==='1.9'?['576/1,136','80/1,136','424/1,136','16/1,136','56/176','0/352']
+        :version==='1.12'?['660/768','408/768','748/768','164/192','118/128','95/105','2,744']
         :version==='1.11'?['576/768','144/768','664/768','116/192','384/384','2,816']
         :['616/768','377/960','57/192','120/120','0/120','2,943'];
       for(const result of results)assert.ok(study.includes(result),result);
@@ -204,14 +209,17 @@ for(const [version,slug,download,previous,files] of [
   }else assert.ok(hosted.includes('blob/main/'+source+'/README.md')&&hosted.includes('tree/main/'+source));
   assert.ok(hosted.includes('downloads/'+slug+'.html" download=')&&hosted.includes('../'+previous+'/index.html'));
   assert.ok(hosted.includes('id="cells"'));
-  if(!['1.9','1.10','1.11'].includes(version))assert.ok(hosted.includes('data-depth="6"'));
-  if(['1.9','1.10','1.11'].includes(version)){
+  if(!['1.9','1.10','1.11','1.12'].includes(version))assert.ok(hosted.includes('data-depth="6"'));
+  if(['1.9','1.10','1.11','1.12'].includes(version)){
     const ids=version==='1.9'?['scope','evidence','detailDecision']:['claims','clarify','resolved','reviewList'];
     for(const id of ['review','approve','answer',...ids])assert.ok(hosted.includes('id="'+id+'"'));
+    if(version==='1.12'){
+      for(const id of ['turns','compose','newChat','send','report','routeScores'])assert.ok(hosted.includes('id="'+id+'"'));
+    }
     if(version==='1.11'){
       for(const id of ['turns','addTurn','reverse','report'])assert.ok(hosted.includes('id="'+id+'"'));
     }
-    const presets=version==='1.9'?['aside','qualified']:version==='1.11'?['field','person','position']:['first','second','both'];
+    const presets=version==='1.9'?['aside','qualified']:version==='1.12'?['person','field','roles']:version==='1.11'?['field','person','position']:['first','second','both'];
     for(const preset of presets)assert.ok(hosted.includes('data-preset="'+preset+'"'));
     assert.equal([...hosted.matchAll(/<script\b/g)].length,1);
     assert.ok(hosted.includes('<script defer src="../../'+slug+'.js?v='));
