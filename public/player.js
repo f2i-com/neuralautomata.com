@@ -84,12 +84,14 @@ if(current){
       loading.textContent='Download the file below for the SoftN player, or use the hosted page to run it here.';
       return;
     }
-    const {mountSoftNContainer}=await import('./softn/runtime/softn.js');
+    // Keep workers, dynamic imports and the engine on the same cached release.
+    const runtimeUrl=new URL('runtime/0.0.71/',location.href).href;
+    const {mountSoftNContainer}=await import(runtimeUrl+'softn.js');
     const host=document.getElementById('guest');
     const source=current.querySelector('[download]').href;
     const app=await mountSoftNContainer(host,{source,...(large?{limits:{maxBundleBytes:128*1024**2}}:{}),...(writer?{appId:'com.neuralautomata.'+current.dataset.app}:
       current.dataset.app==='recall'?{appId:'com.neuralautomata.recall'}:
-      current.dataset.app==='recall-conversation'?{appId:'com.neuralautomata.recall-conversation'}:{}),runtimeUrl:new URL('runtime/',location.href).href});
+      current.dataset.app==='recall-conversation'?{appId:'com.neuralautomata.recall-conversation'}:{}),runtimeUrl});
     // Use the guest content's measured height so the page has one scrollbar.
     const root=app.shadowRoot;
     if(current.dataset.app.startsWith('recall-')&&current.dataset.app!=='recall-conversation'){
@@ -104,9 +106,17 @@ if(current){
       const fit=()=>{
         const top=host.getBoundingClientRect().top;
         const bottom=(note||content).getBoundingClientRect().bottom;
-        if(bottom>top)host.style.height=Math.ceil(bottom-top+(note?26:2))+'px';
+        const height=Math.ceil(bottom-top+(note?26:2))+'px';
+        if(bottom>top&&height!==host.style.height)host.style.height=height;
       };
-      const observer=new ResizeObserver(fit);
+      // Resizing the host inside the observer can trigger another delivery
+      // in the same layout pass on WebKit. Coalesce changes before painting.
+      let pending=false;
+      const observer=new ResizeObserver(()=>{
+        if(pending)return;
+        pending=true;
+        requestAnimationFrame(()=>{pending=false;fit();});
+      });
       observer.observe(content);
       if(note)observer.observe(note);
       fit();

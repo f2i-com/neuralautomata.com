@@ -83,6 +83,16 @@ for(const [built,source] of [['recall-conversation.csv','benchmark/traces.csv'],
   assert.equal(read('site/data/'+built),read('experiments/recall-conversation/'+source));
 }
 const player=read('site/softn/index.html');
+const runtimePath='runtime/0.0.71/';
+const playerScript=read('site/player.js');
+assert.ok(playerScript.includes("new URL('"+runtimePath+"',location.href)"));
+assert.ok(playerScript.includes("import(runtimeUrl+'softn.js')"));
+assert.ok(read('site/softn/'+runtimePath+'softn.js').includes('0.0.71'));
+for(const [path,sha] of Object.entries(JSON.parse(read('tools/softn-0.0.71.json')))){
+  const bytes=readFileSync('site/softn/'+runtimePath+path);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),sha,path);
+}
+
 const playground=read('site/playground/index.html');
 assert.equal(new Set(apps.map(([id])=>id)).size,apps.length);
 for(const [key] of apps){
