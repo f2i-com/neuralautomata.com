@@ -3,7 +3,7 @@ import {catalogue} from './catalogue.mjs';
 import {labNav} from './lab-nav.mjs';
 import {trials} from './trials.mjs';
 import {followups} from './followups.mjs';
-import {nca,ncaReplay,ncaBinding} from './recall-nca.mjs';
+import {nca,ncaReplay,ncaBinding,ncaCorrections} from './recall-nca.mjs';
 const previewType=id=>isRecallStudy(id)||followups.some(([name])=>name===id)?'svg':'png';
 const experiments=[
   ['bloom','Bloom','Cut a petal away and watch a flower rebuild from the surviving cells.'],
@@ -21,9 +21,10 @@ export function patternHeader(current=''){
     ${labNav(links,current||'bloom')}`;
 }
 function recallLinks(icon,compact=false){
-  return [ncaBinding,ncaReplay,nca].map(([slug,title])=>{
+  return [ncaCorrections,ncaBinding,ncaReplay,nca].map(([slug,title],i)=>{
     const action=slug===ncaReplay[0]?'Replay':'Try';
-    return `<a href="@/experiments/${slug}/index.html"${compact?'':' class="more"'}>${compact?'':action+' '}${title} ${icon('right',compact?14:18)}</a>`;
+    const label=compact&&i?title.replace('Recall NCA ',''):title;
+    return `<a href="@/experiments/${slug}/index.html"${compact?` aria-label="${title}"`:' class="more"'}>${compact?'':action+' '}${label} ${icon('right',compact?14:18)}</a>`;
   }).join('');
 }
 export function gallery(icon){
@@ -122,7 +123,7 @@ export function lab(icon){
       <div class="instruments">${experiments.map(([key])=>`<div data-controls="${key}" hidden>${instructions[key]}</div>`).join('')}</div>
       <p id="message" role="status"></p>
     </div>
-    <div class="lab-credit"><span>Arrow keys move the brush. Hold Shift for bigger steps. Space applies it.</span><div class="study-links">${recallLinks(icon,true)}</div><a href="https://www.zipp.org/">Powered&nbsp;by&nbsp;ZIPP <span id="processor"></span> ${icon('external',14)}</a></div>
+    <div class="lab-credit"><span>Arrows move (Shift ×5). Space paints.</span><div class="study-links">${recallLinks(icon,true)}</div><a href="https://www.zipp.org/"><span>Powered&nbsp;by&nbsp;ZIPP <span id="processor"></span></span> ${icon('external',14)}</a></div>
     ${experiments.map(([key,title])=>`<section class="observations" data-notes="${key}" aria-label="${title} research">
       <div class="experiment-text">${notes[key]}<a class="more" href="@/data/${key}.csv" download>Download measurements · CSV ${icon('download',16)}</a><a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">Explore the source ${icon('external',16)}</a></div>
       <div class="sources"><div class="eyebrow">Related research</div>${readings[key].map(([url,t,d])=>`<a href="${url}"><strong>${t} ${icon('external',15)}</strong><p>${d}</p>${url.includes('/abs/26')?'<small>2026 preprint</small>':''}</a>`).join('')}</div>

@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {build} from 'esbuild';
-import {nca,ncaReplay,ncaBinding} from '../src/recall-nca.mjs';
+import {nca,ncaReplay,ncaBinding,ncaCorrections} from '../src/recall-nca.mjs';
 import {loadLab} from '../experiments/recall-nca-1.0/web/inference.mjs';
 
 const [slug,title,description]=nca;
@@ -72,6 +72,10 @@ export function buildRecallBinding(write){
   return buildViewer(write,ncaBinding,'1.2','engine.js','verified.csv','lab',ncaReplay);
 }
 
+export function buildRecallCorrections(write){
+  return buildViewer(write,ncaCorrections,'1.3','engine.js','challenge.csv','lab',ncaBinding);
+}
+
 function buildViewer(write,study,version,script,results,download,previous){
   const [slug,title,description]=study;
   const source='experiments/recall-nca-'+version;
@@ -91,7 +95,7 @@ function buildViewer(write,study,version,script,results,download,previous){
 .brand{color:inherit;text-decoration:none}
 .brand:hover,footer a,.resources a{color:var(--blue)}
 footer,.resources{flex-wrap:wrap}
-.resources{display:flex;gap:12px 24px;padding-bottom:22px;font-size:14px;font-weight:530}
+.resources{display:flex;gap:12px 24px;${study===ncaCorrections?'margin-top:24px':'padding-bottom:22px'};font-size:14px;font-weight:530}
 footer a,.resources a{text-decoration:none}
 footer a:hover,.resources a:hover{text-decoration:underline}
 `);

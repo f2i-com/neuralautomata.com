@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>Recall NCA 1.3 · Neural Automata</title>
+</head>
+<body>
+  <header>
+    <div class="wrap line">
+      <div class="brand"><img src="assets/mark.svg" alt="" width="31" height="31">Neural Automata</div>
+      <div class="offline"><i></i>Local inference</div>
+      <button class="link" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9c.6-3.7 6.1-2.8 5.3.6-.4 1.7-2.7 1.6-2.7 4M12 17v.05"/></svg>How it works</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading line">
+      <div>
+        <h1>Recall NCA 1.3<span></span></h1>
+        <p>Can the grid learn a correction without forgetting everyone else?</p>
+      </div>
+      <div class="selectors">
+        <div class="example">
+          <label for="preset">Example</label>
+          <div class="choice">
+            <select id="preset">
+              <option value="first">One correction</option>
+              <option value="three">Three people</option>
+              <option value="repeat">Repeated corrections</option>
+              <option value="new">Ten new people</option>
+              <option value="full">All 16 people</option>
+              <option value="long">48 facts</option>
+              <option value="custom" hidden disabled>Custom sequence</option>
+            </select>
+          </div>
+        </div>
+        <div class="example">
+          <label for="model">Model</label>
+          <div class="choice">
+            <select id="model">
+              <option value="primary">Standard</option>
+              <option value="reset">Reset-trained</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p id="loading" role="alert">Loading the trained model…</p>
+    <section id="lab" hidden aria-label="Test memory and corrections">
+      <div class="bench">
+        <div class="input">
+          <div class="line">
+            <h2>Facts in order</h2>
+            <button class="link" id="edit"><svg viewBox="0 0 24 24"><path d="m5 14 11-11 4 4-11 11-5 1zM13 6l4 4M3 22h18"/></svg>Edit text</button>
+          </div>
+          <ol id="facts" aria-label="Facts, oldest first"></ol>
+          <div class="line">
+            <button id="add"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>Add fact</button>
+            <span id="stats"></span>
+          </div>
+          <p class="hint">To correct a fact, use the same name again with a different colour.</p>
+        </div>
+        <div class="experiment">
+          <div class="question">
+            <div class="ask">
+              <label for="query">Ask about</label>
+              <div class="choice"><select id="query"></select></div>
+            </div>
+            <button id="everyone" class="link">Check everyone<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </div>
+          <div class="fields">
+            <div class="panel">
+              <h3>Processing</h3>
+              <div class="grid" id="fast" role="group" aria-label="Processing cells"></div>
+              <div class="scale">0<i></i>1</div>
+            </div>
+            <div class="panel">
+              <h3>Memory</h3>
+              <div class="grid" id="slow" role="group" aria-label="Memory cells"></div>
+              <div class="scale green">0<i></i>1</div>
+            </div>
+            <div class="prediction">
+              <div class="line"><h3 id="predTitle">Model answer</h3><strong id="answer"></strong></div>
+              <div id="bars"></div>
+              <div class="expect line"><span>Expected</span><strong id="expected"></strong></div>
+            </div>
+          </div>
+          <div class="inspect" id="inspection" aria-live="polite"></div>
+        </div>
+        <div class="settings">
+          <div class="line"><label for="gap">Wait before asking</label><output id="delay" for="gap"></output></div>
+          <input type="range" id="gap" min="0" max="64" step="1" value="0">
+          <div class="line">
+            <label for="mode">Test</label>
+            <div class="choice">
+              <select id="mode">
+                <option value="normal">Intact grid</option>
+                <option value="cut">Cut messages</option>
+                <option value="clear">Clear processing</option>
+                <option value="erase">Erase all state</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="revision">
+          <div>
+            <h3 id="changeTitle"></h3>
+            <p id="changeNote"></p>
+          </div>
+          <div class="answers" id="comparison"></div>
+        </div>
+        <div class="timeline">
+          <div class="transport">
+            <button id="play" class="primary"></button>
+            <button id="prev" aria-label="Previous tick"><svg viewBox="0 0 20 20"><path d="M16 4l-8 6 8 6zM4 4v12"/></svg></button>
+            <button id="next" aria-label="Next tick"><svg viewBox="0 0 20 20"><path d="M4 4l8 6-8 6zM16 4v12"/></svg></button>
+            <label class="choice"><select id="speed" aria-label="Playback speed"><option value="1000">0.5×</option><option value="500" selected>1×</option><option value="250">2×</option><option value="125">4×</option><option value="62">8×</option></select></label>
+          </div>
+          <div class="scrubber">
+            <div class="line"><span id="word"></span><span id="clock"></span></div>
+            <div class="track">
+              <div id="segments" aria-hidden="true"></div>
+              <input type="range" id="tick" min="1" aria-label="Simulation tick">
+            </div>
+          </div>
+          <button id="last" title="Go to final prediction">Final tick<svg viewBox="0 0 20 20"><path d="M4 4l8 6-8 6zM16 4v12"/></svg></button>
+        </div>
+      </div>
+      <p id="tip"></p>
+    </section>
+    <footer class="line"><span>Neural Automata · Recall NCA 1.3</span><span>Variable-length memory</span></footer>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editTitle">
+    <form id="compose">
+      <div class="line">
+        <h2 id="editTitle">Edit facts</h2>
+        <button class="link close" type="button" aria-label="Close text editor"></button>
+      </div>
+      <p>Enter up to 48 facts, one per line or separated by full stops. A later statement about the same person replaces the earlier colour.</p>
+      <textarea id="text" aria-label="Sequence of facts" rows="9" spellcheck="false" placeholder="Will likes red. Bill likes blue. Will likes gold."></textarea>
+      <p id="error" role="alert"></p>
+      <details><summary>Supported names and colours</summary><p id="vocab"></p></details>
+      <div class="bottom line"><button class="link" id="cancel" type="button">Cancel</button><button class="primary" type="submit">Apply facts</button></div>
+    </form>
+  </dialog>
+  <dialog id="review" aria-labelledby="reviewTitle">
+    <div class="line"><h2 id="reviewTitle">Check everyone</h2><button class="link close" aria-label="Close results"></button></div>
+    <p id="score"></p>
+    <table>
+      <thead><tr><th>Person</th><th>Before</th><th>Now</th><th>Expected</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <p>Before is the model’s answer just before that person’s last statement. A dash means they have only one statement. Now uses the full sequence. Both answers use the selected wait and test. Select a name to inspect its run.</p>
+    <p id="tieNotice" hidden>All four colours tie. The scoring rule picks red because it comes first.</p>
+  </dialog>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="line"><h2 id="guideTitle">How it works</h2><button class="link close" aria-label="Close guide"></button></div>
+    <h3>Which fact is current?</h3>
+    <p>The newest colour for each person is the target. Try changing Will’s last colour, then check everyone. The expected answer is computed by the interface for scoring. Only the words enter the trained grid. Before and Now compare the final answers with and without the last update and subsequent facts.</p>
+    <h3>What did the model learn?</h3>
+    <p>Each person has a fixed vector perpendicular to the others. The model learned how to gate changes to a processing vector and a memory matrix inside each cell. It trained on one to four people and up to six statements. Will and Bill never appeared together. Ten of the 16 names were absent from training.</p>
+    <h3>Why do the corners matter?</h3>
+    <p>One word enters at the top left each tick. It takes six hops to reach the lower-right reader. The question has two words followed by seven quiet ticks. Only the final prediction is scored. Replay the sequence or drag the time marker to inspect earlier estimates.</p>
+    <h3>What do the colours measure?</h3>
+    <p>Blue shows the length of the processing vector. Teal shows the size of the memory matrix, measured by its Frobenius norm m and scaled to m / (1 + m). Select a cell to inspect both numbers. Strong activity alone cannot identify a stored colour.</p>
+    <h3>How can I test memory?</h3>
+    <p>Cut messages disables communication from the first tick. Clear processing removes the fast state and signals just before the question. Erase all state also clears memory. Both resets wait at least six ticks for the last statement to cross the grid. The question then starts a fresh processing signal, even after erasure.</p>
+    <h3>Which model should I use?</h3>
+    <p>Standard learned to answer with the processing state intact. Reset-trained practised answering after a processing reset. Try Clear processing on the opening correction, then switch models to test the same sequence with different weights.</p>
+    <h3>Where does this run?</h3>
+    <p>Predictions run in this browser. Each question uses a fresh copy of the history starting from empty state. Asking another question cannot change the facts. Both models process this fixed sentence pattern and four possible colours.</p>
+  </dialog>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

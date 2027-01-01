@@ -15,3 +15,9 @@ export const ncaBinding=[
   'Recall NCA 1.2',
   'Can a grid remember who likes which colour when it has never seen two names together? Compare trained models, switch names and test every swap in your browser.'
 ];
+
+export const ncaCorrections=[
+  'recall-nca-one-three',
+  'Recall NCA 1.3',
+  'Change one person’s favourite colour and check what a trained grid remembers about everyone else. Test corrections, delays and memory resets in your browser.'
+];

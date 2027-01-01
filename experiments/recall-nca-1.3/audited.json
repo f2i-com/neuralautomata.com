@@ -1,0 +1,1841 @@
+{
+  "unit": "Counts per checkpoint. Every episode is replayed once per person from empty state.",
+  "split": "Training fingerprints verified. Each test includes both 0 and 1 or an identity above 5.",
+  "all_people": "All people in the same history are queried correctly.",
+  "edited": "People with at least one correction. Stale means predicting their preceding value.",
+  "last_target": "Person named in the most recent write. Others includes earlier edit targets.",
+  "tracks": "All 3 questions before and after each of 4 edits. All tracks groups 3 possible first targets.",
+  "sampling": "Same test cases in each checkpoint. Families share prefixes and must not be pooled.",
+  "checkpoints": [
+    {
+      "checkpoint": "seed-1.pt",
+      "sha256": "7433794ba6086078b0501a1cc05b658a51acbd0b55e258345e9eb34088572d06",
+      "training_rows": 19200,
+      "training_sha256": "99bdf79603c18c0cb5c1137823dd181667a16708b652cde22e9615f3a73c014f",
+      "counts": {
+        "held_triples": {
+          "total": 1728,
+          "correct": 1728,
+          "episodes": 576,
+          "complete": 576,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 1728
+        },
+        "novel_triples": {
+          "total": 1728,
+          "correct": 1728,
+          "episodes": 576,
+          "complete": 576,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 1728
+        },
+        "edit_0": {
+          "total": 432,
+          "correct": 432,
+          "episodes": 144,
+          "complete": 144,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 432
+        },
+        "edit_1": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 432,
+          "edited_correct": 432,
+          "stale": 0,
+          "untouched_correct": 864,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_2": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_3": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_4": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "people_01": {
+          "total": 8,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 8
+        },
+        "people_02": {
+          "total": 16,
+          "correct": 16,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 16
+        },
+        "people_03": {
+          "total": 24,
+          "correct": 24,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 24
+        },
+        "people_04": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 32
+        },
+        "people_05": {
+          "total": 40,
+          "correct": 40,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 40
+        },
+        "people_06": {
+          "total": 48,
+          "correct": 48,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 48
+        },
+        "people_07": {
+          "total": 56,
+          "correct": 56,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 56
+        },
+        "people_08": {
+          "total": 64,
+          "correct": 64,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 64
+        },
+        "people_09": {
+          "total": 72,
+          "correct": 72,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 72
+        },
+        "people_10": {
+          "total": 80,
+          "correct": 80,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 80
+        },
+        "people_11": {
+          "total": 88,
+          "correct": 88,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 88
+        },
+        "people_12": {
+          "total": 96,
+          "correct": 96,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 96
+        },
+        "people_13": {
+          "total": 104,
+          "correct": 104,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 104
+        },
+        "people_14": {
+          "total": 112,
+          "correct": 112,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 112
+        },
+        "people_15": {
+          "total": 120,
+          "correct": 120,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 120
+        },
+        "people_16": {
+          "total": 128,
+          "correct": 128,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 128
+        },
+        "stream_64": {
+          "total": 128,
+          "correct": 128,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 96,
+          "edited_correct": 96,
+          "stale": 0,
+          "untouched_correct": 32
+        },
+        "gap_0": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_6": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_6": {
+          "total": 32,
+          "correct": 30,
+          "episodes": 8,
+          "complete": 6,
+          "edited": 32,
+          "edited_correct": 30,
+          "stale": 2,
+          "untouched_correct": 0
+        },
+        "gap_24": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_24": {
+          "total": 32,
+          "correct": 30,
+          "episodes": 8,
+          "complete": 6,
+          "edited": 32,
+          "edited_correct": 30,
+          "stale": 2,
+          "untouched_correct": 0
+        },
+        "gap_96": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_96": {
+          "total": 32,
+          "correct": 30,
+          "episodes": 8,
+          "complete": 6,
+          "edited": 32,
+          "edited_correct": 30,
+          "stale": 2,
+          "untouched_correct": 0
+        },
+        "erase_6": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        },
+        "cut": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        },
+        "wall": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        }
+      },
+      "controls": {
+        "query_max_logit_change_blanks_4": 0.0,
+        "query_max_logit_change_blanks_5": 15.871767044067383,
+        "query_max_logit_change_blanks_7": 15.613945960998535,
+        "edit_tracks": 432,
+        "complete_tracks": 432,
+        "starting_worlds": 144,
+        "all_targets_after_first_edit": 144,
+        "complete_all_tracks": 144
+      }
+    },
+    {
+      "checkpoint": "seed-2.pt",
+      "sha256": "debb9a7da97648cceca4056065bf94f4db3e29b4a463f0416a600e820c1367dd",
+      "training_rows": 19200,
+      "training_sha256": "61befc6a557f0aec6dbd1934b28532fe947e84c85b97d7eb80c7ea45fdd21f3a",
+      "counts": {
+        "held_triples": {
+          "total": 1728,
+          "correct": 1728,
+          "episodes": 576,
+          "complete": 576,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 1728
+        },
+        "novel_triples": {
+          "total": 1728,
+          "correct": 1728,
+          "episodes": 576,
+          "complete": 576,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 1728
+        },
+        "edit_0": {
+          "total": 432,
+          "correct": 432,
+          "episodes": 144,
+          "complete": 144,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 432
+        },
+        "edit_1": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 432,
+          "edited_correct": 432,
+          "stale": 0,
+          "untouched_correct": 864,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_2": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_3": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_4": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "people_01": {
+          "total": 8,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 8
+        },
+        "people_02": {
+          "total": 16,
+          "correct": 16,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 16
+        },
+        "people_03": {
+          "total": 24,
+          "correct": 24,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 24
+        },
+        "people_04": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 32
+        },
+        "people_05": {
+          "total": 40,
+          "correct": 40,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 40
+        },
+        "people_06": {
+          "total": 48,
+          "correct": 48,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 48
+        },
+        "people_07": {
+          "total": 56,
+          "correct": 56,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 56
+        },
+        "people_08": {
+          "total": 64,
+          "correct": 64,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 64
+        },
+        "people_09": {
+          "total": 72,
+          "correct": 72,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 72
+        },
+        "people_10": {
+          "total": 80,
+          "correct": 80,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 80
+        },
+        "people_11": {
+          "total": 88,
+          "correct": 88,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 88
+        },
+        "people_12": {
+          "total": 96,
+          "correct": 96,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 96
+        },
+        "people_13": {
+          "total": 104,
+          "correct": 104,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 104
+        },
+        "people_14": {
+          "total": 112,
+          "correct": 112,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 112
+        },
+        "people_15": {
+          "total": 120,
+          "correct": 120,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 120
+        },
+        "people_16": {
+          "total": 128,
+          "correct": 128,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 128
+        },
+        "stream_64": {
+          "total": 128,
+          "correct": 128,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 96,
+          "edited_correct": 96,
+          "stale": 0,
+          "untouched_correct": 32
+        },
+        "gap_0": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_6": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_6": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_24": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_24": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_96": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_96": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "erase_6": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        },
+        "cut": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        },
+        "wall": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        }
+      },
+      "controls": {
+        "query_max_logit_change_blanks_4": 0.0,
+        "query_max_logit_change_blanks_5": 17.35976791381836,
+        "query_max_logit_change_blanks_7": 17.305004119873047,
+        "edit_tracks": 432,
+        "complete_tracks": 432,
+        "starting_worlds": 144,
+        "all_targets_after_first_edit": 144,
+        "complete_all_tracks": 144
+      }
+    },
+    {
+      "checkpoint": "seed-3.pt",
+      "sha256": "badf9adbf6f1930ae1e67bf31bada0f5e55c4dc957e0e51497fa5d6a7a563c58",
+      "training_rows": 19200,
+      "training_sha256": "694566e850ea3262dfc3145f5998be81efca4bc1840661606ed88a2c73910771",
+      "counts": {
+        "held_triples": {
+          "total": 1728,
+          "correct": 1728,
+          "episodes": 576,
+          "complete": 576,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 1728
+        },
+        "novel_triples": {
+          "total": 1728,
+          "correct": 1728,
+          "episodes": 576,
+          "complete": 576,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 1728
+        },
+        "edit_0": {
+          "total": 432,
+          "correct": 432,
+          "episodes": 144,
+          "complete": 144,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 432
+        },
+        "edit_1": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 432,
+          "edited_correct": 432,
+          "stale": 0,
+          "untouched_correct": 864,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_2": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_3": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_4": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "people_01": {
+          "total": 8,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 8
+        },
+        "people_02": {
+          "total": 16,
+          "correct": 16,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 16
+        },
+        "people_03": {
+          "total": 24,
+          "correct": 24,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 24
+        },
+        "people_04": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 32
+        },
+        "people_05": {
+          "total": 40,
+          "correct": 40,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 40
+        },
+        "people_06": {
+          "total": 48,
+          "correct": 48,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 48
+        },
+        "people_07": {
+          "total": 56,
+          "correct": 56,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 56
+        },
+        "people_08": {
+          "total": 64,
+          "correct": 64,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 64
+        },
+        "people_09": {
+          "total": 72,
+          "correct": 72,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 72
+        },
+        "people_10": {
+          "total": 80,
+          "correct": 80,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 80
+        },
+        "people_11": {
+          "total": 88,
+          "correct": 88,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 88
+        },
+        "people_12": {
+          "total": 96,
+          "correct": 96,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 96
+        },
+        "people_13": {
+          "total": 104,
+          "correct": 104,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 104
+        },
+        "people_14": {
+          "total": 112,
+          "correct": 112,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 112
+        },
+        "people_15": {
+          "total": 120,
+          "correct": 120,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 120
+        },
+        "people_16": {
+          "total": 128,
+          "correct": 128,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 128
+        },
+        "stream_64": {
+          "total": 128,
+          "correct": 128,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 96,
+          "edited_correct": 96,
+          "stale": 0,
+          "untouched_correct": 32
+        },
+        "gap_0": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_6": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_6": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_24": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_24": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_96": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_96": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "erase_6": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        },
+        "cut": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        },
+        "wall": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        }
+      },
+      "controls": {
+        "query_max_logit_change_blanks_4": 0.0,
+        "query_max_logit_change_blanks_5": 11.080161094665527,
+        "query_max_logit_change_blanks_7": 11.046890258789062,
+        "edit_tracks": 432,
+        "complete_tracks": 432,
+        "starting_worlds": 144,
+        "all_targets_after_first_edit": 144,
+        "complete_all_tracks": 144
+      }
+    },
+    {
+      "checkpoint": "seed-4.pt",
+      "sha256": "bbfa1323d44ad399359dbe575fefcc7cd418a3c822e7448bdffa413277aa9cc1",
+      "training_rows": 19200,
+      "training_sha256": "84e192cb5c07059dc848f624ac579f35f840fee96b1e0d72037159c84a6aefb0",
+      "counts": {
+        "held_triples": {
+          "total": 1728,
+          "correct": 1728,
+          "episodes": 576,
+          "complete": 576,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 1728
+        },
+        "novel_triples": {
+          "total": 1728,
+          "correct": 1728,
+          "episodes": 576,
+          "complete": 576,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 1728
+        },
+        "edit_0": {
+          "total": 432,
+          "correct": 432,
+          "episodes": 144,
+          "complete": 144,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 432
+        },
+        "edit_1": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 432,
+          "edited_correct": 432,
+          "stale": 0,
+          "untouched_correct": 864,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_2": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_3": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_4": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "people_01": {
+          "total": 8,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 8
+        },
+        "people_02": {
+          "total": 16,
+          "correct": 16,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 16
+        },
+        "people_03": {
+          "total": 24,
+          "correct": 24,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 24
+        },
+        "people_04": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 32
+        },
+        "people_05": {
+          "total": 40,
+          "correct": 40,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 40
+        },
+        "people_06": {
+          "total": 48,
+          "correct": 48,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 48
+        },
+        "people_07": {
+          "total": 56,
+          "correct": 56,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 56
+        },
+        "people_08": {
+          "total": 64,
+          "correct": 64,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 64
+        },
+        "people_09": {
+          "total": 72,
+          "correct": 72,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 72
+        },
+        "people_10": {
+          "total": 80,
+          "correct": 80,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 80
+        },
+        "people_11": {
+          "total": 88,
+          "correct": 88,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 88
+        },
+        "people_12": {
+          "total": 96,
+          "correct": 96,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 96
+        },
+        "people_13": {
+          "total": 104,
+          "correct": 104,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 104
+        },
+        "people_14": {
+          "total": 112,
+          "correct": 112,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 112
+        },
+        "people_15": {
+          "total": 120,
+          "correct": 120,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 120
+        },
+        "people_16": {
+          "total": 128,
+          "correct": 128,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 128
+        },
+        "stream_64": {
+          "total": 128,
+          "correct": 128,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 96,
+          "edited_correct": 96,
+          "stale": 0,
+          "untouched_correct": 32
+        },
+        "gap_0": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_6": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_6": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_24": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_24": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_96": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_96": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "erase_6": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        },
+        "cut": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        },
+        "wall": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        }
+      },
+      "controls": {
+        "query_max_logit_change_blanks_4": 0.0,
+        "query_max_logit_change_blanks_5": 18.991079330444336,
+        "query_max_logit_change_blanks_7": 18.931995391845703,
+        "edit_tracks": 432,
+        "complete_tracks": 432,
+        "starting_worlds": 144,
+        "all_targets_after_first_edit": 144,
+        "complete_all_tracks": 144
+      }
+    },
+    {
+      "checkpoint": "seed-5.pt",
+      "sha256": "ac8f12328cf80b4fbe81fa478922146a6ccfe2ff779753cd8f149bb87aa4a44f",
+      "training_rows": 19200,
+      "training_sha256": "994d8f338419aa3d36fd48ae44d0f0c3982ed737d8e2fe41922f6539501e9e80",
+      "counts": {
+        "held_triples": {
+          "total": 1728,
+          "correct": 1728,
+          "episodes": 576,
+          "complete": 576,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 1728
+        },
+        "novel_triples": {
+          "total": 1728,
+          "correct": 1728,
+          "episodes": 576,
+          "complete": 576,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 1728
+        },
+        "edit_0": {
+          "total": 432,
+          "correct": 432,
+          "episodes": 144,
+          "complete": 144,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 432
+        },
+        "edit_1": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 432,
+          "edited_correct": 432,
+          "stale": 0,
+          "untouched_correct": 864,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_2": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_3": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "edit_4": {
+          "total": 1296,
+          "correct": 1296,
+          "episodes": 432,
+          "complete": 432,
+          "edited": 864,
+          "edited_correct": 864,
+          "stale": 0,
+          "untouched_correct": 432,
+          "target_correct": 432,
+          "other_correct": 864
+        },
+        "people_01": {
+          "total": 8,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 8
+        },
+        "people_02": {
+          "total": 16,
+          "correct": 16,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 16
+        },
+        "people_03": {
+          "total": 24,
+          "correct": 24,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 24
+        },
+        "people_04": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 32
+        },
+        "people_05": {
+          "total": 40,
+          "correct": 40,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 40
+        },
+        "people_06": {
+          "total": 48,
+          "correct": 48,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 48
+        },
+        "people_07": {
+          "total": 56,
+          "correct": 56,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 56
+        },
+        "people_08": {
+          "total": 64,
+          "correct": 64,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 64
+        },
+        "people_09": {
+          "total": 72,
+          "correct": 72,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 72
+        },
+        "people_10": {
+          "total": 80,
+          "correct": 80,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 80
+        },
+        "people_11": {
+          "total": 88,
+          "correct": 88,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 88
+        },
+        "people_12": {
+          "total": 96,
+          "correct": 96,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 96
+        },
+        "people_13": {
+          "total": 104,
+          "correct": 104,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 104
+        },
+        "people_14": {
+          "total": 112,
+          "correct": 112,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 112
+        },
+        "people_15": {
+          "total": 120,
+          "correct": 120,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 120
+        },
+        "people_16": {
+          "total": 128,
+          "correct": 128,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 0,
+          "edited_correct": 0,
+          "stale": 0,
+          "untouched_correct": 128
+        },
+        "stream_64": {
+          "total": 128,
+          "correct": 128,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 96,
+          "edited_correct": 96,
+          "stale": 0,
+          "untouched_correct": 32
+        },
+        "gap_0": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_6": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_6": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_24": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_24": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "gap_96": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "clear_96": {
+          "total": 32,
+          "correct": 32,
+          "episodes": 8,
+          "complete": 8,
+          "edited": 32,
+          "edited_correct": 32,
+          "stale": 0,
+          "untouched_correct": 0
+        },
+        "erase_6": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        },
+        "cut": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        },
+        "wall": {
+          "total": 32,
+          "correct": 8,
+          "episodes": 8,
+          "complete": 0,
+          "edited": 32,
+          "edited_correct": 8,
+          "stale": 8,
+          "untouched_correct": 0
+        }
+      },
+      "controls": {
+        "query_max_logit_change_blanks_4": 0.0,
+        "query_max_logit_change_blanks_5": 13.020328521728516,
+        "query_max_logit_change_blanks_7": 12.990039825439453,
+        "edit_tracks": 432,
+        "complete_tracks": 432,
+        "starting_worlds": 144,
+        "all_targets_after_first_edit": 144,
+        "complete_all_tracks": 144
+      }
+    }
+  ]
+}

@@ -12,6 +12,16 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Recall NCA 1.3
+
+[Run the memory and corrections lab](https://neuralautomata.com/experiments/recall-nca-one-three/) · [Read the study](experiments/recall-nca-1.3/README.md) · [Reproduce the results](experiments/recall-nca-1.3/REPRODUCE.md)
+
+Change Will’s favourite colour and use **Check everyone** to see whether the other answers have changed. Try **Clear processing** with a six-tick wait and compare **Standard** with **Reset-trained**. Both run locally in your browser. **Save offline lab** downloads the models and controls together.
+
+Across five seeds, both models answered every question on the [16-person, 64-statement challenge](experiments/recall-nca-1.3/challenge.csv). Training examples contained at most four people and six statements. The task uses fixed identity vectors, one relationship and four colours. Repeated questions could overwrite facts, so the lab reads each answer from a separate copy of the history.
+
+With the preview running, `python tools/recall-nca-corrections-check.py` checks the hosted lab, both downloads and offline inference.
+
 ## Recall NCA 1.2
 
 [Run the name-pair lab](https://neuralautomata.com/experiments/recall-nca-one-two/) · [Read the study](experiments/recall-nca-1.2/README.md) · [Reproduce the results](experiments/recall-nca-1.2/REPRODUCE.md)
