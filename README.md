@@ -12,6 +12,16 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Recall NCA 1.10
+
+[Run the comparison lab](https://neuralautomata.com/experiments/recall-nca-one-ten/) · [Read the study](experiments/recall-nca-1.10/README.md) · [Reproduce the results](experiments/recall-nca-1.10/REPRODUCE.md)
+
+Mara trusts Ivo and follows Zita. If Orla follows the same person as Mara, who does Orla follow? Trace the lookup to Zita, then change “follows” to “trusts” or “helps”. See which speaker supplied the evidence and what happens when two speakers disagree.
+
+On 96 questions from 16 new scripted conversations, each tested across five checkpoints, 1.10 answered [395 of 480 questions](experiments/recall-nca-1.10/results/answers.csv) correctly. Version 1.9 answered 246 correctly. Both used the same neural weights.
+
+With the preview running, `python -B tools/recall-nca-comparison-check.py` checks the hosted lab, both downloads and offline inference.
+
 ## Recall NCA 1.9
 
 [Run the shared wording lab](https://neuralautomata.com/experiments/recall-nca-one-nine/) · [Read the study](experiments/recall-nca-1.9/README.md) · [Reproduce the results](experiments/recall-nca-1.9/REPRODUCE.md)

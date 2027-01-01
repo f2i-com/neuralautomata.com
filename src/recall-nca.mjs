@@ -57,3 +57,9 @@ export const ncaShared=[
   'Recall NCA 1.9',
   'Try shared wording across speakers. Trace which fact the model copies from memory and compare its answers with Recall NCA 1.8.'
 ];
+
+export const ncaComparison=[
+  'recall-nca-one-ten',
+  'Recall NCA 1.10',
+  'If Orla follows the same person as Mara, who does Orla follow? Trace the lookup through the memory grid and see how changing one word changes the answer.'
+];

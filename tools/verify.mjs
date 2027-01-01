@@ -38,7 +38,11 @@ const linkedSource='experiments/recall-nca-1.8';
 const sharedLab='recall-nca-one-nine';
 const sharedOffline=resolve(root,'downloads/'+sharedLab+'.html');
 const sharedSource='experiments/recall-nca-1.9';
+const comparisonLab='recall-nca-one-ten';
+const comparisonOffline=resolve(root,'downloads/'+comparisonLab+'.html');
+const comparisonSource='experiments/recall-nca-1.10';
 const embeddedApps=new Map([
+  [comparisonOffline,['app.js','flow.js','sharing.js','comparison.js'].map(file=>read(comparisonSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [sharedOffline,['app.js','flow.js','sharing.js'].map(file=>read(sharedSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [linkedOffline,['app.js','flow.js'].map(file=>read(linkedSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [directionOffline,['app.js','pool.js'].map(file=>read(directionSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
@@ -63,7 +67,7 @@ for (const page of html) {
   const tags=text.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi,'$1</script>');
   for(const [,link] of tags.matchAll(/\s(?:href|src)="([^"]+)"/g)){
     if(link.startsWith('https:'))continue;
-    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline,linkedOffline,sharedOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
+    if([offline,bindingOffline,correctionsOffline,relationshipsOffline,languageOffline,contextOffline,directionOffline,linkedOffline,sharedOffline,comparisonOffline].includes(resolve(root,page))&&link.startsWith('data:image/svg+xml;base64,'))continue;
     const [asset,hash]=link.split('#');
     const [url,query]=asset.split('?');
     const target=url==='/'?resolve(root,'index.html'):resolve(root,url?dirname(page):'',url||page);
@@ -95,7 +99,7 @@ assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),read
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const replaySource='experiments/recall-nca-1.1';
 const replayPage=read(`site/experiments/${replay}/index.html`);
-for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab]){
+for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab,comparisonLab]){
   assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+slug+'/</loc>'));
   for(const path of ['','research/','experiments/']){
     assert.ok(read('site/'+path+'index.html').includes('experiments/'+slug+'/index.html'));
@@ -183,6 +187,17 @@ assert.deepEqual(readFileSync(sharedOffline),readFileSync(sharedSource+'/viewer/
 const sharedScripts=['previous/viewer/engine.js','viewer/engine.js','viewer/flow.js','viewer/sharing.js','viewer/app.js'];
 const sharedBundle=sharedScripts.map(file=>read(sharedSource+'/'+file)).join('\n;\n');
 assert.equal(read('site/'+sharedLab+'.js'),sharedBundle.replace('new ResizeObserver(()=>layout()).observe(container)',
+  'window.addEventListener("resize",()=>requestAnimationFrame(()=>layout()))'));
+const comparisonPage=read('site/experiments/'+comparisonLab+'/index.html');
+assert.ok(comparisonPage.includes('downloads/'+comparisonLab+'.html" download='));
+assert.ok(comparisonPage.includes(comparisonSource+'/README.md')&&comparisonPage.includes('id="askForm"'));
+assert.ok(comparisonPage.includes('../'+sharedLab+'/index.html'));
+assert.ok(!/<(?:style|script)>| style="/.test(comparisonPage));
+assert.deepEqual(readFileSync('site/data/'+comparisonLab+'.csv'),readFileSync(comparisonSource+'/results/answers.csv'));
+assert.deepEqual(readFileSync(comparisonOffline),readFileSync(comparisonSource+'/viewer/Recall NCA 1.10.html'));
+const comparisonScripts=['previous/viewer/engine.js','viewer/engine.js','viewer/flow.js','viewer/sharing.js','viewer/comparison.js','viewer/app.js'];
+const comparisonBundle=comparisonScripts.map(file=>read(comparisonSource+'/'+file)).join('\n;\n');
+assert.equal(read('site/'+comparisonLab+'.js'),comparisonBundle.replace('new ResizeObserver(()=>layout()).observe(container)',
   'window.addEventListener("resize",()=>requestAnimationFrame(()=>layout()))'));
 const conversation=read('site/experiments/recall-conversation/index.html');
 const viewer=read('site/experiments/recall-conversation/study.html');
