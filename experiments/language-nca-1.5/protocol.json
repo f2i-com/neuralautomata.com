@@ -1,0 +1,26 @@
+{
+  "selection": [
+    "context-11",
+    "pair-11",
+    0.5
+  ],
+  "seed_worlds": 150731,
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "arms": [
+    "local",
+    "context",
+    "plain",
+    "pair"
+  ],
+  "challenge": {
+    "panel.json": "8c2205d5499de213b7db54e5848a8e2c183e832fba50c95132ed70a86d74fc64",
+    "unsupported.json": "35e7ba686516a9293aeb60656b58483528a7f9104b4e54beb807a170f43b9893",
+    "README.md": "b9587148fd1f449564652fb3b5a5fca34365a09f440870d50aa50aa52f8749bb"
+  },
+  "selection_basis": "Keep the first seed and 0.5 cutoff. The larger context substantially improved archived mixed clauses. Use the matched objective as the main experiment and report regular cross entropy on exactly the same training data as a control. All old evaluations are development data.",
+  "primary": "Require both exact traces in 120 fresh edited worlds and report the 64 reordered cases separately. For the 96 unsupported prompts report both declined per pair and total prompts declined. Distinguish a direct gate veto from no valid candidate. Compare 1.4, 1.5, both component swaps, local context and plain loss, and two additional seeds."
+}
