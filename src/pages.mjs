@@ -36,7 +36,7 @@ function header(page){
 function footer(){
   return `<footer><div class="wrap foot">${brand}<div class="footlinks"><a href="@/research/index.html">Research</a><a href="@/playground/index.html">Playground</a><a href="@/experiments/index.html">Pattern lab</a><a href="@/softn/index.html">SoftN</a><a href="@/about/index.html">About</a></div><a href="${f2i}">A research project by F2i ${icon('external',14)}</a></div></footer>`;
 }
-const page=(path,title,description,main,script='')=>{
+export const page=(path,title,description,main,script='')=>{
   const base='../'.repeat(path.split('/').length-1);
   const url=web+path.replace('index.html','');
   const name=title?title+' · Neural Automata':'Neural Automata · Research by F2i';

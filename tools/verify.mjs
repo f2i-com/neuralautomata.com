@@ -45,6 +45,8 @@ const comparisonSource='experiments/recall-nca-1.10';
 const symmetryLab='recall-nca-one-eleven';
 const symmetryOffline=resolve(root,'downloads/'+symmetryLab+'.html');
 const symmetrySource='experiments/recall-nca-1.11';
+const languageNca17='language-nca-one-seven';
+const languageDownload17=resolve(root,'downloads/'+languageNca17+'.html');
 const languageNca16='language-nca-one-six';
 const languageDownload16=resolve(root,'downloads/'+languageNca16+'.html');
 const languageNca15='language-nca-one-five';
@@ -59,7 +61,7 @@ const languageNca11='language-nca-one-one';
 const languageDownload11=resolve(root,'downloads/'+languageNca11+'.html');
 const languageNca='language-nca-one';
 const languageDownload=resolve(root,'downloads/'+languageNca+'.html');
-const languageDownloads=[languageDownload,languageDownload11,languageDownload12,languageDownload13,languageDownload14,languageDownload15,languageDownload16];
+const languageDownloads=[languageDownload,languageDownload11,languageDownload12,languageDownload13,languageDownload14,languageDownload15,languageDownload16,languageDownload17];
 const embeddedApps=new Map([
   [symmetryOffline,['app.js','flow.js','sharing.js','comparison.js','symmetric.js','hops.js'].map(file=>read(symmetrySource+'/viewer/'+file).replaceAll('\r\n','\n'))],
   [comparisonOffline,['app.js','flow.js','sharing.js','comparison.js'].map(file=>read(comparisonSource+'/viewer/'+file).replaceAll('\r\n','\n'))],
@@ -122,7 +124,7 @@ assert.deepEqual(readFileSync('site/experiments/'+nca+'/zipp/kernels.wasm'),read
 assert.equal(read('site/data/'+nca+'.csv'),read(ncaSource+'/benchmarks.csv'));
 const replaySource='experiments/recall-nca-1.1';
 const replayPage=read(`site/experiments/${replay}/index.html`);
-for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab,comparisonLab,symmetryLab,languageNca,languageNca11,languageNca12,languageNca13,languageNca14,languageNca15,languageNca16]){
+for(const slug of [replay,binding,corrections,relationships,languageLab,contextLab,directionLab,linkedLab,sharedLab,comparisonLab,symmetryLab,languageNca,languageNca11,languageNca12,languageNca13,languageNca14,languageNca15,languageNca16,languageNca17]){
   assert.ok(sitemap.includes('https://neuralautomata.com/experiments/'+slug+'/</loc>'));
   for(const path of ['','research/','experiments/']){
     assert.ok(read('site/'+path+'index.html').includes('experiments/'+slug+'/index.html'));
@@ -141,16 +143,31 @@ for(const [version,slug,download,previous,files] of [
   ['1.3',languageNca13,languageDownload13,languageNca12,['weights.js','expanded.js','cells.js','browser.js','syntax.js','reason.js','app.js']],
   ['1.4',languageNca14,languageDownload14,languageNca13,['weights.js','expanded.js','cells.js','browser.js','syntax.js','reason.js','learned.js','policy.js','app.js']],
   ['1.5',languageNca15,languageDownload15,languageNca14,['weights.js','expanded.js','cells.js','browser.js','syntax.js','reason.js','learned.js','policy.js','heads15.js','reader15.js','app.js']],
-  ['1.6',languageNca16,languageDownload16,languageNca15,['weights.js','expanded.js','cells.js','browser.js','syntax.js','reason.js','learned.js','policy.js','heads15.js','reader15.js','heads16.js','reader16.js','app.js']]
+  ['1.6',languageNca16,languageDownload16,languageNca15,['weights.js','expanded.js','cells.js','browser.js','syntax.js','reason.js','learned.js','policy.js','heads15.js','reader15.js','heads16.js','reader16.js','app.js']],
+  ['1.7',languageNca17,languageDownload17,languageNca16,['weights.js','expanded.js','cells.js','browser.js','syntax.js','reason.js','learned.js','policy.js','heads15.js','reader15.js','heads16.js','reader16.js','heads17.js','reader17.js','history.js','app.js']]
 ]){
   const hosted=read('site/experiments/'+slug+'/index.html');
   const source='experiments/language-nca-'+version;
   const viewer=source+'/viewer/';
   assert.ok(hosted.includes('rel="canonical" href="https://neuralautomata.com/experiments/'+slug+'/"'));
-  assert.ok(hosted.includes('blob/main/'+source+'/README.md')&&hosted.includes('tree/main/'+source));
+  if(version==='1.7'){
+    const studyPath='experiments/'+slug+'/study.html';
+    const study=read('site/'+studyPath);
+    const archive='downloads/'+slug+'.zip';
+    assert.ok(sitemap.includes('https://neuralautomata.com/'+studyPath+'</loc>'));
+    assert.ok(hosted.includes('href="./study.html"')&&hosted.includes('href="../../'+archive+'" download='));
+    assert.ok(!hosted.includes('github.com')&&!study.includes('/main/'+source));
+    assert.ok(study.includes('rel="canonical" href="https://neuralautomata.com/'+studyPath+'"'));
+    assert.ok(study.includes('Language NCA 1.7')&&study.includes('../../'+archive));
+    assert.deepEqual(readFileSync('site/'+archive),readFileSync(source+'/Language-NCA-1.7.zip'));
+  }else assert.ok(hosted.includes('blob/main/'+source+'/README.md')&&hosted.includes('tree/main/'+source));
   assert.ok(hosted.includes('downloads/'+slug+'.html" download=')&&hosted.includes('../'+previous+'/index.html'));
   assert.ok(hosted.includes('data-depth="6"')&&hosted.includes('id="cells"'));
-  if(['1.3','1.4','1.5','1.6'].includes(version)){
+  if(version==='1.7'){
+    assert.ok(hosted.includes('data-form="ticket"')&&hosted.includes('data-wording="3"')&&hosted.includes('id="paired"'));
+    assert.ok(hosted.includes('id="years"')&&hosted.includes('id="numberScores"')&&hosted.includes('id="history"'));
+    assert.ok(hosted.includes('id="order"')&&hosted.includes('id="supportScore"')&&hosted.includes('data-reader="literal"'));
+  }else if(['1.3','1.4','1.5','1.6'].includes(version)){
     assert.ok(hosted.includes('data-reader="literal"'));
     if(version==='1.6')assert.ok(hosted.includes('data-form="date"')&&hosted.includes('data-form="phrasing"')&&hosted.includes('data-wording="2"'));
     else assert.ok(hosted.includes('data-form="sequential"'));
