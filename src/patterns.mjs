@@ -21,12 +21,13 @@ export function patternHeader(current=''){
     ${labNav(links,current||'bloom')}`;
 }
 function recallLinks(icon,compact=false){
-  const latest=['language-nca-one-four','Language NCA 1.4'];
+  const latest=['language-nca-one-five','Language NCA 1.5'];
+  const learned=['language-nca-one-four','Language NCA 1.4'];
   const nested=['language-nca-one-three','Language NCA 1.3'];
   const direction=['language-nca-one-two','Language NCA 1.2'];
   const linked=['language-nca-one-one','Language NCA 1.1'];
   const language=['language-nca-one','Language NCA 1.0'];
-  return [latest,nested,direction,linked,language,ncaSymmetry,ncaComparison,ncaShared,ncaLinked,ncaDirection,ncaContext,ncaLanguage,ncaRelationships,ncaCorrections,ncaBinding,ncaReplay,nca].map(([slug,title])=>{
+  return [latest,learned,nested,direction,linked,language,ncaSymmetry,ncaComparison,ncaShared,ncaLinked,ncaDirection,ncaContext,ncaLanguage,ncaRelationships,ncaCorrections,ncaBinding,ncaReplay,nca].map(([slug,title])=>{
     const action=slug===ncaReplay[0]?'Replay':'Try';
     const label=compact&&slug!==ncaSymmetry[0]?title.replace('Recall NCA ',''):title;
     return `<a href="@/experiments/${slug}/index.html"${compact?` aria-label="${title}"`:' class="more"'}>${compact?'':action+' '}${label} ${icon('right',compact?14:18)}</a>`;

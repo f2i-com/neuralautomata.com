@@ -8,7 +8,8 @@ export function buildLanguageLabs(write){
     hosted(write,'1.1','language-nca-one-one','1.0','language-nca-one'),
     hosted(write,'1.2','language-nca-one-two','1.1','language-nca-one-one'),
     hosted(write,'1.3','language-nca-one-three','1.2','language-nca-one-two'),
-    hosted(write,'1.4','language-nca-one-four','1.3','language-nca-one-three')
+    hosted(write,'1.4','language-nca-one-four','1.3','language-nca-one-three'),
+    hosted(write,'1.5','language-nca-one-five','1.4','language-nca-one-four')
   ];
 }
 
