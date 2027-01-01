@@ -44,6 +44,14 @@ export function catalogue(icon,items,app=false){
       if(!categories.has(id))throw Error('Missing category for '+id);
       const aliases=id===conversation[0]?' data-keywords="sleep repair transformer custom fields guided chat relationship hypothesis concepts GRU write training text discovery patterns predictions recurrent persistent cellular memory prose correction train chit chat dialogue reasoning extraction multi-step continual learning"':
         id==='recall-chat'?' data-keywords="50M language model transformer dialogue fineweb corrections context offline local AI"':
+        id==='recall-seven-one'?' data-keywords="7.1 seven 249M 250M 1.58 bit trit direct decoder ternary weights longer conversations reminders interrupted projects saved chats thread topic tracking ZIPP"':
+        id==='recall-seven'?' data-keywords="7.0 seven 249M 250M 1.58 bit trit direct decoder ternary weights sustained chat context cue earlier detail suggestions baking bread photography turns approved memory ZIPP"':
+        id==='recall-six-nine'?' data-keywords="6.9 249M 250M 1.58 bit trit direct decoder ternary weights casual chat response choice listening advice questions direct copy accents spelling names places memory ZIPP"':
+        id==='recall-six-eight'?' data-keywords="6.8 249M 250M 1.58 bit trit direct decoder ternary weights natural chat friendly replies topic recall earlier hobbies name clarification memory ZIPP"':
+        id==='recall-six-seven'?' data-keywords="6.7 249M 250M 1.58 bit trit direct decoder ternary weights natural chat interruptions topic changes correction graph four clues local memory short evidence ZIPP"':
+        id==='recall-six-six'?' data-keywords="6.6 ternary weights 250M 249M trit 1.58 bit direct decoder farewell goodbye reasoning listening correction approved facts local ZIPP"':
+        id.startsWith('recall-six-five')?' data-keywords="6.5 accented names Noël Zoë gardening listening reasoning checked cellular memory local ZIPP '+(id.endsWith('large')?'large 250M Q4 4-bit':id.endsWith('ternary')?'large 250M ternary trit':'compact 49.75M')+'"':
+        id==='recall-six-four'?' data-keywords="semantic parser will bill listening narrative intent 6.4 cellular memory local 49.75M"':
         id==='recall-six-three'?' data-keywords="different wording paraphrase conversation thread 6.3 evidence offline cellular memory local 49.75M"':
         id==='recall-six-two'?' data-keywords="personal details city hobby continuity topics follow up chat 6.2 evidence offline cellular memory local 49.75M"':
         id==='recall-six-one'?' data-keywords="casual greetings evidence corrections chat dialogue 6.1 local 49.75M"':

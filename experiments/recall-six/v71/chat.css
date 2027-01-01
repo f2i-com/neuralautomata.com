@@ -1,0 +1,37 @@
+body{--accent:#12576a;--deep:#103e4d;--mist:#e1f2f7;--edge:#bdd9e2;color:#193640}
+header,aside,.modes{border-color:#dce9ed}
+aside{background:#f7fafb}
+.modes{background:#eaf1f4}
+.modes button[aria-pressed=true]{box-shadow:0 1px 4px #ccdee5}
+.trials button{background:#f7fbfc;border-color:var(--edge)}
+.trials span,#edition,.answer .draft-label,.answer .raw.edited{color:#445e66}
+.trials small{color:var(--accent)}
+.answer details pre{background:#f6f9fb}
+.reminder.withheld{background:#f0f2f6;color:#445568}
+.revision-warning,.revision-source{color:#683f0c;border-left:3px solid #be7122;background:#fff5e6;margin:7px 0;border-radius:7px;padding:9px 11px;overflow-wrap:anywhere}
+.revision-warning p{color:inherit;margin-top:3px;font-size:13px}
+.revision-source{white-space:pre-wrap}
+#thread{border:1px solid var(--edge);background:#f6fbfc;border-radius:9px;margin:4px 0;padding:0 11px;font-size:13px}
+#thread summary{padding:8px 2px;line-height:1.4;font-weight:550;overflow-wrap:anywhere}
+#thread p,.prior-thread p{margin:4px 0 9px;font-size:12px}
+.thread-row{display:grid;align-items:baseline;grid-template-columns:7.6em minmax(0,1fr) auto;gap:4px 10px;padding:5px 0;border-top:1px solid #dce9ed}
+.thread-row strong,.thread-row small{font-size:12px;color:#425f6c}
+.thread-row span{color:var(--deep);font-weight:550;white-space:pre-wrap}
+.prior-thread{padding:7px 11px 2px;background:#f6fbfc;border-radius:9px;margin:6px 0}
+.prior-thread>strong{display:block;margin-bottom:6px}
+.prior-thread .thread-row{grid-template-columns:minmax(0,1fr) auto}
+.prior-thread .thread-row span{grid-column:1/-1;grid-row:2}
+#saved-chat{margin:12px 0;padding:11px 12px;border:1px solid var(--edge);border-radius:10px;background:white}
+#saved-chat h3{font-size:15px}
+#saved-chat p{margin-top:6px;line-height:1.45;font-size:12px}
+#saved-chat .row{margin-top:8px;justify-content:flex-start;gap:5px}
+#saved-chat button{font-size:12px;min-height:34px;padding:7px 8px}
+#saved-chat #saved-chat-info{font-weight:550;color:var(--deep)}
+#saved-chat #chat-note:empty{display:none}
+#saved-chat #chat-note{font-weight:550;color:var(--accent)}
+@media(max-width:600px){
+  #feed:not(.compare):has(.revision-warning),#feed:not(.compare):has(.answer details[open]){height:410px}
+  #thread .thread-row{grid-template-columns:minmax(0,1fr) auto;gap:1px 5px}
+  #thread .thread-row span{grid-column:1/-1;grid-row:2}
+  #saved-chat button{min-height:40px;font-size:13px}
+}

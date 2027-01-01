@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recall 6.9</title>
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><img src="icon.svg" width="37" height="37" alt="">
+      <div><h1>Recall 6.9</h1><p id="edition"></p><p id="online" role="status">Opening writer…</p></div>
+    </div>
+    <button id="reset" title="Clear drafts and chats, keep approved facts">New chat</button>
+  </header>
+  <div class="layout">
+    <section class="chat" aria-label="Chat and compare">
+      <div class="modes" role="group" aria-label="Writer configuration">
+        <button data-mode="A" aria-pressed="false"><b>A</b> Transformer</button>
+        <button data-mode="B" aria-pressed="false"><b>B</b> Memory</button>
+        <button data-mode="C" aria-pressed="false"><b>C</b> Graph</button>
+        <button data-mode="D" aria-pressed="true"><b>D</b> Combined</button>
+      </div>
+      <div class="row context"><p id="mode" role="status"></p><span id="turns" title="Different writer drafts, counted before any edits by the checker."></span></div>
+      <div class="row" id="progress" hidden>
+        <span id="step" role="status"></span>
+        <button id="stop" class="danger">Stop</button>
+      </div>
+      <div id="feed" tabindex="0" role="region" aria-label="Replies and evidence">
+        <div id="welcome">
+          <h2>What kind of reply fits?</h2>
+          <p>Chat freely or choose a starting point. Edit each message before sending it. Compare the writer’s draft with the final reply.</p>
+          <div class="trials" role="group" aria-label="Conversation starters">
+            <button data-example="news"><strong>Share some news</strong><span>Say hi and tell a story.</span></button>
+            <button data-example="choose"><strong>Listen or help?</strong><span>Change what you need.</span></button>
+            <button data-example="spell"><strong>Keep the accents</strong><span>Trace a name and a city.</span></button>
+          </div>
+        </div>
+      </div>
+      <div id="guide" hidden></div>
+      <div id="suggestions" class="row ideas" role="group" aria-label="Try a follow-up" hidden></div>
+      <div class="composer">
+        <div class="row"><label for="entry" id="label">Your message</label><span id="limit"></span></div>
+        <textarea id="entry" rows="2" maxlength="1600" placeholder="Type a message…" aria-describedby="hint"></textarea>
+        <div class="row" id="actions">
+          <button id="send" class="primary" disabled>Send</button>
+          <button id="review" title="Review a fact in this draft or your most recent message" disabled>Review facts</button>
+          <button id="compare" title="Run every mode without changing your chat" disabled>Compare all 4</button>
+          <button id="retry" title="Repeat the previous run" disabled>Replay</button>
+        </div>
+        <p id="state" role="status"></p>
+        <p id="hint">Enter to send · Shift + Enter for a new line</p>
+      </div>
+    </section>
+    <aside aria-label="Review memory">
+      <div class="row"><h2>Memory</h2><span id="count"></span></div>
+      <p id="scope" role="status">Checking local storage…</p>
+      <p>Messages stay in this chat. B and D can use facts you review and approve across chats.</p>
+      <div id="pending"></div>
+      <div id="facts"></div>
+      <p id="notice" role="status"></p>
+      <div class="lessons">
+        <h3>More to try</h3>
+        <button data-example="hobby">Revisit a hobby</button>
+        <button data-example="bake">Chat about baking</button>
+        <button data-example="names">Which Mira?</button>
+        <button data-example="move">Correct a city</button>
+        <button data-example="tastes">Change tastes</button>
+        <button data-example="pivot">Switch topics</button>
+        <button data-example="chain">Follow four clues</button>
+        <button data-example="goodbye">Say goodbye</button>
+        <button data-example="friend">Follow a friend</button>
+        <button data-example="accents">Noël and Zoë</button>
+        <button data-example="garden">Listen, then help</button>
+        <button data-example="profile">My name is Mia</button>
+        <button data-example="wording">Ask another way</button>
+        <button data-example="people">Will and Bill</button>
+        <button data-example="listen">Just listen</button>
+        <button data-example="camera">Trace a camera</button>
+        <button data-example="plan">Change a plan</button>
+        <button data-example="dispute">Dispute a fact</button>
+      </div>
+      <details>
+        <summary>Local snapshot</summary>
+        <label for="snapshot">Copy or paste a snapshot from Recall 6.5 through 6.9. Clearing this app leaves exported copies intact.</label>
+        <textarea id="snapshot" rows="3" maxlength="262144" spellcheck="false"></textarea>
+        <div class="row"><button id="export">Export</button><button id="import">Check import</button></div>
+        <div id="restore"></div>
+      </details>
+      <div class="row">
+        <button id="sleep" title="Refresh cells without adding facts" disabled>Run sleep</button>
+        <button id="clear" class="danger" disabled>Clear workspace</button>
+      </div>
+      <div id="confirm"></div>
+    </aside>
+  </div>
+  <footer>ZIPP in SoftN · 249,073,920 writer parameters · <span id="parameters"></span> reader parameters · <span id="policy-size"></span> action model parameters. The writer reads up to 12 recent exchanges and evidence in 160 tokens. Replies stop at 96 tokens and can be wrong. Use fictional details.</footer>
+</main>
+<script src="chat.js"></script>
+</body>
+</html>

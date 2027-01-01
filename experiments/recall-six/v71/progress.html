@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+@refresh@
+<title>Recall 7.1 · Training progress</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1100px;padding:22px 4% 60px;color:#102542;background:#f5f7fa;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px}
+header{font-size:14px;padding-bottom:16px;border-bottom:1px solid #c5cfdd;gap:12px}
+header b:before{content:"";display:inline-block;width:11px;height:11px;background:#154aea;margin-right:8px}
+header span{color:#075d53;font-weight:650}strong{font-size:26px}h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.045em;line-height:1.1;margin:32px 0 10px}h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:16px;margin:0 0 8px}
+p,small{color:#425a72}p{max-width:78ch}small{font-size:13px}section,article,.table{background:white;border:1px solid #d6e0eb;border-radius:14px}
+section{margin-top:22px;padding:22px}section b{color:#1245dd;font-size:23px}progress{width:100%;accent-color:#1452ed;height:12px}
+section .tiles{border-top:1px solid #d6e0eb;padding-top:14px}section p{font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+article{padding:18px}.higher{color:#a7421c}.lower{color:#086454}svg{display:block;width:100%;margin:10px auto;color:#154ae0;fill:currentColor}
+.table{overflow-x:auto;margin:18px 0 14px}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{white-space:nowrap;text-align:right;padding:9px 12px}th:first-child{text-align:left}tbody tr{border-top:1px solid #dfe8ef}tr:last-child td{font-weight:650}
+details{margin:28px 0}summary{cursor:pointer;color:#1544c2;font-weight:600}footer{border-top:1px solid #c5cfdd;padding-top:18px;font-size:14px}
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}section .tiles{grid-template-columns:1fr;gap:8px}section h3{margin:0}}
+@media(max-width:500px){.tiles{grid-template-columns:1fr}section{padding:15px}strong{font-size:22px}}
+</style>
+<header><b>Neural Automata &nbsp; / &nbsp; Recall 7.1</b><span>@status@</span></header>
+<main>
+<h1>Learning when to bring a detail back</h1>
+<p>Recall is continuing from its own 7.0 model. This run opens with dialogue, mixes in passages from books and web documents and finishes with dialogue again.</p>
+<section>
+<div class="line"><strong>@tokens@ of 400M tokens</strong><b>@pct@</b></div>
+<p>Step @step@ of @total@ &nbsp; · &nbsp; @minutes@ training minutes &nbsp; · &nbsp; @targets@ prediction targets</p>
+<div class="tiles">@stages@</div>
+</section>
+<h2>How well does the writer predict the next token?</h2>
+<p>These checks use the same reference texts at each checkpoint. Lower perplexity means the writer predicted the next token more accurately. A token can be just part of a word.</p>
+<p style="margin-top:12px"><b>Last scored at @score@ tokens.</b> Each line runs from 0 to 400M tokens. The dashed line marks 7.0 and the percentage shows the change since then. Each plot has its own vertical scale.</p>
+<div class="tiles">@charts@</div>
+<details><summary>See every checkpoint</summary><div class="table" tabindex="0" role="region" aria-label="Checkpoint results">
+<table><thead><tr>@head@</tr></thead><tbody>@body@</tbody></table></div>
+<p>Everyday dialogue, Cosmopedia and FineWeb each have 512 examples. The three other tasks have 600 examples each. These are development checks. All checkpoints use packed weights.</p></details>
+<footer><p>The training count includes context and answer tokens, excluding padding. Some examples repeat earlier material. The reader and checker are outside this test. Predicting reference text gives us one signal about language, but we need to read actual conversations to judge relevance and helpfulness.</p></footer>
+</main></html>

@@ -4,12 +4,21 @@ from pathlib import Path
 six_one=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v61/recall.bin').is_file()
 six_two=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v62/recall.bin').is_file()
 six_three=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v63/recall.bin').is_file()
-writer_titles=['Recall Chat']+(['Recall 6.3'] if six_three else [])+(['Recall 6.2'] if six_two else [])+(['Recall 6.1'] if six_one else [])+['Recall 6']
+seven_one=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v71/recall.bin').is_file()
+seven=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v70/recall.bin').is_file()
+six_nine=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v69/recall.bin').is_file()
+six_eight=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v68/recall.bin').is_file()
+six_seven=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v67/recall.bin').is_file()
+six_six=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v66/recall.bin').is_file()
+six_four=(Path(__file__).resolve().parents[1]/'experiments/recall-six/v64/recall.bin').is_file()
+five_titles=[title for folder,title in [('v65','Recall 6.5'),('v65/large','Recall 6.5 Q4'),('v65/ternary','Recall 6.5 Ternary')]
+    if (Path(__file__).resolve().parents[1]/'experiments/recall-six'/folder/'recall.bin').is_file()]
+writer_titles=['Recall Chat']+(['Recall 6.3'] if six_three else [])+ (['Recall 7.1'] if seven_one else [])+ (['Recall 7.0'] if seven else []) + (['Recall 6.9'] if six_nine else []) + (['Recall 6.8'] if six_eight else []) + (['Recall 6.7'] if six_seven else []) + (['Recall 6.6'] if six_six else []) + five_titles + (['Recall 6.4'] if six_four else [])+(['Recall 6.2'] if six_two else [])+(['Recall 6.1'] if six_one else [])+['Recall 6']
 from playwright.async_api import async_playwright
 base=(sys.argv[1] if len(sys.argv)>1 else "http://127.0.0.1:4190").rstrip("/")+"/"
 async def trial(b,app,w):
   p=await b.new_page(viewport={'width':w,'height':760},has_touch=True,reduced_motion='reduce')
-  p.set_default_timeout(5500)
+  p.set_default_timeout(15000 if app and five_titles else 5500)
   errors=[]
   p.on('pageerror',lambda err:errors.append(str(err)))
   p.on('console',lambda m:errors.append(m.text[:160]) if m.type=='error' else None)
@@ -53,7 +62,7 @@ async def trial(b,app,w):
     await nav.locator('summary').click()
     await p.wait_for_function("""()=>{const e=document.querySelector('.lab-list'),r=e.getBoundingClientRect();return r.height>0 && r.bottom<=innerHeight && r.top>=0 && e.scrollWidth<=e.clientWidth+1}""")
     await p.keyboard.press('Escape')
-   for width,height in [(320,568),(375,667),(390,835),(690,320)]:
+   for width,height in [(320,568),(375,667),(390,835),(540,320),(690,320)]:
     await p.set_viewport_size({'width':width,'height':height})
     await p.evaluate('window.scrollTo({top:0,behavior:"instant"})')
     await nav.locator('summary').tap()
@@ -72,6 +81,30 @@ async def trial(b,app,w):
    assert await p.evaluate("document.activeElement.matches('.quick-search')")
    await p.keyboard.type('recaLL')
    assert await nav.locator('.lab-list a:visible').all_text_contents()==['Recall 4',*labs]
+   if app and seven_one:
+    await nav.locator('.quick-search').fill('Recall 7.1')
+    assert await nav.locator('.lab-list a:visible').all_text_contents()==['Recall 7.1']
+   if app and seven:
+    await nav.locator('.quick-search').fill('Recall 7.0')
+    assert await nav.locator('.lab-list a:visible').all_text_contents()==['Recall 7.0']
+   if app and six_nine:
+    await nav.locator('.quick-search').fill('Recall 6.9')
+    assert await nav.locator('.lab-list a:visible').all_text_contents()==['Recall 6.9']
+   if app and six_eight:
+    await nav.locator('.quick-search').fill('Recall 6.8')
+    assert await nav.locator('.lab-list a:visible').all_text_contents()==['Recall 6.8']
+   if app and six_seven:
+    await nav.locator('.quick-search').fill('Recall 6.7')
+    assert await nav.locator('.lab-list a:visible').all_text_contents()==['Recall 6.7']
+   if app and six_six:
+    await nav.locator('.quick-search').fill('Recall 6.6')
+    assert await nav.locator('.lab-list a:visible').all_text_contents()==['Recall 6.6']
+   if app and five_titles:
+    await nav.locator('.quick-search').fill('Recall 6.5')
+    assert await nav.locator('.lab-list a:visible').all_text_contents()==five_titles
+   if app and six_four:
+    await nav.locator('.quick-search').fill('Recall 6.4')
+    assert await nav.locator('.lab-list a:visible').all_text_contents()==['Recall 6.4']
    await nav.locator('.quick-search').fill('nonexistent')
    assert await nav.locator('.no-quick').is_visible()
    await nav.locator('.quick-search').fill('')

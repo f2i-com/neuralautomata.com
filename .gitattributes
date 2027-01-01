@@ -11,3 +11,41 @@ zipp/** -text
 public/data/** -text whitespace=cr-at-eol
 *.softn binary
 public/softn/runtime/** -text -diff
+experiments/recall-six/v65/large/recall.bin filter=lfs diff=lfs merge=lfs -text
+# Preserve exact bytes for reproducibility manifests and previously hashed test cases.
+experiments/recall-six/v64/writer-reference.json -text whitespace=cr-at-eol
+experiments/recall-six/v65/writer.json -text whitespace=cr-at-eol
+experiments/recall-six/v68/TOPICS.md -text whitespace=cr-at-eol
+experiments/recall-six/v68/review.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v68/topic-bench.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v68/topic-inputs.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v68/topic-review.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v68/topic-test.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v69/SPANS.md -text whitespace=cr-at-eol
+experiments/recall-six/v69/copy-audit.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v69/copy.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v69/span-challenge.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v69/span-test.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v69/spans.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v70/AUXILIARY.md -text whitespace=cr-at-eol
+experiments/recall-six/v70/auxiliary-archive.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v70/focus.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v70/replay-tips.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v70/topic-audit.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v71/AUXILIARY.md -text whitespace=cr-at-eol
+experiments/recall-six/v71/READER.md -text whitespace=cr-at-eol
+experiments/recall-six/v71/chat.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v71/context.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v71/gate.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v71/reader-test.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v71/setback/METHOD.md -text whitespace=cr-at-eol
+experiments/recall-six/v71/setback/replay.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v71/state.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v71/train-gate.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v71/wild/METHOD.md -text whitespace=cr-at-eol
+experiments/recall-six/v71/wild/RESULTS.md -text whitespace=cr-at-eol
+experiments/recall-six/v71/wild/cases.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v71/wild/freeze.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v71/wild/score.mjs -text whitespace=cr-at-eol
+experiments/recall-six/v71/wild/study.mjs -text whitespace=cr-at-eol
+tools/six-eight-check.py -text whitespace=cr-at-eol

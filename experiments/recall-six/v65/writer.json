@@ -1,0 +1,154 @@
+{
+  "curve": [
+    {
+      "entity": {
+        "correct": 6715,
+        "loss": 0.018335493642628466,
+        "tokens": 6741
+      },
+      "intent": {
+        "correct": 6749,
+        "loss": 0.3202481514945829,
+        "tokens": 7198
+      },
+      "local": {
+        "correct": 8489,
+        "loss": 1.6816974412218808,
+        "tokens": 13136
+      },
+      "old": {
+        "correct": 17649,
+        "loss": 0.06784225250573436,
+        "tokens": 17840
+      },
+      "story": {
+        "correct": 3895,
+        "loss": 0.01820789321504149,
+        "tokens": 3899
+      }
+    }
+  ],
+  "experimental": true,
+  "parameters": 49750400,
+  "recipe": {
+    "arm": "distilled",
+    "base": "867be574415e5e6892d1b63d5fe9b1817b31f0b018d5f5bf2d85bc5d6f7176a2",
+    "batch": 112,
+    "data": {
+      "dev": {
+        "groups": {
+          "chat.english_foundation": 38,
+          "chat.hf_clean_assistant_mega": 343,
+          "chat.qwen4_v5_everyday_chat": 1,
+          "chat.qwen4_v6_master_chat": 1,
+          "chat.qwen4_v7_general_chat": 1,
+          "entity": 600,
+          "intent": 600,
+          "old": 1600,
+          "story": 600
+        },
+        "reply": 48814,
+        "rows": 3784,
+        "sha256": "d258553207f579afddfe4c97a08b1b3a7e42876e0a65dd5419622468a2559674",
+        "supervised": {
+          "chat.english_foundation": 1245,
+          "chat.hf_clean_assistant_mega": 11764,
+          "chat.qwen4_v5_everyday_chat": 40,
+          "chat.qwen4_v6_master_chat": 43,
+          "chat.qwen4_v7_general_chat": 44,
+          "entity": 6741,
+          "intent": 7198,
+          "old": 17840,
+          "story": 3899
+        },
+        "tokens": 286902
+      },
+      "eligible": {
+        "english_foundation": 4630,
+        "hf_clean_assistant_mega": 46465,
+        "qwen4_v5_everyday_chat": 815,
+        "qwen4_v6_master_chat": 350,
+        "qwen4_v7_general_chat": 239,
+        "qwen4_v9_long_conv_rc": 11
+      },
+      "filter": {
+        "held_or_duplicate": 4045,
+        "out_of_scope": 20686,
+        "quality": 34479,
+        "seen": 112051,
+        "tokens": 331
+      },
+      "legacy": "aef4ec13f9ded5d576788b6e511063d829a1a5744127cd04ff8a3d69e13e327c",
+      "reserved": "2436febaf9f91b1f4358bd105a8a103b7d85552a97b0cecd2e8b4cf21e4317be",
+      "seed": 650271,
+      "sources": {
+        "english_foundation": "304567aab99605d01e5bdb6207e8ae6d1d0f307cc208e850e017f86645461842",
+        "hf_clean_assistant_mega": "ce141fb65fe06556c9851cac1345cf5c701ef5d840ec7e052579a4c6de36ddc5",
+        "qwen4_v5_everyday_chat": "f49e8188205cdf6ed93e1c43781be314f0be99c4337c2c71da6ff2e5dd1087c2",
+        "qwen4_v6_master_chat": "88574beaec6fdc03816f8f62d7bf215de3ac2942482519d00eb5349e98d6a438",
+        "qwen4_v7_general_chat": "7b8dcc4382639086f0feb3668bbc4127589816bc60b31d8a058d06fe5acefa42",
+        "qwen4_v9_long_conv_rc": "2c5acc3285fd34d35f0caf757be8873dcdb405ae96379ed3dd62540ff93be5ca"
+      },
+      "tiny": false,
+      "tokenizer": 4096,
+      "train": {
+        "groups": {
+          "accent": 2600,
+          "chat.english_foundation": 735,
+          "chat.hf_clean_assistant_mega": 7262,
+          "chat.qwen4_v5_everyday_chat": 105,
+          "chat.qwen4_v6_master_chat": 51,
+          "chat.qwen4_v7_general_chat": 35,
+          "chat.qwen4_v9_long_conv_rc": 4,
+          "entity": 7200,
+          "intent": 6000,
+          "old": 42000,
+          "story": 12000,
+          "topic": 10200
+        },
+        "reply": 1059436,
+        "rows": 88192,
+        "sha256": "679e5fed8c991b9228aa30bfbb365c6fe9de51ea56771586ae20301bf0650916",
+        "supervised": {
+          "accent": 32240,
+          "chat.english_foundation": 23052,
+          "chat.hf_clean_assistant_mega": 258305,
+          "chat.qwen4_v5_everyday_chat": 3975,
+          "chat.qwen4_v6_master_chat": 1804,
+          "chat.qwen4_v7_general_chat": 1542,
+          "chat.qwen4_v9_long_conv_rc": 215,
+          "entity": 72227,
+          "intent": 69630,
+          "old": 423724,
+          "story": 68303,
+          "topic": 104419
+        },
+        "tokens": 6063019
+      }
+    },
+    "device": "cuda:1",
+    "epochs": 1,
+    "hardware": "NVIDIA GeForce RTX 5090",
+    "kd": 0.85,
+    "peak": 1.25e-05,
+    "precision": "bf16 autocast, fp32 master",
+    "seed": 650271,
+    "source": {
+      "../v61/train.py": "f74c7047310e36639baeb41dfc258220ab6d0727e353b4844c3744f186d25a20",
+      "../v64/adapt.py": "e11c21f028378a4957b20836fc5966cdf3ae52793b5cae27cf78bf26f49b2495",
+      "../v64/lessons64.py": "fb82558630b1b2cddee39562d3c0e66bc6bdc852a90745d41158cae3b7af1ebb",
+      "data65.py": "00f99f7bd743d87e426904cfac0bed80818c265b0de9cdb0aea127c1b517da57",
+      "fit.py": "704d2767a824cc2bd0d386e7e50375885e3e9dabbdc232729303df04a244b247"
+    },
+    "temperature": 2.0,
+    "tokenizer": "82a4f75e0e840492f5e168b23b9c8a40d80febdcce8d40c0209f6fd06ace7089",
+    "torch": "2.11.0+cu128"
+  },
+  "seconds": 36.937999999994645,
+  "selection": {
+    "alpha": 1.0,
+    "arm": "distilled"
+  },
+  "sha256": "1d0cdafb4a2c2c20855d57eb908e57bc475af6aec63361f5d89c31a1cc321f03",
+  "steps": 788
+}

@@ -1,0 +1,45 @@
+/* Loaded last, after the shared Recall 6 series styles. */
+body{--accent:#6040af;--deep:#3b256f;--mist:#f2edff;--edge:#d9ccf5;color:#241f37}
+header,aside,.modes{border-color:#e3dff0}
+aside{background:#f9f8fc}
+.modes{background:#f1eef8}
+.modes button[aria-pressed=true]{box-shadow:0 1px 4px #dcd5ed}
+:focus-visible{outline-color:#8760d6}
+#edition{font-size:12px;color:#744208;font-weight:550;line-height:1.2}
+#scope,#online{line-height:1.4}
+#facts .fact>div:first-child{color:var(--deep)}
+.ideas button,.ideas button[data-example=profile]{background:#f9f7ff}
+.ideas button[data-example=people],.ideas button[data-example=listen],.ideas button[data-example=camera]{background:var(--mist);border-color:#cbb9f2}
+.ideas button:not(:disabled):hover{background:#e9e0fe;border-color:#ad94de}
+#welcome{max-width:464px;margin-top:21px}
+#welcome p{max-width:375px}
+#guide,.trace{background:var(--mist);color:var(--deep)}
+.answer .trace{margin-right:4px}
+.answer .draft-label,.answer .origin-label{display:block;font-size:12px;font-weight:600;margin-bottom:2px}
+.answer .origin-label{color:#155e50;margin-top:8px}
+.answer .draft-label{color:#665781}
+.answer .raw{margin-top:0}
+.answer .raw.edited{font-size:14px;color:#564966}
+.answer .checked{color:#155e50}
+.answer .repair{margin-top:5px;color:#7b480e;font-size:13px}
+.answer .snippet{margin-top:8px;border-left:3px solid #cebced;padding:2px 0 4px 9px;white-space:pre-wrap}
+.answer .snippet strong{color:var(--deep);margin-top:1px}
+.answer mark,.source mark{background:#ffebbe;color:#392e25;border-radius:3px}
+.fallback{color:#794308}
+.answer details[open]{margin-bottom:9px}
+.answer details pre{background:#f6f4fc}
+.answer summary{font-size:13px}
+#suggestions button{line-height:1.35;font-size:13px;white-space:normal;padding:8px 12px}
+@media(max-width:795px){
+  #welcome{margin:9px auto}
+  #feed:not(.compare){height:290px}
+  #suggestions button{font-size:12px;text-align:left}
+}
+@media(max-width:410px){
+  #edition{font-size:11px;max-width:156px}
+  .brand img{display:none}
+  #welcome h2{font-size:22px}
+  #welcome p{font-size:13px}
+  #feed:not(.compare){height:260px}
+  .answer .trace{font-size:11px}
+}

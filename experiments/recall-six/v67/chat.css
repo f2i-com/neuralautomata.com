@@ -1,0 +1,18 @@
+body{--accent:#5343a2;--deep:#2a2355;--mist:#f2f0ff;--edge:#d4cff0;color:#23263c}
+header,aside,.modes{border-color:#e0dff0}
+aside{background:#f9f9fd}
+.modes{background:#eeedf7}
+.modes button[aria-pressed=true]{box-shadow:0 1px 4px #d8d5ed}
+.trials button{background:#f9f8ff;border-color:var(--edge)}
+.trials span,#edition,.answer .draft-label,.answer .raw.edited{color:#525375}
+.trials span{max-width:21ch}
+#guide .exit{font-weight:550;font-size:12px;background:transparent;border:none;padding:3px 0;min-height:28px;text-decoration:underline;color:var(--accent)}
+.cue-size{color:var(--deep);background:var(--mist);border-radius:9px;margin-top:8px;padding:7px 10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13px}
+.cue-size span{font-variant-numeric:tabular-nums}
+.cue-size .trail{width:100%}
+#entry.long{height:126px}
+.compare-hint{font-size:13px;margin-top:10px;color:var(--accent);background:var(--mist);border-color:var(--edge);text-align:left}
+.cue-text{padding:7px 10px;border-left:3px solid var(--accent);background:var(--mist)}
+.answer details pre{background:#f6f5fc}
+#guide button:not(.exit){background:white;border-color:var(--edge)}
+@media(max-width:600px){.trials span{max-width:none}}

@@ -16,7 +16,16 @@ selected = [title for _, _, title in studies]
 six_one = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v61/recall.bin').is_file()
 six_two = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v62/recall.bin').is_file()
 six_three = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v63/recall.bin').is_file()
-writer_titles = ['Recall Chat'] + (['Recall 6.3'] if six_three else []) + (['Recall 6.2'] if six_two else []) + (['Recall 6.1'] if six_one else []) + ['Recall 6']
+seven_one = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v71/recall.bin').is_file()
+seven = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v70/recall.bin').is_file()
+six_nine = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v69/recall.bin').is_file()
+six_eight = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v68/recall.bin').is_file()
+six_seven = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v67/recall.bin').is_file()
+six_six = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v66/recall.bin').is_file()
+six_four = (Path(__file__).resolve().parents[1] / 'experiments/recall-six/v64/recall.bin').is_file()
+five_titles=[title for folder,title in [('v65','Recall 6.5'),('v65/large','Recall 6.5 Q4'),('v65/ternary','Recall 6.5 Ternary')]
+    if (Path(__file__).resolve().parents[1]/'experiments/recall-six'/folder/'recall.bin').is_file()]
+writer_titles = ['Recall Chat'] + (['Recall 6.3'] if six_three else []) + (['Recall 7.1'] if seven_one else []) + (['Recall 7.0'] if seven else []) + (['Recall 6.9'] if six_nine else []) + (['Recall 6.8'] if six_eight else []) + (['Recall 6.7'] if six_seven else []) + (['Recall 6.6'] if six_six else []) + five_titles + (['Recall 6.4'] if six_four else []) + (['Recall 6.2'] if six_two else []) + (['Recall 6.1'] if six_one else []) + ['Recall 6']
 labs = ['Recall Conversation'] + ['Recall · ' + name for name in ('Sleep', 'Contradiction', 'Forgetting', 'Association', 'Dreaming')]
 
 
@@ -89,9 +98,15 @@ def check(browser, width):
 
         def find(query, expected):
             search.fill(query)
-            expect(cards).to_have_count(len(expected))
-            assert titles() == expected, (query, titles())
-            layout()
+            for offset in range(0, max(1, len(expected)), 6):
+                if offset:
+                    click(next_page)
+                visible = expected[offset:offset + 6]
+                expect(cards).to_have_count(len(visible))
+                assert titles() == visible, (query, offset, titles())
+                layout()
+            if len(expected) > 6:
+                assert not next_page.is_visible() or next_page.is_disabled(), query
 
         # Exercise each page, including the final partial page. Reload on
         # page two and navigate backward before continuing forwards.
@@ -118,7 +133,8 @@ def check(browser, width):
         find('cloud of PIXELS', ['Stamp echo'])
         find('Stamp-echo', ['Stamp echo'])
         find('change the wording', ['Recall 4'])
-        conversations = ['Recall 6.3'] if six_three and path == 'softn/' else []
+        conversations = (['Recall 6.3'] if six_three and path == 'softn/' else []) + (
+            ['Recall 7.1'] if seven_one and path == 'softn/' else [])
         find('Recall-conversation', conversations + ['Recall Conversation'])
         find('sleep repair transformer', ['Recall Conversation'])
         writers = (['Recall Chat'] if path == 'softn/' else []) + ['Recall Conversation']
@@ -128,7 +144,7 @@ def check(browser, width):
         find('chat from scratch', writers)
         if path == 'softn/':
             find('50M offline', ['Recall Chat'])
-            find('Recall six graph', ['Recall 6'])
+            find('Recall six graph', (['Recall 6.7'] if six_seven else []) + ['Recall 6'])
             if six_one:
                 find('Recall 6.1', ['Recall 6.1'])
                 find('casual greetings', ['Recall 6.1'])
@@ -137,7 +153,46 @@ def check(browser, width):
                 find('personal details', ['Recall 6.2'])
             if six_three:
                 find('Recall 6.3', ['Recall 6.3'])
-                find('longer chat', ['Recall 6.3'])
+            if conversations:
+                find('longer chat', conversations)
+            if seven_one:
+                find('Recall 7.1', ['Recall 7.1'])
+                find('interrupted projects', ['Recall 7.1'])
+                find('saved chats', ['Recall 7.1'])
+            if seven:
+                find('Recall 7.0', ['Recall 7.0'])
+                find('context cue', ['Recall 7.0'])
+                find('sustained chat', ['Recall 7.0'])
+            if six_nine:
+                find('Recall 6.9', ['Recall 6.9'])
+                find('response choice', ['Recall 6.9'])
+                find('direct copy', ['Recall 6.9'])
+            if six_eight:
+                find('Recall 6.8', ['Recall 6.8'])
+                find('earlier hobbies', ['Recall 6.8'])
+                find('name clarification', ['Recall 6.8'])
+            if six_seven:
+                find('Recall 6.7', ['Recall 6.7'])
+                find('topic changes', ['Recall 6.7'])
+                find('four clues', ['Recall 6.7'])
+            if six_six:
+                find('Recall 6.6', ['Recall 6.6'])
+            ternary = (['Recall 7.1'] if seven_one else []) + (['Recall 7.0'] if seven else []) + (['Recall 6.9'] if six_nine else []) + (['Recall 6.8'] if six_eight else []) + (['Recall 6.7'] if six_seven else []) + (['Recall 6.6'] if six_six else [])
+            if ternary:
+                find('1.58 bit', ternary)
+                find('direct decoder', ternary)
+            if five_titles:
+                find('Recall 6.5',five_titles)
+                find('250M',ternary + [title for title in five_titles if title!='Recall 6.5'])
+                find('accented names',five_titles)
+                find('Noel Zoe',five_titles)
+                find('Noël Zoë',five_titles)
+                for title in five_titles:
+                    find('Recall 6.5 compact' if title=='Recall 6.5' else title,[title])
+            if six_four:
+                find('Recall 6.4', ['Recall 6.4'])
+                find('will bill', ['Recall 6.4'])
+                find('semantic parser', ['Recall 6.4'])
         find('continual reasoning', ['Recall Conversation'])
         click(clear)
         category.select_option(label='Recall labs')
@@ -146,12 +201,13 @@ def check(browser, width):
         images = cards.locator('img').evaluate_all('images => images.map(img => new URL(img.src).pathname)')
         assert len(images) == len(labs)
         for image, lab in zip(images, first_labs):
-            suffix = {'Recall 6':'six','Recall 6.1':'six-one','Recall 6.2':'six-two','Recall 6.3':'six-three'}.get(lab, lab.split()[-1].lower())
+            suffix = {'Recall 6':'six','Recall 6.1':'six-one','Recall 6.2':'six-two','Recall 6.3':'six-three','Recall 6.4':'six-four','Recall 7.1':'seven-one','Recall 7.0':'seven','Recall 6.9':'six-nine','Recall 6.8':'six-eight','Recall 6.7':'six-seven','Recall 6.6':'six-six','Recall 6.5':'six-five','Recall 6.5 Q4':'six-five-large','Recall 6.5 Ternary':'six-five-ternary'}.get(lab, lab.split()[-1].lower())
             assert image.endswith('/figures/recall-' + suffix + '.svg'), image
         find('reCall', first_labs)
         if path == 'softn/':
-            click(next_page)
-            expect(cards.locator('h3')).to_have_text(labs[-len(writer_titles):])
+            for pos in range(6,len(writer_titles)+len(labs),6):
+                click(next_page)
+                expect(cards.locator('h3')).to_have_text((writer_titles+labs)[pos:pos+6])
         find('Recall-Dreaming', [labs[-1]])
         click(clear)
         expect(cards.locator('h3')).to_have_text(seen[:6])

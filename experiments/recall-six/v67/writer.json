@@ -1,0 +1,471 @@
+{
+  "experimental": true,
+  "format": "trit-128",
+  "parameters": 249073920,
+  "progress": [
+    {
+      "cumulativeNLL": {
+        "new": 1.55548
+      },
+      "mix": 1.0,
+      "peakMiB": 7884,
+      "seconds": 6.1,
+      "step": 1,
+      "total": 766
+    },
+    {
+      "cumulativeNLL": {
+        "chat": 2.03426,
+        "new": 1.55749,
+        "old": 0.02364,
+        "prose": 3.42728
+      },
+      "mix": 1.0,
+      "peakMiB": 10626,
+      "seconds": 7.2,
+      "step": 10,
+      "total": 766
+    },
+    {
+      "cumulativeNLL": {
+        "chat": 2.19787,
+        "new": 1.04205,
+        "old": 0.02986,
+        "prose": 3.41157
+      },
+      "mix": 1.0,
+      "peakMiB": 10626,
+      "seconds": 18.2,
+      "step": 100,
+      "total": 766
+    },
+    {
+      "cumulativeNLL": {
+        "chat": 2.17967,
+        "new": 0.85015,
+        "old": 0.03301,
+        "prose": 3.41385
+      },
+      "mix": 1.0,
+      "peakMiB": 10966,
+      "seconds": 30.3,
+      "step": 200,
+      "total": 766
+    },
+    {
+      "cumulativeNLL": {
+        "chat": 2.17296,
+        "new": 0.71249,
+        "old": 0.03676,
+        "prose": 3.41147
+      },
+      "mix": 1.0,
+      "peakMiB": 11624,
+      "seconds": 43.8,
+      "step": 300,
+      "total": 766
+    },
+    {
+      "cumulativeNLL": {
+        "chat": 2.16732,
+        "new": 0.63455,
+        "old": 0.03811,
+        "prose": 3.40896
+      },
+      "mix": 1.0,
+      "peakMiB": 11624,
+      "seconds": 56.8,
+      "step": 400,
+      "total": 766
+    },
+    {
+      "cumulativeNLL": {
+        "chat": 2.15774,
+        "new": 0.5742,
+        "old": 0.03879,
+        "prose": 3.40718
+      },
+      "mix": 1.0,
+      "peakMiB": 11624,
+      "seconds": 71.4,
+      "step": 500,
+      "total": 766
+    },
+    {
+      "cumulativeNLL": {
+        "chat": 2.14886,
+        "new": 0.52485,
+        "old": 0.03796,
+        "prose": 3.40098
+      },
+      "mix": 1.0,
+      "peakMiB": 11624,
+      "seconds": 84.4,
+      "step": 600,
+      "total": 766
+    },
+    {
+      "cumulativeNLL": {
+        "chat": 2.14832,
+        "new": 0.49662,
+        "old": 0.03791,
+        "prose": 3.40397
+      },
+      "mix": 1.0,
+      "peakMiB": 11624,
+      "seconds": 96.9,
+      "step": 700,
+      "total": 766
+    },
+    {
+      "cumulativeNLL": {
+        "chat": 2.14786,
+        "new": 0.47433,
+        "old": 0.03806,
+        "prose": 3.40239
+      },
+      "mix": 1.0,
+      "peakMiB": 11927,
+      "seconds": 105.4,
+      "step": 766,
+      "total": 766
+    }
+  ],
+  "recipe": {
+    "anneal": false,
+    "arm": "learned",
+    "base": "22e3b50e9102d4e8b58751a43c892015244287de66e7167799f15507d430522b",
+    "batch": [
+      80,
+      112
+    ],
+    "device": "cuda:0",
+    "group": 128,
+    "hardware": "NVIDIA GeForce RTX 5090",
+    "kd": 0.85,
+    "precision": "bf16 autocast, fp32 parameters and scales",
+    "python": "3.11.6",
+    "rate": 7e-06,
+    "recovery": {
+      "base": "22e3b50e9102d4e8b58751a43c892015244287de66e7167799f15507d430522b",
+      "changedDigits": 360167,
+      "checkpoint": "c5ab92218632c7f48b28cad102ff03a9bd04f7d30a7be5f1e0f7d5f8f0e05f1a",
+      "checkpointStep": 2400,
+      "latent": "d96eb5c0a6189729214f2bd00ecf9479960ed7d77fbb9b25d2b8d65c2ab55e3f",
+      "source": "fb703619f90e389abf7d4c682f1d1b96ee0fc65d20a8760c7611d6e36fdf53e2",
+      "trainer": "49951e5095cfcbb33a9ba29d378149cc295185421c2653ddee6afe730ad2be3b"
+    },
+    "scaleRate": 0.00055,
+    "seed": 67013,
+    "smoke": false,
+    "source": {
+      "../v64/adapt.py": "e11c21f028378a4957b20836fc5966cdf3ae52793b5cae27cf78bf26f49b2495",
+      "../v64/lessons64.py": "fb82558630b1b2cddee39562d3c0e66bc6bdc852a90745d41158cae3b7af1ebb",
+      "../v65/data65.py": "00f99f7bd743d87e426904cfac0bed80818c265b0de9cdb0aea127c1b517da57",
+      "../v65/fit.py": "704d2767a824cc2bd0d386e7e50375885e3e9dabbdc232729303df04a244b247",
+      "../v65/large.py": "7f4f7a4bdfa5e80e308d239d360fbb66822e82ceaa95740455024f6c0fa53981",
+      "../v66/corpus.py": "4fb9b69db0aed372009a15875bb52c4f20710e47b2c146917b9913b409d1fb8a",
+      "../v66/train66.py": "49951e5095cfcbb33a9ba29d378149cc295185421c2653ddee6afe730ad2be3b",
+      "adapt67.py": "11b084e3ef277a3bf7cd8a9712150c581dda0b874363030323aa4c5792b95610",
+      "conversation.py": "db265989a684011d1622ed25b74e9bfd2144bc475b46de1e5ef0ef9138a9684f",
+      "recover.py": "fb703619f90e389abf7d4c682f1d1b96ee0fc65d20a8760c7611d6e36fdf53e2"
+    },
+    "steps": 766,
+    "temperature": 2.0,
+    "tokenizer": "82a4f75e0e840492f5e168b23b9c8a40d80febdcce8d40c0209f6fd06ace7089",
+    "torch": "2.11.0+cu128",
+    "trainData": {
+      "dev": {
+        "groups": {
+          "entity": {
+            "rows": 600,
+            "supervised": 6716,
+            "tokens": 40553
+          },
+          "intent": {
+            "rows": 600,
+            "supervised": 7280,
+            "tokens": 39713
+          },
+          "local.english_foundation": {
+            "rows": 16,
+            "supervised": 439,
+            "tokens": 1461
+          },
+          "local.hf_clean_assistant_mega": {
+            "rows": 232,
+            "supervised": 9166,
+            "tokens": 21343
+          },
+          "local.qwen4_v5_everyday_chat": {
+            "rows": 1,
+            "supervised": 31,
+            "tokens": 90
+          },
+          "local.qwen4_v6_master_chat": {
+            "rows": 1,
+            "supervised": 34,
+            "tokens": 48
+          },
+          "local.qwen4_v9_long_conv_rc": {
+            "rows": 1,
+            "supervised": 82,
+            "tokens": 155
+          },
+          "local.shard": {
+            "rows": 261,
+            "supervised": 14090,
+            "tokens": 28290
+          },
+          "old": {
+            "rows": 1600,
+            "supervised": 17711,
+            "tokens": 131409
+          },
+          "prose.cosmo": {
+            "rows": 512,
+            "supervised": 42731,
+            "tokens": 46827
+          },
+          "prose.fineweb": {
+            "rows": 512,
+            "supervised": 44058,
+            "tokens": 48154
+          },
+          "story": {
+            "rows": 600,
+            "supervised": 4038,
+            "tokens": 39983
+          }
+        },
+        "rows": 4936,
+        "sha256": "470af6b1c37cc287ab3eebf993b2cd94dcac5b0cb004de9354d645506a0d2c1e",
+        "supervised": 146376,
+        "tokens": 398026
+      },
+      "evidence": "db4fe7c14c0f65f3a4cc9b2f270bb53787fb81084039651867cce9447790daf5",
+      "generator": "db265989a684011d1622ed25b74e9bfd2144bc475b46de1e5ef0ef9138a9684f",
+      "prior": "617207f6017842f5b4c835a80b4bb1e78c66d6f63903d4f4b4ed58a57bf0a798",
+      "reserved": "d3b8076ccce8850eeb2d6b8823ed574cee695121685c39c663f886571a029319",
+      "seed": 67013,
+      "smoke": false,
+      "source": {
+        "hf_conv_mega.jsonl": "261002e86f358028610ab463d5b8c7f3c6f1886b3cc57051cda4d4fd6908fbab"
+      },
+      "train": {
+        "groups": {
+          "accent": {
+            "multi": 697,
+            "rows": 697,
+            "supervised": 8583,
+            "tokens": 45605
+          },
+          "contrast": {
+            "multi": 2490,
+            "rows": 2490,
+            "supervised": 21968,
+            "tokens": 120605
+          },
+          "entity": {
+            "multi": 892,
+            "rows": 1130,
+            "supervised": 11327,
+            "tokens": 65139
+          },
+          "intent": {
+            "multi": 672,
+            "rows": 703,
+            "supervised": 8042,
+            "tokens": 37401
+          },
+          "local.blended_skill_talk": {
+            "multi": 6023,
+            "rows": 6023,
+            "supervised": 126574,
+            "tokens": 690911
+          },
+          "local.empathetic": {
+            "multi": 5484,
+            "rows": 5484,
+            "supervised": 99291,
+            "tokens": 444891
+          },
+          "local.english_foundation": {
+            "multi": 176,
+            "rows": 176,
+            "supervised": 5473,
+            "tokens": 20867
+          },
+          "local.hf_clean_assistant_mega": {
+            "multi": 1508,
+            "rows": 4371,
+            "supervised": 170778,
+            "tokens": 394113
+          },
+          "local.qwen4_v5_everyday_chat": {
+            "multi": 14,
+            "rows": 59,
+            "supervised": 2055,
+            "tokens": 3646
+          },
+          "local.qwen4_v6_master_chat": {
+            "multi": 0,
+            "rows": 29,
+            "supervised": 934,
+            "tokens": 1418
+          },
+          "local.qwen4_v7_general_chat": {
+            "multi": 10,
+            "rows": 31,
+            "supervised": 1425,
+            "tokens": 2799
+          },
+          "local.qwen4_v9_long_conv_rc": {
+            "multi": 7,
+            "rows": 11,
+            "supervised": 768,
+            "tokens": 1544
+          },
+          "local.shard": {
+            "multi": 1728,
+            "rows": 4823,
+            "supervised": 261095,
+            "tokens": 521560
+          },
+          "local.smoltalk_everyday": {
+            "multi": 731,
+            "rows": 731,
+            "supervised": 26688,
+            "tokens": 120239
+          },
+          "new.continue_on": {
+            "multi": 1350,
+            "rows": 1350,
+            "supervised": 15486,
+            "tokens": 105111
+          },
+          "new.detail": {
+            "multi": 1250,
+            "rows": 1250,
+            "supervised": 14000,
+            "tokens": 96581
+          },
+          "new.end": {
+            "multi": 2100,
+            "rows": 2100,
+            "supervised": 15584,
+            "tokens": 161223
+          },
+          "new.fact": {
+            "multi": 3665,
+            "rows": 4250,
+            "supervised": 37661,
+            "tokens": 190673
+          },
+          "new.hello": {
+            "multi": 695,
+            "rows": 750,
+            "supervised": 8791,
+            "tokens": 54356
+          },
+          "new.news": {
+            "multi": 2700,
+            "rows": 2700,
+            "supervised": 33913,
+            "tokens": 177101
+          },
+          "new.open": {
+            "multi": 1488,
+            "rows": 1800,
+            "supervised": 18547,
+            "tokens": 77603
+          },
+          "new.path": {
+            "multi": 4800,
+            "rows": 4800,
+            "supervised": 49209,
+            "tokens": 442851
+          },
+          "new.pause": {
+            "multi": 2600,
+            "rows": 2600,
+            "supervised": 25933,
+            "tokens": 210999
+          },
+          "new.permission": {
+            "multi": 2950,
+            "rows": 2950,
+            "supervised": 35025,
+            "tokens": 294629
+          },
+          "new.return_to": {
+            "multi": 2350,
+            "rows": 2350,
+            "supervised": 19597,
+            "tokens": 268266
+          },
+          "new.shift": {
+            "multi": 3300,
+            "rows": 3300,
+            "supervised": 32543,
+            "tokens": 329236
+          },
+          "old": {
+            "multi": 12317,
+            "rows": 14500,
+            "supervised": 145963,
+            "tokens": 1136376
+          },
+          "prose.cosmo": {
+            "multi": 0,
+            "rows": 2705,
+            "supervised": 225133,
+            "tokens": 246773
+          },
+          "prose.fineweb": {
+            "multi": 0,
+            "rows": 2795,
+            "supervised": 240311,
+            "tokens": 262671
+          },
+          "story": {
+            "multi": 1839,
+            "rows": 2466,
+            "supervised": 14489,
+            "tokens": 148605
+          },
+          "topic": {
+            "multi": 1514,
+            "rows": 1514,
+            "supervised": 15441,
+            "tokens": 61563
+          }
+        },
+        "multi": 65350,
+        "rows": 80938,
+        "sha256": "76bc3a99ecf733cad56481bf1058caf929e3d7ab40d313a748d68fc9197c1394",
+        "supervised": 1692627,
+        "tokens": 6735355
+      }
+    }
+  },
+  "scales": {
+    "changed": 1904640,
+    "groups": 1904640,
+    "meanAbsRelative": 0.021528171375393867,
+    "ratioPercentiles": [
+      0.8753557205200195,
+      0.9640023112297058,
+      1.0067222118377686,
+      1.051261305809021,
+      1.1490832567214966
+    ]
+  },
+  "seconds": 105.71900000001187,
+  "selection": {
+    "arm": "learned",
+    "step": 766
+  },
+  "sha256": "0835edce6fbb1dec743660e3883ba4dd47239b9cfdce5b1e4aa017e914f89dcd",
+  "wasm": "0318610ec9220d995face16ab7de18bd3c8fdb4d33d91399fc2f8cf5e8858097"
+}

@@ -35,7 +35,8 @@ if(chooser){
   const quick=details.querySelector('.quick-search');
   const empty=details.querySelector('.no-quick');
   quick.hidden=false;
-  const normalize=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  // Keep versions together so a search for 6.4 does not match 6.3 and 49.75M.
+  const normalize=t=>(t.toLowerCase().match(/[a-z0-9]+(?:\.\d+)*/g)||[]).join(' ');
   quick.oninput=()=>{
     const terms=normalize(quick.value).split(' ').filter(Boolean);
     if(!terms.length){activeShelf();return}

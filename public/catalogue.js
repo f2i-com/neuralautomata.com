@@ -3,7 +3,8 @@ for(const root of document.querySelectorAll('[data-catalogue]')){
   const search=find('input'),select=find('select'),clear=find('[data-clear]');
   const pager=find('.catalogue-pages'),pages=pager.querySelector('span');
   const prev=find('[data-prev]'),next=find('[data-next]');
-  const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  // Keep versions together so a search for 6.4 does not match 6.3 and 49.75M.
+  const normalize=s=>(s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').match(/[\p{L}\p{N}]+(?:\.\d+)*/gu)||[]).join(' ');
   const cards=[...root.querySelectorAll('.pattern-card')].map(link=>({
     link,words:normalize([...link.querySelectorAll('.cardtext>*')].map(e=>e.textContent).join(' ')+' '+link.dataset.id+' '+(link.dataset.keywords||''))
   }));
@@ -12,7 +13,8 @@ for(const root of document.querySelectorAll('[data-catalogue]')){
   function show(update=true){
     const terms=normalize(search.value).split(' ').filter(Boolean);
     const matches=cards.filter(({link,words})=>
-      (!select.value||select.value===link.dataset.category)&&terms.every(t=>words.includes(t)));
+      (!select.value||select.value===link.dataset.category)&&terms.every(t=>
+        /^\d+(?:\.\d+)?m$/.test(t)?words.split(' ').includes(t):words.includes(t)));
     const count=Math.ceil(matches.length/perPage);
     page=Math.max(1,Math.min(page,count));
     const start=(page-1)*perPage;

@@ -1,0 +1,18 @@
+/* 6.5 shares the evidence and review layout with the earlier releases. */
+body{--deep:#163e47;--mist:#e5f5f7;--edge:#bbdfe6;color:#17353c}
+header,aside,.modes{border-color:#d6e4e8}
+aside{background:#f8fafb}
+.modes{background:#eef3f5}
+.modes button[aria-pressed=true]{box-shadow:0 1px 4px #d2e4e7}
+:focus-visible{outline-color:var(--accent)}
+.ideas button,.ideas button[data-example=profile]{background:#f7fafb}
+.ideas button[data-example=accents],.ideas button[data-example=garden],.ideas button[data-example=friend]{background:var(--mist);border-color:var(--edge)}
+.ideas button:not(:disabled):hover{border-color:var(--accent);background:#d5ebf0}
+.answer .snippet{border-color:var(--edge)}
+.answer .draft-label,.answer .raw.edited{color:#435e67}
+.answer details pre{background:#f4f8f9}
+#edition{max-width:100%}
+@media(max-width:410px){
+  .brand h1{font-size:16px;line-height:1.25}
+  .brand #edition{max-width:168px}
+}

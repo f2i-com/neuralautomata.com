@@ -46,6 +46,9 @@ Run `python tools/pattern-check.py` to test the controls, touch and keyboard inp
 
 ## Portable projects
 
+**[Try Recall 7.1](https://neuralautomata.com/softn/#recall-seven-one)** · Give a project a name, change it, then come back to it after a detour. Inspect what the writer actually saw and which details the checker supplied. [Download the SoftN app](https://neuralautomata.com/downloads/recall-seven-one.softn) or read the [research report](experiments/recall-six/v71/README.md). The writer runs on your device with ZIPP. Use fictional details. A privacy request can reset recent context but does not remove older saved copies or approved facts.
+
+
 The [SoftN directory](https://neuralautomata.com/softn/) lists 48 projects in eight categories. Search by title or description, choose a category and browse six apps per page. The URL keeps filters and page number. The compact Pattern lab and player menus also search by title.
 
 **[Chat with Recall 6.3](https://neuralautomata.com/softn/#recall-six-three)** · Say “I’m based in Perth. Nora calls Cairns home.” Ask about Nora, chat about a hobby for a while, then come back to your question. [Download the offline SoftN app](https://neuralautomata.com/downloads/recall-six-three.softn) or read the [training and benchmark notes](experiments/recall-six/v63/README.md). The ZIPP writer and memory run on your device. Only details you review and approve can carry over into a new chat.
@@ -70,7 +73,7 @@ The build packages each study with an `experiment` field in `src/content.mjs` an
 
 ## Build and preview
 
-Use Node.js 22 or newer. The production server only serves static files.
+Use Node.js 22 or newer and Git LFS. The historical Recall 6.5 Large writer uses Git LFS. Run `git lfs pull` after cloning if it was not fetched automatically. The production server only serves static files.
 
 ```sh
 npm ci

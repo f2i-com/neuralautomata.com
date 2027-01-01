@@ -1,0 +1,18 @@
+body{--accent:#944224;--deep:#542d22;--mist:#fff0e4;--edge:#ebccb8;color:#362f2d}
+header,aside,.modes{border-color:#e8ded8}
+aside{background:#fcfaf8}
+.modes{background:#f3efec}
+.modes button[aria-pressed=true]{box-shadow:0 1px 4px #dfd7d0}
+.trials button{background:#fffcf8;border-color:var(--edge)}
+.trials span,#edition,.answer .draft-label,.answer .raw.edited{color:#625653}
+.answer details pre{background:#f9f7f5}
+.topic{background:#e5f4ef;color:#155c4a}
+.topic-cue,.gap{color:#145947}
+.compare-topic{font-size:13px;margin-top:9px;color:#145947;background:#e9f6f2;border-color:#c6e5da;text-align:left}
+.prior-draft{margin-top:4px;font-size:13px}
+.prior-draft summary{cursor:pointer;color:var(--accent)}
+.missing{font-size:13px;color:#6e4c30;margin:7px 0 0}
+@media(min-width:796px){
+  .lessons{grid-template-columns:1fr 1fr}
+  .lessons button{min-height:34px;padding:6px 5px}
+}

@@ -8,12 +8,25 @@ import {neighbours} from './neighbours.mjs';
 import {experiments} from './emergence.mjs';
 import {followups} from './followups.mjs';
 import {entry} from './recall.mjs';
-import {hasSixOne,hasSixTwo,hasSixThree} from './recall-writers.mjs';
+import {hasSixOne,hasSixTwo,hasSixThree,hasSixFour,hasSixSix,hasSixSeven,hasSixEight,hasSixNine,hasSeven,hasSevenOne,fiveEditions} from './recall-writers.mjs';
+const fiveDescription={
+  compact:'Experimental. Meet Noël and Zoë, ask for a gardening tip or follow a friend’s change of address. Compare the draft with the checked reply. Includes the compact 49.75M writer and runs offline in SoftN.',
+  large:'Experimental. Try the same chats with a 249M writer using 4-bit weights. It runs locally in SoftN on ZIPP. Choose a desktop for this larger download and allow more time for replies.',
+  ternary:'Experimental. Try a 249M writer with three possible weight values in its inner layers. Compare its drafts with the 4-bit edition on the same stories. Runs offline on ZIPP in SoftN.'
+};
 export const apps=[
   ...selectedApps,
   entry,
   ['recall-chat','Recall Chat','Chat with a 49.75M-parameter model trained from scratch. Change the plan, hide the history and see how its answer changes. Runs on ZIPP in SoftN. The download includes the model.'],
   ...(hasSixThree?[['recall-six-three','Recall 6.3','Take a detour in a longer chat, then ask about an earlier detail in your own words. See which message supplied the answer. Runs on your device with ZIPP in SoftN.']]:[]),
+  ...(hasSevenOne?[['recall-seven-one','Recall 7.1','Experimental. Rename a project, interrupt the conversation and come back to it. See which details the reader passes to the writer. Save one chat here and return after reloading. Runs locally in SoftN on ZIPP.']]:[]),
+  ...(hasSeven?[['recall-seven','Recall 7.0','Experimental. Talk about a hobby, change the subject and come back to it. Can a detail from an earlier message help the writer give useful advice? Runs on this device in SoftN on ZIPP.']]:[]),
+  ...(hasSixNine?[['recall-six-nine','Recall 6.9','Experimental. Try a casual chat, switch from listening to advice and check how a reply copies names and places. Compare the writing with and without help. Runs locally in SoftN on ZIPP.']]:[]),
+  ...(hasSixEight?[['recall-six-eight','Recall 6.8','Experimental. Can the writer vary its replies, return to an earlier hobby and tell two people apart? Inspect each draft and its sources. Runs locally in SoftN on ZIPP.']]:[]),
+  ...(hasSixSeven?[['recall-six-seven','Recall 6.7','Experimental. Change the subject, correct a memory or follow four clues. See what the 249M ternary writer reads and compare its draft with the checked reply. Runs locally in SoftN on ZIPP.']]:[]),
+  ...(hasSixSix?[['recall-six-six','Recall 6.6','Experimental. Can a 249M ternary writer follow a correction, recall a city and say goodbye? Check the original draft, the evidence and the final reply. Runs offline on ZIPP in SoftN.']]:[]),
+  ...fiveEditions.map(({slug,title,flavour})=>[slug,title,fiveDescription[flavour]]),
+  ...(hasSixFour?[['recall-six-four','Recall 6.4','Experimental. Sort out two similar names, ask Recall to listen or trace a borrowed camera. Compare the draft with the evidence behind the reply. Runs offline using ZIPP in SoftN.']]:[]),
   ...(hasSixTwo?[['recall-six-two','Recall 6.2','Introduce yourself, change the subject and ask a follow-up about someone else. Choose which facts Recall remembers between chats. Runs on your device with ZIPP in SoftN.']]:[]),
   ...(hasSixOne?[['recall-six-one','Recall 6.1','Say “hey”, chat about your day or teach Recall a fact. See how the updated writer turns saved facts into replies. Runs offline on ZIPP in SoftN.']]:[]),
   ['recall-six','Recall 6','Ask one writer the same question four ways. Compare the words it generates with the facts it finds using cellular memory, a graph or both. Includes the 50 MB writer for offline use.'],
@@ -36,6 +49,21 @@ const detail={
   relay:`<h3>What does the clock cost?</h3><p>A sensor launches a pulse into 102 wired cells across three layers. A cell can fire once per pulse. Updates read the preceding step, so a signal cannot travel an entire wire in a single tick. Alternating phases let only one colour of a checkerboard accept a signal at each step.</p><p>With both bridges available the first arrival takes 34 steps. Turn off the direct bridge and the alternative takes 56. Disabling the alternating clock saves two steps in both cases. Removing both bridges disconnects the motor. We also cut each of the 100 intermediate relays in turn. With both bridges available, 19 cuts broke the connection. With only the direct bridge, 29 cuts broke it. These are fixed routes. No learning or intelligence is implied.</p><p>For an example of trained local updates with asynchronous timing, see <a href="https://arxiv.org/abs/2609.36126">Reasoning with Neural Cellular Automata</a>.</p>`
 };
 function links(key,icon){
+  if(key==='recall-seven-one'||key==='recall-seven'||key==='recall-six-nine'||key==='recall-six-eight'||key==='recall-six-seven'||key==='recall-six-six'||fiveEditions.some(e=>e.slug===key)){
+    const others=fiveEditions.filter(e=>e.slug!==key).map(e=>[e.slug,e.title]);
+    if(key==='recall-six-six'||key==='recall-six-seven'||key==='recall-six-eight'||key==='recall-six-nine'||key==='recall-seven'||key==='recall-seven-one')others.reverse();
+    if(hasSixSix&&key!=='recall-six-six')others.unshift(['recall-six-six','Recall 6.6']);
+    if(hasSixSeven&&key!=='recall-six-seven')others.unshift(['recall-six-seven','Recall 6.7']);
+    if(hasSixEight&&key!=='recall-six-eight')others.unshift(['recall-six-eight','Recall 6.8']);
+    if(hasSixNine&&key!=='recall-six-nine')others.unshift(['recall-six-nine','Recall 6.9']);
+    if(hasSeven&&key!=='recall-seven')others.unshift(['recall-seven','Recall 7.0']);
+    if(hasSevenOne&&key!=='recall-seven-one')others.unshift(['recall-seven-one','Recall 7.1']);
+    if(hasSixThree)others.push(['recall-six-three','Recall 6.3']);
+    return others.map(([slug,title])=>`<a class="more" href="@/softn/index.html#${slug}">Try ${title} ${icon('right',15)}</a>`).join('')+
+      `<a class="more" href="@/research/recall-chat/index.html">Original writer paper ${icon('right',15)}</a>`;
+  }
+  if(key==='recall-six-four')return (hasSixThree?`<a class="more" href="@/softn/index.html#recall-six-three">Try Recall 6.3 ${icon('right',15)}</a>`:'')+
+    `<a class="more" href="@/research/recall-chat/index.html">Original writer paper ${icon('right',15)}</a>`;
   if(key==='recall-six-three')return `<a class="more" href="@/softn/index.html#${hasSixTwo?'recall-six-two':'recall-six'}">Try Recall ${hasSixTwo?'6.2':'6'} ${icon('right',15)}</a>
     <a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/recall-six/v63">Training and results ${icon('external',15)}</a>`;
   if(key==='recall-six-two')return `<a class="more" href="@/softn/index.html#${hasSixOne?'recall-six-one':'recall-six'}">Try Recall ${hasSixOne?'6.1':'6'} ${icon('right',15)}</a>

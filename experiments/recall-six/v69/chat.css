@@ -1,0 +1,20 @@
+body{--accent:#03686b;--deep:#0e454c;--mist:#dcf4f3;--edge:#b2dcdb;color:#173539}
+header,aside,.modes{border-color:#d9e8e8}
+aside{background:#f8fbfb}
+.modes{background:#ebf3f3}
+.modes button[aria-pressed=true]{box-shadow:0 1px 4px #c6dbdb}
+.trials button{background:#f9fefd;border-color:var(--edge)}
+.trials span,#edition,.answer .draft-label,.answer .raw.edited{color:#455f64}
+.answer details pre{background:#f6f9f9}
+.cue-size.decision{color:#194d72;background:#ebf4fb}
+.cue-size.copied{color:#694400;background:#fff3d8}
+.decision small,.copied small{font-size:12px;flex-basis:100%;line-height:1.4}
+.compare-choice,.compare-copy{font-size:13px;margin-top:9px;text-align:left;line-height:1.35}
+.compare-choice{color:#194d72;background:#eff7ff;border-color:#bfd9eb}
+.compare-copy{color:#694400;background:#fff7e4;border-color:#eed299}
+.copy-detail{margin:6px 0;padding:9px 11px;border-radius:8px;border-left:3px solid #cb8d22;background:#fffbf2;overflow-wrap:anywhere}
+.copy-detail strong{display:block;font-weight:600;color:#694400;font-size:12px;margin-bottom:3px}
+.copy-detail mark{color:#5f3900;background:#ffe294;padding:2px 0}
+.choice-pick{color:#194d72}
+@media(min-width:796px){.lessons button{min-height:32px;padding:5px 4px}}
+@media(max-width:690px){#feed.compare.paired{max-height:1080px}}

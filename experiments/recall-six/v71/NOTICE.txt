@@ -1,0 +1,27 @@
+Neural Automata · Recall 7.1 · Local experiment
+
+This SoftN package runs locally on ZIPP. It contains one 249,073,920-parameter
+writer, a semantic reader, an action classifier, a reminder model and a
+tokenizer. The WebAssembly
+SIMD decoder reads packed ternary weights with a learned scale for each group.
+The embedding table uses signed eight-bit values. The package requests no
+network permissions. It includes no training files. See writer-NOTICE.txt
+for details about the original writer.
+
+The app can be wrong. The reader can insert an earlier topic, name or detail
+into a request. A checker can correct or replace the resulting answer, including
+by copying names directly from messages. Inspect shows the writer input and
+supporting sources. A difference between versions can reflect reader or checker
+behaviour. In the reader comparison both versions use the same 7.1 writer.
+
+Only approved facts persist as memory. Use Save chat separately to store one
+conversation in this browser profile. A saved chat contains the messages and
+displayed replies, including details that you did not approve as facts.
+Opening the app never resumes that chat automatically. Delete it explicitly or
+clear the workspace to remove it. Asking Recall to forget a topic cannot erase
+a saved chat. Anyone with access to the browser profile could read these records.
+Exported snapshots use the shared 6.5 fact format and contain no transcript.
+Clearing the workspace leaves exported copies intact. Use fictional details.
+
+See LICENSE.txt, zipp-LICENSE.txt, zipp-NOTICE.txt and geist-LICENSE.txt
+for licences.

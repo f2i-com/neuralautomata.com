@@ -1,0 +1,74 @@
+import {readFileSync as read} from 'node:fs';
+import {resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {build} from 'esbuild';
+
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const root='experiments/recall-six/',ui=root+'v67/';
+const parent='22e3b50e9102d4e8b58751a43c892015244287de66e7167799f15507d430522b';
+const tokenizerHash='82a4f75e0e840492f5e168b23b9c8a40d80febdcce8d40c0209f6fd06ace7089';
+const readerHash='3b0954a946f44babdf4b631e642effb37630d1905f0aa10d277d49c9e7485583';
+const slug='recall-six-seven';
+
+export async function buildSixSeven(write,archive){
+  const spec=JSON.parse(read(ui+'writer.json'));
+  const weights=read(ui+'recall.bin'),wasm=read(root+'v66/recall.wasm');
+  const reader=read(root+'v65/parser/reader.json');
+  const {parameters}=JSON.parse(reader);
+  const arm=spec.selection?.arm;
+  if(arm!=='learned'||spec.recipe?.arm!==arm||spec.recipe?.smoke!==false||
+     spec.recipe.anneal!==false||!(spec.scales?.changed>0)||!(spec.selection.step>0)||
+     spec.recipe?.tokenizer!==tokenizerHash||spec.recipe?.steps!==spec.selection?.step)
+    throw Error('Expected a complete 6.7 ternary training run.');
+  if(spec.recipe?.base!==parent||spec.parameters!==249073920||spec.format!=='trit-128'||
+     weights.length!==62546944||!spec.experimental||spec.sha256!==hash(weights)||
+     spec.sha256===parent||spec.sha256==='f1cab0ce47653d33dd2e62a3f17c68024d4cba714e076b60c4b7ce5085ee3572')
+    throw Error('Recall 6.7 requires a trained 6.7 ternary export with its own digest.');
+  if(spec.wasm!=='0318610ec9220d995face16ab7de18bd3c8fdb4d33d91399fc2f8cf5e8858097'||
+     spec.wasm!==hash(wasm)||hash(read('experiments/recall-chat/tokenizer.json'))!==tokenizerHash||
+     hash(reader)!==readerHash||parameters!==15171)
+    throw Error('Recall 6.7 decoder, tokenizer or reader digest mismatch.');
+  const kernel=new WebAssembly.Instance(new WebAssembly.Module(wasm)).exports;
+  const ram=kernel.memory.buffer.byteLength;
+  if(!kernel.prefill||!kernel.tokens_ptr||ram>256*1024**2||
+     kernel.weights_ptr()+weights.length>ram||kernel.weights_len()!==weights.length)
+    throw Error('Incompatible Recall 6.7 ternary decoder.');
+  const edition={label:'Experimental · 249M ternary',arm,steps:spec.selection.step,parent,writer:spec.sha256,reader:readerHash,
+    parameters,wasm:spec.wasm,ram,prefill:true,format:spec.format,writerParameters:spec.parameters,
+    parts:[['recall.bin',weights.length]]};
+  // Only import the shared planner. The recurrent story writer is unused.
+  const plannerOnly={name:'planner-only',setup(builder){
+    builder.onResolve({filter:/^\.\.\/story\/reply\.mjs$/},args=>({
+      path:resolve(args.resolveDir,args.path),sideEffects:false
+    }));
+  }};
+  const {outputFiles,metafile}=await build({entryPoints:[ui+'app.mjs'],write:false,bundle:true,platform:'browser',
+    minify:true,target:'es2022',format:'iife',metafile:true,plugins:[plannerOnly],
+    define:{__RECALL_EDITION__:JSON.stringify(edition)}});
+  const inputs=Object.keys(Object.values(metafile.outputs)[0].inputs);
+  if(!inputs.includes(root+'v65/parser/reader.json')||!inputs.includes(ui+'chat.mjs')||
+     inputs.some(f=>/recurrent\/weights|\/eval\/|\/selector\/|\/fixtures?|\/reference|\/train|\/test|\.jsonl$|\.pt$|\.npy$/.test(f)))
+    throw Error('Unexpected source in the Recall 6.7 player.');
+  const styles=[root,...Array.from({length:7},(_,i)=>root+'v6'+(i+1)+'/')];
+  const assets={
+    'chat.css':Buffer.concat(styles.map(folder=>read(folder+'chat.css'))),
+    'icon.svg':read(ui+'icon.svg'),'recall.bin':weights,'recall.wasm':wasm,
+    'geist.woff2':read('public/fonts/geist.woff2'),'geist-LICENSE.txt':read('public/fonts/geist-LICENSE.txt'),
+    'zipp-LICENSE.txt':read('zipp/LICENSE'),'zipp-NOTICE.txt':read('zipp/NOTICE'),
+    'LICENSE.txt':read('LICENSE'),'NOTICE.txt':read(ui+'NOTICE.txt'),
+    'writer-NOTICE.txt':read('experiments/recall-chat/NOTICE.txt')
+  };
+  const manifest={engine:2,id:'com.neuralautomata.'+slug,name:'Recall 6.7',version:'1.7.0',recall:edition,
+    description:'Chat with a local ternary writer. Change the subject, correct a fact and trace four clues.',
+    main:'index.html',icon:'icon.svg',themeColor:'#5343a2',
+    files:{ui:['index.html'],logic:['chat.js'],assets:Object.keys(assets)}};
+  const files={'manifest.json':JSON.stringify(manifest),'permission.json':'{"permissions":{}}',
+    'index.html':read(ui+'index.html'),'chat.js':outputFiles[0].contents,...assets};
+  const limit=64*1024**2;
+  if(Object.values(files).reduce((sum,item)=>sum+Buffer.byteLength(item),0)>limit)
+    throw Error('Recall 6.7 expanded size exceeds 64 MiB.');
+  const bytes=archive(files);
+  if(bytes.length>limit)throw Error('Recall 6.7 archive exceeds 64 MiB.');
+  write('downloads/'+slug+'.softn',bytes);
+  console.log('SoftN Recall 6.7',bytes.length,'bytes',hash(bytes));
+}

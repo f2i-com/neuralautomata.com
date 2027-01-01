@@ -1,0 +1,368 @@
+"""Check the Recall 6.7 SoftN archive, offline browser inference and storage.
+Run npm run build and npm start -- 4208, then
+python -B tools/six-seven-check.py --output checks/67/browser
+python -B tools/six-seven-check.py --control --output checks/67/control
+"""
+import argparse
+import importlib.util
+import json
+from pathlib import Path
+import platform
+import re
+import subprocess
+import zipfile
+
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]
+LAB=ROOT/'experiments/recall-six/v65'
+MODEL=LAB.parent/'v67'
+SLUG='recall-six-seven'
+
+def load(name,**args):
+    spec=importlib.util.spec_from_file_location(name,ROOT/'tools'/(name+'.py'))
+    module=importlib.util.module_from_spec(spec)
+    vars(module).update(args)
+    spec.loader.exec_module(module)
+    return module
+
+# Reuse the released SoftN probe and fault injections without modifying older checks.
+six=load('six-six-check')
+H=six.H
+five=six.five
+TRACE=five.TRACE
+SESSIONS={'desktop':(1366,False),'phone':(390,False),'narrow':(320,False),'import':(320,True)}
+SAMPLES={
+    'pivot':['Hey there!','I had a rough day at rehearsal. Just listen.',
+             'Actually, let’s talk about photography instead.','Ask me about my favourite photo.'],
+    'move':['I live in Adelaide.','Actually, I live in Wellington.','Where do I live?'],
+    'chain':['Márta is friends with Julianne.','Julianne is friends with Béatrice.',
+             'Béatrice is friends with Sebastián.','Sebastián lives in Invercargill.',
+             'Quick change of subject. Yesterday I found a box of old photographs in a drawer. Most were taken on a camping trip years ago. I spent the afternoon sorting them into little piles and writing the dates on the back.',
+             'Where does Márta’s friend’s friend’s friend live?']
+}
+
+def check_package():
+    spec=json.loads((MODEL/'writer.json').read_bytes())
+    path=H['PACKAGE']
+    limit=64*1024**2
+    digest=H['sha'](path.read_bytes())
+    assert path.stat().st_size<=limit
+    assert path.name+'?v='+digest[:16] in (ROOT/'site/softn/index.html').read_text(encoding='utf8')
+    with zipfile.ZipFile(path) as z:
+        manifest=json.loads(z.read('manifest.json'))
+        assert manifest['engine']==2 and manifest['id']=='com.neuralautomata.'+H['SLUG']
+        assert len(z.namelist())==len(set(z.namelist()))
+        assert set(z.namelist())=={'permission.json','manifest.json',*sum(manifest['files'].values(),[])}
+        assert sum(i.file_size for i in z.infolist())<=limit
+        assert json.loads(z.read('permission.json'))=={'permissions':{}}
+        edition=manifest['recall']
+        bins=['recall.bin']
+        assert {n for n in z.namelist() if n.endswith(('.bin','.wasm'))}=={*bins,'recall.wasm'}
+        assert not any(re.search(r'train|eval|\.jsonl|reference',n) for n in z.namelist())
+        assert edition['parts']==[[name,z.getinfo(name).file_size] for name in bins]
+        assert z.read('recall.wasm')==H['DECODER'].read_bytes()
+        assert H['sha'](z.read('recall.wasm'))==edition['wasm']
+        assert edition['writerParameters']==spec['parameters']
+        assert edition['arm']==spec['selection']['arm'] and edition['steps']==spec['selection']['step']
+        assert spec['parameters']==249073920 and edition['format']=='trit-128'
+        assert edition['parts']==[['recall.bin',62546944]]
+        p=dict(sha256=digest,bytes=path.stat().st_size,packed=H['sha'](b''.join(z.read(n) for n in bins)))
+        assert edition['writer']==p['packed']==spec['sha256']!=edition['parent']
+        assert edition['arm']=='learned' and spec['recipe']['anneal'] is False
+        assert spec['scales']['changed']>0
+        assert edition['parent']==spec['recipe']['base']=='22e3b50e9102d4e8b58751a43c892015244287de66e7167799f15507d430522b'
+        assert edition['wasm']==spec['wasm'] and edition['prefill']
+        p['expanded']=sum(i.file_size for i in z.infolist())
+        reader=(LAB/'parser/reader.json').read_bytes()
+        assert edition['reader']==H['sha'](reader)
+        assert edition['parameters']==json.loads(reader)['parameters']
+        code=z.read('chat.js')
+        assert b'recall64-frame/1' in code and b'recall-six-five/1' in code
+        for f in ['LICENSE.txt','zipp-LICENSE.txt','geist-LICENSE.txt','NOTICE.txt','writer-NOTICE.txt','zipp-NOTICE.txt']:
+            assert z.read(f).strip(),f
+    wasm=H['DECODER']
+    ram=int(subprocess.check_output(['node','-e',
+        "const w=new WebAssembly.Module(require('fs').readFileSync(process.argv[1]));"
+        "console.log(new WebAssembly.Instance(w).exports.memory.buffer.byteLength)",str(wasm)]))
+    assert ram==edition['ram']<=256*1024**2
+    return dict(p,wasm=ram,edition=edition)
+
+
+def browser_test(browser,base,name,output,control=False):
+    width,imported=SESSIONS[name]
+    x=H['Player'](browser,base,width,imported=imported)
+    page=x.page
+    assert 'On device' in x.ready['online'] and x.ready['mode']=='D'
+    assert not x.ready['facts'] and len(x.responses)==int(not imported)
+    x.check()
+    page.screenshot(path=output/(name+'-start.png'),full_page=True)
+    print(name,'loaded offline',x.tier,x.initial_cold,flush=True)
+    assert page.evaluate("!!chatRoot().querySelector('label[for=entry]')")
+    x.control('[data-mode=A]').focus()
+    page.keyboard.press('Tab')
+    assert page.evaluate("chatRoot().activeElement?.dataset.mode")== 'B'
+    page.keyboard.press('Enter')
+    x.wait(lambda s:s['mode']=='B')
+    x.mode('D')
+    assert 'writer' in x.control('footer').inner_text()
+    rows=[]
+    for q in ['Which city is home to me','Which city is home to me?','Noël doesn’t live in Hobart.']:
+        x.fill(q)
+        x.click('#review')
+        x.wait(lambda s:'No supported facts' in s['state'] and not s['pending'] and not s['facts'])
+        x.reset()
+    print(name,'passed question and negation review guards',flush=True)
+
+    if not control:
+        # Leaving an edited example keeps the draft and never sends anything.
+        x.click('[data-example=pivot]')
+        x.wait(lambda s:s['entry']==SAMPLES['pivot'][0] and 'send' not in s['disabled'])
+        x.fill('Hey there! How is it going?')
+        x.click('#guide .exit')
+        page.wait_for_function("()=>chatRoot().querySelector('#guide').hidden")
+        x.wait(lambda s:s['entry']=='Hey there! How is it going?' and not s['results'])
+        assert not x.control('#guide').is_visible()
+        x.reset()
+
+    def run(q,selector=None,compare=False,paired=False):
+        writes=page.evaluate('sixWrites.length')
+        page.evaluate("()=>{window.previousCard=chatRoot().querySelector('[data-result]')}")
+        if paired:
+            x.click('.compare-hint')
+        else:
+            if selector:
+                x.click(selector)
+                x.wait(lambda s:s['entry']==q)
+            else:
+                x.fill(q)
+            if compare:x.click('#compare')
+            else:page.keyboard.press('Enter')
+        page.wait_for_function("""()=>{
+          const card=chatRoot().querySelector('[data-result]');
+          return card&&card!==window.previousCard&&card.dataset.status==='ok';
+        }""",timeout=130000)
+        x.wait(lambda s:not s['busy'] and s['results'] and s['results'][0]['input'] and
+               q in s['results'][0]['input'][0] and (not s['entry'] or compare),timeout=130)
+        state=x.wait(lambda s:not s['busy'] and len(s['results'])==2) if paired else x.complete(compare)
+        assert state['writes']==writes
+        if not compare and not paired:
+            assert page.evaluate("chatRoot().activeElement?.id")=='entry'
+        group=[]
+        for r,trace in zip(state['results'],page.evaluate(TRACE),strict=True):
+            row={**r,**trace,'message':q,'reply':r['checked'] or r['raw']}
+            assert r['status']=='ok' and row['reply'] and r['raw']
+            assert q in r['input'][0] and len(r['input'][1].split())<=160
+            assert len(r['input'][2].split())<=96
+            assert trace['label'] and (not r['checked'] or trace.get('final'))
+            assert r['mode']=='A' or trace['data']['parser']!='fallback',trace
+            group.append(row)
+            rows.append(row)
+            with (output/(name+'.jsonl')).open('a',encoding='utf8') as f:
+                f.write(json.dumps(row,ensure_ascii=False)+'\n')
+        x.check()
+        return group if compare or paired else group[0]
+
+    for key,messages in SAMPLES.items():
+        scene=[]
+        for i,q in enumerate(messages):
+            selector='[data-example='+key+']' if not i else '#suggestions button'
+            item=run(q,None if control else selector)
+            scene.append(item)
+        if key=='pivot':
+            assert [r['data']['action'] for r in scene]==['acknowledge','listen','switch','ask']
+            assert '?' not in scene[1]['reply']
+            assert 'photo' in scene[2]['reply'].lower()
+            assert scene[-1]['reply'].count('?')==1 and 'photo' in scene[-1]['reply'].lower()
+        if key=='move':
+            answer=scene[-1]
+            assert answer['data']['verified']=='true' and 'Wellington' in answer['reply']
+            assert any('Wellington' in line for line in answer['marks'])
+            assert not page.evaluate(H['STATE'])['facts']
+        if key=='chain':
+            answer=scene[-1]
+            assert answer['data']['verified']=='true' and 'Invercargill' in answer['reply'],answer
+            assert len(answer['marks'])==4 and all(any(line.rstrip('.') in mark for mark in answer['marks']) for line in messages[:4])
+            if control:
+                assert answer['data']['overflow']=='true'
+                assert 'Invercargill' not in answer['input'][0]
+            else:
+                assert answer['data']['compression']=='endpoint' and answer['data']['overflow']=='false'
+                assert answer['data']['originalCost']=='62' and answer['data']['used']=='18'
+                assert 'Sebastián lives in Invercargill.\n'+messages[-1] in answer['input'][0]
+                assert '62 → 18' in x.control('.cue-size').inner_text()
+                assert x.control('.trail').inner_text()=='Márta → Julianne → Béatrice → Sebastián → Invercargill'
+        assert x.control('#turns').inner_text().startswith(str(len(messages))+' ')
+        x.click('[data-result=D] summary')
+        if key=='chain' and not control:
+            assert x.control('.cue-text').inner_text()=='Sebastián lives in Invercargill.'
+        x.check()
+        page.screenshot(path=output/(name+'-'+key+'.png'),full_page=True)
+        if key=='chain' and not control:
+            on,off=run(messages[-1],paired=True)
+            assert on['data']['hint']=='on' and off['data']['hint']=='off'
+            summary='The drafts match.' if on['raw']==off['raw'] else 'The drafts differ.'
+            assert x.control('#feed .note').inner_text().startswith(summary)
+            assert on['data']['compression']=='endpoint' and off['data']['overflow']=='true'
+            assert on['input'][:3]==answer['input'][:3]
+            assert on['input'][0].replace(messages[3]+'\n','')==off['input'][0]
+            assert 'Invercargill' not in off['input'][0]
+            assert on['marks']==off['marks']==answer['marks']
+            assert all(r['data']['verified']=='true' and 'Invercargill' in r['reply'] for r in [on,off])
+            assert x.control('#turns').inner_text().startswith(str(len(messages))+' ')
+            assert not page.evaluate(H['STATE'])['facts']
+            page.screenshot(path=output/(name+'-with-without.png'),full_page=True)
+        x.reset()
+        print(name,'verified',key,flush=True)
+
+    if name=='desktop':
+        for n in [159,160,161]:
+            x.control('#entry').fill(('I '*(n-2)).strip())
+            state=x.wait(lambda s:s['limit'].startswith(str(n)+' /'))
+            assert ('send' in state['disabled'])==(n>160)
+        x.reset()
+
+    x.fill('Tell me a long story about a journey.')
+    x.click('#compare')
+    x.wait(lambda s:s['active'])
+    x.click('#stop')
+    cancelled=x.wait(lambda s:not s['busy'] and 'Stopped' in s['state'])
+    assert 'retry' not in cancelled['disabled'] and x.ready['writes']==cancelled['writes']
+    x.reset()
+
+    # Approve the two revisions one at a time. The 6.7 guide enters the
+    # second draft only after the host has accepted revision one.
+    if control:
+        x.fill(SAMPLES['move'][0])
+    else:
+        x.click('[data-example=move]')
+    x.click('#review')
+    x.wait(lambda s:'Adelaide' in s['pending'] and not s['facts'])
+    x.approve('Adelaide')
+    if control:
+        x.fill(SAMPLES['move'][1])
+    x.wait(lambda s:s['entry']==SAMPLES['move'][1] and not s['busy'])
+    x.click('#review')
+    x.wait(lambda s:'Correction' in s['pending'] and 'Wellington' in s['pending'] and 'Adelaide' in s['facts'])
+    x.check()
+    page.screenshot(path=output/(name+'-correction.png'),full_page=True)
+    after=x.approve('Wellington')
+    assert 'Adelaide' not in after['facts'] and 'r2' in after['facts']
+    query=SAMPLES['move'][2]
+    if control:
+        x.reset()
+        x.fill(query)
+    else:
+        x.click('#guide button')
+    x.wait(lambda s:s['entry']==query and not s['results'] and 'Wellington' in s['facts'])
+    answers=run(query,compare=True)
+    assert [r['mode'] for r in answers]==list('ABCD')
+    assert all(r['data']['verified']==('true' if r['mode'] in 'BD' else 'false') for r in answers)
+    assert all('Wellington' in r['reply'] for r in answers if r['mode'] in 'BD')
+    assert all('Wellington' not in r['input'][0] for r in answers if r['mode'] in 'AC')
+    assert all('Adelaide' not in r['input'][0] for r in answers)
+    x.click('[data-result=D] summary')
+    x.check()
+    page.screenshot(path=output/(name+'-compare.png'),full_page=True)
+    assert json.loads(x.snapshot())['schema']=='recall-six-five/1'
+    if not imported:
+        x.open(reload=True)
+        assert 'Wellington' in x.ready['facts'] and 'Adelaide' not in x.ready['facts']
+    x.clear()
+    x.check()
+    rss=H['chrome_memory']()
+    x.close()
+    summary=dict(session=name,version=browser.version,width=width,imported=imported,chrome_rss=rss,
+                 cold_ms=x.initial_cold,turns=len(rows),quantiles=five.timing([r for r in rows if not r['data'].get('hint')]),rows=rows)
+    print(name,'passed',summary['turns'],'drafts',summary['quantiles'],flush=True)
+    return summary
+
+
+def switchers(browser,base,root):
+    """Follow the public links in both directions and re-open each workspace."""
+    old='recall-six-six'
+    path=ROOT/f'site/downloads/{old}.softn'
+    if not path.exists():return []
+    assert H['sha'](path.read_bytes())=='5a83063180a48b16ca1efb1cfd898427eca473ca3c63955b9f6ae9d7ab2584ee'
+    x=H['Player'](browser,base,320)
+    p=x.page
+    menu=p.locator('.writer-choices')
+    traces=[]
+    for slug in [SLUG,old,SLUG,old]:
+        if traces:
+            x.online()
+            selector='.writer-choices' if slug==old else '.ternary-back'
+            link=p.locator(selector+' a[href$="#'+slug+'"]')
+            assert link.count()==1
+            link.click()
+            p.wait_for_selector('#guest[data-running="'+slug+'"]',timeout=90000)
+            x.wait(lambda s:'On device' in s['online'],90)
+            p.wait_for_load_state('networkidle')
+            x.requests.clear()
+            x.context.set_offline(True)
+        assert p.url.endswith('#'+slug)
+        assert menu.locator('a').count()==2
+        assert menu.locator('[aria-current]').get_attribute('href')=='#'+slug
+        assert not p.evaluate(H['LAYOUT']) and not x.errors,x.errors
+        facts=p.evaluate(H['STATE'])['facts']
+        city,other=('Darwin','Perth') if slug==old else ('Perth','Darwin')
+        if len(traces)<2:
+            assert not facts
+            x.review('Alex lives in '+city+'.')
+            x.approve(city)
+        else:
+            assert city in facts and other not in facts
+            x.clear()
+        assert not x.requests and not x.errors
+        traces.append({'app':slug,'factsOnLoad':facts})
+    x.close()
+    return traces
+
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--port',type=int,default=4208)
+    ap.add_argument('--control',action='store_true',help='Run the same messages in the original 6.6 desktop app.')
+    ap.add_argument('--output',type=Path,required=True)
+    ap.add_argument('--session',choices=['all','switch','faults',*SESSIONS],default='all')
+    args=ap.parse_args()
+    root=args.output
+    root.mkdir(parents=True,exist_ok=True)
+    base='http://127.0.0.1:'+str(args.port)
+    if args.control:
+        args.session='desktop'
+        package=six.check_package()
+    else:
+        H.update(VERSION=7,SLUG=SLUG,PACKAGE=ROOT/f'site/downloads/{SLUG}.softn',
+                 DECODER=LAB.parent/'v66/recall.wasm',NAMESPACE='softn-v2:com.neuralautomata.'+SLUG+':')
+        five.MODEL=MODEL
+        package=check_package()
+    report=dict(package=package,system=platform.platform(),sessions=[],jobs=1)
+    jobs=[*SESSIONS,'faults','switch'] if args.session=='all' else [args.session]
+    for name in jobs:
+        with sync_playwright() as api:
+            browser=api.chromium.launch(channel='chrome',headless=True)
+            try:
+                if name=='switch':
+                    report['switch']=switchers(browser,base,root)
+                    print('Passed version switcher and per-edition memory isolation.',flush=True)
+                elif name=='faults':
+                    H['faults'](browser,base)
+                    report['faults']=True
+                else:
+                    if (root/(name+'.jsonl')).exists():raise ValueError('Choose an empty output directory.')
+                    summary=browser_test(browser,base,name,root,args.control)
+                    report['sessions'].append(summary)
+            finally:
+                browser.close()
+        if name=='desktop':
+            five.parity(summary['rows'])
+            report['parity']=summary['turns']
+        (root/(args.session+'.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    if args.session=='all':
+        signatures=[[(r['input'][1:3],r['reply']) for r in s['rows']] for s in report['sessions']]
+        assert all(rows==signatures[0] for rows in signatures)
+        print(len(signatures),'matching offline sessions, including raw import.',flush=True)
+
+if __name__=='__main__':
+    main()

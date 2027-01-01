@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversation review · Neural Automata</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f9;color:#142943;margin:auto;max-width:1000px;padding:28px 4% 65px;font:16px/1.5 system-ui,sans-serif}
+header,.row,nav,.choices{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-size:14px;border-bottom:1px solid #ccd7e3;padding-bottom:15px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-.052em;margin:30px 0 12px}h2{font-size:22px}h3{font-size:17px;font-weight:600}p{white-space:pre-line;overflow-wrap:anywhere}
+small,main>p{color:#485d73}small{font-weight:550}button,select,label.file,textarea{font:inherit;background:white;border:1px solid #b4c4d5;border-radius:7px;padding:9px 12px;cursor:pointer;color:#11365b;max-width:100%}
+button,label.file{font-size:14px;font-weight:550}button:hover,label.file:hover{background:#e5eefc}button:disabled{opacity:.45}
+nav{margin:24px 0 12px}#status{font-weight:600;color:#095c59;font-size:14px}#post{min-height:24px}
+strong{font-size:15px}details,article,section{border-radius:11px;background:white;padding:18px;border:1px solid #d8e1ec;margin-bottom:10px}details{font-size:15px}
+summary{cursor:pointer}article>p{color:#425774;margin-top:8px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+.pair div{background:#f2f5f9;border-radius:8px;padding:14px}.pair p{margin-top:4px}section{margin-top:24px}section small{display:block;margin:6px 0}
+fieldset{margin:16px 0 0;padding:0;border:0;min-width:0}legend{padding:0;font-weight:600}
+.choices{margin-top:8px;gap:6px}.choices label{flex:1;text-align:center;cursor:pointer;position:relative;line-height:1.2}
+.choices span{display:block;padding:12px 2px;background:white;border-radius:7px;border:1px solid #b4c4d5;font-size:14px;font-weight:600}
+.choices input{position:absolute;left:0;opacity:0}input:checked+span,#advance,#save{color:white;background:#164bd5;border-color:#164bd5}
+input:focus-visible+span,.file:focus-within{outline:2px solid #0e2952;outline-offset:3px}textarea{width:100%;cursor:text;resize:vertical}.actions{margin-top:20px}
+@media(max-width:560px){body{padding-top:16px}.pair{grid-template-columns:1fr;gap:8px}article,section{padding:13px}.choices{display:grid;grid-template-columns:1fr 1fr}nav select{width:100%}}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+<header><strong>Neural Automata &nbsp; / &nbsp; Independent review</strong><div class="row"><button id="save">Save ratings</button><label class="file">Load ratings<input id="load" type="file" accept=".jsonl,.txt"></label></div></header>
+<main>
+<h1>Which reply works better?</h1>
+<p>Judge the replies without seeing which model wrote them. Left and right can change between cases. Your choices stay in this tab. Save each study separately before closing it.</p>
+<nav><select aria-label="Study" id="group"><option value="thread">Full conversations</option><option value="tip">Practical advice</option><option value="social">Short replies</option></select>
+<div class="row"><button id="prev">Previous</button><b id="pos"></b><button id="next">Next</button></div></nav>
+<div class="row" id="post"><span id="status" aria-live="polite"></span><small id="message" role="status"></small></div>
+<div id="items"></div>
+<section><h2>Your assessment</h2>
+<small>Choose Tie if both are about as good. Choose Both poor if neither works. Rate the whole conversation when shown.</small>
+<div id="fields"></div>
+<p style="margin-top:16px"><label for="notes"><b>Notes</b> (optional)</label></p>
+<textarea id="notes" rows="2" maxlength="3000"></textarea>
+<div class="row actions"><button id="clear">Clear this case</button><button id="advance">Next unfinished case →</button></div>
+</section>
+<p>Saving creates a JSONL file for the selected study, including unfinished cases. Resume later with Load ratings. Files remain on your device.</p>
+</main>
+<script>
+const source=/*CASES*/,data=structuredClone(source),position={thread:0,tip:0,social:0};
+const questions={specific:'Which reply addresses the particular difficulty?',practical:'Which gives a more usable suggestion?',overall:'Which would you prefer overall?',relevance:'Which better addresses what the person said?',context:'Which uses earlier details better?',repetition:'Which avoids repeating ideas better?',preference:'Which would you prefer overall?'};
+const labels={left:'Left',right:'Right',tie:'Tie','both-poor':'Both poor'};
+let g='thread',dirty=new Set();
+const el=id=>document.getElementById(id),current=()=>data[g][position[g]];
+function add(p,t,s='',cls=''){const x=document.createElement(t);x.className=cls;x.textContent=s;p.append(x);return x}
+const dimensions=g=>Object.keys(questions).filter(k=>Object.hasOwn(source[g][0],k));
+const done=r=>dimensions(g).every(k=>Object.hasOwn(labels,r[k]));
+function progress(){
+ const n=data[g].filter(done).length;
+ el('status').textContent=n+' of '+data[g].length+' rated'+(dirty.has(g)?' · Unsaved changes':'');
+ el('advance').disabled=n===data[g].length;
+}
+function update(){dirty.add(g);el('message').textContent='';progress()}
+function show(){
+ const item=current(),index=position[g],parent=el('items');
+ el('pos').textContent=(index+1)+' / '+data[g].length;
+ el('prev').disabled=index===0;el('next').disabled=index===data[g].length-1;
+ parent.replaceChildren();
+ if(item.history?.length){
+   const h=add(parent,'details');h.open=true;add(h,'summary','Earlier messages');
+   for(const [q,a] of item.history){const block=add(h,'p');block.style.marginTop='9px';add(block,'b',q);add(block,'span','\n'+a)}
+ }
+ const turns=g==='thread'?item.left.map(([q,l],i)=>[q,l,item.right[i][1]]):[[item.question,item.left,item.right]];
+ for(const [i,[q,l,r]] of turns.entries()){
+   const a=add(parent,'article');add(a,'small',g==='thread'?'Turn '+(i+1):'Request');add(a,'h3',q);
+   const pair=add(a,'div','','pair');
+   for(const [label,text] of [['Left',l],['Right',r]]){const s=add(pair,'div');add(s,'small',label);add(s,'p',text||'No reply')}
+ }
+ const fields=el('fields');fields.replaceChildren();
+ for(const name of dimensions(g)){
+   const set=add(fields,'fieldset');add(set,'legend',questions[name]);const choices=add(set,'div','','choices');
+   for(const [value,label] of Object.entries(labels)){
+     const target=add(choices,'label'),radio=add(target,'input');radio.type='radio';radio.name=name;radio.value=value;radio.checked=item[name]===value;add(target,'span',label);
+     radio.onchange=()=>{item[name]=value;update()}
+   }
+ }
+ el('notes').value=item.notes;progress()
+}
+function go(i){position[g]=i;el('message').textContent='';show();window.scrollTo(0,0)}
+el('group').onchange=()=>{g=el('group').value;go(position[g])};
+el('notes').oninput=()=>{current().notes=el('notes').value;update()};
+el('next').onclick=()=>go(position[g]+1);el('prev').onclick=()=>go(position[g]-1);
+el('advance').onclick=()=>{for(let i=1;i<=data[g].length;i++){const n=(position[g]+i)%data[g].length;if(!done(data[g][n])){go(n);break}}};
+el('clear').onclick=()=>{data[g][position[g]]=structuredClone(source[g][position[g]]);update();show()};
+el('save').onclick=()=>{
+ const link=document.createElement('a'),blob=new Blob([data[g].map(x=>JSON.stringify(x)).join('\n')+'\n'],{type:'application/x-ndjson'});
+ const url=URL.createObjectURL(blob);link.href=url;link.download=g+'-ratings.jsonl';link.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+ dirty.delete(g);progress();el('message').textContent='Check your downloads for '+link.download
+};
+el('load').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(f.size>16*1024*1024)throw Error();
+  const rows=(await f.text()).trim().split(/\r?\n/).map(x=>JSON.parse(x)),study=Object.keys(source).find(k=>source[k].length===rows.length);
+  if(!study)throw Error();
+  const values=dimensions(study),checked=source[study].map((orig,i)=>{
+    const r=rows[i],copy=structuredClone(orig);
+    for(const k of Object.keys(orig)){
+       if(values.includes(k)){if(r[k]!==null&&(!Object.hasOwn(labels,r[k])||typeof r[k]!=='string'))throw Error();copy[k]=r[k]}
+       else if(k==='notes'){if(typeof r[k]!=='string'||r[k].length>3000)throw Error();copy[k]=r[k]}
+       else if(JSON.stringify(orig[k])!==JSON.stringify(r[k]))throw Error()
+    }return copy
+  });
+  if(dirty.has(study)&&!confirm('Replace unsaved choices for this study?'))return;
+  data[study]=checked;dirty.delete(study);g=study;el('group').value=g;
+  go(Math.max(0,checked.findIndex(r=>!done(r))));el('message').textContent='Ratings loaded.'
+ }catch{el('message').textContent='Use an unchanged review file from this study.'}
+ finally{e.target.value=''}
+};
+window.onbeforeunload=e=>{if(dirty.size){e.preventDefault();e.returnValue=''}};
+show();
+</script></html>

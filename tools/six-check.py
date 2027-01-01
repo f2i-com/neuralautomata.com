@@ -30,9 +30,13 @@ ROOT = Path(__file__).resolve().parents[1]
 # conversation probes. Running this file directly tests the original.
 THREAD_CHECK = globals().get('check_six_three_conversation')
 PROFILE_CHECK = THREAD_CHECK or globals().get('check_six_two_conversation')
-CHAT_CHECK = PROFILE_CHECK or globals().get('check_six_one_conversation')
-VERSION = 3 if THREAD_CHECK else 2 if PROFILE_CHECK else 1 if CHAT_CHECK else 0
-SLUG = ('recall-six', 'recall-six-one', 'recall-six-two', 'recall-six-three')[VERSION]
+FIVE=globals().get('check_six_five_edition')
+EXPERIMENT_CHECK = FIVE or globals().get('check_six_four_conversation')
+CHAT_CHECK = EXPERIMENT_CHECK or PROFILE_CHECK or globals().get('check_six_one_conversation')
+VERSION = 5 if FIVE else 4 if EXPERIMENT_CHECK else 3 if THREAD_CHECK else 2 if PROFILE_CHECK else 1 if CHAT_CHECK else 0
+SLUG = ('recall-six', 'recall-six-one', 'recall-six-two', 'recall-six-three', 'recall-six-four','recall-six-five')[VERSION]
+if FIVE in ['large','ternary']:SLUG+='-'+FIVE
+DECODER=ROOT/(f'experiments/recall-six/v65/{FIVE}/recall.wasm' if FIVE in ['large','ternary'] else 'experiments/recall-chat/native/recall.wasm')
 PACKAGE = ROOT / f'site/downloads/{SLUG}.softn'
 QUESTION = 'Where does Mira’s friend live?'
 NAMESPACE = f'softn-v2:com.neuralautomata.{SLUG}:'
@@ -157,7 +161,7 @@ class Player:
         self.page = p = self.context.new_page()
         p.add_init_script(PROBE)
         if fault == 'simd':
-            size = (ROOT / 'experiments/recall-chat/native/recall.wasm').stat().st_size
+            size = DECODER.stat().st_size
             p.add_init_script("""
               const compile=WebAssembly.compile;
               WebAssembly.compile=async function(bytes,...rest){

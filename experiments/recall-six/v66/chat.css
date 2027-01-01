@@ -1,0 +1,29 @@
+body{--accent:#006657;--deep:#173d38;--mist:#e4f6ee;--edge:#c0e4d7;color:#173d38}
+#welcome{max-width:680px;margin:19px auto}
+#welcome p{max-width:510px}
+.trials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:17px}
+.trials button{background:#f7fbf9;border:1px solid #c2e0d4;padding:14px;text-align:left}
+.trials button:hover:not(:disabled){background:var(--mist);border-color:var(--accent);color:var(--accent)}
+.trials strong,.trials span{display:block}
+.trials strong{color:var(--accent);font-size:15px;font-weight:600;letter-spacing:-.3px}
+.trials span{color:#415b58;font-size:13px;font-weight:400;line-height:1.4;margin-top:5px}
+.trials button:disabled{opacity:.55}
+#edition{color:#426457}
+#guide button{margin:3px 0}
+@media(min-width:796px){
+  .lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .lessons h3,.lessons button:last-child{grid-column:1/-1}
+  .lessons button{padding:7px 8px;margin:0;justify-content:center;font-size:12px}
+  .lessons button::after{content:none}
+  #feed:has(#welcome){flex:0 1 auto;height:auto}
+}
+@media(max-width:600px){
+  #welcome{margin:4px 0}
+  #welcome h2{font-size:23px;line-height:1.2;letter-spacing:-.7px;margin:0 0 6px}
+  #welcome p{font-size:13px}
+  .trials{grid-template-columns:1fr;gap:5px;margin-top:10px}
+  .trials button{padding:7px 10px;min-height:43px}
+  .trials strong{font-size:13px}
+  .trials span{font-size:12px;line-height:1.15;margin-top:1px}
+  #feed:has(#welcome){height:auto;min-height:278px}
+}

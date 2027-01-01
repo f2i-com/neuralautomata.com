@@ -1,0 +1,27 @@
+Neural Automata · Recall 6.9 · Local experiment
+
+This SoftN archive contains one 249,073,920-parameter Recall writer,
+a local semantic reader, an action classifier, a tokenizer and a WebAssembly SIMD decoder
+using ZIPP. The linear weights use three values and a scale per group.
+The embedding table uses signed int8. The decoder reads packed
+ternary weights directly. Use a player with WebAssembly SIMD support.
+
+This is a local research build. Training includes synthetic examples,
+filtered local conversations and passages from local FineWeb-Edu
+and Cosmopedia data. No training files are bundled. See
+writer-NOTICE.txt for details about the original writer.
+
+The model can be wrong. Response choice can guide the writer.
+After generation the checker can copy exact names and cities from
+earlier messages. The unmodified writer draft is shown separately
+whenever it differs from the final reply. A short evidence hint can replace the full
+path in a prompt. The reader retains all the supporting sources.
+Inspect shows the draft, evidence, approval status and checked
+response. The app uses no network permissions.
+Only approved facts persist. Snapshots use the shared 6.5 reader
+format. Anyone with a snapshot or access to the browser profile
+may read those facts. Clearing a workspace leaves exported copies
+intact. Use fictional details.
+
+See LICENSE.txt, zipp-LICENSE.txt, zipp-NOTICE.txt and geist-LICENSE.txt
+for the included licences.
