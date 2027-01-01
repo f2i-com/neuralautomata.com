@@ -1,0 +1,830 @@
+[
+  {
+    "id": "rep-001",
+    "start": "Nia",
+    "question": "Can you name the person Nia helps?",
+    "fields": [
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-005",
+    "start": "Ada",
+    "question": "Which colour does the person Ada trusts prefer above all others?",
+    "fields": [
+      "trusts",
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-006",
+    "start": "Clara",
+    "question": "Where does the person Clara helps live?",
+    "fields": [
+      "helps",
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-012",
+    "start": "Omar",
+    "question": "Which city is home to the person followed by the one Omar trusts?",
+    "fields": [
+      "trusts",
+      "follows",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-014",
+    "start": "Theo",
+    "question": "Find whoever is followed by the person Theo helps. Which colour does that individual like best?",
+    "fields": [
+      "helps",
+      "follows",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-015",
+    "start": "Anya",
+    "question": "What job does Anya have?",
+    "fields": [
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-020",
+    "start": "Maya",
+    "question": "Start with the person Maya follows. See who they trust, then who that person follows. Who does the person trusted by whoever that third contact helps follow?",
+    "fields": [
+      "follows",
+      "trusts",
+      "follows",
+      "helps",
+      "trusts",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-022",
+    "start": "Ivan",
+    "question": "Start with whoever Ivan follows. Trace one more step to whoever they follow. Who does this last person follow?",
+    "fields": [
+      "follows",
+      "follows",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-023",
+    "start": "Ada",
+    "question": "Take whoever is helped by the person Ada follows. Go from there to the person they trust, then to the one that next person trusts. Who gets help from the last person?",
+    "fields": [
+      "follows",
+      "helps",
+      "trusts",
+      "trusts",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-024",
+    "start": "Maya",
+    "question": "What's the favorite color of the person followed by Maya?",
+    "fields": [
+      "follows",
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-025",
+    "start": "Felix",
+    "question": "Think of whoever Felix trusts. Whom does that person trust in turn?",
+    "fields": [
+      "trusts",
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-028",
+    "start": "Nina",
+    "question": "Nina follows someone who trusts someone. See who that second person helps. Then go to the person this next contact trusts. Where does the person they follow live?",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps",
+      "trusts",
+      "follows",
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-029",
+    "start": "Pablo",
+    "question": "Pablo helps someone. Find the person they trust. Which color does the person helped by whoever this contact follows like most?",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows",
+      "helps",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-031",
+    "start": "Hugo",
+    "question": "What does the person helped by Hugo do for work?",
+    "fields": [
+      "helps",
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-033",
+    "start": "Felix",
+    "question": "Look up the person followed by whoever Felix helps. Find out who this contact helps, then who that next person trusts. Who gets help from whoever the last person follows?",
+    "fields": [
+      "helps",
+      "follows",
+      "helps",
+      "trusts",
+      "follows",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-034",
+    "start": "Hugo",
+    "question": "The starting point is the person followed by the one Hugo trusts. Look up who this contact helps and then who that person helps. Who does the final person follow?",
+    "fields": [
+      "trusts",
+      "follows",
+      "helps",
+      "helps",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-037",
+    "start": "Nia",
+    "question": "Go to the person Nia trusts, then to whoever that person trusts. What's the favourite colour of the person this last contact helps?",
+    "fields": [
+      "trusts",
+      "trusts",
+      "helps",
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-038",
+    "start": "Ivan",
+    "question": "Find the person Ivan helps and tell me whom that person helps.",
+    "fields": [
+      "helps",
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-039",
+    "start": "Felix",
+    "question": "What's the favorite color of the person trusted by the one Felix helps?",
+    "fields": [
+      "helps",
+      "trusts",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-040",
+    "start": "Anya",
+    "question": "Take whoever Anya helps. Go to the person they help. Who gets help from this last person?",
+    "fields": [
+      "helps",
+      "helps",
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-041",
+    "start": "Nina",
+    "question": "I'd like to know who gets help from Nina.",
+    "fields": [
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-042",
+    "start": "Ivan",
+    "question": "Which city is home to Ivan?",
+    "fields": [
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-045",
+    "start": "Pablo",
+    "question": "Pablo trusts someone. Go to whoever that person trusts. Find who this second contact helps and then who the next person follows. What does the person followed by that fourth contact do for work?",
+    "fields": [
+      "trusts",
+      "trusts",
+      "helps",
+      "follows",
+      "follows",
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-047",
+    "start": "Omar",
+    "question": "What's Omar's favourite colour?",
+    "fields": [
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-050",
+    "start": "Anya",
+    "question": "Start with whoever Anya helps and find out whom they trust. Go to the person this second contact follows and see who they follow in turn. Whom does that last person trust?",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows",
+      "follows",
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-051",
+    "start": "Nina",
+    "question": "Nina follows someone. Go to whoever they follow, then to the person that contact helps. What does the person trusted by this last contact do for a living?",
+    "fields": [
+      "follows",
+      "follows",
+      "helps",
+      "trusts",
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-052",
+    "start": "Nia",
+    "question": "Who does the person trusted by whoever Nia helps trust?",
+    "fields": [
+      "helps",
+      "trusts",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-054",
+    "start": "Clara",
+    "question": "Clara helps someone who trusts someone. Who does the person trusted by that second contact follow?",
+    "fields": [
+      "helps",
+      "trusts",
+      "trusts",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-055",
+    "start": "Hugo",
+    "question": "Look up the person helped by whoever Hugo follows. Who gets help from the person this contact follows?",
+    "fields": [
+      "follows",
+      "helps",
+      "follows",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-056",
+    "start": "Theo",
+    "question": "Theo trusts someone. See who that person follows, then who the next person helps. In what city does the person trusted by this third contact live?",
+    "fields": [
+      "trusts",
+      "follows",
+      "helps",
+      "trusts",
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-057",
+    "start": "Theo",
+    "question": "Find out who Theo helps. What does the person followed by whoever that contact helps do for work?",
+    "fields": [
+      "helps",
+      "helps",
+      "follows",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-061",
+    "start": "Omar",
+    "question": "What's the occupation of whoever Omar trusts?",
+    "fields": [
+      "trusts",
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-062",
+    "start": "Anya",
+    "question": "Identify the person helped by whoever Anya trusts. See who that person follows, then who the next person helps. What is the favorite color of the person this last contact trusts?",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows",
+      "helps",
+      "trusts",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-063",
+    "start": "Pablo",
+    "question": "What city does Pablo live in?",
+    "fields": [
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-064",
+    "start": "Felix",
+    "question": "Take whoever Felix trusts. Find the person followed by the one they trust. Where does the person helped by this new contact live?",
+    "fields": [
+      "trusts",
+      "trusts",
+      "follows",
+      "helps",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-066",
+    "start": "Nia",
+    "question": "Think of the person helped by Nia. Who do they follow?",
+    "fields": [
+      "helps",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-067",
+    "start": "Pablo",
+    "question": "Who receives help from the person Pablo trusts?",
+    "fields": [
+      "trusts",
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-068",
+    "start": "Maya",
+    "question": "I need the occupation of the person this contact helps. The contact I mean is whoever Maya follows.",
+    "fields": [
+      "follows",
+      "helps",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-070",
+    "start": "Felix",
+    "question": "First see who Felix follows. I need the job of the person helped by whoever that contact trusts.",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-071",
+    "start": "Nia",
+    "question": "Start with the person Nia helps. Go to whoever is followed by the person this contact helps. See who this new person trusts. Which city is home to the person that last contact trusts?",
+    "fields": [
+      "helps",
+      "helps",
+      "follows",
+      "trusts",
+      "trusts",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-072",
+    "start": "Theo",
+    "question": "Take the person followed by the one Theo trusts. Find out who this person follows. Now look up whoever is trusted by the person that next contact helps. Who does this final person help?",
+    "fields": [
+      "trusts",
+      "follows",
+      "follows",
+      "helps",
+      "trusts",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-073",
+    "start": "Pablo",
+    "question": "Take the person followed by whoever Pablo trusts. Who do they follow in turn?",
+    "fields": [
+      "trusts",
+      "follows",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-074",
+    "start": "Anya",
+    "question": "Start with the person Anya trusts. See who they follow, then who that person trusts. Who does the last person follow?",
+    "fields": [
+      "trusts",
+      "follows",
+      "trusts",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-075",
+    "start": "Theo",
+    "question": "Which person is followed by Theo?",
+    "fields": [
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-076",
+    "start": "Clara",
+    "question": "Begin with whoever Clara follows. Find the person trusted by the one this first contact follows. See who that new person helps. Which colour does the person helped by this last contact like best?",
+    "fields": [
+      "follows",
+      "follows",
+      "trusts",
+      "helps",
+      "helps",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-077",
+    "start": "Clara",
+    "question": "Consider the person helped by whoever Clara follows. Who does that person help?",
+    "fields": [
+      "follows",
+      "helps",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-079",
+    "start": "Nina",
+    "question": "Who is followed by the person Nina follows?",
+    "fields": [
+      "follows",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-080",
+    "start": "Hugo",
+    "question": "Where does the person helped by the one Hugo trusts live?",
+    "fields": [
+      "trusts",
+      "helps",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-081",
+    "start": "Omar",
+    "question": "Start with the person followed by the one Omar trusts. Who is helped by the person this contact follows?",
+    "fields": [
+      "trusts",
+      "follows",
+      "follows",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-083",
+    "start": "Hugo",
+    "question": "Which color does Hugo like best?",
+    "fields": [
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-084",
+    "start": "Maya",
+    "question": "Tell me who is trusted by Maya.",
+    "fields": [
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-085",
+    "start": "Omar",
+    "question": "Identify the person trusted by whoever Omar helps. See who they help and then who that contact follows. Who does the last person follow?",
+    "fields": [
+      "helps",
+      "trusts",
+      "helps",
+      "follows",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-086",
+    "start": "Ivan",
+    "question": "Start with a particular contact, the one trusted by whoever Ivan helps. Whom does the person this contact helps trust?",
+    "fields": [
+      "helps",
+      "trusts",
+      "helps",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-087",
+    "start": "Pablo",
+    "question": "Consider the person helped by the one Pablo follows. Who does the person they help trust?",
+    "fields": [
+      "follows",
+      "helps",
+      "helps",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-088",
+    "start": "Hugo",
+    "question": "Go to whoever Hugo follows, then to the person they help. Find the person trusted by the one this second contact helps. Who does the person this new contact follows trust?",
+    "fields": [
+      "follows",
+      "helps",
+      "helps",
+      "trusts",
+      "follows",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-090",
+    "start": "Maya",
+    "question": "Find the person Maya trusts and see who they follow. Now identify the person helped by whoever this second contact trusts. Who gets help from that last person?",
+    "fields": [
+      "trusts",
+      "follows",
+      "trusts",
+      "helps",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-096",
+    "start": "Omar",
+    "question": "Locate the person helped by the one Omar trusts. Find out who this contact trusts. Now go to the person helped by whoever that next contact follows. Who does the last person trust?",
+    "fields": [
+      "trusts",
+      "helps",
+      "trusts",
+      "follows",
+      "helps",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-099",
+    "start": "Maya",
+    "question": "I'm interested in the person helped by whoever Maya trusts. Go to the person they follow. In which city does this last person live?",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-101",
+    "start": "Ada",
+    "question": "Who does Ada trust?",
+    "fields": [
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-103",
+    "start": "Theo",
+    "question": "Who does the person Theo follows trust?",
+    "fields": [
+      "follows",
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-106",
+    "start": "Clara",
+    "question": "Begin with the person helped by whoever Clara follows. Find the individual trusted by the one this person follows. Whom does that individual trust?",
+    "fields": [
+      "follows",
+      "helps",
+      "follows",
+      "trusts",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-107",
+    "start": "Ada",
+    "question": "Start with whoever Ada helps. Look up who they trust, then who that next person trusts. See who this third contact follows. Who does the person helped by that fourth contact follow?",
+    "fields": [
+      "helps",
+      "trusts",
+      "trusts",
+      "follows",
+      "helps",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-108",
+    "start": "Nina",
+    "question": "Start with the person Nina trusts, then find the person they trust. Who does that last person trust?",
+    "fields": [
+      "trusts",
+      "trusts",
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-110",
+    "start": "Ivan",
+    "question": "Start with whoever Ivan helps. Look for the person trusted by the one this contact follows. What does the person helped by whoever this new contact follows do for a living?",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "follows",
+      "helps",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-111",
+    "start": "Clara",
+    "question": "What does Clara do for a living?",
+    "fields": [
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-112",
+    "start": "Nia",
+    "question": "I'm looking at the person helped by whoever Nia follows. How does the person followed by the one this contact trusts make a living?",
+    "fields": [
+      "follows",
+      "helps",
+      "trusts",
+      "follows",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-113",
+    "start": "Nina",
+    "question": "Nina helps someone who follows someone. What colour does the person that second contact trusts like best?",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-115",
+    "start": "Ivan",
+    "question": "I'm starting with the person Ivan helps. From there, go to whoever is trusted by the person this contact helps. What's the favourite colour of whoever this new person follows?",
+    "fields": [
+      "helps",
+      "helps",
+      "trusts",
+      "follows",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-116",
+    "start": "Anya",
+    "question": "Look up the person Anya follows. What's their home city?",
+    "fields": [
+      "follows",
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-118",
+    "start": "Ada",
+    "question": "A certain person is trusted by whoever Ada follows. How does that person earn a living?",
+    "fields": [
+      "follows",
+      "trusts",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "rep-119",
+    "start": "Felix",
+    "question": "Whom does Felix follow?",
+    "fields": [
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "rep-120",
+    "start": "Ada",
+    "question": "Begin with the person Ada follows. Which city does the person trusted by whoever that contact follows call home?",
+    "fields": [
+      "follows",
+      "follows",
+      "trusts",
+      "city"
+    ],
+    "category": "reorder"
+  }
+]
