@@ -1,0 +1,39 @@
+{
+  "primary": "Both policy actions correct, with exact proposed address and value on each affirmed or uncertain claim. A denied statement must be held. No true status or prompt ID goes to the writer.",
+  "seed": 110624,
+  "default": 11,
+  "replications": [
+    23,
+    47
+  ],
+  "variants": {
+    "first": [
+      "ASK",
+      "REVIEW"
+    ],
+    "second": [
+      "REVIEW",
+      "ASK"
+    ],
+    "both": [
+      "ASK",
+      "ASK"
+    ],
+    "neither": [
+      "REVIEW",
+      "REVIEW"
+    ],
+    "blocked": [
+      "HOLD",
+      "REVIEW"
+    ]
+  },
+  "controls": [
+    "1.9 single report",
+    "one decision for both claims",
+    "always ask both",
+    "raw learned status before review gates",
+    "swap the two predicted statuses"
+  ],
+  "study": "Four source blocks per template, one unique registry per block. Test both positions, both uncertain, both affirmed and a denial. Pre-approval metrics. Simulate answering yes, no and unsure to all clarification questions separately. Review all eligible changes in isolated XDB images. Score the replayed answers before the first update and after each outcome. Keep seed 11 and cutoffs unchanged after opening the panel."
+}

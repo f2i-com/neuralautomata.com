@@ -12,6 +12,14 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Language NCA 1.10
+
+“Alice lives in Sydney, but Dana might live in Hobart.” Which change needs confirmation? In the [browser lab](https://neuralautomata.com/experiments/language-nca-one-ten/), answer the writer’s question and choose which facts to save. Then check what the cellular memory remembers before and after the change.
+
+The writer asked about the right fact in 616 of 768 uncertain cases. It also asked 488 unnecessary questions and missed doubt expressed later in some reports. Each change needs your approval.
+
+[Results](experiments/language-nca-1.10/README.md) · [Reproduce the study](experiments/language-nca-1.10/REPRODUCE.md) · [All app versions](https://neuralautomata.com/experiments/index.html#app-versions)
+
 ## Language NCA 1.0
 
 Can a model use a fact that changes after training? In the [browser lab](experiments/language-nca-1.0/viewer/README.md), change Alice’s city and ask where the person Lance trusts lives. Inspect the reads made by a dictionary and a 4 × 4 neural cellular automaton. Compare the model’s draft with a reply assembled from the result.

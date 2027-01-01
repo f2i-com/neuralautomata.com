@@ -1,0 +1,195 @@
+{
+  "scope": "Post-study controls with fixed wording and equal token counts. Only the ordinal-only test changes a word.",
+  "results": {
+    "adjacent": {
+      "reports": 240,
+      "targeted": 240,
+      "direct": 240,
+      "exact": 240,
+      "both_ask": 0,
+      "unasked_review": 0,
+      "pairs": 120,
+      "swapped": 120
+    },
+    "local_modal": {
+      "reports": 240,
+      "targeted": 240,
+      "direct": 232,
+      "exact": 232,
+      "both_ask": 8,
+      "unasked_review": 0,
+      "pairs": 120,
+      "swapped": 112
+    },
+    "ordinal": {
+      "reports": 240,
+      "targeted": 240,
+      "direct": 240,
+      "exact": 240,
+      "both_ask": 0,
+      "unasked_review": 0,
+      "pairs": 120,
+      "swapped": 120
+    },
+    "ordinal_contrast": {
+      "reports": 240,
+      "targeted": 240,
+      "direct": 0,
+      "exact": 0,
+      "both_ask": 240,
+      "unasked_review": 0,
+      "pairs": 120,
+      "swapped": 0
+    },
+    "field_contrast": {
+      "reports": 240,
+      "targeted": 0,
+      "direct": 240,
+      "exact": 0,
+      "both_ask": 0,
+      "unasked_review": 240,
+      "pairs": 120,
+      "swapped": 0
+    },
+    "field_swapped": {
+      "reports": 240,
+      "targeted": 0,
+      "direct": 240,
+      "exact": 0,
+      "both_ask": 0,
+      "unasked_review": 240,
+      "pairs": 120,
+      "swapped": 0
+    }
+  },
+  "examples": {
+    "local_modal": {
+      "texts": [
+        "Quinn trusts Esmé, perhaps. Deniz lives in Hobart.",
+        "Quinn trusts Esmé. Deniz lives in Hobart, perhaps."
+      ],
+      "ops": [
+        [
+          "WRITE",
+          "S0",
+          "P1",
+          "trusts",
+          "P4"
+        ],
+        [
+          "WRITE",
+          "S0",
+          "P8",
+          "city",
+          "Hobart"
+        ]
+      ],
+      "statuses": [
+        [
+          "ASK",
+          "REVIEW"
+        ],
+        [
+          "ASK",
+          "ASK"
+        ]
+      ]
+    },
+    "ordinal_contrast": {
+      "texts": [
+        "Quinn trusts Esmé and Deniz lives in Hobart. I am unsure about the first fact but certain of the second fact.",
+        "Quinn trusts Esmé and Deniz lives in Hobart. I am unsure about the second fact but certain of the first fact."
+      ],
+      "ops": [
+        [
+          "WRITE",
+          "S0",
+          "P1",
+          "trusts",
+          "P4"
+        ],
+        [
+          "WRITE",
+          "S0",
+          "P8",
+          "city",
+          "Hobart"
+        ]
+      ],
+      "statuses": [
+        [
+          "ASK",
+          "ASK"
+        ],
+        [
+          "ASK",
+          "ASK"
+        ]
+      ]
+    },
+    "field_contrast": {
+      "texts": [
+        "Quinn trusts Esmé and Deniz lives in Hobart. I am unsure about the trust claim but certain of the city claim.",
+        "Quinn trusts Esmé and Deniz lives in Hobart. I am unsure about the city claim but certain of the trust claim."
+      ],
+      "ops": [
+        [
+          "WRITE",
+          "S0",
+          "P1",
+          "trusts",
+          "P4"
+        ],
+        [
+          "WRITE",
+          "S0",
+          "P8",
+          "city",
+          "Hobart"
+        ]
+      ],
+      "statuses": [
+        [
+          "REVIEW",
+          "REVIEW"
+        ],
+        [
+          "REVIEW",
+          "REVIEW"
+        ]
+      ]
+    },
+    "field_swapped": {
+      "texts": [
+        "Quinn trusts Esmé and Deniz lives in Hobart. The trust claim is uncertain, but the city claim is confirmed.",
+        "Quinn trusts Esmé and Deniz lives in Hobart. The city claim is uncertain, but the trust claim is confirmed."
+      ],
+      "ops": [
+        [
+          "WRITE",
+          "S0",
+          "P1",
+          "trusts",
+          "P4"
+        ],
+        [
+          "WRITE",
+          "S0",
+          "P8",
+          "city",
+          "Hobart"
+        ]
+      ],
+      "statuses": [
+        [
+          "REVIEW",
+          "REVIEW"
+        ],
+        [
+          "REVIEW",
+          "REVIEW"
+        ]
+      ]
+    }
+  }
+}

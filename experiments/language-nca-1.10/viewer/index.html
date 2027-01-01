@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test which claim needs clarification, answer the model’s question and choose what to save in XDB.">
+  <title>Language NCA 1.10 · Neural Automata</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><img src="assets/mark.svg" alt="" width="32" height="32">Neural Automata</div>
+  <div id="status" class="status">Loading</div>
+  <button id="guide" class="quiet" aria-label="Guide"><span data-icon="info"></span>Guide</button>
+</div></header>
+<main class="wrap">
+  <div class="intro row">
+    <div><h1>Language NCA 1.10<span></span></h1>
+      <p>Two claims, one uncertain. Can the writer ask about the right one?</p>
+    </div>
+    <div class="model"><span data-icon="lock"></span><div><strong>Frozen weights</strong><small>Local inference</small></div></div>
+  </div>
+  <nav aria-label="Experiment views">
+    <button data-view="experiment" aria-pressed="true"><span data-icon="branch"></span>Experiment</button>
+    <button data-view="ledger" aria-pressed="false"><span data-icon="store"></span>XDB log <span id="count"></span></button>
+    <button data-view="grid" aria-pressed="false"><span data-icon="grid"></span>Cell grid</button>
+    <button id="reset" class="quiet"><span data-icon="reset"></span>Reset lab</button>
+  </nav>
+  <noscript>Please enable JavaScript to run this model.</noscript>
+  <p id="notice" role="alert" hidden></p>
+  <div id="lab" hidden>
+    <section id="experiment" class="panel workbench" aria-label="Write and read">
+      <section class="editor" aria-labelledby="writerTitle">
+        <div class="row">
+          <h2 id="writerTitle"><label for="report">Check a report</label></h2>
+          <button id="names" class="link">Names &amp; values<span data-icon="right"></span></button>
+        </div>
+        <div class="choices" role="group" aria-label="Try a report">
+          <button data-preset="second">Dana uncertain</button>
+          <button data-preset="first">Alice uncertain</button>
+          <button data-preset="both">Both uncertain</button>
+          <select id="more" aria-label="More examples">
+            <option value="">More examples</option>
+            <option value="clear">Both definite</option>
+            <option value="late">Doubt at the end</option>
+            <option value="denied">Denial</option>
+            <option value="aside">Side detail</option>
+            <option value="mixed">Trust and work</option>
+            <option value="passive">Passive voice</option>
+            <option value="retract">Retraction</option>
+          </select>
+        </div>
+        <div class="inputBox">
+          <textarea id="report" rows="2" maxlength="300" autocomplete="off" spellcheck="false" placeholder="Enter one or two claims"></textarea>
+          <div class="controls">
+            <label>Source <select id="source"></select></label>
+            <label>Year <input id="year" type="text" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
+            <button class="link" id="reverse"><span data-icon="swap"></span>Swap names</button>
+          </div>
+        </div>
+        <div class="row decision">
+          <h3>1.10 prediction</h3>
+          <span id="verdict" role="status"></span>
+        </div>
+        <div id="claims" aria-label="Claim decisions"></div>
+        <div id="clarify"></div>
+        <div class="row commit">
+          <p id="reason" role="status"></p>
+          <button id="commit" aria-haspopup="dialog" class="primary"><span data-icon="store"></span><span id="actionLabel">Review write</span></button>
+        </div>
+        <details id="inspect"><summary>Inspect predictions and compare 1.9</summary>
+          <div class="row baseline"><span>1.9 prediction</span><span id="old"></span></div>
+          <div id="scores"></div>
+          <p>The highlights show the model’s best estimates of claim wording and cues. A high score can still be wrong. The model cannot verify the source or check the truth of a report.</p>
+          <p>Offsets count Unicode code points from zero, excluding the end position. The log contains only the operations you approve and the full text attached to each one.</p>
+          <h3>Original 1.10 predictions</h3>
+          <pre id="decision"></pre>
+          <h3>After clarification, before review</h3>
+          <pre id="resolved"></pre>
+        </details>
+      </section>
+      <section class="memory" aria-label="Question and memory">
+        <div class="row">
+          <h2><label for="question">Ask memory</label></h2>
+          <small>1.7 reader</small>
+        </div>
+        <div class="choices" role="group" aria-label="Ask the same question at another time">
+          <button data-date="">Latest</button>
+          <button data-date="2017">2017</button>
+          <button data-date="2019">2019</button>
+          <button data-date="2023">2023</button>
+        </div>
+        <form id="ask" class="inputBox">
+          <textarea id="question" required maxlength="560" rows="2" autocomplete="off" spellcheck="false" placeholder="Ask about one registered name"></textarea>
+          <button id="submit" class="primary" title="Ask" aria-label="Ask"><span data-icon="ask"></span></button>
+        </form>
+        <div id="result" role="status">
+          <h3 id="when"></h3>
+          <strong id="answer"></strong>
+          <p id="reply"></p>
+          <ol id="trace" aria-label="Cell grid reads"></ol>
+        </div>
+        <div class="row recordsTitle">
+          <h3>Recent XDB records</h3>
+          <button id="viewLog" class="link">View log<span data-icon="right"></span></button>
+        </div>
+        <ol id="recent"></ol>
+        <p id="rollup"></p>
+      </section>
+    </section>
+    <section id="ledger" class="panel ledger" hidden aria-label="XDB records">
+      <div class="row">
+        <h2>Session XDB</h2>
+        <div class="actions">
+          <button id="save"><span data-icon="save"></span>Export XDB</button>
+          <button id="clear">Clear memory</button>
+        </div>
+      </div>
+      <p id="summary"></p>
+      <p>Replay runs in year order. For the same source, person and field, the last eligible record wins. Select a record number to replay it on the grid.</p>
+      <div id="records"></div>
+      <details id="raw"><summary>Inspect XDB image</summary><pre id="image"></pre></details>
+      <button class="link" id="back"><span data-icon="left"></span>Return to the experiment</button>
+    </section>
+    <section id="grid" class="panel replay" hidden aria-label="Cell grid replay">
+      <div class="board">
+        <div class="row"><h2>Cell grid</h2><small id="clock"></small></div>
+        <p id="cellPrompt">Choose a signal and a cell to see how its value changes across seven ticks.</p>
+        <div id="cellControls">
+        <div class="modes" role="group" aria-label="Signal to inspect">
+          <button data-signal="frames">Stored value</button>
+          <button data-signal="pulses">Travelling pulse</button>
+        </div>
+        <div id="cells" role="group" aria-label="Activation by row and column"></div>
+        <div class="scale"><small>0</small><i></i><small>1</small></div>
+        <div class="clockButtons"><button id="tickPlay" class="primary" aria-label="Replay ticks"><span data-icon="play"></span></button><input aria-label="Replay tick" type="range" id="tick" min="1" step="1" max="7"><button id="tickBack" aria-label="Previous tick"><span data-icon="left"></span></button><button id="tickNext" aria-label="Next tick"><span data-icon="right"></span></button></div>
+        </div>
+      </div>
+      <div class="inspect">
+        <div id="writeInfo">
+        <h2><label for="writeIndex">Follow one write</label></h2>
+        <select id="writeIndex" aria-label="Eligible report to replay"></select>
+        <div class="write" id="probe"></div>
+        <p id="revision"></p>
+        <p>Each source, person and field selects a separate grid. The top-left cell receives the signal on tick one. A read samples the bottom-right cell.</p>
+        <div class="signals">
+          <div><h3>Input</h3><strong id="nw"></strong></div><div><h3>Output</h3><strong id="se"></strong></div>
+        </div>
+        <div class="detail">
+          <h3 id="where"></h3>
+          <strong id="channel"></strong>
+          <div id="history" aria-label="Selected cell signal by tick"></div>
+        </div>
+        <p id="signalHint"></p>
+        </div>
+        <button class="link" id="return"><span data-icon="left"></span>Return to the experiment</button>
+      </div>
+    </section>
+  </div>
+  <!-- resources -->
+  <footer class="row"><span>Neural Automata · Language NCA 1.10</span><span>Tab memory only · Reload to start over</span></footer>
+</main>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="row"><h2 id="helpTitle">Follow a report into memory</h2><button data-close aria-label="Close guide"><span data-icon="close"></span></button></div>
+  <h3>Whose city needs clarification?</h3>
+  <p>Mia’s three starter reports are already in XDB. Lance trusts Alice, who lives in Perth. Dana lives in Darwin. The new report suggests different cities for both people. Compare Dana uncertain with Alice uncertain and see which person the writer asks about.</p>
+  <h3>How do I answer?</h3>
+  <p>Answer as the person reporting the facts. Yes confirms the named claim for review. No and Not sure both leave that field alone. They do not erase anything. If both claims need a reply, answer each one. Editing the report, year or source clears the replies.</p>
+  <h3>Which facts reach memory?</h3>
+  <p>Open Review changes, check the old and proposed values, then tick only the changes you want to save. Check the question carefully. A confident model can still misunderstand the report. It cannot verify the source. The examples were selected during development.</p>
+  <h3>What should I try first?</h3>
+  <p>Start with Dana uncertain and choose Not sure. Save only Alice’s change to Sydney. The two-step answer moves from Perth to Sydney. Try “Where does Dana live?” to see the earlier report is still there.</p>
+  <h3>What was true earlier?</h3>
+  <p>Each date button runs the example question with that cutoff. Edit the question and press Enter to try another. XDB log lists eligible records and Cell grid replays one record in seven ticks.</p>
+  <h3>Can two sources disagree?</h3>
+  <p>Change the source and report another city for Alice. Conflicting sources stop the read. A later update by the same source can revise its earlier report. Retraction clears a field for one source, even when the quoted value differs from the prior record.</p>
+  <h3>What gets stored?</h3>
+  <p>The source and year come from the controls. Nothing leaves the tab unless you export its XDB image. Each saved fact contains the full text, including other claims you may have declined. A confirmation can also include a clarification transcript. Use fictional reports.</p>
+  <button data-close id="done" class="primary">Try the experiment</button>
+</dialog>
+<dialog id="registry" aria-labelledby="registryTitle">
+  <div class="row"><h2 id="registryTitle">Names &amp; values</h2><button data-close aria-label="Close names"><span data-icon="close"></span></button></div>
+  <h3>Registered people</h3>
+  <div id="people"></div>
+  <h3>Fields</h3>
+  <p>Trusts, helps and follows link two registered people. The other three fields take one of the values below.</p>
+  <dl id="attributes"></dl>
+  <h3>Writing a report</h3>
+  <p>Use one or two short claims. Give each its own name and value, even if a person repeats. Use explicit names instead of pronouns.</p>
+  <h3>Source and year</h3>
+  <p>Use the controls to set the reporter and effective year. Each reporter keeps a separate record. A new report can revise a previous one by the same source.</p>
+</dialog>
+<dialog id="review" aria-labelledby="reviewTitle">
+  <div class="row"><h2 id="reviewTitle">Review write</h2><button data-close aria-label="Close review"><span data-icon="close"></span></button></div>
+  <p id="reviewReport"></p>
+  <div class="row reviewMeta"><strong id="reviewWho"></strong><small id="reviewWhen"></small></div>
+  <p id="reviewStatus"></p>
+  <div id="reviewList"></div>
+  <p id="reviewNote">The full report accompanies each saved fact, including any claim you skip. Check that the speaker confirms each selected change.</p>
+  <div class="actions"><button data-close autofocus>Cancel</button><button id="approve" class="primary" disabled>Write to XDB</button></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle"></h2>
+  <p id="confirmMessage"></p>
+  <div class="actions"><button data-close>Cancel</button><button id="proceed" class="primary"></button></div>
+</dialog>
+<!-- scripts -->
+<script src="weights.js"></script>
+<script src="expanded.js"></script>
+<script src="cells.js"></script>
+<script src="browser.js"></script>
+<script src="syntax.js"></script>
+<script src="reason.js"></script>
+<script src="learned.js"></script>
+<script src="policy.js"></script>
+<script src="heads15.js"></script>
+<script src="reader15.js"></script>
+<script src="heads16.js"></script>
+<script src="reader16.js"></script>
+<script src="heads17.js"></script>
+<script src="reader17.js"></script>
+<script src="heads18.js"></script>
+<script src="writer18.js"></script>
+<script src="heads19.js"></script>
+<script src="writer19.js"></script>
+<script src="review/heads.js"></script>
+<script src="review/detail.js"></script>
+<script src="heads110.js"></script>
+<script src="writer110.js"></script>
+<script src="xdb18.js"></script>
+<script src="app.js"></script>
+<!-- end scripts -->
+</body>
+</html>
