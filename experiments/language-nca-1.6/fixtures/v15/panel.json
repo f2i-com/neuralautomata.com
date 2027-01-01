@@ -1,0 +1,1382 @@
+[
+  {
+    "id": "P001",
+    "start": "Noor",
+    "question": "Go to whoever Noor helps and find the one trusted by the person they follow. From the person you found, go to whoever is followed by the one they help and tell me who gets help from that last contact.",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "helps",
+      "follows",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P002",
+    "start": "Ruby",
+    "question": "What city does the person Ruby helps live in?",
+    "fields": [
+      "helps",
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P003",
+    "start": "Noah",
+    "question": "Start with the person Noah follows and find out who's followed by the one they trust. Who does this last person follow?",
+    "fields": [
+      "follows",
+      "trusts",
+      "follows",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P004",
+    "start": "Tara",
+    "question": "Name the city where Tara lives.",
+    "fields": [
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P005",
+    "start": "Dylan",
+    "question": "The person followed by whoever Dylan helps lends someone a hand. What's the favourite colour of the person followed by that recipient?",
+    "fields": [
+      "helps",
+      "follows",
+      "helps",
+      "follows",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P006",
+    "start": "Andre",
+    "question": "Starting with the person trusted by the one Andre follows, find out who they help and tell me the favourite colour of the person trusted by whoever the recipient follows.",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps",
+      "follows",
+      "trusts",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P007",
+    "start": "David",
+    "question": "Start with whoever David trusts. What's the job of the person trusted by the one they help?",
+    "fields": [
+      "trusts",
+      "helps",
+      "trusts",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P008",
+    "start": "Sofia",
+    "question": "Begin with whoever is trusted by the person Sofia follows. What's the favourite colour of the person trusted by the one they help?",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps",
+      "trusts",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P009",
+    "start": "Zoe",
+    "question": "Take the person Zoe follows. Which city is home to whoever is followed by the person they help?",
+    "fields": [
+      "follows",
+      "helps",
+      "follows",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P010",
+    "start": "Ben",
+    "question": "Tell me the colour Ben likes most.",
+    "fields": [
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P011",
+    "start": "Olive",
+    "question": "What's the favourite colour of whoever is trusted by the person Olive helps?",
+    "fields": [
+      "helps",
+      "trusts",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P012",
+    "start": "Mei",
+    "question": "Who gets a helping hand from the person Mei follows?",
+    "fields": [
+      "follows",
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P013",
+    "start": "Grace",
+    "question": "Take the person Grace lends a hand to. What does the person they follow do for a living?",
+    "fields": [
+      "helps",
+      "follows",
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P014",
+    "start": "Jonah",
+    "question": "What's Jonah's favourite colour?",
+    "fields": [
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P015",
+    "start": "Caleb",
+    "question": "Caleb trusts someone. Who does that person follow?",
+    "fields": [
+      "trusts",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P016",
+    "start": "Caleb",
+    "question": "Whoever gets help from the person Caleb trusts follows someone. Who does that last person follow?",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P017",
+    "start": "Nico",
+    "question": "Begin with the person Nico follows and look for whoever is trusted by the one they follow. Go on to the person your new contact follows, see who that person helps and tell me who gets help in turn.",
+    "fields": [
+      "follows",
+      "follows",
+      "trusts",
+      "follows",
+      "helps",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P018",
+    "start": "Amina",
+    "question": "Where does the person helped by whoever is followed by the one Amina trusts live? Give me the city.",
+    "fields": [
+      "trusts",
+      "follows",
+      "helps",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P019",
+    "start": "Ethan",
+    "question": "What does Ethan do for a living?",
+    "fields": [
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P020",
+    "start": "Amir",
+    "question": "What's the home city of the person followed by whoever Amir trusts?",
+    "fields": [
+      "trusts",
+      "follows",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P021",
+    "start": "Ian",
+    "question": "Whoever is helped by the person Ian trusts follows someone. What does the person trusted by whoever that last contact helps do for a living?",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows",
+      "helps",
+      "trusts",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P022",
+    "start": "Rosa",
+    "question": "Who has Rosa's trust?",
+    "fields": [
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P023",
+    "start": "Noah",
+    "question": "Who's followed by the person who gets help from Noah?",
+    "fields": [
+      "helps",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P024",
+    "start": "Alice",
+    "question": "Who is trusted by Alice?",
+    "fields": [
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P025",
+    "start": "Clara",
+    "question": "Who has the trust of the person followed by the one Clara trusts?",
+    "fields": [
+      "trusts",
+      "follows",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P026",
+    "start": "Hugo",
+    "question": "Who is followed by Hugo?",
+    "fields": [
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P027",
+    "start": "Victor",
+    "question": "Who gets help from the person followed by whoever Victor helps?",
+    "fields": [
+      "helps",
+      "follows",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P028",
+    "start": "Jay",
+    "question": "Jay helps someone who trusts someone. Go to the person this second contact helps, then to the one the recipient follows, and tell me what the person trusted by that last contact does for work.",
+    "fields": [
+      "helps",
+      "trusts",
+      "helps",
+      "follows",
+      "trusts",
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P029",
+    "start": "Maya",
+    "question": "Begin with the person followed by whoever Maya helps, then go to the one they trust. What's the home city of whoever gets help from the person this last contact follows?",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "follows",
+      "helps",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P030",
+    "start": "Maya",
+    "question": "In which city does the person followed by the one Maya helps live?",
+    "fields": [
+      "helps",
+      "follows",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P031",
+    "start": "Mei",
+    "question": "Find the person trusted by whoever Mei follows, then see who they help. Who in turn gets help from that recipient?",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P032",
+    "start": "Julia",
+    "question": "Begin with the person Julia trusts and see who they help. Go to the person the recipient follows, then to whoever that person helps, and tell me who has the trust of the person this second recipient follows.",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows",
+      "helps",
+      "follows",
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P033",
+    "start": "Jonah",
+    "question": "Go to whoever is followed by the person Jonah trusts. Who is trusted by the person helped by the one they trust?",
+    "fields": [
+      "trusts",
+      "follows",
+      "trusts",
+      "helps",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P034",
+    "start": "Leo",
+    "question": "Start with the person Leo trusts. Who does the person they help trust?",
+    "fields": [
+      "trusts",
+      "helps",
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P035",
+    "start": "Noah",
+    "question": "The person followed by whoever Noah helps follows someone. Who gets a helping hand from the person that last individual trusts?",
+    "fields": [
+      "helps",
+      "follows",
+      "follows",
+      "trusts",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P036",
+    "start": "Sam",
+    "question": "Sam trusts someone who in turn trusts someone. What's the occupation of the person this second contact helps?",
+    "fields": [
+      "trusts",
+      "trusts",
+      "helps",
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P037",
+    "start": "Amir",
+    "question": "Start with the person Amir follows, then see who they help. Find whoever is followed by the one the recipient trusts and tell me who gets help from the person that last contact trusts.",
+    "fields": [
+      "follows",
+      "helps",
+      "trusts",
+      "follows",
+      "trusts",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P038",
+    "start": "Jonah",
+    "question": "Start with the person Jonah helps, go to whoever they trust and then to the person that individual follows. See who this last person helps, then who the recipient trusts, and give me the name of whoever is trusted in turn.",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows",
+      "helps",
+      "trusts",
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P039",
+    "start": "Ruby",
+    "question": "Think of the person followed by the one Ruby helps. What city is home to the person they trust?",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P040",
+    "start": "Noor",
+    "question": "Start with whoever Noor follows, then find the person they help. Which city does the person this recipient helps in turn call home?",
+    "fields": [
+      "follows",
+      "helps",
+      "helps",
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P041",
+    "start": "Grace",
+    "question": "From whoever is helped by the person Grace trusts, go to the person they follow and then to the one followed in turn. Who does the person you reach trust?",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows",
+      "follows",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P042",
+    "start": "Hugo",
+    "question": "Look up the person helped by whoever Hugo trusts, then see who they trust. What's the job of the person followed by this last contact?",
+    "fields": [
+      "trusts",
+      "helps",
+      "trusts",
+      "follows",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P043",
+    "start": "Eva",
+    "question": "Take the person helped by whoever Eva follows and see who they help in turn. From this second recipient, go to the person they trust, then to the one trusted in turn and tell me who that last person follows.",
+    "fields": [
+      "follows",
+      "helps",
+      "helps",
+      "trusts",
+      "trusts",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P044",
+    "start": "Julia",
+    "question": "Who does the person Julia helps go on to help?",
+    "fields": [
+      "helps",
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P045",
+    "start": "Elena",
+    "question": "Who has the trust of the person Elena trusts?",
+    "fields": [
+      "trusts",
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P046",
+    "start": "Lila",
+    "question": "Take whoever Lila helps and find out who they follow. In which city does the person helped by whoever that last contact trusts live?",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "helps",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P047",
+    "start": "Zoe",
+    "question": "Which city is home to the person Zoe follows?",
+    "fields": [
+      "follows",
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P048",
+    "start": "Yara",
+    "question": "Begin with the person Yara helps. Who's trusted by the one trusted by the person they follow?",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P049",
+    "start": "Felix",
+    "question": "Which colour is Felix's top pick?",
+    "fields": [
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P050",
+    "start": "Vera",
+    "question": "Look up the person helped by whoever Vera trusts and see who they trust. Which city does the person followed by the one that last contact helps live in?",
+    "fields": [
+      "trusts",
+      "helps",
+      "trusts",
+      "helps",
+      "follows",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P051",
+    "start": "Nadia",
+    "question": "Take the person Nadia trusts, then the person they trust in turn. What's the latter's job?",
+    "fields": [
+      "trusts",
+      "trusts",
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P052",
+    "start": "Maya",
+    "question": "Which city does Maya live in?",
+    "fields": [
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P053",
+    "start": "Sara",
+    "question": "What does the person who has the trust of whoever Sara helps do for work?",
+    "fields": [
+      "helps",
+      "trusts",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P054",
+    "start": "Ada",
+    "question": "I know Ada trusts someone. Who does that person help?",
+    "fields": [
+      "trusts",
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P055",
+    "start": "Peter",
+    "question": "I'd like the name of whoever is followed by the person Peter trusts.",
+    "fields": [
+      "trusts",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P056",
+    "start": "Mei",
+    "question": "Starting with whoever is trusted by the person Mei helps, go to the person they follow, then to the one followed in turn, and tell me that last person's occupation.",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows",
+      "follows",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P057",
+    "start": "Liam",
+    "question": "Which colour is the favourite of the person trusted by Liam?",
+    "fields": [
+      "trusts",
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P058",
+    "start": "Victor",
+    "question": "I'm interested in the person followed by the one Victor trusts and, from there, the person followed in turn. What's the occupation of whoever is trusted by the one this last person helps?",
+    "fields": [
+      "trusts",
+      "follows",
+      "follows",
+      "helps",
+      "trusts",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P059",
+    "start": "Sam",
+    "question": "What kind of work does the person Sam trusts do?",
+    "fields": [
+      "trusts",
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P060",
+    "start": "Ada",
+    "question": "Ada helps someone who follows someone else. Take that last person, go to whoever they trust and then to whoever is trusted in turn, and tell me who that final person follows.",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "trusts",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P061",
+    "start": "Amina",
+    "question": "Where does the person Amina trusts live? Give me the city.",
+    "fields": [
+      "trusts",
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P062",
+    "start": "Inez",
+    "question": "Inez helps someone who trusts another person. Who does that second person follow?",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P063",
+    "start": "Leo",
+    "question": "What's Leo's occupation?",
+    "fields": [
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P064",
+    "start": "Ivan",
+    "question": "What does the person followed by the one trusted by whoever Ivan helps do for a living?",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P065",
+    "start": "Ada",
+    "question": "Go to whoever is followed by the person Ada helps. Who gets help from the person they trust?",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P066",
+    "start": "Hugo",
+    "question": "Find the person Hugo follows, then the one they follow in turn. Who does the person you reach help?",
+    "fields": [
+      "follows",
+      "follows",
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P067",
+    "start": "Omar",
+    "question": "Take the person followed by whoever Omar trusts and see who they help. Who has the trust of the person the recipient follows?",
+    "fields": [
+      "trusts",
+      "follows",
+      "helps",
+      "follows",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P068",
+    "start": "Grace",
+    "question": "In what city does Grace reside?",
+    "fields": [
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P069",
+    "start": "Simon",
+    "question": "I'm looking for the name of the person Simon follows.",
+    "fields": [
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P070",
+    "start": "Lila",
+    "question": "Can you tell me who Lila helps?",
+    "fields": [
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P071",
+    "start": "Yara",
+    "question": "Who does the person Yara helps trust?",
+    "fields": [
+      "helps",
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P072",
+    "start": "Dylan",
+    "question": "Consider the person helped by the one Dylan follows. What colour does the person they trust like best?",
+    "fields": [
+      "follows",
+      "helps",
+      "trusts",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P073",
+    "start": "Liam",
+    "question": "What colour is the favourite of the person helped by whoever has the trust of the one Liam follows?",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P074",
+    "start": "Tara",
+    "question": "Can you name the favourite colour of the person trusted by whoever Tara follows?",
+    "fields": [
+      "follows",
+      "trusts",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P075",
+    "start": "Felix",
+    "question": "The person Felix follows helps someone. Who does the recipient help in turn?",
+    "fields": [
+      "follows",
+      "helps",
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P076",
+    "start": "Priya",
+    "question": "Who does Priya trust?",
+    "fields": [
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P077",
+    "start": "Vera",
+    "question": "Take whoever Vera follows and tell me who they trust.",
+    "fields": [
+      "follows",
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P078",
+    "start": "Elena",
+    "question": "Start with the person trusted by whoever Elena follows and see who they follow. What colour is the favourite of the person trusted by the one this last contact helps?",
+    "fields": [
+      "follows",
+      "trusts",
+      "follows",
+      "helps",
+      "trusts",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P079",
+    "start": "Rosa",
+    "question": "Find the person helped by the one Rosa trusts and tell me their occupation.",
+    "fields": [
+      "trusts",
+      "helps",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P080",
+    "start": "Martin",
+    "question": "Think of whoever is followed by the person Martin helps. Who do they trust?",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P081",
+    "start": "Jay",
+    "question": "Who gets a hand from the person trusted by whoever Jay follows?",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P082",
+    "start": "Noor",
+    "question": "Who is trusted by the person Noor gives a hand to?",
+    "fields": [
+      "helps",
+      "trusts"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P083",
+    "start": "Dylan",
+    "question": "Think of the person followed by Dylan. What's their favourite colour?",
+    "fields": [
+      "follows",
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P084",
+    "start": "Nico",
+    "question": "I'm interested in whoever is trusted by the person Nico follows. Who do they follow?",
+    "fields": [
+      "follows",
+      "trusts",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P085",
+    "start": "Julia",
+    "question": "From Julia, go to the person they follow, then to the person that individual follows. Who gets help from the one this last person trusts?",
+    "fields": [
+      "follows",
+      "follows",
+      "trusts",
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P086",
+    "start": "Arun",
+    "question": "What colour does the person Arun helps like best?",
+    "fields": [
+      "helps",
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P087",
+    "start": "Peter",
+    "question": "Begin with the person Peter follows and see who they help. What colour does the person helped by whoever the recipient trusts like best?",
+    "fields": [
+      "follows",
+      "helps",
+      "trusts",
+      "helps",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P088",
+    "start": "Peter",
+    "question": "Peter helps someone who follows someone else. What job does the person trusted by that last individual have?",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P089",
+    "start": "Victor",
+    "question": "Tell me who Victor follows.",
+    "fields": [
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P090",
+    "start": "Eva",
+    "question": "Find the person who gets help from the one Eva follows. Which colour do they like most?",
+    "fields": [
+      "follows",
+      "helps",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P091",
+    "start": "Omar",
+    "question": "What's Omar's job?",
+    "fields": [
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P092",
+    "start": "Olive",
+    "question": "Start with whoever Olive trusts, then find the person helped by the one they follow. Who's followed by the person helped by whoever the recipient trusts?",
+    "fields": [
+      "trusts",
+      "follows",
+      "helps",
+      "trusts",
+      "helps",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P093",
+    "start": "Andre",
+    "question": "Begin with the person Andre helps, then go to whoever they trust and see who that person follows. Who does the last person follow?",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P094",
+    "start": "Andre",
+    "question": "Start with the person Andre follows. Who do they follow in turn?",
+    "fields": [
+      "follows",
+      "follows"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P095",
+    "start": "Arun",
+    "question": "Think of the person trusted by whoever Arun helps. What's the favourite colour of the person they lend a hand to?",
+    "fields": [
+      "helps",
+      "trusts",
+      "helps",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P096",
+    "start": "Zoe",
+    "question": "The person Zoe trusts follows someone. Take whoever is followed by the person that last contact helps and tell me who they follow in turn.",
+    "fields": [
+      "trusts",
+      "follows",
+      "helps",
+      "follows",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P097",
+    "start": "Arun",
+    "question": "The person helped by whoever Arun trusts follows someone. From that last person, find the one trusted by whoever they help and tell me who is trusted in turn.",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows",
+      "helps",
+      "trusts",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P098",
+    "start": "Tara",
+    "question": "From whoever Tara follows, find the person helped by the one they trust, then the person that recipient follows, and tell me who that last individual follows.",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps",
+      "follows",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P099",
+    "start": "Nico",
+    "question": "Of all the colours, which does Nico like best?",
+    "fields": [
+      "colour"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P100",
+    "start": "Vera",
+    "question": "Take the person followed by whoever Vera trusts and see who they follow. Who does that last person trust?",
+    "fields": [
+      "trusts",
+      "follows",
+      "follows",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P101",
+    "start": "Clara",
+    "question": "Which city does Clara call home?",
+    "fields": [
+      "city"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P102",
+    "start": "Sam",
+    "question": "Take whoever gets help from the person Sam follows and see who they trust. Find the person helped by whoever that last contact follows, and tell me who gets help from this second recipient.",
+    "fields": [
+      "follows",
+      "helps",
+      "trusts",
+      "follows",
+      "helps",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P103",
+    "start": "Ben",
+    "question": "Start with the person who has the trust of whoever Ben helps. Which colour does the one followed by the person they help like most?",
+    "fields": [
+      "helps",
+      "trusts",
+      "helps",
+      "follows",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P104",
+    "start": "Ian",
+    "question": "Someone gets help from the person Ian follows. In which city does the recipient live?",
+    "fields": [
+      "follows",
+      "helps",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P105",
+    "start": "Sara",
+    "question": "Whoever gets help from the person Sara follows helps someone in turn. Which city does the person followed by that second recipient live in?",
+    "fields": [
+      "follows",
+      "helps",
+      "helps",
+      "follows",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P106",
+    "start": "Inez",
+    "question": "Who gets help from Inez?",
+    "fields": [
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P107",
+    "start": "Sofia",
+    "question": "Someone is helped by the person Sofia trusts. Who does the recipient follow?",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P108",
+    "start": "David",
+    "question": "What's the occupation of the person David follows?",
+    "fields": [
+      "follows",
+      "job"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P109",
+    "start": "Ethan",
+    "question": "From the person trusted by whoever Ethan follows, move to the person they help. Who gets help from whoever the recipient trusts?",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps",
+      "trusts",
+      "helps"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P110",
+    "start": "Simon",
+    "question": "Find the person helped by the one Simon follows. What city is home to the person helped by whoever they trust?",
+    "fields": [
+      "follows",
+      "helps",
+      "trusts",
+      "helps",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P111",
+    "start": "Rosa",
+    "question": "Rosa trusts someone who helps someone else. What does the person trusted by the one this recipient helps do for a living?",
+    "fields": [
+      "trusts",
+      "helps",
+      "helps",
+      "trusts",
+      "job"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P112",
+    "start": "Nadia",
+    "question": "Take the person followed by the one Nadia helps, go to whoever they trust and then to the one trusted in turn. Who does the person helped by that last contact follow?",
+    "fields": [
+      "helps",
+      "follows",
+      "trusts",
+      "trusts",
+      "helps",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P113",
+    "start": "Amina",
+    "question": "From Amina, go to the person they follow and then the one followed in turn. Who gets help from the person trusted by whoever that last person trusts?",
+    "fields": [
+      "follows",
+      "follows",
+      "trusts",
+      "trusts",
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P114",
+    "start": "Elena",
+    "question": "The person who gets help from whoever Elena trusts follows someone. Who does that last person trust?",
+    "fields": [
+      "trusts",
+      "helps",
+      "follows",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P115",
+    "start": "Martin",
+    "question": "Take whoever is trusted by the person Martin helps, see who they follow and tell me the favourite colour of the person helped by whoever this last contact trusts.",
+    "fields": [
+      "helps",
+      "trusts",
+      "follows",
+      "trusts",
+      "helps",
+      "colour"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P116",
+    "start": "Priya",
+    "question": "If you start with the person trusted by whoever Priya helps, then go to the one they help, who does the person that recipient trusts follow?",
+    "fields": [
+      "helps",
+      "trusts",
+      "helps",
+      "trusts",
+      "follows"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P117",
+    "start": "Alice",
+    "question": "Take the person trusted by the one Alice follows and see who they lend a hand to. Which city is home to whoever is followed by the person this recipient helps?",
+    "fields": [
+      "follows",
+      "trusts",
+      "helps",
+      "helps",
+      "follows",
+      "city"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P118",
+    "start": "Nadia",
+    "question": "Who does Nadia lend a hand to?",
+    "fields": [
+      "helps"
+    ],
+    "category": "other"
+  },
+  {
+    "id": "P119",
+    "start": "Liam",
+    "question": "Find the person followed by the one Liam trusts and then the person they help. Go to whoever the recipient follows, find out who that person trusts and tell me who is trusted in turn.",
+    "fields": [
+      "trusts",
+      "follows",
+      "helps",
+      "follows",
+      "trusts",
+      "trusts"
+    ],
+    "category": "reorder"
+  },
+  {
+    "id": "P120",
+    "start": "Ivan",
+    "question": "What does the person helped by Ivan do for a living?",
+    "fields": [
+      "helps",
+      "job"
+    ],
+    "category": "other"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "selection": [
+    "context16-11",
+    "masked-11",
+    0.5
+  ],
+  "seed_worlds": 160731,
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "arms": [
+    "context16",
+    "masked",
+    "raw"
+  ],
+  "challenge": {
+    "panel.json": "e40222bb26733d5fd334f579bf8880c8fb062e744f45aa0e1848203d5390f483",
+    "temporal.json": "6b8dc79fdc1fd531b9742a99c029d681f09a0b20bad25cc9666927c03cf4db3a",
+    "README.md": "2bab848d3f5d58c1bd5805102f913b2a7a713c4c91b5e9b6aefeaef4f4c37f2f"
+  },
+  "selection_basis": "Keep seed 11 and the 0.5 threshold. Use a shared representation for numbers in the gate for invariance. Report unmasked numbers with the same inputs and training budget. Use all earlier experiments as development data.",
+  "primary": "Require full paths before and after an edit on 120 unfamiliar requests, reporting 56 reordered cases separately. Count successes on 48 matched triplets only when both current and numbered requests produce both correct traces and the historical request receives an explicit veto. Record candidate failures and false answers separately. Compare 1.5 and 1.6 with two other seeds and raw digits. Do not use the new questions for tuning."
+}
