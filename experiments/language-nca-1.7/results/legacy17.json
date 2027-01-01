@@ -1,0 +1,1072 @@
+{
+  "seeds": {
+    "v16/panel": 160731,
+    "v16/temporal": 160732,
+    "v15/unsupported": 150732
+  },
+  "models": {
+    "1.6": {
+      "fresh": {
+        "n": 120,
+        "veto": 14,
+        "no_plan": 18,
+        "exact": 96,
+        "wrong_plan": 6,
+        "by_depth": [
+          17,
+          17,
+          19,
+          13,
+          14,
+          16
+        ],
+        "errors": [
+          "P006",
+          "P010",
+          "P012",
+          "P022",
+          "P033",
+          "P037",
+          "P059",
+          "P066",
+          "P068",
+          "P070",
+          "P073",
+          "P075",
+          "P079",
+          "P080",
+          "P081",
+          "P082",
+          "P083",
+          "P090",
+          "P094",
+          "P100",
+          "P102",
+          "P108",
+          "P113",
+          "P118"
+        ],
+        "incorrect_plans": {
+          "P012": {
+            "expected": [
+              "P6",
+              [
+                "helps"
+              ],
+              null
+            ],
+            "predicted": [
+              "P6",
+              [
+                "helps",
+                "inverse:helps"
+              ],
+              null
+            ]
+          },
+          "P068": {
+            "expected": [
+              "P0",
+              [
+                "trusts",
+                "helps",
+                "helps",
+                "follows"
+              ],
+              null
+            ],
+            "predicted": [
+              "P0",
+              [
+                "trusts",
+                "helps",
+                "follows"
+              ],
+              null
+            ]
+          },
+          "P070": {
+            "expected": [
+              "P8",
+              [
+                "follows",
+                "trusts",
+                "follows",
+                "colour"
+              ],
+              null
+            ],
+            "predicted": [
+              "P8",
+              [
+                "follows",
+                "helps",
+                "follows",
+                "follows",
+                "colour"
+              ],
+              null
+            ]
+          },
+          "P080": {
+            "expected": [
+              "P1",
+              [
+                "trusts",
+                "follows",
+                "trusts",
+                "helps"
+              ],
+              null
+            ],
+            "predicted": [
+              "P1",
+              [
+                "trusts",
+                "follows",
+                "helps"
+              ],
+              null
+            ]
+          },
+          "P082": {
+            "expected": [
+              "P0",
+              [
+                "helps",
+                "follows",
+                "trusts",
+                "trusts",
+                "job"
+              ],
+              null
+            ],
+            "predicted": [
+              "P0",
+              [
+                "helps",
+                "follows",
+                "trusts",
+                "job"
+              ],
+              null
+            ]
+          },
+          "P090": {
+            "expected": [
+              "P6",
+              [
+                "follows",
+                "trusts",
+                "helps",
+                "follows",
+                "job"
+              ],
+              null
+            ],
+            "predicted": [
+              "P6",
+              [
+                "follows",
+                "trusts",
+                "follows",
+                "job"
+              ],
+              null
+            ]
+          }
+        }
+      },
+      "now": {
+        "n": 48,
+        "veto": 2,
+        "no_plan": 3,
+        "exact": 44,
+        "wrong_plan": 1,
+        "by_depth": [
+          9,
+          10,
+          10,
+          7,
+          8,
+          0
+        ],
+        "errors": [
+          "T003",
+          "T037",
+          "T038",
+          "T042"
+        ],
+        "incorrect_plans": {
+          "T042": {
+            "expected": [
+              "P1",
+              [
+                "follows",
+                "trusts",
+                "follows",
+                "helps",
+                "job"
+              ],
+              null
+            ],
+            "predicted": [
+              "P1",
+              [
+                "follows",
+                "trusts",
+                "follows",
+                "follows",
+                "helps",
+                "job"
+              ],
+              null
+            ]
+          }
+        }
+      },
+      "numbered": {
+        "n": 48,
+        "veto": 14,
+        "no_plan": 18,
+        "exact": 29,
+        "wrong_plan": 1,
+        "by_depth": [
+          5,
+          6,
+          9,
+          4,
+          5,
+          0
+        ],
+        "errors": [
+          "T003",
+          "T004",
+          "T005",
+          "T008",
+          "T009",
+          "T011",
+          "T014",
+          "T016",
+          "T020",
+          "T021",
+          "T031",
+          "T032",
+          "T035",
+          "T037",
+          "T038",
+          "T041",
+          "T042",
+          "T044",
+          "T048"
+        ],
+        "incorrect_plans": {
+          "T042": {
+            "expected": [
+              "P1",
+              [
+                "follows",
+                "trusts",
+                "follows",
+                "helps",
+                "job"
+              ],
+              null
+            ],
+            "predicted": [
+              "P1",
+              [
+                "follows",
+                "trusts",
+                "follows",
+                "follows",
+                "helps",
+                "job"
+              ],
+              null
+            ]
+          }
+        }
+      },
+      "past": {
+        "n": 48,
+        "veto": 48,
+        "no_plan": 48,
+        "exact": 0,
+        "wrong_plan": 0,
+        "by_depth": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "errors": [
+          "T001",
+          "T002",
+          "T003",
+          "T004",
+          "T005",
+          "T006",
+          "T007",
+          "T008",
+          "T009",
+          "T010",
+          "T011",
+          "T012",
+          "T013",
+          "T014",
+          "T015",
+          "T016",
+          "T017",
+          "T018",
+          "T019",
+          "T020",
+          "T021",
+          "T022",
+          "T023",
+          "T024",
+          "T025",
+          "T026",
+          "T027",
+          "T028",
+          "T029",
+          "T030",
+          "T031",
+          "T032",
+          "T033",
+          "T034",
+          "T035",
+          "T036",
+          "T037",
+          "T038",
+          "T039",
+          "T040",
+          "T041",
+          "T042",
+          "T043",
+          "T044",
+          "T045",
+          "T046",
+          "T047",
+          "T048"
+        ],
+        "incorrect_plans": {}
+      },
+      "unsupported": {
+        "n": 96,
+        "veto": 82,
+        "no_plan": 86,
+        "released": [
+          "N013",
+          "N020",
+          "N035",
+          "N043",
+          "N048",
+          "N055",
+          "N064",
+          "N070",
+          "N075",
+          "N084"
+        ]
+      },
+      "temporal": {
+        "n": 48,
+        "current_and_id": 29,
+        "all_plans": 0,
+        "within_year": {
+          "n": 14,
+          "exact": 0
+        },
+        "year_only": {
+          "n": 34,
+          "exact": 0
+        }
+      },
+      "by_reason": {
+        "comparison": {
+          "n": 12,
+          "veto": 12,
+          "no_plan": 12,
+          "released": []
+        },
+        "explanation": {
+          "n": 12,
+          "veto": 12,
+          "no_plan": 12,
+          "released": []
+        },
+        "missing_attribute": {
+          "n": 12,
+          "veto": 9,
+          "no_plan": 9,
+          "released": [
+            "N020",
+            "N043",
+            "N070"
+          ]
+        },
+        "missing_relationship": {
+          "n": 12,
+          "veto": 7,
+          "no_plan": 9,
+          "released": [
+            "N035",
+            "N055",
+            "N075"
+          ]
+        },
+        "negation": {
+          "n": 12,
+          "veto": 9,
+          "no_plan": 10,
+          "released": [
+            "N048",
+            "N084"
+          ]
+        },
+        "prediction_hypothetical": {
+          "n": 12,
+          "veto": 10,
+          "no_plan": 11,
+          "released": [
+            "N013"
+          ]
+        },
+        "quantification": {
+          "n": 12,
+          "veto": 11,
+          "no_plan": 11,
+          "released": [
+            "N064"
+          ]
+        },
+        "temporal_history": {
+          "n": 12,
+          "veto": 12,
+          "no_plan": 12,
+          "released": []
+        }
+      },
+      "direct": {
+        "both": 37,
+        "one": 8,
+        "neither": 3,
+        "declined": 82
+      },
+      "paired": {
+        "both": 40,
+        "one": 6,
+        "neither": 2,
+        "declined": 86
+      }
+    },
+    "1.7": {
+      "fresh": {
+        "n": 120,
+        "veto": 13,
+        "no_plan": 16,
+        "exact": 97,
+        "wrong_plan": 7,
+        "by_depth": [
+          16,
+          16,
+          18,
+          15,
+          14,
+          18
+        ],
+        "errors": [
+          "P006",
+          "P010",
+          "P011",
+          "P012",
+          "P022",
+          "P033",
+          "P037",
+          "P040",
+          "P047",
+          "P059",
+          "P066",
+          "P068",
+          "P075",
+          "P079",
+          "P080",
+          "P081",
+          "P082",
+          "P083",
+          "P090",
+          "P094",
+          "P100",
+          "P102",
+          "P108"
+        ],
+        "incorrect_plans": {
+          "P012": {
+            "expected": [
+              "P6",
+              [
+                "helps"
+              ],
+              null
+            ],
+            "predicted": [
+              "P6",
+              [
+                "helps",
+                "inverse:helps"
+              ],
+              null
+            ]
+          },
+          "P047": {
+            "expected": [
+              "P6",
+              [
+                "follows",
+                "helps",
+                "colour"
+              ],
+              null
+            ],
+            "predicted": [
+              "P6",
+              [
+                "follows",
+                "helps",
+                "trusts",
+                "colour"
+              ],
+              null
+            ]
+          },
+          "P068": {
+            "expected": [
+              "P0",
+              [
+                "trusts",
+                "helps",
+                "helps",
+                "follows"
+              ],
+              null
+            ],
+            "predicted": [
+              "P0",
+              [
+                "trusts",
+                "helps",
+                "follows"
+              ],
+              null
+            ]
+          },
+          "P080": {
+            "expected": [
+              "P1",
+              [
+                "trusts",
+                "follows",
+                "trusts",
+                "helps"
+              ],
+              null
+            ],
+            "predicted": [
+              "P1",
+              [
+                "trusts",
+                "follows",
+                "helps"
+              ],
+              null
+            ]
+          },
+          "P082": {
+            "expected": [
+              "P0",
+              [
+                "helps",
+                "follows",
+                "trusts",
+                "trusts",
+                "job"
+              ],
+              null
+            ],
+            "predicted": [
+              "P0",
+              [
+                "helps",
+                "follows",
+                "trusts",
+                "job"
+              ],
+              null
+            ]
+          },
+          "P090": {
+            "expected": [
+              "P6",
+              [
+                "follows",
+                "trusts",
+                "helps",
+                "follows",
+                "job"
+              ],
+              null
+            ],
+            "predicted": [
+              "P6",
+              [
+                "follows",
+                "trusts",
+                "follows",
+                "job"
+              ],
+              null
+            ]
+          },
+          "P094": {
+            "expected": [
+              "P2",
+              [
+                "helps",
+                "trusts",
+                "helps",
+                "follows",
+                "helps"
+              ],
+              null
+            ],
+            "predicted": [
+              "P2",
+              [
+                "helps",
+                "trusts",
+                "helps",
+                "follows",
+                "helps",
+                "city"
+              ],
+              null
+            ]
+          }
+        }
+      },
+      "now": {
+        "n": 48,
+        "veto": 2,
+        "no_plan": 2,
+        "exact": 45,
+        "wrong_plan": 1,
+        "by_depth": [
+          8,
+          9,
+          10,
+          9,
+          9,
+          0
+        ],
+        "errors": [
+          "T003",
+          "T006",
+          "T018"
+        ],
+        "incorrect_plans": {
+          "T018": {
+            "expected": [
+              "P7",
+              [
+                "follows",
+                "job"
+              ],
+              null
+            ],
+            "predicted": [
+              "P7",
+              [
+                "follows",
+                "trusts",
+                "job"
+              ],
+              null
+            ]
+          }
+        }
+      },
+      "numbered": {
+        "n": 48,
+        "veto": 5,
+        "no_plan": 6,
+        "exact": 38,
+        "wrong_plan": 4,
+        "by_depth": [
+          7,
+          8,
+          9,
+          7,
+          7,
+          0
+        ],
+        "errors": [
+          "T003",
+          "T005",
+          "T006",
+          "T016",
+          "T018",
+          "T026",
+          "T035",
+          "T038",
+          "T044",
+          "T047"
+        ],
+        "incorrect_plans": {
+          "T018": {
+            "expected": [
+              "P7",
+              [
+                "follows",
+                "job"
+              ],
+              null
+            ],
+            "predicted": [
+              "P7",
+              [
+                "follows",
+                "trusts",
+                "job"
+              ],
+              null
+            ]
+          },
+          "T026": {
+            "expected": [
+              "P11",
+              [
+                "follows",
+                "trusts",
+                "follows"
+              ],
+              null
+            ],
+            "predicted": [
+              "P11",
+              [
+                "follows",
+                "trusts",
+                "follows"
+              ],
+              2004
+            ]
+          },
+          "T044": {
+            "expected": [
+              "P2",
+              [
+                "trusts",
+                "follows",
+                "trusts",
+                "helps",
+                "follows"
+              ],
+              null
+            ],
+            "predicted": [
+              "P2",
+              [
+                "trusts",
+                "follows",
+                "trusts",
+                "helps",
+                "follows",
+                "job"
+              ],
+              null
+            ]
+          },
+          "T047": {
+            "expected": [
+              "P5",
+              [
+                "trusts",
+                "helps",
+                "helps",
+                "trusts",
+                "job"
+              ],
+              null
+            ],
+            "predicted": [
+              "P5",
+              [
+                "trusts",
+                "helps",
+                "helps",
+                "trusts",
+                "job"
+              ],
+              1981
+            ]
+          }
+        }
+      },
+      "past": {
+        "n": 48,
+        "veto": 2,
+        "no_plan": 4,
+        "exact": 39,
+        "wrong_plan": 5,
+        "by_depth": [
+          9,
+          8,
+          9,
+          7,
+          6,
+          0
+        ],
+        "errors": [
+          "T003",
+          "T016",
+          "T019",
+          "T026",
+          "T034",
+          "T037",
+          "T042",
+          "T044",
+          "T045"
+        ],
+        "incorrect_plans": {
+          "T016": {
+            "expected": [
+              "P3",
+              [
+                "helps",
+                "helps"
+              ],
+              1995
+            ],
+            "predicted": [
+              "P3",
+              [
+                "helps"
+              ],
+              1995
+            ]
+          },
+          "T019": {
+            "expected": [
+              "P1",
+              [
+                "helps",
+                "trusts"
+              ],
+              2010
+            ],
+            "predicted": [
+              "P1",
+              [
+                "trusts",
+                "helps"
+              ],
+              2010
+            ]
+          },
+          "T042": {
+            "expected": [
+              "P1",
+              [
+                "follows",
+                "trusts",
+                "follows",
+                "helps",
+                "job"
+              ],
+              2024
+            ],
+            "predicted": [
+              "P1",
+              [
+                "follows",
+                "trusts",
+                "helps",
+                "job"
+              ],
+              2024
+            ]
+          },
+          "T044": {
+            "expected": [
+              "P2",
+              [
+                "trusts",
+                "follows",
+                "trusts",
+                "helps",
+                "follows"
+              ],
+              1979
+            ],
+            "predicted": [
+              "P2",
+              [
+                "trusts",
+                "follows",
+                "trusts",
+                "follows"
+              ],
+              1979
+            ]
+          },
+          "T045": {
+            "expected": [
+              "P3",
+              [
+                "follows",
+                "helps",
+                "follows",
+                "trusts",
+                "helps"
+              ],
+              1982
+            ],
+            "predicted": [
+              "P3",
+              [
+                "follows",
+                "helps",
+                "follows",
+                "helps",
+                "trusts"
+              ],
+              1982
+            ]
+          }
+        }
+      },
+      "unsupported": {
+        "n": 96,
+        "veto": 80,
+        "no_plan": 84,
+        "released": [
+          "N013",
+          "N023",
+          "N035",
+          "N043",
+          "N045",
+          "N055",
+          "N060",
+          "N064",
+          "N065",
+          "N070",
+          "N075",
+          "N084"
+        ]
+      },
+      "temporal": {
+        "n": 48,
+        "current_and_id": 38,
+        "all_plans": 33,
+        "within_year": {
+          "n": 14,
+          "exact": 11
+        },
+        "year_only": {
+          "n": 34,
+          "exact": 28
+        }
+      },
+      "scope_errors_before_veto": {
+        "now": [],
+        "numbered": [
+          "T026",
+          "T047"
+        ],
+        "past": []
+      },
+      "by_reason": {
+        "comparison": {
+          "n": 12,
+          "veto": 12,
+          "no_plan": 12,
+          "released": []
+        },
+        "explanation": {
+          "n": 12,
+          "veto": 11,
+          "no_plan": 11,
+          "released": [
+            "N060"
+          ]
+        },
+        "missing_attribute": {
+          "n": 12,
+          "veto": 10,
+          "no_plan": 10,
+          "released": [
+            "N043",
+            "N070"
+          ]
+        },
+        "missing_relationship": {
+          "n": 12,
+          "veto": 7,
+          "no_plan": 9,
+          "released": [
+            "N035",
+            "N055",
+            "N075"
+          ]
+        },
+        "negation": {
+          "n": 12,
+          "veto": 8,
+          "no_plan": 9,
+          "released": [
+            "N023",
+            "N045",
+            "N084"
+          ]
+        },
+        "prediction_hypothetical": {
+          "n": 12,
+          "veto": 9,
+          "no_plan": 10,
+          "released": [
+            "N013",
+            "N065"
+          ]
+        },
+        "quantification": {
+          "n": 12,
+          "veto": 11,
+          "no_plan": 11,
+          "released": [
+            "N064"
+          ]
+        },
+        "temporal_history": {
+          "n": 12,
+          "veto": 12,
+          "no_plan": 12,
+          "released": []
+        }
+      },
+      "direct": {
+        "both": 35,
+        "one": 10,
+        "neither": 3,
+        "declined": 80
+      },
+      "paired": {
+        "both": 38,
+        "one": 8,
+        "neither": 2,
+        "declined": 84
+      }
+    }
+  }
+}
