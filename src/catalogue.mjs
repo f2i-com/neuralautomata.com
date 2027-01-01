@@ -25,8 +25,11 @@ function image(id){
   return `<div class="pattern-image"><img loading="lazy" src="@/figures/${id}.${type}" alt=""></div>`;
 }
 
-export function catalogue(icon,items,app=false){
-  const groups=topics(app);
+export function catalogue(icon,items,app=false,omit=[]){
+  // The homepage links to the current Recall app. Recall 4 remains in the archive.
+  const include=id=>!omit.includes(id);
+  const groups=topics(app).map(([title,ids])=>[title,ids.filter(include)]);
+  items=items.filter(([id])=>include(id));
   const slug=name=>name.toLowerCase().replace(/[^a-z]+/g,'-');
   const categories=new Map(groups.flatMap(([title,ids])=>ids.map(id=>[id,title])));
   if(categories.size!==items.length||new Set(items.map(row=>row[0])).size!==items.length)

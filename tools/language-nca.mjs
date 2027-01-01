@@ -1,6 +1,7 @@
 // Publish a hosted copy without changing the frozen offline experiment.
 import {readFileSync} from 'node:fs';
 import {study17} from './study17.mjs';
+import {study19} from './study19.mjs';
 
 const github='https://github.com/f2i-com/neuralautomata.com';
 
@@ -13,7 +14,9 @@ export function buildLanguageLabs(write){
     hosted(write,'1.5','language-nca-one-five','1.4','language-nca-one-four'),
     hosted(write,'1.6','language-nca-one-six','1.5','language-nca-one-five'),
     hosted(write,'1.7','language-nca-one-seven','1.6','language-nca-one-six'),
-    study17(write)
+    study17(write),
+    hosted(write,'1.9','language-nca-one-nine','1.7','language-nca-one-seven'),
+    study19(write)
   ];
 }
 
@@ -22,7 +25,7 @@ function hosted(write,version,slug,previous,previousSlug){
   const asset=file=>readFileSync(new URL(file,viewer));
   const text=file=>asset(file).toString('utf8').replaceAll('\r\n','\n');
   const source=text('index.html');
-  const scripts=[...source.matchAll(/<script src="([\w-]+\.js)"><\/script>/g)].map(m=>m[1]);
+  const scripts=[...source.matchAll(/<script src="((?:[\w-]+\/)*[\w-]+\.js)"><\/script>/g)].map(m=>m[1]);
   write(slug+'.js',scripts.map(text).join('\n;\n'));
   write('downloads/'+slug+'.html',asset('Language NCA '+version+'.html'));
   write(slug+'.css',text('style.css').replaceAll('url("assets/','url("fonts/')+`
@@ -31,14 +34,15 @@ a.brand:hover{color:var(--blue)}
 .resources{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:25px;font-size:14px;font-weight:525}
 .resources a:hover{text-decoration:underline;text-underline-offset:3px}
 `);
-  const studyLinks=version==='1.7'
+  const studyLinks=['1.7','1.9'].includes(version)
     ? `<a href="./study.html">Read the study →</a>
     <a href="../../downloads/${slug}.zip" download="Language-NCA-${version}.zip">Code and results ↓</a>`
     : `<a href="${github}/blob/main/experiments/language-nca-${version}/README.md">Read the study ↗</a>
     <a href="${github}/tree/main/experiments/language-nca-${version}">Code and results ↗</a>`;
   const links=`<div class="resources">
     <a href="../../downloads/${slug}.html" download="Language NCA ${version}.html">Save offline lab ↓</a>
-    ${studyLinks}
+    ${studyLinks}${version==='1.9'?`
+    <a href="${github}/tree/main/experiments/language-nca-${version}">GitHub ↗</a>`:''}
     <a href="../${previousSlug}/index.html">Language NCA ${previous} →</a>
     <a href="../recall-nca-one-eleven/index.html">Recall NCA 1.11 →</a>
   </div>`;

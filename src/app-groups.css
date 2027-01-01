@@ -1,0 +1,35 @@
+.app-groups{padding-block:clamp(36px,4vw,56px);border-top:1px solid var(--line);scroll-margin-top:28px}
+.indexpage .app-groups{padding-bottom:0}
+.patterns .app-groups{margin-top:42px;padding-bottom:0}
+.app-groups .sectionhead{flex-wrap:wrap}
+.app-families{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.app-families:has(details[open]){align-items:start}
+.app-family{display:flex;flex-direction:column;min-width:0;padding:0;border:1px solid var(--line);border-radius:14px;background:white}
+.app-launch{display:block;flex:1;padding:24px 24px 18px;border-radius:14px 14px 0 0}
+.app-launch .mono{color:var(--blue);font-size:12px}
+.app-launch h3,.app-reading,.app-reading a,.app-history a{display:flex;align-items:center}
+.app-launch h3{justify-content:space-between;gap:10px;margin:12px 0;font-size:clamp(21px,1.8vw,27px)}
+.app-launch svg{color:var(--blue);transition:transform .15s}
+.app-launch:hover h3{color:var(--blue)}
+.app-launch:hover svg{transform:translateX(4px)}
+.app-launch p{font-size:16px;line-height:1.55;min-height:4.65em}
+.app-reading{padding:0 24px 22px;flex-wrap:wrap;gap:7px 16px}
+.app-reading a,.app-history a{gap:6px;color:var(--blue);font-size:14px;font-weight:530}
+.app-reading a:hover,.app-history a:hover{text-decoration:underline;text-underline-offset:3px}
+.app-family details{border-top:1px solid var(--line)}
+.app-family summary{padding:15px 24px;font-size:15px;font-weight:540;cursor:pointer}
+.app-family summary:hover,.app-family summary::marker{color:var(--blue)}
+.app-family summary:focus-visible{outline:3px solid #4177ff;outline-offset:-3px}
+.app-history{padding:0 24px 12px}
+.app-history a{justify-content:space-between;padding:9px 0}
+.app-history a+a{border-top:1px solid #edf0f6}
+@media(max-width:1030px){
+  .app-families{gap:14px}
+  .app-launch{padding:19px 17px 16px}
+  .app-reading,.app-history,.app-family summary{padding-inline:17px}
+}
+@media(max-width:875px){
+  .app-families{grid-template-columns:1fr}
+  .app-launch p{min-height:0}
+  .app-reading{padding-bottom:16px}
+}

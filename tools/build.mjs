@@ -20,6 +20,7 @@ const write=(path,data)=>{
 cpSync('public','site',{recursive:true});
 for(const f of ['LICENSE','NOTICE'])cpSync('zipp/'+f,'site/zipp-'+f+'.txt');
 write('mark.svg',mark);
+write('app-groups.css',readFileSync('src/app-groups.css','utf8').replaceAll('\r\n','\n'));
 for(const [name,svg] of Object.entries(art))write('figures/'+name+'.svg',svg);
 await previews(write);
 const conversationStudy=await buildTrials(write);

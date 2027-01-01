@@ -1,0 +1,37 @@
+{
+  "primary": "All four actions correct within the same history on sets with zero exact normalized overlap against the 1.8 and 1.9 writer streams or known panel, pilot and stress wording. Also report classwise accuracy, errors on positives, unwanted changes, and complete source-aware read paths.",
+  "seed": 191842,
+  "blocks": 4,
+  "writer": 11,
+  "replications": [
+    23,
+    47
+  ],
+  "years": [
+    2010,
+    2014,
+    2018,
+    2022
+  ],
+  "cuts": [
+    2012,
+    2016,
+    2020,
+    null
+  ],
+  "order": [
+    "clear",
+    "qualified",
+    "aside",
+    "source"
+  ],
+  "baseline": "Unchanged 1.8 seed 11 writer. Each version is scored on proposals before human review. 1.9 only is applied to the isolated transient XDB test database.",
+  "controls": [
+    "field and order alone",
+    "add 1.8 cue veto to 1.9",
+    "raise assertion cutoff to .999",
+    "identical word bag with confidence moved",
+    "verified versus unverified description"
+  ],
+  "policy": "Use seed 11 at 0.96 assertion, 0.80 field, 0.90 direction. No parameter changes after opening the independent prompts."
+}

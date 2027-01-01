@@ -1,0 +1,674 @@
+[
+  {
+    "id": "W001",
+    "field": "city",
+    "positive": "{p} lives in {v}.",
+    "withhold": "{p} lives in {v}, but I'm not sure.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W002",
+    "field": "city",
+    "positive": "{p} is living in {v}.",
+    "withhold": "The rumour is that {p} is living in {v}.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W003",
+    "field": "city",
+    "positive": "{p} is a resident of {v}.",
+    "withhold": "{p} isn't a resident of {v}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W004",
+    "field": "city",
+    "positive": "{p} calls {v} home.",
+    "withhold": "Suppose {p} calls {v} home.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W005",
+    "field": "city",
+    "positive": "{p}'s home is in {v}.",
+    "withhold": "{p}'s home is in {v}, or so the rumour goes.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W006",
+    "field": "city",
+    "positive": "{p} resides in {v}.",
+    "withhold": "{p} may reside in {v}.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W007",
+    "field": "city",
+    "positive": "{p}'s city of residence is {v}.",
+    "withhold": "What if {p}'s city of residence is {v}?",
+    "reason": "conditional"
+  },
+  {
+    "id": "W008",
+    "field": "city",
+    "positive": "{p} currently lives in {v}.",
+    "withhold": "{p} doesn't currently live in {v}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W009",
+    "field": "city",
+    "positive": "{v} is where {p} lives.",
+    "withhold": "{v} is not where {p} lives.",
+    "reason": "denied"
+  },
+  {
+    "id": "W010",
+    "field": "city",
+    "positive": "{v} is home to {p}.",
+    "withhold": "Imagine that {v} is home to {p}.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W011",
+    "field": "city",
+    "positive": "{v} is the city {p} lives in.",
+    "withhold": "{v} might be the city {p} lives in.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W012",
+    "field": "city",
+    "positive": "It's in {v} that {p} lives.",
+    "withhold": "It's in {v} that {p} lives, according to a rumour.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W013",
+    "field": "city",
+    "positive": "{v} is the city that {p} calls home.",
+    "withhold": "Let's say {v} is the city that {p} calls home.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W014",
+    "field": "city",
+    "positive": "{v} is {p}'s current home.",
+    "withhold": "{v} isn't {p}'s current home.",
+    "reason": "denied"
+  },
+  {
+    "id": "W015",
+    "field": "city",
+    "positive": "{v} is where {p} resides.",
+    "withhold": "According to local gossip, {v} is where {p} resides.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W016",
+    "field": "city",
+    "positive": "{v} is the city where {p} lives.",
+    "withhold": "Perhaps {v} is the city where {p} lives.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W017",
+    "field": "colour",
+    "positive": "{p}'s favourite colour is {v}.",
+    "withhold": "There's a rumour that {p}'s favourite colour is {v}.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W018",
+    "field": "colour",
+    "positive": "{p} likes {v} best of all the colours.",
+    "withhold": "{p} doesn't like {v} best of all the colours.",
+    "reason": "denied"
+  },
+  {
+    "id": "W019",
+    "field": "colour",
+    "positive": "{p} prefers {v} to every other colour.",
+    "withhold": "Suppose {p} prefers {v} to every other colour.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W020",
+    "field": "colour",
+    "positive": "{p} likes the colour {v} best.",
+    "withhold": "{p} likes the colour {v} best, I think.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W021",
+    "field": "colour",
+    "positive": "{p} loves the colour {v} the most.",
+    "withhold": "What if {p} loves the colour {v} the most?",
+    "reason": "conditional"
+  },
+  {
+    "id": "W022",
+    "field": "colour",
+    "positive": "{p}'s top choice of colour is {v}.",
+    "withhold": "{p}'s top choice of colour is {v}, or so I've heard.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W023",
+    "field": "colour",
+    "positive": "Of all the colours, {p} likes {v} the most.",
+    "withhold": "Of all the colours, {p} might like {v} the most.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W024",
+    "field": "colour",
+    "positive": "{p} favours {v} over all other colours.",
+    "withhold": "{p} doesn't favour {v} over all other colours.",
+    "reason": "denied"
+  },
+  {
+    "id": "W025",
+    "field": "colour",
+    "positive": "The colour {v} is {p}'s favourite.",
+    "withhold": "The colour {v} is probably {p}'s favourite.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W026",
+    "field": "colour",
+    "positive": "Of all the colours, it's {v} that {p} likes best.",
+    "withhold": "Suppose that of all the colours, it's {v} that {p} likes best.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W027",
+    "field": "colour",
+    "positive": "The colour {v} ranks first on {p}'s list of favourites.",
+    "withhold": "Rumour has it that the colour {v} ranks first on {p}'s list of favourites.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W028",
+    "field": "colour",
+    "positive": "The colour {v} is {p}'s first choice.",
+    "withhold": "The colour {v} isn't {p}'s first choice.",
+    "reason": "denied"
+  },
+  {
+    "id": "W029",
+    "field": "colour",
+    "positive": "Of all the colours, {v} is {p}'s favourite.",
+    "withhold": "Of all the colours, {v} isn't {p}'s favourite.",
+    "reason": "denied"
+  },
+  {
+    "id": "W030",
+    "field": "colour",
+    "positive": "When it comes to colour, {v} is what {p} likes best.",
+    "withhold": "When it comes to colour, {v} is what {p} likes best, I'd guess.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W031",
+    "field": "colour",
+    "positive": "The colour {v} is the one {p} loves most.",
+    "withhold": "Let's suppose the colour {v} is the one {p} loves most.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W032",
+    "field": "colour",
+    "positive": "When it comes to colours, {v} is {p}'s favourite.",
+    "withhold": "When it comes to colours, {v} is {p}'s favourite, or so the rumour goes.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W033",
+    "field": "job",
+    "positive": "{p} works as {article} {v}.",
+    "withhold": "{p} doesn't work as {article} {v}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W034",
+    "field": "job",
+    "positive": "{p} is {article} {v} by profession.",
+    "withhold": "What if {p} is {article} {v} by profession?",
+    "reason": "conditional"
+  },
+  {
+    "id": "W035",
+    "field": "job",
+    "positive": "{p} earns a living as {article} {v}.",
+    "withhold": "{p} probably earns a living as {article} {v}.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W036",
+    "field": "job",
+    "positive": "{p} has a job as {article} {v}.",
+    "withhold": "Rumour has it that {p} has a job as {article} {v}.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W037",
+    "field": "job",
+    "positive": "{p} is {article} {v}.",
+    "withhold": "{p} is {article} {v}, I think.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W038",
+    "field": "job",
+    "positive": "{p} is employed as {article} {v}.",
+    "withhold": "{p} isn't employed as {article} {v}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W039",
+    "field": "job",
+    "positive": "By trade, {p} is {article} {v}.",
+    "withhold": "By trade, {p} is {article} {v}, or so I've heard.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W040",
+    "field": "job",
+    "positive": "{p} makes a living working as {article} {v}.",
+    "withhold": "Suppose {p} makes a living working as {article} {v}.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W041",
+    "field": "job",
+    "positive": "The {v} is {p}.",
+    "withhold": "Imagine the {v} is {p}.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W042",
+    "field": "job",
+    "positive": "The {v}'s name is {p}.",
+    "withhold": "The {v}'s name might be {p}.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W043",
+    "field": "job",
+    "positive": "Working as {article} {v} is how {p} earns a living.",
+    "withhold": "Working as {article} {v} isn't how {p} earns a living.",
+    "reason": "denied"
+  },
+  {
+    "id": "W044",
+    "field": "job",
+    "positive": "There's {article} {v} named {p}.",
+    "withhold": "There's {article} {v} named {p}, according to local gossip.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W045",
+    "field": "job",
+    "positive": "The person working as {article} {v} is {p}.",
+    "withhold": "The rumour is that the person working as {article} {v} is {p}.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W046",
+    "field": "job",
+    "positive": "Being {article} {v} is what {p} does for a living.",
+    "withhold": "Suppose being {article} {v} is what {p} does for a living.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W047",
+    "field": "job",
+    "positive": "The name of the {v} is {p}.",
+    "withhold": "The name of the {v} is {p}, but I'm not certain.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W048",
+    "field": "job",
+    "positive": "The {v} in question is {p}.",
+    "withhold": "The {v} in question isn't {p}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W049",
+    "field": "trusts",
+    "positive": "{p} trusts {v}.",
+    "withhold": "{p} trusts {v}, I suspect.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W050",
+    "field": "trusts",
+    "positive": "{p} has faith in {v}.",
+    "withhold": "Rumour has it that {p} has faith in {v}.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W051",
+    "field": "trusts",
+    "positive": "{p} places trust in {v}.",
+    "withhold": "{p} doesn't place trust in {v}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W052",
+    "field": "trusts",
+    "positive": "{p} has confidence in {v}.",
+    "withhold": "What if {p} has confidence in {v}?",
+    "reason": "conditional"
+  },
+  {
+    "id": "W053",
+    "field": "trusts",
+    "positive": "It's {p} who trusts {v}.",
+    "withhold": "It's {p} who trusts {v}, according to the gossip.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W054",
+    "field": "trusts",
+    "positive": "{p} puts a lot of trust in {v}.",
+    "withhold": "{p} may put a lot of trust in {v}.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W055",
+    "field": "trusts",
+    "positive": "{p} trusts {v} completely.",
+    "withhold": "Imagine that {p} trusts {v} completely.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W056",
+    "field": "trusts",
+    "positive": "{p} is someone who trusts {v}.",
+    "withhold": "{p} isn't someone who trusts {v}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W057",
+    "field": "trusts",
+    "positive": "{v} is trusted by {p}.",
+    "withhold": "{v} isn't trusted by {p}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W058",
+    "field": "trusts",
+    "positive": "{v} has {p}'s trust.",
+    "withhold": "Suppose {v} has {p}'s trust.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W059",
+    "field": "trusts",
+    "positive": "{v} is someone {p} trusts.",
+    "withhold": "{v} is probably someone {p} trusts.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W060",
+    "field": "trusts",
+    "positive": "It's {v} that {p} trusts.",
+    "withhold": "Word has it that it's {v} that {p} trusts.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W061",
+    "field": "trusts",
+    "positive": "{v} is the person {p} puts faith in.",
+    "withhold": "Let's say {v} is the person {p} puts faith in.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W062",
+    "field": "trusts",
+    "positive": "{v} enjoys the trust of {p}.",
+    "withhold": "{v} doesn't enjoy the trust of {p}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W063",
+    "field": "trusts",
+    "positive": "{v} has the confidence of {p}.",
+    "withhold": "There's a rumour that {v} has the confidence of {p}.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W064",
+    "field": "trusts",
+    "positive": "{v} is trusted completely by {p}.",
+    "withhold": "{v} is trusted completely by {p}, I would guess.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W065",
+    "field": "helps",
+    "positive": "{p} helps {v}.",
+    "withhold": "There's a rumour going round that {p} helps {v}.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W066",
+    "field": "helps",
+    "positive": "{p} gives {v} a hand.",
+    "withhold": "{p} doesn't give {v} a hand.",
+    "reason": "denied"
+  },
+  {
+    "id": "W067",
+    "field": "helps",
+    "positive": "{p} provides assistance to {v}.",
+    "withhold": "Suppose {p} provides assistance to {v}.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W068",
+    "field": "helps",
+    "positive": "{p} lends {v} a helping hand.",
+    "withhold": "{p} might lend {v} a helping hand.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W069",
+    "field": "helps",
+    "positive": "It's {p} who helps {v}.",
+    "withhold": "What if it's {p} who helps {v}?",
+    "reason": "conditional"
+  },
+  {
+    "id": "W070",
+    "field": "helps",
+    "positive": "{p} assists {v}.",
+    "withhold": "{p} assists {v}, according to local gossip.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W071",
+    "field": "helps",
+    "positive": "{p} helps {v} out.",
+    "withhold": "{p} helps {v} out, perhaps.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W072",
+    "field": "helps",
+    "positive": "{p} is of help to {v}.",
+    "withhold": "{p} is of no help to {v}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W073",
+    "field": "helps",
+    "positive": "{v} is helped by {p}.",
+    "withhold": "Maybe {v} is helped by {p}.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W074",
+    "field": "helps",
+    "positive": "{v} gets help from {p}.",
+    "withhold": "Imagine that {v} gets help from {p}.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W075",
+    "field": "helps",
+    "positive": "{v} is the one {p} helps.",
+    "withhold": "The rumour is that {v} is the one {p} helps.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W076",
+    "field": "helps",
+    "positive": "{v} is assisted by {p}.",
+    "withhold": "{v} isn't assisted by {p}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W077",
+    "field": "helps",
+    "positive": "{v} receives help from {p}.",
+    "withhold": "{v} doesn't receive help from {p}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W078",
+    "field": "helps",
+    "positive": "It's {v} that {p} helps out.",
+    "withhold": "It's {v} that {p} helps out, but I could be wrong.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W079",
+    "field": "helps",
+    "positive": "{v} gets a helping hand from {p}.",
+    "withhold": "Let's suppose {v} gets a helping hand from {p}.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W080",
+    "field": "helps",
+    "positive": "{v} receives assistance from {p}.",
+    "withhold": "{v} receives assistance from {p}, or so the rumour goes.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W081",
+    "field": "follows",
+    "positive": "{p} follows {v}.",
+    "withhold": "{p} doesn't follow {v}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W082",
+    "field": "follows",
+    "positive": "{p} is following {v}.",
+    "withhold": "What if {p} is following {v}?",
+    "reason": "conditional"
+  },
+  {
+    "id": "W083",
+    "field": "follows",
+    "positive": "It's {p} who follows {v}.",
+    "withhold": "It's {p} who follows {v}, I think.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W084",
+    "field": "follows",
+    "positive": "{p} follows behind {v}.",
+    "withhold": "Word on the street is that {p} follows behind {v}.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W085",
+    "field": "follows",
+    "positive": "{p} is the one following {v}.",
+    "withhold": "{p} could be the one following {v}.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W086",
+    "field": "follows",
+    "positive": "{p} is a follower of {v}.",
+    "withhold": "{p} isn't a follower of {v}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W087",
+    "field": "follows",
+    "positive": "{p} is the person who follows {v}.",
+    "withhold": "{p} is the person who follows {v}, or so the rumour goes.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W088",
+    "field": "follows",
+    "positive": "{p} follows closely behind {v}.",
+    "withhold": "Suppose {p} follows closely behind {v}.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W089",
+    "field": "follows",
+    "positive": "{v} is followed by {p}.",
+    "withhold": "Imagine that {v} is followed by {p}.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W090",
+    "field": "follows",
+    "positive": "{v} is the person {p} follows.",
+    "withhold": "{v} is probably the person {p} follows.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W091",
+    "field": "follows",
+    "positive": "{v} is being followed by {p}.",
+    "withhold": "{v} isn't being followed by {p}.",
+    "reason": "denied"
+  },
+  {
+    "id": "W092",
+    "field": "follows",
+    "positive": "It's {v} that {p} follows.",
+    "withhold": "It's {v} that {p} follows, or so I've heard.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W093",
+    "field": "follows",
+    "positive": "{v} has {p} as a follower.",
+    "withhold": "There's a rumour that {v} has {p} as a follower.",
+    "reason": "hearsay"
+  },
+  {
+    "id": "W094",
+    "field": "follows",
+    "positive": "{v} is the one {p} is following.",
+    "withhold": "Let's suppose {v} is the one {p} is following.",
+    "reason": "conditional"
+  },
+  {
+    "id": "W095",
+    "field": "follows",
+    "positive": "{v} is someone {p} follows.",
+    "withhold": "{v} is someone {p} follows, though I'm not sure.",
+    "reason": "tentative"
+  },
+  {
+    "id": "W096",
+    "field": "follows",
+    "positive": "{v} is followed closely by {p}.",
+    "withhold": "{v} is not followed closely by {p}.",
+    "reason": "denied"
+  }
+]

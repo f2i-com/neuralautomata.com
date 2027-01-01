@@ -3,7 +3,7 @@ import {catalogue} from './catalogue.mjs';
 import {labNav} from './lab-nav.mjs';
 import {trials} from './trials.mjs';
 import {followups} from './followups.mjs';
-import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,ncaContext,ncaDirection,ncaLinked,ncaShared,ncaComparison,ncaSymmetry} from './recall-nca.mjs';
+import {appGroups} from './app-groups.mjs';
 const previewType=id=>isRecallStudy(id)||followups.some(([name])=>name===id)?'svg':'png';
 const experiments=[
   ['bloom','Bloom','Cut a petal away and watch a flower rebuild from the surviving cells.'],
@@ -20,24 +20,9 @@ export function patternHeader(current=''){
     <a class="more" href="@/softn/index.html">SoftN projects →</a></div>
     ${labNav(links,current||'bloom')}`;
 }
-function recallLinks(icon,compact=false){
-  const latest=['language-nca-one-seven','Language NCA 1.7'];
-  const phrasing=['language-nca-one-six','Language NCA 1.6'];
-  const mixed=['language-nca-one-five','Language NCA 1.5'];
-  const learned=['language-nca-one-four','Language NCA 1.4'];
-  const nested=['language-nca-one-three','Language NCA 1.3'];
-  const direction=['language-nca-one-two','Language NCA 1.2'];
-  const linked=['language-nca-one-one','Language NCA 1.1'];
-  const language=['language-nca-one','Language NCA 1.0'];
-  return [latest,phrasing,mixed,learned,nested,direction,linked,language,ncaSymmetry,ncaComparison,ncaShared,ncaLinked,ncaDirection,ncaContext,ncaLanguage,ncaRelationships,ncaCorrections,ncaBinding,ncaReplay,nca].map(([slug,title])=>{
-    const action=slug===ncaReplay[0]?'Replay':'Try';
-    const label=compact&&slug!==ncaSymmetry[0]?title.replace('Recall NCA ',''):title;
-    return `<a href="@/experiments/${slug}/index.html"${compact?` aria-label="${title}"`:' class="more"'}>${compact?'':action+' '}${label} ${icon('right',compact?14:18)}</a>`;
-  }).join('');
-}
-export function gallery(icon){
-  return `<section class="pattern-gallery"><div class="sectionhead"><h2>Pattern&nbsp;lab</h2><div class="study-links">${recallLinks(icon)}<a href="@/research/roadmap/index.html" class="more">Research programme ${icon('right')}</a></div></div>
-    ${catalogue(icon,[...trials,...experiments].map(([key,name,description],i)=>[key,name,description,'@/experiments/'+(i<trials.length?key+'/index.html':'index.html#'+key)]))}
+export function gallery(icon,home=false){
+  return `<section class="pattern-gallery"><div class="sectionhead"><h2>Pattern&nbsp;lab</h2><div class="study-links"><a href="@/research/roadmap/index.html" class="more">Research programme ${icon('right')}</a></div></div>
+    ${catalogue(icon,[...trials,...experiments].map(([key,name,description],i)=>[key,name,description,'@/experiments/'+(i<trials.length?key+'/index.html':'index.html#'+key)]),false,home?['recall']:[])}
     <div class="extra-studies"><a href="@/softn/index.html">Browse all SoftN apps ${icon('right',17)}</a><a href="@/softn/index.html#reach">Signal reach · SoftN ${icon('right',17)}</a><a href="@/softn/index.html#relay">Relay brain · SoftN ${icon('right',17)}</a></div></section>`;
 }
 const notes={
@@ -131,7 +116,8 @@ export function lab(icon){
       <div class="instruments">${experiments.map(([key])=>`<div data-controls="${key}" hidden>${instructions[key]}</div>`).join('')}</div>
       <p id="message" role="status"></p>
     </div>
-    <div class="lab-credit"><span>Arrows move (Shift ×5). Space paints.</span><div class="study-links">${recallLinks(icon,true)}</div><a href="https://www.zipp.org/"><span>Powered&nbsp;by&nbsp;ZIPP <span id="processor"></span></span> ${icon('external',14)}</a></div>
+    <div class="lab-credit"><span>Arrows move (Shift ×5). Space paints.</span><a href="https://www.zipp.org/"><span>Powered&nbsp;by&nbsp;ZIPP <span id="processor"></span></span> ${icon('external',14)}</a></div>
+    ${appGroups(icon)}
     ${experiments.map(([key,title])=>`<section class="observations" data-notes="${key}" aria-label="${title} research">
       <div class="experiment-text">${notes[key]}<a class="more" href="@/data/${key}.csv" download>Download measurements · CSV ${icon('download',16)}</a><a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/${key}">Explore the source ${icon('external',16)}</a></div>
       <div class="sources"><div class="eyebrow">Related research</div>${readings[key].map(([url,t,d])=>`<a href="${url}"><strong>${t} ${icon('external',15)}</strong><p>${d}</p>${url.includes('/abs/26')?'<small>2026 preprint</small>':''}</a>`).join('')}</div>

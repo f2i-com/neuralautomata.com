@@ -1,6 +1,6 @@
 import {roadmap} from './roadmap.mjs';
 import {paper} from './chat-paper.mjs';
-import {hasSixTwo,hasSixThree} from './recall-writers.mjs';
+import {appGroups} from './app-groups.mjs';
 import {studies, repo, nativeLab, f2i} from './content.mjs';
 import {trials,trialPage} from './trials.mjs';
 import {softn,apps} from './softn.mjs';
@@ -53,7 +53,7 @@ ${script?.startsWith('recall')?'<link rel="stylesheet" href="@/recall-labs.css">
 ${script==="patterns"||trials.some(([key])=>key===script)?'<link rel="stylesheet" href="@/patterns.css"><link rel="stylesheet" href="@/trials.css">':''}
 ${script==="player"?'<link rel="stylesheet" href="@/player.css">':path==='research/recall-chat/index.html'?'<link rel="stylesheet" href="@/chat-paper.css">':''}
 ${['patterns','player'].includes(script)||trials.some(([key])=>key===script)?'<link rel="stylesheet" href="@/lab-nav.css">':''}
-${main.includes('data-catalogue')?'<link rel="stylesheet" href="@/catalogue.css"><script defer src="@/catalogue.js"></script>':''}
+${main.includes('class="app-groups"')?'<link rel="stylesheet" href="@/app-groups.css">':''}${main.includes('data-catalogue')?'<link rel="stylesheet" href="@/catalogue.css"><script defer src="@/catalogue.js"></script>':''}
 <script defer src="@/site.js"></script>${script!=='recall-conversation'&&(script==='patterns'||trials.some(([key])=>key===script))?'<script defer src="@/compare.js"></script>':''}${script?`<script defer src="@/${script}.js"></script>`:''}
 </head><body>${header(path)}<main id="main">${main}</main>${footer()}</body></html>`.replaceAll('@/',base)];
 };
@@ -89,36 +89,22 @@ function home(){
     <p>Drag the cube or use the arrow keys to rotate it. Pause, step by one generation, reset the view or shuffle the starting pattern.</p>
     <p>On this 27 × 27 × 27 grid, a fixed core stays alive. Each other cell counts its 26 neighbours. A live cell survives with 10 to 21 neighbours. An empty cell turns on with 12, 14 or 16. The small cubes floating outside the grid are decorative.</p>
     <p><a href="${zipp}">ZIPP</a> runs this hand-written rule. The <a href="@/playground/index.html">playground</a> lets you try the trained models.</p></dialog>
-    ${chatFeature()}
+    ${appGroups(icon,true)}
     <section id="research" class="selected">
       <div class="sectionhead"><h2>Selected research</h2><div class="study-links"><a class="more" href="@/softn/index.html?category=selected-research">Try in SoftN ${icon('right')}</a><a class="more" href="@/research/index.html">View all research ${icon('right')}</a></div></div>
       ${cards(selected)}
     </section>
-    ${gallery(icon)}
+    ${gallery(icon,true)}
     <section class="strip"><div><span class="eyebrow">Browser playground</span><h2>Change one thing.<br>See what follows.</h2></div>
       <div><p>Erase a memory, turn up the sampling temperature or move a patch of noise. Run the trained models locally in your browser with <a href="${zipp}">ZIPP</a>.</p><a href="@/playground/index.html" class="more">Open playground ${icon('right')}</a></div>
     </section>
   </div>`,'automaton');
 }
-function chatFeature(){
-  if(hasSixThree)return `<section class="strip"><div><span class="eyebrow">Recall 6.3 · 50M</span><h2>Can it follow the conversation?</h2></div>
-      <div><p>Tell Recall “I’m based in Perth. Nora calls Cairns home.” Ask “Which city is Nora in?” and then “And me?” Try your own wording, change the subject and come back to Nora. The model runs on your device with ZIPP in SoftN.</p>
-      <div class="study-links"><a class="more" href="@/softn/index.html#recall-six-three">Try Recall 6.3 ${icon('right')}</a>${hasSixTwo?`<a class="more" href="@/softn/index.html#recall-six-two">Try Recall 6.2 ${icon('right')}</a>`:''}<a class="more" href="https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/recall-six/v63">Training and results ${icon('external')}</a><a class="more" href="@/research/recall-chat/index.html">Original paper ${icon('right')}</a></div></div>
-    </section>`;
-  if(hasSixTwo)return `<section class="strip"><div><span class="eyebrow">Recall 6.2 · 50M</span><h2>Who lives where?</h2></div>
-      <div><p>Tell Recall “I live in Perth. Nora lives in Cairns.” Ask where Nora lives, then “What about me?” See which facts it uses and choose what to keep. The model runs on your device with ZIPP in SoftN.</p>
-      <div class="study-links"><a class="more" href="@/softn/index.html#recall-six-two">Try Recall 6.2 ${icon('right')}</a><a class="more" href="@/softn/index.html#recall-chat">Original chat ${icon('right')}</a><a class="more" href="@/research/recall-chat/index.html">Technical paper ${icon('right')}</a></div></div>
-    </section>`;
-  return `<section class="strip"><div><span class="eyebrow">Recall Chat · 50M</span><h2>Can it follow a<br>change of plan?</h2></div>
-      <div><p>Chat with our language model trained from scratch. Hide the earlier messages and ask again. The whole model runs on your device in SoftN.</p>
-      <div class="study-links"><a class="more" href="@/softn/index.html#recall-chat">Open chat ${icon('right')}</a><a class="more" href="@/research/recall-chat/index.html">Technical paper ${icon('right')}</a></div></div>
-    </section>`;
-}
 function research(){
   return page('research/index.html','Research','Studies of memory, language and patterns in small neural systems. Inspect the controls, measurements and limits of each experiment.',`
   <div class="wrap indexpage">
     <div class="intro"><div class="eyebrow">Neural Automata</div><h1>Research</h1><p>Change one rule or input at a time and see how it affects a whole system of cells.</p></div>
-    ${chatFeature()}
+    ${appGroups(icon)}
     <section><div class="sectionhead"><h2>Interactive studies</h2><a class="more" href="@/playground/index.html">Open playground ${icon('right')}</a></div>${cards(selected)}</section>
     ${gallery(icon)}
     <section><div class="sectionhead"><h2>Research notes</h2></div>${cards(studies.filter(s=>!s.experiment))}</section>
