@@ -18,10 +18,7 @@ export function verifyLanguage28(){
     ['study.html','-study','study.html'],
     ['review.html','-review','response/review.html']
   ];
-  for(const folder of ['','research/','experiments/']){
-    const index=read(folder+'index.html');
-    for(const [page] of pages)assert.ok(index.includes(path+page));
-  }
+  for(const folder of ['research/','experiments/'])assert.ok(read(folder+'index.html').includes(path+'index.html'));
   for(const [page,suffix,file] of pages){
     const html=read(path+page);
     const url='https://neuralautomata.com/'+path+(suffix?page:'');

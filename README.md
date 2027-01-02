@@ -6,6 +6,12 @@ This repository contains the source for [neuralautomata.com](https://neuralautom
 
 ## Experiments
 
+**[Language NCA 2.9](experiments/language-nca-2.9/)**
+
+[Compare two messages](https://neuralautomata.com/experiments/language-nca-two-nine/) and teach the chat which changes in wording matter. Meaning matching is optional and runs locally.
+
+On 200 held-out messages, the chat reused the intended personal reply for 16 of 80 paraphrases, up from 1 in 2.8. It also triggered 2 unwanted replies in 120 other messages, up from 0. [Explore the decisions](https://neuralautomata.com/experiments/language-nca-two-nine/study.html), [read the methods](experiments/language-nca-2.9/METHOD.md) or [download the offline apps, code and results](https://neuralautomata.com/downloads/language-nca-two-nine.zip).
+
 **[Language NCA 2.8](experiments/language-nca-2.8/)**
 
 [Set a conditional follow-up](https://neuralautomata.com/experiments/language-nca-two-eight/) and see how the chat handles an interruption, an improvement and a later drop. The [five experiments](https://neuralautomata.com/experiments/language-nca-two-eight/study.html) show which requests fired, which were missed and how the wording checks affected personal lessons.
