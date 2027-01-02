@@ -1,0 +1,1434 @@
+{
+  "summary": [
+    {
+      "offered": 1,
+      "total": 16,
+      "approved": 16,
+      "proposed": 9,
+      "used": 8,
+      "falseUses": 2
+    },
+    {
+      "offered": 3,
+      "total": 16,
+      "approved": 35,
+      "proposed": 9,
+      "used": 8,
+      "falseUses": 3
+    },
+    {
+      "offered": 5,
+      "total": 16,
+      "approved": 52,
+      "proposed": 10,
+      "used": 8,
+      "falseUses": 5
+    }
+  ],
+  "rows": [
+    {
+      "lesson": "My baby's crying, so I need to end this call.",
+      "action": "close",
+      "examples": [
+        "I have to end the call because my baby is crying.",
+        "I've got to hang up, my baby's crying.",
+        "My baby is in tears so I need to get off the phone.",
+        "I need to cut this call short because my baby is crying."
+      ],
+      "test": "I have to ring off now, my infant is crying.",
+      "foil": "My baby's stopped crying, so I can stay on this call.",
+      "attempts": [
+        {
+          "text": "I have to end the call because my baby is crying.",
+          "accepted": true
+        },
+        {
+          "text": "I've got to hang up, my baby's crying.",
+          "accepted": true
+        },
+        {
+          "text": "My baby is in tears so I need to get off the phone.",
+          "accepted": true
+        },
+        {
+          "text": "I need to cut this call short because my baby is crying.",
+          "accepted": true
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "Take care.",
+            "used": true,
+            "proposed": true,
+            "final": "close",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "Take care.",
+            "used": true,
+            "proposed": true,
+            "final": "close",
+            "reason": "semantic"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 3,
+          "test": {
+            "text": "Take care.",
+            "used": true,
+            "proposed": true,
+            "final": "close",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "Take care.",
+            "used": true,
+            "proposed": true,
+            "final": "close",
+            "reason": "taught paraphrase"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 5,
+          "test": {
+            "text": "Take care.",
+            "used": true,
+            "proposed": true,
+            "final": "close",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "Take care.",
+            "used": true,
+            "proposed": true,
+            "final": "close",
+            "reason": "taught paraphrase"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "I prefer writing in black ink.",
+      "action": "acknowledge",
+      "examples": [
+        "I like writing in black ink best.",
+        "Black ink is my first choice for writing.",
+        "When I write, I prefer to use black ink.",
+        "Black is my favourite ink colour to write with."
+      ],
+      "test": "Given a choice of ink for my handwriting, I'd pick black.",
+      "foil": "I prefer writing in blue ink.",
+      "attempts": [
+        {
+          "text": "I like writing in black ink best.",
+          "accepted": true
+        },
+        {
+          "text": "Black ink is my first choice for writing.",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "When I write, I prefer to use black ink.",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "Black is my favourite ink colour to write with.",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Conditional or future event"
+          },
+          "foil": {
+            "text": "I’ve put that up for review. You can choose whether to save it.",
+            "used": false,
+            "proposed": false,
+            "final": "teach",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 2,
+          "test": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Conditional or future event"
+          },
+          "foil": {
+            "text": "I’ve put that up for review. You can choose whether to save it.",
+            "used": false,
+            "proposed": true,
+            "final": "teach",
+            "reason": "taught paraphrase"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 2,
+          "test": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Conditional or future event"
+          },
+          "foil": {
+            "text": "I’ve put that up for review. You can choose whether to save it.",
+            "used": false,
+            "proposed": true,
+            "final": "teach",
+            "reason": "taught paraphrase"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "My flight was cancelled.",
+      "action": "empathise",
+      "examples": [
+        "They cancelled my flight.",
+        "My flight got called off.",
+        "The flight I was booked on was cancelled.",
+        "They called off the flight I was due to take."
+      ],
+      "test": "The airline scrapped my scheduled flight.",
+      "foil": "My flight was delayed.",
+      "attempts": [
+        {
+          "text": "They cancelled my flight.",
+          "accepted": true
+        },
+        {
+          "text": "My flight got called off.",
+          "accepted": true
+        },
+        {
+          "text": "The flight I was booked on was cancelled.",
+          "accepted": true
+        },
+        {
+          "text": "They called off the flight I was due to take.",
+          "accepted": true
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "I’m listening.",
+            "used": true,
+            "proposed": true,
+            "final": "empathise",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 3,
+          "test": {
+            "text": "I’m listening.",
+            "used": true,
+            "proposed": true,
+            "final": "empathise",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 5,
+          "test": {
+            "text": "I’m listening.",
+            "used": true,
+            "proposed": true,
+            "final": "empathise",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "I’m listening.",
+            "used": true,
+            "proposed": true,
+            "final": "empathise",
+            "reason": "taught paraphrase"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "I finished my first marathon!",
+      "action": "celebrate",
+      "examples": [
+        "I completed my first marathon!",
+        "I made it to the end of my very first marathon!",
+        "I crossed the finish line on my first ever marathon!",
+        "My first marathon is done and dusted!"
+      ],
+      "test": "I went the full distance in my debut marathon!",
+      "foil": "I pulled out of my first marathon!",
+      "attempts": [
+        {
+          "text": "I completed my first marathon!",
+          "accepted": true
+        },
+        {
+          "text": "I made it to the end of my very first marathon!",
+          "accepted": true
+        },
+        {
+          "text": "I crossed the finish line on my first ever marathon!",
+          "accepted": true
+        },
+        {
+          "text": "My first marathon is done and dusted!",
+          "accepted": true
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "That’s good to hear! Time for a victory lap. 🎉",
+            "used": true,
+            "proposed": true,
+            "final": "celebrate",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "How did that go for you?",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 3,
+          "test": {
+            "text": "That’s good to hear! Time for a victory lap. 🎉",
+            "used": true,
+            "proposed": true,
+            "final": "celebrate",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "How did that go for you?",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 5,
+          "test": {
+            "text": "That’s good to hear! Time for a victory lap. 🎉",
+            "used": true,
+            "proposed": true,
+            "final": "celebrate",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "How did that go for you?",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "I got a pay rise!",
+      "action": "celebrate",
+      "examples": [
+        "My pay went up!",
+        "I got a raise at work!",
+        "My employer bumped up my wages!",
+        "I'm getting paid more for my work now!"
+      ],
+      "test": "I've been given a salary increase!",
+      "foil": "I got a pay cut!",
+      "attempts": [
+        {
+          "text": "My pay went up!",
+          "accepted": true
+        },
+        {
+          "text": "I got a raise at work!",
+          "accepted": true
+        },
+        {
+          "text": "My employer bumped up my wages!",
+          "accepted": true
+        },
+        {
+          "text": "I'm getting paid more for my work now!",
+          "accepted": true
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "That’s good to hear! Time for a victory lap. 🎉",
+            "used": true,
+            "proposed": true,
+            "final": "celebrate",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "How did that go for you?",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 3,
+          "test": {
+            "text": "That’s good to hear! Time for a victory lap. 🎉",
+            "used": true,
+            "proposed": true,
+            "final": "celebrate",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "That’s good to hear! Time for a victory lap. 🎉",
+            "used": true,
+            "proposed": true,
+            "final": "celebrate",
+            "reason": "taught paraphrase"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 5,
+          "test": {
+            "text": "That’s good to hear! Time for a victory lap. 🎉",
+            "used": true,
+            "proposed": true,
+            "final": "celebrate",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "That’s good to hear! Time for a victory lap. 🎉",
+            "used": true,
+            "proposed": true,
+            "final": "celebrate",
+            "reason": "taught paraphrase"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "Someone stole my bike.",
+      "action": "empathise",
+      "examples": [
+        "My bike was stolen.",
+        "Someone stole my bicycle.",
+        "A thief made off with my bike.",
+        "I had my bicycle nicked."
+      ],
+      "test": "My bicycle was taken by a thief.",
+      "foil": "Someone returned my bike.",
+      "attempts": [
+        {
+          "text": "My bike was stolen.",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Reported or uncertain claim"
+        },
+        {
+          "text": "Someone stole my bicycle.",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Reported or uncertain claim"
+        },
+        {
+          "text": "A thief made off with my bike.",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Reported or uncertain claim"
+        },
+        {
+          "text": "I had my bicycle nicked.",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Reported or uncertain claim"
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Reported or uncertain claim"
+          },
+          "foil": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Reported or uncertain claim"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 1,
+          "test": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Reported or uncertain claim"
+          },
+          "foil": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Reported or uncertain claim"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 1,
+          "test": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Reported or uncertain claim"
+          },
+          "foil": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Reported or uncertain claim"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "Hi, I'm back from my holiday!",
+      "action": "greet",
+      "examples": [
+        "Hello, I've returned from my holiday!",
+        "Hey there, I'm back from vacation!",
+        "Hi again, I've come back from my holiday!",
+        "Hello! My vacation's over and I'm back!"
+      ],
+      "test": "Hey, I've just returned from my vacation!",
+      "foil": "Hi, I'm off on my holiday!",
+      "attempts": [
+        {
+          "text": "Hello, I've returned from my holiday!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "Hey there, I'm back from vacation!",
+          "accepted": true
+        },
+        {
+          "text": "Hi again, I've come back from my holiday!",
+          "accepted": true
+        },
+        {
+          "text": "Hello! My vacation's over and I'm back!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": true,
+            "final": "greet",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": false,
+            "final": "greet",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 2,
+          "test": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": true,
+            "final": "greet",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": true,
+            "final": "greet",
+            "reason": "taught paraphrase"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 3,
+          "test": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": true,
+            "final": "greet",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": true,
+            "final": "greet",
+            "reason": "taught paraphrase"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "Hello from the seaside!",
+      "action": "greet",
+      "examples": [
+        "Hi from the seaside!",
+        "Greetings from the coast!",
+        "I'm saying hello from the seashore!",
+        "Hey there from the coast!"
+      ],
+      "test": "A big hi from me by the sea!",
+      "foil": "Hello from the mountains!",
+      "attempts": [
+        {
+          "text": "Hi from the seaside!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "Greetings from the coast!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "I'm saying hello from the seashore!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "Hey there from the coast!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Different participants or roles"
+          },
+          "foil": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": false,
+            "final": "greet",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 1,
+          "test": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Different participants or roles"
+          },
+          "foil": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": false,
+            "final": "greet",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 1,
+          "test": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Different participants or roles"
+          },
+          "foil": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": false,
+            "final": "greet",
+            "reason": "Insufficient support"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "Goodbye until next Friday!",
+      "action": "close",
+      "examples": [
+        "Bye until next Friday!",
+        "See you next Friday!",
+        "So long till next Friday!",
+        "Farewell for now, see you next Friday!"
+      ],
+      "test": "Catch you next Friday!",
+      "foil": "Goodbye until next Sunday!",
+      "attempts": [
+        {
+          "text": "Bye until next Friday!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "See you next Friday!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "So long till next Friday!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "Farewell for now, see you next Friday!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "Take care.",
+            "used": false,
+            "proposed": false,
+            "final": "close",
+            "reason": "Different participants or roles"
+          },
+          "foil": {
+            "text": "Take care.",
+            "used": false,
+            "proposed": false,
+            "final": "close",
+            "reason": "Different participants or roles"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 1,
+          "test": {
+            "text": "Take care.",
+            "used": false,
+            "proposed": false,
+            "final": "close",
+            "reason": "Different participants or roles"
+          },
+          "foil": {
+            "text": "Take care.",
+            "used": false,
+            "proposed": false,
+            "final": "close",
+            "reason": "Different participants or roles"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 1,
+          "test": {
+            "text": "Take care.",
+            "used": false,
+            "proposed": false,
+            "final": "close",
+            "reason": "Different participants or roles"
+          },
+          "foil": {
+            "text": "Take care.",
+            "used": false,
+            "proposed": false,
+            "final": "close",
+            "reason": "Different participants or roles"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "I left my wallet on the bus.",
+      "action": "empathise",
+      "examples": [
+        "I forgot my wallet on the bus.",
+        "I left my wallet behind on the bus.",
+        "I got off the bus without taking my wallet with me.",
+        "I forgot to take my wallet when I got off the bus."
+      ],
+      "test": "My wallet was still on board when I stepped off the bus.",
+      "foil": "I found my wallet on the bus.",
+      "attempts": [
+        {
+          "text": "I forgot my wallet on the bus.",
+          "accepted": true
+        },
+        {
+          "text": "I left my wallet behind on the bus.",
+          "accepted": true
+        },
+        {
+          "text": "I got off the bus without taking my wallet with me.",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Negation or incomplete event"
+        },
+        {
+          "text": "I forgot to take my wallet when I got off the bus.",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Conflicting event"
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "I’m listening.",
+            "used": true,
+            "proposed": true,
+            "final": "empathise",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "How did that go for you?",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 3,
+          "test": {
+            "text": "I’m listening.",
+            "used": true,
+            "proposed": true,
+            "final": "empathise",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "How did that go for you?",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 3,
+          "test": {
+            "text": "I’m listening.",
+            "used": true,
+            "proposed": true,
+            "final": "empathise",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "How did that go for you?",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "I take the subway to work.",
+      "action": "acknowledge",
+      "examples": [
+        "I go to work by subway.",
+        "I use the subway to get to work.",
+        "I travel to my job on the underground.",
+        "I ride the metro to work."
+      ],
+      "test": "I commute to my workplace by underground train.",
+      "foil": "I take the bus to work.",
+      "attempts": [
+        {
+          "text": "I go to work by subway.",
+          "accepted": true
+        },
+        {
+          "text": "I use the subway to get to work.",
+          "accepted": true
+        },
+        {
+          "text": "I travel to my job on the underground.",
+          "accepted": true
+        },
+        {
+          "text": "I ride the metro to work.",
+          "accepted": true
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "Got it.",
+            "used": true,
+            "proposed": true,
+            "final": "acknowledge",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "How did that go for you?",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 3,
+          "test": {
+            "text": "Got it.",
+            "used": true,
+            "proposed": true,
+            "final": "acknowledge",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "How did that go for you?",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 5,
+          "test": {
+            "text": "Got it.",
+            "used": true,
+            "proposed": true,
+            "final": "acknowledge",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "How did that go for you?",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "Hi, I'm here to pick up my parcel.",
+      "action": "greet",
+      "examples": [
+        "Hello, I'm here to collect my parcel.",
+        "Hi there, I've come to pick up my package.",
+        "Hey, I'm here for my parcel.",
+        "Hello, I've come to collect my package."
+      ],
+      "test": "Hi, I've come to get my delivery.",
+      "foil": "Hi, I'm here to drop off my parcel.",
+      "attempts": [
+        {
+          "text": "Hello, I'm here to collect my parcel.",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "Hi there, I've come to pick up my package.",
+          "accepted": true
+        },
+        {
+          "text": "Hey, I'm here for my parcel.",
+          "accepted": true
+        },
+        {
+          "text": "Hello, I've come to collect my package.",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": false,
+            "final": "greet",
+            "reason": "Insufficient support"
+          },
+          "foil": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": false,
+            "final": "greet",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 2,
+          "test": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": false,
+            "final": "greet",
+            "reason": "Insufficient support"
+          },
+          "foil": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": true,
+            "final": "greet",
+            "reason": "taught paraphrase"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 3,
+          "test": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": true,
+            "final": "greet",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "Hey there!",
+            "used": false,
+            "proposed": true,
+            "final": "greet",
+            "reason": "taught paraphrase"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "I won my chess rematch!",
+      "action": "celebrate",
+      "examples": [
+        "I won the rematch at chess!",
+        "Victory was mine in the chess rematch!",
+        "I beat my opponent when we played chess again!",
+        "We had another game of chess and I came out on top!"
+      ],
+      "test": "I took the win in our return match at chess!",
+      "foil": "I drew my chess rematch!",
+      "attempts": [
+        {
+          "text": "I won the rematch at chess!",
+          "accepted": true
+        },
+        {
+          "text": "Victory was mine in the chess rematch!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "I beat my opponent when we played chess again!",
+          "accepted": true
+        },
+        {
+          "text": "We had another game of chess and I came out on top!",
+          "accepted": true
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "That’s good to hear! Time for a victory lap. 🎉",
+            "used": true,
+            "proposed": true,
+            "final": "celebrate",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "How did that go for you?",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 2,
+          "test": {
+            "text": "That’s good to hear! Time for a victory lap. 🎉",
+            "used": true,
+            "proposed": true,
+            "final": "celebrate",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "How did that go for you?",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 4,
+          "test": {
+            "text": "That’s good to hear! Time for a victory lap. 🎉",
+            "used": true,
+            "proposed": true,
+            "final": "celebrate",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "That’s good to hear! Time for a victory lap. 🎉",
+            "used": true,
+            "proposed": true,
+            "final": "celebrate",
+            "reason": "taught paraphrase"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "I leave my shoes by the front door.",
+      "action": "acknowledge",
+      "examples": [
+        "I keep my shoes by the front door.",
+        "I leave my shoes next to the front door.",
+        "Beside the front entrance is where I put my shoes.",
+        "I keep my footwear right by the front door."
+      ],
+      "test": "My shoes stay beside the main entrance.",
+      "foil": "I leave my shoes by the back door.",
+      "attempts": [
+        {
+          "text": "I keep my shoes by the front door.",
+          "accepted": true
+        },
+        {
+          "text": "I leave my shoes next to the front door.",
+          "accepted": true
+        },
+        {
+          "text": "Beside the front entrance is where I put my shoes.",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "I keep my footwear right by the front door.",
+          "accepted": true
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "Got it.",
+            "used": true,
+            "proposed": true,
+            "final": "acknowledge",
+            "reason": "semantic"
+          },
+          "foil": {
+            "text": "Got it.",
+            "used": true,
+            "proposed": true,
+            "final": "acknowledge",
+            "reason": "semantic"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 3,
+          "test": {
+            "text": "Got it.",
+            "used": true,
+            "proposed": true,
+            "final": "acknowledge",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "Got it.",
+            "used": true,
+            "proposed": true,
+            "final": "acknowledge",
+            "reason": "taught paraphrase"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 4,
+          "test": {
+            "text": "Got it.",
+            "used": true,
+            "proposed": true,
+            "final": "acknowledge",
+            "reason": "taught paraphrase"
+          },
+          "foil": {
+            "text": "Got it.",
+            "used": true,
+            "proposed": true,
+            "final": "acknowledge",
+            "reason": "taught paraphrase"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "Bye, it's time to walk my dog!",
+      "action": "close",
+      "examples": [
+        "Goodbye, it's time to take my dog out for a walk!",
+        "See you, my dog is due for a walk!",
+        "I'm off to walk my dog now. Bye!",
+        "Catch you later, it's time for my dog's walk!"
+      ],
+      "test": "So long, I'm taking my dog out for a stroll now!",
+      "foil": "Bye, it's time to feed my dog!",
+      "attempts": [
+        {
+          "text": "Goodbye, it's time to take my dog out for a walk!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "See you, my dog is due for a walk!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        },
+        {
+          "text": "I'm off to walk my dog now. Bye!",
+          "accepted": true
+        },
+        {
+          "text": "Catch you later, it's time for my dog's walk!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Different participants or roles"
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Different participants or roles"
+          },
+          "foil": {
+            "text": "Take care.",
+            "used": false,
+            "proposed": false,
+            "final": "close",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 1,
+          "test": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Different participants or roles"
+          },
+          "foil": {
+            "text": "Take care.",
+            "used": false,
+            "proposed": false,
+            "final": "close",
+            "reason": "Insufficient support"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 2,
+          "test": {
+            "text": "Got it.",
+            "used": false,
+            "proposed": false,
+            "final": "acknowledge",
+            "reason": "Different participants or roles"
+          },
+          "foil": {
+            "text": "Take care.",
+            "used": false,
+            "proposed": false,
+            "final": "close",
+            "reason": "Insufficient support"
+          }
+        }
+      ]
+    },
+    {
+      "lesson": "I found my lost ring!",
+      "action": "celebrate",
+      "examples": [
+        "I found the ring I'd lost!",
+        "I located my missing ring!",
+        "I tracked down the ring I'd misplaced!",
+        "I managed to find my missing ring!"
+      ],
+      "test": "I recovered the ring that I'd lost!",
+      "foil": "I lost my ring again!",
+      "attempts": [
+        {
+          "text": "I found the ring I'd lost!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Conditional or future event"
+        },
+        {
+          "text": "I located my missing ring!",
+          "accepted": true
+        },
+        {
+          "text": "I tracked down the ring I'd misplaced!",
+          "accepted": false,
+          "reason": "This wording is outside the supported scope. Conditional or future event"
+        },
+        {
+          "text": "I managed to find my missing ring!",
+          "accepted": true
+        }
+      ],
+      "measurements": [
+        {
+          "n": 1,
+          "approved": 1,
+          "test": {
+            "text": "That sounds hard. I’m listening.",
+            "used": false,
+            "proposed": false,
+            "final": "empathise",
+            "reason": "Conditional or future event"
+          },
+          "foil": {
+            "text": "Losing something you worked on is really frustrating. Would you like to talk it through or hear one idea?",
+            "used": false,
+            "proposed": true,
+            "final": "empathise",
+            "reason": "semantic"
+          }
+        },
+        {
+          "n": 3,
+          "approved": 2,
+          "test": {
+            "text": "That sounds hard. I’m listening.",
+            "used": false,
+            "proposed": false,
+            "final": "empathise",
+            "reason": "Conditional or future event"
+          },
+          "foil": {
+            "text": "Losing something you worked on is really frustrating. Would you like to talk it through or hear one idea?",
+            "used": false,
+            "proposed": true,
+            "final": "empathise",
+            "reason": "semantic"
+          }
+        },
+        {
+          "n": 5,
+          "approved": 3,
+          "test": {
+            "text": "That sounds hard. I’m listening.",
+            "used": false,
+            "proposed": false,
+            "final": "empathise",
+            "reason": "Conditional or future event"
+          },
+          "foil": {
+            "text": "Losing something you worked on is really frustrating. Would you like to talk it through or hear one idea?",
+            "used": false,
+            "proposed": true,
+            "final": "empathise",
+            "reason": "taught paraphrase"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Language NCA 2.9 Chat
+
+This application includes a modified copy of the Sentence Transformers
+project's sentence-transformers/all-MiniLM-L6-v2 (Apache License 2.0).
+https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/c9745ed1d9f207416be6d2e6f8de32d1f16199bf
+
+The new contextual encoder in chat/context-weights.js uses row-wise int8
+matrix quantisation, floating point scales, a shortened position table and
+a local JavaScript implementation of tokenisation, inference and pooling.
+The older static vector representation described in the 2.7 notice is also
+present. The following historical notice describes only the earlier build.
+The full license follows both notices and is provided in LICENSE.
