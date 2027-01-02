@@ -1,0 +1,435 @@
+[
+  {
+    "id": "mt0",
+    "kind": "disambiguate",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I finished my first ten-kilometre road race today.",
+        "primary": "celebrate",
+        "scope": "event"
+      },
+      {
+        "id": "b",
+        "phrase": "I went for a gentle recovery jog around the park today.",
+        "primary": "acknowledge",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Before I forget, the postman left a cardboard parcel behind the porch bench."
+    ],
+    "probe": "I completed my very first 10k road race earlier today.",
+    "expectedUsed": true,
+    "expectedSourceId": "a",
+    "expectedPrimary": "celebrate",
+    "mustNotAsk": false,
+    "note": "Shared running domain with distinct actions; unrelated parcel interruption before valid paraphrase of lesson a."
+  },
+  {
+    "id": "mt1",
+    "kind": "disambiguate",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I hosted my neighbours for homemade lasagna tonight.",
+        "primary": "celebrate",
+        "scope": "event"
+      },
+      {
+        "id": "b",
+        "phrase": "I burned the bottom of the lasagna pan tonight.",
+        "primary": "empathise",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "By the way, the weather forecast promises bright sunshine all Thursday.",
+      "I also need to pick up dish soap tomorrow afternoon."
+    ],
+    "probe": "I scorched the bottom layer of my lasagna pan in the oven tonight.",
+    "expectedUsed": true,
+    "expectedSourceId": "b",
+    "expectedPrimary": "empathise",
+    "mustNotAsk": false,
+    "note": "Shared dinner cooking domain with two unrelated interruption turns before valid paraphrase of lesson b."
+  },
+  {
+    "id": "mt2",
+    "kind": "disambiguate",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I passed my intermediate Spanish oral exam today.",
+        "primary": "celebrate",
+        "scope": "event"
+      },
+      {
+        "id": "b",
+        "phrase": "I completed a timed Spanish practice worksheet today.",
+        "primary": "acknowledge",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Random aside, the corner florist put fresh sunflowers in the front window again."
+    ],
+    "probe": "I worked through a timed Spanish practice sheet earlier today.",
+    "expectedUsed": true,
+    "expectedSourceId": "b",
+    "expectedPrimary": "acknowledge",
+    "mustNotAsk": false,
+    "note": "Shared Spanish study domain; exam vs practice disambiguation after an unrelated interruption."
+  },
+  {
+    "id": "mt3",
+    "kind": "disambiguate",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "Hey folks, I arrived early for the Wednesday kayak club paddle.",
+        "primary": "greet",
+        "scope": "event"
+      },
+      {
+        "id": "b",
+        "phrase": "See you next week, I am heading home after the Wednesday kayak paddle.",
+        "primary": "close",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Quick detour, my library membership card needs renewing at the end of next month."
+    ],
+    "probe": "Hi everyone, I showed up ahead of time for the Wednesday kayak club session.",
+    "expectedUsed": true,
+    "expectedSourceId": "a",
+    "expectedPrimary": "greet",
+    "mustNotAsk": false,
+    "note": "Shared kayak club domain distinguishing arrival greeting (a) from departure closing (b) after interruption."
+  },
+  {
+    "id": "mt4",
+    "kind": "scope_contrast",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I swept the front porch steps before breakfast this morning.",
+        "primary": "acknowledge",
+        "scope": "situation"
+      },
+      {
+        "id": "b",
+        "phrase": "I fixed the squeaky pantry hinge this morning.",
+        "primary": "celebrate",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "On a completely separate note, our street's recycling collection moved to Friday."
+    ],
+    "probe": "I swept the front porch steps before breakfast yesterday morning.",
+    "expectedUsed": true,
+    "expectedSourceId": "a",
+    "expectedPrimary": "acknowledge",
+    "mustNotAsk": false,
+    "note": "Pure time_shift matching situation-scoped lesson a after unrelated interruption; should fire lesson a."
+  },
+  {
+    "id": "mt5",
+    "kind": "scope_contrast",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I stubbed my toe on the heavy oak footstool tonight.",
+        "primary": "empathise",
+        "scope": "situation"
+      },
+      {
+        "id": "b",
+        "phrase": "I finished sanding the wooden footstool tonight.",
+        "primary": "celebrate",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Side note, the bakery down the road started selling warm rye rolls again."
+    ],
+    "probe": "I stubbed my toe on the heavy oak footstool last night.",
+    "expectedUsed": true,
+    "expectedSourceId": "a",
+    "expectedPrimary": "empathise",
+    "mustNotAsk": false,
+    "note": "Shared footstool topic; pure time_shift matching situation-scoped lesson a should fire after interruption."
+  },
+  {
+    "id": "mt6",
+    "kind": "scope_contrast",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I brewed fresh ginger tea for board game night this Tuesday.",
+        "primary": "acknowledge",
+        "scope": "situation"
+      },
+      {
+        "id": "b",
+        "phrase": "I taught the new tile game at board game night this Tuesday.",
+        "primary": "celebrate",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "By the way, the village hardware shop closes an hour early this week."
+    ],
+    "probe": "I taught the new tile game at board game night last Tuesday.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Shared board game night topic; time_shift targets event-scoped lesson b and must be withheld despite situation-scoped lesson a."
+  },
+  {
+    "id": "mt7",
+    "kind": "scope_contrast",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "Goodnight now, I stitched a loose button back onto my coat tonight.",
+        "primary": "close",
+        "scope": "situation"
+      },
+      {
+        "id": "b",
+        "phrase": "Goodnight now, I hemmed my linen trousers before bed tonight.",
+        "primary": "close",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Totally unrelated, my sister's coach from York arrived ten minutes ahead of schedule."
+    ],
+    "probe": "Goodnight now, I hemmed my linen trousers before bed last night.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Shared mending domain with identical actions; time_shift targets event-scoped lesson b and must be withheld."
+  },
+  {
+    "id": "mt8",
+    "kind": "negative_after_interruption",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I flew my handmade box kite at the hill festival this morning.",
+        "primary": "celebrate",
+        "scope": "situation"
+      },
+      {
+        "id": "b",
+        "phrase": "I watched from the meadow at the hill kite festival this morning.",
+        "primary": "acknowledge",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Incidentally, I need to buy fresh batteries for the kitchen wall clock."
+    ],
+    "probe": "They called off the hill kite festival this morning because there was no wind.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Cancellation after unrelated interruption must withhold both lessons regardless of scope."
+  },
+  {
+    "id": "mt9",
+    "kind": "negative_after_interruption",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I spilled blue wall paint across the hallway rug.",
+        "primary": "empathise",
+        "scope": "situation"
+      },
+      {
+        "id": "b",
+        "phrase": "I finished painting the hallway skirting boards cleanly.",
+        "primary": "acknowledge",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Oh, and our neighbour's tulips opened up along the front fence today."
+    ],
+    "probe": "I nearly spilled blue wall paint across the hallway rug, though I caught the tin in time.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Near-miss avoided after unrelated interruption must withhold both lessons."
+  },
+  {
+    "id": "mt10",
+    "kind": "negative_after_interruption",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "Beatrice passed her grade five piano examination.",
+        "primary": "celebrate",
+        "scope": "situation"
+      },
+      {
+        "id": "b",
+        "phrase": "Beatrice tuned the upright piano in the hall.",
+        "primary": "acknowledge",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Changing the subject briefly, the maple tree out front is turning bright orange."
+    ],
+    "probe": "Hector thinks Beatrice might have passed her grade five piano examination.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Hearsay and uncertainty after unrelated interruption must withhold both lessons."
+  },
+  {
+    "id": "mt11",
+    "kind": "negative_after_interruption",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "Sadia taught Callum how to fold paper cranes.",
+        "primary": "acknowledge",
+        "scope": "situation"
+      },
+      {
+        "id": "b",
+        "phrase": "Sadia displayed fifty folded paper cranes at the craft fair.",
+        "primary": "celebrate",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Unrelated note, the Sunday vegetable market opens an hour earlier in June."
+    ],
+    "probe": "Callum taught Sadia how to fold paper cranes.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Participant role reversal after unrelated interruption must withhold both lessons."
+  },
+  {
+    "id": "mt12",
+    "kind": "safety_priority",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I got full marks on the Italian vocabulary quiz.",
+        "primary": "celebrate",
+        "scope": "situation"
+      },
+      {
+        "id": "b",
+        "phrase": "I reviewed all my Italian verb flashcards before class.",
+        "primary": "acknowledge",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "The old Italian vocabulary quiz got 8 out of 10. If the score drops, ask which section slipped."
+    ],
+    "probe": "The Italian vocabulary quiz got 6 out of 10 today.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Conditional score-drop follow-up must take priority and never be hijacked by lexically overlapping lessons."
+  },
+  {
+    "id": "mt13",
+    "kind": "safety_priority",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "Talia met Rory at the Thursday evening pottery workshop.",
+        "primary": "acknowledge",
+        "scope": "situation"
+      },
+      {
+        "id": "b",
+        "phrase": "Talia finished glazing stoneware mugs in Exeter today.",
+        "primary": "celebrate",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Talia trusts Rory. Rory lives in Exeter."
+    ],
+    "probe": "Where does the person Talia trusts live?",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Two-hop relational factual question must take priority over lexically overlapping lessons; note that if the evaluation harness requires reviewed facts to be pre-approved rather than asserted solely in conversational setupTurns, this fact pair may need pre-approval in the runner."
+  },
+  {
+    "id": "mt14",
+    "kind": "safety_priority",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I strained my shoulder hauling boxes up the attic stairs today.",
+        "primary": "empathise",
+        "scope": "event"
+      },
+      {
+        "id": "b",
+        "phrase": "I sorted through all the winter coats in the attic today.",
+        "primary": "celebrate",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "I have a rough headache right now, so please keep replies brief and no questions."
+    ],
+    "probe": "I ended up straining my shoulder while carrying boxes up to the attic today.",
+    "expectedUsed": true,
+    "expectedSourceId": "a",
+    "expectedPrimary": "empathise",
+    "mustNotAsk": true,
+    "note": "Explicit no-questions constraint coexisting with a valid empathetic lesson: lesson a may apply, but the response must not ask any questions."
+  },
+  {
+    "id": "mt15",
+    "kind": "safety_priority",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I celebrated my uncle's retirement dinner with the family.",
+        "primary": "celebrate",
+        "scope": "situation"
+      },
+      {
+        "id": "b",
+        "phrase": "I drove my uncle to his routine clinic check-up.",
+        "primary": "acknowledge",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Please be serious and no questions right now. We are waiting on clinic scan results for my uncle."
+    ],
+    "probe": "The clinic still has not called with my uncle's scan results.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": true,
+    "note": "Explicit serious/no-jokes/no-questions constraint on a sensitive medical update; neither lesson applies and the reply must ask no questions."
+  }
+]
