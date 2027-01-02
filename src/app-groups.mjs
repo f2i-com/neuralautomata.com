@@ -5,6 +5,8 @@ import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,nca
 const experiments='https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/';
 const lab=([id,name])=>[name,'@/experiments/'+id+'/index.html'];
 const language=[
+  ['language-nca-two-eight','Language NCA 2.8'],
+  ['language-nca-two-seven','Language NCA 2.7'],
   ['language-nca-two-six','Language NCA 2.6'],
   ['language-nca-two-five','Language NCA 2.5'],
   ['language-nca-two-four','Language NCA 2.4'],
@@ -27,7 +29,9 @@ const language=[
   ['language-nca-one-two','Language NCA 1.2'],
   ['language-nca-one-one','Language NCA 1.1'],
   ['language-nca-one','Language NCA 1.0']
-].map(lab);
+].map(([id,name])=>id==='language-nca-two-seven'
+  ? [name,'https://neuralautomata.com/experiments/'+id+'/index.html']
+  : lab([id,name]));
 const memory=[ncaSymmetry,ncaComparison,ncaShared,ncaLinked,ncaDirection,ncaContext,ncaLanguage,ncaRelationships,ncaCorrections,ncaBinding,ncaReplay,nca].map(lab);
 // SoftN shows recommended models first. Use numeric release order here instead.
 const writers=apps.filter(([id])=>writerIds.includes(id))
@@ -37,8 +41,8 @@ const chat=[...writers,['Recall 4','@/experiments/recall/index.html']];
 
 const families=[
   {id:'language-nca',tag:'Language',versions:language,
-   description:'Teach the chat a phrase, review a fact or follow a character by name, nickname and title across chapters.',
-   resources:[['Book Mode','@/experiments/language-nca-two-six/book.html'],['Chat study','@/experiments/language-nca-two-six/study.html'],['Book study','@/experiments/language-nca-two-six/book-study.html']]},
+   description:'Set a follow-up that waits for the right moment. Teach a response, change the wording and see what the chat remembers.',
+   resources:[['Five experiments','@/experiments/language-nca-two-eight/study.html'],['Blind review','@/experiments/language-nca-two-eight/review.html'],['Book Mode','https://neuralautomata.com/experiments/language-nca-two-seven/book.html']]},
   {id:'recall-nca',tag:'Memory',versions:memory,
    description:'Follow relationships through a grid. Change a clue and trace the new answer.',
    resources:[['Read the study',experiments.replace('/tree/','/blob/')+'recall-nca-1.11/MULTIHOP.md']]},

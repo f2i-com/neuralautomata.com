@@ -6,6 +6,14 @@ This repository contains the source for [neuralautomata.com](https://neuralautom
 
 ## Experiments
 
+**[Language NCA 2.8](experiments/language-nca-2.8/)**
+
+[Set a conditional follow-up](https://neuralautomata.com/experiments/language-nca-two-eight/) and see how the chat handles an interruption, an improvement and a later drop. The [five experiments](https://neuralautomata.com/experiments/language-nca-two-eight/study.html) show which requests fired, which were missed and how the wording checks affected personal lessons.
+
+[Compare replies anonymously](https://neuralautomata.com/experiments/language-nca-two-eight/review.html) or [download the offline apps, code and results](https://neuralautomata.com/downloads/language-nca-two-eight.zip).
+
+The controller waited on all 66 non-drops and asked on all 55 drops in the score sweep. On the last independently written panel, it missed all 20 eligible requests. After grammar changes it caught 13 on reuse. [Read the methods](experiments/language-nca-2.8/METHOD.md).
+
 **[Language NCA 2.6](experiments/language-nca-2.6/)**
 
 [Chat](https://neuralautomata.com/experiments/language-nca-two-six/) can learn a response to a phrase and read short notes. Review each fact, correct it and follow the sources. In [Book Mode](https://neuralautomata.com/experiments/language-nca-two-six/book.html), try tracking a character across chapters by name, nickname, title and pronoun.

@@ -1,3 +1,4 @@
+import {language28} from './study28.mjs';
 import {language26} from './study26.mjs';
 import {language25} from './study25.mjs';
 import {language24} from './study24.mjs';
@@ -49,7 +50,8 @@ export function buildLanguageLabs(write){
     ...language23(write),
     ...language24(write),
     ...language25(write),
-    ...language26(write)
+    ...language26(write),
+    ...language28(write)
   ];
 }
 
