@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "size": "10m",
+    "width": 288,
+    "ffn": 1424,
+    "modules": {
+      "emb": 2359296,
+      "enc": 4610304,
+      "en": 288,
+      "dec": 2969280,
+      "dn": 288,
+      "head": 12672,
+      "span": 1152,
+      "cells": 16384
+    },
+    "total": 9969664,
+    "trainable": 9969664,
+    "graph": 9953280,
+    "grid": 9969664,
+    "hybrid": 9969664
+  },
+  "seed": 11,
+  "steps": 256,
+  "batch": 88,
+  "precision": "torch.bfloat16",
+  "contrast": true,
+  "inputs": {
+    "runs/streams.json": "dc208453de41a71980bc280cf3166b1a0ee7920375cdd9d05c76e9d77363870a",
+    "runs/data/manifest.json": "70c26f27ba3dabb0c03b43393a0aa3b10a52cf74c961ddb89c7713d959966651",
+    "runs/vocab.json": "3c0be08f32f3757f9aa5baa8de7e7de1283ec096a6a9a166a7ae2b955c05e86f",
+    "runs/train.npz": "c9d3d66b7fee15ee948b896bf55c12bdbe2f8f2a7488f8cf2071ff87a19fc7bb",
+    "runs/dev.npz": "f497344350c523a8102e6d91aae1548ee8a09799258a9c093e948345faeb2616",
+    "reading/train.py": "7db1f351236c3b0f26292ef527b1915dbf47c72d15d4906d42a3355e19f57b11",
+    "reading/schema.py": "8e01b0066219d5e59d0e4dd623941f77e9b168fa55b103825fab18e89b717ac1",
+    "reading/model.py": "627a2dd2113dae0bb67fd0d9c93c84126367f52213bb95d8682196674e606e28",
+    "reading/cache.py": "866cfe1ecadf6634ebebe717fc4b96ff53ed6d4226985db91e8a5d60fc0ee152"
+  },
+  "sampler": "07cfeb7d2a116c5463e8ed0b25827db1bc377d388bad6b07683e72fd83e156bf",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 5090",
+  "tokens": 1031233,
+  "seconds": 11.659038299985696,
+  "gpu_hours": 0.0032386217499960268,
+  "peak_bytes": 940336640,
+  "throughput": 88449.23341586975,
+  "sha": "6f456139cebc1dd29a6aa8dd4362b1fed21d26fb71ad7243a6d8a8f39b65f9eb",
+  "best_sha": "a5ef660484a7c584f2ead3e1811ea92ebea8e5edc3c777fa6c1c6e174899dde6",
+  "history": [
+    {
+      "step": 256,
+      "loss": [
+        0.14466586709022522,
+        0.09874112159013748,
+        0.37670519948005676,
+        0.9515393376350403,
+        0.5247414708137512
+      ],
+      "dev": [
+        0.8510000109672546,
+        0.968999981880188,
+        0.9610000252723694,
+        0.9629999995231628,
+        0.9990000128746033,
+        0.8759999871253967
+      ],
+      "elapsed": 11.659038299985696,
+      "tokens": 1031233
+    }
+  ]
+}

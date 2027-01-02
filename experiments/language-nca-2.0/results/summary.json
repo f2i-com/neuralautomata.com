@@ -1,0 +1,3837 @@
+{
+  "status": "12 of 12 runs complete · strict scores on synthetic test worlds",
+  "selection": "5m",
+  "rows": [
+    {
+      "size": "5m",
+      "n": 3,
+      "extraction": 0.5578333333333333,
+      "context": 0.851,
+      "semantic": 0.8086461640211642,
+      "reasoning": 0.8751205790785446,
+      "response": 0.8694310967944028,
+      "mean": 0.792406234645489,
+      "dialogue": 0.09899999999999999,
+      "passage": 0.4444593348183502,
+      "plain": 0.7596719859388353,
+      "graph": 0.8751205790785446,
+      "grid": 0.695120266054353,
+      "hybrid": 0.8562095170892595,
+      "readers": {
+        "passage": 0.4444593348183502,
+        "plain": 0.7596719859388353,
+        "graph": 0.8751205790785446,
+        "grid": 0.695120266054353,
+        "hybrid": 0.8562095170892595
+      },
+      "seeds": [
+        {
+          "seed": 11,
+          "extraction": 0.562,
+          "context": 0.851,
+          "semantic": 0.7954781746031746,
+          "reasoning": 0.8576335319400841,
+          "response": 0.8519440496559422,
+          "mean": 0.7836111512398402,
+          "dialogue": 0.001,
+          "passage": 0.43826938150802397,
+          "plain": 0.7521063833673842,
+          "graph": 0.8576335319400841,
+          "grid": 0.6883467722553728,
+          "hybrid": 0.8399838654180768,
+          "support": 0.9712073709130462,
+          "false_assertions": 0.02879262908695374,
+          "abstentions": 0.9054821867321867,
+          "coverage": 0.8531113537117904,
+          "successful_coverage": 0.8285480349344978,
+          "relation_f1": 0.9746564340531858,
+          "evidence_f1": 0.9746564340531858,
+          "mention_f1": 0.9708352656258051,
+          "errors": {
+            "passed": 27634,
+            "relation": 2022,
+            "extraction": 1350,
+            "reference": 1000,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 23,
+          "extraction": 0.556,
+          "context": 0.851,
+          "semantic": 0.7648710317460317,
+          "reasoning": 0.8585879677934126,
+          "response": 0.852898485509271,
+          "mean": 0.776671497009743,
+          "dialogue": 0.0,
+          "passage": 0.429748442898373,
+          "plain": 0.738178652370199,
+          "graph": 0.8585879677934126,
+          "grid": 0.6734580973955301,
+          "hybrid": 0.8390462080704888,
+          "support": 0.9716320998550085,
+          "false_assertions": 0.02836790014499149,
+          "abstentions": 0.8888974201474201,
+          "coverage": 0.8658842794759826,
+          "successful_coverage": 0.84132096069869,
+          "relation_f1": 0.9739239149848187,
+          "evidence_f1": 0.9739239149848187,
+          "mention_f1": 0.9698798287688896,
+          "errors": {
+            "passed": 27652,
+            "relation": 2504,
+            "extraction": 1350,
+            "reference": 500,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 47,
+          "extraction": 0.5555,
+          "context": 0.851,
+          "semantic": 0.8655892857142857,
+          "reasoning": 0.9091402375021369,
+          "response": 0.903450755217995,
+          "mean": 0.8169360556868835,
+          "dialogue": 0.296,
+          "passage": 0.4653601800486534,
+          "plain": 0.7887309220789231,
+          "graph": 0.9091402375021369,
+          "grid": 0.7235559285121558,
+          "hybrid": 0.889598477779213,
+          "support": 0.9724349157733537,
+          "false_assertions": 0.027565084226646247,
+          "abstentions": 0.9728961916461917,
+          "coverage": 0.8911026200873362,
+          "successful_coverage": 0.8665393013100436,
+          "relation_f1": 0.9729838439364483,
+          "evidence_f1": 0.9729838439364483,
+          "mention_f1": 0.9693349674256595,
+          "errors": {
+            "passed": 29208,
+            "extraction": 1378,
+            "reference": 500,
+            "relation": 920,
+            "phrasing": 200
+          }
+        }
+      ],
+      "panels": {
+        "combinations": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.9299894179894181,
+          "reasoning": 0.9403380326062315,
+          "response": 0.9348792090768199,
+          "mean": 0.9610413319344937,
+          "dialogue": 0.3333333333333333,
+          "passage": 0.48264637888621603,
+          "plain": 0.7684791480080818,
+          "graph": 0.9403380326062315,
+          "grid": 0.7207820333452013,
+          "hybrid": 0.9279011463892942
+        },
+        "familiar": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.8045952380952383,
+          "reasoning": 0.9038054843316049,
+          "response": 0.8979557767292656,
+          "mean": 0.9212712998312218,
+          "dialogue": 0.052,
+          "passage": 0.43566411415207684,
+          "plain": 0.7797352281176047,
+          "graph": 0.9038054843316049,
+          "grid": 0.7097130386683557,
+          "hybrid": 0.8805623685643911
+        },
+        "long": {
+          "extraction": 0.23133333333333334,
+          "context": 1.0,
+          "semantic": 0.7954761904761906,
+          "reasoning": 0.87521251612912,
+          "response": 0.8696128257266432,
+          "mean": 0.7543269731330574,
+          "dialogue": 0.010666666666666666,
+          "passage": 0.36613416672492594,
+          "plain": 0.755701539169913,
+          "graph": 0.87521251612912,
+          "grid": 0.6770415913168808,
+          "hybrid": 0.8537487183820204
+        },
+        "unfamiliar": {
+          "extraction": 0.0,
+          "context": 0.404,
+          "semantic": 0.7045238095238097,
+          "reasoning": 0.7811262832472214,
+          "response": 0.7752765756448824,
+          "mean": 0.5329853336831827,
+          "dialogue": 0.0,
+          "passage": 0.49339267951018184,
+          "plain": 0.7347720284597422,
+          "graph": 0.7811262832472214,
+          "grid": 0.6729444008869739,
+          "hybrid": 0.7626258350213323
+        }
+      },
+      "counts": {
+        "passages": 6000,
+        "exactFacts": 3347,
+        "exactFactsAndSpans": 3347,
+        "mentionGold": 119838,
+        "mentionPredicted": 112861,
+        "mentionMatched": 112861,
+        "relationGold": 68940,
+        "relationPredicted": 65427,
+        "relationMatched": 65427,
+        "evidenceGold": 68940,
+        "evidencePredicted": 65427,
+        "evidenceMatched": 65427,
+        "truncations": 0,
+        "duplicates": 0,
+        "turns": 96618,
+        "correctAction": 89475,
+        "correct": 85094,
+        "falseAnswers": 1350,
+        "unnecessaryClarification": 0,
+        "missedAmbiguity": 0,
+        "abstainExpected": 39072,
+        "correctAbstention": 36041,
+        "answerable": 54960,
+        "answered": 47817,
+        "hop1": 41511,
+        "correctHop1": 35238,
+        "rawCorrect": 84494,
+        "fallbacks": 0,
+        "quoteAvailable": 47817,
+        "correctWithQuote": 46467,
+        "typedCorrect": 80164,
+        "actionHeadCorrect": 86234,
+        "copiedNames": 47817,
+        "context": 14208,
+        "resolved": 12708,
+        "delay0": 1512,
+        "resolved0": 1134,
+        "hop2": 9720,
+        "correctHop2": 7770,
+        "completeDialogue": 594,
+        "dialogues": 6000,
+        "stable": 19053,
+        "stableCorrect": 15156,
+        "change": 4107,
+        "changeCorrect": 3630,
+        "milliseconds": 15280.020600000043,
+        "hop3": 3729,
+        "correctHop3": 3459,
+        "delay1": 1512,
+        "resolved1": 1134,
+        "delay3": 1488,
+        "resolved3": 1116,
+        "delay6": 1488,
+        "resolved6": 1116,
+        "locationClaims": 600,
+        "wrongAbstentionRelation": 2981
+      },
+      "seed_sd": 0.02152495738556668,
+      "support": 0.9717673630717109,
+      "false_assertions": 0.028232636928289104,
+      "abstentions": 0.9224252661752662,
+      "coverage": 0.8700327510917031,
+      "successful_coverage": 0.8454694323144105,
+      "relation_f1": 0.9738551876576838,
+      "evidence_f1": 0.9738551876576838,
+      "mention_f1": 0.9700170606663544,
+      "interval": [
+        0.7880731025524692,
+        0.796711127045291
+      ],
+      "parameters": 4956160,
+      "download_bytes": 7235519,
+      "p95_ms": 8.900000005960464
+    },
+    {
+      "size": "10m",
+      "n": 3,
+      "extraction": 0.535,
+      "context": 0.851,
+      "semantic": 0.8313980158730159,
+      "reasoning": 0.8850509355150441,
+      "response": 0.8793614532309023,
+      "mean": 0.7963620809237925,
+      "dialogue": 0.20933333333333332,
+      "passage": 0.4466466531925384,
+      "plain": 0.769602342375335,
+      "graph": 0.8850509355150441,
+      "grid": 0.704830982548882,
+      "hybrid": 0.866139873525759,
+      "readers": {
+        "passage": 0.4466466531925384,
+        "plain": 0.769602342375335,
+        "graph": 0.8850509355150441,
+        "grid": 0.704830982548882,
+        "hybrid": 0.866139873525759
+      },
+      "seeds": [
+        {
+          "seed": 11,
+          "extraction": 0.551,
+          "context": 0.851,
+          "semantic": 0.9268035714285714,
+          "reasoning": 0.9380546096269982,
+          "response": 0.9323651273428566,
+          "mean": 0.8398446616796853,
+          "dialogue": 0.62,
+          "passage": 0.4769528230811269,
+          "plain": 0.8176452942037846,
+          "graph": 0.9380546096269982,
+          "grid": 0.751633625287046,
+          "hybrid": 0.9185128499040743,
+          "support": 0.973404255319149,
+          "false_assertions": 0.026595744680851064,
+          "abstentions": 1.0,
+          "coverage": 0.9235807860262009,
+          "successful_coverage": 0.8990174672489083,
+          "relation_f1": 0.9731444657938245,
+          "evidence_f1": 0.9731444657938245,
+          "mention_f1": 0.9694280333324734,
+          "errors": {
+            "passed": 30156,
+            "extraction": 1350,
+            "reference": 500,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 23,
+          "extraction": 0.5085,
+          "context": 0.851,
+          "semantic": 0.7368353174603175,
+          "reasoning": 0.8436975306856886,
+          "response": 0.838008048401547,
+          "mean": 0.7556081793095105,
+          "dialogue": 0.0,
+          "passage": 0.420956376173351,
+          "plain": 0.723288215262475,
+          "graph": 0.8436975306856886,
+          "grid": 0.657907885340531,
+          "hybrid": 0.8241557709627648,
+          "support": 0.9710592321049585,
+          "false_assertions": 0.02894076789504148,
+          "abstentions": 0.878762285012285,
+          "coverage": 0.8487445414847161,
+          "successful_coverage": 0.8241812227074236,
+          "relation_f1": 0.9636744909693566,
+          "evidence_f1": 0.9636744909693566,
+          "mention_f1": 0.9637066438373934,
+          "errors": {
+            "passed": 27206,
+            "relation": 2950,
+            "extraction": 1350,
+            "reference": 500,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 47,
+          "extraction": 0.5455,
+          "context": 0.851,
+          "semantic": 0.8305551587301587,
+          "reasoning": 0.8734006662324455,
+          "response": 0.8677111839483037,
+          "mean": 0.7936334017821816,
+          "dialogue": 0.008,
+          "passage": 0.4420307603231373,
+          "plain": 0.7678735176597457,
+          "graph": 0.8734006662324455,
+          "grid": 0.7049514370190689,
+          "hybrid": 0.8557509997104382,
+          "support": 0.9719713484895671,
+          "false_assertions": 0.02802865151043289,
+          "abstentions": 0.914235257985258,
+          "coverage": 0.8763646288209607,
+          "successful_coverage": 0.8518013100436681,
+          "relation_f1": 0.9717200644352962,
+          "evidence_f1": 0.9717200644352962,
+          "mention_f1": 0.9685765188876553,
+          "errors": {
+            "passed": 28174,
+            "relation": 1482,
+            "extraction": 1350,
+            "reference": 1000,
+            "phrasing": 200
+          }
+        }
+      ],
+      "panels": {
+        "combinations": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.8742063492063492,
+          "reasoning": 0.9105372797257035,
+          "response": 0.9050784561962917,
+          "mean": 0.9379644170256688,
+          "dialogue": 0.3333333333333333,
+          "passage": 0.46382984998155946,
+          "plain": 0.7386783951275538,
+          "graph": 0.9105372797257035,
+          "grid": 0.6904700463555827,
+          "hybrid": 0.898100393508766
+        },
+        "familiar": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.872409523809524,
+          "reasoning": 0.936940277010098,
+          "response": 0.9310905694077589,
+          "mean": 0.9480880740454761,
+          "dialogue": 0.3426666666666667,
+          "passage": 0.4503889401073443,
+          "plain": 0.8128700207960977,
+          "graph": 0.936940277010098,
+          "grid": 0.7430422757912932,
+          "hybrid": 0.9136971612428841
+        },
+        "long": {
+          "extraction": 0.14,
+          "context": 1.0,
+          "semantic": 0.8717619047619048,
+          "reasoning": 0.9105563309053012,
+          "response": 0.9049566405028243,
+          "mean": 0.765454975234006,
+          "dialogue": 0.16133333333333333,
+          "passage": 0.3789751431710679,
+          "plain": 0.7910453539460944,
+          "graph": 0.9105563309053012,
+          "grid": 0.7115216912885004,
+          "hybrid": 0.8890925331582015
+        },
+        "unfamiliar": {
+          "extraction": 0.0,
+          "context": 0.404,
+          "semantic": 0.7072142857142858,
+          "reasoning": 0.7821698544190737,
+          "response": 0.7763201468167346,
+          "mean": 0.5339408573900188,
+          "dialogue": 0.0,
+          "passage": 0.49339267951018184,
+          "plain": 0.7358155996315944,
+          "graph": 0.7821698544190737,
+          "grid": 0.6742899167601516,
+          "hybrid": 0.7636694061931846
+        }
+      },
+      "counts": {
+        "passages": 6000,
+        "exactFacts": 3210,
+        "exactFactsAndSpans": 3210,
+        "mentionGold": 119838,
+        "mentionPredicted": 112236,
+        "mentionMatched": 112236,
+        "relationGold": 68940,
+        "relationPredicted": 64863,
+        "relationMatched": 64863,
+        "evidenceGold": 68940,
+        "evidencePredicted": 64863,
+        "evidenceMatched": 64863,
+        "truncations": 0,
+        "duplicates": 0,
+        "turns": 96618,
+        "correctAction": 90182,
+        "correct": 86136,
+        "falseAnswers": 1350,
+        "unnecessaryClarification": 0,
+        "missedAmbiguity": 0,
+        "abstainExpected": 39072,
+        "correctAbstention": 36376,
+        "answerable": 54960,
+        "answered": 48524,
+        "hop1": 41511,
+        "correctHop1": 35945,
+        "rawCorrect": 85536,
+        "fallbacks": 0,
+        "quoteAvailable": 48524,
+        "correctWithQuote": 47174,
+        "typedCorrect": 77422,
+        "actionHeadCorrect": 85800,
+        "copiedNames": 48524,
+        "context": 14208,
+        "resolved": 12708,
+        "delay0": 1512,
+        "resolved0": 1134,
+        "hop2": 9720,
+        "correctHop2": 7770,
+        "completeDialogue": 1256,
+        "dialogues": 6000,
+        "stable": 19053,
+        "stableCorrect": 15624,
+        "change": 4107,
+        "changeCorrect": 3685,
+        "milliseconds": 13328.878500000023,
+        "hop3": 3729,
+        "correctHop3": 3459,
+        "delay1": 1512,
+        "resolved1": 1134,
+        "delay3": 1488,
+        "resolved3": 1116,
+        "delay6": 1488,
+        "resolved6": 1116,
+        "locationClaims": 600,
+        "wrongAbstentionRelation": 2646
+      },
+      "seed_sd": 0.04218448183773968,
+      "support": 0.9721787156870827,
+      "false_assertions": 0.02782128431291732,
+      "abstentions": 0.930999180999181,
+      "coverage": 0.882896652110626,
+      "successful_coverage": 0.8583333333333333,
+      "relation_f1": 0.9695298311697047,
+      "evidence_f1": 0.9695298311697047,
+      "mention_f1": 0.9672432069081414,
+      "interval": [
+        0.7925241519513407,
+        0.800176578018065
+      ],
+      "parameters": 9969664,
+      "download_bytes": 13961195,
+      "p95_ms": 12.900000005960464
+    },
+    {
+      "size": "25m",
+      "n": 3,
+      "extraction": 0.5256666666666666,
+      "context": 0.850875,
+      "semantic": 0.8067555555555556,
+      "reasoning": 0.8730475121306358,
+      "response": 0.867358029846494,
+      "mean": 0.7847405528398703,
+      "dialogue": 0.009333333333333334,
+      "passage": 0.44206323478993675,
+      "plain": 0.7576261025916398,
+      "graph": 0.8730475121306358,
+      "grid": 0.6920635236943775,
+      "hybrid": 0.8540896586975004,
+      "readers": {
+        "passage": 0.44206323478993675,
+        "plain": 0.7576261025916398,
+        "graph": 0.8730475121306358,
+        "grid": 0.6920635236943775,
+        "hybrid": 0.8540896586975004
+      },
+      "seeds": [
+        {
+          "seed": 11,
+          "extraction": 0.509,
+          "context": 0.851,
+          "semantic": 0.8248373015873016,
+          "reasoning": 0.8874073323053385,
+          "response": 0.8817178500211968,
+          "mean": 0.7907924967827673,
+          "dialogue": 0.0,
+          "passage": 0.4414955931640151,
+          "plain": 0.7669980168821249,
+          "graph": 0.8874073323053385,
+          "grid": 0.7021194918372635,
+          "hybrid": 0.8678655725824146,
+          "support": 0.9726659782542671,
+          "false_assertions": 0.027334021745732854,
+          "abstentions": 0.9145423832923832,
+          "coverage": 0.8986353711790394,
+          "successful_coverage": 0.8740720524017467,
+          "relation_f1": 0.9645383679538593,
+          "evidence_f1": 0.9645383679538593,
+          "mention_f1": 0.9644588464031109,
+          "errors": {
+            "passed": 28586,
+            "relation": 1570,
+            "extraction": 1350,
+            "reference": 500,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 23,
+          "extraction": 0.554,
+          "context": 0.850625,
+          "semantic": 0.7611099206349207,
+          "reasoning": 0.8562754394362014,
+          "response": 0.8505859571520596,
+          "mean": 0.7745192634446363,
+          "dialogue": 0.003,
+          "passage": 0.4304718077239724,
+          "plain": 0.7359476748151267,
+          "graph": 0.8562754394362014,
+          "grid": 0.6684532624357103,
+          "hybrid": 0.8365933053817266,
+          "support": 0.9712165792503518,
+          "false_assertions": 0.0287834207496482,
+          "abstentions": 0.9015663390663391,
+          "coverage": 0.8533842794759825,
+          "successful_coverage": 0.8288209606986899,
+          "relation_f1": 0.972685412848138,
+          "evidence_f1": 0.972685412848138,
+          "mention_f1": 0.9691620861397126,
+          "errors": {
+            "passed": 27588,
+            "relation": 2565,
+            "extraction": 1350,
+            "reference": 500,
+            "phrasing": 200,
+            "reasoning": 3
+          }
+        },
+        {
+          "seed": 47,
+          "extraction": 0.514,
+          "context": 0.851,
+          "semantic": 0.8343194444444445,
+          "reasoning": 0.8754597646503675,
+          "response": 0.8697702823662258,
+          "mean": 0.7889098982922075,
+          "dialogue": 0.025,
+          "passage": 0.45422230348182274,
+          "plain": 0.7699326160776675,
+          "graph": 0.8754597646503675,
+          "grid": 0.7056178168101583,
+          "hybrid": 0.8578100981283602,
+          "support": 0.9710107582297236,
+          "false_assertions": 0.028989241770276362,
+          "abstentions": 0.9575399262899262,
+          "coverage": 0.847325327510917,
+          "successful_coverage": 0.8227620087336245,
+          "relation_f1": 0.9658198510384555,
+          "evidence_f1": 0.9658198510384555,
+          "mention_f1": 0.9655449236705468,
+          "errors": {
+            "passed": 28206,
+            "extraction": 1350,
+            "reference": 1000,
+            "relation": 1450,
+            "phrasing": 200
+          }
+        }
+      ],
+      "panels": {
+        "combinations": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.8581507936507936,
+          "reasoning": 0.9018855525630799,
+          "response": 0.896426729033668,
+          "mean": 0.9312926150495083,
+          "dialogue": 0.0,
+          "passage": 0.4606610200553598,
+          "plain": 0.7300266679649302,
+          "graph": 0.9018855525630799,
+          "grid": 0.680063585160994,
+          "hybrid": 0.8894486663461424
+        },
+        "familiar": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.834347619047619,
+          "reasoning": 0.918206263296437,
+          "response": 0.9123565556940979,
+          "mean": 0.9329820876076307,
+          "dialogue": 0.037333333333333336,
+          "passage": 0.4427008464043597,
+          "plain": 0.7941360070824367,
+          "graph": 0.918206263296437,
+          "grid": 0.7240652550846252,
+          "hybrid": 0.8949631475292231
+        },
+        "long": {
+          "extraction": 0.10266666666666667,
+          "context": 1.0,
+          "semantic": 0.8283095238095238,
+          "reasoning": 0.8903916382954478,
+          "response": 0.884791947892971,
+          "mean": 0.7412319553329217,
+          "dialogue": 0.0,
+          "passage": 0.37157246726391974,
+          "plain": 0.7708806613362409,
+          "graph": 0.8903916382954478,
+          "grid": 0.6901861651100478,
+          "hybrid": 0.8689278405483479
+        },
+        "unfamiliar": {
+          "extraction": 0.0,
+          "context": 0.4035,
+          "semantic": 0.7062142857142858,
+          "reasoning": 0.7817065943675783,
+          "response": 0.7758568867652391,
+          "mean": 0.5334555533694206,
+          "dialogue": 0.0,
+          "passage": 0.4933186054361078,
+          "plain": 0.7354610739829512,
+          "graph": 0.7817065943675783,
+          "grid": 0.6739390894218429,
+          "hybrid": 0.7630189803662882
+        }
+      },
+      "counts": {
+        "passages": 6000,
+        "exactFacts": 3154,
+        "exactFactsAndSpans": 3154,
+        "mentionGold": 119838,
+        "mentionPredicted": 112045,
+        "mentionMatched": 112045,
+        "relationGold": 68940,
+        "relationPredicted": 64625,
+        "relationMatched": 64625,
+        "evidenceGold": 68940,
+        "evidencePredicted": 64625,
+        "evidenceMatched": 64625,
+        "truncations": 0,
+        "duplicates": 0,
+        "turns": 96618,
+        "correctAction": 89278,
+        "correct": 84980,
+        "falseAnswers": 1350,
+        "unnecessaryClarification": 0,
+        "missedAmbiguity": 0,
+        "abstainExpected": 39072,
+        "correctAbstention": 36124,
+        "answerable": 54960,
+        "answered": 47620,
+        "hop1": 41511,
+        "correctHop1": 35044,
+        "rawCorrect": 84380,
+        "fallbacks": 1000,
+        "quoteAvailable": 47620,
+        "correctWithQuote": 46270,
+        "typedCorrect": 80806,
+        "actionHeadCorrect": 86128,
+        "copiedNames": 47620,
+        "context": 14208,
+        "resolved": 12705,
+        "delay0": 1512,
+        "resolved0": 1134,
+        "hop2": 9720,
+        "correctHop2": 7770,
+        "completeDialogue": 56,
+        "dialogues": 6000,
+        "stable": 19053,
+        "stableCorrect": 15107,
+        "change": 4107,
+        "changeCorrect": 3624,
+        "milliseconds": 12177.275400000011,
+        "hop3": 3729,
+        "correctHop3": 3456,
+        "delay1": 1512,
+        "resolved1": 1134,
+        "delay3": 1488,
+        "resolved3": 1116,
+        "delay6": 1488,
+        "resolved6": 1116,
+        "locationClaims": 600,
+        "wrongAbstentionRelation": 2898
+      },
+      "seed_sd": 0.008901803859050586,
+      "support": 0.9716505669886603,
+      "false_assertions": 0.028349433011339773,
+      "abstentions": 0.9245495495495496,
+      "coverage": 0.866448326055313,
+      "successful_coverage": 0.8418850072780204,
+      "relation_f1": 0.9676936323138546,
+      "evidence_f1": 0.9676936323138546,
+      "mention_f1": 0.9663925341659372,
+      "interval": [
+        0.7810740220328559,
+        0.7883865138221712
+      ],
+      "parameters": 24991744,
+      "download_bytes": 34072099,
+      "p95_ms": 34.599999994039536
+    },
+    {
+      "size": "50m",
+      "n": 3,
+      "extraction": 0.5061666666666667,
+      "context": 0.851,
+      "semantic": 0.6936210317460317,
+      "reasoning": 0.8055675961542632,
+      "response": 0.7998781138701214,
+      "mean": 0.7312466816874166,
+      "dialogue": 0.0,
+      "passage": 0.40294350668475715,
+      "plain": 0.7000404475815636,
+      "graph": 0.8055675961542632,
+      "grid": 0.6373184346447849,
+      "hybrid": 0.787917929632256,
+      "readers": {
+        "passage": 0.40294350668475715,
+        "plain": 0.7000404475815636,
+        "graph": 0.8055675961542632,
+        "grid": 0.6373184346447849,
+        "hybrid": 0.787917929632256
+      },
+      "seeds": [
+        {
+          "seed": 11,
+          "extraction": 0.5095,
+          "context": 0.851,
+          "semantic": 0.5717797619047619,
+          "reasoning": 0.7442903193867573,
+          "response": 0.7386008371026156,
+          "mean": 0.6830341836788271,
+          "dialogue": 0.0,
+          "passage": 0.3586247648610046,
+          "plain": 0.6387631708140575,
+          "graph": 0.7442903193867573,
+          "grid": 0.5746714394016529,
+          "hybrid": 0.7266406528647502,
+          "support": 0.9688581314878892,
+          "false_assertions": 0.031141868512110725,
+          "abstentions": 0.7328009828009828,
+          "coverage": 0.7887554585152838,
+          "successful_coverage": 0.7641921397379913,
+          "relation_f1": 0.9647949185755794,
+          "evidence_f1": 0.9647949185755794,
+          "mention_f1": 0.9646064721815425,
+          "errors": {
+            "passed": 24206,
+            "relation": 5450,
+            "extraction": 1350,
+            "reference": 1000,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 23,
+          "extraction": 0.5,
+          "context": 0.851,
+          "semantic": 0.7722480158730158,
+          "reasoning": 0.8454891984417745,
+          "response": 0.8397997161576329,
+          "mean": 0.7617073860944846,
+          "dialogue": 0.0,
+          "passage": 0.430246959870438,
+          "plain": 0.7399620498690747,
+          "graph": 0.8454891984417745,
+          "grid": 0.6778144349694853,
+          "hybrid": 0.8278395319197673,
+          "support": 0.9709639953542393,
+          "false_assertions": 0.029036004645760744,
+          "abstentions": 0.8875921375921376,
+          "coverage": 0.8459606986899564,
+          "successful_coverage": 0.8213973799126637,
+          "relation_f1": 0.9596867289888861,
+          "evidence_f1": 0.9596867289888861,
+          "mention_f1": 0.9600645631573467,
+          "errors": {
+            "passed": 27270,
+            "relation": 2386,
+            "extraction": 1350,
+            "reference": 1000,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 47,
+          "extraction": 0.509,
+          "context": 0.851,
+          "semantic": 0.7368353174603175,
+          "reasoning": 0.826923270634258,
+          "response": 0.8212337883501164,
+          "mean": 0.7489984752889384,
+          "dialogue": 0.0,
+          "passage": 0.41995879532282904,
+          "plain": 0.7213961220615581,
+          "graph": 0.826923270634258,
+          "grid": 0.6594694295632165,
+          "hybrid": 0.8092736041122507,
+          "support": 0.9701967017683291,
+          "false_assertions": 0.029803298231670973,
+          "abstentions": 0.8749232186732187,
+          "coverage": 0.8241812227074236,
+          "successful_coverage": 0.799617903930131,
+          "relation_f1": 0.9648648648648649,
+          "evidence_f1": 0.9648648648648649,
+          "mention_f1": 0.9648345383399415,
+          "errors": {
+            "passed": 26706,
+            "relation": 2950,
+            "extraction": 1350,
+            "reference": 1000,
+            "phrasing": 200
+          }
+        }
+      ],
+      "panels": {
+        "combinations": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.7461269841269841,
+          "reasoning": 0.7975115091346885,
+          "response": 0.7920526856052769,
+          "mean": 0.8671382357733898,
+          "dialogue": 0.0,
+          "passage": 0.414239672918876,
+          "plain": 0.6653384028045759,
+          "graph": 0.7975115091346885,
+          "grid": 0.623769040503675,
+          "hybrid": 0.7901202047868625
+        },
+        "familiar": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.7075238095238094,
+          "reasoning": 0.8554091512210438,
+          "response": 0.8495594436187045,
+          "mean": 0.8824984808727117,
+          "dialogue": 0.0,
+          "passage": 0.40129285239334034,
+          "plain": 0.7313388950070436,
+          "graph": 0.8554091512210438,
+          "grid": 0.6617892248685492,
+          "hybrid": 0.8321660354538298
+        },
+        "long": {
+          "extraction": 0.024666666666666667,
+          "context": 1.0,
+          "semantic": 0.7037142857142856,
+          "reasoning": 0.8326418128174353,
+          "response": 0.8270421224149584,
+          "mean": 0.6776129775226692,
+          "dialogue": 0.0,
+          "passage": 0.3357664398692397,
+          "plain": 0.7131308358582286,
+          "graph": 0.8326418128174353,
+          "grid": 0.6351567867221993,
+          "hybrid": 0.8111780150703357
+        },
+        "unfamiliar": {
+          "extraction": 0.0,
+          "context": 0.404,
+          "semantic": 0.6171190476190477,
+          "reasoning": 0.7367079114438853,
+          "response": 0.7308582038415461,
+          "mean": 0.4977370325808958,
+          "dialogue": 0.0,
+          "passage": 0.4604750615575726,
+          "plain": 0.690353656656406,
+          "graph": 0.7367079114438853,
+          "grid": 0.6285586864847161,
+          "hybrid": 0.7182074632179962
+        }
+      },
+      "counts": {
+        "passages": 6000,
+        "exactFacts": 3037,
+        "exactFactsAndSpans": 3037,
+        "mentionGold": 119838,
+        "mentionPredicted": 111325,
+        "mentionMatched": 111325,
+        "relationGold": 68940,
+        "relationPredicted": 64036,
+        "relationMatched": 64036,
+        "evidenceGold": 68940,
+        "evidencePredicted": 64036,
+        "evidenceMatched": 64036,
+        "truncations": 0,
+        "duplicates": 0,
+        "turns": 96618,
+        "correctAction": 86705,
+        "correct": 78782,
+        "falseAnswers": 1350,
+        "unnecessaryClarification": 0,
+        "missedAmbiguity": 0,
+        "abstainExpected": 39072,
+        "correctAbstention": 32499,
+        "answerable": 54960,
+        "answered": 45047,
+        "hop1": 41511,
+        "correctHop1": 33368,
+        "rawCorrect": 78182,
+        "fallbacks": 500,
+        "quoteAvailable": 45047,
+        "correctWithQuote": 43697,
+        "typedCorrect": 77550,
+        "actionHeadCorrect": 85866,
+        "copiedNames": 45047,
+        "context": 14208,
+        "resolved": 12708,
+        "delay0": 1512,
+        "resolved0": 1134,
+        "hop2": 9720,
+        "correctHop2": 6870,
+        "completeDialogue": 0,
+        "dialogues": 6000,
+        "stable": 19053,
+        "stableCorrect": 12774,
+        "change": 4107,
+        "changeCorrect": 3358,
+        "milliseconds": 11639.868499999942,
+        "hop3": 3729,
+        "correctHop3": 3459,
+        "delay1": 1512,
+        "resolved1": 1134,
+        "delay3": 1488,
+        "resolved3": 1116,
+        "delay6": 1488,
+        "resolved6": 1116,
+        "locationClaims": 600,
+        "wrongAbstentionRelation": 6423
+      },
+      "seed_sd": 0.04223402451385643,
+      "support": 0.9700313006415522,
+      "false_assertions": 0.029968699358447842,
+      "abstentions": 0.8317721130221131,
+      "coverage": 0.819632459970888,
+      "successful_coverage": 0.7950691411935954,
+      "relation_f1": 0.9631211647214535,
+      "evidence_f1": 0.9631211647214535,
+      "mention_f1": 0.9631731721772083,
+      "interval": [
+        0.7276061917507863,
+        0.7348078587545512
+      ],
+      "parameters": 49938432,
+      "download_bytes": 67425315,
+      "p95_ms": 85.39999997615814
+    }
+  ],
+  "strictDevelopment": [
+    {
+      "size": "5m",
+      "n": 3,
+      "extraction": 0.5376666666666666,
+      "context": 0.857,
+      "semantic": 0.8094371693121694,
+      "reasoning": 0.8765340740481506,
+      "response": 0.8708191531675176,
+      "mean": 0.7902914126389008,
+      "dialogue": 0.10066666666666665,
+      "passage": 0.4453952971908938,
+      "plain": 0.7588290684307966,
+      "graph": 0.8765340740481506,
+      "grid": 0.6935459088151645,
+      "hybrid": 0.8573949659569217,
+      "readers": {
+        "passage": 0.4453952971908938,
+        "plain": 0.7588290684307966,
+        "graph": 0.8765340740481506,
+        "grid": 0.6935459088151645,
+        "hybrid": 0.8573949659569217
+      },
+      "seeds": [
+        {
+          "seed": 11,
+          "extraction": 0.537,
+          "context": 0.857,
+          "semantic": 0.7916825396825397,
+          "reasoning": 0.8564183935722972,
+          "response": 0.8507034726916644,
+          "mean": 0.7785608811893003,
+          "dialogue": 0.001,
+          "passage": 0.4373954715535059,
+          "plain": 0.7486348325219523,
+          "graph": 0.8564183935722972,
+          "grid": 0.6844175262596357,
+          "hybrid": 0.8385406809483461,
+          "support": 0.9713302752293578,
+          "false_assertions": 0.028669724770642203,
+          "abstentions": 0.9034086556874761,
+          "coverage": 0.8529044177579742,
+          "successful_coverage": 0.8284518828451883,
+          "relation_f1": 0.9686823366593005,
+          "evidence_f1": 0.9686823366593005,
+          "mention_f1": 0.9669733033129624,
+          "errors": {
+            "passed": 27740,
+            "relation": 2114,
+            "extraction": 1410,
+            "reference": 894,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 23,
+          "extraction": 0.57,
+          "context": 0.857,
+          "semantic": 0.768093253968254,
+          "reasoning": 0.8615617475321676,
+          "response": 0.8558468266515347,
+          "mean": 0.7825003656303913,
+          "dialogue": 0.0,
+          "passage": 0.4315730535384771,
+          "plain": 0.7388960196313087,
+          "graph": 0.8615617475321676,
+          "grid": 0.6721194938921812,
+          "hybrid": 0.8417919417072997,
+          "support": 0.9718115760461037,
+          "false_assertions": 0.028188423953896268,
+          "abstentions": 0.8926847950976637,
+          "coverage": 0.8674672607727001,
+          "successful_coverage": 0.8430147258599141,
+          "relation_f1": 0.9679681915654038,
+          "evidence_f1": 0.9679681915654038,
+          "mention_f1": 0.962957222566646,
+          "errors": {
+            "passed": 27868,
+            "relation": 2486,
+            "extraction": 1640,
+            "reference": 164,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 47,
+          "extraction": 0.506,
+          "context": 0.857,
+          "semantic": 0.8685357142857143,
+          "reasoning": 0.9116220810399873,
+          "response": 0.9059071601593542,
+          "mean": 0.8098129910970111,
+          "dialogue": 0.301,
+          "passage": 0.4672173664806985,
+          "plain": 0.7889563531391284,
+          "graph": 0.9116220810399873,
+          "grid": 0.7241007062936765,
+          "hybrid": 0.8918522752151193,
+          "support": 0.9725860493451112,
+          "false_assertions": 0.02741395065488882,
+          "abstentions": 0.9770202987361164,
+          "coverage": 0.891974134651959,
+          "successful_coverage": 0.867521599739173,
+          "relation_f1": 0.9642664992826399,
+          "evidence_f1": 0.9642664992826399,
+          "mention_f1": 0.9653092783505155,
+          "errors": {
+            "passed": 29420,
+            "extraction": 1328,
+            "reference": 500,
+            "relation": 910,
+            "phrasing": 200
+          }
+        }
+      ],
+      "panels": {
+        "combinations": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.924510582010582,
+          "reasoning": 0.937360935203552,
+          "response": 0.9319021116741403,
+          "mean": 0.9587547257776549,
+          "dialogue": 0.3333333333333333,
+          "passage": 0.48776009929805864,
+          "plain": 0.7655020506054023,
+          "graph": 0.937360935203552,
+          "grid": 0.724114405186454,
+          "hybrid": 0.9249240489866147
+        },
+        "familiar": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.8045714285714286,
+          "reasoning": 0.9028350481251747,
+          "response": 0.8969286153766367,
+          "mean": 0.9208670184146479,
+          "dialogue": 0.056,
+          "passage": 0.43834338788657334,
+          "plain": 0.7727182001584512,
+          "graph": 0.9028350481251747,
+          "grid": 0.7027530047452885,
+          "hybrid": 0.8834503220691604
+        },
+        "long": {
+          "extraction": 0.15066666666666667,
+          "context": 1.0,
+          "semantic": 0.7974761904761906,
+          "reasoning": 0.8789739238441621,
+          "response": 0.8733742334416853,
+          "mean": 0.7400982028857408,
+          "dialogue": 0.013333333333333334,
+          "passage": 0.36552406149436034,
+          "plain": 0.7594568330753415,
+          "graph": 0.8789739238441621,
+          "grid": 0.6764608711837512,
+          "hybrid": 0.8538507323791009
+        },
+        "unfamiliar": {
+          "extraction": 0.0,
+          "context": 0.428,
+          "semantic": 0.7111904761904762,
+          "reasoning": 0.7869663890197137,
+          "response": 0.7810716521776084,
+          "mean": 0.5414457034775597,
+          "dialogue": 0.0,
+          "passage": 0.48995364008458303,
+          "plain": 0.7376391898839907,
+          "graph": 0.7869663890197137,
+          "grid": 0.6708553541451643,
+          "hybrid": 0.7673547603928106
+        }
+      },
+      "counts": {
+        "passages": 6000,
+        "exactFacts": 3226,
+        "exactFactsAndSpans": 3226,
+        "mentionGold": 120438,
+        "mentionPredicted": 112311,
+        "mentionMatched": 112311,
+        "relationGold": 69303,
+        "relationPredicted": 64872,
+        "relationMatched": 64872,
+        "evidenceGold": 69303,
+        "evidencePredicted": 64872,
+        "evidenceMatched": 64872,
+        "truncations": 0,
+        "duplicates": 0,
+        "turns": 97074,
+        "correctAction": 89940,
+        "correct": 85628,
+        "falseAnswers": 1350,
+        "unnecessaryClarification": 0,
+        "missedAmbiguity": 0,
+        "abstainExpected": 39165,
+        "correctAbstention": 36203,
+        "answerable": 55209,
+        "answered": 48075,
+        "hop1": 41616,
+        "correctHop1": 35268,
+        "rawCorrect": 85028,
+        "fallbacks": 0,
+        "quoteAvailable": 48075,
+        "correctWithQuote": 46725,
+        "typedCorrect": 80750,
+        "actionHeadCorrect": 86725,
+        "copiedNames": 48075,
+        "context": 14550,
+        "resolved": 13050,
+        "delay0": 1512,
+        "resolved0": 1134,
+        "hop2": 9816,
+        "correctHop2": 7866,
+        "completeDialogue": 604,
+        "dialogues": 6000,
+        "stable": 19059,
+        "stableCorrect": 15178,
+        "change": 4134,
+        "changeCorrect": 3654,
+        "milliseconds": 13510.503199999894,
+        "hop3": 3777,
+        "correctHop3": 3591,
+        "delay1": 1512,
+        "resolved1": 1134,
+        "delay3": 1488,
+        "resolved3": 1116,
+        "delay6": 1488,
+        "resolved6": 1116,
+        "locationClaims": 600,
+        "wrongAbstentionRelation": 2912
+      },
+      "seed_sd": 0.017020543573502977,
+      "support": 0.9719188767550702,
+      "false_assertions": 0.028081123244929798,
+      "abstentions": 0.9243712498404187,
+      "coverage": 0.8707819377275444,
+      "successful_coverage": 0.8463294028147584,
+      "relation_f1": 0.9669759642258244,
+      "evidence_f1": 0.9669759642258244,
+      "mention_f1": 0.9650825567456788
+    },
+    {
+      "size": "10m",
+      "n": 3,
+      "extraction": 0.5233333333333333,
+      "context": 0.857,
+      "semantic": 0.8333432539682539,
+      "reasoning": 0.887207857010152,
+      "response": 0.8814929361295192,
+      "mean": 0.7964754760882516,
+      "dialogue": 0.21266666666666664,
+      "passage": 0.4475167342801067,
+      "plain": 0.7695028513927978,
+      "graph": 0.887207857010152,
+      "grid": 0.704556118578741,
+      "hybrid": 0.8680687489189232,
+      "readers": {
+        "passage": 0.4475167342801067,
+        "plain": 0.7695028513927978,
+        "graph": 0.887207857010152,
+        "grid": 0.704556118578741,
+        "hybrid": 0.8680687489189232
+      },
+      "seeds": [
+        {
+          "seed": 11,
+          "extraction": 0.57,
+          "context": 0.857,
+          "semantic": 0.9283392857142857,
+          "reasoning": 0.940026946822266,
+          "response": 0.9343120259416329,
+          "mean": 0.8459356516956369,
+          "dialogue": 0.629,
+          "passage": 0.4778972469953507,
+          "plain": 0.817361218921407,
+          "graph": 0.940026946822266,
+          "grid": 0.7510368330151587,
+          "hybrid": 0.920257140997398,
+          "support": 0.973605490058068,
+          "false_assertions": 0.026394509941932078,
+          "abstentions": 1.0,
+          "coverage": 0.9264250393957507,
+          "successful_coverage": 0.9019725044829647,
+          "relation_f1": 0.9756562610854913,
+          "evidence_f1": 0.9756562610854913,
+          "mention_f1": 0.971880762138906,
+          "errors": {
+            "passed": 30354,
+            "extraction": 1304,
+            "reference": 500,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 23,
+          "extraction": 0.5,
+          "context": 0.857,
+          "semantic": 0.7389781746031747,
+          "reasoning": 0.8460084474102647,
+          "response": 0.8402935265296316,
+          "mean": 0.7564560297086141,
+          "dialogue": 0.0,
+          "passage": 0.4219223022274871,
+          "plain": 0.7233427195094057,
+          "graph": 0.8460084474102647,
+          "grid": 0.6583390327631082,
+          "hybrid": 0.8262386415853968,
+          "support": 0.9712680372877027,
+          "false_assertions": 0.02873196271229728,
+          "abstentions": 0.8802757564151666,
+          "coverage": 0.8510568928978971,
+          "successful_coverage": 0.8266043579851111,
+          "relation_f1": 0.9636159712875729,
+          "evidence_f1": 0.9636159712875729,
+          "mention_f1": 0.964615463970702,
+          "errors": {
+            "passed": 27404,
+            "relation": 2950,
+            "extraction": 1304,
+            "reference": 500,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 47,
+          "extraction": 0.5,
+          "context": 0.857,
+          "semantic": 0.8327123015873017,
+          "reasoning": 0.8755881767979258,
+          "response": 0.8698732559172929,
+          "mean": 0.7870347468605041,
+          "dialogue": 0.009,
+          "passage": 0.4427306536174823,
+          "plain": 0.7678046157475807,
+          "graph": 0.8755881767979258,
+          "grid": 0.7042924899579563,
+          "hybrid": 0.8577104641739748,
+          "support": 0.9722084980237155,
+          "false_assertions": 0.027791501976284584,
+          "abstentions": 0.9142857142857143,
+          "coverage": 0.8798565451285116,
+          "successful_coverage": 0.8554040102157257,
+          "relation_f1": 0.9550841324407454,
+          "evidence_f1": 0.9550841324407454,
+          "mention_f1": 0.9548034366050507,
+          "errors": {
+            "passed": 28378,
+            "relation": 1476,
+            "extraction": 1692,
+            "reference": 612,
+            "phrasing": 200
+          }
+        }
+      ],
+      "panels": {
+        "combinations": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.8742063492063492,
+          "reasoning": 0.9105372797257035,
+          "response": 0.9050784561962917,
+          "mean": 0.9379644170256688,
+          "dialogue": 0.3333333333333333,
+          "passage": 0.4703167170129144,
+          "plain": 0.7386783951275538,
+          "graph": 0.9105372797257035,
+          "grid": 0.6976410099632,
+          "hybrid": 0.898100393508766
+        },
+        "familiar": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.8726904761904761,
+          "reasoning": 0.936596378425272,
+          "response": 0.9306899456767339,
+          "mean": 0.9479953600584965,
+          "dialogue": 0.33866666666666667,
+          "passage": 0.45379372813563146,
+          "plain": 0.8064795304585487,
+          "graph": 0.936596378425272,
+          "grid": 0.7364633313105583,
+          "hybrid": 0.9172116523692578
+        },
+        "long": {
+          "extraction": 0.09333333333333334,
+          "context": 1.0,
+          "semantic": 0.8731190476190476,
+          "reasoning": 0.9137626317541111,
+          "response": 0.9081629413516343,
+          "mean": 0.7576755908116253,
+          "dialogue": 0.17866666666666667,
+          "passage": 0.376002851887298,
+          "plain": 0.7942455409852907,
+          "graph": 0.9137626317541111,
+          "grid": 0.7117105596947636,
+          "hybrid": 0.8886394402890501
+        },
+        "unfamiliar": {
+          "extraction": 0.0,
+          "context": 0.428,
+          "semantic": 0.7133571428571428,
+          "reasoning": 0.7879351381355219,
+          "response": 0.7820404012934166,
+          "mean": 0.5422665364572162,
+          "dialogue": 0.0,
+          "passage": 0.48995364008458303,
+          "plain": 0.7386079389997985,
+          "graph": 0.7879351381355219,
+          "grid": 0.6724095733464424,
+          "hybrid": 0.7683235095086187
+        }
+      },
+      "counts": {
+        "passages": 6000,
+        "exactFacts": 3140,
+        "exactFactsAndSpans": 3140,
+        "mentionGold": 120438,
+        "mentionPredicted": 112026,
+        "mentionMatched": 112026,
+        "relationGold": 69303,
+        "relationPredicted": 64597,
+        "relationMatched": 64597,
+        "evidenceGold": 69303,
+        "evidencePredicted": 64597,
+        "evidenceMatched": 64597,
+        "truncations": 0,
+        "duplicates": 0,
+        "turns": 97074,
+        "correctAction": 90768,
+        "correct": 86736,
+        "falseAnswers": 1350,
+        "unnecessaryClarification": 0,
+        "missedAmbiguity": 0,
+        "abstainExpected": 39165,
+        "correctAbstention": 36483,
+        "answerable": 55209,
+        "answered": 48903,
+        "hop1": 41616,
+        "correctHop1": 36096,
+        "rawCorrect": 86136,
+        "fallbacks": 0,
+        "quoteAvailable": 48903,
+        "correctWithQuote": 47553,
+        "typedCorrect": 77922,
+        "actionHeadCorrect": 86275,
+        "copiedNames": 48903,
+        "context": 14550,
+        "resolved": 13050,
+        "delay0": 1512,
+        "resolved0": 1134,
+        "hop2": 9816,
+        "correctHop2": 7866,
+        "completeDialogue": 1276,
+        "dialogues": 6000,
+        "stable": 19059,
+        "stableCorrect": 15677,
+        "change": 4134,
+        "changeCorrect": 3710,
+        "milliseconds": 12904.217000000099,
+        "hop3": 3777,
+        "correctHop3": 3591,
+        "delay1": 1512,
+        "resolved1": 1134,
+        "delay3": 1488,
+        "resolved3": 1116,
+        "delay6": 1488,
+        "resolved6": 1116,
+        "locationClaims": 600,
+        "wrongAbstentionRelation": 2632
+      },
+      "seed_sd": 0.045480723543044665,
+      "support": 0.9723943316360959,
+      "false_assertions": 0.027605668363904056,
+      "abstentions": 0.9315204902336269,
+      "coverage": 0.8857794924740532,
+      "successful_coverage": 0.8613269575612672,
+      "relation_f1": 0.9648543689320388,
+      "evidence_f1": 0.9648543689320388,
+      "mention_f1": 0.9638137518067313
+    },
+    {
+      "size": "25m",
+      "n": 3,
+      "extraction": 0.5476666666666666,
+      "context": 0.857,
+      "semantic": 0.8068973544973546,
+      "reasoning": 0.8743207062932531,
+      "response": 0.8686057854126201,
+      "mean": 0.7908981025739787,
+      "dialogue": 0.008666666666666666,
+      "passage": 0.4423789187206606,
+      "plain": 0.7566157006758989,
+      "graph": 0.8743207062932531,
+      "grid": 0.6914510648075495,
+      "hybrid": 0.8551815982020241,
+      "readers": {
+        "passage": 0.4423789187206606,
+        "plain": 0.7566157006758989,
+        "graph": 0.8743207062932531,
+        "grid": 0.6914510648075495,
+        "hybrid": 0.8551815982020241
+      },
+      "seeds": [
+        {
+          "seed": 11,
+          "extraction": 0.569,
+          "context": 0.857,
+          "semantic": 0.8270873015873017,
+          "reasoning": 0.8897707899674248,
+          "response": 0.884055869086792,
+          "mean": 0.8053827921283037,
+          "dialogue": 0.0,
+          "passage": 0.4428030768292446,
+          "plain": 0.7671050620665659,
+          "graph": 0.8897707899674248,
+          "grid": 0.7002902112272047,
+          "hybrid": 0.8700009841425568,
+          "support": 0.9728621396695212,
+          "false_assertions": 0.02713786033047883,
+          "abstentions": 0.9159708923783991,
+          "coverage": 0.9010487420529262,
+          "successful_coverage": 0.8765962071401402,
+          "relation_f1": 0.9750881785310234,
+          "evidence_f1": 0.9750881785310234,
+          "mention_f1": 0.9715515364219749,
+          "errors": {
+            "passed": 28790,
+            "relation": 1564,
+            "extraction": 1304,
+            "reference": 500,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 23,
+          "extraction": 0.5,
+          "context": 0.857,
+          "semantic": 0.7574460317460316,
+          "reasoning": 0.8555899373020452,
+          "response": 0.8498750164214124,
+          "mean": 0.7639821970938979,
+          "dialogue": 0.001,
+          "passage": 0.428824010314348,
+          "plain": 0.7329242094011864,
+          "graph": 0.8555899373020452,
+          "grid": 0.6677775583178842,
+          "hybrid": 0.8358201314771774,
+          "support": 0.9714104193138501,
+          "false_assertions": 0.028589580686149935,
+          "abstentions": 0.896514745308311,
+          "coverage": 0.85529533228278,
+          "successful_coverage": 0.830842797369994,
+          "relation_f1": 0.9571596244131455,
+          "evidence_f1": 0.9571596244131455,
+          "mention_f1": 0.9571925814328017,
+          "errors": {
+            "passed": 27694,
+            "relation": 2660,
+            "extraction": 1604,
+            "reference": 200,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 47,
+          "extraction": 0.574,
+          "context": 0.857,
+          "semantic": 0.8361587301587301,
+          "reasoning": 0.8776013916102893,
+          "response": 0.8718864707296563,
+          "mean": 0.8033293184997351,
+          "dialogue": 0.025,
+          "passage": 0.4555096690183891,
+          "plain": 0.7698178305599442,
+          "graph": 0.8776013916102893,
+          "grid": 0.7062854248775595,
+          "hybrid": 0.8597236789863381,
+          "support": 0.9712092130518234,
+          "false_assertions": 0.028790786948176585,
+          "abstentions": 0.9593259287629261,
+          "coverage": 0.8493180459707657,
+          "successful_coverage": 0.8248655110579797,
+          "relation_f1": 0.9754063823653338,
+          "evidence_f1": 0.9754063823653338,
+          "mention_f1": 0.9721045152535429,
+          "errors": {
+            "passed": 28404,
+            "extraction": 1308,
+            "reference": 996,
+            "relation": 1450,
+            "phrasing": 200
+          }
+        }
+      ],
+      "panels": {
+        "combinations": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.8505132275132274,
+          "reasoning": 0.8978958967847984,
+          "response": 0.8924370732553866,
+          "mean": 0.9281692395106824,
+          "dialogue": 0.0,
+          "passage": 0.46339602957827486,
+          "plain": 0.7260370121866487,
+          "graph": 0.8978958967847984,
+          "grid": 0.685317763690122,
+          "hybrid": 0.8854590105678609
+        },
+        "familiar": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.8347666666666668,
+          "reasoning": 0.9179705976611146,
+          "response": 0.9120641649125766,
+          "mean": 0.9329602858480714,
+          "dialogue": 0.034666666666666665,
+          "passage": 0.44564324846805325,
+          "plain": 0.7878537496943911,
+          "graph": 0.9179705976611146,
+          "grid": 0.7181038904156821,
+          "hybrid": 0.8985858716051004
+        },
+        "long": {
+          "extraction": 0.19066666666666668,
+          "context": 1.0,
+          "semantic": 0.8293095238095238,
+          "reasoning": 0.8937135158239009,
+          "response": 0.888113825421424,
+          "mean": 0.760360706344303,
+          "dialogue": 0.0,
+          "passage": 0.3706439688729432,
+          "plain": 0.7741964250550804,
+          "graph": 0.8937135158239009,
+          "grid": 0.6905378835928034,
+          "hybrid": 0.8685903243588396
+        },
+        "unfamiliar": {
+          "extraction": 0.0,
+          "context": 0.428,
+          "semantic": 0.713,
+          "reasoning": 0.7877028149031985,
+          "response": 0.7818080780610932,
+          "mean": 0.5421021785928584,
+          "dialogue": 0.0,
+          "passage": 0.4898324279633709,
+          "plain": 0.7383756157674753,
+          "graph": 0.7877028149031985,
+          "grid": 0.6718447215315906,
+          "hybrid": 0.7680911862762954
+        }
+      },
+      "counts": {
+        "passages": 6000,
+        "exactFacts": 3286,
+        "exactFactsAndSpans": 3286,
+        "mentionGold": 120438,
+        "mentionPredicted": 112742,
+        "mentionMatched": 112742,
+        "relationGold": 69303,
+        "relationPredicted": 65173,
+        "relationMatched": 65173,
+        "evidenceGold": 69303,
+        "evidencePredicted": 65173,
+        "evidenceMatched": 65173,
+        "truncations": 0,
+        "duplicates": 0,
+        "turns": 97074,
+        "correctAction": 89817,
+        "correct": 85488,
+        "falseAnswers": 1350,
+        "unnecessaryClarification": 0,
+        "missedAmbiguity": 0,
+        "abstainExpected": 39165,
+        "correctAbstention": 36186,
+        "answerable": 55209,
+        "answered": 47952,
+        "hop1": 41616,
+        "correctHop1": 35145,
+        "rawCorrect": 84888,
+        "fallbacks": 1000,
+        "quoteAvailable": 47952,
+        "correctWithQuote": 46602,
+        "typedCorrect": 81198,
+        "actionHeadCorrect": 86543,
+        "copiedNames": 47952,
+        "context": 14550,
+        "resolved": 13050,
+        "delay0": 1512,
+        "resolved0": 1134,
+        "hop2": 9816,
+        "correctHop2": 7866,
+        "completeDialogue": 52,
+        "dialogues": 6000,
+        "stable": 19059,
+        "stableCorrect": 15116,
+        "change": 4134,
+        "changeCorrect": 3647,
+        "milliseconds": 12650.404999999915,
+        "hop3": 3777,
+        "correctHop3": 3591,
+        "delay1": 1512,
+        "resolved1": 1134,
+        "delay3": 1488,
+        "resolved3": 1116,
+        "delay6": 1488,
+        "resolved6": 1116,
+        "locationClaims": 600,
+        "wrongAbstentionRelation": 2929
+      },
+      "seed_sd": 0.023332459457701762,
+      "support": 0.9718468468468469,
+      "false_assertions": 0.028153153153153154,
+      "abstentions": 0.9239371888165454,
+      "coverage": 0.8685540401021573,
+      "successful_coverage": 0.8441015051893713,
+      "relation_f1": 0.9692882001249293,
+      "evidence_f1": 0.9692882001249293,
+      "mention_f1": 0.966995454155588
+    },
+    {
+      "size": "50m",
+      "n": 3,
+      "extraction": 0.5426666666666666,
+      "context": 0.857,
+      "semantic": 0.6957850529100529,
+      "reasoning": 0.808017929733142,
+      "response": 0.8023030088525092,
+      "mean": 0.7411545316324742,
+      "dialogue": 0.0,
+      "passage": 0.4046513476330258,
+      "plain": 0.7002343686827972,
+      "graph": 0.808017929733142,
+      "grid": 0.6365585964853573,
+      "hybrid": 0.7901402171091908,
+      "readers": {
+        "passage": 0.4046513476330258,
+        "plain": 0.7002343686827972,
+        "graph": 0.808017929733142,
+        "grid": 0.6365585964853573,
+        "hybrid": 0.7901402171091908
+      },
+      "seeds": [
+        {
+          "seed": 11,
+          "extraction": 0.564,
+          "context": 0.857,
+          "semantic": 0.5740119047619047,
+          "reasoning": 0.747068036096731,
+          "response": 0.7413531152160981,
+          "mean": 0.6966866112149467,
+          "dialogue": 0.0,
+          "passage": 0.36088201517974705,
+          "plain": 0.6392844750463861,
+          "graph": 0.747068036096731,
+          "grid": 0.574662379056347,
+          "hybrid": 0.7291903234727798,
+          "support": 0.9690551505982671,
+          "false_assertions": 0.03094484940173291,
+          "abstentions": 0.7362696284948296,
+          "coverage": 0.7901972504482965,
+          "successful_coverage": 0.7657447155355105,
+          "relation_f1": 0.9660281084952108,
+          "evidence_f1": 0.9660281084952108,
+          "mention_f1": 0.9610517326156155,
+          "errors": {
+            "passed": 24404,
+            "relation": 5450,
+            "extraction": 1697,
+            "reference": 607,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 23,
+          "extraction": 0.5,
+          "context": 0.857,
+          "semantic": 0.7743650793650793,
+          "reasoning": 0.8477515657438612,
+          "response": 0.8420366448632283,
+          "mean": 0.7642306579944336,
+          "dialogue": 0.0,
+          "passage": 0.43213680214068473,
+          "plain": 0.7399680046935162,
+          "graph": 0.8477515657438612,
+          "grid": 0.677610439015263,
+          "hybrid": 0.82987385311991,
+          "support": 0.9711149624494512,
+          "false_assertions": 0.028885037550548817,
+          "abstentions": 0.8913826120260436,
+          "coverage": 0.8465467586806499,
+          "successful_coverage": 0.8220942237678639,
+          "relation_f1": 0.9620560285759217,
+          "evidence_f1": 0.9620560285759217,
+          "mention_f1": 0.9627964656642382,
+          "errors": {
+            "passed": 27466,
+            "relation": 2388,
+            "extraction": 1378,
+            "reference": 926,
+            "phrasing": 200
+          }
+        },
+        {
+          "seed": 47,
+          "extraction": 0.564,
+          "context": 0.857,
+          "semantic": 0.7389781746031747,
+          "reasoning": 0.8292341873588341,
+          "response": 0.8235192664782011,
+          "mean": 0.7625463256880418,
+          "dialogue": 0.0,
+          "passage": 0.42093522557864577,
+          "plain": 0.7214506263084891,
+          "graph": 0.8292341873588341,
+          "grid": 0.657402971384462,
+          "hybrid": 0.8113564747348829,
+          "support": 0.9704180909808047,
+          "false_assertions": 0.02958190901919537,
+          "abstentions": 0.8764458062045194,
+          "coverage": 0.8266043579851111,
+          "successful_coverage": 0.8021518230723251,
+          "relation_f1": 0.9746560142032845,
+          "evidence_f1": 0.9746560142032845,
+          "mention_f1": 0.9713538997642718,
+          "errors": {
+            "passed": 26904,
+            "relation": 2950,
+            "extraction": 1316,
+            "reference": 988,
+            "phrasing": 200
+          }
+        }
+      ],
+      "panels": {
+        "combinations": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.7469021164021163,
+          "reasoning": 0.7978829436627795,
+          "response": 0.7924241201333677,
+          "mean": 0.8674418360396527,
+          "dialogue": 0.0,
+          "passage": 0.42014676011708585,
+          "plain": 0.6657098373326669,
+          "graph": 0.7978829436627795,
+          "grid": 0.6315190396881203,
+          "hybrid": 0.7904916393149535
+        },
+        "familiar": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 0.7089047619047619,
+          "reasoning": 0.8551940048365407,
+          "response": 0.8492875720880029,
+          "mean": 0.8826772677658613,
+          "dialogue": 0.0,
+          "passage": 0.40451325659404136,
+          "plain": 0.7250771568698173,
+          "graph": 0.8551940048365407,
+          "grid": 0.6549228858264025,
+          "hybrid": 0.8358092787805266
+        },
+        "long": {
+          "extraction": 0.17066666666666666,
+          "context": 1.0,
+          "semantic": 0.7043571428571428,
+          "reasoning": 0.83612489497859,
+          "response": 0.8305252045761131,
+          "mean": 0.7083347818157026,
+          "dialogue": 0.0,
+          "passage": 0.3366803593795315,
+          "plain": 0.7166078042097694,
+          "graph": 0.83612489497859,
+          "grid": 0.6326864947496728,
+          "hybrid": 0.8110017035135286
+        },
+        "unfamiliar": {
+          "extraction": 0.0,
+          "context": 0.428,
+          "semantic": 0.6229761904761906,
+          "reasoning": 0.7428698754546579,
+          "response": 0.7369751386125528,
+          "mean": 0.5061642409086803,
+          "dialogue": 0.0,
+          "passage": 0.45726501444144463,
+          "plain": 0.6935426763189348,
+          "graph": 0.7428698754546579,
+          "grid": 0.6271059656772338,
+          "hybrid": 0.7232582468277547
+        }
+      },
+      "counts": {
+        "passages": 6000,
+        "exactFacts": 3256,
+        "exactFactsAndSpans": 3256,
+        "mentionGold": 120438,
+        "mentionPredicted": 112312,
+        "mentionMatched": 112312,
+        "relationGold": 69303,
+        "relationPredicted": 64954,
+        "relationMatched": 64954,
+        "evidenceGold": 69303,
+        "evidencePredicted": 64954,
+        "evidenceMatched": 64954,
+        "truncations": 0,
+        "duplicates": 0,
+        "turns": 97074,
+        "correctAction": 87198,
+        "correct": 79374,
+        "falseAnswers": 1350,
+        "unnecessaryClarification": 0,
+        "missedAmbiguity": 0,
+        "abstainExpected": 39165,
+        "correctAbstention": 32691,
+        "answerable": 55209,
+        "answered": 45333,
+        "hop1": 41616,
+        "correctHop1": 33426,
+        "rawCorrect": 78774,
+        "fallbacks": 500,
+        "quoteAvailable": 45333,
+        "correctWithQuote": 43983,
+        "typedCorrect": 78168,
+        "actionHeadCorrect": 86315,
+        "copiedNames": 45333,
+        "context": 14550,
+        "resolved": 13050,
+        "delay0": 1512,
+        "resolved0": 1134,
+        "hop2": 9816,
+        "correctHop2": 6966,
+        "completeDialogue": 0,
+        "dialogues": 6000,
+        "stable": 19059,
+        "stableCorrect": 12826,
+        "change": 4134,
+        "changeCorrect": 3380,
+        "milliseconds": 13256.114200000004,
+        "hop3": 3777,
+        "correctHop3": 3591,
+        "delay1": 1512,
+        "resolved1": 1134,
+        "delay3": 1488,
+        "resolved3": 1116,
+        "delay6": 1488,
+        "resolved6": 1116,
+        "locationClaims": 600,
+        "wrongAbstentionRelation": 6324
+      },
+      "seed_sd": 0.03851955611795452,
+      "support": 0.9702203692674211,
+      "false_assertions": 0.029779630732578916,
+      "abstentions": 0.8346993489084642,
+      "coverage": 0.8211161223713525,
+      "successful_coverage": 0.7966635874585666,
+      "relation_f1": 0.9676069031782328,
+      "evidence_f1": 0.9676069031782328,
+      "mention_f1": 0.9650870032223415
+    }
+  ],
+  "strictChoice": "5m",
+  "paired": {
+    "5m/passage minus graph": {
+      "mean": -0.43066124426019686,
+      "interval": [
+        -0.4386777367264578,
+        -0.4224195306216802
+      ]
+    },
+    "5m/plain minus graph": {
+      "mean": -0.11544859313970868,
+      "interval": [
+        -0.11815866806690208,
+        -0.112685153253531
+      ]
+    },
+    "5m/grid minus graph": {
+      "mean": -0.18000031302419317,
+      "interval": [
+        -0.18533046287935215,
+        -0.17459378565083858
+      ]
+    },
+    "5m/hybrid minus graph": {
+      "mean": -0.018911061989285716,
+      "interval": [
+        -0.02165930981509535,
+        -0.01631884057418647
+      ]
+    },
+    "10m/passage minus graph": {
+      "mean": -0.43840428232250966,
+      "interval": [
+        -0.44658772721737394,
+        -0.4301417743674082
+      ]
+    },
+    "10m/plain minus graph": {
+      "mean": -0.11544859313971212,
+      "interval": [
+        -0.11815866806690208,
+        -0.11268515325353087
+      ]
+    },
+    "10m/grid minus graph": {
+      "mean": -0.18021995296616655,
+      "interval": [
+        -0.18553432886135782,
+        -0.17480537106072563
+      ]
+    },
+    "10m/hybrid minus graph": {
+      "mean": -0.01891106198928605,
+      "interval": [
+        -0.02165930981509513,
+        -0.016318840574186467
+      ]
+    },
+    "25m/passage minus graph": {
+      "mean": -0.43098427734070244,
+      "interval": [
+        -0.43894456863788134,
+        -0.42285172554076317
+      ]
+    },
+    "25m/plain minus graph": {
+      "mean": -0.11542140953899771,
+      "interval": [
+        -0.11812992030732303,
+        -0.11266561568477472
+      ]
+    },
+    "25m/grid minus graph": {
+      "mean": -0.1809839884362605,
+      "interval": [
+        -0.18640166357566226,
+        -0.17557664099592127
+      ]
+    },
+    "25m/hybrid minus graph": {
+      "mean": -0.018957853433135163,
+      "interval": [
+        -0.021697623897129308,
+        -0.016364847014641394
+      ]
+    },
+    "50m/passage minus graph": {
+      "mean": -0.4026240894695054,
+      "interval": [
+        -0.41059404908213265,
+        -0.394543193728381
+      ]
+    },
+    "50m/plain minus graph": {
+      "mean": -0.10552714857269896,
+      "interval": [
+        -0.10811958954643865,
+        -0.10287253837443315
+      ]
+    },
+    "50m/grid minus graph": {
+      "mean": -0.16824916150947833,
+      "interval": [
+        -0.17359752070424553,
+        -0.1628825600281501
+      ]
+    },
+    "50m/hybrid minus graph": {
+      "mean": -0.017649666522006946,
+      "interval": [
+        -0.02039365486581025,
+        -0.015023341516136457
+      ]
+    },
+    "5m minus 10m": {
+      "extraction": {
+        "mean": 0.022833333333333927,
+        "interval": [
+          0.017000000000000015,
+          0.028833333333333377
+        ]
+      },
+      "context": {
+        "mean": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "semantic": {
+        "mean": -0.022751851851851024,
+        "interval": [
+          -0.024222271825397188,
+          -0.021324586640212195
+        ]
+      },
+      "reasoning": {
+        "mean": -0.009930356436501087,
+        "interval": [
+          -0.010722854539333516,
+          -0.009125578197961082
+        ]
+      },
+      "response": {
+        "mean": -0.009930356436501975,
+        "interval": [
+          -0.010722854539333623,
+          -0.009125578197961193
+        ]
+      },
+      "mean": {
+        "mean": -0.003955846278303143,
+        "interval": [
+          -0.00522857409450149,
+          -0.00264299431782242
+        ]
+      },
+      "dialogue": {
+        "mean": -0.11033333333333512,
+        "interval": [
+          -0.11699999999999998,
+          -0.10366666666666663
+        ]
+      },
+      "passage": {
+        "mean": -0.002187318374188285,
+        "interval": [
+          -0.0031198410978572786,
+          -0.0012510760551970113
+        ]
+      },
+      "plain": {
+        "mean": -0.009930356436497645,
+        "interval": [
+          -0.010722854539333849,
+          -0.009125578197961517
+        ]
+      },
+      "graph": {
+        "mean": -0.009930356436501087,
+        "interval": [
+          -0.010722854539333516,
+          -0.009125578197961082
+        ]
+      },
+      "grid": {
+        "mean": -0.009710716494527705,
+        "interval": [
+          -0.010987960060807697,
+          -0.008455619182090602
+        ]
+      },
+      "hybrid": {
+        "mean": -0.009930356436500754,
+        "interval": [
+          -0.010722854539333948,
+          -0.00912557819796119
+        ]
+      }
+    },
+    "5m minus 25m": {
+      "extraction": {
+        "mean": 0.03216666666666668,
+        "interval": [
+          0.02416666666666667,
+          0.04033333333333333
+        ]
+      },
+      "context": {
+        "mean": 0.00012499999999993072,
+        "interval": [
+          0.0,
+          0.00033333333333340764
+        ]
+      },
+      "semantic": {
+        "mean": 0.00189060846560829,
+        "interval": [
+          0.00022539021164007245,
+          0.0035625992063493977
+        ]
+      },
+      "reasoning": {
+        "mean": 0.0020730669479084307,
+        "interval": [
+          0.0011964429859836145,
+          0.0029762982676391826
+        ]
+      },
+      "response": {
+        "mean": 0.0020730669479079866,
+        "interval": [
+          0.0011964429859837172,
+          0.0029762982676389605
+        ]
+      },
+      "mean": {
+        "mean": 0.007665681805618774,
+        "interval": [
+          0.005956926219618244,
+          0.009422017523387182
+        ]
+      },
+      "dialogue": {
+        "mean": 0.08966666666666634,
+        "interval": [
+          0.0866666666666666,
+          0.09299999999999997
+        ]
+      },
+      "passage": {
+        "mean": 0.0023961000284140055,
+        "interval": [
+          0.0014492685174163772,
+          0.00335572428509073
+        ]
+      },
+      "plain": {
+        "mean": 0.0020458833471974636,
+        "interval": [
+          0.001172694419454551,
+          0.0029428848234710893
+        ]
+      },
+      "graph": {
+        "mean": 0.0020730669479084307,
+        "interval": [
+          0.0011964429859836145,
+          0.0029762982676391826
+        ]
+      },
+      "grid": {
+        "mean": 0.0030567423599757726,
+        "interval": [
+          0.0017790848692117388,
+          0.004347006322235016
+        ]
+      },
+      "hybrid": {
+        "mean": 0.0021198583917578784,
+        "interval": [
+          0.0012377980332924088,
+          0.003027762885348498
+        ]
+      }
+    },
+    "5m minus 50m": {
+      "extraction": {
+        "mean": 0.05166666666666686,
+        "interval": [
+          0.039999999999999925,
+          0.06399999999999995
+        ]
+      },
+      "context": {
+        "mean": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "semantic": {
+        "mean": 0.1150251322751421,
+        "interval": [
+          0.11341729166666625,
+          0.11660556547619054
+        ]
+      },
+      "reasoning": {
+        "mean": 0.06955298292428436,
+        "interval": [
+          0.06831444346515496,
+          0.07081394915227122
+        ]
+      },
+      "response": {
+        "mean": 0.06955298292428369,
+        "interval": [
+          0.06831444346515507,
+          0.0708139491522711
+        ]
+      },
+      "mean": {
+        "mean": 0.06115955295807318,
+        "interval": [
+          0.05867912642004762,
+          0.06366132980678466
+        ]
+      },
+      "dialogue": {
+        "mean": 0.09899999999999967,
+        "interval": [
+          0.09499999999999995,
+          0.10300000000000004
+        ]
+      },
+      "passage": {
+        "mean": 0.04151582813359289,
+        "interval": [
+          0.040270387064069796,
+          0.04276689209470025
+        ]
+      },
+      "plain": {
+        "mean": 0.05963153835727464,
+        "interval": [
+          0.05844226339351966,
+          0.06087175307437555
+        ]
+      },
+      "graph": {
+        "mean": 0.06955298292428436,
+        "interval": [
+          0.06831444346515496,
+          0.07081394915227122
+        ]
+      },
+      "grid": {
+        "mean": 0.057801831409569515,
+        "interval": [
+          0.05640756962788968,
+          0.05918518878307118
+        ]
+      },
+      "hybrid": {
+        "mean": 0.06829158745700559,
+        "interval": [
+          0.06710546095954051,
+          0.06951112061735368
+        ]
+      }
+    },
+    "10m minus 25m": {
+      "extraction": {
+        "mean": 0.00933333333333275,
+        "interval": [
+          0.005833333333333246,
+          0.013000000000000012
+        ]
+      },
+      "context": {
+        "mean": 0.00012499999999993072,
+        "interval": [
+          0.0,
+          0.00033333333333340764
+        ]
+      },
+      "semantic": {
+        "mean": 0.024642460317459314,
+        "interval": [
+          0.02351638558201063,
+          0.025778475529100953
+        ]
+      },
+      "reasoning": {
+        "mean": 0.012003423384409517,
+        "interval": [
+          0.011402658244871227,
+          0.01262032688466253
+        ]
+      },
+      "response": {
+        "mean": 0.012003423384409961,
+        "interval": [
+          0.011402658244870903,
+          0.012620326884662424
+        ]
+      },
+      "mean": {
+        "mean": 0.011621528083921917,
+        "interval": [
+          0.010755815140013628,
+          0.012499950902406208
+        ]
+      },
+      "dialogue": {
+        "mean": 0.20000000000000145,
+        "interval": [
+          0.19366666666666654,
+          0.20666666666666664
+        ]
+      },
+      "passage": {
+        "mean": 0.004583418402602291,
+        "interval": [
+          0.0038481711179707474,
+          0.005331529725773853
+        ]
+      },
+      "plain": {
+        "mean": 0.011976239783695108,
+        "interval": [
+          0.011380154500299517,
+          0.012589667864688838
+        ]
+      },
+      "graph": {
+        "mean": 0.012003423384409517,
+        "interval": [
+          0.011402658244871227,
+          0.01262032688466253
+        ]
+      },
+      "grid": {
+        "mean": 0.012767458854503477,
+        "interval": [
+          0.011525271022958288,
+          0.01401657317999567
+        ]
+      },
+      "hybrid": {
+        "mean": 0.012050214828258632,
+        "interval": [
+          0.011429463938302223,
+          0.012683990934971568
+        ]
+      }
+    },
+    "10m minus 50m": {
+      "extraction": {
+        "mean": 0.028833333333332933,
+        "interval": [
+          0.02183333333333337,
+          0.03616666666666668
+        ]
+      },
+      "context": {
+        "mean": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "semantic": {
+        "mean": 0.13777698412699313,
+        "interval": [
+          0.1367079166666664,
+          0.13882500992063512
+        ]
+      },
+      "reasoning": {
+        "mean": 0.07948333936078544,
+        "interval": [
+          0.07836676831636732,
+          0.08060306291369992
+        ]
+      },
+      "response": {
+        "mean": 0.07948333936078567,
+        "interval": [
+          0.07836676831636721,
+          0.08060306291370004
+        ]
+      },
+      "mean": {
+        "mean": 0.06511539923637633,
+        "interval": [
+          0.06354091944683782,
+          0.0666915450171949
+        ]
+      },
+      "dialogue": {
+        "mean": 0.2093333333333348,
+        "interval": [
+          0.2039999999999999,
+          0.2149999999999999
+        ]
+      },
+      "passage": {
+        "mean": 0.043703146507781176,
+        "interval": [
+          0.04246930857922238,
+          0.044972663158904275
+        ]
+      },
+      "plain": {
+        "mean": 0.06956189479377228,
+        "interval": [
+          0.06847270347534253,
+          0.07065231739249492
+        ]
+      },
+      "graph": {
+        "mean": 0.07948333936078544,
+        "interval": [
+          0.07836676831636732,
+          0.08060306291369992
+        ]
+      },
+      "grid": {
+        "mean": 0.06751254790409722,
+        "interval": [
+          0.0662918830338063,
+          0.06873502766145204
+        ]
+      },
+      "hybrid": {
+        "mean": 0.07822194389350634,
+        "interval": [
+          0.07715861338666076,
+          0.0793136416139796
+        ]
+      }
+    },
+    "25m minus 50m": {
+      "extraction": {
+        "mean": 0.019500000000000184,
+        "interval": [
+          0.015000000000000013,
+          0.02416666666666667
+        ]
+      },
+      "context": {
+        "mean": -0.00012499999999993072,
+        "interval": [
+          -0.00033333333333340764,
+          0.0
+        ]
+      },
+      "semantic": {
+        "mean": 0.11313452380953382,
+        "interval": [
+          0.11174825066137568,
+          0.11451830687830701
+        ]
+      },
+      "reasoning": {
+        "mean": 0.06747991597637593,
+        "interval": [
+          0.0663960147389511,
+          0.06859786979876256
+        ]
+      },
+      "response": {
+        "mean": 0.0674799159763757,
+        "interval": [
+          0.066396014738951,
+          0.06859786979876256
+        ]
+      },
+      "mean": {
+        "mean": 0.05349387115245441,
+        "interval": [
+          0.05237094847932501,
+          0.054656561430846316
+        ]
+      },
+      "dialogue": {
+        "mean": 0.009333333333333334,
+        "interval": [
+          0.005999999999999998,
+          0.013000000000000001
+        ]
+      },
+      "passage": {
+        "mean": 0.039119728105178886,
+        "interval": [
+          0.03806986759324902,
+          0.04018623827972543
+        ]
+      },
+      "plain": {
+        "mean": 0.057585655010077175,
+        "interval": [
+          0.0565307804302125,
+          0.058657073552897065
+        ]
+      },
+      "graph": {
+        "mean": 0.06747991597637593,
+        "interval": [
+          0.0663960147389511,
+          0.06859786979876256
+        ]
+      },
+      "grid": {
+        "mean": 0.05474508904959374,
+        "interval": [
+          0.05342311239024681,
+          0.05604678107996079
+        ]
+      },
+      "hybrid": {
+        "mean": 0.06617172906524771,
+        "interval": [
+          0.06510671016243284,
+          0.06726678930047551
+        ]
+      }
+    }
+  },
+  "training": {
+    "5m-11": {
+      "tokens": 6186821,
+      "seconds": 55.82173219998367,
+      "gpu_hours": 0.015506036722217686,
+      "throughput": 110831.76311755173,
+      "peak_bytes": 629528064,
+      "history": [
+        {
+          "step": 512,
+          "loss": [
+            0.13763076066970825,
+            0.0976322591304779,
+            0.3850792646408081,
+            0.5835631489753723,
+            0.6872274875640869
+          ],
+          "dev": [
+            0.8560000061988831,
+            0.9570000171661377,
+            0.9670000076293945,
+            0.9430000185966492,
+            1.0,
+            0.9490000009536743
+          ],
+          "elapsed": 19.51338439999381,
+          "tokens": 2061953
+        },
+        {
+          "step": 1024,
+          "loss": [
+            0.002457214752212167,
+            0.0022576595656573772,
+            0.22694385051727295,
+            0.08587554097175598,
+            0.05117933079600334
+          ],
+          "dev": [
+            0.8550000190734863,
+            0.9779999852180481,
+            0.968999981880188,
+            0.9440000057220459,
+            0.9940000176429749,
+            0.9559999704360962
+          ],
+          "elapsed": 38.20892159998766,
+          "tokens": 4125302
+        },
+        {
+          "step": 1536,
+          "loss": [
+            0.001478103338740766,
+            0.0016460432671010494,
+            0.22327454388141632,
+            0.05940170958638191,
+            0.0498412661254406
+          ],
+          "dev": [
+            0.8569999933242798,
+            0.9789999723434448,
+            0.9670000076293945,
+            0.9459999799728394,
+            1.0,
+            0.9570000171661377
+          ],
+          "elapsed": 55.82173219998367,
+          "tokens": 6186821
+        }
+      ],
+      "sha": "223d3a5402dd4429fa5a50ddc19a2ab005506f9061e73afb6c8c00f6b635d34a",
+      "best_sha": "a97faf750bc107167225be2567207697d7b898ef46718f48d7c328d02b13e434"
+    },
+    "5m-23": {
+      "tokens": 6187124,
+      "seconds": 48.16322669998044,
+      "gpu_hours": 0.0133786740833279,
+      "throughput": 128461.5758520704,
+      "peak_bytes": 627017216,
+      "history": [
+        {
+          "step": 512,
+          "loss": [
+            0.1379166841506958,
+            0.10254856199026108,
+            0.3863506615161896,
+            0.5823409557342529,
+            0.6986933350563049
+          ],
+          "dev": [
+            0.8690000176429749,
+            0.9430000185966492,
+            0.9620000123977661,
+            0.9539999961853027,
+            1.0,
+            0.949999988079071
+          ],
+          "elapsed": 15.794216299982509,
+          "tokens": 2062422
+        },
+        {
+          "step": 1024,
+          "loss": [
+            0.002366094384342432,
+            0.002218854147940874,
+            0.22735407948493958,
+            0.0834023579955101,
+            0.05082361400127411
+          ],
+          "dev": [
+            0.8619999885559082,
+            0.9210000038146973,
+            0.9620000123977661,
+            0.953000009059906,
+            1.0,
+            0.9539999961853027
+          ],
+          "elapsed": 31.983548799995333,
+          "tokens": 4124801
+        },
+        {
+          "step": 1536,
+          "loss": [
+            0.0014257319271564484,
+            0.001625645556487143,
+            0.22303399443626404,
+            0.057499371469020844,
+            0.04799757897853851
+          ],
+          "dev": [
+            0.8629999756813049,
+            0.925000011920929,
+            0.9620000123977661,
+            0.953000009059906,
+            1.0,
+            0.9549999833106995
+          ],
+          "elapsed": 48.16322669998044,
+          "tokens": 6187124
+        }
+      ],
+      "sha": "a21f7f302eb391b416ffc7ba2d4c2e4c6ac97ff7175291b60688478af466f6bf",
+      "best_sha": "43c273457840b0efbc86929c150098cbda17f2205834440195d1bfb21a531c5a"
+    },
+    "5m-47": {
+      "tokens": 6186416,
+      "seconds": 51.60466899999301,
+      "gpu_hours": 0.014334630277775836,
+      "throughput": 119880.93557970187,
+      "peak_bytes": 627017216,
+      "history": [
+        {
+          "step": 512,
+          "loss": [
+            0.13808251917362213,
+            0.10273563116788864,
+            0.3776201605796814,
+            0.6129640340805054,
+            0.6522270441055298
+          ],
+          "dev": [
+            0.8529999852180481,
+            0.9800000190734863,
+            0.9610000252723694,
+            0.9589999914169312,
+            0.9940000176429749,
+            0.9419999718666077
+          ],
+          "elapsed": 19.777109199989354,
+          "tokens": 2062394
+        },
+        {
+          "step": 1024,
+          "loss": [
+            0.0023253599647432566,
+            0.0024478218983858824,
+            0.227371484041214,
+            0.08938629925251007,
+            0.05055359750986099
+          ],
+          "dev": [
+            0.8539999723434448,
+            0.9800000190734863,
+            0.9610000252723694,
+            0.9580000042915344,
+            0.9940000176429749,
+            0.9520000219345093
+          ],
+          "elapsed": 35.29037179998704,
+          "tokens": 4124900
+        },
+        {
+          "step": 1536,
+          "loss": [
+            0.001439453917555511,
+            0.0017722215270623565,
+            0.22304898500442505,
+            0.061762165278196335,
+            0.04951145127415657
+          ],
+          "dev": [
+            0.8569999933242798,
+            0.9800000190734863,
+            0.9610000252723694,
+            0.9580000042915344,
+            0.9940000176429749,
+            0.9520000219345093
+          ],
+          "elapsed": 51.60466899999301,
+          "tokens": 6186416
+        }
+      ],
+      "sha": "0fe834e945125b5130ef4873af8edb3150c9a142ddb4261579e63ec4d9feeb83",
+      "best_sha": "99192646d8c9d553081aa0267afee1e2f547c32ea4d771ee4d4c7a38f4896e34"
+    },
+    "10m-11": {
+      "tokens": 6186821,
+      "seconds": 52.23395239998354,
+      "gpu_hours": 0.014509431222217649,
+      "throughput": 118444.43538609095,
+      "peak_bytes": 941076992,
+      "history": [
+        {
+          "step": 512,
+          "loss": [
+            0.1078302189707756,
+            0.0879286527633667,
+            0.35277125239372253,
+            0.5880002379417419,
+            0.5449104905128479
+          ],
+          "dev": [
+            0.8560000061988831,
+            0.968999981880188,
+            0.9509999752044678,
+            0.9620000123977661,
+            0.9929999709129333,
+            0.9350000023841858
+          ],
+          "elapsed": 18.137172699993243,
+          "tokens": 2061953
+        },
+        {
+          "step": 1024,
+          "loss": [
+            0.001135176746174693,
+            0.0014690128155052662,
+            0.22477473318576813,
+            0.08859089761972427,
+            0.05002489313483238
+          ],
+          "dev": [
+            0.8500000238418579,
+            0.9800000190734863,
+            0.9509999752044678,
+            0.9700000286102295,
+            1.0,
+            0.9390000104904175
+          ],
+          "elapsed": 35.018774900003336,
+          "tokens": 4125302
+        },
+        {
+          "step": 1536,
+          "loss": [
+            0.0007163181435316801,
+            0.0010603994596749544,
+            0.22093871235847473,
+            0.06022774055600166,
+            0.048359230160713196
+          ],
+          "dev": [
+            0.8510000109672546,
+            0.9800000190734863,
+            0.9509999752044678,
+            0.9649999737739563,
+            1.0,
+            0.9399999976158142
+          ],
+          "elapsed": 52.23395239998354,
+          "tokens": 6186821
+        }
+      ],
+      "sha": "0c25c9383112a0e82d3f4f869949e6caab08c89c01f54cfe4140ec1795d65add",
+      "best_sha": "7b4fe205c1e40976fa0e134c874b56c0d3c2fc60e50b0e4206b0cd17f06763ec"
+    },
+    "10m-23": {
+      "tokens": 6187124,
+      "seconds": 44.90852639998775,
+      "gpu_hours": 0.012474590666663263,
+      "throughput": 137771.69940721296,
+      "peak_bytes": 939851264,
+      "history": [
+        {
+          "step": 512,
+          "loss": [
+            0.11004053056240082,
+            0.08286742866039276,
+            0.34957313537597656,
+            0.587165117263794,
+            0.6011971831321716
+          ],
+          "dev": [
+            0.8700000047683716,
+            0.9399999976158142,
+            0.9710000157356262,
+            0.9559999704360962,
+            1.0,
+            0.9470000267028809
+          ],
+          "elapsed": 13.421203100006096,
+          "tokens": 2062422
+        },
+        {
+          "step": 1024,
+          "loss": [
+            0.0011625729966908693,
+            0.001375621184706688,
+            0.2247907668352127,
+            0.09248962998390198,
+            0.05088915303349495
+          ],
+          "dev": [
+            0.8669999837875366,
+            0.9409999847412109,
+            0.9729999899864197,
+            0.9559999704360962,
+            0.9940000176429749,
+            0.9539999961853027
+          ],
+          "elapsed": 28.873065099993255,
+          "tokens": 4124801
+        },
+        {
+          "step": 1536,
+          "loss": [
+            0.0007333611720241606,
+            0.001003340701572597,
+            0.22051292657852173,
+            0.06425170600414276,
+            0.0486171618103981
+          ],
+          "dev": [
+            0.8629999756813049,
+            0.9409999847412109,
+            0.9729999899864197,
+            0.9559999704360962,
+            0.9940000176429749,
+            0.9539999961853027
+          ],
+          "elapsed": 44.90852639998775,
+          "tokens": 6187124
+        }
+      ],
+      "sha": "42c122b3ce1531964f2ce1eb794cd1849f6fb934b316bb8ae3af4a9ffce25e84",
+      "best_sha": "32c8e4da837481df00e4521d1b5814762ace0207a942cdd3819e9304749e4f9d"
+    },
+    "10m-47": {
+      "tokens": 6186416,
+      "seconds": 52.544869099976495,
+      "gpu_hours": 0.014595796972215693,
+      "throughput": 117735.87233092502,
+      "peak_bytes": 939931136,
+      "history": [
+        {
+          "step": 512,
+          "loss": [
+            0.10627482831478119,
+            0.0849246010184288,
+            0.3493964970111847,
+            0.5688233375549316,
+            0.604690432548523
+          ],
+          "dev": [
+            0.8539999723434448,
+            1.0,
+            0.9620000123977661,
+            0.9459999799728394,
+            0.9990000128746033,
+            0.9459999799728394
+          ],
+          "elapsed": 16.084686799993506,
+          "tokens": 2062394
+        },
+        {
+          "step": 1024,
+          "loss": [
+            0.0010689101181924343,
+            0.0014931205660104752,
+            0.22485704720020294,
+            0.08650405704975128,
+            0.05101029574871063
+          ],
+          "dev": [
+            0.8629999756813049,
+            0.9940000176429749,
+            0.9620000123977661,
+            0.9490000009536743,
+            0.9990000128746033,
+            0.9549999833106995
+          ],
+          "elapsed": 33.51558939999086,
+          "tokens": 4124900
+        },
+        {
+          "step": 1536,
+          "loss": [
+            0.0006825540913268924,
+            0.0010899585904553533,
+            0.22055837512016296,
+            0.060547441244125366,
+            0.04953983053565025
+          ],
+          "dev": [
+            0.8659999966621399,
+            0.9800000190734863,
+            0.9620000123977661,
+            0.9490000009536743,
+            1.0,
+            0.953000009059906
+          ],
+          "elapsed": 52.544869099976495,
+          "tokens": 6186416
+        }
+      ],
+      "sha": "326f07ac78fc338c91359cc352c03a78bdbf420fb63907a4af4a0754dbf87af7",
+      "best_sha": "067778380f6247c17bd23a2f9c727779068dde0820dca9b088eef2b09f9c4a18"
+    },
+    "25m-11": {
+      "tokens": 6186821,
+      "seconds": 50.01014190001297,
+      "gpu_hours": 0.013891706083336935,
+      "throughput": 123711.32664189453,
+      "peak_bytes": 1595120640,
+      "history": [
+        {
+          "step": 512,
+          "loss": [
+            0.08299388736486435,
+            0.06674110889434814,
+            0.3223371207714081,
+            0.5798237919807434,
+            0.5510438680648804
+          ],
+          "dev": [
+            0.824999988079071,
+            0.9929999709129333,
+            0.9620000123977661,
+            0.9629999995231628,
+            0.9929999709129333,
+            0.9430000185966492
+          ],
+          "elapsed": 17.2736908000079,
+          "tokens": 2061953
+        },
+        {
+          "step": 1024,
+          "loss": [
+            0.0005645492346957326,
+            0.0007690224447287619,
+            0.222610741853714,
+            0.08742593973875046,
+            0.05078259855508804
+          ],
+          "dev": [
+            0.8330000042915344,
+            0.9929999709129333,
+            0.9639999866485596,
+            0.9629999995231628,
+            1.0,
+            0.9490000009536743
+          ],
+          "elapsed": 33.30057770002168,
+          "tokens": 4125302
+        },
+        {
+          "step": 1536,
+          "loss": [
+            0.0002828746219165623,
+            0.0005502262501977384,
+            0.2180229276418686,
+            0.059796009212732315,
+            0.04882385954260826
+          ],
+          "dev": [
+            0.8309999704360962,
+            0.9929999709129333,
+            0.9729999899864197,
+            0.9629999995231628,
+            1.0,
+            0.9480000138282776
+          ],
+          "elapsed": 50.01014190001297,
+          "tokens": 6186821
+        }
+      ],
+      "sha": "d120008abb49aaec2134e4d6ef3a60c039ed075cf1ef48eadf2863be197b17f1",
+      "best_sha": "a1b64bde4760c05a28506966b2a074f9b53527f0f38dbd2d99093dc945a06e11"
+    },
+    "25m-23": {
+      "tokens": 6187124,
+      "seconds": 55.84939909999957,
+      "gpu_hours": 0.015513721972222104,
+      "throughput": 110782.28413741424,
+      "peak_bytes": 1597045760,
+      "history": [
+        {
+          "step": 512,
+          "loss": [
+            0.08165118098258972,
+            0.06276489794254303,
+            0.32134386897087097,
+            0.5997045040130615,
+            0.5371412038803101
+          ],
+          "dev": [
+            0.8629999756813049,
+            0.9210000038146973,
+            0.9309999942779541,
+            0.9480000138282776,
+            0.9990000128746033,
+            0.9409999847412109
+          ],
+          "elapsed": 18.941259899991564,
+          "tokens": 2062422
+        },
+        {
+          "step": 1024,
+          "loss": [
+            0.0004815907741431147,
+            0.0007937235641293228,
+            0.2233835607767105,
+            0.09068989753723145,
+            0.055642034858465195
+          ],
+          "dev": [
+            0.8709999918937683,
+            0.921999990940094,
+            0.9419999718666077,
+            0.9470000267028809,
+            0.9940000176429749,
+            0.9549999833106995
+          ],
+          "elapsed": 37.175825399986934,
+          "tokens": 4124801
+        },
+        {
+          "step": 1536,
+          "loss": [
+            0.0002816888445522636,
+            0.0005626873462460935,
+            0.21922537684440613,
+            0.06210054084658623,
+            0.04705332964658737
+          ],
+          "dev": [
+            0.8709999918937683,
+            0.921999990940094,
+            0.9309999942779541,
+            0.9470000267028809,
+            0.9940000176429749,
+            0.9539999961853027
+          ],
+          "elapsed": 55.84939909999957,
+          "tokens": 6187124
+        }
+      ],
+      "sha": "18f61487bcfd8e535aace07d59ec284912a0d6352e59534c7d3ffc2942a3377c",
+      "best_sha": "a8ddbe9e2340d5f261efc429c04b096fb2ff96bc8104562187cbed577854331c"
+    },
+    "25m-47": {
+      "tokens": 6186416,
+      "seconds": 52.561393799987854,
+      "gpu_hours": 0.014600387166663294,
+      "throughput": 117698.85752157184,
+      "peak_bytes": 1593385984,
+      "history": [
+        {
+          "step": 512,
+          "loss": [
+            0.08384324610233307,
+            0.06313159316778183,
+            0.3324083685874939,
+            0.5798070430755615,
+            0.5342351198196411
+          ],
+          "dev": [
+            0.871999979019165,
+            0.9629999995231628,
+            0.9509999752044678,
+            0.9639999866485596,
+            1.0,
+            0.9419999718666077
+          ],
+          "elapsed": 19.700615599984303,
+          "tokens": 2062394
+        },
+        {
+          "step": 1024,
+          "loss": [
+            0.00054320995695889,
+            0.0007633238565176725,
+            0.2233174741268158,
+            0.09352315962314606,
+            0.050214700400829315
+          ],
+          "dev": [
+            0.871999979019165,
+            0.9629999995231628,
+            0.9620000123977661,
+            0.9610000252723694,
+            0.9990000128746033,
+            0.9399999976158142
+          ],
+          "elapsed": 36.34904239999014,
+          "tokens": 4124900
+        },
+        {
+          "step": 1536,
+          "loss": [
+            0.000305017689242959,
+            0.0005344961537048221,
+            0.21976670622825623,
+            0.06413412094116211,
+            0.04984661936759949
+          ],
+          "dev": [
+            0.8700000047683716,
+            0.9629999995231628,
+            0.9729999899864197,
+            0.9610000252723694,
+            1.0,
+            0.9409999847412109
+          ],
+          "elapsed": 52.561393799987854,
+          "tokens": 6186416
+        }
+      ],
+      "sha": "3b7a3c9390d567db5503ca83adf4b737cf3d6e7dda621ce692b8e1f49a3a0e5e",
+      "best_sha": "9f52e043080b4059a7347e150bdab589b82642d620aa97c7c72b5dfef3d7be51"
+    },
+    "50m-11": {
+      "tokens": 6186821,
+      "seconds": 74.7843603999936,
+      "gpu_hours": 0.020773433444442668,
+      "throughput": 82728.80809448668,
+      "peak_bytes": 2531640320,
+      "history": [
+        {
+          "step": 512,
+          "loss": [
+            0.07172031700611115,
+            0.049185801297426224,
+            0.3080548644065857,
+            0.5758753418922424,
+            0.5348416566848755
+          ],
+          "dev": [
+            0.8510000109672546,
+            0.9020000100135803,
+            0.9430000185966492,
+            0.9549999833106995,
+            0.9990000128746033,
+            0.9449999928474426
+          ],
+          "elapsed": 23.574037799990037,
+          "tokens": 2061953
+        },
+        {
+          "step": 1024,
+          "loss": [
+            0.0010187836596742272,
+            0.0004561137466225773,
+            0.2220505028963089,
+            0.09254273772239685,
+            0.050870586186647415
+          ],
+          "dev": [
+            0.8399999737739563,
+            0.9020000100135803,
+            0.949999988079071,
+            0.9449999928474426,
+            0.9990000128746033,
+            0.9480000138282776
+          ],
+          "elapsed": 46.51760019999347,
+          "tokens": 4125302
+        },
+        {
+          "step": 1536,
+          "loss": [
+            0.0001534224284114316,
+            0.0003149192489217967,
+            0.21862125396728516,
+            0.06318902969360352,
+            0.0488833487033844
+          ],
+          "dev": [
+            0.8389999866485596,
+            0.9020000100135803,
+            0.9490000009536743,
+            0.9449999928474426,
+            1.0,
+            0.9490000009536743
+          ],
+          "elapsed": 74.7843603999936,
+          "tokens": 6186821
+        }
+      ],
+      "sha": "b649599931bf434233b3c3352d6444e79e3a07b065f179793ec2aebd001fc1ca",
+      "best_sha": "858bb3a69bd09f420114e54b31593c3287ef664546df2f2c5f36f2fd1faa36fc"
+    },
+    "50m-23": {
+      "tokens": 6187124,
+      "seconds": 54.456018400000175,
+      "gpu_hours": 0.015126671777777826,
+      "throughput": 113616.90005599051,
+      "peak_bytes": 2529047552,
+      "history": [
+        {
+          "step": 512,
+          "loss": [
+            0.07110700756311417,
+            0.04871327057480812,
+            0.3028678894042969,
+            0.6053956747055054,
+            0.5462314486503601
+          ],
+          "dev": [
+            0.8169999718666077,
+            1.0,
+            0.9589999914169312,
+            0.9539999961853027,
+            1.0,
+            0.9459999799728394
+          ],
+          "elapsed": 17.473143300012453,
+          "tokens": 2062422
+        },
+        {
+          "step": 1024,
+          "loss": [
+            0.0003822194994427264,
+            0.00047697770060040057,
+            0.222355455160141,
+            0.09519200026988983,
+            0.05083100125193596
+          ],
+          "dev": [
+            0.8169999718666077,
+            0.9549999833106995,
+            0.9480000138282776,
+            0.9390000104904175,
+            0.9990000128746033,
+            0.9539999961853027
+          ],
+          "elapsed": 37.09885400001076,
+          "tokens": 4124801
+        },
+        {
+          "step": 1536,
+          "loss": [
+            0.00018566273502074182,
+            0.00032906493288464844,
+            0.2169814556837082,
+            0.06269518285989761,
+            0.04638883098959923
+          ],
+          "dev": [
+            0.8209999799728394,
+            0.9520000219345093,
+            0.9480000138282776,
+            0.9409999847412109,
+            1.0,
+            0.9520000219345093
+          ],
+          "elapsed": 54.456018400000175,
+          "tokens": 6187124
+        }
+      ],
+      "sha": "ce5d81a7c8dfc3e5c99c7bf9bb828a1fa169840bfc93d7accb3ffc167869aad4",
+      "best_sha": "12b0f53a683dbbe010e50124a9597cced2c58f962b4e8e00812d78e753d2bf91"
+    },
+    "50m-47": {
+      "tokens": 6186416,
+      "seconds": 79.22796320001362,
+      "gpu_hours": 0.02200776755555934,
+      "throughput": 78083.74404857775,
+      "peak_bytes": 2531892224,
+      "history": [
+        {
+          "step": 512,
+          "loss": [
+            0.07222627848386765,
+            0.04493485391139984,
+            0.3022266626358032,
+            0.5781722068786621,
+            0.5224859714508057
+          ],
+          "dev": [
+            0.8610000014305115,
+            1.0,
+            0.9620000123977661,
+            0.9409999847412109,
+            1.0,
+            0.9390000104904175
+          ],
+          "elapsed": 28.217870400025276,
+          "tokens": 2062394
+        },
+        {
+          "step": 1024,
+          "loss": [
+            0.00045047668390907347,
+            0.00043292250484228134,
+            0.22217954695224762,
+            0.09370225667953491,
+            0.050754714757204056
+          ],
+          "dev": [
+            0.8600000143051147,
+            1.0,
+            0.9620000123977661,
+            0.9610000252723694,
+            1.0,
+            0.953000009059906
+          ],
+          "elapsed": 54.64525250002043,
+          "tokens": 4124900
+        },
+        {
+          "step": 1536,
+          "loss": [
+            0.00015023001469671726,
+            0.00030889330082572997,
+            0.2177836149930954,
+            0.06498268991708755,
+            0.05026223510503769
+          ],
+          "dev": [
+            0.8600000143051147,
+            1.0,
+            0.9620000123977661,
+            0.9549999833106995,
+            1.0,
+            0.9549999833106995
+          ],
+          "elapsed": 79.22796320001362,
+          "tokens": 6186416
+        }
+      ],
+      "sha": "bd422b289240e06bfcec798507ff7add0d7dd113c7a43b9009fb3cd1f6713dca",
+      "best_sha": "8e68645b2da6ed56dce20d29fdff9eec9254812c0b95b72353eeda9e7b5093dc"
+    }
+  },
+  "failures": [
+    {
+      "id": "test-00000-base-q4",
+      "passage": "Opal trusts Ethel. Ethel lives in Canberra. Ethel plans to visit Calgary.",
+      "question": "Which city does Ethel want to visit?",
+      "expected": "Ethel wants to visit Calgary.",
+      "actual": "The passage doesn’t say where Ethel visited.",
+      "reason": "test-00000-base-q4 · relation · relation disagreement"
+    },
+    {
+      "id": "test-00001-base-q1",
+      "passage": "Ana puts her trust in Inés.\nInés has made a home in Devonport.\nInés is eager to visit Geelong.",
+      "question": "Who has Ana put her trust in?",
+      "expected": "Ana trusts Inés.",
+      "actual": "The passage doesn’t say who Ana trusts.",
+      "reason": "test-00001-base-q1 · extraction · missing evidence"
+    },
+    {
+      "id": "test-00001-base-q2",
+      "passage": "Ana puts her trust in Inés.\nInés has made a home in Devonport.\nInés is eager to visit Geelong.",
+      "question": "Where does she call home?",
+      "expected": "Inés lives in Devonport.",
+      "actual": "The passage doesn’t say where Ana lives.",
+      "reason": "test-00001-base-q2 · reference · missing evidence"
+    }
+  ],
+  "contrast": {
+    "regular": {
+      "size": "10m",
+      "n": 1,
+      "extraction": 0.551,
+      "context": 0.851,
+      "semantic": 0.9268035714285714,
+      "reasoning": 0.9380546096269983,
+      "response": 0.9323651273428565,
+      "mean": 0.8398446616796853,
+      "dialogue": 0.62,
+      "passage": 0.47695282308112685,
+      "plain": 0.8176452942037846,
+      "graph": 0.9380546096269983,
+      "grid": 0.751633625287046,
+      "hybrid": 0.9185128499040743,
+      "readers": {
+        "passage": 0.47695282308112685,
+        "plain": 0.8176452942037846,
+        "graph": 0.9380546096269983,
+        "grid": 0.751633625287046,
+        "hybrid": 0.9185128499040743
+      },
+      "seeds": [
+        {
+          "seed": 11,
+          "extraction": 0.551,
+          "context": 0.851,
+          "semantic": 0.9268035714285714,
+          "reasoning": 0.9380546096269982,
+          "response": 0.9323651273428566,
+          "mean": 0.8398446616796853,
+          "dialogue": 0.62,
+          "passage": 0.4769528230811269,
+          "plain": 0.8176452942037846,
+          "graph": 0.9380546096269982,
+          "grid": 0.751633625287046,
+          "hybrid": 0.9185128499040743,
+          "support": 0.973404255319149,
+          "false_assertions": 0.026595744680851064,
+          "abstentions": 1.0,
+          "coverage": 0.9235807860262009,
+          "successful_coverage": 0.8990174672489083,
+          "relation_f1": 0.9731444657938245,
+          "evidence_f1": 0.9731444657938245,
+          "mention_f1": 0.9694280333324734,
+          "errors": {
+            "passed": 30156,
+            "extraction": 1350,
+            "reference": 500,
+            "phrasing": 200
+          }
+        }
+      ],
+      "panels": {
+        "combinations": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 1.0,
+          "reasoning": 1.0,
+          "response": 0.9945411764705882,
+          "mean": 0.9989082352941178,
+          "dialogue": 1.0,
+          "passage": 0.5102075672626083,
+          "plain": 0.808298226267832,
+          "graph": 1.0,
+          "grid": 0.7572001875874235,
+          "hybrid": 0.985040322848507
+        },
+        "familiar": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 1.0,
+          "reasoning": 1.0,
+          "response": 0.9941502923976608,
+          "mean": 0.9988300584795322,
+          "dialogue": 1.0,
+          "passage": 0.48938332292922077,
+          "plain": 0.8759297437859995,
+          "graph": 1.0,
+          "grid": 0.8063421948596264,
+          "hybrid": 0.9767568842327861
+        },
+        "long": {
+          "extraction": 0.204,
+          "context": 1.0,
+          "semantic": 1.0,
+          "reasoning": 0.9700485840889194,
+          "response": 0.9644488936864425,
+          "mean": 0.8276994955550724,
+          "dialogue": 0.48,
+          "passage": 0.41482772262249645,
+          "plain": 0.8505376071297124,
+          "graph": 0.9700485840889194,
+          "grid": 0.7688042232501648,
+          "hybrid": 0.9485847863418196
+        },
+        "unfamiliar": {
+          "extraction": 0.0,
+          "context": 0.404,
+          "semantic": 0.7072142857142858,
+          "reasoning": 0.7821698544190737,
+          "response": 0.7763201468167344,
+          "mean": 0.5339408573900187,
+          "dialogue": 0.0,
+          "passage": 0.49339267951018184,
+          "plain": 0.7358155996315945,
+          "graph": 0.7821698544190737,
+          "grid": 0.6741878954509692,
+          "hybrid": 0.7636694061931846
+        }
+      },
+      "counts": {
+        "passages": 2000,
+        "exactFacts": 1102,
+        "exactFactsAndSpans": 1102,
+        "mentionGold": 39946,
+        "mentionPredicted": 37576,
+        "mentionMatched": 37576,
+        "relationGold": 22980,
+        "relationPredicted": 21778,
+        "relationMatched": 21778,
+        "evidenceGold": 22980,
+        "evidencePredicted": 21778,
+        "evidenceMatched": 21778,
+        "truncations": 0,
+        "duplicates": 0,
+        "turns": 32206,
+        "correctAction": 30806,
+        "correct": 30356,
+        "falseAnswers": 450,
+        "unnecessaryClarification": 0,
+        "missedAmbiguity": 0,
+        "abstainExpected": 13024,
+        "correctAbstention": 13024,
+        "answerable": 18320,
+        "answered": 16920,
+        "hop1": 13837,
+        "correctHop1": 12577,
+        "rawCorrect": 30156,
+        "fallbacks": 0,
+        "quoteAvailable": 16920,
+        "correctWithQuote": 16470,
+        "typedCorrect": 25420,
+        "actionHeadCorrect": 28350,
+        "copiedNames": 16920,
+        "context": 4736,
+        "resolved": 4236,
+        "delay0": 504,
+        "resolved0": 378,
+        "hop2": 3240,
+        "correctHop2": 2740,
+        "completeDialogue": 1240,
+        "dialogues": 2000,
+        "stable": 6351,
+        "stableCorrect": 5856,
+        "change": 1369,
+        "changeCorrect": 1319,
+        "milliseconds": 5044.811999999997,
+        "hop3": 1243,
+        "correctHop3": 1153,
+        "delay1": 504,
+        "resolved1": 378,
+        "delay3": 496,
+        "resolved3": 372,
+        "delay6": 496,
+        "resolved6": 372,
+        "locationClaims": 200,
+        "wrongAbstentionRelation": 0
+      },
+      "seed_sd": null,
+      "support": 0.973404255319149,
+      "false_assertions": 0.026595744680851064,
+      "abstentions": 1.0,
+      "coverage": 0.9235807860262009,
+      "successful_coverage": 0.8990174672489083,
+      "relation_f1": 0.9731444657938245,
+      "evidence_f1": 0.9731444657938245,
+      "mention_f1": 0.9694280333324734
+    },
+    "without": {
+      "size": "10m",
+      "n": 1,
+      "extraction": 0.518,
+      "context": 0.851,
+      "semantic": 0.9268035714285714,
+      "reasoning": 0.9380546096269983,
+      "response": 0.9323651273428565,
+      "mean": 0.8332446616796853,
+      "dialogue": 0.62,
+      "passage": 0.476190182535398,
+      "plain": 0.8176452942037846,
+      "graph": 0.9380546096269983,
+      "grid": 0.7515971625754445,
+      "hybrid": 0.9185128499040743,
+      "readers": {
+        "passage": 0.476190182535398,
+        "plain": 0.8176452942037846,
+        "graph": 0.9380546096269983,
+        "grid": 0.7515971625754445,
+        "hybrid": 0.9185128499040743
+      },
+      "seeds": [
+        {
+          "seed": 11,
+          "extraction": 0.518,
+          "context": 0.851,
+          "semantic": 0.9268035714285714,
+          "reasoning": 0.9380546096269982,
+          "response": 0.9323651273428566,
+          "mean": 0.8332446616796854,
+          "dialogue": 0.62,
+          "passage": 0.4761901825353981,
+          "plain": 0.8176452942037846,
+          "graph": 0.9380546096269982,
+          "grid": 0.7515971625754445,
+          "hybrid": 0.9185128499040743,
+          "support": 0.973404255319149,
+          "false_assertions": 0.026595744680851064,
+          "abstentions": 1.0,
+          "coverage": 0.9235807860262009,
+          "successful_coverage": 0.8990174672489083,
+          "relation_f1": 0.9667730767501461,
+          "evidence_f1": 0.9667730767501461,
+          "mention_f1": 0.9657457991352303,
+          "errors": {
+            "passed": 30156,
+            "extraction": 1350,
+            "reference": 500,
+            "phrasing": 200
+          }
+        }
+      ],
+      "panels": {
+        "combinations": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 1.0,
+          "reasoning": 1.0,
+          "response": 0.9945411764705882,
+          "mean": 0.9989082352941178,
+          "dialogue": 1.0,
+          "passage": 0.5102075672626083,
+          "plain": 0.808298226267832,
+          "graph": 1.0,
+          "grid": 0.7567001875874234,
+          "hybrid": 0.985040322848507
+        },
+        "familiar": {
+          "extraction": 1.0,
+          "context": 1.0,
+          "semantic": 1.0,
+          "reasoning": 1.0,
+          "response": 0.9941502923976608,
+          "mean": 0.9988300584795322,
+          "dialogue": 1.0,
+          "passage": 0.48938332292922077,
+          "plain": 0.8759297437859995,
+          "graph": 1.0,
+          "grid": 0.8063421948596264,
+          "hybrid": 0.9767568842327861
+        },
+        "long": {
+          "extraction": 0.072,
+          "context": 1.0,
+          "semantic": 1.0,
+          "reasoning": 0.9700485840889194,
+          "response": 0.9644488936864425,
+          "mean": 0.8012994955550723,
+          "dialogue": 0.48,
+          "passage": 0.41482772262249645,
+          "plain": 0.8505376071297124,
+          "graph": 0.9700485840889194,
+          "grid": 0.7691583724037587,
+          "hybrid": 0.9485847863418196
+        },
+        "unfamiliar": {
+          "extraction": 0.0,
+          "context": 0.404,
+          "semantic": 0.7072142857142858,
+          "reasoning": 0.7821698544190737,
+          "response": 0.7763201468167344,
+          "mean": 0.5339408573900187,
+          "dialogue": 0.0,
+          "passage": 0.4903421173272667,
+          "plain": 0.7358155996315945,
+          "graph": 0.7821698544190737,
+          "grid": 0.6741878954509692,
+          "hybrid": 0.7636694061931846
+        }
+      },
+      "counts": {
+        "passages": 2000,
+        "exactFacts": 1036,
+        "exactFactsAndSpans": 1036,
+        "mentionGold": 39946,
+        "mentionPredicted": 37300,
+        "mentionMatched": 37300,
+        "relationGold": 22980,
+        "relationPredicted": 21502,
+        "relationMatched": 21502,
+        "evidenceGold": 22980,
+        "evidencePredicted": 21502,
+        "evidenceMatched": 21502,
+        "truncations": 0,
+        "duplicates": 0,
+        "turns": 32206,
+        "correctAction": 30806,
+        "correct": 30356,
+        "falseAnswers": 450,
+        "unnecessaryClarification": 0,
+        "missedAmbiguity": 0,
+        "abstainExpected": 13024,
+        "correctAbstention": 13024,
+        "answerable": 18320,
+        "answered": 16920,
+        "hop1": 13837,
+        "correctHop1": 12577,
+        "rawCorrect": 30156,
+        "fallbacks": 0,
+        "quoteAvailable": 16920,
+        "correctWithQuote": 16470,
+        "typedCorrect": 26312,
+        "actionHeadCorrect": 28122,
+        "copiedNames": 16920,
+        "context": 4736,
+        "resolved": 4236,
+        "delay0": 504,
+        "resolved0": 378,
+        "hop2": 3240,
+        "correctHop2": 2740,
+        "completeDialogue": 1240,
+        "dialogues": 2000,
+        "stable": 6351,
+        "stableCorrect": 5856,
+        "change": 1369,
+        "changeCorrect": 1319,
+        "milliseconds": 3884.741700000047,
+        "hop3": 1243,
+        "correctHop3": 1153,
+        "delay1": 504,
+        "resolved1": 378,
+        "delay3": 496,
+        "resolved3": 372,
+        "delay6": 496,
+        "resolved6": 372,
+        "locationClaims": 200,
+        "wrongAbstentionRelation": 0
+      },
+      "seed_sd": null,
+      "support": 0.973404255319149,
+      "false_assertions": 0.026595744680851064,
+      "abstentions": 1.0,
+      "coverage": 0.9235807860262009,
+      "successful_coverage": 0.8990174672489083,
+      "relation_f1": 0.9667730767501461,
+      "evidence_f1": 0.9667730767501461,
+      "mention_f1": 0.9657457991352303
+    }
+  },
+  "notes": [
+    "The original lock remains in force. Applying the stricter answer checks to development would also select 5M.",
+    "20,000 training worlds and 1,000 development worlds preceded a locked test of 1,000 families. Each family contributes a story and an edited counterpart. Four panels carry equal weight.",
+    "Each model trained for 1,536 updates on roughly 6.19 million tokens per seed. The proposed 8,192-update experiment remains open. The results measure performance at fixed exposure.",
+    "Counts and intervals use three matched seeds and 10,000 resamples of families within each panel. The browser uses the selected size with seed 11. Test results never choose a seed.",
+    "At 5M the grid changed exact turn accuracy by -18.0 percentage points versus the graph. The paired 95% interval spans -18.5 to -17.5 points.",
+    "The unfiltered rule parser passes all 32,206 generated turns under the original action and proof check. This shows how strongly the grammar reflects the generator. The independent stories give a more demanding reading test.",
+    "The learned decoder selects action and relation. A fixed renderer supplies the wording and copies the values. Both anonymous reviewer forms are ready. Human ratings are pending.",
+    "Individual failure examples come from the selected full-precision model at seed 11. Errors include losing a referent after an earlier rejected fact.",
+    "No phone hardware was measured. Small-screen checks use desktop browsers. No speedup or advantage from cellular propagation was established."
+  ]
+}

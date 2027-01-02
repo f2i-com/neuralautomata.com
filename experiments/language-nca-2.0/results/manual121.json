@@ -1,0 +1,50 @@
+{
+  "chromium": "151.0.7922.34",
+  "together": [],
+  "separate": [
+    [
+      "WRITE",
+      "S0",
+      "P10",
+      "trusts",
+      "P5"
+    ],
+    [
+      "WRITE",
+      "S0",
+      "P5",
+      "city",
+      "Sydney"
+    ]
+  ],
+  "questions": {
+    "Where does the person Orla trusts live?": "Sydney",
+    "Who does Orla trust?": "Vera",
+    "And where does she live?": "Unsupported",
+    "Where does Orla live?": "Unknown",
+    "Which city does the person Orla trusts want to visit?": "Sydney"
+  },
+  "approval": {
+    "I decided against approving it.": [],
+    "I have decided against approving it.": [
+      [
+        "WRITE",
+        "S0",
+        "P2",
+        "city",
+        "Sydney"
+      ]
+    ],
+    "I have decided in favour of approving it.": [
+      [
+        "WRITE",
+        "S0",
+        "P2",
+        "city",
+        "Sydney"
+      ]
+    ],
+    "She said she approved it.": [],
+    "I am undecided about it.": []
+  }
+}

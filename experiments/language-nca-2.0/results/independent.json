@@ -1,0 +1,1364 @@
+{
+  "schema": "independent-2.0",
+  "stories": 50,
+  "turns": 332,
+  "sourceSha256": "f87ed47e769fbcf28ac30f89d5d7ba0e4d5bb59349aafd42a3dcb9d8991190ce",
+  "model": "5m-11",
+  "weightsSha256": "1b7469d5ef4c1e6f16f0b7f79b108ed654de89f06c3d98f6438528ec5a20dd45",
+  "worker": {
+    "id": 1,
+    "type": "ready",
+    "model": "Language NCA 2.0 · 5M",
+    "precision": "INT8",
+    "backend": "WebAssembly CPU",
+    "bytes": 27787264
+  },
+  "node": "v24.19.0",
+  "scripts": {
+    "reader.js": "8ef3e83d8d1e82574b5ed8d64b78a375a2b031bbb4c9c39b59e66dff613cc18a",
+    "logic.js": "efd3b11d933c7c79573c98021e5f14f68d31a56d38ef81fc9e5048901dade807",
+    "net.js": "9b8b353808926e0b5c3349dcac3d460fd463599307fe49416d48707a8b863278",
+    "worker.js": "521eaeb01c741e87cc8d654c032e3c08e201997e9467804efcc8428275ab25a7",
+    "kernels.wasm": "2f11efafeac1fa1186e529a0912373b538ab2beccd7b1c5b0cbb99029989a7f8",
+    "independent.cjs": "8b2f632ad6c466225b4bf2d9abeef40e5694b515fd63444723f40dfcbc1a645b"
+  },
+  "traceSha256": "6bbd062430afe513825f4031bbd967a349db3d14e1b89a44c8037f479dddb3e9",
+  "systems": {
+    "rules": {
+      "turns": 332,
+      "correctAction": 196,
+      "content": 153,
+      "exact": 129,
+      "orderedExact": 129,
+      "answerable": 250,
+      "answered": 131,
+      "correctAnswers": 85,
+      "proofOnlyFailures": 24,
+      "falseAnswers": 46,
+      "unnecessaryClarification": 14,
+      "missedAmbiguity": 0,
+      "correctAbstention": 35,
+      "abstainExpected": 73,
+      "failuresByField": {
+        "proof": 24,
+        "action": 136,
+        "subject": 33,
+        "value": 9,
+        "relation": 1
+      },
+      "failuresByReason": {
+        "supported": 46,
+        "missing_evidence": 82,
+        "outside_scope": 25,
+        "ambiguous_reference": 13,
+        "unknown_subject": 14,
+        "missing_subject": 20,
+        "conflicting_evidence": 1,
+        "missing_link": 2
+      },
+      "confusion": {
+        "ANSWER -> ANSWER": 125,
+        "ANSWER -> UNKNOWN": 107,
+        "UNKNOWN -> UNKNOWN": 38,
+        "UNSUPPORTED -> UNSUPPORTED": 24,
+        "ANSWER -> UNSUPPORTED": 6,
+        "ANSWER -> CLARIFY": 12,
+        "UNSUPPORTED -> ANSWER": 6,
+        "CLARIFY -> CLARIFY": 9,
+        "UNKNOWN -> CLARIFY": 1,
+        "UNSUPPORTED -> UNKNOWN": 2,
+        "UNSUPPORTED -> CLARIFY": 1,
+        "UNKNOWN -> UNSUPPORTED": 1
+      },
+      "completeDialogue": 1,
+      "relations": {
+        "lives_in": {
+          "turns": 55,
+          "correctAction": 37,
+          "content": 36,
+          "exact": 31,
+          "orderedExact": 31,
+          "answerable": 47,
+          "answered": 29,
+          "correctAnswers": 23,
+          "proofOnlyFailures": 5,
+          "falseAnswers": 6,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 6,
+          "abstainExpected": 6,
+          "failuresByField": {
+            "proof": 5,
+            "action": 18,
+            "relation": 1
+          },
+          "failuresByReason": {
+            "supported": 6,
+            "missing_evidence": 12,
+            "unknown_subject": 3,
+            "missing_subject": 3
+          },
+          "confusion": {
+            "ANSWER -> ANSWER": 29,
+            "ANSWER -> UNKNOWN": 18,
+            "CLARIFY -> CLARIFY": 2,
+            "UNKNOWN -> UNKNOWN": 6
+          }
+        },
+        "works_in": {
+          "turns": 31,
+          "correctAction": 18,
+          "content": 17,
+          "exact": 13,
+          "orderedExact": 13,
+          "answerable": 26,
+          "answered": 13,
+          "correctAnswers": 9,
+          "proofOnlyFailures": 4,
+          "falseAnswers": 4,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 2,
+          "abstainExpected": 3,
+          "failuresByField": {
+            "proof": 4,
+            "action": 13,
+            "subject": 1
+          },
+          "failuresByReason": {
+            "supported": 4,
+            "missing_evidence": 10,
+            "missing_subject": 3,
+            "conflicting_evidence": 1
+          },
+          "confusion": {
+            "ANSWER -> ANSWER": 13,
+            "UNKNOWN -> UNKNOWN": 3,
+            "CLARIFY -> CLARIFY": 2,
+            "ANSWER -> UNKNOWN": 12,
+            "ANSWER -> CLARIFY": 1
+          }
+        },
+        "owns": {
+          "turns": 20,
+          "correctAction": 4,
+          "content": 4,
+          "exact": 3,
+          "orderedExact": 3,
+          "answerable": 20,
+          "answered": 4,
+          "correctAnswers": 3,
+          "proofOnlyFailures": 1,
+          "falseAnswers": 1,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 0,
+          "abstainExpected": 0,
+          "failuresByField": {
+            "action": 16,
+            "proof": 1
+          },
+          "failuresByReason": {
+            "missing_evidence": 11,
+            "outside_scope": 2,
+            "supported": 1,
+            "unknown_subject": 3
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 14,
+            "ANSWER -> UNSUPPORTED": 2,
+            "ANSWER -> ANSWER": 4
+          }
+        },
+        "colour": {
+          "turns": 27,
+          "correctAction": 7,
+          "content": 2,
+          "exact": 2,
+          "orderedExact": 2,
+          "answerable": 19,
+          "answered": 0,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 0,
+          "unnecessaryClarification": 5,
+          "missedAmbiguity": 0,
+          "correctAbstention": 0,
+          "abstainExpected": 6,
+          "failuresByField": {
+            "action": 20,
+            "subject": 5
+          },
+          "failuresByReason": {
+            "missing_evidence": 16,
+            "ambiguous_reference": 5,
+            "missing_subject": 4
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 15,
+            "ANSWER -> CLARIFY": 4,
+            "CLARIFY -> CLARIFY": 2,
+            "UNKNOWN -> UNKNOWN": 5,
+            "UNKNOWN -> CLARIFY": 1
+          }
+        },
+        "age": {
+          "turns": 27,
+          "correctAction": 23,
+          "content": 22,
+          "exact": 20,
+          "orderedExact": 20,
+          "answerable": 17,
+          "answered": 14,
+          "correctAnswers": 12,
+          "proofOnlyFailures": 2,
+          "falseAnswers": 2,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 7,
+          "abstainExpected": 9,
+          "failuresByField": {
+            "proof": 2,
+            "action": 4,
+            "subject": 1
+          },
+          "failuresByReason": {
+            "supported": 2,
+            "unknown_subject": 1,
+            "outside_scope": 3,
+            "missing_link": 1
+          },
+          "confusion": {
+            "UNKNOWN -> UNKNOWN": 8,
+            "ANSWER -> ANSWER": 14,
+            "ANSWER -> UNKNOWN": 1,
+            "ANSWER -> UNSUPPORTED": 2,
+            "CLARIFY -> CLARIFY": 1,
+            "UNKNOWN -> UNSUPPORTED": 1
+          }
+        },
+        "(unspecified)": {
+          "turns": 33,
+          "correctAction": 24,
+          "content": 6,
+          "exact": 6,
+          "orderedExact": 6,
+          "answerable": 0,
+          "answered": 6,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 6,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 6,
+          "abstainExpected": 33,
+          "failuresByField": {
+            "subject": 18,
+            "action": 9
+          },
+          "failuresByReason": {
+            "outside_scope": 18,
+            "supported": 6,
+            "missing_subject": 1,
+            "ambiguous_reference": 1,
+            "missing_evidence": 1
+          },
+          "confusion": {
+            "UNSUPPORTED -> UNSUPPORTED": 24,
+            "UNSUPPORTED -> ANSWER": 6,
+            "UNSUPPORTED -> UNKNOWN": 2,
+            "UNSUPPORTED -> CLARIFY": 1
+          }
+        },
+        "trusts": {
+          "turns": 29,
+          "correctAction": 25,
+          "content": 24,
+          "exact": 24,
+          "orderedExact": 24,
+          "answerable": 23,
+          "answered": 19,
+          "correctAnswers": 18,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 1,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 5,
+          "abstainExpected": 5,
+          "failuresByField": {
+            "subject": 1,
+            "action": 4
+          },
+          "failuresByReason": {
+            "supported": 1,
+            "unknown_subject": 2,
+            "missing_evidence": 2
+          },
+          "confusion": {
+            "UNKNOWN -> UNKNOWN": 5,
+            "ANSWER -> ANSWER": 19,
+            "ANSWER -> UNKNOWN": 4,
+            "CLARIFY -> CLARIFY": 1
+          }
+        },
+        "visited": {
+          "turns": 15,
+          "correctAction": 12,
+          "content": 12,
+          "exact": 8,
+          "orderedExact": 8,
+          "answerable": 13,
+          "answered": 10,
+          "correctAnswers": 6,
+          "proofOnlyFailures": 4,
+          "falseAnswers": 4,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 1,
+          "abstainExpected": 1,
+          "failuresByField": {
+            "proof": 4,
+            "action": 3
+          },
+          "failuresByReason": {
+            "supported": 4,
+            "missing_evidence": 1,
+            "outside_scope": 2
+          },
+          "confusion": {
+            "ANSWER -> ANSWER": 10,
+            "UNKNOWN -> UNKNOWN": 1,
+            "CLARIFY -> CLARIFY": 1,
+            "ANSWER -> UNKNOWN": 1,
+            "ANSWER -> UNSUPPORTED": 2
+          }
+        },
+        "wants_to_visit": {
+          "turns": 17,
+          "correctAction": 13,
+          "content": 9,
+          "exact": 6,
+          "orderedExact": 6,
+          "answerable": 15,
+          "answered": 11,
+          "correctAnswers": 4,
+          "proofOnlyFailures": 3,
+          "falseAnswers": 7,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 2,
+          "abstainExpected": 2,
+          "failuresByField": {
+            "value": 4,
+            "proof": 3,
+            "action": 4
+          },
+          "failuresByReason": {
+            "supported": 7,
+            "missing_evidence": 3,
+            "missing_subject": 1
+          },
+          "confusion": {
+            "ANSWER -> ANSWER": 11,
+            "ANSWER -> UNKNOWN": 4,
+            "UNKNOWN -> UNKNOWN": 2
+          }
+        },
+        "origin": {
+          "turns": 14,
+          "correctAction": 7,
+          "content": 6,
+          "exact": 6,
+          "orderedExact": 6,
+          "answerable": 12,
+          "answered": 5,
+          "correctAnswers": 5,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 0,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 1,
+          "abstainExpected": 2,
+          "failuresByField": {
+            "action": 7,
+            "subject": 1
+          },
+          "failuresByReason": {
+            "missing_subject": 1,
+            "missing_evidence": 4,
+            "unknown_subject": 2,
+            "ambiguous_reference": 1
+          },
+          "confusion": {
+            "ANSWER -> ANSWER": 5,
+            "UNKNOWN -> UNKNOWN": 2,
+            "ANSWER -> UNKNOWN": 6,
+            "ANSWER -> CLARIFY": 1
+          }
+        },
+        "move_time": {
+          "turns": 12,
+          "correctAction": 4,
+          "content": 2,
+          "exact": 1,
+          "orderedExact": 1,
+          "answerable": 12,
+          "answered": 4,
+          "correctAnswers": 1,
+          "proofOnlyFailures": 1,
+          "falseAnswers": 3,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 0,
+          "abstainExpected": 0,
+          "failuresByField": {
+            "proof": 1,
+            "value": 2,
+            "action": 8
+          },
+          "failuresByReason": {
+            "supported": 3,
+            "missing_evidence": 5,
+            "missing_subject": 1,
+            "unknown_subject": 1,
+            "ambiguous_reference": 1
+          },
+          "confusion": {
+            "ANSWER -> ANSWER": 4,
+            "ANSWER -> UNKNOWN": 7,
+            "ANSWER -> CLARIFY": 1
+          }
+        },
+        "moved_with": {
+          "turns": 10,
+          "correctAction": 5,
+          "content": 3,
+          "exact": 2,
+          "orderedExact": 2,
+          "answerable": 8,
+          "answered": 3,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 1,
+          "falseAnswers": 3,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 2,
+          "abstainExpected": 2,
+          "failuresByField": {
+            "action": 5,
+            "value": 2,
+            "proof": 1
+          },
+          "failuresByReason": {
+            "missing_evidence": 3,
+            "supported": 3,
+            "unknown_subject": 1,
+            "ambiguous_reference": 1
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 4,
+            "ANSWER -> ANSWER": 3,
+            "UNKNOWN -> UNKNOWN": 2,
+            "ANSWER -> CLARIFY": 1
+          }
+        },
+        "move_reason": {
+          "turns": 12,
+          "correctAction": 3,
+          "content": 2,
+          "exact": 1,
+          "orderedExact": 1,
+          "answerable": 10,
+          "answered": 1,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 1,
+          "falseAnswers": 1,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 1,
+          "abstainExpected": 2,
+          "failuresByField": {
+            "action": 9,
+            "proof": 1,
+            "subject": 1
+          },
+          "failuresByReason": {
+            "missing_evidence": 7,
+            "supported": 1,
+            "missing_subject": 2,
+            "ambiguous_reference": 1
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 8,
+            "ANSWER -> ANSWER": 1,
+            "UNKNOWN -> UNKNOWN": 2,
+            "ANSWER -> CLARIFY": 1
+          }
+        },
+        "location": {
+          "turns": 19,
+          "correctAction": 5,
+          "content": 0,
+          "exact": 0,
+          "orderedExact": 0,
+          "answerable": 19,
+          "answered": 5,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 5,
+          "unnecessaryClarification": 3,
+          "missedAmbiguity": 0,
+          "correctAbstention": 0,
+          "abstainExpected": 0,
+          "failuresByField": {
+            "action": 14,
+            "subject": 5
+          },
+          "failuresByReason": {
+            "missing_evidence": 5,
+            "supported": 5,
+            "ambiguous_reference": 3,
+            "missing_subject": 4,
+            "unknown_subject": 1,
+            "missing_link": 1
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 11,
+            "ANSWER -> ANSWER": 5,
+            "ANSWER -> CLARIFY": 3
+          }
+        },
+        "possible_move": {
+          "turns": 11,
+          "correctAction": 9,
+          "content": 8,
+          "exact": 6,
+          "orderedExact": 6,
+          "answerable": 9,
+          "answered": 7,
+          "correctAnswers": 4,
+          "proofOnlyFailures": 2,
+          "falseAnswers": 3,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 2,
+          "abstainExpected": 2,
+          "failuresByField": {
+            "proof": 2,
+            "action": 2,
+            "value": 1
+          },
+          "failuresByReason": {
+            "supported": 3,
+            "missing_evidence": 2
+          },
+          "confusion": {
+            "ANSWER -> ANSWER": 7,
+            "ANSWER -> UNKNOWN": 2,
+            "UNKNOWN -> UNKNOWN": 2
+          }
+        }
+      },
+      "actions": {
+        "ANSWER": {
+          "turns": 250,
+          "correctAction": 125,
+          "content": 109,
+          "exact": 85,
+          "orderedExact": 85,
+          "answerable": 250,
+          "answered": 125,
+          "correctAnswers": 85,
+          "proofOnlyFailures": 24,
+          "falseAnswers": 40,
+          "unnecessaryClarification": 12,
+          "missedAmbiguity": 0,
+          "correctAbstention": 0,
+          "abstainExpected": 0,
+          "failuresByField": {
+            "proof": 24,
+            "action": 125,
+            "value": 9,
+            "subject": 6,
+            "relation": 1
+          },
+          "failuresByReason": {
+            "supported": 40,
+            "missing_evidence": 77,
+            "outside_scope": 6,
+            "ambiguous_reference": 11,
+            "unknown_subject": 13,
+            "missing_subject": 16,
+            "conflicting_evidence": 1,
+            "missing_link": 1
+          },
+          "confusion": {
+            "ANSWER -> ANSWER": 125,
+            "ANSWER -> UNKNOWN": 107,
+            "ANSWER -> UNSUPPORTED": 6,
+            "ANSWER -> CLARIFY": 12
+          }
+        },
+        "UNKNOWN": {
+          "turns": 40,
+          "correctAction": 38,
+          "content": 29,
+          "exact": 29,
+          "orderedExact": 29,
+          "answerable": 0,
+          "answered": 0,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 0,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 29,
+          "abstainExpected": 40,
+          "failuresByField": {
+            "subject": 9,
+            "action": 2
+          },
+          "failuresByReason": {
+            "missing_evidence": 4,
+            "missing_subject": 3,
+            "ambiguous_reference": 1,
+            "outside_scope": 1,
+            "unknown_subject": 1,
+            "missing_link": 1
+          },
+          "confusion": {
+            "UNKNOWN -> UNKNOWN": 38,
+            "UNKNOWN -> CLARIFY": 1,
+            "UNKNOWN -> UNSUPPORTED": 1
+          }
+        },
+        "UNSUPPORTED": {
+          "turns": 33,
+          "correctAction": 24,
+          "content": 6,
+          "exact": 6,
+          "orderedExact": 6,
+          "answerable": 0,
+          "answered": 6,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 6,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 6,
+          "abstainExpected": 33,
+          "failuresByField": {
+            "subject": 18,
+            "action": 9
+          },
+          "failuresByReason": {
+            "outside_scope": 18,
+            "supported": 6,
+            "missing_subject": 1,
+            "ambiguous_reference": 1,
+            "missing_evidence": 1
+          },
+          "confusion": {
+            "UNSUPPORTED -> UNSUPPORTED": 24,
+            "UNSUPPORTED -> ANSWER": 6,
+            "UNSUPPORTED -> UNKNOWN": 2,
+            "UNSUPPORTED -> CLARIFY": 1
+          }
+        },
+        "CLARIFY": {
+          "turns": 9,
+          "correctAction": 9,
+          "content": 9,
+          "exact": 9,
+          "orderedExact": 9,
+          "answerable": 0,
+          "answered": 0,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 0,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 0,
+          "abstainExpected": 0,
+          "failuresByField": {},
+          "failuresByReason": {},
+          "confusion": {
+            "CLARIFY -> CLARIFY": 9
+          }
+        }
+      }
+    },
+    "worker": {
+      "turns": 332,
+      "correctAction": 146,
+      "content": 112,
+      "exact": 98,
+      "orderedExact": 98,
+      "answerable": 250,
+      "answered": 81,
+      "correctAnswers": 54,
+      "proofOnlyFailures": 14,
+      "falseAnswers": 27,
+      "unnecessaryClarification": 14,
+      "missedAmbiguity": 0,
+      "correctAbstention": 35,
+      "abstainExpected": 73,
+      "failuresByField": {
+        "proof": 14,
+        "action": 186,
+        "subject": 29,
+        "value": 5
+      },
+      "failuresByReason": {
+        "supported": 27,
+        "missing_evidence": 97,
+        "outside_scope": 25,
+        "ambiguous_reference": 13,
+        "relation_disagreement": 41,
+        "unknown_subject": 13,
+        "missing_subject": 15,
+        "conflicting_evidence": 1,
+        "missing_link": 2
+      },
+      "confusion": {
+        "ANSWER -> ANSWER": 75,
+        "ANSWER -> UNKNOWN": 157,
+        "UNKNOWN -> UNKNOWN": 38,
+        "UNSUPPORTED -> UNSUPPORTED": 24,
+        "ANSWER -> UNSUPPORTED": 6,
+        "ANSWER -> CLARIFY": 12,
+        "UNSUPPORTED -> ANSWER": 6,
+        "CLARIFY -> CLARIFY": 9,
+        "UNKNOWN -> CLARIFY": 1,
+        "UNSUPPORTED -> UNKNOWN": 2,
+        "UNSUPPORTED -> CLARIFY": 1,
+        "UNKNOWN -> UNSUPPORTED": 1
+      },
+      "completeDialogue": 0,
+      "relations": {
+        "lives_in": {
+          "turns": 55,
+          "correctAction": 35,
+          "content": 35,
+          "exact": 31,
+          "orderedExact": 31,
+          "answerable": 47,
+          "answered": 27,
+          "correctAnswers": 23,
+          "proofOnlyFailures": 4,
+          "falseAnswers": 4,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 6,
+          "abstainExpected": 6,
+          "failuresByField": {
+            "proof": 4,
+            "action": 20
+          },
+          "failuresByReason": {
+            "supported": 4,
+            "missing_evidence": 11,
+            "unknown_subject": 3,
+            "missing_subject": 3,
+            "relation_disagreement": 3
+          },
+          "confusion": {
+            "ANSWER -> ANSWER": 27,
+            "ANSWER -> UNKNOWN": 20,
+            "CLARIFY -> CLARIFY": 2,
+            "UNKNOWN -> UNKNOWN": 6
+          }
+        },
+        "works_in": {
+          "turns": 31,
+          "correctAction": 15,
+          "content": 14,
+          "exact": 11,
+          "orderedExact": 11,
+          "answerable": 26,
+          "answered": 10,
+          "correctAnswers": 7,
+          "proofOnlyFailures": 3,
+          "falseAnswers": 3,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 2,
+          "abstainExpected": 3,
+          "failuresByField": {
+            "proof": 3,
+            "action": 16,
+            "subject": 1
+          },
+          "failuresByReason": {
+            "supported": 3,
+            "missing_evidence": 11,
+            "missing_subject": 3,
+            "relation_disagreement": 2,
+            "conflicting_evidence": 1
+          },
+          "confusion": {
+            "ANSWER -> ANSWER": 10,
+            "UNKNOWN -> UNKNOWN": 3,
+            "ANSWER -> UNKNOWN": 15,
+            "CLARIFY -> CLARIFY": 2,
+            "ANSWER -> CLARIFY": 1
+          }
+        },
+        "owns": {
+          "turns": 20,
+          "correctAction": 0,
+          "content": 0,
+          "exact": 0,
+          "orderedExact": 0,
+          "answerable": 20,
+          "answered": 0,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 0,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 0,
+          "abstainExpected": 0,
+          "failuresByField": {
+            "action": 20
+          },
+          "failuresByReason": {
+            "missing_evidence": 11,
+            "outside_scope": 2,
+            "relation_disagreement": 4,
+            "unknown_subject": 3
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 18,
+            "ANSWER -> UNSUPPORTED": 2
+          }
+        },
+        "colour": {
+          "turns": 27,
+          "correctAction": 7,
+          "content": 2,
+          "exact": 2,
+          "orderedExact": 2,
+          "answerable": 19,
+          "answered": 0,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 0,
+          "unnecessaryClarification": 5,
+          "missedAmbiguity": 0,
+          "correctAbstention": 0,
+          "abstainExpected": 6,
+          "failuresByField": {
+            "action": 20,
+            "subject": 5
+          },
+          "failuresByReason": {
+            "missing_evidence": 15,
+            "ambiguous_reference": 5,
+            "missing_subject": 4,
+            "relation_disagreement": 1
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 15,
+            "ANSWER -> CLARIFY": 4,
+            "CLARIFY -> CLARIFY": 2,
+            "UNKNOWN -> UNKNOWN": 5,
+            "UNKNOWN -> CLARIFY": 1
+          }
+        },
+        "age": {
+          "turns": 27,
+          "correctAction": 9,
+          "content": 8,
+          "exact": 8,
+          "orderedExact": 8,
+          "answerable": 17,
+          "answered": 0,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 0,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 7,
+          "abstainExpected": 9,
+          "failuresByField": {
+            "action": 18,
+            "subject": 1
+          },
+          "failuresByReason": {
+            "missing_evidence": 13,
+            "unknown_subject": 1,
+            "relation_disagreement": 1,
+            "outside_scope": 3,
+            "missing_link": 1
+          },
+          "confusion": {
+            "UNKNOWN -> UNKNOWN": 8,
+            "ANSWER -> UNKNOWN": 15,
+            "ANSWER -> UNSUPPORTED": 2,
+            "CLARIFY -> CLARIFY": 1,
+            "UNKNOWN -> UNSUPPORTED": 1
+          }
+        },
+        "(unspecified)": {
+          "turns": 33,
+          "correctAction": 24,
+          "content": 6,
+          "exact": 6,
+          "orderedExact": 6,
+          "answerable": 0,
+          "answered": 6,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 6,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 6,
+          "abstainExpected": 33,
+          "failuresByField": {
+            "subject": 18,
+            "action": 9
+          },
+          "failuresByReason": {
+            "outside_scope": 18,
+            "supported": 6,
+            "missing_subject": 1,
+            "ambiguous_reference": 1,
+            "missing_evidence": 1
+          },
+          "confusion": {
+            "UNSUPPORTED -> UNSUPPORTED": 24,
+            "UNSUPPORTED -> ANSWER": 6,
+            "UNSUPPORTED -> UNKNOWN": 2,
+            "UNSUPPORTED -> CLARIFY": 1
+          }
+        },
+        "trusts": {
+          "turns": 29,
+          "correctAction": 23,
+          "content": 22,
+          "exact": 22,
+          "orderedExact": 22,
+          "answerable": 23,
+          "answered": 17,
+          "correctAnswers": 16,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 1,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 5,
+          "abstainExpected": 5,
+          "failuresByField": {
+            "subject": 1,
+            "action": 6
+          },
+          "failuresByReason": {
+            "supported": 1,
+            "unknown_subject": 2,
+            "missing_evidence": 4
+          },
+          "confusion": {
+            "UNKNOWN -> UNKNOWN": 5,
+            "ANSWER -> ANSWER": 17,
+            "ANSWER -> UNKNOWN": 6,
+            "CLARIFY -> CLARIFY": 1
+          }
+        },
+        "visited": {
+          "turns": 15,
+          "correctAction": 10,
+          "content": 10,
+          "exact": 6,
+          "orderedExact": 6,
+          "answerable": 13,
+          "answered": 8,
+          "correctAnswers": 4,
+          "proofOnlyFailures": 4,
+          "falseAnswers": 4,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 1,
+          "abstainExpected": 1,
+          "failuresByField": {
+            "proof": 4,
+            "action": 5
+          },
+          "failuresByReason": {
+            "supported": 4,
+            "relation_disagreement": 2,
+            "missing_evidence": 1,
+            "outside_scope": 2
+          },
+          "confusion": {
+            "ANSWER -> ANSWER": 8,
+            "UNKNOWN -> UNKNOWN": 1,
+            "ANSWER -> UNKNOWN": 3,
+            "CLARIFY -> CLARIFY": 1,
+            "ANSWER -> UNSUPPORTED": 2
+          }
+        },
+        "wants_to_visit": {
+          "turns": 17,
+          "correctAction": 6,
+          "content": 4,
+          "exact": 2,
+          "orderedExact": 2,
+          "answerable": 15,
+          "answered": 4,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 2,
+          "falseAnswers": 4,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 2,
+          "abstainExpected": 2,
+          "failuresByField": {
+            "action": 11,
+            "value": 2,
+            "proof": 2
+          },
+          "failuresByReason": {
+            "relation_disagreement": 7,
+            "supported": 4,
+            "missing_evidence": 3,
+            "missing_subject": 1
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 11,
+            "ANSWER -> ANSWER": 4,
+            "UNKNOWN -> UNKNOWN": 2
+          }
+        },
+        "origin": {
+          "turns": 14,
+          "correctAction": 4,
+          "content": 3,
+          "exact": 3,
+          "orderedExact": 3,
+          "answerable": 12,
+          "answered": 2,
+          "correctAnswers": 2,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 0,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 1,
+          "abstainExpected": 2,
+          "failuresByField": {
+            "action": 10,
+            "subject": 1
+          },
+          "failuresByReason": {
+            "relation_disagreement": 4,
+            "missing_subject": 1,
+            "missing_evidence": 3,
+            "unknown_subject": 2,
+            "ambiguous_reference": 1
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 9,
+            "UNKNOWN -> UNKNOWN": 2,
+            "ANSWER -> ANSWER": 2,
+            "ANSWER -> CLARIFY": 1
+          }
+        },
+        "move_time": {
+          "turns": 12,
+          "correctAction": 1,
+          "content": 0,
+          "exact": 0,
+          "orderedExact": 0,
+          "answerable": 12,
+          "answered": 1,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 1,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 0,
+          "abstainExpected": 0,
+          "failuresByField": {
+            "action": 11,
+            "value": 1
+          },
+          "failuresByReason": {
+            "relation_disagreement": 1,
+            "missing_evidence": 7,
+            "missing_subject": 1,
+            "supported": 1,
+            "unknown_subject": 1,
+            "ambiguous_reference": 1
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 10,
+            "ANSWER -> ANSWER": 1,
+            "ANSWER -> CLARIFY": 1
+          }
+        },
+        "moved_with": {
+          "turns": 10,
+          "correctAction": 4,
+          "content": 3,
+          "exact": 2,
+          "orderedExact": 2,
+          "answerable": 8,
+          "answered": 2,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 1,
+          "falseAnswers": 2,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 2,
+          "abstainExpected": 2,
+          "failuresByField": {
+            "action": 6,
+            "proof": 1,
+            "value": 1
+          },
+          "failuresByReason": {
+            "missing_evidence": 4,
+            "unknown_subject": 1,
+            "supported": 2,
+            "ambiguous_reference": 1
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 5,
+            "UNKNOWN -> UNKNOWN": 2,
+            "ANSWER -> ANSWER": 2,
+            "ANSWER -> CLARIFY": 1
+          }
+        },
+        "move_reason": {
+          "turns": 12,
+          "correctAction": 2,
+          "content": 1,
+          "exact": 1,
+          "orderedExact": 1,
+          "answerable": 10,
+          "answered": 0,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 0,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 1,
+          "abstainExpected": 2,
+          "failuresByField": {
+            "action": 10,
+            "subject": 1
+          },
+          "failuresByReason": {
+            "missing_evidence": 8,
+            "relation_disagreement": 2,
+            "ambiguous_reference": 1
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 9,
+            "UNKNOWN -> UNKNOWN": 2,
+            "ANSWER -> CLARIFY": 1
+          }
+        },
+        "location": {
+          "turns": 19,
+          "correctAction": 1,
+          "content": 0,
+          "exact": 0,
+          "orderedExact": 0,
+          "answerable": 19,
+          "answered": 1,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 1,
+          "unnecessaryClarification": 3,
+          "missedAmbiguity": 0,
+          "correctAbstention": 0,
+          "abstainExpected": 0,
+          "failuresByField": {
+            "action": 18,
+            "subject": 1
+          },
+          "failuresByReason": {
+            "relation_disagreement": 10,
+            "supported": 1,
+            "ambiguous_reference": 3,
+            "missing_evidence": 3,
+            "missing_subject": 1,
+            "missing_link": 1
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 15,
+            "ANSWER -> ANSWER": 1,
+            "ANSWER -> CLARIFY": 3
+          }
+        },
+        "possible_move": {
+          "turns": 11,
+          "correctAction": 5,
+          "content": 4,
+          "exact": 4,
+          "orderedExact": 4,
+          "answerable": 9,
+          "answered": 3,
+          "correctAnswers": 2,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 1,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 2,
+          "abstainExpected": 2,
+          "failuresByField": {
+            "action": 6,
+            "value": 1
+          },
+          "failuresByReason": {
+            "relation_disagreement": 4,
+            "missing_evidence": 2,
+            "supported": 1
+          },
+          "confusion": {
+            "ANSWER -> UNKNOWN": 6,
+            "ANSWER -> ANSWER": 3,
+            "UNKNOWN -> UNKNOWN": 2
+          }
+        }
+      },
+      "actions": {
+        "ANSWER": {
+          "turns": 250,
+          "correctAction": 75,
+          "content": 68,
+          "exact": 54,
+          "orderedExact": 54,
+          "answerable": 250,
+          "answered": 75,
+          "correctAnswers": 54,
+          "proofOnlyFailures": 14,
+          "falseAnswers": 21,
+          "unnecessaryClarification": 12,
+          "missedAmbiguity": 0,
+          "correctAbstention": 0,
+          "abstainExpected": 0,
+          "failuresByField": {
+            "proof": 14,
+            "action": 175,
+            "subject": 2,
+            "value": 5
+          },
+          "failuresByReason": {
+            "supported": 21,
+            "missing_evidence": 92,
+            "outside_scope": 6,
+            "ambiguous_reference": 11,
+            "relation_disagreement": 40,
+            "unknown_subject": 12,
+            "missing_subject": 12,
+            "conflicting_evidence": 1,
+            "missing_link": 1
+          },
+          "confusion": {
+            "ANSWER -> ANSWER": 75,
+            "ANSWER -> UNKNOWN": 157,
+            "ANSWER -> UNSUPPORTED": 6,
+            "ANSWER -> CLARIFY": 12
+          }
+        },
+        "UNKNOWN": {
+          "turns": 40,
+          "correctAction": 38,
+          "content": 29,
+          "exact": 29,
+          "orderedExact": 29,
+          "answerable": 0,
+          "answered": 0,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 0,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 29,
+          "abstainExpected": 40,
+          "failuresByField": {
+            "subject": 9,
+            "action": 2
+          },
+          "failuresByReason": {
+            "missing_evidence": 4,
+            "missing_subject": 2,
+            "relation_disagreement": 1,
+            "ambiguous_reference": 1,
+            "outside_scope": 1,
+            "unknown_subject": 1,
+            "missing_link": 1
+          },
+          "confusion": {
+            "UNKNOWN -> UNKNOWN": 38,
+            "UNKNOWN -> CLARIFY": 1,
+            "UNKNOWN -> UNSUPPORTED": 1
+          }
+        },
+        "UNSUPPORTED": {
+          "turns": 33,
+          "correctAction": 24,
+          "content": 6,
+          "exact": 6,
+          "orderedExact": 6,
+          "answerable": 0,
+          "answered": 6,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 6,
+          "unnecessaryClarification": 1,
+          "missedAmbiguity": 0,
+          "correctAbstention": 6,
+          "abstainExpected": 33,
+          "failuresByField": {
+            "subject": 18,
+            "action": 9
+          },
+          "failuresByReason": {
+            "outside_scope": 18,
+            "supported": 6,
+            "missing_subject": 1,
+            "ambiguous_reference": 1,
+            "missing_evidence": 1
+          },
+          "confusion": {
+            "UNSUPPORTED -> UNSUPPORTED": 24,
+            "UNSUPPORTED -> ANSWER": 6,
+            "UNSUPPORTED -> UNKNOWN": 2,
+            "UNSUPPORTED -> CLARIFY": 1
+          }
+        },
+        "CLARIFY": {
+          "turns": 9,
+          "correctAction": 9,
+          "content": 9,
+          "exact": 9,
+          "orderedExact": 9,
+          "answerable": 0,
+          "answered": 0,
+          "correctAnswers": 0,
+          "proofOnlyFailures": 0,
+          "falseAnswers": 0,
+          "unnecessaryClarification": 0,
+          "missedAmbiguity": 0,
+          "correctAbstention": 0,
+          "abstainExpected": 0,
+          "failuresByField": {},
+          "failuresByReason": {},
+          "confusion": {
+            "CLARIFY -> CLARIFY": 9
+          }
+        }
+      }
+    }
+  },
+  "pair": {
+    "both": 98,
+    "neither": 203,
+    "rulesOnly": 31,
+    "workerOnly": 0
+  },
+  "extracted": 147,
+  "admitted": 114
+}

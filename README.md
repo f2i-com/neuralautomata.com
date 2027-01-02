@@ -6,6 +6,8 @@ This repository contains the source for [neuralautomata.com](https://neuralautom
 
 ## Experiments
 
+**[Language NCA 2.0](experiments/language-nca-2.0/)** reads short passages, answers follow-ups and cites the sentences behind each reply. [Try it online](https://neuralautomata.com/experiments/language-nca-two/) or [open the study](https://neuralautomata.com/experiments/language-nca-two/study.html). The offline lab uses the 5M INT8 model with a typed graph. On separately written synthetic stories it passed 94 of 332 turns under strict scoring. The rules alone passed 128. The historical 1.21 comparison in this research snapshot uses a sibling experiment from the original research checkout. Its results are included here.
+
 Start with **cellular memory**. Write a new byte. Erase the writer and compare the answer. In the underlying study, exact recall on the eight-record task fell from 100% to 0.39% after erasing just that cell. The shared weights stayed fixed. A dictionary also got every intact example right.
 
 Next, **byte-level language** shows how context changes when cells can only read two earlier positions per update. On this template task, running the trained rule beyond eight steps made the predictions worse. **Local texture editing** gives a visual version of the question. Change 16 × 16 cells of noise and examine how far the edit travels. The Silk corner case shows why the worst affected cell matters alongside the pooled average.

@@ -1,0 +1,196 @@
+{
+  "schema": "reading-2.0",
+  "seed": 202702,
+  "splits": {
+    "train": {
+      "worlds": 20000,
+      "panels": {
+        "familiar": 20000
+      },
+      "passages": 40000,
+      "lengths": {
+        "2-8": 40000
+      },
+      "actions": {
+        "ANSWER": 347442,
+        "UNSUPPORTED": 71760,
+        "UNKNOWN": 158726,
+        "CLARIFY": 20366
+      },
+      "interventions": {
+        "intent": 4000,
+        "reverse": 2000,
+        "company": 2000,
+        "stay": 2000,
+        "reason": 2000,
+        "owner": 2000,
+        "trust": 2000,
+        "city": 4000
+      },
+      "sha256": "7acf5c9db433508d4cb9c8a92c5b3baf32a5fc4f271fbbdd67310a4b31569bef",
+      "bytes": 285617716
+    },
+    "dev": {
+      "worlds": 1000,
+      "panels": {
+        "familiar": 250,
+        "unfamiliar": 250,
+        "combinations": 250,
+        "long": 250
+      },
+      "passages": 2000,
+      "lengths": {
+        "2-8": 1425,
+        "21+": 26,
+        "9-20": 549
+      },
+      "actions": {
+        "ANSWER": 18403,
+        "UNKNOWN": 7687,
+        "UNSUPPORTED": 5368,
+        "CLARIFY": 900
+      },
+      "interventions": {
+        "intent": 150,
+        "city": 250,
+        "reverse": 100,
+        "company": 100,
+        "stay": 100,
+        "reason": 100,
+        "owner": 75,
+        "trust": 125
+      },
+      "sha256": "28bfed534f8dd091889f74dc08b4e95d8547ffe6939e19a576751ad993532301",
+      "bytes": 16629530
+    },
+    "test": {
+      "worlds": 1000,
+      "panels": {
+        "familiar": 250,
+        "unfamiliar": 250,
+        "combinations": 250,
+        "long": 250
+      },
+      "passages": 2000,
+      "lengths": {
+        "2-8": 1425,
+        "21+": 26,
+        "9-20": 549
+      },
+      "actions": {
+        "ANSWER": 18320,
+        "UNKNOWN": 7656,
+        "UNSUPPORTED": 5368,
+        "CLARIFY": 862
+      },
+      "interventions": {
+        "intent": 150,
+        "city": 250,
+        "reverse": 100,
+        "company": 100,
+        "stay": 100,
+        "reason": 100,
+        "owner": 75,
+        "trust": 125
+      },
+      "sha256": "386a3a35188a005aa954ab28ab7bb011ae8571585bb00d056a0953376d0cc508",
+      "bytes": 16651717
+    }
+  },
+  "sources": {
+    "config": "84478e544ddc11982a0820a4519bf85bcf473288e0c61646e28d655b36431cbb",
+    "worlds.py": "8375351758dd60ea93e9b56a492ab7411f1c1f707dd8e26397d537f6d97ffd04",
+    "prepare.py": "343d1c4267dac44979381ea0317048115235add43e80ddfde36e71a48d3193c3"
+  },
+  "audit": {
+    "annotated": true,
+    "exact_passages": 44000,
+    "near_threshold": 0.85,
+    "quarantined": {
+      "exact": 1,
+      "event_graph": 12
+    },
+    "planned_familiar_templates": {
+      "dev": 496,
+      "test": 495
+    },
+    "regenerated": [
+      [
+        "train-02720",
+        0,
+        "exact"
+      ],
+      [
+        "dev-00200",
+        0,
+        "event_graph"
+      ],
+      [
+        "dev-00560",
+        0,
+        "event_graph"
+      ],
+      [
+        "dev-00560",
+        1,
+        "event_graph"
+      ],
+      [
+        "dev-00720",
+        0,
+        "event_graph"
+      ],
+      [
+        "dev-00721",
+        0,
+        "event_graph"
+      ],
+      [
+        "dev-00961",
+        0,
+        "event_graph"
+      ],
+      [
+        "test-00080",
+        0,
+        "event_graph"
+      ],
+      [
+        "test-00200",
+        0,
+        "event_graph"
+      ],
+      [
+        "test-00480",
+        0,
+        "event_graph"
+      ],
+      [
+        "test-00680",
+        0,
+        "event_graph"
+      ],
+      [
+        "test-00680",
+        1,
+        "event_graph"
+      ],
+      [
+        "test-00960",
+        0,
+        "event_graph"
+      ]
+    ],
+    "excluded_regression_names": [
+      "Gosford",
+      "Hobart",
+      "Maitland",
+      "Midnight",
+      "Newcastle",
+      "Orla",
+      "Sarah",
+      "Sydney",
+      "Vera"
+    ]
+  }
+}

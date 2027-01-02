@@ -1,0 +1,634 @@
+[
+  {
+    "id": "independent-01",
+    "text": "Mira lives in Fellbrook. She works in Ashcombe. She owns a canoe. The canoe is yellow.",
+    "turns": [
+      {"question":"Where does Mira live?","action":"ANSWER","subject":"Mira","relation":"lives_in","value":"Fellbrook","sentences":[1]},
+      {"question":"And where does she work?","action":"ANSWER","subject":"Mira","relation":"works_in","value":"Ashcombe","sentences":[1,2]},
+      {"question":"What does she own?","action":"ANSWER","subject":"Mira","relation":"owns","value":"canoe","sentences":[1,3]},
+      {"question":"What colour is it?","action":"ANSWER","subject":"canoe","relation":"colour","value":"yellow","sentences":[4]},
+      {"question":"How old is Mira?","action":"UNKNOWN","subject":"Mira","relation":"age","value":"","sentences":[]},
+      {"question":"How many people fit in the canoe?","action":"UNSUPPORTED","subject":"canoe","relation":"","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-02",
+    "text": "Jonas is 28 years old. His home is in Quillford, but he works in Larch End. On weekends he walks beside the canal.",
+    "turns": [
+      {"question":"What's Jonas's age?","action":"ANSWER","subject":"Jonas","relation":"age","value":"28","sentences":[1]},
+      {"question":"Which town is home for him?","action":"ANSWER","subject":"Jonas","relation":"lives_in","value":"Quillford","sentences":[1,2]},
+      {"question":"And where does he work?","action":"ANSWER","subject":"Jonas","relation":"works_in","value":"Larch End","sentences":[1,2]},
+      {"question":"Who does he trust?","action":"UNKNOWN","subject":"Jonas","relation":"trusts","value":"","sentences":[]},
+      {"question":"What does he do on weekends?","action":"UNSUPPORTED","subject":"Jonas","relation":"","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-03",
+    "text": "The neighbours in Mossbank know Tara well. She lives in Mossbank and owns a violin. Her violin is brown. Tara trusts Otis. Otis trusts Hana.",
+    "turns": [
+      {"question":"Who does Tara trust?","action":"ANSWER","subject":"Tara","relation":"trusts","value":"Otis","sentences":[4]},
+      {"question":"And who does he trust?","action":"ANSWER","subject":"Otis","relation":"trusts","value":"Hana","sentences":[5]},
+      {"question":"Where does Hana work?","action":"UNKNOWN","subject":"Hana","relation":"works_in","value":"","sentences":[]},
+      {"question":"Going back to Tara, what does she own?","action":"ANSWER","subject":"Tara","relation":"owns","value":"violin","sentences":[1,2]},
+      {"question":"What color is the violin?","action":"ANSWER","subject":"violin","relation":"colour","value":"brown","sentences":[3]},
+      {"question":"Where's Tara's home?","action":"ANSWER","subject":"Tara","relation":"lives_in","value":"Mossbank","sentences":[1,2]}
+    ]
+  },
+  {
+    "id": "independent-04",
+    "text": "In the spring, Alec visited Rainhaven. He wants to visit Thorn Isle next. Alec lives in Greymere. Each morning he goes to work in Hillcroft.",
+    "turns": [
+      {"question":"Where did Alec visit?","action":"ANSWER","subject":"Alec","relation":"visited","value":"Rainhaven","sentences":[1]},
+      {"question":"Where would he like to go next?","action":"ANSWER","subject":"Alec","relation":"wants_to_visit","value":"Thorn Isle","sentences":[1,2]},
+      {"question":"Where does he live?","action":"ANSWER","subject":"Alec","relation":"lives_in","value":"Greymere","sentences":[3]},
+      {"question":"Which town does Alec work in?","action":"ANSWER","subject":"Alec","relation":"works_in","value":"Hillcroft","sentences":[3,4]},
+      {"question":"How did he travel to Rainhaven?","action":"UNSUPPORTED","subject":"Alec","relation":"","value":"","sentences":[]},
+      {"question":"How old is he?","action":"UNKNOWN","subject":"Alec","relation":"age","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-05",
+    "text": "Both Lila and June are potters. Lila lives in Bell Cove. June lives in Woodbarrow. They sometimes share a kiln.",
+    "turns": [
+      {"question":"Where does she live?","action":"CLARIFY","subject":"","relation":"lives_in","value":"","sentences":[]},
+      {"question":"Sorry, where does June live?","action":"ANSWER","subject":"June","relation":"lives_in","value":"Woodbarrow","sentences":[3]},
+      {"question":"What about Lila, where's her home?","action":"ANSWER","subject":"Lila","relation":"lives_in","value":"Bell Cove","sentences":[2]},
+      {"question":"Who does she trust?","action":"UNKNOWN","subject":"Lila","relation":"trusts","value":"","sentences":[]},
+      {"question":"What do the two of them do for a living?","action":"UNSUPPORTED","subject":"","relation":"","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-06",
+    "text": "Ravi used to live in Westfold. He moved to Elmbay last June with Niko. He moved because he needed a quieter home. Ravi still works in Westfold.",
+    "turns": [
+      {"question":"Where does Ravi live now?","action":"ANSWER","subject":"Ravi","relation":"lives_in","value":"Elmbay","sentences":[1,2]},
+      {"question":"Where does he work these days?","action":"ANSWER","subject":"Ravi","relation":"works_in","value":"Westfold","sentences":[4]},
+      {"question":"Where did he live before moving?","action":"ANSWER","subject":"Ravi","relation":"origin","value":"Westfold","sentences":[1]},
+      {"question":"When did he move?","action":"ANSWER","subject":"Ravi","relation":"move_time","value":"last June","sentences":[1,2]},
+      {"question":"Who moved with him?","action":"ANSWER","subject":"Ravi","relation":"moved_with","value":"Niko","sentences":[1,2]},
+      {"question":"Why did he move?","action":"ANSWER","subject":"Ravi","relation":"move_reason","value":"he needed a quieter home","sentences":[1,3]}
+    ]
+  },
+  {
+    "id": "independent-07",
+    "text": "One thing Alma treasures is the watch she owns. The watch is silver. It is in the top drawer. Alma is 42.",
+    "turns": [
+      {"question":"Where does Alma live?","action":"UNKNOWN","subject":"Alma","relation":"lives_in","value":"","sentences":[]},
+      {"question":"And how old is she?","action":"ANSWER","subject":"Alma","relation":"age","value":"42","sentences":[4]},
+      {"question":"What does she own?","action":"ANSWER","subject":"Alma","relation":"owns","value":"watch","sentences":[1]},
+      {"question":"Where is it?","action":"ANSWER","subject":"watch","relation":"location","value":"top drawer","sentences":[2,3]},
+      {"question":"And what colour is the watch?","action":"ANSWER","subject":"watch","relation":"colour","value":"silver","sentences":[2]},
+      {"question":"How much did the watch cost?","action":"UNSUPPORTED","subject":"watch","relation":"","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-08",
+    "text": "Kian lives in Tidecross. He might move to Oat Hill. For now he works in Tidecross, near the ferry.",
+    "turns": [
+      {"question":"How often does the ferry run?","action":"UNSUPPORTED","subject":"","relation":"","value":"","sentences":[]},
+      {"question":"Where does Kian live right now?","action":"ANSWER","subject":"Kian","relation":"lives_in","value":"Tidecross","sentences":[1]},
+      {"question":"Where might he move?","action":"ANSWER","subject":"Kian","relation":"possible_move","value":"Oat Hill","sentences":[1,2]},
+      {"question":"Where does he work?","action":"ANSWER","subject":"Kian","relation":"works_in","value":"Tidecross","sentences":[1,3]},
+      {"question":"Where was his previous home?","action":"UNKNOWN","subject":"Kian","relation":"origin","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-09",
+    "text": "People often mix up Finn and Luca. Finn works in Ravenby and lives in Haw Cove. Luca works in Haw Cove and lives in Ravenby. Finn trusts Luca. Luca trusts Nell.",
+    "turns": [
+      {"question":"Where does he work?","action":"CLARIFY","subject":"","relation":"works_in","value":"","sentences":[]},
+      {"question":"Sorry, where does Finn work?","action":"ANSWER","subject":"Finn","relation":"works_in","value":"Ravenby","sentences":[2]},
+      {"question":"How old is Luca?","action":"UNKNOWN","subject":"Luca","relation":"age","value":"","sentences":[]},
+      {"question":"Where does Finn live?","action":"ANSWER","subject":"Finn","relation":"lives_in","value":"Haw Cove","sentences":[2]},
+      {"question":"Who does Finn trust?","action":"ANSWER","subject":"Finn","relation":"trusts","value":"Luca","sentences":[4]},
+      {"question":"Who is trusted by the person Finn trusts?","action":"ANSWER","subject":"Luca","relation":"trusts","value":"Nell","sentences":[4,5]},
+      {"question":"Where does Luca live?","action":"ANSWER","subject":"Luca","relation":"lives_in","value":"Ravenby","sentences":[3]}
+    ]
+  },
+  {
+    "id": "independent-10",
+    "text": "The map on the wall belongs to Ada. Ada lives in Willow Quay. She visited Pine Reach in winter. She hopes to visit Saltmead one day. The map is green.",
+    "turns": [
+      {"question":"Where would Ada like to visit?","action":"ANSWER","subject":"Ada","relation":"wants_to_visit","value":"Saltmead","sentences":[2,4]},
+      {"question":"Which place did she already visit?","action":"ANSWER","subject":"Ada","relation":"visited","value":"Pine Reach","sentences":[2,3]},
+      {"question":"What belongs to her?","action":"ANSWER","subject":"Ada","relation":"owns","value":"map","sentences":[1]},
+      {"question":"What colour is it?","action":"ANSWER","subject":"map","relation":"colour","value":"green","sentences":[5]},
+      {"question":"Where's the map?","action":"ANSWER","subject":"map","relation":"location","value":"wall","sentences":[1]},
+      {"question":"Where does Ada live?","action":"ANSWER","subject":"Ada","relation":"lives_in","value":"Willow Quay","sentences":[2]}
+    ]
+  },
+  {
+    "id": "independent-11",
+    "text": "Until August, Pia lived in Heron Vale. In August she moved to Flintport to study music. Her brother Noel moved with her. Pia is 21 years old.",
+    "turns": [
+      {"question":"Which place is Pia's home now?","action":"ANSWER","subject":"Pia","relation":"lives_in","value":"Flintport","sentences":[1,2]},
+      {"question":"And where was she living before the move?","action":"ANSWER","subject":"Pia","relation":"origin","value":"Heron Vale","sentences":[1]},
+      {"question":"When did she move?","action":"ANSWER","subject":"Pia","relation":"move_time","value":"August","sentences":[1,2]},
+      {"question":"What was her reason for moving?","action":"ANSWER","subject":"Pia","relation":"move_reason","value":"to study music","sentences":[1,2]},
+      {"question":"Who went with her when she moved?","action":"ANSWER","subject":"Pia","relation":"moved_with","value":"Noel","sentences":[1,3]},
+      {"question":"How old is Noel?","action":"UNKNOWN","subject":"Noel","relation":"age","value":"","sentences":[]},
+      {"question":"How about Pia, how old is she?","action":"ANSWER","subject":"Pia","relation":"age","value":"21","sentences":[4]}
+    ]
+  },
+  {
+    "id": "independent-12",
+    "text": "Uma owns a kite. The kite is red. Across the road, Gil owns a sled. The sled is blue. Both toys are in the shed.",
+    "turns": [
+      {"question":"What colour is it?","action":"CLARIFY","subject":"","relation":"colour","value":"","sentences":[]},
+      {"question":"I meant the sled. What colour is it?","action":"ANSWER","subject":"sled","relation":"colour","value":"blue","sentences":[4]},
+      {"question":"Where is it kept?","action":"ANSWER","subject":"sled","relation":"location","value":"shed","sentences":[3,5]},
+      {"question":"Which toy does Uma own?","action":"ANSWER","subject":"Uma","relation":"owns","value":"kite","sentences":[1]},
+      {"question":"What colour is the kite?","action":"ANSWER","subject":"kite","relation":"colour","value":"red","sentences":[2]},
+      {"question":"Where is the kite now?","action":"ANSWER","subject":"kite","relation":"location","value":"shed","sentences":[1,5]},
+      {"question":"Who built the shed?","action":"UNSUPPORTED","subject":"shed","relation":"","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-13",
+    "text": "Cato lives above a shop in Fennock. He trusts Vera with every secret. Vera puts her trust in Sol. Sol lives in Brasswater.",
+    "turns": [
+      {"question":"Who has Cato's trust?","action":"ANSWER","subject":"Cato","relation":"trusts","value":"Vera","sentences":[1,2]},
+      {"question":"Who does Vera trust in turn?","action":"ANSWER","subject":"Vera","relation":"trusts","value":"Sol","sentences":[3]},
+      {"question":"Where does Vera work?","action":"UNKNOWN","subject":"Vera","relation":"works_in","value":"","sentences":[]},
+      {"question":"Where does Sol live?","action":"ANSWER","subject":"Sol","relation":"lives_in","value":"Brasswater","sentences":[4]},
+      {"question":"Where does Cato live, by the way?","action":"ANSWER","subject":"Cato","relation":"lives_in","value":"Fennock","sentences":[1]},
+      {"question":"What secrets did he share?","action":"UNSUPPORTED","subject":"Cato","relation":"","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-14",
+    "text": "Esme is 36. Every morning she leaves her home in Nutfield and heads to work in Starling Bay. She wants to visit Old Mill Island. Her days off are usually spent reading.",
+    "turns": [
+      {"question":"What does Esme read?","action":"UNSUPPORTED","subject":"Esme","relation":"","value":"","sentences":[]},
+      {"question":"Where does Esme work?","action":"ANSWER","subject":"Esme","relation":"works_in","value":"Starling Bay","sentences":[1,2]},
+      {"question":"Where is her home?","action":"ANSWER","subject":"Esme","relation":"lives_in","value":"Nutfield","sentences":[1,2]},
+      {"question":"How old is she?","action":"ANSWER","subject":"Esme","relation":"age","value":"36","sentences":[1]},
+      {"question":"Where does she want to visit?","action":"ANSWER","subject":"Esme","relation":"wants_to_visit","value":"Old Mill Island","sentences":[1,3]},
+      {"question":"What place has she already visited?","action":"UNKNOWN","subject":"Esme","relation":"visited","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-15",
+    "text": "Bruno moved from Cranford Heath to Duskwell two years ago. He moved for work. This year he may move to Blue Orchard. He owns a bicycle.",
+    "turns": [
+      {"question":"Where's Bruno living at the moment?","action":"ANSWER","subject":"Bruno","relation":"lives_in","value":"Duskwell","sentences":[1]},
+      {"question":"Where did he move from?","action":"ANSWER","subject":"Bruno","relation":"origin","value":"Cranford Heath","sentences":[1]},
+      {"question":"How long ago did he move?","action":"ANSWER","subject":"Bruno","relation":"move_time","value":"two years ago","sentences":[1]},
+      {"question":"Why did he make that move?","action":"ANSWER","subject":"Bruno","relation":"move_reason","value":"for work","sentences":[1,2]},
+      {"question":"And where might he move next?","action":"ANSWER","subject":"Bruno","relation":"possible_move","value":"Blue Orchard","sentences":[1,3]},
+      {"question":"What does he own?","action":"ANSWER","subject":"Bruno","relation":"owns","value":"bicycle","sentences":[1,4]},
+      {"question":"What colour is it?","action":"UNKNOWN","subject":"bicycle","relation":"colour","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-16",
+    "text": "A storm rolled in over Kestrel Harbour. Dana hurried home to her flat in Windale. She owns an umbrella. It is purple and sits by the door.",
+    "turns": [
+      {"question":"What does Dana own?","action":"ANSWER","subject":"Dana","relation":"owns","value":"umbrella","sentences":[2,3]},
+      {"question":"What color is it?","action":"ANSWER","subject":"umbrella","relation":"colour","value":"purple","sentences":[3,4]},
+      {"question":"Where is the umbrella?","action":"ANSWER","subject":"umbrella","relation":"location","value":"door","sentences":[3,4]},
+      {"question":"What was the weather like?","action":"UNSUPPORTED","subject":"","relation":"","value":"","sentences":[]},
+      {"question":"Where does Dana live?","action":"ANSWER","subject":"Dana","relation":"lives_in","value":"Windale","sentences":[2]},
+      {"question":"What town does she work in?","action":"UNKNOWN","subject":"Dana","relation":"works_in","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-17",
+    "text": "Bo and Kit are cousins. Bo is 17 years old. Kit is 19 years old. Both live in Elmwick. Kit wants to visit Farthing Point.",
+    "turns": [
+      {"question":"How old is Kit?","action":"ANSWER","subject":"Kit","relation":"age","value":"19","sentences":[3]},
+      {"question":"What about Bo?","action":"ANSWER","subject":"Bo","relation":"age","value":"17","sentences":[2]},
+      {"question":"Where does Bo live?","action":"ANSWER","subject":"Bo","relation":"lives_in","value":"Elmwick","sentences":[1,4]},
+      {"question":"How are they related?","action":"UNSUPPORTED","subject":"","relation":"","value":"","sentences":[]},
+      {"question":"Where would Kit like to visit?","action":"ANSWER","subject":"Kit","relation":"wants_to_visit","value":"Farthing Point","sentences":[5]},
+      {"question":"And Bo, where would Bo like to visit?","action":"UNKNOWN","subject":"Bo","relation":"wants_to_visit","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-18",
+    "text": "Mara works in the town of Sableford. She used to live there too. Last winter she moved to Drift End with Zed. She trusted Zed then and still trusts him now.",
+    "turns": [
+      {"question":"Who does Mara trust today?","action":"ANSWER","subject":"Mara","relation":"trusts","value":"Zed","sentences":[1,4]},
+      {"question":"Where does she work?","action":"ANSWER","subject":"Mara","relation":"works_in","value":"Sableford","sentences":[1]},
+      {"question":"And where was her old home?","action":"ANSWER","subject":"Mara","relation":"origin","value":"Sableford","sentences":[1,2]},
+      {"question":"Where does she live now?","action":"ANSWER","subject":"Mara","relation":"lives_in","value":"Drift End","sentences":[1,3]},
+      {"question":"When did she move there?","action":"ANSWER","subject":"Mara","relation":"move_time","value":"Last winter","sentences":[1,3]},
+      {"question":"Why did she move?","action":"UNKNOWN","subject":"Mara","relation":"move_reason","value":"","sentences":[]},
+      {"question":"Who moved with Mara?","action":"ANSWER","subject":"Mara","relation":"moved_with","value":"Zed","sentences":[1,3]}
+    ]
+  },
+  {
+    "id": "independent-19",
+    "text": "Inez visited Chalk Bluff. A postcard from her trip is on the mantel. She wants to visit Juniper Lake. Inez lives in Tern Bay, a day's ride away.",
+    "turns": [
+      {"question":"Where's the postcard?","action":"ANSWER","subject":"postcard","relation":"location","value":"mantel","sentences":[2]},
+      {"question":"What colour is it?","action":"UNKNOWN","subject":"postcard","relation":"colour","value":"","sentences":[]},
+      {"question":"How long did Inez's trip last?","action":"UNSUPPORTED","subject":"Inez","relation":"","value":"","sentences":[]},
+      {"question":"Where did Inez go on her trip?","action":"ANSWER","subject":"Inez","relation":"visited","value":"Chalk Bluff","sentences":[1]},
+      {"question":"Where would she like to go next?","action":"ANSWER","subject":"Inez","relation":"wants_to_visit","value":"Juniper Lake","sentences":[1,3]},
+      {"question":"Where's home for her?","action":"ANSWER","subject":"Inez","relation":"lives_in","value":"Tern Bay","sentences":[4]}
+    ]
+  },
+  {
+    "id": "independent-20",
+    "text": "Hugo owns a guitar and practises after lunch. The guitar is black. His friend Oona owns a flute. Oona works in Tallow Green. Hugo works in Redgate.",
+    "turns": [
+      {"question":"What does Oona own?","action":"ANSWER","subject":"Oona","relation":"owns","value":"flute","sentences":[3]},
+      {"question":"What colour is it?","action":"UNKNOWN","subject":"flute","relation":"colour","value":"","sentences":[]},
+      {"question":"What's the colour of Hugo's guitar?","action":"ANSWER","subject":"guitar","relation":"colour","value":"black","sentences":[2]},
+      {"question":"Where does Hugo work?","action":"ANSWER","subject":"Hugo","relation":"works_in","value":"Redgate","sentences":[5]},
+      {"question":"How about Oona?","action":"ANSWER","subject":"Oona","relation":"works_in","value":"Tallow Green","sentences":[4]},
+      {"question":"Where does she live?","action":"UNKNOWN","subject":"Oona","relation":"lives_in","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-21",
+    "text": "Kira and Salma both work at the docks. Kira trusts Luz. Salma trusts Meena. Luz lives in Whitmarsh and trusts Reva. Meena lives in Oakwater.",
+    "turns": [
+      {"question":"Who does she trust?","action":"CLARIFY","subject":"","relation":"trusts","value":"","sentences":[]},
+      {"question":"I meant Kira. Who does she trust?","action":"ANSWER","subject":"Kira","relation":"trusts","value":"Luz","sentences":[2]},
+      {"question":"Where does the person Kira trusts live?","action":"ANSWER","subject":"Luz","relation":"lives_in","value":"Whitmarsh","sentences":[2,4]},
+      {"question":"And who does Luz trust?","action":"ANSWER","subject":"Luz","relation":"trusts","value":"Reva","sentences":[4]},
+      {"question":"What about Salma, who does she trust?","action":"ANSWER","subject":"Salma","relation":"trusts","value":"Meena","sentences":[3]},
+      {"question":"Where does Meena live?","action":"ANSWER","subject":"Meena","relation":"lives_in","value":"Oakwater","sentences":[5]},
+      {"question":"How old is she?","action":"UNKNOWN","subject":"Meena","relation":"age","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-22",
+    "text": "After a long search, Tomas found the right house. He left his home in Willow Cap and moved to Deer Hollow in April. He moved because rent was cheaper there. His friend Cal helped him pack but stayed behind. Tomas works in Cedar Post.",
+    "turns": [
+      {"question":"Who helped Tomas pack?","action":"UNSUPPORTED","subject":"Tomas","relation":"","value":"","sentences":[]},
+      {"question":"Where did Tomas settle down?","action":"ANSWER","subject":"Tomas","relation":"lives_in","value":"Deer Hollow","sentences":[1,2]},
+      {"question":"Where did he use to live?","action":"ANSWER","subject":"Tomas","relation":"origin","value":"Willow Cap","sentences":[1,2]},
+      {"question":"What made him decide to move?","action":"ANSWER","subject":"Tomas","relation":"move_reason","value":"rent was cheaper there","sentences":[1,3]},
+      {"question":"What month did he move?","action":"ANSWER","subject":"Tomas","relation":"move_time","value":"April","sentences":[1,2]},
+      {"question":"Who moved with him?","action":"UNKNOWN","subject":"Tomas","relation":"moved_with","value":"","sentences":[]},
+      {"question":"Where's his job?","action":"ANSWER","subject":"Tomas","relation":"works_in","value":"Cedar Post","sentences":[5]}
+    ]
+  },
+  {
+    "id": "independent-23",
+    "text": "Etta lives in Wrenfield. She once visited Deepmere on a school trip. These days she talks about possibly moving to Sunbridge. She has no plans to leave just yet.",
+    "turns": [
+      {"question":"Which school did Etta go to?","action":"UNSUPPORTED","subject":"Etta","relation":"","value":"","sentences":[]},
+      {"question":"Where might Etta move?","action":"ANSWER","subject":"Etta","relation":"possible_move","value":"Sunbridge","sentences":[1,3]},
+      {"question":"Where is she still living?","action":"ANSWER","subject":"Etta","relation":"lives_in","value":"Wrenfield","sentences":[1]},
+      {"question":"Which place did she visit as a student?","action":"ANSWER","subject":"Etta","relation":"visited","value":"Deepmere","sentences":[1,2]},
+      {"question":"Where does she want to visit next?","action":"UNKNOWN","subject":"Etta","relation":"wants_to_visit","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-24",
+    "text": "In Corin's workshop there is a trunk. A scarf is in the trunk. The scarf is orange. Corin owns the trunk. The workshop is in Hazel Row.",
+    "turns": [
+      {"question":"What does Corin own?","action":"ANSWER","subject":"Corin","relation":"owns","value":"trunk","sentences":[4]},
+      {"question":"Where's the trunk?","action":"ANSWER","subject":"trunk","relation":"location","value":"workshop","sentences":[1]},
+      {"question":"Where is the scarf kept?","action":"ANSWER","subject":"scarf","relation":"location","value":"trunk","sentences":[2]},
+      {"question":"How do you open the trunk?","action":"UNSUPPORTED","subject":"trunk","relation":"","value":"","sentences":[]},
+      {"question":"Back to the scarf, what's its colour?","action":"ANSWER","subject":"scarf","relation":"colour","value":"orange","sentences":[3]},
+      {"question":"Where's Corin's workshop?","action":"ANSWER","subject":"workshop","relation":"location","value":"Hazel Row","sentences":[5]},
+      {"question":"What colour is the trunk?","action":"UNKNOWN","subject":"trunk","relation":"colour","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-25",
+    "text": "Imani visited Honeysand in May. Her sister Amel visited Roan Bay in July. Neither trip lasted more than a week. Amel hopes to visit Winter Hill next. Imani wants to visit Firpoint.",
+    "turns": [
+      {"question":"Which place did she visit?","action":"CLARIFY","subject":"","relation":"visited","value":"","sentences":[]},
+      {"question":"I meant Imani. Where did she visit?","action":"ANSWER","subject":"Imani","relation":"visited","value":"Honeysand","sentences":[1]},
+      {"question":"And Amel?","action":"ANSWER","subject":"Amel","relation":"visited","value":"Roan Bay","sentences":[2]},
+      {"question":"What month was Imani's trip?","action":"UNSUPPORTED","subject":"Imani","relation":"","value":"","sentences":[]},
+      {"question":"Where would Amel like to go next?","action":"ANSWER","subject":"Amel","relation":"wants_to_visit","value":"Winter Hill","sentences":[4]},
+      {"question":"And her sister Imani, where does she want to go?","action":"ANSWER","subject":"Imani","relation":"wants_to_visit","value":"Firpoint","sentences":[5]}
+    ]
+  },
+  {
+    "id": "independent-26",
+    "text": "Pavel is a baker in Flourbank. He lives a few streets away, in Little Quarry. His oldest friend is Ro. Pavel trusts Ro, and Ro trusts Ari. Ari works in Goldmarsh.",
+    "turns": [
+      {"question":"Who does Pavel trust?","action":"ANSWER","subject":"Pavel","relation":"trusts","value":"Ro","sentences":[4]},
+      {"question":"Who does that person trust?","action":"ANSWER","subject":"Ro","relation":"trusts","value":"Ari","sentences":[4]},
+      {"question":"Where does Ari work?","action":"ANSWER","subject":"Ari","relation":"works_in","value":"Goldmarsh","sentences":[5]},
+      {"question":"How old is Ro?","action":"UNKNOWN","subject":"Ro","relation":"age","value":"","sentences":[]},
+      {"question":"How about Pavel, where does he work?","action":"ANSWER","subject":"Pavel","relation":"works_in","value":"Flourbank","sentences":[1]},
+      {"question":"Where's his home?","action":"ANSWER","subject":"Pavel","relation":"lives_in","value":"Little Quarry","sentences":[1,2]},
+      {"question":"What is Pavel's profession?","action":"UNSUPPORTED","subject":"Pavel","relation":"","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-27",
+    "text": "Greta has lived in Hush Bay since moving there from Amberwick. The move happened in March. She moved with Anya because her lease ended. Greta owns a compass. The compass lies in her rucksack.",
+    "turns": [
+      {"question":"Where did Greta move from?","action":"ANSWER","subject":"Greta","relation":"origin","value":"Amberwick","sentences":[1]},
+      {"question":"Where does she live now?","action":"ANSWER","subject":"Greta","relation":"lives_in","value":"Hush Bay","sentences":[1]},
+      {"question":"Which month did she move?","action":"ANSWER","subject":"Greta","relation":"move_time","value":"March","sentences":[1,2]},
+      {"question":"Who moved alongside her?","action":"ANSWER","subject":"Greta","relation":"moved_with","value":"Anya","sentences":[1,3]},
+      {"question":"What made Greta move?","action":"ANSWER","subject":"Greta","relation":"move_reason","value":"her lease ended","sentences":[1,3]},
+      {"question":"What does Greta own?","action":"ANSWER","subject":"Greta","relation":"owns","value":"compass","sentences":[4]},
+      {"question":"Where is it?","action":"ANSWER","subject":"compass","relation":"location","value":"rucksack","sentences":[5]}
+    ]
+  },
+  {
+    "id": "independent-28",
+    "text": "Nico lives in Whitegate. At work in Blackfen he repairs clocks. He is 53 years old. He trusts no one more than Tess.",
+    "turns": [
+      {"question":"Where does Nico work?","action":"ANSWER","subject":"Nico","relation":"works_in","value":"Blackfen","sentences":[1,2]},
+      {"question":"And live?","action":"ANSWER","subject":"Nico","relation":"lives_in","value":"Whitegate","sentences":[1]},
+      {"question":"How old is he?","action":"ANSWER","subject":"Nico","relation":"age","value":"53","sentences":[1,3]},
+      {"question":"How does Nico repair a clock?","action":"UNSUPPORTED","subject":"Nico","relation":"","value":"","sentences":[]},
+      {"question":"Who does he trust?","action":"ANSWER","subject":"Nico","relation":"trusts","value":"Tess","sentences":[1,4]},
+      {"question":"Who does Tess trust?","action":"UNKNOWN","subject":"Tess","relation":"trusts","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-29",
+    "text": "Zara owns a camera. Until yesterday, it was in the attic. Now the camera is in the cupboard. It is white. Zara visited Low Dune last summer.",
+    "turns": [
+      {"question":"Where's Zara's camera now?","action":"ANSWER","subject":"camera","relation":"location","value":"cupboard","sentences":[3]},
+      {"question":"What colour is it?","action":"ANSWER","subject":"camera","relation":"colour","value":"white","sentences":[3,4]},
+      {"question":"When was the camera made?","action":"UNSUPPORTED","subject":"camera","relation":"","value":"","sentences":[]},
+      {"question":"What does Zara own?","action":"ANSWER","subject":"Zara","relation":"owns","value":"camera","sentences":[1]},
+      {"question":"Where did she visit last summer?","action":"ANSWER","subject":"Zara","relation":"visited","value":"Low Dune","sentences":[5]},
+      {"question":"Where does she live?","action":"UNKNOWN","subject":"Zara","relation":"lives_in","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-30",
+    "text": "The twins Leon and Jude live in Millfen. Leon works in Moor End. Jude works in East Barrow. Leon would like to visit Loon Island. Jude might move to Tinford.",
+    "turns": [
+      {"question":"Where does he work?","action":"CLARIFY","subject":"","relation":"works_in","value":"","sentences":[]},
+      {"question":"I meant Jude. Where does Jude work?","action":"ANSWER","subject":"Jude","relation":"works_in","value":"East Barrow","sentences":[3]},
+      {"question":"Where might he move?","action":"ANSWER","subject":"Jude","relation":"possible_move","value":"Tinford","sentences":[5]},
+      {"question":"And where does he live for now?","action":"ANSWER","subject":"Jude","relation":"lives_in","value":"Millfen","sentences":[1]},
+      {"question":"What is Leon's job title?","action":"UNSUPPORTED","subject":"Leon","relation":"","value":"","sentences":[]},
+      {"question":"Where does Leon want to visit?","action":"ANSWER","subject":"Leon","relation":"wants_to_visit","value":"Loon Island","sentences":[4]},
+      {"question":"Where might Leon move?","action":"UNKNOWN","subject":"Leon","relation":"possible_move","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-31",
+    "text": "The morning train is always packed. Min catches it to get from her home in Poppy Vale to her job in Harthill. She is 31 and owns a satchel. Her satchel is tan. She keeps it under her desk.",
+    "turns": [
+      {"question":"How old is Min?","action":"ANSWER","subject":"Min","relation":"age","value":"31","sentences":[2,3]},
+      {"question":"Which town does she commute to for work?","action":"ANSWER","subject":"Min","relation":"works_in","value":"Harthill","sentences":[2]},
+      {"question":"And which town does she live in?","action":"ANSWER","subject":"Min","relation":"lives_in","value":"Poppy Vale","sentences":[2]},
+      {"question":"What time does her train leave?","action":"UNSUPPORTED","subject":"Min","relation":"","value":"","sentences":[]},
+      {"question":"What does Min own?","action":"ANSWER","subject":"Min","relation":"owns","value":"satchel","sentences":[2,3]},
+      {"question":"What colour is her satchel?","action":"ANSWER","subject":"satchel","relation":"colour","value":"tan","sentences":[4]},
+      {"question":"Where does she keep it?","action":"ANSWER","subject":"satchel","relation":"location","value":"desk","sentences":[2,3,5]}
+    ]
+  },
+  {
+    "id": "independent-32",
+    "text": "Cass trusts Jo. Jo trusts Pat. Pat trusts Kim. Kim is 39 years old. Pat works in South Briar. All four sing in a choir.",
+    "turns": [
+      {"question":"Who does Cass trust?","action":"ANSWER","subject":"Cass","relation":"trusts","value":"Jo","sentences":[1]},
+      {"question":"And who does Jo trust?","action":"ANSWER","subject":"Jo","relation":"trusts","value":"Pat","sentences":[2]},
+      {"question":"Where does the person Jo trusts work?","action":"ANSWER","subject":"Pat","relation":"works_in","value":"South Briar","sentences":[2,5]},
+      {"question":"Who is trusted by Pat?","action":"ANSWER","subject":"Pat","relation":"trusts","value":"Kim","sentences":[3]},
+      {"question":"How old is that person?","action":"ANSWER","subject":"Kim","relation":"age","value":"39","sentences":[4]},
+      {"question":"Who does Kim trust?","action":"UNKNOWN","subject":"Kim","relation":"trusts","value":"","sentences":[]},
+      {"question":"What songs do they sing?","action":"UNSUPPORTED","subject":"","relation":"","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-33",
+    "text": "Whenever Elio visits the market he buys pears. He lives in Little Nook, though he once lived in Greybank. The move to Little Nook came last autumn. Elio moved so he could care for his father. He would love to visit Bluff Bay.",
+    "turns": [
+      {"question":"Where did Elio live before Little Nook?","action":"ANSWER","subject":"Elio","relation":"origin","value":"Greybank","sentences":[1,2]},
+      {"question":"When did he move away from Greybank?","action":"ANSWER","subject":"Elio","relation":"move_time","value":"last autumn","sentences":[1,3]},
+      {"question":"Who moved with Elio?","action":"UNKNOWN","subject":"Elio","relation":"moved_with","value":"","sentences":[]},
+      {"question":"Why did he move?","action":"ANSWER","subject":"Elio","relation":"move_reason","value":"so he could care for his father","sentences":[4]},
+      {"question":"Where's his home today?","action":"ANSWER","subject":"Elio","relation":"lives_in","value":"Little Nook","sentences":[1,2]},
+      {"question":"Where would he love to visit?","action":"ANSWER","subject":"Elio","relation":"wants_to_visit","value":"Bluff Bay","sentences":[1,5]},
+      {"question":"What fruit does he buy?","action":"UNSUPPORTED","subject":"Elio","relation":"","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-34",
+    "text": "Nessa and Flora rent studios on the same street. Nessa owns a loom and Flora owns a wheel. The loom is green. The wheel is grey. Flora lives in Pebble Gate.",
+    "turns": [
+      {"question":"What does Flora own?","action":"ANSWER","subject":"Flora","relation":"owns","value":"wheel","sentences":[2]},
+      {"question":"What colour is it?","action":"ANSWER","subject":"wheel","relation":"colour","value":"grey","sentences":[4]},
+      {"question":"And Nessa, what does she own?","action":"ANSWER","subject":"Nessa","relation":"owns","value":"loom","sentences":[2]},
+      {"question":"What's the colour of that one?","action":"ANSWER","subject":"loom","relation":"colour","value":"green","sentences":[3]},
+      {"question":"Where does Nessa live?","action":"UNKNOWN","subject":"Nessa","relation":"lives_in","value":"","sentences":[]},
+      {"question":"How about Flora?","action":"ANSWER","subject":"Flora","relation":"lives_in","value":"Pebble Gate","sentences":[5]}
+    ]
+  },
+  {
+    "id": "independent-35",
+    "text": "Soren lives in Maple Ferry. His work takes him to Port Fallow each day. He visited Spring Head last month. He might move to Almond Cross, but only if he finds a house. Soren wants to visit Cloud Hill regardless.",
+    "turns": [
+      {"question":"How much can Soren spend on a house?","action":"UNSUPPORTED","subject":"Soren","relation":"","value":"","sentences":[]},
+      {"question":"Which place is a possible new home for Soren?","action":"ANSWER","subject":"Soren","relation":"possible_move","value":"Almond Cross","sentences":[1,4]},
+      {"question":"And where's home at present?","action":"ANSWER","subject":"Soren","relation":"lives_in","value":"Maple Ferry","sentences":[1]},
+      {"question":"Where does he go for work?","action":"ANSWER","subject":"Soren","relation":"works_in","value":"Port Fallow","sentences":[1,2]},
+      {"question":"Where was his visit last month?","action":"ANSWER","subject":"Soren","relation":"visited","value":"Spring Head","sentences":[1,3]},
+      {"question":"Where else would he like to visit?","action":"ANSWER","subject":"Soren","relation":"wants_to_visit","value":"Cloud Hill","sentences":[5]}
+    ]
+  },
+  {
+    "id": "independent-36",
+    "text": "The little bookshop is in Clover Bend. The bookshop is where Farah works. She lives in the neighbouring village of Sandwick Cross. Farah is 46. On the counter is a vase. The vase is pink.",
+    "turns": [
+      {"question":"Who does Farah trust?","action":"UNKNOWN","subject":"Farah","relation":"trusts","value":"","sentences":[]},
+      {"question":"Which town does Farah work in?","action":"ANSWER","subject":"Farah","relation":"works_in","value":"Clover Bend","sentences":[1,2]},
+      {"question":"Where does she live?","action":"ANSWER","subject":"Farah","relation":"lives_in","value":"Sandwick Cross","sentences":[2,3]},
+      {"question":"What's her age?","action":"ANSWER","subject":"Farah","relation":"age","value":"46","sentences":[4]},
+      {"question":"What colour is the vase?","action":"ANSWER","subject":"vase","relation":"colour","value":"pink","sentences":[6]},
+      {"question":"Where is it sitting?","action":"ANSWER","subject":"vase","relation":"location","value":"counter","sentences":[5]},
+      {"question":"Who brought in the vase?","action":"UNSUPPORTED","subject":"vase","relation":"","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-37",
+    "text": "Hal moved with Bea to Sparrow Ridge last Friday. He had previously lived in Claybridge. He made the move for a new job. Bea is 30. Hal is 32. They both enjoy cycling.",
+    "turns": [
+      {"question":"How old is Hal?","action":"ANSWER","subject":"Hal","relation":"age","value":"32","sentences":[5]},
+      {"question":"And Bea?","action":"ANSWER","subject":"Bea","relation":"age","value":"30","sentences":[4]},
+      {"question":"What sport do Hal and Bea enjoy?","action":"UNSUPPORTED","subject":"","relation":"","value":"","sentences":[]},
+      {"question":"Where did Hal move to?","action":"ANSWER","subject":"Hal","relation":"lives_in","value":"Sparrow Ridge","sentences":[1]},
+      {"question":"Who moved with him?","action":"ANSWER","subject":"Hal","relation":"moved_with","value":"Bea","sentences":[1]},
+      {"question":"Where did Hal live previously?","action":"ANSWER","subject":"Hal","relation":"origin","value":"Claybridge","sentences":[1,2]},
+      {"question":"Why did he move?","action":"ANSWER","subject":"Hal","relation":"move_reason","value":"for a new job","sentences":[1,3]},
+      {"question":"When did he move?","action":"ANSWER","subject":"Hal","relation":"move_time","value":"last Friday","sentences":[1]}
+    ]
+  },
+  {
+    "id": "independent-38",
+    "text": "A blue bowl and a red mug sit in the pantry. The bowl belongs to Yasmin. The mug belongs to Nellie. Yasmin lives in Frost Quay. Nellie works in Red Harbour.",
+    "turns": [
+      {"question":"What colour is it?","action":"CLARIFY","subject":"","relation":"colour","value":"","sentences":[]},
+      {"question":"I meant the mug. What colour is it?","action":"ANSWER","subject":"mug","relation":"colour","value":"red","sentences":[1]},
+      {"question":"Where is it?","action":"ANSWER","subject":"mug","relation":"location","value":"pantry","sentences":[1]},
+      {"question":"What does Yasmin own?","action":"ANSWER","subject":"Yasmin","relation":"owns","value":"bowl","sentences":[2]},
+      {"question":"What colour is the bowl?","action":"ANSWER","subject":"bowl","relation":"colour","value":"blue","sentences":[1]},
+      {"question":"Where does Nellie work?","action":"ANSWER","subject":"Nellie","relation":"works_in","value":"Red Harbour","sentences":[5]},
+      {"question":"Where does she live?","action":"UNKNOWN","subject":"Nellie","relation":"lives_in","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-39",
+    "text": "Dev is 24 years old. His sister Noor is 27. Dev works in Foxhaven while she works in Reed Ferry. Dev trusts Noor with important decisions. Noor trusts Mae. Mae owns a radio.",
+    "turns": [
+      {"question":"How old is Noor?","action":"ANSWER","subject":"Noor","relation":"age","value":"27","sentences":[2]},
+      {"question":"And her brother Dev?","action":"ANSWER","subject":"Dev","relation":"age","value":"24","sentences":[1]},
+      {"question":"Where does Dev work?","action":"ANSWER","subject":"Dev","relation":"works_in","value":"Foxhaven","sentences":[3]},
+      {"question":"And where does Noor work?","action":"ANSWER","subject":"Noor","relation":"works_in","value":"Reed Ferry","sentences":[2,3]},
+      {"question":"Who does Dev trust?","action":"ANSWER","subject":"Dev","relation":"trusts","value":"Noor","sentences":[4]},
+      {"question":"And who does that person trust?","action":"ANSWER","subject":"Noor","relation":"trusts","value":"Mae","sentences":[5]},
+      {"question":"What does Mae own?","action":"ANSWER","subject":"Mae","relation":"owns","value":"radio","sentences":[6]},
+      {"question":"What colour is her radio?","action":"UNKNOWN","subject":"radio","relation":"colour","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-40",
+    "text": "Home for Ruth is Bramble Point. Work for Ruth is in Mallow Fen. Last year she visited Birch Shore. Her friend Dean visited Sparrow Pool. Ruth wants to visit Sparrow Pool too.",
+    "turns": [
+      {"question":"Where does Ruth live?","action":"ANSWER","subject":"Ruth","relation":"lives_in","value":"Bramble Point","sentences":[1]},
+      {"question":"And where does she work?","action":"ANSWER","subject":"Ruth","relation":"works_in","value":"Mallow Fen","sentences":[2]},
+      {"question":"Where did Ruth visit last year?","action":"ANSWER","subject":"Ruth","relation":"visited","value":"Birch Shore","sentences":[1,3]},
+      {"question":"Where did Dean visit?","action":"ANSWER","subject":"Dean","relation":"visited","value":"Sparrow Pool","sentences":[4]},
+      {"question":"How long have they been friends?","action":"UNSUPPORTED","subject":"","relation":"","value":"","sentences":[]},
+      {"question":"Where does Ruth want to visit?","action":"ANSWER","subject":"Ruth","relation":"wants_to_visit","value":"Sparrow Pool","sentences":[5]},
+      {"question":"How old is Dean?","action":"UNKNOWN","subject":"Dean","relation":"age","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-41",
+    "text": "Tobin had always lived in Fern Pocket. A job offer changed that. In September he moved from Fern Pocket to Beacon Mere. He moved because he had accepted a job there. Asha moved with him. Now he works in Beacon Mere. On weekends he takes the bus back to see his old neighbours. Asha might move to Lightwater next year.",
+    "turns": [
+      {"question":"Where is Tobin living now?","action":"ANSWER","subject":"Tobin","relation":"lives_in","value":"Beacon Mere","sentences":[1,3]},
+      {"question":"And where did he live before?","action":"ANSWER","subject":"Tobin","relation":"origin","value":"Fern Pocket","sentences":[1,3]},
+      {"question":"When did he move?","action":"ANSWER","subject":"Tobin","relation":"move_time","value":"September","sentences":[1,3]},
+      {"question":"What prompted that move?","action":"ANSWER","subject":"Tobin","relation":"move_reason","value":"he had accepted a job there","sentences":[1,4]},
+      {"question":"Who went with him?","action":"ANSWER","subject":"Tobin","relation":"moved_with","value":"Asha","sentences":[1,5]},
+      {"question":"How does he get back to see his neighbours?","action":"UNSUPPORTED","subject":"Tobin","relation":"","value":"","sentences":[]},
+      {"question":"Where might Asha move next?","action":"ANSWER","subject":"Asha","relation":"possible_move","value":"Lightwater","sentences":[8]},
+      {"question":"And where might Tobin move next?","action":"UNKNOWN","subject":"Tobin","relation":"possible_move","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-42",
+    "text": "Dina and Bess both collect shells. Dina lives in Fern Bay and Bess lives in High Tern. Bess is 56. Dina owns a chest. Inside the chest is a notebook. The notebook is blue. The chest stands in the hall.",
+    "turns": [
+      {"question":"How old is she?","action":"CLARIFY","subject":"","relation":"age","value":"","sentences":[]},
+      {"question":"Sorry, how old is Bess?","action":"ANSWER","subject":"Bess","relation":"age","value":"56","sentences":[3]},
+      {"question":"And Dina?","action":"UNKNOWN","subject":"Dina","relation":"age","value":"","sentences":[]},
+      {"question":"Where does Dina live?","action":"ANSWER","subject":"Dina","relation":"lives_in","value":"Fern Bay","sentences":[2]},
+      {"question":"What does she own?","action":"ANSWER","subject":"Dina","relation":"owns","value":"chest","sentences":[4]},
+      {"question":"Where is the chest?","action":"ANSWER","subject":"chest","relation":"location","value":"hall","sentences":[7]},
+      {"question":"Where's the notebook?","action":"ANSWER","subject":"notebook","relation":"location","value":"chest","sentences":[5]},
+      {"question":"And its colour?","action":"ANSWER","subject":"notebook","relation":"colour","value":"blue","sentences":[6]}
+    ]
+  },
+  {
+    "id": "independent-43",
+    "text": "When Rowan needs advice, he turns to Ewan. Rowan trusts Ewan. Ewan trusts Skye. Skye trusts Leni. Ewan lives in Copper Lake. Skye lives in Birchfold. Leni lives in Ember Glen.",
+    "turns": [
+      {"question":"Who does Rowan trust?","action":"ANSWER","subject":"Rowan","relation":"trusts","value":"Ewan","sentences":[2]},
+      {"question":"Where does that person live?","action":"ANSWER","subject":"Ewan","relation":"lives_in","value":"Copper Lake","sentences":[5]},
+      {"question":"What advice did Rowan get?","action":"UNSUPPORTED","subject":"Rowan","relation":"","value":"","sentences":[]},
+      {"question":"Who does Ewan trust?","action":"ANSWER","subject":"Ewan","relation":"trusts","value":"Skye","sentences":[3]},
+      {"question":"Where does the person Ewan trusts live?","action":"ANSWER","subject":"Skye","relation":"lives_in","value":"Birchfold","sentences":[3,6]},
+      {"question":"Who does Skye trust?","action":"ANSWER","subject":"Skye","relation":"trusts","value":"Leni","sentences":[4]},
+      {"question":"Where does Leni live?","action":"ANSWER","subject":"Leni","relation":"lives_in","value":"Ember Glen","sentences":[7]}
+    ]
+  },
+  {
+    "id": "independent-44",
+    "text": "Otto visited River Spur on his birthday. He is now 60 years old. He hopes to visit Iris Hill before his next birthday. Returning to his house in Dale Green took all day.",
+    "turns": [
+      {"question":"How old is Otto now?","action":"ANSWER","subject":"Otto","relation":"age","value":"60","sentences":[1,2]},
+      {"question":"Where did he go for his birthday?","action":"ANSWER","subject":"Otto","relation":"visited","value":"River Spur","sentences":[1]},
+      {"question":"And where does he want to visit before the next one?","action":"ANSWER","subject":"Otto","relation":"wants_to_visit","value":"Iris Hill","sentences":[1,3]},
+      {"question":"Where is his home?","action":"ANSWER","subject":"Otto","relation":"lives_in","value":"Dale Green","sentences":[1,4]},
+      {"question":"Where was he living before Dale Green?","action":"UNKNOWN","subject":"Otto","relation":"origin","value":"","sentences":[]},
+      {"question":"How long was the journey home?","action":"UNSUPPORTED","subject":"Otto","relation":"","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-45",
+    "text": "Suki works in Rush Hollow. She owns a lantern. Her lantern was once red. She painted it yesterday and it is now gold. The lantern hangs on the porch. Suki might move to Copper End in a few months.",
+    "turns": [
+      {"question":"When did Suki paint her lantern?","action":"UNSUPPORTED","subject":"Suki","relation":"","value":"","sentences":[]},
+      {"question":"What's the current colour of Suki's lantern?","action":"ANSWER","subject":"lantern","relation":"colour","value":"gold","sentences":[3,4]},
+      {"question":"Where does it hang?","action":"ANSWER","subject":"lantern","relation":"location","value":"porch","sentences":[5]},
+      {"question":"What does Suki own?","action":"ANSWER","subject":"Suki","relation":"owns","value":"lantern","sentences":[1,2]},
+      {"question":"Where might she move?","action":"ANSWER","subject":"Suki","relation":"possible_move","value":"Copper End","sentences":[6]},
+      {"question":"Where does she live right now?","action":"UNKNOWN","subject":"Suki","relation":"lives_in","value":"","sentences":[]},
+      {"question":"Where does she work?","action":"ANSWER","subject":"Suki","relation":"works_in","value":"Rush Hollow","sentences":[1]}
+    ]
+  },
+  {
+    "id": "independent-46",
+    "text": "Lyle moved to Pinegate from Dusk Harbour. The move was last May. His cousin Ivan moved with him. He and Ivan both work in Brook Market. Ivan wants to visit Wool Bay. Lyle has already visited Wool Bay.",
+    "turns": [
+      {"question":"Where did Lyle live before moving?","action":"ANSWER","subject":"Lyle","relation":"origin","value":"Dusk Harbour","sentences":[1]},
+      {"question":"Where does he live now?","action":"ANSWER","subject":"Lyle","relation":"lives_in","value":"Pinegate","sentences":[1]},
+      {"question":"When did he move there?","action":"ANSWER","subject":"Lyle","relation":"move_time","value":"last May","sentences":[1,2]},
+      {"question":"Who moved there with Lyle?","action":"ANSWER","subject":"Lyle","relation":"moved_with","value":"Ivan","sentences":[1,3]},
+      {"question":"Where does Ivan work?","action":"ANSWER","subject":"Ivan","relation":"works_in","value":"Brook Market","sentences":[4]},
+      {"question":"Where would he like to visit?","action":"ANSWER","subject":"Ivan","relation":"wants_to_visit","value":"Wool Bay","sentences":[5]},
+      {"question":"Where has Lyle already visited?","action":"ANSWER","subject":"Lyle","relation":"visited","value":"Wool Bay","sentences":[6]},
+      {"question":"Why did Lyle move?","action":"UNKNOWN","subject":"Lyle","relation":"move_reason","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-47",
+    "text": "At the far end of Moss Lane stands a cottage. Zoya lives in the cottage. She owns a parrot. The parrot is green. Today the parrot is in the kitchen. Zoya is 34.",
+    "turns": [
+      {"question":"Can Zoya's parrot talk?","action":"UNSUPPORTED","subject":"parrot","relation":"","value":"","sentences":[]},
+      {"question":"How old is Zoya?","action":"ANSWER","subject":"Zoya","relation":"age","value":"34","sentences":[6]},
+      {"question":"Which street does she live on?","action":"ANSWER","subject":"Zoya","relation":"lives_in","value":"Moss Lane","sentences":[1,2]},
+      {"question":"What pet does she own?","action":"ANSWER","subject":"Zoya","relation":"owns","value":"parrot","sentences":[2,3]},
+      {"question":"What colour is it?","action":"ANSWER","subject":"parrot","relation":"colour","value":"green","sentences":[4]},
+      {"question":"Where is the parrot today?","action":"ANSWER","subject":"parrot","relation":"location","value":"kitchen","sentences":[5]},
+      {"question":"And how old is the parrot?","action":"UNKNOWN","subject":"parrot","relation":"age","value":"","sentences":[]}
+    ]
+  },
+  {
+    "id": "independent-48",
+    "text": "In their letters, Pearl and Edith trade news of home. Pearl used to live in Laceford but moved to Crane Bay last July. Edith still lives in Laceford. Pearl moved to be closer to the sea. Edith is considering a move to Poplar Reach.",
+    "turns": [
+      {"question":"Where does she live now?","action":"CLARIFY","subject":"","relation":"lives_in","value":"","sentences":[]},
+      {"question":"I meant Edith. Where's her home?","action":"ANSWER","subject":"Edith","relation":"lives_in","value":"Laceford","sentences":[3]},
+      {"question":"Where is she considering moving to?","action":"ANSWER","subject":"Edith","relation":"possible_move","value":"Poplar Reach","sentences":[5]},
+      {"question":"Where's Pearl living these days?","action":"ANSWER","subject":"Pearl","relation":"lives_in","value":"Crane Bay","sentences":[2]},
+      {"question":"Where had she been living before that?","action":"ANSWER","subject":"Pearl","relation":"origin","value":"Laceford","sentences":[2]},
+      {"question":"When did she move?","action":"ANSWER","subject":"Pearl","relation":"move_time","value":"last July","sentences":[2]},
+      {"question":"What was her reason for moving?","action":"ANSWER","subject":"Pearl","relation":"move_reason","value":"to be closer to the sea","sentences":[4]}
+    ]
+  },
+  {
+    "id": "independent-49",
+    "text": "Faye is 41. She works in Reedbank and lives in Thorn Vale. She owns a drum. The drum is in a case. It was Faye who taught Remy to play. Remy trusts Faye. Faye trusts Beau. Beau wants to visit Shell End.",
+    "turns": [
+      {"question":"Who does Remy trust?","action":"ANSWER","subject":"Remy","relation":"trusts","value":"Faye","sentences":[6]},
+      {"question":"And who does that person trust?","action":"ANSWER","subject":"Faye","relation":"trusts","value":"Beau","sentences":[7]},
+      {"question":"Where does Beau want to visit?","action":"ANSWER","subject":"Beau","relation":"wants_to_visit","value":"Shell End","sentences":[8]},
+      {"question":"Who taught Remy to play?","action":"UNSUPPORTED","subject":"Remy","relation":"","value":"","sentences":[]},
+      {"question":"What does Faye own?","action":"ANSWER","subject":"Faye","relation":"owns","value":"drum","sentences":[1,3]},
+      {"question":"Where is it?","action":"ANSWER","subject":"drum","relation":"location","value":"case","sentences":[4]},
+      {"question":"What colour is it?","action":"UNKNOWN","subject":"drum","relation":"colour","value":"","sentences":[]},
+      {"question":"Where does Faye live?","action":"ANSWER","subject":"Faye","relation":"lives_in","value":"Thorn Vale","sentences":[1,2]}
+    ]
+  },
+  {
+    "id": "independent-50",
+    "text": "Milo has two places on his mind. One is Dovewater, where he works. The other is his childhood home of Stonecross. He moved from Stonecross to Hail Bay in October with Ezra. He moved because he wanted a garden. Milo might move to Red Cliff someday. For a holiday he wants to visit Wild Cape. Ezra visited Wild Cape last year.",
+    "turns": [
+      {"question":"Where does Milo work?","action":"ANSWER","subject":"Milo","relation":"works_in","value":"Dovewater","sentences":[1,2]},
+      {"question":"Where's home for him now?","action":"ANSWER","subject":"Milo","relation":"lives_in","value":"Hail Bay","sentences":[1,4]},
+      {"question":"Where did he move from?","action":"ANSWER","subject":"Milo","relation":"origin","value":"Stonecross","sentences":[1,4]},
+      {"question":"When did Milo move?","action":"ANSWER","subject":"Milo","relation":"move_time","value":"October","sentences":[1,4]},
+      {"question":"Who moved with him?","action":"ANSWER","subject":"Milo","relation":"moved_with","value":"Ezra","sentences":[1,4]},
+      {"question":"Why did Milo move?","action":"ANSWER","subject":"Milo","relation":"move_reason","value":"he wanted a garden","sentences":[1,5]},
+      {"question":"Where might he end up moving next?","action":"ANSWER","subject":"Milo","relation":"possible_move","value":"Red Cliff","sentences":[6]},
+      {"question":"And where does he want to visit for a holiday?","action":"ANSWER","subject":"Milo","relation":"wants_to_visit","value":"Wild Cape","sentences":[6,7]},
+      {"question":"Where did Ezra visit?","action":"ANSWER","subject":"Ezra","relation":"visited","value":"Wild Cape","sentences":[8]}
+    ]
+  }
+]
