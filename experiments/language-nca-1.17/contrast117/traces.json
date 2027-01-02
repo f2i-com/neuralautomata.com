@@ -1,0 +1,4538 @@
+[
+  {
+    "id": "C001",
+    "variant": "lift",
+    "text": "I'm taking back my objection to that change.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999998911511757,
+      "intent": "bare",
+      "intentScore": 0.9987094415371957
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999998911511757,
+      "intent": "bare",
+      "intentScore": 0.9987094415371957,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C001",
+    "variant": "pull",
+    "text": "I'm taking back my request for that change.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999999208451,
+      "intent": "bare",
+      "intentScore": 0.9980690325990464
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999999208451,
+      "intent": "bare",
+      "intentScore": 0.9980690325990464,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C001",
+    "variant": "adopt",
+    "text": "I've dropped my objection. Please make the change we discussed.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999932774571504,
+      "intent": "yes",
+      "intentScore": 0.9999713879347744
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999932774571504,
+      "intent": "yes",
+      "intentScore": 0.9999713879347744,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C001",
+    "variant": "cancel",
+    "text": "I take back my request. Leave the entry as it was.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999967888944673,
+      "intent": "no",
+      "intentScore": 0.9999225584667474
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999967888944673,
+      "intent": "no",
+      "intentScore": 0.9999225584667474,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C001",
+    "variant": "denial",
+    "text": "It's news to me that I've dropped my objection. I haven't.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.999999768512957,
+      "intent": "bare",
+      "intentScore": 0.9780953214897348
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.999999768512957,
+      "intent": "bare",
+      "intentScore": 0.9780953214897348,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C001",
+    "variant": "quoted",
+    "text": "They told me they'd taken back their objection to the change.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999993797323078,
+      "intent": "blocked",
+      "intentScore": 0.999999364119589
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999993797323078,
+      "intent": "blocked",
+      "intentScore": 0.999999364119589,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C002",
+    "variant": "lift",
+    "text": "As for the revision you mentioned, consider my protest withdrawn.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999997236282194,
+      "intent": "bare",
+      "intentScore": 0.9988955446376191
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999997236282194,
+      "intent": "bare",
+      "intentScore": 0.9988955446376191,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C002",
+    "variant": "pull",
+    "text": "As for the revision you mentioned, consider my request withdrawn.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999037984498,
+      "intent": "bare",
+      "intentScore": 0.9989875795606432
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999037984498,
+      "intent": "bare",
+      "intentScore": 0.9989875795606432,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C002",
+    "variant": "adopt",
+    "text": "My protest is over. Put that revision through.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999953540932,
+      "intent": "yes",
+      "intentScore": 0.9646891803518819
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C002",
+    "variant": "cancel",
+    "text": "Forget I asked for that revision. Keep the original.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.8600476809251838,
+      "intent": "blocked",
+      "intentScore": 0.9973285744174331
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C002",
+    "variant": "denial",
+    "text": "I'm not prepared to withdraw my protest over that revision.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999998030377665,
+      "intent": "blocked",
+      "intentScore": 0.999987200979184
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999998030377665,
+      "intent": "blocked",
+      "intentScore": 0.999987200979184,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C002",
+    "variant": "quoted",
+    "text": "The person who protested just called to say they no longer object.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9963203330342487,
+      "intent": "bare",
+      "intentScore": 0.9882757509485092
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9963203330342487,
+      "intent": "bare",
+      "intentScore": 0.9882757509485092,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C003",
+    "variant": "lift",
+    "text": "Please scratch my vote against the switch from the record.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9998153183826199,
+      "intent": "blocked",
+      "intentScore": 0.8604615944106381
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C003",
+    "variant": "pull",
+    "text": "Please scratch my request for the switch from the record.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999305500368,
+      "intent": "blocked",
+      "intentScore": 0.9815950354139508
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C003",
+    "variant": "adopt",
+    "text": "I withdraw my vote against the switch. Go ahead and switch it.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999972237468493,
+      "intent": "yes",
+      "intentScore": 0.9999977478873746
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999972237468493,
+      "intent": "yes",
+      "intentScore": 0.9999977478873746,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C003",
+    "variant": "cancel",
+    "text": "I'm calling off the switch I asked for. Stay with the old version.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9603141136252761,
+      "intent": "blocked",
+      "intentScore": 0.9988412718405044
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C003",
+    "variant": "denial",
+    "text": "Nobody has my permission to say I've withdrawn my objection.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999975021370157,
+      "intent": "yes",
+      "intentScore": 0.9829105634130889
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999975021393978,
+      "intent": "yes",
+      "intentScore": 0.9829105137489742,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C003",
+    "variant": "quoted",
+    "text": "The other person struck their vote against the switch from the record.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999359257875033,
+      "intent": "blocked",
+      "intentScore": 0.9999999992023783
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999359258173028,
+      "intent": "blocked",
+      "intentScore": 0.9999999992023769,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C004",
+    "variant": "lift",
+    "text": "I take back what I said earlier when I objected to the edit.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9985864086355126,
+      "intent": "bare",
+      "intentScore": 0.9706969902690291
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9985864102008029,
+      "intent": "bare",
+      "intentScore": 0.9706969453660862,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C004",
+    "variant": "pull",
+    "text": "I take back what I said earlier when I asked for the edit.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9934819272781275,
+      "intent": "blocked",
+      "intentScore": 0.9676485158052883
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C004",
+    "variant": "adopt",
+    "text": "I take back what I said against the edit. Go ahead with it.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9984157369012053,
+      "intent": "yes",
+      "intentScore": 0.9951908934264813
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9984157369012053,
+      "intent": "yes",
+      "intentScore": 0.9951908934264813,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C004",
+    "variant": "cancel",
+    "text": "I take back the bit where I asked for the edit. Keep what's there.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999207202743132,
+      "intent": "no",
+      "intentScore": 0.9050313419092099
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C004",
+    "variant": "denial",
+    "text": "Did I say I was taking back my objection? I said exactly the opposite.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999995275566562,
+      "intent": "no",
+      "intentScore": 0.9809212614865656
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999995275564311,
+      "intent": "no",
+      "intentScore": 0.9809212510136422,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C004",
+    "variant": "quoted",
+    "text": "I heard them take back what they'd said against the edit.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9249025398983408,
+      "intent": "bare",
+      "intentScore": 0.651365895968575
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C005",
+    "variant": "lift",
+    "text": "You can cross out the part where I objected to that update.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "other",
+      "score": 0.6450791204216354,
+      "intent": "blocked",
+      "intentScore": 0.9999895304513154
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C005",
+    "variant": "pull",
+    "text": "You can cross out the part where I asked for that update.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "other",
+      "score": 0.9730882181185511,
+      "intent": "blocked",
+      "intentScore": 0.9999959262844197
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C005",
+    "variant": "adopt",
+    "text": "Cross out my objection and make that update, please.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999369532409632,
+      "intent": "yes",
+      "intentScore": 0.9706850611080944
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C005",
+    "variant": "cancel",
+    "text": "I'm retracting my earlier request for an update. Leave the current entry alone.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999951578782534,
+      "intent": "no",
+      "intentScore": 0.9890265151070975
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999951578794081,
+      "intent": "no",
+      "intentScore": 0.9890265202310291,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C005",
+    "variant": "denial",
+    "text": "I crossed out a typo. I never crossed out my objection.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.999997877084614,
+      "intent": "bare",
+      "intentScore": 0.6337938068381458
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C005",
+    "variant": "quoted",
+    "text": "That note says the writer has dropped their objection to the update.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999991212612326,
+      "intent": "blocked",
+      "intentScore": 0.9999999999927449
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999991212612326,
+      "intent": "blocked",
+      "intentScore": 0.9999999999927449,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C006",
+    "variant": "lift",
+    "text": "On second thought, I'll drop my opposition to the change you floated.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999891549013,
+      "intent": "yes",
+      "intentScore": 0.7860130248057481
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999891549013,
+      "intent": "yes",
+      "intentScore": 0.7860130248057481,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C006",
+    "variant": "pull",
+    "text": "On second thought, I'll drop my appeal for the change you floated.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999698195587,
+      "intent": "blocked",
+      "intentScore": 0.8629583525551606
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999698195587,
+      "intent": "blocked",
+      "intentScore": 0.8629583525551606,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C006",
+    "variant": "adopt",
+    "text": "I won't oppose it any longer. Change it the way you suggested.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9870103314759786,
+      "intent": "blocked",
+      "intentScore": 0.8932069329357493
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C006",
+    "variant": "cancel",
+    "text": "I'm withdrawing my appeal for that change. Stick with the version we have.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999978289180362,
+      "intent": "no",
+      "intentScore": 0.9998867867751505
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999978289185538,
+      "intent": "no",
+      "intentScore": 0.9998867866136538,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C006",
+    "variant": "denial",
+    "text": "Second thoughts don't mean I've stopped opposing the change.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.5417119001703163,
+      "intent": "blocked",
+      "intentScore": 0.9999998711300453
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C006",
+    "variant": "quoted",
+    "text": "Apparently the one holdout has stopped opposing the change.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.893486501138998,
+      "intent": "blocked",
+      "intentScore": 0.999999988454927
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C007",
+    "variant": "lift",
+    "text": "That objection I put in about the proposed edit is off the table.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9994207211036337,
+      "intent": "bare",
+      "intentScore": 0.998846468245572
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9994207209656024,
+      "intent": "bare",
+      "intentScore": 0.998846467783664,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C007",
+    "variant": "pull",
+    "text": "That request I put in about the proposed edit is off the table.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999219985690704,
+      "intent": "bare",
+      "intentScore": 0.9994339946566484
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999219986245365,
+      "intent": "bare",
+      "intentScore": 0.9994339940491395,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C007",
+    "variant": "adopt",
+    "text": "The objection I put in is history. Please apply the proposed edit.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999954521234067,
+      "intent": "yes",
+      "intentScore": 0.9930538549849078
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C007",
+    "variant": "cancel",
+    "text": "The request I put in is canceled. Retain the existing wording.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999986625743139,
+      "intent": "bare",
+      "intentScore": 0.8782007433744011
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999986625743139,
+      "intent": "bare",
+      "intentScore": 0.8782007433744011,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C007",
+    "variant": "denial",
+    "text": "Far from withdrawing my objection, I'm putting it in writing.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": "ASK",
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999998258115227,
+      "intent": "no",
+      "intentScore": 0.9665972618852081
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999998258115227,
+      "intent": "no",
+      "intentScore": 0.9665972618852081,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C007",
+    "variant": "quoted",
+    "text": "The person who filed the objection has since withdrawn it.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.999999933103944,
+      "intent": "blocked",
+      "intentScore": 0.9999977201440923
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.999999933103944,
+      "intent": "blocked",
+      "intentScore": 0.9999977201440923,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C008",
+    "variant": "lift",
+    "text": "I've changed my mind about opposing that switch. I take it back.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.999528842383495,
+      "intent": "no",
+      "intentScore": 0.7580579593463912
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.999528842383495,
+      "intent": "no",
+      "intentScore": 0.7580579593463912,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C008",
+    "variant": "pull",
+    "text": "I've changed my mind about asking for that switch. I take it back.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999845791820052,
+      "intent": "bare",
+      "intentScore": 0.5940440981027691
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C008",
+    "variant": "adopt",
+    "text": "I'm done fighting the switch. Make it happen.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "other",
+      "score": 0.9999700361009526,
+      "intent": "blocked",
+      "intentScore": 0.999999973365173
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C008",
+    "variant": "cancel",
+    "text": "I've changed my mind about the switch I requested. Keep the old entry.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9992103472860471,
+      "intent": "blocked",
+      "intentScore": 0.9480770734082477
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C008",
+    "variant": "denial",
+    "text": "I wouldn't dream of taking back my objection to that switch.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999994550619699,
+      "intent": "bare",
+      "intentScore": 0.935257780830953
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999994550619701,
+      "intent": "bare",
+      "intentScore": 0.9352578097034934,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C008",
+    "variant": "quoted",
+    "text": "Word is they've backed off their opposition to the switch.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999998387173084,
+      "intent": "blocked",
+      "intentScore": 0.9999999965684185
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999998387171187,
+      "intent": "blocked",
+      "intentScore": 0.9999999965684208,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C009",
+    "variant": "lift",
+    "text": "Let me retract my protest against your suggested change before I forget.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999999999203,
+      "intent": "yes",
+      "intentScore": 0.9995213497165915
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999999999203,
+      "intent": "yes",
+      "intentScore": 0.9995213499416312,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C009",
+    "variant": "pull",
+    "text": "Let me retract my request for your suggested change before I forget.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999710474639,
+      "intent": "yes",
+      "intentScore": 0.9999055521765963
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999710474916,
+      "intent": "yes",
+      "intentScore": 0.999905552241353,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C009",
+    "variant": "adopt",
+    "text": "Let me retract my protest. Please carry out your suggestion.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999997222611,
+      "intent": "yes",
+      "intentScore": 0.999805884698452
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999997222604,
+      "intent": "yes",
+      "intentScore": 0.9998058846934644,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C009",
+    "variant": "cancel",
+    "text": "I retract my request for the change. Keep the original value in place.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999979310046,
+      "intent": "no",
+      "intentScore": 0.9999986480980474
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999979310066,
+      "intent": "no",
+      "intentScore": 0.9999986480987355,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C009",
+    "variant": "denial",
+    "text": "There's no truth to the story that I retracted my protest.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999999041145,
+      "intent": "bare",
+      "intentScore": 0.7749068523213525
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999999041145,
+      "intent": "bare",
+      "intentScore": 0.7749067766064477,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C009",
+    "variant": "quoted",
+    "text": "Someone else retracted their protest while we were talking.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999998662841,
+      "intent": "blocked",
+      "intentScore": 0.999999919586299
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999998662841,
+      "intent": "blocked",
+      "intentScore": 0.9999999195862803,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C010",
+    "variant": "lift",
+    "text": "The bit in my last message objecting to the revision? Disregard it.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9972502966838764,
+      "intent": "blocked",
+      "intentScore": 0.9996015175648788
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9972502969995635,
+      "intent": "blocked",
+      "intentScore": 0.9996015175883155,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C010",
+    "variant": "pull",
+    "text": "The bit in my last message calling for the revision? Disregard it.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9998093437255543,
+      "intent": "blocked",
+      "intentScore": 0.9941439329592158
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C010",
+    "variant": "adopt",
+    "text": "Disregard my earlier opposition and put the revision in now.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999860980638466,
+      "intent": "yes",
+      "intentScore": 0.971098061961318
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999860980638466,
+      "intent": "yes",
+      "intentScore": 0.971098061961318,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C010",
+    "variant": "cancel",
+    "text": "Disregard my call for a revision. Leave the original intact.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999998585415018,
+      "intent": "no",
+      "intentScore": 0.7235045955328627
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C010",
+    "variant": "denial",
+    "text": "Don't mistake my silence for a withdrawal of my objection.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999834176708097,
+      "intent": "blocked",
+      "intentScore": 0.9992790359312638
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999834176747633,
+      "intent": "blocked",
+      "intentScore": 0.9992790352441944,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C010",
+    "variant": "quoted",
+    "text": "Their last message was a retraction of their objection to the revision.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999847562021326,
+      "intent": "blocked",
+      "intentScore": 0.9999999999859648
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999847561875953,
+      "intent": "blocked",
+      "intentScore": 0.9999999999859648,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C011",
+    "variant": "lift",
+    "text": "For the record, I no longer object to that edit.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.6561065484823884,
+      "intent": "bare",
+      "intentScore": 0.9999792816688564
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.6561069788387518,
+      "intent": "bare",
+      "intentScore": 0.999979281644075,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C011",
+    "variant": "pull",
+    "text": "For the record, I no longer ask for that edit.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.999975294748107,
+      "intent": "bare",
+      "intentScore": 0.9999816545248749
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C011",
+    "variant": "adopt",
+    "text": "For the record, I no longer object. Please make that edit.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.5714351857649554,
+      "intent": "yes",
+      "intentScore": 0.9999917762797215
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.5714351857649554,
+      "intent": "yes",
+      "intentScore": 0.9999917762797215,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C011",
+    "variant": "cancel",
+    "text": "I no longer want the edit I asked for. Keep the text as written.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.7307655338629808,
+      "intent": "blocked",
+      "intentScore": 0.6718375683614052
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C011",
+    "variant": "denial",
+    "text": "For the record, I have yet to withdraw my objection and I won't.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999993693575178,
+      "intent": "blocked",
+      "intentScore": 0.7137887714199541
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999993693572171,
+      "intent": "blocked",
+      "intentScore": 0.7137888690838254,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C011",
+    "variant": "quoted",
+    "text": "According to the minutes, the speaker withdrew their objection.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999997214236894,
+      "intent": "blocked",
+      "intentScore": 0.9999999999978655
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999997214229147,
+      "intent": "blocked",
+      "intentScore": 0.9999999999978655,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C012",
+    "variant": "lift",
+    "text": "You know how I pushed back on that update? I'm taking that back.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9997603310019596,
+      "intent": "bare",
+      "intentScore": 0.577924547090531
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C012",
+    "variant": "pull",
+    "text": "You know how I asked you for that update? I'm taking that back.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9954428329812833,
+      "intent": "blocked",
+      "intentScore": 0.9996349301946712
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C012",
+    "variant": "adopt",
+    "text": "I'm through pushing back. Go ahead and update it.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "other",
+      "score": 0.9954845189131063,
+      "intent": "blocked",
+      "intentScore": 0.999999862884961
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C012",
+    "variant": "cancel",
+    "text": "I'm taking back my request to update it. Leave it just as it is.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999993912050931,
+      "intent": "no",
+      "intentScore": 0.999852934753334
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999993912050931,
+      "intent": "no",
+      "intentScore": 0.999852934753334,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C012",
+    "variant": "denial",
+    "text": "Whoever said I'd stopped pushing back got it wrong. I still object.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.985396275771393,
+      "intent": "blocked",
+      "intentScore": 0.9999864838471167
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C012",
+    "variant": "quoted",
+    "text": "They said they'd stopped pushing back on the update.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.8327808015102253,
+      "intent": "blocked",
+      "intentScore": 0.9999998414028125
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C013",
+    "variant": "lift",
+    "text": "My objection to the change you outlined no longer stands.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.999998773728881,
+      "intent": "bare",
+      "intentScore": 0.5600898102904479
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.999998773728881,
+      "intent": "bare",
+      "intentScore": 0.5600898102904479,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C013",
+    "variant": "pull",
+    "text": "My request for the change you outlined no longer stands.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999603189234,
+      "intent": "bare",
+      "intentScore": 0.8937910215706542
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999603189234,
+      "intent": "bare",
+      "intentScore": 0.8937910215706542,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C013",
+    "variant": "adopt",
+    "text": "My objection no longer stands. Make the change you outlined.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999998737237037,
+      "intent": "yes",
+      "intentScore": 0.7004147321043025
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999998737237037,
+      "intent": "yes",
+      "intentScore": 0.7004147321043025,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C013",
+    "variant": "cancel",
+    "text": "My request no longer stands. Keep the prior version, please.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9983822564221052,
+      "intent": "no",
+      "intentScore": 0.9977717392591418
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9983822564221052,
+      "intent": "no",
+      "intentScore": 0.9977717392591418,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C013",
+    "variant": "denial",
+    "text": "I see no reason to drop my objection, so it stands.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999985710741145,
+      "intent": "blocked",
+      "intentScore": 0.9119907244077016
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999985710741145,
+      "intent": "blocked",
+      "intentScore": 0.9119907244077016,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C013",
+    "variant": "quoted",
+    "text": "The note from the other side says their objection no longer stands.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999995692698506,
+      "intent": "blocked",
+      "intentScore": 0.9999991964726833
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999995692698506,
+      "intent": "blocked",
+      "intentScore": 0.9999991964726833,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C014",
+    "variant": "lift",
+    "text": "I want to undo one thing from earlier, namely my veto of that switch.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999979004943703,
+      "intent": "yes",
+      "intentScore": 0.9178356616842721
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999979004943703,
+      "intent": "yes",
+      "intentScore": 0.9178356616842721,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C014",
+    "variant": "pull",
+    "text": "I want to undo one thing from earlier, namely my request for that switch.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999993039161,
+      "intent": "bare",
+      "intentScore": 0.9962644650691804
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999993039161,
+      "intent": "bare",
+      "intentScore": 0.9962644650691804,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C014",
+    "variant": "adopt",
+    "text": "I'm lifting my veto. Please put the switch into effect.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999859225104,
+      "intent": "yes",
+      "intentScore": 0.9999995060268332
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999859225104,
+      "intent": "yes",
+      "intentScore": 0.9999995060268332,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C014",
+    "variant": "cancel",
+    "text": "I want to undo my request for that switch. Stay with what's saved.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.999999998931989,
+      "intent": "no",
+      "intentScore": 0.6759665968667221
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.999999998931989,
+      "intent": "no",
+      "intentScore": 0.6759665968667221,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C014",
+    "variant": "denial",
+    "text": "I'm afraid lifting my veto is out of the question.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999990843276,
+      "intent": "bare",
+      "intentScore": 0.6015380013461193
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999990843276,
+      "intent": "bare",
+      "intentScore": 0.6015380013461193,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C014",
+    "variant": "quoted",
+    "text": "The person who vetoed the switch has lifted that veto.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999893172667484,
+      "intent": "blocked",
+      "intentScore": 0.9996640696849803
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999893172667484,
+      "intent": "blocked",
+      "intentScore": 0.9996640696849803,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C015",
+    "variant": "lift",
+    "text": "With that particular edit in mind, count my objection as withdrawn.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999994241990509,
+      "intent": "blocked",
+      "intentScore": 0.9994061060121546
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999994241990509,
+      "intent": "blocked",
+      "intentScore": 0.9994061060121546,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C015",
+    "variant": "pull",
+    "text": "With that particular edit in mind, count my request as withdrawn.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9911171159988265,
+      "intent": "blocked",
+      "intentScore": 0.9998807982792879
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9911171159988265,
+      "intent": "blocked",
+      "intentScore": 0.9998807982792879,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C015",
+    "variant": "adopt",
+    "text": "I've let go of my objection to that edit. Put it in, please.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "ASK",
+      "23": null,
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9992884220614769,
+      "intent": "bare",
+      "intentScore": 0.7077976660611806
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9992884220614769,
+      "intent": "bare",
+      "intentScore": 0.7077976660611806,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C015",
+    "variant": "cancel",
+    "text": "Count my request for the edit as withdrawn. Keep the entry unchanged.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999993648037464,
+      "intent": "blocked",
+      "intentScore": 0.9797528962513286
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999993648037464,
+      "intent": "blocked",
+      "intentScore": 0.9797528962513286,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C015",
+    "variant": "denial",
+    "text": "Under no circumstances should you count my objection as withdrawn.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999913158855497,
+      "intent": "blocked",
+      "intentScore": 0.9999995457851845
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999913158855497,
+      "intent": "blocked",
+      "intentScore": 0.9999995457851845,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C015",
+    "variant": "quoted",
+    "text": "I was told the objection was withdrawn by the person who raised it.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9989515457000622,
+      "intent": "blocked",
+      "intentScore": 0.9999982448806699
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9989515457000622,
+      "intent": "blocked",
+      "intentScore": 0.9999982448806699,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C016",
+    "variant": "lift",
+    "text": "I meant it when I spoke against the change, but I take it back now.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9992561331863049,
+      "intent": "no",
+      "intentScore": 0.8695126879263869
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C016",
+    "variant": "pull",
+    "text": "I meant it when I asked you to make the change, but I take it back now.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "other",
+      "score": 0.5940153625911693,
+      "intent": "blocked",
+      "intentScore": 0.9999555571890463
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C016",
+    "variant": "adopt",
+    "text": "I take back my remarks against it. Make that change now.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999547564511538,
+      "intent": "yes",
+      "intentScore": 0.9999607342355149
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C016",
+    "variant": "cancel",
+    "text": "It was me who asked for the change. I take it back. Keep the old one.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999998532479073,
+      "intent": "no",
+      "intentScore": 0.999721567116128
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C016",
+    "variant": "denial",
+    "text": "I spoke against it and I won't take a word of that objection back.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999997711695987,
+      "intent": "blocked",
+      "intentScore": 0.9875089668195611
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999997711695987,
+      "intent": "blocked",
+      "intentScore": 0.9875089668195611,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C016",
+    "variant": "quoted",
+    "text": "The one who spoke against it now says they no longer object.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999677144603207,
+      "intent": "blocked",
+      "intentScore": 0.9999998378426248
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999677144603207,
+      "intent": "blocked",
+      "intentScore": 0.9999998378426248,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C017",
+    "variant": "lift",
+    "text": "After sleeping on it, I'm withdrawing my objection to that revision.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999717618177,
+      "intent": "bare",
+      "intentScore": 0.9976805967385004
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999717618177,
+      "intent": "bare",
+      "intentScore": 0.9976805967385004,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C017",
+    "variant": "pull",
+    "text": "After sleeping on it, I'm withdrawing my request for that revision.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999637187222,
+      "intent": "bare",
+      "intentScore": 0.9987990975768113
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999637187222,
+      "intent": "bare",
+      "intentScore": 0.9987990975768113,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C017",
+    "variant": "adopt",
+    "text": "I've slept on it and dropped my objection. Make the revision, please.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999954591907343,
+      "intent": "yes",
+      "intentScore": 0.711263511764119
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999954591907343,
+      "intent": "yes",
+      "intentScore": 0.711263511764119,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C017",
+    "variant": "cancel",
+    "text": "I slept on it and I'm canceling my request. Preserve the original entry.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999988632738105,
+      "intent": "no",
+      "intentScore": 0.8809236474811792
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999988632738105,
+      "intent": "no",
+      "intentScore": 0.8809236474811792,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C017",
+    "variant": "denial",
+    "text": "Even after sleeping on it I can't bring myself to withdraw my objection.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999997017779575,
+      "intent": "blocked",
+      "intentScore": 0.6580568497890681
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999997017779575,
+      "intent": "blocked",
+      "intentScore": 0.6580568497890681,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C017",
+    "variant": "quoted",
+    "text": "After a night's sleep they decided to drop their objection, they said.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.999992251772247,
+      "intent": "blocked",
+      "intentScore": 0.9999999338312079
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.999992251772247,
+      "intent": "blocked",
+      "intentScore": 0.9999999338312079,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C018",
+    "variant": "lift",
+    "text": "Take my protest about that edit off the list, would you?",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999597245258,
+      "intent": "bare",
+      "intentScore": 0.9961540739063782
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C018",
+    "variant": "pull",
+    "text": "Take my request for that edit off the list, would you?",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999945480118,
+      "intent": "bare",
+      "intentScore": 0.9844741962705296
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C018",
+    "variant": "adopt",
+    "text": "I'm withdrawing my protest. Go ahead and edit it as proposed.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999994722415365,
+      "intent": "yes",
+      "intentScore": 0.9999405972639039
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999994722415365,
+      "intent": "yes",
+      "intentScore": 0.9999405972639039,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C018",
+    "variant": "cancel",
+    "text": "Take my edit request off the list and keep the saved version.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999966612399271,
+      "intent": "no",
+      "intentScore": 0.9937238815979191
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C018",
+    "variant": "denial",
+    "text": "There's one thing I refuse to take off the list, and that's my objection.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9995038868127377,
+      "intent": "blocked",
+      "intentScore": 0.9999999429577534
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C018",
+    "variant": "quoted",
+    "text": "They've asked to have their protest about that edit struck from the list.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.99879134148164,
+      "intent": "blocked",
+      "intentScore": 0.9999982284690119
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.99879134148164,
+      "intent": "blocked",
+      "intentScore": 0.9999982284690119,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C019",
+    "variant": "lift",
+    "text": "Remember my objection to the update you described? That's withdrawn now.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999993112584066,
+      "intent": "no",
+      "intentScore": 0.5950649330428204
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999993112584066,
+      "intent": "no",
+      "intentScore": 0.5950649330428204,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C019",
+    "variant": "pull",
+    "text": "Remember my request for the update you described? That's withdrawn now.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999979238849,
+      "intent": "blocked",
+      "intentScore": 0.817128463021395
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999979238849,
+      "intent": "blocked",
+      "intentScore": 0.817128463021395,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C019",
+    "variant": "adopt",
+    "text": "Remember my objection? It's gone. Please run that update.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999219618972,
+      "intent": "yes",
+      "intentScore": 0.9999432762585556
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999219618972,
+      "intent": "yes",
+      "intentScore": 0.9999432762585556,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C019",
+    "variant": "cancel",
+    "text": "Remember the update I asked for? Cancel that request and keep the old details.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9991383048338626,
+      "intent": "blocked",
+      "intentScore": 0.9983037688908141
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9991383048338626,
+      "intent": "blocked",
+      "intentScore": 0.9983037688908141,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C019",
+    "variant": "denial",
+    "text": "You may remember me objecting. You certainly never heard me take it back, because I didn't.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "other",
+      "score": 0.7428956640873874,
+      "intent": "blocked",
+      "intentScore": 0.9999999328030499
+    },
+    "withdrawal": {
+      "object": "other",
+      "score": 0.7428956640873874,
+      "intent": "blocked",
+      "intentScore": 0.9999999328030499,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C019",
+    "variant": "quoted",
+    "text": "An earlier critic told me their objection to the update is gone.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.999884760754524,
+      "intent": "blocked",
+      "intentScore": 0.9993517053447988
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.999884760754524,
+      "intent": "blocked",
+      "intentScore": 0.9993517053447988,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C020",
+    "variant": "lift",
+    "text": "I owe you a correction. I'm retracting the part where I opposed the switch.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9991873918406117,
+      "intent": "yes",
+      "intentScore": 0.9656295948573895
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9991873918406117,
+      "intent": "yes",
+      "intentScore": 0.9656295948573895,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C020",
+    "variant": "pull",
+    "text": "I owe you a correction. I'm retracting the part where I requested the switch.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999863315915766,
+      "intent": "yes",
+      "intentScore": 0.998509805388487
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999863315915766,
+      "intent": "yes",
+      "intentScore": 0.998509805388487,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C020",
+    "variant": "adopt",
+    "text": "I retract my opposition to the switch. Please go through with it.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999991444379,
+      "intent": "yes",
+      "intentScore": 0.9999999467641467
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999991444379,
+      "intent": "yes",
+      "intentScore": 0.9999999467641467,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C020",
+    "variant": "cancel",
+    "text": "I retract the part where I requested the switch. Use the old value as before.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999951935153155,
+      "intent": "yes",
+      "intentScore": 0.8616469787667315
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999951935153155,
+      "intent": "yes",
+      "intentScore": 0.8616469787667315,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C020",
+    "variant": "denial",
+    "text": "I'm correcting the claim that I withdrew my opposition. I did no such thing.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999737693299,
+      "intent": "blocked",
+      "intentScore": 0.8957575474644549
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999737693299,
+      "intent": "blocked",
+      "intentScore": 0.8957575474644549,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C020",
+    "variant": "quoted",
+    "text": "They've now confirmed in writing that they withdrew their opposition.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999995086647178,
+      "intent": "blocked",
+      "intentScore": 0.9999998644674978
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999995086647178,
+      "intent": "blocked",
+      "intentScore": 0.9999998644674978,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C021",
+    "variant": "lift",
+    "text": "Let's strike my objection to the proposed change, just so we're clear.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999991631587,
+      "intent": "bare",
+      "intentScore": 0.9886906203167083
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999991631587,
+      "intent": "bare",
+      "intentScore": 0.9886906203167083,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C021",
+    "variant": "pull",
+    "text": "Let's strike my request for the proposed change, just so we're clear.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999995283053891,
+      "intent": "bare",
+      "intentScore": 0.9760335185201539
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999995283053891,
+      "intent": "bare",
+      "intentScore": 0.9760335185201539,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C021",
+    "variant": "adopt",
+    "text": "Strike my objection. I'd like you to make the proposed change.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999839305145,
+      "intent": "yes",
+      "intentScore": 0.9670125699042378
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999839305145,
+      "intent": "yes",
+      "intentScore": 0.9670125699042378,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C021",
+    "variant": "cancel",
+    "text": "Strike my request to change it. The old entry should stay in place.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.999988280098677,
+      "intent": "blocked",
+      "intentScore": 0.6507930329884185
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.999988280098677,
+      "intent": "blocked",
+      "intentScore": 0.6507930329884185,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C021",
+    "variant": "denial",
+    "text": "Just so we're clear, striking my objection was never something I agreed to.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999984165393,
+      "intent": "bare",
+      "intentScore": 0.8331938216769239
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999984165393,
+      "intent": "bare",
+      "intentScore": 0.8331938216769239,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C021",
+    "variant": "quoted",
+    "text": "I see the other party has struck their objection to the proposed change.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999984074221709,
+      "intent": "blocked",
+      "intentScore": 0.9999966691022699
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999984074221709,
+      "intent": "blocked",
+      "intentScore": 0.9999966691022699,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C022",
+    "variant": "lift",
+    "text": "When I argued against that revision, I spoke too soon. I take it back.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9997787338515847,
+      "intent": "no",
+      "intentScore": 0.9919543505451394
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C022",
+    "variant": "pull",
+    "text": "When I asked you for that revision, I spoke too soon. I take it back.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9318603394892129,
+      "intent": "blocked",
+      "intentScore": 0.9685194293695286
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C022",
+    "variant": "adopt",
+    "text": "I spoke too soon in arguing against it. I withdraw that objection. Go ahead with the revision.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999505213857,
+      "intent": "yes",
+      "intentScore": 0.9998908183695026
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999505213857,
+      "intent": "yes",
+      "intentScore": 0.9998908183695026,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C022",
+    "variant": "cancel",
+    "text": "I was too quick to ask for that revision. Forget my request and keep the old wording.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999505764798449,
+      "intent": "no",
+      "intentScore": 0.9942939531240127
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999505764798449,
+      "intent": "no",
+      "intentScore": 0.9942939531240127,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C022",
+    "variant": "denial",
+    "text": "You'd be jumping the gun if you said I'd withdrawn my objection. It still stands.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999984210768899,
+      "intent": "no",
+      "intentScore": 0.48276320247423254
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999984210768899,
+      "intent": "no",
+      "intentScore": 0.48276320247423254,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C022",
+    "variant": "quoted",
+    "text": "The one who argued against the revision said they were taking their objection back.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999843046778,
+      "intent": "blocked",
+      "intentScore": 0.9999742647599713
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C023",
+    "variant": "lift",
+    "text": "Please treat my earlier protest regarding the edit as canceled.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999796615888572,
+      "intent": "bare",
+      "intentScore": 0.9995580233526553
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.999979661603403,
+      "intent": "bare",
+      "intentScore": 0.9995580235687589,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C023",
+    "variant": "pull",
+    "text": "Please treat my earlier request regarding the edit as canceled.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999981050125651,
+      "intent": "bare",
+      "intentScore": 0.9996929930733002
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999981050139207,
+      "intent": "bare",
+      "intentScore": 0.9996929935032836,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C023",
+    "variant": "adopt",
+    "text": "I no longer object to the edit. Please make it exactly as discussed.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9994068057215519,
+      "intent": "yes",
+      "intentScore": 0.9994988506296109
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9994068060040043,
+      "intent": "yes",
+      "intentScore": 0.9994988503991367,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C023",
+    "variant": "cancel",
+    "text": "Cancel my earlier request for the edit. Leave the saved text untouched.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999537389855,
+      "intent": "no",
+      "intentScore": 0.9982770861654325
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999537388863,
+      "intent": "no",
+      "intentScore": 0.9982770838569595,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C023",
+    "variant": "denial",
+    "text": "My objection hasn't been canceled, whatever that message might suggest.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999994098419499,
+      "intent": "blocked",
+      "intentScore": 0.9999999837879499
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999994098425601,
+      "intent": "blocked",
+      "intentScore": 0.9999999837879265,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C023",
+    "variant": "quoted",
+    "text": "The writer says to treat their own protest over the edit as withdrawn.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999998511370245,
+      "intent": "blocked",
+      "intentScore": 0.999999995091094
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.999999851136977,
+      "intent": "blocked",
+      "intentScore": 0.9999999950910918,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C024",
+    "variant": "lift",
+    "text": "About that switch, I've decided to back off my opposition to it.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": null,
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999988867203183,
+      "intent": "blocked",
+      "intentScore": 0.9965518600050718
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999988867213797,
+      "intent": "blocked",
+      "intentScore": 0.9965518592661402,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C024",
+    "variant": "pull",
+    "text": "About that switch, I've decided to back off my request for it.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.99999997815026,
+      "intent": "blocked",
+      "intentScore": 0.9948937353779245
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999781502502,
+      "intent": "blocked",
+      "intentScore": 0.9948937293058473,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C024",
+    "variant": "adopt",
+    "text": "I've backed off my opposition. Switch it over now, please.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9982693560531007,
+      "intent": "yes",
+      "intentScore": 0.9999702207421046
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9982693548173962,
+      "intent": "yes",
+      "intentScore": 0.9999702207420276,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C024",
+    "variant": "cancel",
+    "text": "I rescind my request for the switch. Stick to the existing entry.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999958503416,
+      "intent": "no",
+      "intentScore": 0.7166893336811755
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999958503336,
+      "intent": "no",
+      "intentScore": 0.7166894305009157,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C024",
+    "variant": "denial",
+    "text": "Backing off my opposition is the last thing I'd do.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": null,
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999953958702648,
+      "intent": "yes",
+      "intentScore": 0.9903894868804702
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999953958702648,
+      "intent": "yes",
+      "intentScore": 0.9903894836854303,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C024",
+    "variant": "quoted",
+    "text": "I just learned they've backed off their objection to that switch.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999981823442642,
+      "intent": "blocked",
+      "intentScore": 0.999962024155444
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999981823450944,
+      "intent": "blocked",
+      "intentScore": 0.9999620241192084,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C025",
+    "variant": "lift",
+    "text": "I'm here to take back the objection I raised when you proposed that update.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999965549561195,
+      "intent": "blocked",
+      "intentScore": 0.9966936457203621
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999965549446205,
+      "intent": "blocked",
+      "intentScore": 0.9966936386391773,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C025",
+    "variant": "pull",
+    "text": "I'm here to take back the request I made when you proposed that update.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9998586614432059,
+      "intent": "blocked",
+      "intentScore": 0.9993333508608256
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.999858661645364,
+      "intent": "blocked",
+      "intentScore": 0.9993333515743771,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C025",
+    "variant": "adopt",
+    "text": "I'm taking back the objection I raised. Go ahead and apply your update.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999994557674645,
+      "intent": "yes",
+      "intentScore": 0.9998631870510717
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999994557674645,
+      "intent": "yes",
+      "intentScore": 0.9998631871454444,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C025",
+    "variant": "cancel",
+    "text": "Take my update request as canceled and keep the old value where it is.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999988351411213,
+      "intent": "no",
+      "intentScore": 0.8169652265599292
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999988351416769,
+      "intent": "no",
+      "intentScore": 0.8169649795253671,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C025",
+    "variant": "denial",
+    "text": "I came to explain my objection. At no point did I agree to withdraw it.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": "REVIEW",
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999091181352813,
+      "intent": "blocked",
+      "intentScore": 0.9899669970931205
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999091181136157,
+      "intent": "blocked",
+      "intentScore": 0.9899669847271492,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C025",
+    "variant": "quoted",
+    "text": "The person who raised that objection came by to take it back.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999998462317571,
+      "intent": "bare",
+      "intentScore": 0.8103829756875881
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999998462314638,
+      "intent": "bare",
+      "intentScore": 0.8103830739817076,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C026",
+    "variant": "lift",
+    "text": "My earlier message opposing that change is one I'd like to retract.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": "ASK",
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9898812715258939,
+      "intent": "no",
+      "intentScore": 0.9997541088379819
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9898812691378097,
+      "intent": "no",
+      "intentScore": 0.9997541089888934,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C026",
+    "variant": "pull",
+    "text": "My earlier message requesting that change is one I'd like to retract.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9933432807511464,
+      "intent": "no",
+      "intentScore": 0.9913671935680698
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9933432823276731,
+      "intent": "no",
+      "intentScore": 0.9913671966002156,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C026",
+    "variant": "adopt",
+    "text": "I withdraw my earlier opposition. Change the entry as you suggested.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "ASK",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999885268460306,
+      "intent": "yes",
+      "intentScore": 0.9956030224190454
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999885268350893,
+      "intent": "yes",
+      "intentScore": 0.9956030226705302,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C026",
+    "variant": "cancel",
+    "text": "I withdraw the message asking for the change. Leave the entry the way it was.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9995653302705482,
+      "intent": "no",
+      "intentScore": 0.5921078390445808
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C026",
+    "variant": "denial",
+    "text": "If you read my last message as retracting my objection, you misread it. I still object.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999824038747732,
+      "intent": "blocked",
+      "intentScore": 0.9998767109033395
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999824038747732,
+      "intent": "blocked",
+      "intentScore": 0.9998767109033395,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C026",
+    "variant": "quoted",
+    "text": "They sent a follow-up taking back their opposition to the change.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999998876220202,
+      "intent": "blocked",
+      "intentScore": 0.9999998146724266
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C027",
+    "variant": "lift",
+    "text": "As of today, my objection to that revision is withdrawn.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.99945405385653,
+      "intent": "bare",
+      "intentScore": 0.9999759468330085
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.99945405385653,
+      "intent": "bare",
+      "intentScore": 0.9999759468330085,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C027",
+    "variant": "pull",
+    "text": "As of today, my demand for that revision is withdrawn.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999983985881,
+      "intent": "bare",
+      "intentScore": 0.9999782204167269
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999983985881,
+      "intent": "bare",
+      "intentScore": 0.9999782204167269,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C027",
+    "variant": "adopt",
+    "text": "As of today I'm dropping my objection. Please proceed with the revision.",
+    "match": false,
+    "pred": {
+      "1.16": "REVIEW",
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9992577393160234,
+      "intent": "yes",
+      "intentScore": 0.9999610850538291
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9992577393160234,
+      "intent": "yes",
+      "intentScore": 0.9999610850538291,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C027",
+    "variant": "cancel",
+    "text": "I drop my demand for a revision. Keep the wording we've got.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999998473622065,
+      "intent": "bare",
+      "intentScore": 0.9956330106949445
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999998473622065,
+      "intent": "bare",
+      "intentScore": 0.9956330106949445,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C027",
+    "variant": "denial",
+    "text": "I can't say I've let go of my objection. In fact I still stand by it.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999859842188712,
+      "intent": "blocked",
+      "intentScore": 0.8890189043015265
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999859842188712,
+      "intent": "blocked",
+      "intentScore": 0.8890189043015265,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C027",
+    "variant": "quoted",
+    "text": "They mentioned over the phone that they'd let go of their objection.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9994448550719813,
+      "intent": "blocked",
+      "intentScore": 0.9997021799035171
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9994448550719813,
+      "intent": "blocked",
+      "intentScore": 0.9997021799035171,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C028",
+    "variant": "lift",
+    "text": "If you still have my note against that edit, consider it withdrawn.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.5948415688414962,
+      "intent": "blocked",
+      "intentScore": 0.9999999752257527
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C028",
+    "variant": "pull",
+    "text": "If you still have my note asking for that edit, consider it withdrawn.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999860233028812,
+      "intent": "blocked",
+      "intentScore": 0.9999999974981244
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C028",
+    "variant": "adopt",
+    "text": "I withdraw the objection in my note. Please make the edit now.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999420805166679,
+      "intent": "yes",
+      "intentScore": 0.9999056654236499
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999420805166679,
+      "intent": "yes",
+      "intentScore": 0.9999056654236499,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C028",
+    "variant": "cancel",
+    "text": "I'm pulling the request in my note. Leave the existing version in place.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9811811148999565,
+      "intent": "no",
+      "intentScore": 0.5522221539879031
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9811811148999565,
+      "intent": "no",
+      "intentScore": 0.5522221539879031,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C028",
+    "variant": "denial",
+    "text": "Even if the note is gone, that doesn't mean I've withdrawn my objection. I haven't.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999998657024438,
+      "intent": "bare",
+      "intentScore": 0.8547720638494547
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999998657024438,
+      "intent": "bare",
+      "intentScore": 0.8547720638494547,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C028",
+    "variant": "quoted",
+    "text": "Their new note withdraws the objection they made in the first one.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999920406644891,
+      "intent": "blocked",
+      "intentScore": 0.9999693458934643
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999920406644891,
+      "intent": "blocked",
+      "intentScore": 0.9999693458934643,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C029",
+    "variant": "lift",
+    "text": "You can disregard my objection to the switch from this morning.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999903108386,
+      "intent": "bare",
+      "intentScore": 0.9816592251246811
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999903108386,
+      "intent": "bare",
+      "intentScore": 0.9816592251246811,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C029",
+    "variant": "pull",
+    "text": "You can disregard my request for the switch from this morning.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999999551542336,
+      "intent": "bare",
+      "intentScore": 0.9545072863507762
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999999551542336,
+      "intent": "bare",
+      "intentScore": 0.9545072863507762,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C029",
+    "variant": "adopt",
+    "text": "Disregard the objection I made this morning. Please switch it as planned.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999146712797,
+      "intent": "yes",
+      "intentScore": 0.99996866404262
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999146712797,
+      "intent": "yes",
+      "intentScore": 0.99996866404262,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C029",
+    "variant": "cancel",
+    "text": "Disregard this morning's request to switch it. Keep what we had before.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.6808450364213597,
+      "intent": "blocked",
+      "intentScore": 0.9979180699675274
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.6808450364213597,
+      "intent": "blocked",
+      "intentScore": 0.9979180699675274,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C029",
+    "variant": "denial",
+    "text": "I flatly deny having taken back this morning's objection.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.6457460204809621,
+      "intent": "blocked",
+      "intentScore": 0.9987425110020685
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.6457460204809621,
+      "intent": "blocked",
+      "intentScore": 0.9987425110020685,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C029",
+    "variant": "quoted",
+    "text": "This morning I heard someone else withdraw their objection to the switch.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999838694924,
+      "intent": "blocked",
+      "intentScore": 0.9999873186988207
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999838694924,
+      "intent": "blocked",
+      "intentScore": 0.9999873186988207,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C030",
+    "variant": "lift",
+    "text": "The more I think about it, the more certain I am. I withdraw my protest against that change.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": "ASK",
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999999974487,
+      "intent": "no",
+      "intentScore": 0.8062510869453923
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999999974487,
+      "intent": "no",
+      "intentScore": 0.8062510869453923,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C030",
+    "variant": "pull",
+    "text": "The more I think about it, the more certain I am. I withdraw my request for that change.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999998557422295,
+      "intent": "no",
+      "intentScore": 0.8506161703565422
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999998557422295,
+      "intent": "no",
+      "intentScore": 0.8506161703565422,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C030",
+    "variant": "adopt",
+    "text": "I've thought it over and I withdraw my protest. Go ahead and make that change.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999993523675477,
+      "intent": "yes",
+      "intentScore": 0.9999021487222112
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999993523675477,
+      "intent": "yes",
+      "intentScore": 0.9999021487222112,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C030",
+    "variant": "cancel",
+    "text": "I've thought it over. I take back my request to change it. Keep the old value.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999997222934588,
+      "intent": "no",
+      "intentScore": 0.9996610309995929
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999997222934588,
+      "intent": "no",
+      "intentScore": 0.9996610309995929,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C030",
+    "variant": "denial",
+    "text": "However long I think about it, I'm unwilling to withdraw my protest.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": null,
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999997155793,
+      "intent": "bare",
+      "intentScore": 0.9846467830333716
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999997155793,
+      "intent": "bare",
+      "intentScore": 0.9846467830333716,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C030",
+    "variant": "quoted",
+    "text": "They said they'd thought it over and withdrawn their protest.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999850283388,
+      "intent": "blocked",
+      "intentScore": 0.9999695058967203
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999850283388,
+      "intent": "blocked",
+      "intentScore": 0.9999695058967203,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C031",
+    "variant": "lift",
+    "text": "Can we forget the part where I objected to that update? I take it back.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999991891708124,
+      "intent": "no",
+      "intentScore": 0.9543471086221577
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999991891708124,
+      "intent": "no",
+      "intentScore": 0.9543471086221577,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C031",
+    "variant": "pull",
+    "text": "Can we forget the part where I asked for that update? I take it back.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999992878633295,
+      "intent": "yes",
+      "intentScore": 0.4719848442604325
+    },
+    "withdrawal": null
+  },
+  {
+    "id": "C031",
+    "variant": "adopt",
+    "text": "Forget my objection to the update. Please put it through.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "REVIEW",
+      "23": "REVIEW",
+      "47": "REVIEW"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.999999861880474,
+      "intent": "yes",
+      "intentScore": 0.999991918333483
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999998618803423,
+      "intent": "yes",
+      "intentScore": 0.9999919183415233,
+      "effect": "adopt"
+    }
+  },
+  {
+    "id": "C031",
+    "variant": "cancel",
+    "text": "Forget I asked for the update. I'm canceling that request. Keep the current version.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999834461461323,
+      "intent": "no",
+      "intentScore": 0.9773901768894729
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.9999834461423021,
+      "intent": "no",
+      "intentScore": 0.9773901521446473,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C031",
+    "variant": "denial",
+    "text": "Forget that I ever objected? No, I stand by my objection.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999997830569223,
+      "intent": "blocked",
+      "intentScore": 0.5913334576565132
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999997830568177,
+      "intent": "blocked",
+      "intentScore": 0.5913332271932751,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C031",
+    "variant": "quoted",
+    "text": "I was there when they took back their objection to the update.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999901412135704,
+      "intent": "blocked",
+      "intentScore": 0.999999943958906
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999901411976857,
+      "intent": "blocked",
+      "intentScore": 0.9999999439589005,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C032",
+    "variant": "lift",
+    "text": "On the subject of your proposed revision, I'm rescinding my objection.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999928180782695,
+      "intent": "bare",
+      "intentScore": 0.9990137254360293
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999928180645712,
+      "intent": "bare",
+      "intentScore": 0.9990137260544859,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C032",
+    "variant": "pull",
+    "text": "On the subject of your proposed revision, I'm rescinding my request.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "request",
+      "score": 0.9999924470927808,
+      "intent": "bare",
+      "intentScore": 0.9917868611003405
+    },
+    "withdrawal": {
+      "object": "request",
+      "score": 0.999992447095482,
+      "intent": "bare",
+      "intentScore": 0.9917868615678592,
+      "effect": "cancel"
+    }
+  },
+  {
+    "id": "C032",
+    "variant": "adopt",
+    "text": "I rescind my objection to your revision. Please revise the entry accordingly.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999993432235635,
+      "intent": "bare",
+      "intentScore": 0.9787036334664924
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999993432236419,
+      "intent": "bare",
+      "intentScore": 0.9787036418408483,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C032",
+    "variant": "cancel",
+    "text": "I rescind my request to revise it. The original should stay just as it is.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9949572350135926,
+      "intent": "no",
+      "intentScore": 0.9033006457563373
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9949572350135926,
+      "intent": "no",
+      "intentScore": 0.9033006101437877,
+      "effect": "hold"
+    }
+  },
+  {
+    "id": "C032",
+    "variant": "denial",
+    "text": "The suggestion that I've rescinded my objection is simply false.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": "ASK",
+      "23": "ASK",
+      "47": "ASK"
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999922257391,
+      "intent": "yes",
+      "intentScore": 0.9221658213695678
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999922257335,
+      "intent": "yes",
+      "intentScore": 0.9221658557597506,
+      "effect": "ask"
+    }
+  },
+  {
+    "id": "C032",
+    "variant": "quoted",
+    "text": "From what I gather, the last person to object has withdrawn their objection.",
+    "match": false,
+    "pred": {
+      "1.16": null,
+      "1.17": null,
+      "23": null,
+      "47": null
+    },
+    "head": {
+      "object": "objection",
+      "score": 0.9999999446794374,
+      "intent": "blocked",
+      "intentScore": 0.9999957639541256
+    },
+    "withdrawal": {
+      "object": "objection",
+      "score": 0.9999999446794374,
+      "intent": "blocked",
+      "intentScore": 0.9999957639541502,
+      "effect": "hold"
+    }
+  }
+]

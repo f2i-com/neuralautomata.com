@@ -12,6 +12,14 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Language NCA 1.17
+
+“I withdraw my objection.” Should we go ahead? In the [browser lab](https://neuralautomata.com/experiments/language-nca-one-seventeen/), switch *objection* to *request*. Watch when the model asks Mia for a decision and when it cancels the proposal.
+
+The model identified what Mia withdrew in 70 of 72 matched replies. The full application handled both replies correctly in 104 of 144 paired trials, up from zero in 1.16. With unfamiliar wording it managed 12 of 32 pairs. One withdrawal reached review too early. Saving to XDB still requires separate approval.
+
+[Read the study](https://neuralautomata.com/experiments/language-nca-one-seventeen/study.html) · [Code and results](experiments/language-nca-1.17/) · [Reproduce](experiments/language-nca-1.17/REPRODUCE.md) · [Download the study](https://neuralautomata.com/downloads/language-nca-one-seventeen.zip)
+
 ## Language NCA 1.16
 
 Mia’s friend suggests changing Alice’s city from Perth to Sydney. In the [browser lab](https://neuralautomata.com/experiments/language-nca-one-sixteen/), switch Mia’s reply from agreement to refusal. Watch which changes reach review and check earlier answers after approving a correction.

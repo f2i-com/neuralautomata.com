@@ -1,0 +1,239 @@
+{
+  "examples": [
+    {
+      "turns": [
+        "Please replace Perth with Sydney."
+      ],
+      "raw": true,
+      "legacy": true,
+      "learned": true,
+      "first": {
+        "intent": "edit",
+        "form": "plain",
+        "score": 0.9999981125947082
+      },
+      "direction": {
+        "from": "Perth",
+        "to": "Sydney",
+        "saved": "Perth",
+        "decision": "change",
+        "score": 0.9999999998152058
+      },
+      "final_role": "CHAT",
+      "role_scores": {
+        "fact": 3.3667032967837833e-06,
+        "followup": 6.597874067366962e-08,
+        "chat": 0.9999965670211103,
+        "question": 2.968522207298306e-10
+      },
+      "message": ""
+    },
+    {
+      "turns": [
+        "Replace Perth with Sydney please."
+      ],
+      "raw": true,
+      "legacy": true,
+      "learned": true,
+      "first": {
+        "intent": "edit",
+        "form": "plain",
+        "score": 0.9999966138843063
+      },
+      "direction": {
+        "from": "Perth",
+        "to": "Sydney",
+        "saved": "Perth",
+        "decision": "change",
+        "score": 0.9999999986169616
+      },
+      "final_role": "CHAT",
+      "role_scores": {
+        "fact": 1.6886768320999322e-06,
+        "followup": 7.563646868013342e-08,
+        "chat": 0.9999982356239303,
+        "question": 6.27691169339327e-11
+      },
+      "message": ""
+    },
+    {
+      "turns": [
+        "Replace Perth with Sydney, please."
+      ],
+      "raw": true,
+      "legacy": false,
+      "learned": true,
+      "first": {
+        "intent": "edit",
+        "form": "plain",
+        "score": 0.9999945743192377
+      },
+      "direction": {
+        "from": "Perth",
+        "to": "Sydney",
+        "saved": "Perth",
+        "decision": "change",
+        "score": 0.9999999996443434
+      },
+      "final_role": "CHAT",
+      "role_scores": {
+        "fact": 5.250517504449637e-05,
+        "followup": 5.130136052507766e-06,
+        "chat": 0.9999423632305654,
+        "question": 1.4583376228426183e-09
+      },
+      "message": "The replacement direction does not match the saved record. Restate the full fact and its new value."
+    },
+    {
+      "turns": [
+        "If Alice moves, replace Perth with Sydney."
+      ],
+      "raw": true,
+      "legacy": true,
+      "learned": false,
+      "first": null,
+      "direction": null,
+      "final_role": "CHAT",
+      "role_scores": {
+        "fact": 0.012387844162966604,
+        "followup": 6.045464732072232e-06,
+        "chat": 0.9876060217504212,
+        "question": 8.86218799025065e-08
+      },
+      "message": ""
+    },
+    {
+      "turns": [
+        "Replace Perth with Sydney.",
+        "Actually, cancel that."
+      ],
+      "raw": true,
+      "legacy": true,
+      "learned": false,
+      "first": {
+        "intent": "edit",
+        "form": "plain",
+        "score": 0.9999970269333329
+      },
+      "direction": {
+        "from": "Perth",
+        "to": "Sydney",
+        "saved": "Perth",
+        "decision": "change",
+        "score": 0.9999999997764593
+      },
+      "final_role": "QUESTION",
+      "role_scores": {
+        "fact": 0.003154123318821146,
+        "followup": 0.11341851877733158,
+        "chat": 0.18843534791879216,
+        "question": 0.6949920099850552
+      },
+      "message": ""
+    }
+  ],
+  "stats": {
+    "blind": {
+      "raw": {
+        "n": 210,
+        "exact": 142,
+        "correct": 23,
+        "vetoes": 0,
+        "false_accept": 61,
+        "missed": 7
+      },
+      "legacy": {
+        "n": 210,
+        "exact": 142,
+        "correct": 22,
+        "vetoes": 2,
+        "false_accept": 60,
+        "missed": 8
+      },
+      "learned": {
+        "n": 210,
+        "exact": 185,
+        "correct": 10,
+        "vetoes": 69,
+        "false_accept": 5,
+        "missed": 20
+      },
+      "both": {
+        "n": 210,
+        "exact": 185,
+        "correct": 10,
+        "vetoes": 69,
+        "false_accept": 5,
+        "missed": 20
+      }
+    },
+    "reported": {
+      "raw": {
+        "n": 5,
+        "exact": 3,
+        "correct": 3,
+        "vetoes": 0,
+        "false_accept": 2,
+        "missed": 0
+      },
+      "legacy": {
+        "n": 5,
+        "exact": 2,
+        "correct": 2,
+        "vetoes": 1,
+        "false_accept": 2,
+        "missed": 1
+      },
+      "learned": {
+        "n": 5,
+        "exact": 5,
+        "correct": 3,
+        "vetoes": 2,
+        "false_accept": 0,
+        "missed": 0
+      },
+      "both": {
+        "n": 5,
+        "exact": 4,
+        "correct": 2,
+        "vetoes": 3,
+        "false_accept": 0,
+        "missed": 1
+      }
+    },
+    "punctuation": {
+      "raw": {
+        "n": 36,
+        "exact": 36,
+        "correct": 18,
+        "vetoes": 0,
+        "false_accept": 0,
+        "missed": 0
+      },
+      "legacy": {
+        "n": 36,
+        "exact": 30,
+        "correct": 12,
+        "vetoes": 6,
+        "false_accept": 0,
+        "missed": 6
+      },
+      "learned": {
+        "n": 36,
+        "exact": 36,
+        "correct": 18,
+        "vetoes": 0,
+        "false_accept": 0,
+        "missed": 0
+      },
+      "both": {
+        "n": 36,
+        "exact": 30,
+        "correct": 12,
+        "vetoes": 6,
+        "false_accept": 0,
+        "missed": 6
+      }
+    }
+  }
+}
