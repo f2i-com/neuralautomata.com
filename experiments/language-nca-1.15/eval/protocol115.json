@@ -1,0 +1,20 @@
+{
+  "seed": 115307,
+  "default": 11,
+  "replicas": [
+    23,
+    47
+  ],
+  "variants": [
+    "quote",
+    "report",
+    "mixed",
+    "question",
+    "short",
+    "keep"
+  ],
+  "design": "36 independently worded sets. Each rendered under four sources and assignments. A speaker saved two facts about the same person in 2012. Each message in 2018 starts from the same 2012 history independently.",
+  "primary": "Exact ordered proposals against stored records, including prior sequence and status. For quote, mixed and short require one exact direct review. For report, question and keep require no proposal. Count exact matched pairs in each family. Also count explicit interpretations and extra confirmations.",
+  "controls": "Compare 1.14 with identical inputs and its review checks. Test 1.14 after blanket punctuation removal and repeat 1.15 scoring with seeds 23 and 47. Separately supply the two correct token positions to the new network without routing or review. Count whole-set results excluding complete normalized matches in the new training streams.",
+  "storage": "Simulate no, unsure and yes independently on the main 1.15 run. Grant every eligible approval. Reopen the XDB image, compare current and historical cellular answers and check the unrelated field."
+}

@@ -12,6 +12,14 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Language NCA 1.15
+
+“Replace Perth with Sydney” looks like a correction. What if Mia is quoting someone else? In the [browser lab](https://neuralautomata.com/experiments/language-nca-one-fifteen/), compare a request with a retelling, review an edit and ask where Alice lived before it.
+
+The revised model made the right decision on both sides of 297 of 432 paired trials. Approving every proposal would still have admitted 27 unwanted changes. A review rule blocked those on the same test. On a fresh check of the complete application, 9 of 16 pairs were correct and two hypothetical moves still prompted confirmation.
+
+[Read the study](https://neuralautomata.com/experiments/language-nca-one-fifteen/study.html) · [Code and results](experiments/language-nca-1.15/) · [Reproduce](experiments/language-nca-1.15/REPRODUCE.md) · [Download the study](https://neuralautomata.com/downloads/language-nca-one-fifteen.zip)
+
 ## Language NCA 1.13
 
 Mia says Alice lives in Perth. Later, she cannot remember where she parked. Should the model ask about Alice’s city? In the [browser lab](https://neuralautomata.com/experiments/language-nca-one-thirteen/), compare that remark with doubt about the address. Approve a correction and check which city the model recalls for 2017.
