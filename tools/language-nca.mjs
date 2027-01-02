@@ -1,3 +1,4 @@
+import {language24} from './study24.mjs';
 import {language23} from './study23.mjs';
 // Publish a hosted copy without changing the frozen offline experiment.
 import {readFileSync} from 'node:fs';
@@ -43,7 +44,8 @@ export function buildLanguageLabs(write){
     study117(write),
     ...language20(write,'language-nca-one-seventeen','1.17'),
     ...language22(write),
-    ...language23(write)
+    ...language23(write),
+    ...language24(write)
   ];
 }
 

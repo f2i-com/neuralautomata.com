@@ -1,0 +1,1058 @@
+[
+  {
+    "id": "P01-a",
+    "family": "P01",
+    "text": "Ben and Kit helped Ada.",
+    "turns": [
+      {"question":"Who helped Ada?","action":"ANSWER","values":["Ben","Kit"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Ben help?","action":"ANSWER","values":["Ada"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped Kit?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Ada help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P01-b",
+    "family": "P01",
+    "text": "Ada helped Ben and Kit.",
+    "turns": [
+      {"question":"Who helped Ada?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Ben help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who helped Kit?","action":"ANSWER","values":["Ada"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Ada help?","action":"ANSWER","values":["Ben","Kit"],"sentences":[1],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P01-c",
+    "family": "P01",
+    "text": "Ben and Ada helped Kit.",
+    "turns": [
+      {"question":"Who helped Ada?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Ben help?","action":"ANSWER","values":["Kit"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped Kit?","action":"ANSWER","values":["Ben","Ada"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Ada help?","action":"ANSWER","values":["Kit"],"sentences":[1],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P01-d",
+    "family": "P01",
+    "text": "Kit helped Ada and Ben.",
+    "turns": [
+      {"question":"Who helped Ada?","action":"ANSWER","values":["Kit"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Ben help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who helped Kit?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Ada help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P02-a",
+    "family": "P02",
+    "text": "Iris helped May and Luke at the station.",
+    "turns": [
+      {"question":"Who did Iris help?","action":"ANSWER","values":["May","Luke"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped Luke?","action":"ANSWER","values":["Iris"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Neil help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who helped May?","action":"ANSWER","values":["Iris"],"sentences":[1],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P02-b",
+    "family": "P02",
+    "text": "At the station, Neil and Iris helped May.",
+    "turns": [
+      {"question":"Who did Iris help?","action":"ANSWER","values":["May"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped Luke?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Neil help?","action":"ANSWER","values":["May"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped May?","action":"ANSWER","values":["Neil","Iris"],"sentences":[1],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P02-c",
+    "family": "P02",
+    "text": "Luke and Neil helped Iris at the station.",
+    "turns": [
+      {"question":"Who did Iris help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who helped Luke?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Neil help?","action":"ANSWER","values":["Iris"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped May?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P02-d",
+    "family": "P02",
+    "text": "Neil helped Iris and Luke at the station.",
+    "turns": [
+      {"question":"Who did Iris help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who helped Luke?","action":"ANSWER","values":["Neil"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Neil help?","action":"ANSWER","values":["Iris","Luke"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped May?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P03-a",
+    "family": "P03",
+    "text": "Leon was helped by Sam and Gwen.",
+    "turns": [
+      {"question":"Who helped Leon?","action":"ANSWER","values":["Sam","Gwen"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Gwen help?","action":"ANSWER","values":["Leon"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped Gwen?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Sam help?","action":"ANSWER","values":["Leon"],"sentences":[1],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P03-b",
+    "family": "P03",
+    "text": "Gwen and Sam were helped by Leon.",
+    "turns": [
+      {"question":"Who helped Leon?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Gwen help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who helped Gwen?","action":"ANSWER","values":["Leon"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Sam help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P03-c",
+    "family": "P03",
+    "text": "Leon and Gwen were helped by Sam.",
+    "turns": [
+      {"question":"Who helped Leon?","action":"ANSWER","values":["Sam"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Gwen help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who helped Gwen?","action":"ANSWER","values":["Sam"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Sam help?","action":"ANSWER","values":["Leon","Gwen"],"sentences":[1],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P03-d",
+    "family": "P03",
+    "text": "Sam was helped by Gwen and Leon.",
+    "turns": [
+      {"question":"Who helped Leon?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Gwen help?","action":"ANSWER","values":["Sam"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped Gwen?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Sam help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P04-a",
+    "family": "P04",
+    "text": "Jude helped Omar. Ruth helped Eve.",
+    "turns": [
+      {"question":"Who helped Eve?","action":"ANSWER","values":["Ruth"],"sentences":[2],"category":"actual"},
+      {"question":"Who did Jude help?","action":"ANSWER","values":["Omar"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped Omar?","action":"ANSWER","values":["Jude"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Ruth help?","action":"ANSWER","values":["Eve"],"sentences":[2],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P04-b",
+    "family": "P04",
+    "text": "Ruth helped Omar. Eve helped Jude.",
+    "turns": [
+      {"question":"Who helped Eve?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Jude help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who helped Omar?","action":"ANSWER","values":["Ruth"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Ruth help?","action":"ANSWER","values":["Omar"],"sentences":[1],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P04-c",
+    "family": "P04",
+    "text": "Jude helped Eve and Omar. Ruth helped Jude.",
+    "turns": [
+      {"question":"Who helped Eve?","action":"ANSWER","values":["Jude"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Jude help?","action":"ANSWER","values":["Eve","Omar"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped Omar?","action":"ANSWER","values":["Jude"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Ruth help?","action":"ANSWER","values":["Jude"],"sentences":[2],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P04-d",
+    "family": "P04",
+    "text": "Omar helped Ruth. Eve and Jude helped Omar.",
+    "turns": [
+      {"question":"Who helped Eve?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Jude help?","action":"ANSWER","values":["Omar"],"sentences":[2],"category":"recipient"},
+      {"question":"Who helped Omar?","action":"ANSWER","values":["Eve","Jude"],"sentences":[2],"category":"actual"},
+      {"question":"Who did Ruth help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P05-a",
+    "family": "P05",
+    "text": "Will said that Felix had helped Tara.",
+    "turns": [
+      {"question":"Who did Will say had helped Tara?","action":"ANSWER","values":["Felix"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who helped Tara?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who said that Felix had helped Tara?","action":"ANSWER","values":["Will"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Nora say had helped Tara?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "P05-b",
+    "family": "P05",
+    "text": "Nora said that Felix had helped Tara. Will helped Tara.",
+    "turns": [
+      {"question":"Who did Will say had helped Tara?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who helped Tara?","action":"ANSWER","values":["Will"],"sentences":[2],"category":"actual"},
+      {"question":"Who said that Felix had helped Tara?","action":"ANSWER","values":["Nora"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Nora say had helped Tara?","action":"ANSWER","values":["Felix"],"sentences":[1],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "P05-c",
+    "family": "P05",
+    "text": "Felix helped Tara. Will said that Nora had helped Tara.",
+    "turns": [
+      {"question":"Who did Will say had helped Tara?","action":"ANSWER","values":["Nora"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who helped Tara?","action":"ANSWER","values":["Felix"],"sentences":[1],"category":"actual"},
+      {"question":"Who said that Felix had helped Tara?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Nora say had helped Tara?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "P05-d",
+    "family": "P05",
+    "text": "Nora said that Will had helped Tara.",
+    "turns": [
+      {"question":"Who did Will say had helped Tara?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who helped Tara?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who said that Felix had helped Tara?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Nora say had helped Tara?","action":"ANSWER","values":["Will"],"sentences":[1],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "P06-a",
+    "family": "P06",
+    "text": "Rose and Dale reported that Colin helped Beth.",
+    "turns": [
+      {"question":"Who reported that Colin helped Beth?","action":"ANSWER","values":["Rose","Dale"],"sentences":[1],"category":"speaker"},
+      {"question":"According to Rose, who helped Beth?","action":"ANSWER","values":["Colin"],"sentences":[1],"category":"actor_report"},
+      {"question":"According to Dale, who helped Beth?","action":"ANSWER","values":["Colin"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who helped Beth?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P06-b",
+    "family": "P06",
+    "text": "Dale reported that Rose helped Beth.",
+    "turns": [
+      {"question":"Who reported that Colin helped Beth?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"According to Rose, who helped Beth?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"According to Dale, who helped Beth?","action":"ANSWER","values":["Rose"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who helped Beth?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P06-c",
+    "family": "P06",
+    "text": "Colin helped Beth. Rose reported that Colin helped Beth.",
+    "turns": [
+      {"question":"Who reported that Colin helped Beth?","action":"ANSWER","values":["Rose"],"sentences":[2],"category":"speaker"},
+      {"question":"According to Rose, who helped Beth?","action":"ANSWER","values":["Colin"],"sentences":[2],"category":"actor_report"},
+      {"question":"According to Dale, who helped Beth?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who helped Beth?","action":"ANSWER","values":["Colin"],"sentences":[1],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P06-d",
+    "family": "P06",
+    "text": "Dale and Colin reported that Rose helped Beth. Rose helped Beth.",
+    "turns": [
+      {"question":"Who reported that Colin helped Beth?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"According to Rose, who helped Beth?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"According to Dale, who helped Beth?","action":"ANSWER","values":["Rose"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who helped Beth?","action":"ANSWER","values":["Rose"],"sentences":[2],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P07-a",
+    "family": "P07",
+    "text": "June said Paul and Fran helped Hugo.",
+    "turns": [
+      {"question":"Who helped Hugo?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did June say helped Hugo?","action":"ANSWER","values":["Paul","Fran"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who said that Paul and Fran helped Hugo?","action":"ANSWER","values":["June"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Nick say helped Hugo?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "P07-b",
+    "family": "P07",
+    "text": "Paul and Fran helped Hugo. Nick said June helped Hugo.",
+    "turns": [
+      {"question":"Who helped Hugo?","action":"ANSWER","values":["Paul","Fran"],"sentences":[1],"category":"actual"},
+      {"question":"Who did June say helped Hugo?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who said that Paul and Fran helped Hugo?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Nick say helped Hugo?","action":"ANSWER","values":["June"],"sentences":[2],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "P07-c",
+    "family": "P07",
+    "text": "Nick said that Paul and Fran helped Hugo. June said that Paul helped Hugo.",
+    "turns": [
+      {"question":"Who helped Hugo?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did June say helped Hugo?","action":"ANSWER","values":["Paul"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who said that Paul and Fran helped Hugo?","action":"ANSWER","values":["Nick"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Nick say helped Hugo?","action":"ANSWER","values":["Paul","Fran"],"sentences":[1],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "P07-d",
+    "family": "P07",
+    "text": "June and Nick said that Fran helped Hugo. Paul helped Hugo.",
+    "turns": [
+      {"question":"Who helped Hugo?","action":"ANSWER","values":["Paul"],"sentences":[2],"category":"actual"},
+      {"question":"Who did June say helped Hugo?","action":"ANSWER","values":["Fran"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who said that Paul and Fran helped Hugo?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Nick say helped Hugo?","action":"ANSWER","values":["Fran"],"sentences":[1],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "P08-a",
+    "family": "P08",
+    "text": "Kay reported that Sara had helped Finn and Joel.",
+    "turns": [
+      {"question":"Who did Kay report had helped Finn?","action":"ANSWER","values":["Sara"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who reported that Sara had helped Finn and Joel?","action":"ANSWER","values":["Kay"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Sara help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who did Kay report had helped Joel?","action":"ANSWER","values":["Sara"],"sentences":[1],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "P08-b",
+    "family": "P08",
+    "text": "Sara helped Finn and Joel. Kay reported that Joel had helped Finn.",
+    "turns": [
+      {"question":"Who did Kay report had helped Finn?","action":"ANSWER","values":["Joel"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who reported that Sara had helped Finn and Joel?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Sara help?","action":"ANSWER","values":["Finn","Joel"],"sentences":[1],"category":"recipient"},
+      {"question":"Who did Kay report had helped Joel?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "P08-c",
+    "family": "P08",
+    "text": "Vera reported that Sara had helped Finn and Joel. Sara helped Joel.",
+    "turns": [
+      {"question":"Who did Kay report had helped Finn?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who reported that Sara had helped Finn and Joel?","action":"ANSWER","values":["Vera"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Sara help?","action":"ANSWER","values":["Joel"],"sentences":[2],"category":"recipient"},
+      {"question":"Who did Kay report had helped Joel?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "P08-d",
+    "family": "P08",
+    "text": "Kay and Vera reported that Finn had helped Joel.",
+    "turns": [
+      {"question":"Who did Kay report had helped Finn?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who reported that Sara had helped Finn and Joel?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Sara help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who did Kay report had helped Joel?","action":"ANSWER","values":["Finn"],"sentences":[1],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "P09-a",
+    "family": "P09",
+    "text": "Mira said that Dean helped Hope. Len said that Carl helped Hope.",
+    "turns": [
+      {"question":"In Mira’s account, who helped Hope?","action":"ANSWER","values":["Dean"],"sentences":[1],"category":"actor_report"},
+      {"question":"In Len’s account, who helped Hope?","action":"ANSWER","values":["Carl"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who said that Dean helped Hope?","action":"ANSWER","values":["Mira"],"sentences":[1],"category":"speaker"},
+      {"question":"Who helped Hope?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P09-b",
+    "family": "P09",
+    "text": "Len said that Dean helped Hope. Mira said that Carl helped Hope.",
+    "turns": [
+      {"question":"In Mira’s account, who helped Hope?","action":"ANSWER","values":["Carl"],"sentences":[2],"category":"actor_report"},
+      {"question":"In Len’s account, who helped Hope?","action":"ANSWER","values":["Dean"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who said that Dean helped Hope?","action":"ANSWER","values":["Len"],"sentences":[1],"category":"speaker"},
+      {"question":"Who helped Hope?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P09-c",
+    "family": "P09",
+    "text": "Carl helped Hope. Len and Mira said that Dean helped Hope.",
+    "turns": [
+      {"question":"In Mira’s account, who helped Hope?","action":"ANSWER","values":["Dean"],"sentences":[2],"category":"actor_report"},
+      {"question":"In Len’s account, who helped Hope?","action":"ANSWER","values":["Dean"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who said that Dean helped Hope?","action":"ANSWER","values":["Len","Mira"],"sentences":[2],"category":"speaker"},
+      {"question":"Who helped Hope?","action":"ANSWER","values":["Carl"],"sentences":[1],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P09-d",
+    "family": "P09",
+    "text": "Dean helped Hope. Carl said that Len helped Hope.",
+    "turns": [
+      {"question":"In Mira’s account, who helped Hope?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"In Len’s account, who helped Hope?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who said that Dean helped Hope?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who helped Hope?","action":"ANSWER","values":["Dean"],"sentences":[1],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P10-a",
+    "family": "P10",
+    "text": "At lunch, Tess said Paige had helped Rory. Later, Paige helped Alan.",
+    "turns": [
+      {"question":"Who said that Paige had helped Rory?","action":"ANSWER","values":["Tess"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Tess say had helped Rory?","action":"ANSWER","values":["Paige"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who did Paige help?","action":"ANSWER","values":["Alan"],"sentences":[2],"category":"recipient"},
+      {"question":"Who helped Rory?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P10-b",
+    "family": "P10",
+    "text": "Rory was helped by Alan. At lunch, Alan and Tess said Paige had helped Rory.",
+    "turns": [
+      {"question":"Who said that Paige had helped Rory?","action":"ANSWER","values":["Alan","Tess"],"sentences":[2],"category":"speaker"},
+      {"question":"Who did Tess say had helped Rory?","action":"ANSWER","values":["Paige"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who did Paige help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who helped Rory?","action":"ANSWER","values":["Alan"],"sentences":[1],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P10-c",
+    "family": "P10",
+    "text": "At lunch, Rory said that Paige had helped Alan. Later, Tess and Paige helped Rory.",
+    "turns": [
+      {"question":"Who said that Paige had helped Rory?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Tess say had helped Rory?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who did Paige help?","action":"ANSWER","values":["Rory"],"sentences":[2],"category":"recipient"},
+      {"question":"Who helped Rory?","action":"ANSWER","values":["Tess","Paige"],"sentences":[2],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P10-d",
+    "family": "P10",
+    "text": "Tess said at lunch that Alan had helped Rory.",
+    "turns": [
+      {"question":"Who said that Paige had helped Rory?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Tess say had helped Rory?","action":"ANSWER","values":["Alan"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who did Paige help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who helped Rory?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P11-a",
+    "family": "P11",
+    "text": "Dana and Alex offered to help Cole.",
+    "turns": [
+      {"question":"Who offered to help Cole?","action":"ANSWER","values":["Dana","Alex"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Cole?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Dana help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who offered to help Dana?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"}
+    ]
+  },
+  {
+    "id": "P11-b",
+    "family": "P11",
+    "text": "Cole offered to help Dana. Dana helped Alex.",
+    "turns": [
+      {"question":"Who offered to help Cole?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who helped Cole?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Dana help?","action":"ANSWER","values":["Alex"],"sentences":[2],"category":"recipient"},
+      {"question":"Who offered to help Dana?","action":"ANSWER","values":["Cole"],"sentences":[1],"category":"offer"}
+    ]
+  },
+  {
+    "id": "P11-c",
+    "family": "P11",
+    "text": "Dana offered to help Cole. Later, Dana and Alex helped Cole.",
+    "turns": [
+      {"question":"Who offered to help Cole?","action":"ANSWER","values":["Dana"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Cole?","action":"ANSWER","values":["Dana","Alex"],"sentences":[2],"category":"actual"},
+      {"question":"Who did Dana help?","action":"ANSWER","values":["Cole"],"sentences":[2],"category":"recipient"},
+      {"question":"Who offered to help Dana?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"}
+    ]
+  },
+  {
+    "id": "P11-d",
+    "family": "P11",
+    "text": "Alex offered to help Cole and Dana. Cole was helped by Dana.",
+    "turns": [
+      {"question":"Who offered to help Cole?","action":"ANSWER","values":["Alex"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Cole?","action":"ANSWER","values":["Dana"],"sentences":[2],"category":"actual"},
+      {"question":"Who did Dana help?","action":"ANSWER","values":["Cole"],"sentences":[2],"category":"recipient"},
+      {"question":"Who offered to help Dana?","action":"ANSWER","values":["Alex"],"sentences":[1],"category":"offer"}
+    ]
+  },
+  {
+    "id": "P12-a",
+    "family": "P12",
+    "text": "Zoe planned to help Mark and Leo after class.",
+    "turns": [
+      {"question":"Who planned to help Leo?","action":"ANSWER","values":["Zoe"],"sentences":[1],"category":"plan"},
+      {"question":"Who helped Leo?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Zoe help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who planned to help Mark?","action":"ANSWER","values":["Zoe"],"sentences":[1],"category":"plan"}
+    ]
+  },
+  {
+    "id": "P12-b",
+    "family": "P12",
+    "text": "Zoe helped Leo after class. Mark and Leo planned to help Zoe.",
+    "turns": [
+      {"question":"Who planned to help Leo?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"},
+      {"question":"Who helped Leo?","action":"ANSWER","values":["Zoe"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Zoe help?","action":"ANSWER","values":["Leo"],"sentences":[1],"category":"recipient"},
+      {"question":"Who planned to help Mark?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"}
+    ]
+  },
+  {
+    "id": "P12-c",
+    "family": "P12",
+    "text": "Mark and Zoe planned to help Leo. After class, Mark helped Leo.",
+    "turns": [
+      {"question":"Who planned to help Leo?","action":"ANSWER","values":["Mark","Zoe"],"sentences":[1],"category":"plan"},
+      {"question":"Who helped Leo?","action":"ANSWER","values":["Mark"],"sentences":[2],"category":"actual"},
+      {"question":"Who did Zoe help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who planned to help Mark?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"}
+    ]
+  },
+  {
+    "id": "P12-d",
+    "family": "P12",
+    "text": "Leo planned to help Mark. Zoe helped Mark and Leo after class.",
+    "turns": [
+      {"question":"Who planned to help Leo?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"},
+      {"question":"Who helped Leo?","action":"ANSWER","values":["Zoe"],"sentences":[2],"category":"actual"},
+      {"question":"Who did Zoe help?","action":"ANSWER","values":["Mark","Leo"],"sentences":[2],"category":"recipient"},
+      {"question":"Who planned to help Mark?","action":"ANSWER","values":["Leo"],"sentences":[1],"category":"plan"}
+    ]
+  },
+  {
+    "id": "P13-a",
+    "family": "P13",
+    "text": "Owen offered to help Jade. Lucy planned to help Jade.",
+    "turns": [
+      {"question":"Who offered to help Jade?","action":"ANSWER","values":["Owen"],"sentences":[1],"category":"offer"},
+      {"question":"Who planned to help Jade?","action":"ANSWER","values":["Lucy"],"sentences":[2],"category":"plan"},
+      {"question":"Who helped Jade?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who said that Owen helped Jade?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"}
+    ]
+  },
+  {
+    "id": "P13-b",
+    "family": "P13",
+    "text": "Lucy offered to help Jade. Owen planned to help Jade. Lucy said Owen helped Jade.",
+    "turns": [
+      {"question":"Who offered to help Jade?","action":"ANSWER","values":["Lucy"],"sentences":[1],"category":"offer"},
+      {"question":"Who planned to help Jade?","action":"ANSWER","values":["Owen"],"sentences":[2],"category":"plan"},
+      {"question":"Who helped Jade?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who said that Owen helped Jade?","action":"ANSWER","values":["Lucy"],"sentences":[3],"category":"speaker"}
+    ]
+  },
+  {
+    "id": "P13-c",
+    "family": "P13",
+    "text": "Owen and Lucy helped Jade. Clark said that Owen helped Jade.",
+    "turns": [
+      {"question":"Who offered to help Jade?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who planned to help Jade?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"},
+      {"question":"Who helped Jade?","action":"ANSWER","values":["Owen","Lucy"],"sentences":[1],"category":"actual"},
+      {"question":"Who said that Owen helped Jade?","action":"ANSWER","values":["Clark"],"sentences":[2],"category":"speaker"}
+    ]
+  },
+  {
+    "id": "P13-d",
+    "family": "P13",
+    "text": "Clark and Owen planned to help Jade. Lucy offered to help Jade. Clark helped Jade.",
+    "turns": [
+      {"question":"Who offered to help Jade?","action":"ANSWER","values":["Lucy"],"sentences":[2],"category":"offer"},
+      {"question":"Who planned to help Jade?","action":"ANSWER","values":["Clark","Owen"],"sentences":[1],"category":"plan"},
+      {"question":"Who helped Jade?","action":"ANSWER","values":["Clark"],"sentences":[3],"category":"actual"},
+      {"question":"Who said that Owen helped Jade?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"}
+    ]
+  },
+  {
+    "id": "P14-a",
+    "family": "P14",
+    "text": "Nina helped Eli, and Matt planned to help Emma.",
+    "turns": [
+      {"question":"Who did Nina help?","action":"ANSWER","values":["Eli"],"sentences":[1],"category":"recipient"},
+      {"question":"Who planned to help Emma?","action":"ANSWER","values":["Matt"],"sentences":[1],"category":"plan"},
+      {"question":"Who offered to help Eli?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who helped Emma?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P14-b",
+    "family": "P14",
+    "text": "Matt offered to help Eli, and Nina helped Emma.",
+    "turns": [
+      {"question":"Who did Nina help?","action":"ANSWER","values":["Emma"],"sentences":[1],"category":"recipient"},
+      {"question":"Who planned to help Emma?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"},
+      {"question":"Who offered to help Eli?","action":"ANSWER","values":["Matt"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Emma?","action":"ANSWER","values":["Nina"],"sentences":[1],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P14-c",
+    "family": "P14",
+    "text": "Nina and Matt planned to help Emma. Eli helped Emma.",
+    "turns": [
+      {"question":"Who did Nina help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who planned to help Emma?","action":"ANSWER","values":["Nina","Matt"],"sentences":[1],"category":"plan"},
+      {"question":"Who offered to help Eli?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who helped Emma?","action":"ANSWER","values":["Eli"],"sentences":[2],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P14-d",
+    "family": "P14",
+    "text": "Nina offered to help Eli and Emma. Matt and Emma helped Eli.",
+    "turns": [
+      {"question":"Who did Nina help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who planned to help Emma?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"},
+      {"question":"Who offered to help Eli?","action":"ANSWER","values":["Nina"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Emma?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P15-a",
+    "family": "P15",
+    "text": "Wynn said that Clay was helped by Marta.",
+    "turns": [
+      {"question":"Who said that Clay was helped by Marta?","action":"ANSWER","values":["Wynn"],"sentences":[1],"category":"speaker"},
+      {"question":"According to Wynn, who helped Clay?","action":"ANSWER","values":["Marta"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who helped Clay?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Marta help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P15-b",
+    "family": "P15",
+    "text": "Marta was helped by Clay. Wynn said that Clay was helped by Jane.",
+    "turns": [
+      {"question":"Who said that Clay was helped by Marta?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"According to Wynn, who helped Clay?","action":"ANSWER","values":["Jane"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who helped Clay?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Marta help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P15-c",
+    "family": "P15",
+    "text": "Jane and Wynn said that Clay was helped by Marta. Clay was helped by Wynn.",
+    "turns": [
+      {"question":"Who said that Clay was helped by Marta?","action":"ANSWER","values":["Jane","Wynn"],"sentences":[1],"category":"speaker"},
+      {"question":"According to Wynn, who helped Clay?","action":"ANSWER","values":["Marta"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who helped Clay?","action":"ANSWER","values":["Wynn"],"sentences":[2],"category":"actual"},
+      {"question":"Who did Marta help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P15-d",
+    "family": "P15",
+    "text": "Clay and Wynn were helped by Marta. Jane said that Wynn was helped by Clay.",
+    "turns": [
+      {"question":"Who said that Clay was helped by Marta?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"According to Wynn, who helped Clay?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who helped Clay?","action":"ANSWER","values":["Marta"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Marta help?","action":"ANSWER","values":["Clay","Wynn"],"sentences":[1],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P16-a",
+    "family": "P16",
+    "text": "Glen and Bruce arrived early. They helped Nina.",
+    "turns": [
+      {"question":"Who helped Nina?","action":"ANSWER","values":["Glen","Bruce"],"sentences":[1,2],"category":"actual"},
+      {"question":"Who did Glen help?","action":"ANSWER","values":["Nina"],"sentences":[1,2],"category":"recipient"},
+      {"question":"Who offered to help Nina?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who planned to help Nina?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"}
+    ]
+  },
+  {
+    "id": "P16-b",
+    "family": "P16",
+    "text": "Glen and Bruce arrived early. They offered to help Nina.",
+    "turns": [
+      {"question":"Who helped Nina?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Glen help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who offered to help Nina?","action":"ANSWER","values":["Glen","Bruce"],"sentences":[1,2],"category":"offer"},
+      {"question":"Who planned to help Nina?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"}
+    ]
+  },
+  {
+    "id": "P16-c",
+    "family": "P16",
+    "text": "Bruce and Anne arrived early. They planned to help Nina. Glen helped Nina.",
+    "turns": [
+      {"question":"Who helped Nina?","action":"ANSWER","values":["Glen"],"sentences":[3],"category":"actual"},
+      {"question":"Who did Glen help?","action":"ANSWER","values":["Nina"],"sentences":[3],"category":"recipient"},
+      {"question":"Who offered to help Nina?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who planned to help Nina?","action":"ANSWER","values":["Bruce","Anne"],"sentences":[1,2],"category":"plan"}
+    ]
+  },
+  {
+    "id": "P16-d",
+    "family": "P16",
+    "text": "Glen and Anne arrived early. They helped Bruce. Anne offered to help Nina.",
+    "turns": [
+      {"question":"Who helped Nina?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Glen help?","action":"ANSWER","values":["Bruce"],"sentences":[1,2],"category":"recipient"},
+      {"question":"Who offered to help Nina?","action":"ANSWER","values":["Anne"],"sentences":[3],"category":"offer"},
+      {"question":"Who planned to help Nina?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"}
+    ]
+  },
+  {
+    "id": "P17-a",
+    "family": "P17",
+    "text": "Bill said Evan helped Kate. Mary said Evan helped Kate.",
+    "turns": [
+      {"question":"Who said that Evan helped Kate?","action":"ANSWER","values":["Bill","Mary"],"sentences":[1,2],"category":"speaker"},
+      {"question":"Who did Bill say helped Kate?","action":"ANSWER","values":["Evan"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who did Mary say helped Kate?","action":"ANSWER","values":["Evan"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who helped Kate?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P17-b",
+    "family": "P17",
+    "text": "Mary said Evan helped Kate. Bill said Alice helped Kate.",
+    "turns": [
+      {"question":"Who said that Evan helped Kate?","action":"ANSWER","values":["Mary"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Bill say helped Kate?","action":"ANSWER","values":["Alice"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who did Mary say helped Kate?","action":"ANSWER","values":["Evan"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who helped Kate?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P17-c",
+    "family": "P17",
+    "text": "Mary and Bill said Alice helped Kate. Evan helped Kate.",
+    "turns": [
+      {"question":"Who said that Evan helped Kate?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Bill say helped Kate?","action":"ANSWER","values":["Alice"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who did Mary say helped Kate?","action":"ANSWER","values":["Alice"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who helped Kate?","action":"ANSWER","values":["Evan"],"sentences":[2],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P17-d",
+    "family": "P17",
+    "text": "Alice said Evan helped Kate. Bill said Evan helped Kate. Mary helped Kate.",
+    "turns": [
+      {"question":"Who said that Evan helped Kate?","action":"ANSWER","values":["Alice","Bill"],"sentences":[1,2],"category":"speaker"},
+      {"question":"Who did Bill say helped Kate?","action":"ANSWER","values":["Evan"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who did Mary say helped Kate?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who helped Kate?","action":"ANSWER","values":["Mary"],"sentences":[3],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P18-a",
+    "family": "P18",
+    "text": "Blake helped Jean on Monday. Blake helped Scott on Tuesday.",
+    "turns": [
+      {"question":"Who did Blake help?","action":"ANSWER","values":["Jean","Scott"],"sentences":[1,2],"category":"recipient"},
+      {"question":"Who helped Jean?","action":"ANSWER","values":["Blake"],"sentences":[1],"category":"actual"},
+      {"question":"Who helped Scott?","action":"ANSWER","values":["Blake"],"sentences":[2],"category":"actual"},
+      {"question":"Who did Jean help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P18-b",
+    "family": "P18",
+    "text": "Jean helped Scott on Monday. On Tuesday, Blake helped Scott.",
+    "turns": [
+      {"question":"Who did Blake help?","action":"ANSWER","values":["Scott"],"sentences":[2],"category":"recipient"},
+      {"question":"Who helped Jean?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who helped Scott?","action":"ANSWER","values":["Jean","Blake"],"sentences":[1,2],"category":"actual"},
+      {"question":"Who did Jean help?","action":"ANSWER","values":["Scott"],"sentences":[1],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P18-c",
+    "family": "P18",
+    "text": "Scott helped Jean on Monday. On Tuesday, Jean helped Blake.",
+    "turns": [
+      {"question":"Who did Blake help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who helped Jean?","action":"ANSWER","values":["Scott"],"sentences":[1],"category":"actual"},
+      {"question":"Who helped Scott?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Jean help?","action":"ANSWER","values":["Blake"],"sentences":[2],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P18-d",
+    "family": "P18",
+    "text": "On Monday, Blake and Scott helped Jean. On Tuesday, Jean helped Scott and Blake.",
+    "turns": [
+      {"question":"Who did Blake help?","action":"ANSWER","values":["Jean"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped Jean?","action":"ANSWER","values":["Blake","Scott"],"sentences":[1],"category":"actual"},
+      {"question":"Who helped Scott?","action":"ANSWER","values":["Jean"],"sentences":[2],"category":"actual"},
+      {"question":"Who did Jean help?","action":"ANSWER","values":["Scott","Blake"],"sentences":[2],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P19-a",
+    "family": "P19",
+    "text": "“Dora helped Zane,” Vince said.",
+    "turns": [
+      {"question":"Who helped Zane?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who said that Dora helped Zane?","action":"ANSWER","values":["Vince"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Vince say helped Zane?","action":"ANSWER","values":["Dora"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who did Dora help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P19-b",
+    "family": "P19",
+    "text": "“Vince helped Zane,” Dora said. Dora helped Zane.",
+    "turns": [
+      {"question":"Who helped Zane?","action":"ANSWER","values":["Dora"],"sentences":[2],"category":"actual"},
+      {"question":"Who said that Dora helped Zane?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Vince say helped Zane?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who did Dora help?","action":"ANSWER","values":["Zane"],"sentences":[2],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P19-c",
+    "family": "P19",
+    "text": "“Dora helped Zane,” said Greg and Vince. Dora helped Greg.",
+    "turns": [
+      {"question":"Who helped Zane?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who said that Dora helped Zane?","action":"ANSWER","values":["Greg","Vince"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Vince say helped Zane?","action":"ANSWER","values":["Dora"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who did Dora help?","action":"ANSWER","values":["Greg"],"sentences":[2],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P19-d",
+    "family": "P19",
+    "text": "“Greg and Nancy helped Zane,” Vince said. Zane was helped by Greg.",
+    "turns": [
+      {"question":"Who helped Zane?","action":"ANSWER","values":["Greg"],"sentences":[2],"category":"actual"},
+      {"question":"Who said that Dora helped Zane?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Vince say helped Zane?","action":"ANSWER","values":["Greg","Nancy"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who did Dora help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P20-a",
+    "family": "P20",
+    "text": "Rosa said that Nell helped Todd. Todd helped Rosa.",
+    "turns": [
+      {"question":"Who did Rosa say helped Todd?","action":"ANSWER","values":["Nell"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who did Rosa say helped Nell?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who said that Nell helped Todd?","action":"ANSWER","values":["Rosa"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Todd help?","action":"ANSWER","values":["Rosa"],"sentences":[2],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P20-b",
+    "family": "P20",
+    "text": "Rosa said that Todd helped Nell. Todd helped Nell and Rosa.",
+    "turns": [
+      {"question":"Who did Rosa say helped Todd?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who did Rosa say helped Nell?","action":"ANSWER","values":["Todd"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who said that Nell helped Todd?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Todd help?","action":"ANSWER","values":["Nell","Rosa"],"sentences":[2],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P20-c",
+    "family": "P20",
+    "text": "Henry said that Nell helped Todd. Rosa said that Henry helped Nell.",
+    "turns": [
+      {"question":"Who did Rosa say helped Todd?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who did Rosa say helped Nell?","action":"ANSWER","values":["Henry"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who said that Nell helped Todd?","action":"ANSWER","values":["Henry"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Todd help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P20-d",
+    "family": "P20",
+    "text": "Rosa and Henry said that Todd helped Nell. Rosa said that Nell helped Todd.",
+    "turns": [
+      {"question":"Who did Rosa say helped Todd?","action":"ANSWER","values":["Nell"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who did Rosa say helped Nell?","action":"ANSWER","values":["Todd"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who said that Nell helped Todd?","action":"ANSWER","values":["Rosa"],"sentences":[2],"category":"speaker"},
+      {"question":"Who did Todd help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P21-a",
+    "family": "P21",
+    "text": "Karl and Jo offered to help Abby and Pete. Jo planned to help Pete.",
+    "turns": [
+      {"question":"Who planned to help Abby?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"},
+      {"question":"Who offered to help Abby?","action":"ANSWER","values":["Karl","Jo"],"sentences":[1],"category":"offer"},
+      {"question":"Who planned to help Pete?","action":"ANSWER","values":["Jo"],"sentences":[2],"category":"plan"},
+      {"question":"Who helped Abby?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P21-b",
+    "family": "P21",
+    "text": "Jo planned to help Abby and Pete. Karl helped Abby.",
+    "turns": [
+      {"question":"Who planned to help Abby?","action":"ANSWER","values":["Jo"],"sentences":[1],"category":"plan"},
+      {"question":"Who offered to help Abby?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who planned to help Pete?","action":"ANSWER","values":["Jo"],"sentences":[1],"category":"plan"},
+      {"question":"Who helped Abby?","action":"ANSWER","values":["Karl"],"sentences":[2],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P21-c",
+    "family": "P21",
+    "text": "Abby offered to help Pete. Pete and Karl planned to help Abby.",
+    "turns": [
+      {"question":"Who planned to help Abby?","action":"ANSWER","values":["Pete","Karl"],"sentences":[2],"category":"plan"},
+      {"question":"Who offered to help Abby?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who planned to help Pete?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"},
+      {"question":"Who helped Abby?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P21-d",
+    "family": "P21",
+    "text": "Pete offered to help Abby. Karl planned to help Pete. Abby was helped by Jo and Pete.",
+    "turns": [
+      {"question":"Who planned to help Abby?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"},
+      {"question":"Who offered to help Abby?","action":"ANSWER","values":["Pete"],"sentences":[1],"category":"offer"},
+      {"question":"Who planned to help Pete?","action":"ANSWER","values":["Karl"],"sentences":[2],"category":"plan"},
+      {"question":"Who helped Abby?","action":"ANSWER","values":["Jo","Pete"],"sentences":[3],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P22-a",
+    "family": "P22",
+    "text": "Kyle was helped by Lee. Jill reported that Luis helped Kyle.",
+    "turns": [
+      {"question":"Who helped Kyle?","action":"ANSWER","values":["Lee"],"sentences":[1],"category":"actual"},
+      {"question":"According to Jill, who helped Kyle?","action":"ANSWER","values":["Luis"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who reported that Luis helped Kyle?","action":"ANSWER","values":["Jill"],"sentences":[2],"category":"speaker"},
+      {"question":"Who did Luis help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P22-b",
+    "family": "P22",
+    "text": "Jill reported that Lee helped Kyle. Kyle and Lee were helped by Luis.",
+    "turns": [
+      {"question":"Who helped Kyle?","action":"ANSWER","values":["Luis"],"sentences":[2],"category":"actual"},
+      {"question":"According to Jill, who helped Kyle?","action":"ANSWER","values":["Lee"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who reported that Luis helped Kyle?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Luis help?","action":"ANSWER","values":["Kyle","Lee"],"sentences":[2],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P22-c",
+    "family": "P22",
+    "text": "Lee and Jill reported that Luis helped Kyle. Luis was helped by Kyle.",
+    "turns": [
+      {"question":"Who helped Kyle?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"According to Jill, who helped Kyle?","action":"ANSWER","values":["Luis"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who reported that Luis helped Kyle?","action":"ANSWER","values":["Lee","Jill"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Luis help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P22-d",
+    "family": "P22",
+    "text": "Jill and Luis were helped by Lee. Lee reported that Luis helped Kyle.",
+    "turns": [
+      {"question":"Who helped Kyle?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"According to Jill, who helped Kyle?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who reported that Luis helped Kyle?","action":"ANSWER","values":["Lee"],"sentences":[2],"category":"speaker"},
+      {"question":"Who did Luis help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "P23-a",
+    "family": "P23",
+    "text": "Gail said Simon helped Rachel. Ted offered to help Rachel. Simon helped Rachel.",
+    "turns": [
+      {"question":"Who helped Rachel?","action":"ANSWER","values":["Simon"],"sentences":[3],"category":"actual"},
+      {"question":"Who said that Simon helped Rachel?","action":"ANSWER","values":["Gail"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Gail say helped Rachel?","action":"ANSWER","values":["Simon"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who offered to help Rachel?","action":"ANSWER","values":["Ted"],"sentences":[2],"category":"offer"}
+    ]
+  },
+  {
+    "id": "P23-b",
+    "family": "P23",
+    "text": "Simon offered to help Rachel. Ted and Gail said Simon helped Rachel.",
+    "turns": [
+      {"question":"Who helped Rachel?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who said that Simon helped Rachel?","action":"ANSWER","values":["Ted","Gail"],"sentences":[2],"category":"speaker"},
+      {"question":"Who did Gail say helped Rachel?","action":"ANSWER","values":["Simon"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who offered to help Rachel?","action":"ANSWER","values":["Simon"],"sentences":[1],"category":"offer"}
+    ]
+  },
+  {
+    "id": "P23-c",
+    "family": "P23",
+    "text": "Ted helped Rachel. Gail said that Ted helped Rachel. Simon and Gail offered to help Rachel.",
+    "turns": [
+      {"question":"Who helped Rachel?","action":"ANSWER","values":["Ted"],"sentences":[1],"category":"actual"},
+      {"question":"Who said that Simon helped Rachel?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Gail say helped Rachel?","action":"ANSWER","values":["Ted"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who offered to help Rachel?","action":"ANSWER","values":["Simon","Gail"],"sentences":[3],"category":"offer"}
+    ]
+  },
+  {
+    "id": "P23-d",
+    "family": "P23",
+    "text": "Gail helped Rachel. Ted said Simon helped Rachel.",
+    "turns": [
+      {"question":"Who helped Rachel?","action":"ANSWER","values":["Gail"],"sentences":[1],"category":"actual"},
+      {"question":"Who said that Simon helped Rachel?","action":"ANSWER","values":["Ted"],"sentences":[2],"category":"speaker"},
+      {"question":"Who did Gail say helped Rachel?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who offered to help Rachel?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"}
+    ]
+  },
+  {
+    "id": "P24-a",
+    "family": "P24",
+    "text": "Helen said Robin helped Jack. Pat planned to help Jack. Robin helped Pat. Jack helped Helen.",
+    "turns": [
+      {"question":"Who did Helen say helped Jack?","action":"ANSWER","values":["Robin"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who planned to help Jack?","action":"ANSWER","values":["Pat"],"sentences":[2],"category":"plan"},
+      {"question":"Who did Robin help?","action":"ANSWER","values":["Pat"],"sentences":[3],"category":"recipient"},
+      {"question":"Who helped Jack?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P24-b",
+    "family": "P24",
+    "text": "Robin and Pat helped Jack. Helen said that Pat helped Jack. Jack planned to help Helen.",
+    "turns": [
+      {"question":"Who did Helen say helped Jack?","action":"ANSWER","values":["Pat"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who planned to help Jack?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"},
+      {"question":"Who did Robin help?","action":"ANSWER","values":["Jack"],"sentences":[1],"category":"recipient"},
+      {"question":"Who helped Jack?","action":"ANSWER","values":["Robin","Pat"],"sentences":[1],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P24-c",
+    "family": "P24",
+    "text": "Robin planned to help Jack. Pat helped Helen. Helen said Pat and Robin helped Jack. Helen helped Jack.",
+    "turns": [
+      {"question":"Who did Helen say helped Jack?","action":"ANSWER","values":["Pat","Robin"],"sentences":[3],"category":"actor_report"},
+      {"question":"Who planned to help Jack?","action":"ANSWER","values":["Robin"],"sentences":[1],"category":"plan"},
+      {"question":"Who did Robin help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who helped Jack?","action":"ANSWER","values":["Helen"],"sentences":[4],"category":"actual"}
+    ]
+  },
+  {
+    "id": "P24-d",
+    "family": "P24",
+    "text": "Jack helped Robin. Robin helped Helen and Pat. Helen and Pat planned to help Jack. Pat said Helen helped Jack.",
+    "turns": [
+      {"question":"Who did Helen say helped Jack?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who planned to help Jack?","action":"ANSWER","values":["Helen","Pat"],"sentences":[3],"category":"plan"},
+      {"question":"Who did Robin help?","action":"ANSWER","values":["Helen","Pat"],"sentences":[2],"category":"recipient"},
+      {"question":"Who helped Jack?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  }
+]

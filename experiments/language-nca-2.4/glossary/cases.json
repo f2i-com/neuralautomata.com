@@ -1,0 +1,4562 @@
+[
+  {
+    "id": "G01",
+    "term": "daxed",
+    "inverse": false,
+    "definition": "A daxed B means A helped B.",
+    "teaching": "Tara daxed Leon.",
+    "equivalent": "Tara helped Leon.",
+    "cases": [
+      {
+        "id": "G01-direct",
+        "kind": "direct",
+        "text": "Yesterday, Ada daxed Finn. Ada lives in Lima.",
+        "actor": "Ada",
+        "target": "Finn",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Finn?",
+            "action": "ANSWER",
+            "values": [
+              "Ada"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Ada help?",
+            "action": "ANSWER",
+            "values": [
+              "Finn"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Ada?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ada live?",
+            "action": "ANSWER",
+            "values": [
+              "Lima"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G01-swap",
+        "kind": "swap",
+        "text": "Ada lives in Lima. Finn daxed Ada.",
+        "actor": "Finn",
+        "target": "Ada",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Ada?",
+            "action": "ANSWER",
+            "values": [
+              "Finn"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Finn help?",
+            "action": "ANSWER",
+            "values": [
+              "Ada"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Finn?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ada live?",
+            "action": "ANSWER",
+            "values": [
+              "Lima"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G01-offer",
+        "kind": "offer",
+        "text": "Ada offered to dax Finn. Ada lives in Lima.",
+        "actor": "Ada",
+        "target": "Finn",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Finn?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Ada help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Ada?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ada live?",
+            "action": "ANSWER",
+            "values": [
+              "Lima"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G01-untaught",
+        "kind": "untaught",
+        "text": "Ada lives in Lima. Ada jorped Finn.",
+        "actor": "Ada",
+        "target": "Finn",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Finn?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Ada help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Ada?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ada live?",
+            "action": "ANSWER",
+            "values": [
+              "Lima"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G02",
+    "term": "norped",
+    "inverse": true,
+    "definition": "A norped B means B helped A.",
+    "teaching": "Tara norped Leon.",
+    "equivalent": "Leon helped Tara.",
+    "cases": [
+      {
+        "id": "G02-direct",
+        "kind": "direct",
+        "text": "Téo lives in Cork. Téo norped Mae.",
+        "actor": "Mae",
+        "target": "Téo",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Téo?",
+            "action": "ANSWER",
+            "values": [
+              "Mae"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Mae help?",
+            "action": "ANSWER",
+            "values": [
+              "Téo"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Mae?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Téo live?",
+            "action": "ANSWER",
+            "values": [
+              "Cork"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G02-swap",
+        "kind": "swap",
+        "text": "Mae norped Téo. Téo lives in Cork.",
+        "actor": "Téo",
+        "target": "Mae",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Mae?",
+            "action": "ANSWER",
+            "values": [
+              "Téo"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Téo help?",
+            "action": "ANSWER",
+            "values": [
+              "Mae"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Téo?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Téo live?",
+            "action": "ANSWER",
+            "values": [
+              "Cork"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G02-offer",
+        "kind": "offer",
+        "text": "Téo lives in Cork. Téo offered to norp Mae.",
+        "actor": "Mae",
+        "target": "Téo",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Téo?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Mae help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Mae?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Téo live?",
+            "action": "ANSWER",
+            "values": [
+              "Cork"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G02-untaught",
+        "kind": "untaught",
+        "text": "Téo dremed Mae. Téo lives in Cork.",
+        "actor": "Mae",
+        "target": "Téo",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Téo?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Mae help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Mae?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Téo live?",
+            "action": "ANSWER",
+            "values": [
+              "Cork"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G03",
+    "term": "plimed",
+    "inverse": false,
+    "definition": "A plimed B means A helped B.",
+    "teaching": "Tara plimed Leon.",
+    "equivalent": "Tara helped Leon.",
+    "cases": [
+      {
+        "id": "G03-direct",
+        "kind": "direct",
+        "text": "Last Friday, Jia plimed Kian. Jia lives in Kyoto.",
+        "actor": "Jia",
+        "target": "Kian",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Kian?",
+            "action": "ANSWER",
+            "values": [
+              "Jia"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Jia help?",
+            "action": "ANSWER",
+            "values": [
+              "Kian"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Jia?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Jia live?",
+            "action": "ANSWER",
+            "values": [
+              "Kyoto"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G03-swap",
+        "kind": "swap",
+        "text": "Jia lives in Kyoto. Kian plimed Jia.",
+        "actor": "Kian",
+        "target": "Jia",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Jia?",
+            "action": "ANSWER",
+            "values": [
+              "Kian"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Kian help?",
+            "action": "ANSWER",
+            "values": [
+              "Jia"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Kian?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Jia live?",
+            "action": "ANSWER",
+            "values": [
+              "Kyoto"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G03-offer",
+        "kind": "offer",
+        "text": "Jia offered to plim Kian. Jia lives in Kyoto.",
+        "actor": "Jia",
+        "target": "Kian",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Kian?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Jia help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Jia?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Jia live?",
+            "action": "ANSWER",
+            "values": [
+              "Kyoto"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G03-untaught",
+        "kind": "untaught",
+        "text": "Jia lives in Kyoto. Jia velked Kian.",
+        "actor": "Jia",
+        "target": "Kian",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Kian?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Jia help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Jia?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Jia live?",
+            "action": "ANSWER",
+            "values": [
+              "Kyoto"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G04",
+    "term": "vezzed",
+    "inverse": true,
+    "definition": "A vezzed B means B helped A.",
+    "teaching": "Tara vezzed Leon.",
+    "equivalent": "Leon helped Tara.",
+    "cases": [
+      {
+        "id": "G04-direct",
+        "kind": "direct",
+        "text": "Ray lives in Perth. At noon, Ray vezzed Emi.",
+        "actor": "Emi",
+        "target": "Ray",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Ray?",
+            "action": "ANSWER",
+            "values": [
+              "Emi"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Emi help?",
+            "action": "ANSWER",
+            "values": [
+              "Ray"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Emi?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ray live?",
+            "action": "ANSWER",
+            "values": [
+              "Perth"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G04-swap",
+        "kind": "swap",
+        "text": "Emi vezzed Ray. Ray lives in Perth.",
+        "actor": "Ray",
+        "target": "Emi",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Emi?",
+            "action": "ANSWER",
+            "values": [
+              "Ray"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Ray help?",
+            "action": "ANSWER",
+            "values": [
+              "Emi"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Ray?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ray live?",
+            "action": "ANSWER",
+            "values": [
+              "Perth"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G04-offer",
+        "kind": "offer",
+        "text": "Ray lives in Perth. Ray offered to vezz Emi.",
+        "actor": "Emi",
+        "target": "Ray",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Ray?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Emi help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Emi?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ray live?",
+            "action": "ANSWER",
+            "values": [
+              "Perth"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G04-untaught",
+        "kind": "untaught",
+        "text": "Ray sponked Emi. Ray lives in Perth.",
+        "actor": "Emi",
+        "target": "Ray",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Ray?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Emi help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Emi?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ray live?",
+            "action": "ANSWER",
+            "values": [
+              "Perth"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G05",
+    "term": "flarned",
+    "inverse": false,
+    "definition": "A flarned B means A helped B.",
+    "teaching": "Tara flarned Leon.",
+    "equivalent": "Tara helped Leon.",
+    "cases": [
+      {
+        "id": "G05-direct",
+        "kind": "direct",
+        "text": "Noa flarned Xavi. Noa lives in Rome.",
+        "actor": "Noa",
+        "target": "Xavi",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Xavi?",
+            "action": "ANSWER",
+            "values": [
+              "Noa"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Noa help?",
+            "action": "ANSWER",
+            "values": [
+              "Xavi"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Noa?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Noa live?",
+            "action": "ANSWER",
+            "values": [
+              "Rome"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G05-swap",
+        "kind": "swap",
+        "text": "Noa lives in Rome. Xavi flarned Noa.",
+        "actor": "Xavi",
+        "target": "Noa",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Noa?",
+            "action": "ANSWER",
+            "values": [
+              "Xavi"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Xavi help?",
+            "action": "ANSWER",
+            "values": [
+              "Noa"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Xavi?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Noa live?",
+            "action": "ANSWER",
+            "values": [
+              "Rome"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G05-offer",
+        "kind": "offer",
+        "text": "Noa offered to flarn Xavi. Noa lives in Rome.",
+        "actor": "Noa",
+        "target": "Xavi",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Xavi?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Noa help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Noa?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Noa live?",
+            "action": "ANSWER",
+            "values": [
+              "Rome"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G05-untaught",
+        "kind": "untaught",
+        "text": "Noa lives in Rome. Noa fesked Xavi.",
+        "actor": "Noa",
+        "target": "Xavi",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Xavi?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Noa help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Noa?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Noa live?",
+            "action": "ANSWER",
+            "values": [
+              "Rome"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G06",
+    "term": "brelked",
+    "inverse": true,
+    "definition": "A brelked B means B helped A.",
+    "teaching": "Tara brelked Leon.",
+    "equivalent": "Leon helped Tara.",
+    "cases": [
+      {
+        "id": "G06-direct",
+        "kind": "direct",
+        "text": "Lin lives in Riga. On Tuesday, Lin brelked Alex.",
+        "actor": "Alex",
+        "target": "Lin",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Lin?",
+            "action": "ANSWER",
+            "values": [
+              "Alex"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Alex help?",
+            "action": "ANSWER",
+            "values": [
+              "Lin"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Alex?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Lin live?",
+            "action": "ANSWER",
+            "values": [
+              "Riga"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G06-swap",
+        "kind": "swap",
+        "text": "Alex brelked Lin. Lin lives in Riga.",
+        "actor": "Lin",
+        "target": "Alex",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Alex?",
+            "action": "ANSWER",
+            "values": [
+              "Lin"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Lin help?",
+            "action": "ANSWER",
+            "values": [
+              "Alex"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Lin?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Lin live?",
+            "action": "ANSWER",
+            "values": [
+              "Riga"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G06-offer",
+        "kind": "offer",
+        "text": "Lin lives in Riga. Lin offered to brelk Alex.",
+        "actor": "Alex",
+        "target": "Lin",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Lin?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Alex help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Alex?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Lin live?",
+            "action": "ANSWER",
+            "values": [
+              "Riga"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G06-untaught",
+        "kind": "untaught",
+        "text": "Lin nuved Alex. Lin lives in Riga.",
+        "actor": "Alex",
+        "target": "Lin",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Lin?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Alex help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Alex?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Lin live?",
+            "action": "ANSWER",
+            "values": [
+              "Riga"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G07",
+    "term": "wuged",
+    "inverse": false,
+    "definition": "A wuged B means A helped B.",
+    "teaching": "Tara wuged Leon.",
+    "equivalent": "Tara helped Leon.",
+    "cases": [
+      {
+        "id": "G07-direct",
+        "kind": "direct",
+        "text": "Finally, Otto wuged Zara. Otto lives in York.",
+        "actor": "Otto",
+        "target": "Zara",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Zara?",
+            "action": "ANSWER",
+            "values": [
+              "Otto"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Otto help?",
+            "action": "ANSWER",
+            "values": [
+              "Zara"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Otto?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Otto live?",
+            "action": "ANSWER",
+            "values": [
+              "York"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G07-swap",
+        "kind": "swap",
+        "text": "Otto lives in York. Zara wuged Otto.",
+        "actor": "Zara",
+        "target": "Otto",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Otto?",
+            "action": "ANSWER",
+            "values": [
+              "Zara"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Zara help?",
+            "action": "ANSWER",
+            "values": [
+              "Otto"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Zara?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Otto live?",
+            "action": "ANSWER",
+            "values": [
+              "York"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G07-offer",
+        "kind": "offer",
+        "text": "Otto offered to wug Zara. Otto lives in York.",
+        "actor": "Otto",
+        "target": "Zara",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Zara?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Otto help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Otto?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Otto live?",
+            "action": "ANSWER",
+            "values": [
+              "York"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G07-untaught",
+        "kind": "untaught",
+        "text": "Otto lives in York. Otto dilked Zara.",
+        "actor": "Otto",
+        "target": "Zara",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Zara?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Otto help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Otto?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Otto live?",
+            "action": "ANSWER",
+            "values": [
+              "York"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G08",
+    "term": "preled",
+    "inverse": true,
+    "definition": "A preled B means B helped A.",
+    "teaching": "Tara preled Leon.",
+    "equivalent": "Leon helped Tara.",
+    "cases": [
+      {
+        "id": "G08-direct",
+        "kind": "direct",
+        "text": "Etta lives in Sydney. That evening, Etta preled Pia.",
+        "actor": "Pia",
+        "target": "Etta",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Etta?",
+            "action": "ANSWER",
+            "values": [
+              "Pia"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Pia help?",
+            "action": "ANSWER",
+            "values": [
+              "Etta"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Pia?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Etta live?",
+            "action": "ANSWER",
+            "values": [
+              "Sydney"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G08-swap",
+        "kind": "swap",
+        "text": "Pia preled Etta. Etta lives in Sydney.",
+        "actor": "Etta",
+        "target": "Pia",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Pia?",
+            "action": "ANSWER",
+            "values": [
+              "Etta"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Etta help?",
+            "action": "ANSWER",
+            "values": [
+              "Pia"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Etta?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Etta live?",
+            "action": "ANSWER",
+            "values": [
+              "Sydney"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G08-offer",
+        "kind": "offer",
+        "text": "Etta lives in Sydney. Etta offered to prel Pia.",
+        "actor": "Pia",
+        "target": "Etta",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Etta?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Pia help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Pia?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Etta live?",
+            "action": "ANSWER",
+            "values": [
+              "Sydney"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G08-untaught",
+        "kind": "untaught",
+        "text": "Etta frived Pia. Etta lives in Sydney.",
+        "actor": "Pia",
+        "target": "Etta",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Etta?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Pia help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Pia?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Etta live?",
+            "action": "ANSWER",
+            "values": [
+              "Sydney"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G09",
+    "term": "zinded",
+    "inverse": false,
+    "definition": "A zinded B means A helped B.",
+    "teaching": "Tara zinded Leon.",
+    "equivalent": "Tara helped Leon.",
+    "cases": [
+      {
+        "id": "G09-direct",
+        "kind": "direct",
+        "text": "Mia zinded Kit. Mia lives in Prague.",
+        "actor": "Mia",
+        "target": "Kit",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Kit?",
+            "action": "ANSWER",
+            "values": [
+              "Mia"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Mia help?",
+            "action": "ANSWER",
+            "values": [
+              "Kit"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Mia?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Mia live?",
+            "action": "ANSWER",
+            "values": [
+              "Prague"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G09-swap",
+        "kind": "swap",
+        "text": "Mia lives in Prague. Kit zinded Mia.",
+        "actor": "Kit",
+        "target": "Mia",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Mia?",
+            "action": "ANSWER",
+            "values": [
+              "Kit"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Kit help?",
+            "action": "ANSWER",
+            "values": [
+              "Mia"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Kit?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Mia live?",
+            "action": "ANSWER",
+            "values": [
+              "Prague"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G09-offer",
+        "kind": "offer",
+        "text": "Mia offered to zind Kit. Mia lives in Prague.",
+        "actor": "Mia",
+        "target": "Kit",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Kit?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Mia help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Mia?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Mia live?",
+            "action": "ANSWER",
+            "values": [
+              "Prague"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G09-untaught",
+        "kind": "untaught",
+        "text": "Mia lives in Prague. Mia tebbed Kit.",
+        "actor": "Mia",
+        "target": "Kit",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Kit?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Mia help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Mia?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Mia live?",
+            "action": "ANSWER",
+            "values": [
+              "Prague"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G10",
+    "term": "toved",
+    "inverse": true,
+    "definition": "A toved B means B helped A.",
+    "teaching": "Tara toved Leon.",
+    "equivalent": "Leon helped Tara.",
+    "cases": [
+      {
+        "id": "G10-direct",
+        "kind": "direct",
+        "text": "Inez lives in Brno. Last night, Inez toved Vik.",
+        "actor": "Vik",
+        "target": "Inez",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Inez?",
+            "action": "ANSWER",
+            "values": [
+              "Vik"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Vik help?",
+            "action": "ANSWER",
+            "values": [
+              "Inez"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Vik?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Inez live?",
+            "action": "ANSWER",
+            "values": [
+              "Brno"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G10-swap",
+        "kind": "swap",
+        "text": "Vik toved Inez. Inez lives in Brno.",
+        "actor": "Inez",
+        "target": "Vik",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Vik?",
+            "action": "ANSWER",
+            "values": [
+              "Inez"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Inez help?",
+            "action": "ANSWER",
+            "values": [
+              "Vik"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Inez?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Inez live?",
+            "action": "ANSWER",
+            "values": [
+              "Brno"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G10-offer",
+        "kind": "offer",
+        "text": "Inez lives in Brno. Inez offered to tov Vik.",
+        "actor": "Vik",
+        "target": "Inez",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Inez?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Vik help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Vik?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Inez live?",
+            "action": "ANSWER",
+            "values": [
+              "Brno"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G10-untaught",
+        "kind": "untaught",
+        "text": "Inez zolped Vik. Inez lives in Brno.",
+        "actor": "Vik",
+        "target": "Inez",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Inez?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Vik help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Vik?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Inez live?",
+            "action": "ANSWER",
+            "values": [
+              "Brno"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G11",
+    "term": "klimed",
+    "inverse": false,
+    "definition": "A klimed B means A helped B.",
+    "teaching": "Tara klimed Leon.",
+    "equivalent": "Tara helped Leon.",
+    "cases": [
+      {
+        "id": "G11-direct",
+        "kind": "direct",
+        "text": "At sunrise, Uma klimed Finnley. Uma lives in Paris.",
+        "actor": "Uma",
+        "target": "Finnley",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Finnley?",
+            "action": "ANSWER",
+            "values": [
+              "Uma"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Uma help?",
+            "action": "ANSWER",
+            "values": [
+              "Finnley"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Uma?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Uma live?",
+            "action": "ANSWER",
+            "values": [
+              "Paris"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G11-swap",
+        "kind": "swap",
+        "text": "Uma lives in Paris. Finnley klimed Uma.",
+        "actor": "Finnley",
+        "target": "Uma",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Uma?",
+            "action": "ANSWER",
+            "values": [
+              "Finnley"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Finnley help?",
+            "action": "ANSWER",
+            "values": [
+              "Uma"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Finnley?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Uma live?",
+            "action": "ANSWER",
+            "values": [
+              "Paris"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G11-offer",
+        "kind": "offer",
+        "text": "Uma offered to klim Finnley. Uma lives in Paris.",
+        "actor": "Uma",
+        "target": "Finnley",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Finnley?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Uma help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Uma?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Uma live?",
+            "action": "ANSWER",
+            "values": [
+              "Paris"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G11-untaught",
+        "kind": "untaught",
+        "text": "Uma lives in Paris. Uma drasked Finnley.",
+        "actor": "Uma",
+        "target": "Finnley",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Finnley?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Uma help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Uma?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Uma live?",
+            "action": "ANSWER",
+            "values": [
+              "Paris"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G12",
+    "term": "jorped",
+    "inverse": true,
+    "definition": "A jorped B means B helped A.",
+    "teaching": "Tara jorped Leon.",
+    "equivalent": "Leon helped Tara.",
+    "cases": [
+      {
+        "id": "G12-direct",
+        "kind": "direct",
+        "text": "Iris lives in Oslo. Later, Iris jorped Rafe.",
+        "actor": "Rafe",
+        "target": "Iris",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Iris?",
+            "action": "ANSWER",
+            "values": [
+              "Rafe"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Rafe help?",
+            "action": "ANSWER",
+            "values": [
+              "Iris"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Rafe?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Iris live?",
+            "action": "ANSWER",
+            "values": [
+              "Oslo"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G12-swap",
+        "kind": "swap",
+        "text": "Rafe jorped Iris. Iris lives in Oslo.",
+        "actor": "Iris",
+        "target": "Rafe",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Rafe?",
+            "action": "ANSWER",
+            "values": [
+              "Iris"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Iris help?",
+            "action": "ANSWER",
+            "values": [
+              "Rafe"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Iris?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Iris live?",
+            "action": "ANSWER",
+            "values": [
+              "Oslo"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G12-offer",
+        "kind": "offer",
+        "text": "Iris lives in Oslo. Iris offered to jorp Rafe.",
+        "actor": "Rafe",
+        "target": "Iris",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Iris?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Rafe help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Rafe?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Iris live?",
+            "action": "ANSWER",
+            "values": [
+              "Oslo"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G12-untaught",
+        "kind": "untaught",
+        "text": "Iris glived Rafe. Iris lives in Oslo.",
+        "actor": "Rafe",
+        "target": "Iris",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Iris?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Rafe help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Rafe?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Iris live?",
+            "action": "ANSWER",
+            "values": [
+              "Oslo"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G13",
+    "term": "dremed",
+    "inverse": false,
+    "definition": "A dremed B means A helped B.",
+    "teaching": "Tara dremed Leon.",
+    "equivalent": "Tara helped Leon.",
+    "cases": [
+      {
+        "id": "G13-direct",
+        "kind": "direct",
+        "text": "Ida dremed Max. Ida lives in Bath.",
+        "actor": "Ida",
+        "target": "Max",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Max?",
+            "action": "ANSWER",
+            "values": [
+              "Ida"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Ida help?",
+            "action": "ANSWER",
+            "values": [
+              "Max"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Ida?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ida live?",
+            "action": "ANSWER",
+            "values": [
+              "Bath"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G13-swap",
+        "kind": "swap",
+        "text": "Ida lives in Bath. Max dremed Ida.",
+        "actor": "Max",
+        "target": "Ida",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Ida?",
+            "action": "ANSWER",
+            "values": [
+              "Max"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Max help?",
+            "action": "ANSWER",
+            "values": [
+              "Ida"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Max?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ida live?",
+            "action": "ANSWER",
+            "values": [
+              "Bath"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G13-offer",
+        "kind": "offer",
+        "text": "Ida offered to drem Max. Ida lives in Bath.",
+        "actor": "Ida",
+        "target": "Max",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Max?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Ida help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Ida?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ida live?",
+            "action": "ANSWER",
+            "values": [
+              "Bath"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G13-untaught",
+        "kind": "untaught",
+        "text": "Ida lives in Bath. Ida zorped Max.",
+        "actor": "Ida",
+        "target": "Max",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Max?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Ida help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Ida?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ida live?",
+            "action": "ANSWER",
+            "values": [
+              "Bath"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G14",
+    "term": "velked",
+    "inverse": true,
+    "definition": "A velked B means B helped A.",
+    "teaching": "Tara velked Leon.",
+    "equivalent": "Leon helped Tara.",
+    "cases": [
+      {
+        "id": "G14-direct",
+        "kind": "direct",
+        "text": "Bo lives in Rennes. In the afternoon, Bo velked Jess.",
+        "actor": "Jess",
+        "target": "Bo",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Bo?",
+            "action": "ANSWER",
+            "values": [
+              "Jess"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Jess help?",
+            "action": "ANSWER",
+            "values": [
+              "Bo"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Jess?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Bo live?",
+            "action": "ANSWER",
+            "values": [
+              "Rennes"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G14-swap",
+        "kind": "swap",
+        "text": "Jess velked Bo. Bo lives in Rennes.",
+        "actor": "Bo",
+        "target": "Jess",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Jess?",
+            "action": "ANSWER",
+            "values": [
+              "Bo"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Bo help?",
+            "action": "ANSWER",
+            "values": [
+              "Jess"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Bo?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Bo live?",
+            "action": "ANSWER",
+            "values": [
+              "Rennes"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G14-offer",
+        "kind": "offer",
+        "text": "Bo lives in Rennes. Bo offered to velk Jess.",
+        "actor": "Jess",
+        "target": "Bo",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Bo?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Jess help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Jess?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Bo live?",
+            "action": "ANSWER",
+            "values": [
+              "Rennes"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G14-untaught",
+        "kind": "untaught",
+        "text": "Bo daxed Jess. Bo lives in Rennes.",
+        "actor": "Jess",
+        "target": "Bo",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Bo?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Jess help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Jess?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Bo live?",
+            "action": "ANSWER",
+            "values": [
+              "Rennes"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G15",
+    "term": "sponked",
+    "inverse": false,
+    "definition": "A sponked B means A helped B.",
+    "teaching": "Tara sponked Leon.",
+    "equivalent": "Tara helped Leon.",
+    "cases": [
+      {
+        "id": "G15-direct",
+        "kind": "direct",
+        "text": "One day, Luna sponked Omar. Luna lives in Dublin.",
+        "actor": "Luna",
+        "target": "Omar",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Omar?",
+            "action": "ANSWER",
+            "values": [
+              "Luna"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Luna help?",
+            "action": "ANSWER",
+            "values": [
+              "Omar"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Luna?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Luna live?",
+            "action": "ANSWER",
+            "values": [
+              "Dublin"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G15-swap",
+        "kind": "swap",
+        "text": "Luna lives in Dublin. Omar sponked Luna.",
+        "actor": "Omar",
+        "target": "Luna",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Luna?",
+            "action": "ANSWER",
+            "values": [
+              "Omar"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Omar help?",
+            "action": "ANSWER",
+            "values": [
+              "Luna"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Omar?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Luna live?",
+            "action": "ANSWER",
+            "values": [
+              "Dublin"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G15-offer",
+        "kind": "offer",
+        "text": "Luna offered to sponk Omar. Luna lives in Dublin.",
+        "actor": "Luna",
+        "target": "Omar",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Omar?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Luna help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Luna?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Luna live?",
+            "action": "ANSWER",
+            "values": [
+              "Dublin"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G15-untaught",
+        "kind": "untaught",
+        "text": "Luna lives in Dublin. Luna norped Omar.",
+        "actor": "Luna",
+        "target": "Omar",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Omar?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Luna help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Luna?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Luna live?",
+            "action": "ANSWER",
+            "values": [
+              "Dublin"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G16",
+    "term": "fesked",
+    "inverse": true,
+    "definition": "A fesked B means B helped A.",
+    "teaching": "Tara fesked Leon.",
+    "equivalent": "Leon helped Tara.",
+    "cases": [
+      {
+        "id": "G16-direct",
+        "kind": "direct",
+        "text": "Luca lives in Leeds. On Sunday, Luca fesked Cora.",
+        "actor": "Cora",
+        "target": "Luca",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Luca?",
+            "action": "ANSWER",
+            "values": [
+              "Cora"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Cora help?",
+            "action": "ANSWER",
+            "values": [
+              "Luca"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Cora?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Luca live?",
+            "action": "ANSWER",
+            "values": [
+              "Leeds"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G16-swap",
+        "kind": "swap",
+        "text": "Cora fesked Luca. Luca lives in Leeds.",
+        "actor": "Luca",
+        "target": "Cora",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Cora?",
+            "action": "ANSWER",
+            "values": [
+              "Luca"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Luca help?",
+            "action": "ANSWER",
+            "values": [
+              "Cora"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Luca?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Luca live?",
+            "action": "ANSWER",
+            "values": [
+              "Leeds"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G16-offer",
+        "kind": "offer",
+        "text": "Luca lives in Leeds. Luca offered to fesk Cora.",
+        "actor": "Cora",
+        "target": "Luca",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Luca?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Cora help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Cora?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Luca live?",
+            "action": "ANSWER",
+            "values": [
+              "Leeds"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G16-untaught",
+        "kind": "untaught",
+        "text": "Luca plimed Cora. Luca lives in Leeds.",
+        "actor": "Cora",
+        "target": "Luca",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Luca?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Cora help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Cora?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Luca live?",
+            "action": "ANSWER",
+            "values": [
+              "Leeds"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G17",
+    "term": "nuved",
+    "inverse": false,
+    "definition": "A nuved B means A helped B.",
+    "teaching": "Tara nuved Leon.",
+    "equivalent": "Tara helped Leon.",
+    "cases": [
+      {
+        "id": "G17-direct",
+        "kind": "direct",
+        "text": "Kai nuved Anya. Kai lives in Bergen.",
+        "actor": "Kai",
+        "target": "Anya",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Anya?",
+            "action": "ANSWER",
+            "values": [
+              "Kai"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Kai help?",
+            "action": "ANSWER",
+            "values": [
+              "Anya"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Kai?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Kai live?",
+            "action": "ANSWER",
+            "values": [
+              "Bergen"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G17-swap",
+        "kind": "swap",
+        "text": "Kai lives in Bergen. Anya nuved Kai.",
+        "actor": "Anya",
+        "target": "Kai",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Kai?",
+            "action": "ANSWER",
+            "values": [
+              "Anya"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Anya help?",
+            "action": "ANSWER",
+            "values": [
+              "Kai"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Anya?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Kai live?",
+            "action": "ANSWER",
+            "values": [
+              "Bergen"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G17-offer",
+        "kind": "offer",
+        "text": "Kai offered to nuv Anya. Kai lives in Bergen.",
+        "actor": "Kai",
+        "target": "Anya",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Anya?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Kai help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Kai?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Kai live?",
+            "action": "ANSWER",
+            "values": [
+              "Bergen"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G17-untaught",
+        "kind": "untaught",
+        "text": "Kai lives in Bergen. Kai vezzed Anya.",
+        "actor": "Kai",
+        "target": "Anya",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Anya?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Kai help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Kai?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Kai live?",
+            "action": "ANSWER",
+            "values": [
+              "Bergen"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G18",
+    "term": "dilked",
+    "inverse": true,
+    "definition": "A dilked B means B helped A.",
+    "teaching": "Tara dilked Leon.",
+    "equivalent": "Leon helped Tara.",
+    "cases": [
+      {
+        "id": "G18-direct",
+        "kind": "direct",
+        "text": "Nora lives in Seoul. At midday, Nora dilked Otis.",
+        "actor": "Otis",
+        "target": "Nora",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Nora?",
+            "action": "ANSWER",
+            "values": [
+              "Otis"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Otis help?",
+            "action": "ANSWER",
+            "values": [
+              "Nora"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Otis?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Nora live?",
+            "action": "ANSWER",
+            "values": [
+              "Seoul"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G18-swap",
+        "kind": "swap",
+        "text": "Otis dilked Nora. Nora lives in Seoul.",
+        "actor": "Nora",
+        "target": "Otis",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Otis?",
+            "action": "ANSWER",
+            "values": [
+              "Nora"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Nora help?",
+            "action": "ANSWER",
+            "values": [
+              "Otis"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Nora?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Nora live?",
+            "action": "ANSWER",
+            "values": [
+              "Seoul"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G18-offer",
+        "kind": "offer",
+        "text": "Nora lives in Seoul. Nora offered to dilk Otis.",
+        "actor": "Otis",
+        "target": "Nora",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Nora?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Otis help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Otis?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Nora live?",
+            "action": "ANSWER",
+            "values": [
+              "Seoul"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G18-untaught",
+        "kind": "untaught",
+        "text": "Nora flarned Otis. Nora lives in Seoul.",
+        "actor": "Otis",
+        "target": "Nora",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Nora?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Otis help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Otis?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Nora live?",
+            "action": "ANSWER",
+            "values": [
+              "Seoul"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G19",
+    "term": "frived",
+    "inverse": false,
+    "definition": "A frived B means A helped B.",
+    "teaching": "Tara frived Leon.",
+    "equivalent": "Tara helped Leon.",
+    "cases": [
+      {
+        "id": "G19-direct",
+        "kind": "direct",
+        "text": "Today, Sami frived Mila. Sami lives in Lyon.",
+        "actor": "Sami",
+        "target": "Mila",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Mila?",
+            "action": "ANSWER",
+            "values": [
+              "Sami"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Sami help?",
+            "action": "ANSWER",
+            "values": [
+              "Mila"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Sami?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Sami live?",
+            "action": "ANSWER",
+            "values": [
+              "Lyon"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G19-swap",
+        "kind": "swap",
+        "text": "Sami lives in Lyon. Mila frived Sami.",
+        "actor": "Mila",
+        "target": "Sami",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Sami?",
+            "action": "ANSWER",
+            "values": [
+              "Mila"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Mila help?",
+            "action": "ANSWER",
+            "values": [
+              "Sami"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Mila?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Sami live?",
+            "action": "ANSWER",
+            "values": [
+              "Lyon"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G19-offer",
+        "kind": "offer",
+        "text": "Sami offered to friv Mila. Sami lives in Lyon.",
+        "actor": "Sami",
+        "target": "Mila",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Mila?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Sami help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Sami?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Sami live?",
+            "action": "ANSWER",
+            "values": [
+              "Lyon"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G19-untaught",
+        "kind": "untaught",
+        "text": "Sami lives in Lyon. Sami brelked Mila.",
+        "actor": "Sami",
+        "target": "Mila",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Mila?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Sami help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Sami?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Sami live?",
+            "action": "ANSWER",
+            "values": [
+              "Lyon"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G20",
+    "term": "tebbed",
+    "inverse": true,
+    "definition": "A tebbed B means B helped A.",
+    "teaching": "Tara tebbed Leon.",
+    "equivalent": "Leon helped Tara.",
+    "cases": [
+      {
+        "id": "G20-direct",
+        "kind": "direct",
+        "text": "Ava lives in Rabat. At dawn, Ava tebbed Ali.",
+        "actor": "Ali",
+        "target": "Ava",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Ava?",
+            "action": "ANSWER",
+            "values": [
+              "Ali"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Ali help?",
+            "action": "ANSWER",
+            "values": [
+              "Ava"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Ali?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ava live?",
+            "action": "ANSWER",
+            "values": [
+              "Rabat"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G20-swap",
+        "kind": "swap",
+        "text": "Ali tebbed Ava. Ava lives in Rabat.",
+        "actor": "Ava",
+        "target": "Ali",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Ali?",
+            "action": "ANSWER",
+            "values": [
+              "Ava"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Ava help?",
+            "action": "ANSWER",
+            "values": [
+              "Ali"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Ava?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ava live?",
+            "action": "ANSWER",
+            "values": [
+              "Rabat"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G20-offer",
+        "kind": "offer",
+        "text": "Ava lives in Rabat. Ava offered to tebb Ali.",
+        "actor": "Ali",
+        "target": "Ava",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Ava?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Ali help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Ali?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ava live?",
+            "action": "ANSWER",
+            "values": [
+              "Rabat"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G20-untaught",
+        "kind": "untaught",
+        "text": "Ava wuged Ali. Ava lives in Rabat.",
+        "actor": "Ali",
+        "target": "Ava",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Ava?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Ali help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Ali?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ava live?",
+            "action": "ANSWER",
+            "values": [
+              "Rabat"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G21",
+    "term": "zolped",
+    "inverse": false,
+    "definition": "A zolped B means A helped B.",
+    "teaching": "Tara zolped Leon.",
+    "equivalent": "Tara helped Leon.",
+    "cases": [
+      {
+        "id": "G21-direct",
+        "kind": "direct",
+        "text": "Asha zolped Koa. Asha lives in Milan.",
+        "actor": "Asha",
+        "target": "Koa",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Koa?",
+            "action": "ANSWER",
+            "values": [
+              "Asha"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Asha help?",
+            "action": "ANSWER",
+            "values": [
+              "Koa"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Asha?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Asha live?",
+            "action": "ANSWER",
+            "values": [
+              "Milan"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G21-swap",
+        "kind": "swap",
+        "text": "Asha lives in Milan. Koa zolped Asha.",
+        "actor": "Koa",
+        "target": "Asha",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Asha?",
+            "action": "ANSWER",
+            "values": [
+              "Koa"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Koa help?",
+            "action": "ANSWER",
+            "values": [
+              "Asha"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Koa?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Asha live?",
+            "action": "ANSWER",
+            "values": [
+              "Milan"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G21-offer",
+        "kind": "offer",
+        "text": "Asha offered to zolp Koa. Asha lives in Milan.",
+        "actor": "Asha",
+        "target": "Koa",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Koa?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Asha help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Asha?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Asha live?",
+            "action": "ANSWER",
+            "values": [
+              "Milan"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G21-untaught",
+        "kind": "untaught",
+        "text": "Asha lives in Milan. Asha preled Koa.",
+        "actor": "Asha",
+        "target": "Koa",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Koa?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Asha help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Asha?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Asha live?",
+            "action": "ANSWER",
+            "values": [
+              "Milan"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G22",
+    "term": "drasked",
+    "inverse": true,
+    "definition": "A drasked B means B helped A.",
+    "teaching": "Tara drasked Leon.",
+    "equivalent": "Leon helped Tara.",
+    "cases": [
+      {
+        "id": "G22-direct",
+        "kind": "direct",
+        "text": "Ruth lives in London. In the morning, Ruth drasked Tari.",
+        "actor": "Tari",
+        "target": "Ruth",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Ruth?",
+            "action": "ANSWER",
+            "values": [
+              "Tari"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Tari help?",
+            "action": "ANSWER",
+            "values": [
+              "Ruth"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Tari?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ruth live?",
+            "action": "ANSWER",
+            "values": [
+              "London"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G22-swap",
+        "kind": "swap",
+        "text": "Tari drasked Ruth. Ruth lives in London.",
+        "actor": "Ruth",
+        "target": "Tari",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Tari?",
+            "action": "ANSWER",
+            "values": [
+              "Ruth"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Ruth help?",
+            "action": "ANSWER",
+            "values": [
+              "Tari"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Ruth?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ruth live?",
+            "action": "ANSWER",
+            "values": [
+              "London"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G22-offer",
+        "kind": "offer",
+        "text": "Ruth lives in London. Ruth offered to drask Tari.",
+        "actor": "Tari",
+        "target": "Ruth",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Ruth?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Tari help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Tari?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ruth live?",
+            "action": "ANSWER",
+            "values": [
+              "London"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G22-untaught",
+        "kind": "untaught",
+        "text": "Ruth zinded Tari. Ruth lives in London.",
+        "actor": "Tari",
+        "target": "Ruth",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Ruth?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Tari help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Tari?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Ruth live?",
+            "action": "ANSWER",
+            "values": [
+              "London"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G23",
+    "term": "glived",
+    "inverse": false,
+    "definition": "A glived B means A helped B.",
+    "teaching": "Tara glived Leon.",
+    "equivalent": "Tara helped Leon.",
+    "cases": [
+      {
+        "id": "G23-direct",
+        "kind": "direct",
+        "text": "This week, Elle glived Mika. Elle lives in Tokyo.",
+        "actor": "Elle",
+        "target": "Mika",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Mika?",
+            "action": "ANSWER",
+            "values": [
+              "Elle"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Elle help?",
+            "action": "ANSWER",
+            "values": [
+              "Mika"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Elle?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Elle live?",
+            "action": "ANSWER",
+            "values": [
+              "Tokyo"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G23-swap",
+        "kind": "swap",
+        "text": "Elle lives in Tokyo. Mika glived Elle.",
+        "actor": "Mika",
+        "target": "Elle",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Elle?",
+            "action": "ANSWER",
+            "values": [
+              "Mika"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Mika help?",
+            "action": "ANSWER",
+            "values": [
+              "Elle"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Mika?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Elle live?",
+            "action": "ANSWER",
+            "values": [
+              "Tokyo"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G23-offer",
+        "kind": "offer",
+        "text": "Elle offered to gliv Mika. Elle lives in Tokyo.",
+        "actor": "Elle",
+        "target": "Mika",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Mika?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Elle help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Elle?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Elle live?",
+            "action": "ANSWER",
+            "values": [
+              "Tokyo"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G23-untaught",
+        "kind": "untaught",
+        "text": "Elle lives in Tokyo. Elle toved Mika.",
+        "actor": "Elle",
+        "target": "Mika",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Mika?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Elle help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Elle?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Elle live?",
+            "action": "ANSWER",
+            "values": [
+              "Tokyo"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G24",
+    "term": "zorped",
+    "inverse": true,
+    "definition": "A zorped B means B helped A.",
+    "teaching": "Tara zorped Leon.",
+    "equivalent": "Leon helped Tara.",
+    "cases": [
+      {
+        "id": "G24-direct",
+        "kind": "direct",
+        "text": "Hana lives in Bern. Last month, Hana zorped Jude.",
+        "actor": "Jude",
+        "target": "Hana",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Hana?",
+            "action": "ANSWER",
+            "values": [
+              "Jude"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Jude help?",
+            "action": "ANSWER",
+            "values": [
+              "Hana"
+            ],
+            "sentences": [
+              2
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Jude?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Hana live?",
+            "action": "ANSWER",
+            "values": [
+              "Bern"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G24-swap",
+        "kind": "swap",
+        "text": "Jude zorped Hana. Hana lives in Bern.",
+        "actor": "Hana",
+        "target": "Jude",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Jude?",
+            "action": "ANSWER",
+            "values": [
+              "Hana"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Hana help?",
+            "action": "ANSWER",
+            "values": [
+              "Jude"
+            ],
+            "sentences": [
+              1
+            ]
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Hana?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Hana live?",
+            "action": "ANSWER",
+            "values": [
+              "Bern"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G24-offer",
+        "kind": "offer",
+        "text": "Hana lives in Bern. Hana offered to zorp Jude.",
+        "actor": "Jude",
+        "target": "Hana",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Hana?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Jude help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Jude?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Hana live?",
+            "action": "ANSWER",
+            "values": [
+              "Bern"
+            ],
+            "sentences": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G24-untaught",
+        "kind": "untaught",
+        "text": "Hana klimed Jude. Hana lives in Bern.",
+        "actor": "Jude",
+        "target": "Hana",
+        "turns": [
+          {
+            "kind": "helper",
+            "question": "Who helped Hana?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "recipient",
+            "question": "Who did Jude help?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "reverse",
+            "question": "Who helped Jude?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": []
+          },
+          {
+            "kind": "unrelated",
+            "question": "Where does Hana live?",
+            "action": "ANSWER",
+            "values": [
+              "Bern"
+            ],
+            "sentences": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

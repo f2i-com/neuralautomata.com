@@ -6,6 +6,12 @@ This repository contains the source for [neuralautomata.com](https://neuralautom
 
 ## Experiments
 
+**[Language NCA 2.4](experiments/language-nca-2.4/)**
+
+[Try the main reader](https://neuralautomata.com/experiments/language-nca-two-four/). Separate shared actions from reports and offers, check a past address, or teach a new verb for this session. Edit the story and replay your questions to compare citations.
+
+The [first study](https://neuralautomata.com/experiments/language-nca-two-four/study.html) compares 512 synthetic questions. The original 2.4 build got 449 answers and citations right, matching a lexical status control. The [harder challenge](https://neuralautomata.com/experiments/language-nca-two-four/precision-study.html) exposed remaining limits. Original got 71 of 192 and Precision got 69. Both missed all 44 speaker questions in that set. [Read the methods](experiments/language-nca-2.4/METHOD.md) or [download the research package](https://neuralautomata.com/downloads/language-nca-two-four.zip).
+
 **[Language NCA 2.3](experiments/language-nca-2.3/)**
 
 [Try the Routed reader](https://neuralautomata.com/experiments/language-nca-two-three/). See who offered to help, who planned to help and who actually did. Test whether a past move changes a current address. Both the [original reader](https://neuralautomata.com/experiments/language-nca-two-three/original.html) and Routed run locally.

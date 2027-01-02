@@ -1,0 +1,251 @@
+[
+  {
+    "name": "Offer or success?",
+    "variants": [
+      {
+        "label": "Offered",
+        "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor offered to help Vera. Otis helped Vera.",
+        "turns": [
+          {
+            "question": "Who helped Vera?",
+            "action": "ANSWER",
+            "values": [
+              "Otis"
+            ],
+            "sentences": [
+              5
+            ],
+            "text": "Otis helped Vera."
+          },
+          {
+            "question": "Who offered to help Vera?",
+            "action": "ANSWER",
+            "values": [
+              "Noor"
+            ],
+            "sentences": [
+              4
+            ],
+            "text": "Noor offered to help Vera."
+          },
+          {
+            "question": "Where does the person Orla trusts live?",
+            "action": "ANSWER",
+            "values": [
+              "Sydney"
+            ],
+            "sentences": [
+              1,
+              2
+            ],
+            "text": "Sydney. Orla trusts Vera, and Vera lives in Sydney."
+          },
+          {
+            "question": "Which city does that person want to visit?",
+            "action": "ANSWER",
+            "values": [
+              "Hobart"
+            ],
+            "sentences": [
+              1,
+              3
+            ],
+            "text": "Vera wants to visit Hobart."
+          }
+        ]
+      },
+      {
+        "label": "Managed",
+        "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor managed to help Vera. Otis helped Vera.",
+        "turns": [
+          {
+            "question": "Who helped Vera?",
+            "action": "ANSWER",
+            "values": [
+              "Noor",
+              "Otis"
+            ],
+            "sentences": [
+              4,
+              5
+            ],
+            "text": "Noor and Otis helped Vera."
+          },
+          {
+            "question": "Who offered to help Vera?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": [],
+            "text": "The passage doesn’t say who offered to help Vera."
+          },
+          {
+            "question": "Where does the person Orla trusts live?",
+            "action": "ANSWER",
+            "values": [
+              "Sydney"
+            ],
+            "sentences": [
+              1,
+              2
+            ],
+            "text": "Sydney. Orla trusts Vera, and Vera lives in Sydney."
+          },
+          {
+            "question": "Which city does that person want to visit?",
+            "action": "ANSWER",
+            "values": [
+              "Hobart"
+            ],
+            "sentences": [
+              1,
+              3
+            ],
+            "text": "Vera wants to visit Hobart."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Reverse chronology",
+    "variants": [
+      {
+        "label": "Chronological",
+        "text": "In 2018, Vera moved to Perth. In 2024, Vera moved to Sydney.",
+        "turns": [
+          {
+            "question": "Where did Vera live in 2019?",
+            "action": "ANSWER",
+            "values": [
+              "Perth"
+            ],
+            "sentences": [
+              1
+            ],
+            "text": "Vera lived in Perth during the supported period."
+          },
+          {
+            "question": "Where does Vera live now?",
+            "action": "ANSWER",
+            "values": [
+              "Sydney"
+            ],
+            "sentences": [
+              2
+            ],
+            "text": "Vera lives in Sydney."
+          }
+        ]
+      },
+      {
+        "label": "Flashback",
+        "text": "In 2024, Vera moved to Sydney. In 2018, Vera moved to Perth.",
+        "turns": [
+          {
+            "question": "Where did Vera live in 2019?",
+            "action": "ANSWER",
+            "values": [
+              "Perth"
+            ],
+            "sentences": [
+              2
+            ],
+            "text": "Vera lived in Perth during the supported period."
+          },
+          {
+            "question": "Where does Vera live now?",
+            "action": "ANSWER",
+            "values": [
+              "Sydney"
+            ],
+            "sentences": [
+              1
+            ],
+            "text": "Vera lives in Sydney."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Session definition",
+    "variants": [
+      {
+        "label": "Before",
+        "text": "Iris daxed Ben. Ada offered to dax Ben. Leo lives in Rome.",
+        "turns": [
+          {
+            "question": "Who helped Ben?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": [],
+            "text": "The passage doesn’t say who helped Ben."
+          },
+          {
+            "question": "Where does Leo live?",
+            "action": "ANSWER",
+            "values": [
+              "Rome"
+            ],
+            "sentences": [
+              3
+            ],
+            "text": "Leo lives in Rome."
+          }
+        ]
+      },
+      {
+        "label": "Taught",
+        "text": "Iris daxed Ben. Ada offered to dax Ben. Leo lives in Rome.",
+        "turns": [
+          {
+            "question": "Who helped Ben?",
+            "action": "ANSWER",
+            "values": [
+              "Iris"
+            ],
+            "sentences": [
+              1
+            ],
+            "text": "Iris helped Ben."
+          },
+          {
+            "question": "Where does Leo live?",
+            "action": "ANSWER",
+            "values": [
+              "Rome"
+            ],
+            "sentences": [
+              3
+            ],
+            "text": "Leo lives in Rome."
+          }
+        ]
+      },
+      {
+        "label": "Undo",
+        "text": "Iris daxed Ben. Ada offered to dax Ben. Leo lives in Rome.",
+        "turns": [
+          {
+            "question": "Who helped Ben?",
+            "action": "UNKNOWN",
+            "values": [],
+            "sentences": [],
+            "text": "The passage doesn’t say who helped Ben."
+          },
+          {
+            "question": "Where does Leo live?",
+            "action": "ANSWER",
+            "values": [
+              "Rome"
+            ],
+            "sentences": [
+              3
+            ],
+            "text": "Leo lives in Rome."
+          }
+        ]
+      }
+    ]
+  }
+]

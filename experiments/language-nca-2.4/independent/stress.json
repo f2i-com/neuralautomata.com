@@ -1,0 +1,354 @@
+[
+  {
+    "id": "S01-a",
+    "family": "S01",
+    "text": "Alma said that Cara had reported that Joe helped Bev.",
+    "turns": [
+      {"question":"Who said that Cara had reported that Joe helped Bev?","action":"ANSWER","values":["Alma"],"sentences":[1],"category":"speaker"},
+      {"question":"Who helped Bev?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"In a separate statement, who did Cara say helped Bev?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who said that Joe had reported that Cara helped Bev?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"}
+    ]
+  },
+  {
+    "id": "S01-b",
+    "family": "S01",
+    "text": "Alma said that Joe had reported that Cara helped Bev. In a separate statement, Cara said that Joe helped Bev.",
+    "turns": [
+      {"question":"Who said that Cara had reported that Joe helped Bev?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who helped Bev?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"In a separate statement, who did Cara say helped Bev?","action":"ANSWER","values":["Joe"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who said that Joe had reported that Cara helped Bev?","action":"ANSWER","values":["Alma"],"sentences":[1],"category":"speaker"}
+    ]
+  },
+  {
+    "id": "S01-c",
+    "family": "S01",
+    "text": "Ike and Alma said that Cara had reported that Joe helped Bev. In a separate statement, Cara said that Ike helped Bev. Joe helped Bev.",
+    "turns": [
+      {"question":"Who said that Cara had reported that Joe helped Bev?","action":"ANSWER","values":["Ike","Alma"],"sentences":[1],"category":"speaker"},
+      {"question":"Who helped Bev?","action":"ANSWER","values":["Joe"],"sentences":[3],"category":"actual"},
+      {"question":"In a separate statement, who did Cara say helped Bev?","action":"ANSWER","values":["Ike"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who said that Joe had reported that Cara helped Bev?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"}
+    ]
+  },
+  {
+    "id": "S01-d",
+    "family": "S01",
+    "text": "Ike said that Joe had reported that Cara helped Bev. Cara helped Bev.",
+    "turns": [
+      {"question":"Who said that Cara had reported that Joe helped Bev?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who helped Bev?","action":"ANSWER","values":["Cara"],"sentences":[2],"category":"actual"},
+      {"question":"In a separate statement, who did Cara say helped Bev?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who said that Joe had reported that Cara helped Bev?","action":"ANSWER","values":["Ike"],"sentences":[1],"category":"speaker"}
+    ]
+  },
+  {
+    "id": "S02-a",
+    "family": "S02",
+    "text": "Of Ian, Max and Seth, all but Max helped Lana. Max offered to help Lana.",
+    "turns": [
+      {"question":"Who helped Lana?","action":"ANSWER","values":["Ian","Seth"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Ian help?","action":"ANSWER","values":["Lana"],"sentences":[1],"category":"recipient"},
+      {"question":"Who offered to help Lana?","action":"ANSWER","values":["Max"],"sentences":[2],"category":"offer"},
+      {"question":"Who helped Ian?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "S02-b",
+    "family": "S02",
+    "text": "Of Ian, Max and Seth, all but Ian offered to help Lana. Lana helped Ian.",
+    "turns": [
+      {"question":"Who helped Lana?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Ian help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who offered to help Lana?","action":"ANSWER","values":["Max","Seth"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Ian?","action":"ANSWER","values":["Lana"],"sentences":[2],"category":"actual"}
+    ]
+  },
+  {
+    "id": "S02-c",
+    "family": "S02",
+    "text": "Ian helped everyone on the list except Lana. The list contained only Max, Lana and Seth. Max helped Lana.",
+    "turns": [
+      {"question":"Who helped Lana?","action":"ANSWER","values":["Max"],"sentences":[3],"category":"actual"},
+      {"question":"Who did Ian help?","action":"ANSWER","values":["Max","Seth"],"sentences":[1,2],"category":"recipient"},
+      {"question":"Who offered to help Lana?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who helped Ian?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "S02-d",
+    "family": "S02",
+    "text": "Lana helped every apprentice except Seth. The apprentices were Ian, Max and Seth. Ian offered to help Lana.",
+    "turns": [
+      {"question":"Who helped Lana?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Ian help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who offered to help Lana?","action":"ANSWER","values":["Ian"],"sentences":[3],"category":"offer"},
+      {"question":"Who helped Ian?","action":"ANSWER","values":["Lana"],"sentences":[1,2],"category":"actual"}
+    ]
+  },
+  {
+    "id": "S03-a",
+    "family": "S03",
+    "text": "Ella said that Cody had not helped Eric. Cody had offered to help Eric.",
+    "turns": [
+      {"question":"Who did Ella say had helped Eric?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who said that Cody had helped Eric?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who helped Eric?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who offered to help Eric?","action":"ANSWER","values":["Cody"],"sentences":[2],"category":"offer"}
+    ]
+  },
+  {
+    "id": "S03-b",
+    "family": "S03",
+    "text": "Ella never said that Cody had helped Eric. Pam said that Cody had helped Eric. Cody did help Eric.",
+    "turns": [
+      {"question":"Who did Ella say had helped Eric?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who said that Cody had helped Eric?","action":"ANSWER","values":["Pam"],"sentences":[2],"category":"speaker"},
+      {"question":"Who helped Eric?","action":"ANSWER","values":["Cody"],"sentences":[3],"category":"actual"},
+      {"question":"Who offered to help Eric?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"}
+    ]
+  },
+  {
+    "id": "S03-c",
+    "family": "S03",
+    "text": "Ella said that Pam, not Cody, had helped Eric. Pam never offered to help Eric.",
+    "turns": [
+      {"question":"Who did Ella say had helped Eric?","action":"ANSWER","values":["Pam"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who said that Cody had helped Eric?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who helped Eric?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who offered to help Eric?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"}
+    ]
+  },
+  {
+    "id": "S03-d",
+    "family": "S03",
+    "text": "Pam and Ella said that Cody had helped Eric. They offered to help Eric the next day. Neither Pam nor Ella had helped Eric that morning.",
+    "turns": [
+      {"question":"Who did Ella say had helped Eric?","action":"ANSWER","values":["Cody"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who said that Cody had helped Eric?","action":"ANSWER","values":["Pam","Ella"],"sentences":[1],"category":"speaker"},
+      {"question":"Who helped Eric?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who offered to help Eric?","action":"ANSWER","values":["Pam","Ella"],"sentences":[1,2],"category":"offer"}
+    ]
+  },
+  {
+    "id": "S04-a",
+    "family": "S04",
+    "text": "Will came to Megan’s aid at dusk. Lily said that Sean had given Megan a hand.",
+    "turns": [
+      {"question":"Who helped Megan?","action":"ANSWER","values":["Will"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Will help?","action":"ANSWER","values":["Megan"],"sentences":[1],"category":"recipient"},
+      {"question":"Who said that Will came to Megan’s aid?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"According to Lily, who helped Megan?","action":"ANSWER","values":["Sean"],"sentences":[2],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "S04-b",
+    "family": "S04",
+    "text": "Lily said that Will came to Megan’s aid. Sean lent Megan a hand.",
+    "turns": [
+      {"question":"Who helped Megan?","action":"ANSWER","values":["Sean"],"sentences":[2],"category":"actual"},
+      {"question":"Who did Will help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who said that Will came to Megan’s aid?","action":"ANSWER","values":["Lily"],"sentences":[1],"category":"speaker"},
+      {"question":"According to Lily, who helped Megan?","action":"ANSWER","values":["Will"],"sentences":[1],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "S04-c",
+    "family": "S04",
+    "text": "Megan and Sean received assistance from Will. Lily and Sean said that Will came to Megan’s aid.",
+    "turns": [
+      {"question":"Who helped Megan?","action":"ANSWER","values":["Will"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Will help?","action":"ANSWER","values":["Megan","Sean"],"sentences":[1],"category":"recipient"},
+      {"question":"Who said that Will came to Megan’s aid?","action":"ANSWER","values":["Lily","Sean"],"sentences":[2],"category":"speaker"},
+      {"question":"According to Lily, who helped Megan?","action":"ANSWER","values":["Will"],"sentences":[2],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "S04-d",
+    "family": "S04",
+    "text": "Lily got a helping hand from Will. Sean said that Will came to Megan’s aid.",
+    "turns": [
+      {"question":"Who helped Megan?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Will help?","action":"ANSWER","values":["Lily"],"sentences":[1],"category":"recipient"},
+      {"question":"Who said that Will came to Megan’s aid?","action":"ANSWER","values":["Sean"],"sentences":[2],"category":"speaker"},
+      {"question":"According to Lily, who helped Megan?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"}
+    ]
+  },
+  {
+    "id": "S05-a",
+    "family": "S05",
+    "text": "Clara had planned to help Miles, but never did. An offer to help Miles came from Josh.",
+    "turns": [
+      {"question":"Who planned to help Miles?","action":"ANSWER","values":["Clara"],"sentences":[1],"category":"plan"},
+      {"question":"Who offered to help Miles?","action":"ANSWER","values":["Josh"],"sentences":[2],"category":"offer"},
+      {"question":"Who helped Miles?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Clara help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "S05-b",
+    "family": "S05",
+    "text": "Clara and Josh made plans to help Miles. In the end it was Rose who helped Miles. Clara helped Josh.",
+    "turns": [
+      {"question":"Who planned to help Miles?","action":"ANSWER","values":["Clara","Josh"],"sentences":[1],"category":"plan"},
+      {"question":"Who offered to help Miles?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who helped Miles?","action":"ANSWER","values":["Rose"],"sentences":[2],"category":"actual"},
+      {"question":"Who did Clara help?","action":"ANSWER","values":["Josh"],"sentences":[3],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "S05-c",
+    "family": "S05",
+    "text": "Rose turned down the chance to help Miles. Clara volunteered to help Miles. Miles and Rose got help from Clara.",
+    "turns": [
+      {"question":"Who planned to help Miles?","action":"UNKNOWN","values":[],"sentences":[],"category":"plan"},
+      {"question":"Who offered to help Miles?","action":"ANSWER","values":["Clara"],"sentences":[2],"category":"offer"},
+      {"question":"Who helped Miles?","action":"ANSWER","values":["Clara"],"sentences":[3],"category":"actual"},
+      {"question":"Who did Clara help?","action":"ANSWER","values":["Miles","Rose"],"sentences":[3],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "S05-d",
+    "family": "S05",
+    "text": "An offer to help Miles came from Rose and Josh. Clara drew up a plan to help Miles, but Josh had no such plans.",
+    "turns": [
+      {"question":"Who planned to help Miles?","action":"ANSWER","values":["Clara"],"sentences":[2],"category":"plan"},
+      {"question":"Who offered to help Miles?","action":"ANSWER","values":["Rose","Josh"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Miles?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Clara help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "S06-a",
+    "family": "S06",
+    "text": "Among the crew were Roy and Saul. The former helped Vera while the latter helped Alma.",
+    "turns": [
+      {"question":"Who helped Vera?","action":"ANSWER","values":["Roy"],"sentences":[1,2],"category":"actual"},
+      {"question":"Who did Roy help?","action":"ANSWER","values":["Vera"],"sentences":[1,2],"category":"recipient"},
+      {"question":"Who offered to help Vera?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who helped Alma?","action":"ANSWER","values":["Saul"],"sentences":[1,2],"category":"actual"}
+    ]
+  },
+  {
+    "id": "S06-b",
+    "family": "S06",
+    "text": "Among the crew were Saul and Roy. The former offered to help Vera while the latter helped Alma.",
+    "turns": [
+      {"question":"Who helped Vera?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Roy help?","action":"ANSWER","values":["Alma"],"sentences":[1,2],"category":"recipient"},
+      {"question":"Who offered to help Vera?","action":"ANSWER","values":["Saul"],"sentences":[1,2],"category":"offer"},
+      {"question":"Who helped Alma?","action":"ANSWER","values":["Roy"],"sentences":[1,2],"category":"actual"}
+    ]
+  },
+  {
+    "id": "S06-c",
+    "family": "S06",
+    "text": "Roy and Saul helped Alma and Vera, respectively.",
+    "turns": [
+      {"question":"Who helped Vera?","action":"ANSWER","values":["Saul"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Roy help?","action":"ANSWER","values":["Alma"],"sentences":[1],"category":"recipient"},
+      {"question":"Who offered to help Vera?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who helped Alma?","action":"ANSWER","values":["Roy"],"sentences":[1],"category":"actual"}
+    ]
+  },
+  {
+    "id": "S06-d",
+    "family": "S06",
+    "text": "Vera and Alma were helped by Roy and Saul, respectively. Saul offered to help Vera as well.",
+    "turns": [
+      {"question":"Who helped Vera?","action":"ANSWER","values":["Roy"],"sentences":[1],"category":"actual"},
+      {"question":"Who did Roy help?","action":"ANSWER","values":["Vera"],"sentences":[1],"category":"recipient"},
+      {"question":"Who offered to help Vera?","action":"ANSWER","values":["Saul"],"sentences":[2],"category":"offer"},
+      {"question":"Who helped Alma?","action":"ANSWER","values":["Saul"],"sentences":[1],"category":"actual"}
+    ]
+  },
+  {
+    "id": "S07-a",
+    "family": "S07",
+    "text": "That Andy helped Shane was what Kelly told Vic. Andy helped Vic.",
+    "turns": [
+      {"question":"Who did Kelly say helped Shane?","action":"ANSWER","values":["Andy"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who said that Andy helped Shane?","action":"ANSWER","values":["Kelly"],"sentences":[1],"category":"speaker"},
+      {"question":"Who helped Shane?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Andy help?","action":"ANSWER","values":["Vic"],"sentences":[2],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "S07-b",
+    "family": "S07",
+    "text": "It was Vic, not Kelly, who said that Andy helped Shane. Kelly told Andy that Vic helped Shane.",
+    "turns": [
+      {"question":"Who did Kelly say helped Shane?","action":"ANSWER","values":["Vic"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who said that Andy helped Shane?","action":"ANSWER","values":["Vic"],"sentences":[1],"category":"speaker"},
+      {"question":"Who helped Shane?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Andy help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "S07-c",
+    "family": "S07",
+    "text": "Kelly asked whether Andy helped Shane. Vic and Andy both helped Shane.",
+    "turns": [
+      {"question":"Who did Kelly say helped Shane?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who said that Andy helped Shane?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who helped Shane?","action":"ANSWER","values":["Vic","Andy"],"sentences":[2],"category":"actual"},
+      {"question":"Who did Andy help?","action":"ANSWER","values":["Shane"],"sentences":[2],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "S07-d",
+    "family": "S07",
+    "text": "Kelly and Vic each said that Andy helped Shane. Andy, for his part, helped Kelly and Vic.",
+    "turns": [
+      {"question":"Who did Kelly say helped Shane?","action":"ANSWER","values":["Andy"],"sentences":[1],"category":"actor_report"},
+      {"question":"Who said that Andy helped Shane?","action":"ANSWER","values":["Kelly","Vic"],"sentences":[1],"category":"speaker"},
+      {"question":"Who helped Shane?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"},
+      {"question":"Who did Andy help?","action":"ANSWER","values":["Kelly","Vic"],"sentences":[2],"category":"recipient"}
+    ]
+  },
+  {
+    "id": "S08-a",
+    "family": "S08",
+    "text": "“Jude claimed that Tara helped Ollie,” Bea said. “I helped Ollie,” Bea said in her final statement.",
+    "turns": [
+      {"question":"Who said that Jude had claimed that Tara helped Ollie?","action":"ANSWER","values":["Bea"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Tara help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who did Bea say helped Ollie in her final statement?","action":"ANSWER","values":["Bea"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who helped Ollie?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "S08-b",
+    "family": "S08",
+    "text": "“Jude claimed that Tara helped Ollie,” Hugh said. Tara helped Jude. “Tara and I helped Ollie,” Bea said in her final statement.",
+    "turns": [
+      {"question":"Who said that Jude had claimed that Tara helped Ollie?","action":"ANSWER","values":["Hugh"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Tara help?","action":"ANSWER","values":["Jude"],"sentences":[2],"category":"recipient"},
+      {"question":"Who did Bea say helped Ollie in her final statement?","action":"ANSWER","values":["Tara","Bea"],"sentences":[3],"category":"actor_report"},
+      {"question":"Who helped Ollie?","action":"UNKNOWN","values":[],"sentences":[],"category":"actual"}
+    ]
+  },
+  {
+    "id": "S08-c",
+    "family": "S08",
+    "text": "“Hugh claimed that Tara helped Ollie,” Jude said. Ollie and Bea were helped by Tara.",
+    "turns": [
+      {"question":"Who said that Jude had claimed that Tara helped Ollie?","action":"UNKNOWN","values":[],"sentences":[],"category":"speaker"},
+      {"question":"Who did Tara help?","action":"ANSWER","values":["Ollie","Bea"],"sentences":[2],"category":"recipient"},
+      {"question":"Who did Bea say helped Ollie in her final statement?","action":"UNKNOWN","values":[],"sentences":[],"category":"actor_report"},
+      {"question":"Who helped Ollie?","action":"ANSWER","values":["Tara"],"sentences":[2],"category":"actual"}
+    ]
+  },
+  {
+    "id": "S08-d",
+    "family": "S08",
+    "text": "Bea and Hugh said that Jude had claimed that Tara helped Ollie. “Jude helped Ollie,” Bea said in her final statement. It was Hugh who helped Ollie.",
+    "turns": [
+      {"question":"Who said that Jude had claimed that Tara helped Ollie?","action":"ANSWER","values":["Bea","Hugh"],"sentences":[1],"category":"speaker"},
+      {"question":"Who did Tara help?","action":"UNKNOWN","values":[],"sentences":[],"category":"recipient"},
+      {"question":"Who did Bea say helped Ollie in her final statement?","action":"ANSWER","values":["Jude"],"sentences":[2],"category":"actor_report"},
+      {"question":"Who helped Ollie?","action":"ANSWER","values":["Hugh"],"sentences":[3],"category":"actual"}
+    ]
+  }
+]
