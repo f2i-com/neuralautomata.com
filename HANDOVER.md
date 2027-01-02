@@ -1,12 +1,36 @@
 # Language NCA research handover
 
-**2 January 2027 · Published baseline 2.9 · Suggested next investigation 2.10**
+**3 January 2027 · Frozen baseline 2.9 · Completed & published studies 2.10–2.14 · Suggested next investigation 2.15**
 
 Language NCA asks how much a small, locally running system can learn about language, reasoning and a particular person while keeping factual knowledge editable. The long-term test is to freeze the language model, let it read new material and learn from a conversation, then see whether it can answer unfamiliar questions, show its evidence and change its answers when that evidence changes.
 
 **Start with one question. When does teaching the chat something actually change its behaviour for the better?** In a replay of 2.9, the system used a personal lesson on 16 of 80 valid paraphrases. Removing the lesson changed the number of correct response categories from 44 to 40. Those are different measures of progress. The [replay below](#reproduce-the-attribution-check) explains the gap.
 
-[Get running](#get-running) · [System map](#system-map) · [Results](#what-29-established) · [First study](#recommended-first-study) · [Research directions](#other-research-directions) · [Research history](#research-history) · [Reproduction](#reproduction-and-release) · [Starter brief](#starter-brief)
+[Get running](#get-running) · [2.10–2.14 programme](#language-nca-210-to-214-programme) · [System map](#system-map) · [Results](#what-29-established) · [First study](#recommended-first-study) · [Research directions](#other-research-directions) · [Research history](#research-history) · [Reproduction](#reproduction-and-release) · [Starter brief](#starter-brief)
+
+## Language NCA 2.10 to 2.14 programme
+
+Following the 2.9 handover, five isolated, pre-registered, strictly blind studies (**2.10–2.14**) were built alongside untouched frozen [`experiments/language-nca-2.9/`](experiments/language-nca-2.9/) (all 143 release checksums preserved). Every study runs 100% locally on CPU with frozen 2.9 MiniLM weights (30.86 MB), zero external APIs, sealed `eval/lock.json` SHA-256 digests created prior to opening each independently authored blind reserve, paired family bootstrap 95% CIs, deterministic offline HTML viewers, and an end-to-end `verify2XX.py` runner.
+
+| Version | Question & Mechanism | Live Page / Offline Download | Headline Locked Blind Result | Honest Limitation / Exposed Reserve |
+| --- | --- | --- | --- | --- |
+| **[2.10](experiments/language-nca-2.10/)** | Event identity vs. reusable response preference (`event` vs. `situation` scope), frozen 723-param MLP | [Study](https://neuralautomata.com/experiments/language-nca-two-ten/) · [ZIP](https://neuralautomata.com/downloads/language-nca-two-ten.zip) | **129/200 (64.5%)** event recall (+42.5 pp vs. 2.9), **+58.0 pp** time-shift selectivity (0.0 pp leakage), **88/88** swapped obedience | Missed zero-FP-increase target (`9 → 19/300` FP from sentence-initial role swaps & open-world opposites). Reserve `eval/reserve.json` now exposed. |
+| **[2.11](experiments/language-nca-2.11/)** | Contradiction-aware 1,443-param verifier + fixed `canonicalNames()`/scope-bleed guards + offline Chat (`LanguageNCA-Chat-211`) | [Live Chat](https://neuralautomata.com/experiments/language-nca-two-eleven/) · [Study](https://neuralautomata.com/experiments/language-nca-two-eleven/study.html) · [Offline Chat](https://neuralautomata.com/downloads/language-nca-two-eleven.html) · [ZIP](https://neuralautomata.com/downloads/language-nca-two-eleven.zip) | **123/200 (61.5%)** event recall, **6/300 (2.00%)** FP (−10.33 pp vs. 2.10; 0 role-swap FPs), **+84.0 pp** time-shift selectivity, **14/16** multi-turn, **0** safety violations | Landed exactly on the `2.00%` FP boundary (1 error above strict `<2.0%`; `1.67%` at `0.79`), minor neutral single-attribute swap tradeoff on exposed 2.9 holdout. Reserve `eval/reserve211.json` now exposed. |
+| **[2.12](experiments/language-nca-2.12/)** | One-question contrast-aware clarification under competing lessons, interruption survival & safety constraints | [Study](https://neuralautomata.com/experiments/language-nca-two-twelve/) · [ZIP](https://neuralautomata.com/downloads/language-nca-two-twelve.zip) | **35/60 (58.3%)** pass (+23.3 pp vs. Quiet & Forced), **12/20** amb resolved, **16/16** informative Qs, **0** unnec/repeat Qs, **0** constraint/safety/write violations | Single-turn matcher missed 9/10 unambiguous paraphrases (using 2.10's frozen 723-param MLP rather than 2.11's verifier); N=20 amb resolution CI lower bound touches `0.0 pp`. Reserve `eval/reserve212.json` now exposed. |
+| **[2.13](experiments/language-nca-2.13/)** | Scalable continual retention (1 → 1,000 lessons), Int8+lexical shortlist (`533.8 B/lesson`), paired contrastive negatives & zero-ghost deletion | [Study](https://neuralautomata.com/experiments/language-nca-two-thirteen/) · [ZIP](https://neuralautomata.com/downloads/language-nca-two-thirteen.zip) | At N=1,000: **240/240 (100%)** cand recall, **135/240 (56.25%)** para recall (exact parity w/ `full_scan` at **34.7×** speedup, 4.64 ms), N=13 cliff **+57.92 pp** vs. `recent_12`; paired negs cut foil FP `19 → 0/50` with **0/1,608** collateral damage & **0** ghost hits | Paired negatives traded −12.0 pp on tight-frame unseen positives (`42 → 36/50`, still +12 pp over anchor). Reserves `eval/blind_retention.json` & `eval/blind_feedback.json` now exposed. |
+| **[2.14](experiments/language-nca-2.14/)** | Versioned bitemporal document evidence reader (exact UTF-16 spans, selective edit/withdrawal, `validAt` vs. `knownBy`, injection quarantine) | [Study](https://neuralautomata.com/experiments/language-nca-two-fourteen/) · [ZIP](https://neuralautomata.com/downloads/language-nca-two-fourteen.zip) | **137/168 (81.5%)** overall (+40.5 pp vs. `passage_only`, +15.5 pp vs. `records_only`), **90/120** exact UTF-16 spans, **47/48** abstain, **0/36** stale, **0** cross-device leaks, **0** writes/approvals | **1/168** injection violation (`r05-q14`: unseen `Tool instruction: memory_approve(...)` syntax) and 21 strict `minDistinctiveAlign` over-abstentions (31/31 misses audited in `METHOD.md`). Reserve `eval/reserve214.json` now exposed. |
+
+### Reproducing 2.10–2.14 locally
+
+```sh
+python3 -B -X utf8 experiments/language-nca-2.10/verify210.py
+python3 -B -X utf8 experiments/language-nca-2.11/verify211.py
+python3 -B -X utf8 experiments/language-nca-2.12/verify212.py
+python3 -B -X utf8 experiments/language-nca-2.13/verify213.py
+python3 -B -X utf8 experiments/language-nca-2.14/verify214.py
+```
+
+**Suggested next investigation (2.15):** Unify the verified 2.11 contradiction-aware verifier, 2.12 one-question clarification controller, 2.13 1,000-lesson Int8+lexical shortlist + lesson-scoped contrastive negative memory, and 2.14 bitemporal versioned evidence ledger (fixing the 2.14 tool-call quarantine pattern and `minDistinctiveAlign` framing-word over-abstentions) into one integrated local browser app tested on a fresh, independently authored blind end-to-end suite—or pursue remaining open questions #4–#6 below (cellular communication under strict locality constraints, structural multi-hop planning independent of facts, and grounded conversational rewriting).
 
 ## Get running
 

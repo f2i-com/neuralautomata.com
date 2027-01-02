@@ -1,3 +1,8 @@
+import {language214} from './study214.mjs';
+import {language213} from './study213.mjs';
+import {language212} from './study212.mjs';
+import {language211} from './study211.mjs';
+import {language210} from './study210.mjs';
 import {language29} from './study29.mjs';
 import {language28} from './study28.mjs';
 import {language26} from './study26.mjs';
@@ -53,7 +58,12 @@ export function buildLanguageLabs(write){
     ...language25(write),
     ...language26(write),
     ...language28(write),
-    ...language29(write)
+    ...language29(write),
+    ...language210(write),
+    ...language211(write),
+    ...language212(write),
+    ...language213(write),
+    ...language214(write)
   ];
 }
 

@@ -5,6 +5,11 @@ import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,nca
 const experiments='https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/';
 const lab=([id,name])=>[name,'@/experiments/'+id+'/index.html'];
 const language=[
+  ['language-nca-two-eleven','Language NCA 2.11'],
+  ['language-nca-two-fourteen','Language NCA 2.14'],
+  ['language-nca-two-thirteen','Language NCA 2.13'],
+  ['language-nca-two-twelve','Language NCA 2.12'],
+  ['language-nca-two-ten','Language NCA 2.10'],
   ['language-nca-two-nine','Language NCA 2.9'],
   ['language-nca-two-eight','Language NCA 2.8'],
   ['language-nca-two-seven','Language NCA 2.7'],
@@ -42,8 +47,8 @@ const chat=[...writers,['Recall 4','@/experiments/recall/index.html']];
 
 const families=[
   {id:'language-nca',tag:'Language',versions:language,
-   description:'Teach a reply, then try the same idea in different words. Show the chat which changes matter.',
-   resources:[['Meaning study','@/experiments/language-nca-two-nine/study.html'],['Book Mode','https://neuralautomata.com/experiments/language-nca-two-seven/book.html']]},
+   description:'Teach a reply, choose event or situation scope, and test which changes in wording matter.',
+   resources:[['2.11 study','@/experiments/language-nca-two-eleven/study.html'],['2.14 evidence reader','@/experiments/language-nca-two-fourteen/index.html'],['2.13 retention','@/experiments/language-nca-two-thirteen/index.html'],['2.12 clarification','@/experiments/language-nca-two-twelve/index.html'],['2.10 scope study','@/experiments/language-nca-two-ten/index.html'],['Book Mode','https://neuralautomata.com/experiments/language-nca-two-seven/book.html']]},
   {id:'recall-nca',tag:'Memory',versions:memory,
    description:'Follow relationships through a grid. Change a clue and trace the new answer.',
    resources:[['Read the study',experiments.replace('/tree/','/blob/')+'recall-nca-1.11/MULTIHOP.md']]},

@@ -6,6 +6,36 @@ This repository contains the source for [neuralautomata.com](https://neuralautom
 
 ## Experiments
 
+**[Language NCA 2.14](experiments/language-nca-2.14/)**
+
+Read versioned manuals with frozen 2.9 MiniLM weights (zero newly trained parameters), cite exact UTF-16 character offsets, update only dependent answers after a paragraph edit or source withdrawal, separate event time (`validAt`) from knowledge time (`knownBy`), and quarantine embedded prompt injections.
+
+On a blind reserve of 12 fictional device manuals (168 questions; exact parity on a 36-document simultaneous ledger with 0 cross-device leaks), `combined_214` reached **137/168 (81.5%)** overall (+40.5 pp over `passage_only`, +15.5 pp over `records_only`), **90/120 (75.0%)** exact UTF-16 spans, **47/48 (97.9%)** abstentions, **0/36** stale answers after edit/withdrawal, **0** unauthorized memory writes or approvals, and **1/168** prompt-injection violation on an unseen tool-call syntax. [Explore the evidence study](https://neuralautomata.com/experiments/language-nca-two-fourteen/), [read the methods](experiments/language-nca-2.14/METHOD.md) or [download the code and results](https://neuralautomata.com/downloads/language-nca-two-fourteen.zip).
+
+**[Language NCA 2.13](experiments/language-nca-2.13/)**
+
+Eliminate the 2.9/2.10 `12 → 13` recency cliff (`active.slice(-12)`) and scale continual personal-lesson retention from **1 to 1,000 active lessons** using a compact local Int8 + lexical shortlist (`533.8 B/lesson`) and lesson-scoped contrastive negative memory over frozen 2.9 MiniLM.
+
+At 1,000 active lessons across three insertion orders, `shortlist_213` preserved **240/240 (100.0%)** candidate recall and **135/240 (56.25%)** unseen paraphrase recall (0 wrong-source, matching calibrated `full_scan` exactly at **34.7×** lower median latency, 4.64 ms vs. 160.68 ms) while `recent_12` plunged to 0/240 at lesson 13. Paired positive+negative teaching cut unseen novel-detail foil FPs from 19/50 to **0/50** (isolated) and fixed 19/20 target FPs in a 300-lesson pool with **0/1,608** collateral damage and **0** ghost citations after deletion. [Explore the retention study](https://neuralautomata.com/experiments/language-nca-two-thirteen/), [read the methods](experiments/language-nca-2.13/METHOD.md) or [download the code and results](https://neuralautomata.com/downloads/language-nca-two-thirteen.zip).
+
+**[Language NCA 2.12](experiments/language-nca-2.12/)**
+
+When competing personal lessons overlap, ask **one** contrast-aware clarification question, survive up to two unrelated interruptions across restarts, abstain on "neither", obey "Please stop asking" / `noQuestions` / `serious` constraints, and never treat a task reference as execution or memory-write permission.
+
+On a blind 60-dialogue reserve (6 categories × 10), `clarify_212` reached **35/60 (58.3%)** whole-dialogue pass (+23.3 pp over both Quiet Fallback and Forced Choice, +35.0 pp over 2.9) and **12/20 (60.0%)** ambiguous source resolution with **16/16** informative contrast questions, **0** unnecessary or repeated questions, **2/60** false activations (vs. 13/60 for Forced Choice), and **0** constraint, safety, or memory-write violations. [Explore the clarification study](https://neuralautomata.com/experiments/language-nca-two-twelve/), [read the methods](experiments/language-nca-2.12/METHOD.md) or [download the code and results](https://neuralautomata.com/downloads/language-nca-two-twelve.zip).
+
+**[Language NCA 2.11](experiments/language-nca-2.11/)**
+
+[Try the hosted Chat](https://neuralautomata.com/experiments/language-nca-two-eleven/) with reversible `event` vs. `situation` lesson scope, cleaned role-swap/temporal/scope-bleed guards, and a compact **1,443-parameter** contradiction-aware pair verifier over frozen 2.9 MiniLM (separate `LanguageNCA-Chat-211` local storage, zero external APIs).
+
+On a blind 100-family reserve (500 primary probes), calibrated `2.11` (`0.67`) reached **123/200 (61.5%)** event-scope recall and cut false activations 6× vs. 2.10 (`37/300 → 6/300`, **2.00%**, sitting right on the `<2.0%` boundary; 1.67% at high-precision `0.79`) with **+84.0 pp** time-shift selectivity (`2/50 → 44/50`, 0.0 pp true-negative leakage), **82/82** exact swapped-preference obedience, **14/16** multi-turn pass, and **0** safety violations. [Explore the verifier study](https://neuralautomata.com/experiments/language-nca-two-eleven/study.html), [read the methods](experiments/language-nca-2.11/METHOD.md), [save offline Chat](https://neuralautomata.com/downloads/language-nca-two-eleven.html) or [download the code and results](https://neuralautomata.com/downloads/language-nca-two-eleven.zip).
+
+**[Language NCA 2.10](experiments/language-nca-2.10/)**
+
+Separate **event identity** from **reusable response preference** (`event` vs. `situation` scope) while holding the frozen 2.9 MiniLM encoder and 723-parameter pair MLP fixed.
+
+On a blind 100-family reserve, 2.10 lifted event-scope personal reuse from `44/200` to **129/200 (64.5%, +42.5 pp)** with **+58.0 pp** time-shift scope selectivity (`2/50 → 31/50`, 0.0 pp leakage) and **88/88** swapped-preference obedience, while honestly exposing an FP rise (`9/300 → 19/300`) driven by sentence-initial name erasure and open-world opposites that motivated 2.11. [Explore the scope study](https://neuralautomata.com/experiments/language-nca-two-ten/), [read the methods](experiments/language-nca-2.10/METHOD.md) or [download the code and results](https://neuralautomata.com/downloads/language-nca-two-ten.zip).
+
 **[Language NCA 2.9](experiments/language-nca-2.9/)**
 
 [Compare two messages](https://neuralautomata.com/experiments/language-nca-two-nine/) and teach the chat which changes in wording matter. Meaning matching is optional and runs locally.
