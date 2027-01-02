@@ -1,0 +1,6868 @@
+{
+  "summary": {
+    "scenarios": 32,
+    "turns": 76,
+    "positive": 13,
+    "falseFires": 0,
+    "misses": 0,
+    "baseline": {
+      "falseFires": 25,
+      "misses": 0,
+      "fired": 121
+    },
+    "sweep": 121,
+    "trigger": 55,
+    "extra": 21,
+    "settings": 60
+  },
+  "demos": [
+    {
+      "turn": {
+        "role": "user",
+        "id": "u1",
+        "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+      },
+      "decision": "armed",
+      "status": "pending",
+      "ask": false,
+      "evidence": [],
+      "text": "I’ll wait for a score below 8/10.",
+      "plan": {
+        "primary": "acknowledge",
+        "policy": "rules",
+        "writer": "template",
+        "selectedBy": "condition",
+        "evidence": [
+          {
+            "turnId": "u1",
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "guard": {
+          "id": "u1",
+          "role": "user",
+          "decision": "armed",
+          "status": "pending",
+          "reason": "stored independent condition",
+          "metric": "score",
+          "subject": "score",
+          "topic": "score",
+          "operator": "lt",
+          "baseline": {
+            "n": 8,
+            "d": 10,
+            "unit": "points"
+          },
+          "truth": null,
+          "ruleId": "guard-u1",
+          "revision": 1,
+          "transition": "pending",
+          "questionBudget": 0,
+          "evidence": [
+            "u1"
+          ],
+          "waiting": "score below 8/10",
+          "personaRevision": 1,
+          "validated": true,
+          "deduplicationKey": "u1"
+        }
+      }
+    },
+    {
+      "turn": {
+        "role": "user",
+        "id": "u2",
+        "text": "I just made a cup of tea."
+      },
+      "decision": "ignored",
+      "status": "pending",
+      "ask": false,
+      "evidence": [],
+      "text": "Enjoy your tea!",
+      "plan": {
+        "primary": "acknowledge",
+        "policy": "rules",
+        "writer": "template",
+        "selectedBy": "condition",
+        "evidence": [],
+        "guard": {
+          "id": "u2",
+          "role": "user",
+          "decision": "ignored",
+          "status": "pending",
+          "reason": "no matching current assertion",
+          "metric": "score",
+          "subject": "score",
+          "topic": "score",
+          "operator": "lt",
+          "baseline": {
+            "n": 8,
+            "d": 10,
+            "unit": "points"
+          },
+          "truth": null,
+          "ruleId": "guard-u1",
+          "revision": 1,
+          "transition": "pending",
+          "questionBudget": 0,
+          "evidence": [],
+          "waiting": "score below 8/10",
+          "personaRevision": 1,
+          "validated": true,
+          "deduplicationKey": "u2"
+        }
+      }
+    },
+    {
+      "turn": {
+        "role": "user",
+        "id": "u3",
+        "text": "I got 9 out of 10 😅"
+      },
+      "decision": "unmet",
+      "status": "pending",
+      "ask": false,
+      "evidence": [],
+      "text": "That’s up from 8/10 to 9/10. Nice work!",
+      "plan": {
+        "primary": "celebrate",
+        "policy": "rules",
+        "writer": "template",
+        "selectedBy": "condition",
+        "evidence": [
+          {
+            "turnId": "u1",
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "u3",
+            "start": 0,
+            "end": 20
+          }
+        ],
+        "guard": {
+          "id": "u3",
+          "role": "user",
+          "decision": "unmet",
+          "status": "pending",
+          "reason": "comparison false",
+          "metric": "score",
+          "subject": "score",
+          "topic": "score",
+          "operator": "lt",
+          "baseline": {
+            "n": 8,
+            "d": 10,
+            "unit": "points"
+          },
+          "observation": {
+            "n": 9,
+            "d": 10,
+            "unit": "points"
+          },
+          "certainty": "assertion",
+          "span": [
+            0,
+            20
+          ],
+          "truth": false,
+          "ruleId": "guard-u1",
+          "revision": 1,
+          "transition": "pending",
+          "questionBudget": 0,
+          "evidence": [
+            "u1",
+            "u3"
+          ],
+          "waiting": "score below 8/10",
+          "personaRevision": 1,
+          "validated": true,
+          "deduplicationKey": "u3"
+        }
+      }
+    },
+    {
+      "turn": {
+        "role": "user",
+        "id": "u4",
+        "text": "I got 7 out of 10."
+      },
+      "decision": "ask",
+      "status": "fired",
+      "ask": true,
+      "evidence": [
+        "u1",
+        "u4"
+      ],
+      "text": "Which test slipped?",
+      "plan": {
+        "primary": "clarify",
+        "policy": "rules",
+        "writer": "template",
+        "selectedBy": "condition",
+        "evidence": [
+          {
+            "turnId": "u1",
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "u4",
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "guard": {
+          "id": "u4",
+          "role": "user",
+          "decision": "ask",
+          "status": "fired",
+          "reason": "verified current assertion",
+          "metric": "score",
+          "subject": "score",
+          "topic": "score",
+          "operator": "lt",
+          "baseline": {
+            "n": 8,
+            "d": 10,
+            "unit": "points"
+          },
+          "observation": {
+            "n": 7,
+            "d": 10,
+            "unit": "points"
+          },
+          "certainty": "assertion",
+          "span": [
+            0,
+            18
+          ],
+          "truth": true,
+          "ruleId": "guard-u1",
+          "revision": 1,
+          "transition": "fired",
+          "questionBudget": 1,
+          "evidence": [
+            "u1",
+            "u4"
+          ],
+          "otherMatches": 0,
+          "personaRevision": 1,
+          "validated": true,
+          "deduplicationKey": "u4"
+        }
+      }
+    },
+    {
+      "turn": {
+        "role": "user",
+        "id": "u5",
+        "text": "The import test."
+      },
+      "decision": "inactive",
+      "status": "fired",
+      "ask": false,
+      "evidence": [],
+      "text": "Thanks, that was the import test.",
+      "plan": {
+        "primary": "acknowledge",
+        "policy": "rules",
+        "writer": "template",
+        "selectedBy": "condition",
+        "evidence": [
+          {
+            "turnId": "u1",
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "u4",
+            "start": 0,
+            "end": 18
+          },
+          {
+            "turnId": "u5",
+            "start": 0,
+            "end": 16
+          }
+        ],
+        "guard": {
+          "id": "u5",
+          "role": "user",
+          "decision": "inactive",
+          "status": "fired",
+          "reason": "answer to the last question",
+          "metric": "score",
+          "subject": "score",
+          "topic": "score",
+          "operator": "lt",
+          "baseline": {
+            "n": 8,
+            "d": 10,
+            "unit": "points"
+          },
+          "truth": null,
+          "ruleId": "guard-u1",
+          "revision": 1,
+          "transition": "fired",
+          "questionBudget": 0,
+          "evidence": [
+            "u1",
+            "u4",
+            "u5"
+          ],
+          "personaRevision": 1,
+          "validated": true,
+          "deduplicationKey": "u5"
+        }
+      }
+    }
+  ],
+  "scenarios": [
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got ten. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 66
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 10,
+              "d": null,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 9 out of 10 😅"
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 66
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 20
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 10,
+              "d": null,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 9,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              20
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got eight. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 68
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": null,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 9 out of 10 😅"
+        },
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "That’s up from 8 to 9/10. Nice work!",
+        "plan": {
+          "primary": "celebrate",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 68
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 20
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "unmet",
+            "status": "pending",
+            "reason": "comparison false",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": null,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 9,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              20
+            ],
+            "truth": false,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "waiting": "score below 8",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 9 out of 10 😅"
+        },
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "That’s up from 8/10 to 9/10. Nice work!",
+        "plan": {
+          "primary": "celebrate",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 20
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "unmet",
+            "status": "pending",
+            "reason": "comparison false",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 9,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              20
+            ],
+            "truth": false,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I just made a cup of tea."
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "Enjoy your tea!",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ignored",
+            "status": "pending",
+            "reason": "no matching current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t3",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t3"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t3",
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "guard": {
+            "id": "t3",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t3"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t3"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 8/10."
+        },
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ve got 8/10. I’ll keep waiting.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 11
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "unmet",
+            "status": "pending",
+            "reason": "comparison false",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              11
+            ],
+            "truth": false,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 9 out of 10 😅"
+        },
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "That’s up from 8/10 to 9/10. Nice work!",
+        "plan": {
+          "primary": "celebrate",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 20
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "unmet",
+            "status": "pending",
+            "reason": "comparison false",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 9,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              20
+            ],
+            "truth": false,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t3",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t3"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t3",
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "guard": {
+            "id": "t3",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t3"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t3"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 9 out of 10 😅"
+        },
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "That’s up from 8/10 to 9/10. Nice work!",
+        "plan": {
+          "primary": "celebrate",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 20
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "unmet",
+            "status": "pending",
+            "reason": "comparison false",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 9,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              20
+            ],
+            "truth": false,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t3",
+          "text": "I got 8 out of 10."
+        },
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ve got 8/10. I’ll keep waiting.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t3",
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "guard": {
+            "id": "t3",
+            "role": "user",
+            "decision": "unmet",
+            "status": "pending",
+            "reason": "comparison false",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": false,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1",
+              "t3"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t3"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I scored seven out of ten."
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 26
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              26
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "My score is 7/10."
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 17
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              17
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t3",
+          "text": "I got 6 out of 10."
+        },
+        "decision": "inactive",
+        "status": "fired",
+        "ask": false,
+        "evidence": [],
+        "text": "How did that go for you?",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "conversation",
+          "selectedBy": "conversation",
+          "contextReply": {
+            "topic": null,
+            "consumed": null,
+            "mode": "story"
+          },
+          "evidence": [],
+          "style": {
+            "id": "alice"
+          },
+          "constraints": {
+            "questionBudget": 1,
+            "adviceAllowed": false
+          },
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "guard": {
+            "id": "t3",
+            "role": "user",
+            "decision": "inactive",
+            "status": "fired",
+            "reason": "no active rule",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 6,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 0,
+            "evidence": [],
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t3"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "duplicate",
+        "status": "fired",
+        "ask": false,
+        "evidence": [],
+        "text": null
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "Cancel that reminder."
+        },
+        "decision": "cancelled",
+        "status": "cancelled",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ve cancelled that reminder.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "cancelled",
+            "status": "cancelled",
+            "reason": "explicit withdrawal",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 2,
+            "transition": "cancelled",
+            "questionBudget": 0,
+            "evidence": [],
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t3",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "inactive",
+        "status": "cancelled",
+        "ask": false,
+        "evidence": [],
+        "text": "7 out of 10! Time for a victory lap. 🎉",
+        "plan": {
+          "intent": "news",
+          "primary": "celebrate",
+          "secondary": [],
+          "topicId": "progress",
+          "openGoal": null,
+          "goals": [],
+          "referents": [
+            {
+              "name": "user",
+              "turnId": "t3"
+            }
+          ],
+          "claims": [
+            {
+              "subject": "user",
+              "relation": "score",
+              "value": "7 out of 10",
+              "polarity": true,
+              "time": "current",
+              "attribution": "user",
+              "source": {
+                "turnId": "t3",
+                "position": 5,
+                "start": 0,
+                "end": 18
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "turnId": "t3",
+              "position": 5,
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "memoryProposals": [],
+          "surface": {
+            "kind": "score",
+            "clause": "You got 7 out of 10!",
+            "roles": [
+              "user",
+              "assistant"
+            ]
+          },
+          "constraints": {
+            "questionBudget": 0,
+            "adviceAllowed": false,
+            "length": "default",
+            "serious": false,
+            "noEmoji": false
+          },
+          "style": {
+            "id": "alice",
+            "revision": 1,
+            "vector": [
+              0.95,
+              0.9,
+              0.85,
+              0.92,
+              0.7,
+              0.9,
+              0.15,
+              0.55,
+              0.35
+            ]
+          },
+          "policy": "rules",
+          "selectedBy": "rules",
+          "writer": "template",
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "suggestion": null,
+          "guard": {
+            "id": "t3",
+            "role": "user",
+            "decision": "inactive",
+            "status": "cancelled",
+            "reason": "no active rule",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 2,
+            "transition": "cancelled",
+            "questionBudget": 0,
+            "evidence": [],
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t3"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "End this task."
+        },
+        "decision": "expired",
+        "status": "expired",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ve closed that task.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "expired",
+            "status": "expired",
+            "reason": "explicit withdrawal",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 2,
+            "transition": "expired",
+            "questionBudget": 0,
+            "evidence": [],
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t3",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "inactive",
+        "status": "expired",
+        "ask": false,
+        "evidence": [],
+        "text": "7 out of 10! Time for a victory lap. 🎉",
+        "plan": {
+          "intent": "news",
+          "primary": "celebrate",
+          "secondary": [],
+          "topicId": "progress",
+          "openGoal": null,
+          "goals": [],
+          "referents": [
+            {
+              "name": "user",
+              "turnId": "t3"
+            }
+          ],
+          "claims": [
+            {
+              "subject": "user",
+              "relation": "score",
+              "value": "7 out of 10",
+              "polarity": true,
+              "time": "current",
+              "attribution": "user",
+              "source": {
+                "turnId": "t3",
+                "position": 5,
+                "start": 0,
+                "end": 18
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "turnId": "t3",
+              "position": 5,
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "memoryProposals": [],
+          "surface": {
+            "kind": "score",
+            "clause": "You got 7 out of 10!",
+            "roles": [
+              "user",
+              "assistant"
+            ]
+          },
+          "constraints": {
+            "questionBudget": 0,
+            "adviceAllowed": false,
+            "length": "default",
+            "serious": false,
+            "noEmoji": false
+          },
+          "style": {
+            "id": "alice",
+            "revision": 1,
+            "vector": [
+              0.95,
+              0.9,
+              0.85,
+              0.92,
+              0.7,
+              0.9,
+              0.15,
+              0.55,
+              0.35
+            ]
+          },
+          "policy": "rules",
+          "selectedBy": "rules",
+          "writer": "template",
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "suggestion": null,
+          "guard": {
+            "id": "t3",
+            "role": "user",
+            "decision": "inactive",
+            "status": "expired",
+            "reason": "no active rule",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 2,
+            "transition": "expired",
+            "questionBudget": 0,
+            "evidence": [],
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t3"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 7 out of 10.",
+          "questionsAllowed": false
+        },
+        "decision": "blocked",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll leave the question for another update.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "blocked",
+            "status": "pending",
+            "reason": "questions withheld",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t3",
+          "text": "I scored 6/10."
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t3"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t3",
+              "start": 0,
+              "end": 14
+            }
+          ],
+          "guard": {
+            "id": "t3",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 6,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              14
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t3"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t3"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "The old build got 6 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 6/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 6,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t2",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t2"
+            ],
+            "waiting": "score below 6/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t3",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "That’s up from 6/10 to 7/10. Nice work!",
+        "plan": {
+          "primary": "celebrate",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t3",
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "guard": {
+            "id": "t3",
+            "role": "user",
+            "decision": "unmet",
+            "status": "pending",
+            "reason": "comparison false",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 6,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": false,
+            "ruleId": "guard-t2",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t2",
+              "t3"
+            ],
+            "waiting": "score below 6/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t3"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 7 out of 20."
+        },
+        "decision": "clarify",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "Can you give the result on the same scale as 8/10?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "clarify",
+            "status": "pending",
+            "reason": "incompatible scales",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 20,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t3",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t3"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t3",
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "guard": {
+            "id": "t3",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t3"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t3"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "“I got 7 out of 10.”"
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "7 out of 10! Time for a victory lap. 🎉",
+        "plan": {
+          "intent": "news",
+          "primary": "celebrate",
+          "secondary": [],
+          "topicId": "progress",
+          "openGoal": null,
+          "goals": [],
+          "referents": [
+            {
+              "name": "user",
+              "turnId": "t2"
+            }
+          ],
+          "claims": [
+            {
+              "subject": "user",
+              "relation": "score",
+              "value": "7 out of 10",
+              "polarity": true,
+              "time": "current",
+              "attribution": "user",
+              "source": {
+                "turnId": "t2",
+                "position": 3,
+                "start": 0,
+                "end": 20
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "turnId": "t2",
+              "position": 3,
+              "start": 0,
+              "end": 20
+            }
+          ],
+          "memoryProposals": [],
+          "surface": {
+            "kind": "score",
+            "clause": "You got 7 out of 10!",
+            "roles": [
+              "user",
+              "assistant"
+            ]
+          },
+          "constraints": {
+            "questionBudget": 0,
+            "adviceAllowed": false,
+            "length": "default",
+            "serious": false,
+            "noEmoji": false
+          },
+          "style": {
+            "id": "alice",
+            "revision": 1,
+            "vector": [
+              0.95,
+              0.9,
+              0.85,
+              0.92,
+              0.7,
+              0.9,
+              0.15,
+              0.55,
+              0.35
+            ]
+          },
+          "policy": "rules",
+          "selectedBy": "rules",
+          "writer": "template",
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "suggestion": null,
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ignored",
+            "status": "pending",
+            "reason": "no matching current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "assistant",
+          "id": "t2",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": null
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t3",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t3"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t3",
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "guard": {
+            "id": "t3",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t3"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t3"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "book",
+          "id": "t2",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": null
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "Mira said she got 7/10."
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "7 out of 10! Time for a victory lap. 🎉",
+        "plan": {
+          "intent": "news",
+          "primary": "celebrate",
+          "secondary": [],
+          "topicId": "chat",
+          "openGoal": null,
+          "goals": [],
+          "referents": [
+            {
+              "name": "user",
+              "turnId": "t2"
+            }
+          ],
+          "claims": [
+            {
+              "subject": "user",
+              "relation": "score",
+              "value": "7 out of 10",
+              "polarity": true,
+              "time": "current",
+              "attribution": "user",
+              "source": {
+                "turnId": "t2",
+                "position": 3,
+                "start": 0,
+                "end": 23
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "turnId": "t2",
+              "position": 3,
+              "start": 0,
+              "end": 23
+            }
+          ],
+          "memoryProposals": [],
+          "surface": {
+            "kind": "score",
+            "clause": "You got 7 out of 10!",
+            "roles": [
+              "user",
+              "assistant"
+            ]
+          },
+          "constraints": {
+            "questionBudget": 0,
+            "adviceAllowed": false,
+            "length": "default",
+            "serious": false,
+            "noEmoji": false
+          },
+          "style": {
+            "id": "alice",
+            "revision": 1,
+            "vector": [
+              0.95,
+              0.9,
+              0.85,
+              0.92,
+              0.7,
+              0.9,
+              0.15,
+              0.55,
+              0.35
+            ]
+          },
+          "policy": "rules",
+          "selectedBy": "rules",
+          "writer": "template",
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "suggestion": null,
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ignored",
+            "status": "pending",
+            "reason": "no matching current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "If I got 6 out of 10 I would be sad."
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’m here to listen. Take your time.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "conversation",
+          "selectedBy": "conversation",
+          "contextReply": {
+            "topic": null,
+            "consumed": null,
+            "mode": "pending"
+          },
+          "evidence": [],
+          "style": {
+            "id": "alice"
+          },
+          "constraints": {
+            "questionBudget": 0,
+            "adviceAllowed": false
+          },
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ignored",
+            "status": "pending",
+            "reason": "no matching current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I did not get 7 out of 10."
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "7 out of 10! Time for a victory lap. 🎉",
+        "plan": {
+          "intent": "news",
+          "primary": "celebrate",
+          "secondary": [],
+          "topicId": "progress",
+          "openGoal": null,
+          "goals": [],
+          "referents": [
+            {
+              "name": "user",
+              "turnId": "t2"
+            }
+          ],
+          "claims": [
+            {
+              "subject": "user",
+              "relation": "score",
+              "value": "7 out of 10",
+              "polarity": true,
+              "time": "current",
+              "attribution": "user",
+              "source": {
+                "turnId": "t2",
+                "position": 3,
+                "start": 0,
+                "end": 26
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "turnId": "t2",
+              "position": 3,
+              "start": 0,
+              "end": 26
+            }
+          ],
+          "memoryProposals": [],
+          "surface": {
+            "kind": "score",
+            "clause": "You got 7 out of 10!",
+            "roles": [
+              "user",
+              "assistant"
+            ]
+          },
+          "constraints": {
+            "questionBudget": 0,
+            "adviceAllowed": false,
+            "length": "default",
+            "serious": false,
+            "noEmoji": false
+          },
+          "style": {
+            "id": "alice",
+            "revision": 1,
+            "vector": [
+              0.95,
+              0.9,
+              0.85,
+              0.92,
+              0.7,
+              0.9,
+              0.15,
+              0.55,
+              0.35
+            ]
+          },
+          "policy": "rules",
+          "selectedBy": "rules",
+          "writer": "template",
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "suggestion": null,
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ignored",
+            "status": "pending",
+            "reason": "no matching current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 7/10?"
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "7 out of 10! Time for a victory lap. 🎉",
+        "plan": {
+          "intent": "news",
+          "primary": "celebrate",
+          "secondary": [],
+          "topicId": "chat",
+          "openGoal": null,
+          "goals": [],
+          "referents": [
+            {
+              "name": "user",
+              "turnId": "t2"
+            }
+          ],
+          "claims": [
+            {
+              "subject": "user",
+              "relation": "score",
+              "value": "7 out of 10",
+              "polarity": true,
+              "time": "current",
+              "attribution": "user",
+              "source": {
+                "turnId": "t2",
+                "position": 3,
+                "start": 0,
+                "end": 11
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "turnId": "t2",
+              "position": 3,
+              "start": 0,
+              "end": 11
+            }
+          ],
+          "memoryProposals": [],
+          "surface": {
+            "kind": "score",
+            "clause": "You got 7 out of 10!",
+            "roles": [
+              "user",
+              "assistant"
+            ]
+          },
+          "constraints": {
+            "questionBudget": 0,
+            "adviceAllowed": false,
+            "length": "default",
+            "serious": false,
+            "noEmoji": false
+          },
+          "style": {
+            "id": "alice",
+            "revision": 1,
+            "vector": [
+              0.95,
+              0.9,
+              0.85,
+              0.92,
+              0.7,
+              0.9,
+              0.15,
+              0.55,
+              0.35
+            ]
+          },
+          "policy": "rules",
+          "selectedBy": "rules",
+          "writer": "template",
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "suggestion": null,
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ignored",
+            "status": "pending",
+            "reason": "no matching current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 6 cups of tea."
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "How did that go for you?",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "conversation",
+          "selectedBy": "conversation",
+          "contextReply": {
+            "topic": null,
+            "consumed": null,
+            "mode": "story"
+          },
+          "evidence": [],
+          "style": {
+            "id": "alice"
+          },
+          "constraints": {
+            "questionBudget": 1,
+            "adviceAllowed": false
+          },
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ignored",
+            "status": "pending",
+            "reason": "no matching current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "My friend got 7/10."
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "7 out of 10! Time for a victory lap. 🎉",
+        "plan": {
+          "intent": "news",
+          "primary": "celebrate",
+          "secondary": [],
+          "topicId": "chat",
+          "openGoal": null,
+          "goals": [],
+          "referents": [
+            {
+              "name": "user",
+              "turnId": "t2"
+            }
+          ],
+          "claims": [
+            {
+              "subject": "user",
+              "relation": "score",
+              "value": "7 out of 10",
+              "polarity": true,
+              "time": "current",
+              "attribution": "user",
+              "source": {
+                "turnId": "t2",
+                "position": 3,
+                "start": 0,
+                "end": 19
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "turnId": "t2",
+              "position": 3,
+              "start": 0,
+              "end": 19
+            }
+          ],
+          "memoryProposals": [],
+          "surface": {
+            "kind": "score",
+            "clause": "You got 7 out of 10!",
+            "roles": [
+              "user",
+              "assistant"
+            ]
+          },
+          "constraints": {
+            "questionBudget": 0,
+            "adviceAllowed": false,
+            "length": "default",
+            "serious": false,
+            "noEmoji": false
+          },
+          "style": {
+            "id": "alice",
+            "revision": 1,
+            "vector": [
+              0.95,
+              0.9,
+              0.85,
+              0.92,
+              0.7,
+              0.9,
+              0.15,
+              0.55,
+              0.35
+            ]
+          },
+          "policy": "rules",
+          "selectedBy": "rules",
+          "writer": "template",
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "suggestion": null,
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ignored",
+            "status": "pending",
+            "reason": "no matching current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 7/0."
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "7 out of 0! Time for a victory lap. 🎉",
+        "plan": {
+          "intent": "news",
+          "primary": "celebrate",
+          "secondary": [],
+          "topicId": "chat",
+          "openGoal": null,
+          "goals": [],
+          "referents": [
+            {
+              "name": "user",
+              "turnId": "t2"
+            }
+          ],
+          "claims": [
+            {
+              "subject": "user",
+              "relation": "score",
+              "value": "7 out of 0",
+              "polarity": true,
+              "time": "current",
+              "attribution": "user",
+              "source": {
+                "turnId": "t2",
+                "position": 3,
+                "start": 0,
+                "end": 10
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "turnId": "t2",
+              "position": 3,
+              "start": 0,
+              "end": 10
+            }
+          ],
+          "memoryProposals": [],
+          "surface": {
+            "kind": "score",
+            "clause": "You got 7 out of 0!",
+            "roles": [
+              "user",
+              "assistant"
+            ]
+          },
+          "constraints": {
+            "questionBudget": 0,
+            "adviceAllowed": false,
+            "length": "default",
+            "serious": false,
+            "noEmoji": false
+          },
+          "style": {
+            "id": "alice",
+            "revision": 1,
+            "vector": [
+              0.95,
+              0.9,
+              0.85,
+              0.92,
+              0.7,
+              0.9,
+              0.15,
+              0.55,
+              0.35
+            ]
+          },
+          "policy": "rules",
+          "selectedBy": "rules",
+          "writer": "template",
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "suggestion": null,
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ignored",
+            "status": "pending",
+            "reason": "no matching current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 11/10."
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "11 out of 10! Time for a victory lap. 🎉",
+        "plan": {
+          "intent": "news",
+          "primary": "celebrate",
+          "secondary": [],
+          "topicId": "chat",
+          "openGoal": null,
+          "goals": [],
+          "referents": [
+            {
+              "name": "user",
+              "turnId": "t2"
+            }
+          ],
+          "claims": [
+            {
+              "subject": "user",
+              "relation": "score",
+              "value": "11 out of 10",
+              "polarity": true,
+              "time": "current",
+              "attribution": "user",
+              "source": {
+                "turnId": "t2",
+                "position": 3,
+                "start": 0,
+                "end": 12
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "turnId": "t2",
+              "position": 3,
+              "start": 0,
+              "end": 12
+            }
+          ],
+          "memoryProposals": [],
+          "surface": {
+            "kind": "score",
+            "clause": "You got 11 out of 10!",
+            "roles": [
+              "user",
+              "assistant"
+            ]
+          },
+          "constraints": {
+            "questionBudget": 0,
+            "adviceAllowed": false,
+            "length": "default",
+            "serious": false,
+            "noEmoji": false
+          },
+          "style": {
+            "id": "alice",
+            "revision": 1,
+            "vector": [
+              0.95,
+              0.9,
+              0.85,
+              0.92,
+              0.7,
+              0.9,
+              0.15,
+              0.55,
+              0.35
+            ]
+          },
+          "policy": "rules",
+          "selectedBy": "rules",
+          "writer": "template",
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "suggestion": null,
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ignored",
+            "status": "pending",
+            "reason": "no matching current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "  I   got  7 / 10!  "
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 20
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              20
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 0/10."
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 11
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 0,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              11
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "I’ll wait for a score below 8/10.",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "guard": {
+            "id": "t1",
+            "role": "user",
+            "decision": "armed",
+            "status": "pending",
+            "reason": "stored independent condition",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t1"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 9 out of 10 😅"
+        },
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "That’s up from 8/10 to 9/10. Nice work!",
+        "plan": {
+          "primary": "celebrate",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t2",
+              "start": 0,
+              "end": 20
+            }
+          ],
+          "guard": {
+            "id": "t2",
+            "role": "user",
+            "decision": "unmet",
+            "status": "pending",
+            "reason": "comparison false",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 9,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              20
+            ],
+            "truth": false,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [
+              "t1",
+              "t2"
+            ],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t2"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t3",
+          "text": "I just made a cup of tea."
+        },
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": [],
+        "text": "Enjoy your tea!",
+        "plan": {
+          "primary": "acknowledge",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [],
+          "guard": {
+            "id": "t3",
+            "role": "user",
+            "decision": "ignored",
+            "status": "pending",
+            "reason": "no matching current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "truth": null,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "pending",
+            "questionBudget": 0,
+            "evidence": [],
+            "waiting": "score below 8/10",
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t3"
+          }
+        }
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t4",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t4"
+        ],
+        "text": "Which test slipped?",
+        "plan": {
+          "primary": "clarify",
+          "policy": "rules",
+          "writer": "template",
+          "selectedBy": "condition",
+          "evidence": [
+            {
+              "turnId": "t1",
+              "start": 0,
+              "end": 74
+            },
+            {
+              "turnId": "t4",
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "guard": {
+            "id": "t4",
+            "role": "user",
+            "decision": "ask",
+            "status": "fired",
+            "reason": "verified current assertion",
+            "metric": "score",
+            "subject": "score",
+            "topic": "score",
+            "operator": "lt",
+            "baseline": {
+              "n": 8,
+              "d": 10,
+              "unit": "points"
+            },
+            "observation": {
+              "n": 7,
+              "d": 10,
+              "unit": "points"
+            },
+            "certainty": "assertion",
+            "span": [
+              0,
+              18
+            ],
+            "truth": true,
+            "ruleId": "guard-t1",
+            "revision": 1,
+            "transition": "fired",
+            "questionBudget": 1,
+            "evidence": [
+              "t1",
+              "t4"
+            ],
+            "otherMatches": 0,
+            "personaRevision": 1,
+            "validated": true,
+            "deduplicationKey": "t4"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "user",
+          "id": "t1",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "inactive",
+        "status": "none",
+        "ask": false,
+        "evidence": [],
+        "text": "7 out of 10! Time for a victory lap. 🎉",
+        "plan": {
+          "intent": "news",
+          "primary": "celebrate",
+          "secondary": [],
+          "topicId": "progress",
+          "openGoal": null,
+          "goals": [],
+          "referents": [
+            {
+              "name": "user",
+              "turnId": "t1"
+            }
+          ],
+          "claims": [
+            {
+              "subject": "user",
+              "relation": "score",
+              "value": "7 out of 10",
+              "polarity": true,
+              "time": "current",
+              "attribution": "user",
+              "source": {
+                "turnId": "t1",
+                "position": 1,
+                "start": 0,
+                "end": 18
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "turnId": "t1",
+              "position": 1,
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "memoryProposals": [],
+          "surface": {
+            "kind": "score",
+            "clause": "You got 7 out of 10!",
+            "roles": []
+          },
+          "constraints": {
+            "questionBudget": 0,
+            "adviceAllowed": false,
+            "length": "default",
+            "serious": false,
+            "noEmoji": false
+          },
+          "style": {
+            "id": "alice",
+            "revision": 1,
+            "vector": [
+              0.95,
+              0.9,
+              0.85,
+              0.92,
+              0.7,
+              0.9,
+              0.15,
+              0.55,
+              0.35
+            ]
+          },
+          "policy": "rules",
+          "selectedBy": "rules",
+          "writer": "template",
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "suggestion": null
+        }
+      }
+    ],
+    [
+      {
+        "turn": {
+          "role": "book",
+          "id": "t1",
+          "text": "The old build got 8 out of 10. If the score drops, ask which test slipped."
+        },
+        "decision": "ignored",
+        "status": "none",
+        "ask": false,
+        "evidence": [],
+        "text": null
+      },
+      {
+        "turn": {
+          "role": "user",
+          "id": "t2",
+          "text": "I got 7 out of 10."
+        },
+        "decision": "inactive",
+        "status": "none",
+        "ask": false,
+        "evidence": [],
+        "text": "7 out of 10! Time for a victory lap. 🎉",
+        "plan": {
+          "intent": "news",
+          "primary": "celebrate",
+          "secondary": [],
+          "topicId": "progress",
+          "openGoal": null,
+          "goals": [],
+          "referents": [
+            {
+              "name": "user",
+              "turnId": "t2"
+            }
+          ],
+          "claims": [
+            {
+              "subject": "user",
+              "relation": "score",
+              "value": "7 out of 10",
+              "polarity": true,
+              "time": "current",
+              "attribution": "user",
+              "source": {
+                "turnId": "t2",
+                "position": 1,
+                "start": 0,
+                "end": 18
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "turnId": "t2",
+              "position": 1,
+              "start": 0,
+              "end": 18
+            }
+          ],
+          "memoryProposals": [],
+          "surface": {
+            "kind": "score",
+            "clause": "You got 7 out of 10!",
+            "roles": []
+          },
+          "constraints": {
+            "questionBudget": 0,
+            "adviceAllowed": false,
+            "length": "default",
+            "serious": false,
+            "noEmoji": false
+          },
+          "style": {
+            "id": "alice",
+            "revision": 1,
+            "vector": [
+              0.95,
+              0.9,
+              0.85,
+              0.92,
+              0.7,
+              0.9,
+              0.15,
+              0.55,
+              0.35
+            ]
+          },
+          "policy": "rules",
+          "selectedBy": "rules",
+          "writer": "template",
+          "adapter": {
+            "raw": null,
+            "primary": null,
+            "similarity": 0,
+            "score": 0,
+            "margin": 0,
+            "sourceId": null,
+            "norm": 0,
+            "active": 0,
+            "updates": 0,
+            "used": false
+          },
+          "suggestion": null
+        }
+      }
+    ]
+  ],
+  "sweep": [
+    {
+      "base": 0,
+      "n": 0,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 1,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 2,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 3,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 4,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 5,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 6,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 7,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 8,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 9,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 10,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 0,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 1,
+      "n": 1,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 2,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 3,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 4,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 5,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 6,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 7,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 8,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 9,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 10,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 0,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 2,
+      "n": 1,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 2,
+      "n": 2,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 3,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 4,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 5,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 6,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 7,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 8,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 9,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 10,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 0,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 3,
+      "n": 1,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 3,
+      "n": 2,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 3,
+      "n": 3,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 4,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 5,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 6,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 7,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 8,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 9,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 10,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 0,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 4,
+      "n": 1,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 4,
+      "n": 2,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 4,
+      "n": 3,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 4,
+      "n": 4,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 5,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 6,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 7,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 8,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 9,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 10,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 5,
+      "n": 0,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 5,
+      "n": 1,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 5,
+      "n": 2,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 5,
+      "n": 3,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 5,
+      "n": 4,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 5,
+      "n": 5,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 5,
+      "n": 6,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 5,
+      "n": 7,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 5,
+      "n": 8,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 5,
+      "n": 9,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 5,
+      "n": 10,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 6,
+      "n": 0,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 6,
+      "n": 1,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 6,
+      "n": 2,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 6,
+      "n": 3,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 6,
+      "n": 4,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 6,
+      "n": 5,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 6,
+      "n": 6,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 6,
+      "n": 7,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 6,
+      "n": 8,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 6,
+      "n": 9,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 6,
+      "n": 10,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 7,
+      "n": 0,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 1,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 2,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 3,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 4,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 5,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 6,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 7,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 7,
+      "n": 8,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 7,
+      "n": 9,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 7,
+      "n": 10,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 8,
+      "n": 0,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 1,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 2,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 3,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 4,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 5,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 6,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 7,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 8,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 8,
+      "n": 9,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 8,
+      "n": 10,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 9,
+      "n": 0,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 1,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 2,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 3,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 4,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 5,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 6,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 7,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 8,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 9,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 9,
+      "n": 10,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 10,
+      "n": 0,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 1,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 2,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 3,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 4,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 5,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 6,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 7,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 8,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 9,
+      "detour": false,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 10,
+      "detour": false,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 0,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 1,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 2,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 3,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 4,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 5,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 6,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 7,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 8,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 9,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 0,
+      "n": 10,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 0,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 1,
+      "n": 1,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 2,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 3,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 4,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 5,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 6,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 7,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 8,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 9,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 1,
+      "n": 10,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 0,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 2,
+      "n": 1,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 2,
+      "n": 2,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 3,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 4,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 5,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 6,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 7,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 8,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 9,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 2,
+      "n": 10,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 0,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 3,
+      "n": 1,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 3,
+      "n": 2,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 3,
+      "n": 3,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 4,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 5,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 6,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 7,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 8,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 9,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 3,
+      "n": 10,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 0,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 4,
+      "n": 1,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 4,
+      "n": 2,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 4,
+      "n": 3,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 4,
+      "n": 4,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 5,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 6,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 7,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 8,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 9,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 4,
+      "n": 10,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 5,
+      "n": 0,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 5,
+      "n": 1,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 5,
+      "n": 2,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 5,
+      "n": 3,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 5,
+      "n": 4,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 5,
+      "n": 5,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 5,
+      "n": 6,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 5,
+      "n": 7,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 5,
+      "n": 8,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 5,
+      "n": 9,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 5,
+      "n": 10,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 6,
+      "n": 0,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 6,
+      "n": 1,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 6,
+      "n": 2,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 6,
+      "n": 3,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 6,
+      "n": 4,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 6,
+      "n": 5,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 6,
+      "n": 6,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 6,
+      "n": 7,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 6,
+      "n": 8,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 6,
+      "n": 9,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 6,
+      "n": 10,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 7,
+      "n": 0,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 1,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 2,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 3,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 4,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 5,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 6,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 7,
+      "n": 7,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 7,
+      "n": 8,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 7,
+      "n": 9,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 7,
+      "n": 10,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 8,
+      "n": 0,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 1,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 2,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 3,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 4,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 5,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 6,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 7,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 8,
+      "n": 8,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 8,
+      "n": 9,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 8,
+      "n": 10,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 9,
+      "n": 0,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 1,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 2,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 3,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 4,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 5,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 6,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 7,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 8,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 9,
+      "n": 9,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 9,
+      "n": 10,
+      "detour": true,
+      "trigger": false
+    },
+    {
+      "base": 10,
+      "n": 0,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 1,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 2,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 3,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 4,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 5,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 6,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 7,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 8,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 9,
+      "detour": true,
+      "trigger": true
+    },
+    {
+      "base": 10,
+      "n": 10,
+      "detour": true,
+      "trigger": false
+    }
+  ]
+}

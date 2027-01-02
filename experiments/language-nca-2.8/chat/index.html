@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chat · Language NCA 2.8</title>
+  <link rel="icon" href="../viewer/assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="rail" aria-label="Chats and local account">
+      <div class="brand"><img src="../viewer/assets/mark.svg" alt="" width="31" height="31">
+        <div>Neural Automata<small>Language NCA 2.8</small></div>
+      </div>
+      <nav>
+        <button id="new" class="primary" data-icon="plus">New chat</button>
+        <button id="temporary" class="plain" data-icon="ghost">Temporary chat</button>
+        <button id="learning" class="plain" data-icon="growth">Learning</button>
+      </nav>
+      <h2 class="overline">Resume</h2>
+      <div id="sessions"></div>
+      <div class="bottom">
+        <button id="settings" data-icon="tools">Experiment settings</button>
+        <button id="transfer" data-icon="transfer">Import &amp; export</button>
+        <button id="account" data-icon="person">User</button>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <button id="menu" class="square" aria-label="Conversations and user" data-icon="menu"></button>
+        <div class="row">
+          <label for="voice" class="dim">Voice</label>
+          <select id="voice" aria-label="Personality"></select>
+          <button id="profile" class="square" data-icon="tune" aria-label="Personality settings" title="Personality settings"></button>
+        </div>
+        <div class="row">
+          <button id="inspector" data-icon="memory">Memory</button>
+          <button id="more" class="square" aria-label="Chat options" title="Chat options" data-icon="dots"></button>
+        </div>
+      </header>
+      <div id="status"><span id="storage" role="status">Opening local chat…</span><span id="who"></span></div>
+      <div id="alert" hidden role="alert"></div>
+      <div id="reader" hidden></div>
+      <section id="stream" aria-label="Conversation" tabindex="0">
+        <div class="column" id="start">
+          <svg aria-hidden="true" viewBox="0 0 120 74" width="118" height="73">
+            <g fill="#194ef6">
+              <path d="M23 6h50v7h8v32h-8v7H42L27 64V52h-4v-7h-8V13h8Z"/>
+              <path d="M73 26h32v6h6v21h-6v5h-3v9l-12-9H68v-6h-6V32h11Z" fill="#8fcfc1" stroke="#fff" stroke-width="4"/>
+            </g>
+            <path d="M31 25h6v6h-6zm11 0h6v6h-6zm11 0h6v6h-6zM78 38h6v6h-6zm11 0h6v6h-6z" fill="#fff"/>
+          </svg>
+          <h1>What should I listen for<span>?</span></h1>
+          <p>Set a condition or teach me how to respond. Everything stays in this browser.</p>
+          <div class="examples" id="examples">
+            <button id="condition" data-icon="chat">Try a score change</button>
+            <button id="project" data-icon="teach">Teach a follow-up</button>
+            <button id="notes" data-icon="source">Teach from a note</button>
+            <button id="preference" data-icon="memory">Set a preference</button>
+            <button id="read" data-icon="book">Discuss a book</button>
+          </div>
+        </div>
+        <div class="column" id="history" role="log" aria-live="polite"></div>
+      </section>
+      <div class="column" id="composer">
+        <button id="review" hidden></button>
+        <form id="ask">
+          <label class="sr" for="input">Message</label>
+          <textarea id="input" rows="2" placeholder="Write a message…" autocomplete="off"></textarea>
+          <div class="spread">
+            <div class="row">
+              <button type="button" id="books" data-icon="book">Book</button>
+              <button type="button" id="teach" data-icon="teach">Teach</button>
+            </div>
+            <button class="square primary" id="send" aria-label="Send message" title="Send message" data-icon="send"></button>
+            <button type="button" id="stop" hidden>Stop</button>
+          </div>
+        </form>
+        <p id="foot">Offline experiment · Replies can be wrong. Check the sources.</p>
+      </div>
+    </main>
+    <aside id="desk" aria-label="Memory and learning"></aside>
+  </div>
+  <dialog id="panel" aria-labelledby="heading">
+    <div class="spread"><h2 id="heading"></h2><button id="close" class="square plain" aria-label="Close" data-icon="close"></button></div>
+    <p id="working" role="status" hidden></p>
+    <p id="problem" role="alert" hidden></p>
+    <div id="content"></div>
+  </dialog>
+  <noscript>Enable JavaScript to start this offline experiment.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>

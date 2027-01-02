@@ -1,0 +1,542 @@
+[
+  {
+    "label": "one lesson",
+    "active": 1,
+    "updates": 1,
+    "norm": 0.97560976,
+    "rows": [
+      {
+        "message": "The copper kettle sings",
+        "expected": "celebrate",
+        "raw": "celebrate",
+        "approved": "sing",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "sing"
+        ],
+        "action": "celebrate",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      {
+        "message": "The copper kettle is singing",
+        "expected": "celebrate",
+        "raw": "celebrate",
+        "approved": "sing",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "sing"
+        ],
+        "action": "celebrate",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      {
+        "message": "The copper kettle leaks",
+        "expected": null,
+        "raw": "celebrate",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing"
+        ],
+        "action": "acknowledge",
+        "text": "Got it."
+      },
+      {
+        "message": "The copper kettle is leaking",
+        "expected": null,
+        "raw": "celebrate",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing"
+        ],
+        "action": "acknowledge",
+        "text": "Got it."
+      },
+      {
+        "message": "The copper kettle is boiling",
+        "expected": null,
+        "raw": "celebrate",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing"
+        ],
+        "action": "acknowledge",
+        "text": "Got it."
+      },
+      {
+        "message": "The copper kettle broke",
+        "expected": null,
+        "raw": "celebrate",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing"
+        ],
+        "action": "empathise",
+        "text": "That sounds hard. I’m listening."
+      }
+    ]
+  },
+  {
+    "label": "two lessons",
+    "active": 2,
+    "updates": 2,
+    "norm": 1.85544393,
+    "rows": [
+      {
+        "message": "The copper kettle sings",
+        "expected": "celebrate",
+        "raw": "celebrate",
+        "approved": "sing",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "sing",
+          "leak"
+        ],
+        "action": "celebrate",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      {
+        "message": "The copper kettle is singing",
+        "expected": "celebrate",
+        "raw": "celebrate",
+        "approved": "sing",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "sing",
+          "leak"
+        ],
+        "action": "celebrate",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      {
+        "message": "The copper kettle leaks",
+        "expected": "empathise",
+        "raw": "empathise",
+        "approved": "leak",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "leak",
+          "sing"
+        ],
+        "action": "empathise",
+        "text": "I’m listening."
+      },
+      {
+        "message": "The copper kettle is leaking",
+        "expected": "empathise",
+        "raw": "empathise",
+        "approved": "leak",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "leak",
+          "sing"
+        ],
+        "action": "empathise",
+        "text": "I’m listening."
+      },
+      {
+        "message": "The copper kettle is boiling",
+        "expected": null,
+        "raw": "empathise",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing",
+          "leak"
+        ],
+        "action": "acknowledge",
+        "text": "Got it."
+      },
+      {
+        "message": "The copper kettle broke",
+        "expected": null,
+        "raw": "celebrate",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing",
+          "leak"
+        ],
+        "action": "empathise",
+        "text": "That sounds hard. I’m listening."
+      }
+    ]
+  },
+  {
+    "label": "change earlier lesson",
+    "active": 2,
+    "updates": 3,
+    "norm": 1.85544393,
+    "rows": [
+      {
+        "message": "The copper kettle sings",
+        "expected": "close",
+        "raw": "close",
+        "approved": "revised",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "revised",
+          "leak"
+        ],
+        "action": "close",
+        "text": "Take care."
+      },
+      {
+        "message": "The copper kettle is singing",
+        "expected": "close",
+        "raw": "close",
+        "approved": "revised",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "revised",
+          "leak"
+        ],
+        "action": "close",
+        "text": "Take care."
+      },
+      {
+        "message": "The copper kettle leaks",
+        "expected": "empathise",
+        "raw": "empathise",
+        "approved": "leak",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "leak",
+          "revised"
+        ],
+        "action": "empathise",
+        "text": "I’m listening."
+      },
+      {
+        "message": "The copper kettle is leaking",
+        "expected": "empathise",
+        "raw": "empathise",
+        "approved": "leak",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "leak",
+          "revised"
+        ],
+        "action": "empathise",
+        "text": "I’m listening."
+      },
+      {
+        "message": "The copper kettle is boiling",
+        "expected": null,
+        "raw": "empathise",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "revised",
+          "leak"
+        ],
+        "action": "acknowledge",
+        "text": "Got it."
+      },
+      {
+        "message": "The copper kettle broke",
+        "expected": null,
+        "raw": "close",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "revised",
+          "leak"
+        ],
+        "action": "empathise",
+        "text": "That sounds hard. I’m listening."
+      }
+    ]
+  },
+  {
+    "label": "undo change",
+    "active": 2,
+    "updates": 4,
+    "norm": 1.85544393,
+    "rows": [
+      {
+        "message": "The copper kettle sings",
+        "expected": "celebrate",
+        "raw": "celebrate",
+        "approved": "sing",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "sing",
+          "leak"
+        ],
+        "action": "celebrate",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      {
+        "message": "The copper kettle is singing",
+        "expected": "celebrate",
+        "raw": "celebrate",
+        "approved": "sing",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "sing",
+          "leak"
+        ],
+        "action": "celebrate",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      {
+        "message": "The copper kettle leaks",
+        "expected": "empathise",
+        "raw": "empathise",
+        "approved": "leak",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "leak",
+          "sing"
+        ],
+        "action": "empathise",
+        "text": "I’m listening."
+      },
+      {
+        "message": "The copper kettle is leaking",
+        "expected": "empathise",
+        "raw": "empathise",
+        "approved": "leak",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "leak",
+          "sing"
+        ],
+        "action": "empathise",
+        "text": "I’m listening."
+      },
+      {
+        "message": "The copper kettle is boiling",
+        "expected": null,
+        "raw": "empathise",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing",
+          "leak"
+        ],
+        "action": "acknowledge",
+        "text": "Got it."
+      },
+      {
+        "message": "The copper kettle broke",
+        "expected": null,
+        "raw": "celebrate",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing",
+          "leak"
+        ],
+        "action": "empathise",
+        "text": "That sounds hard. I’m listening."
+      }
+    ]
+  },
+  {
+    "label": "restart",
+    "active": 2,
+    "updates": 4,
+    "norm": 1.85544393,
+    "rows": [
+      {
+        "message": "The copper kettle sings",
+        "expected": "celebrate",
+        "raw": "celebrate",
+        "approved": "sing",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "sing",
+          "leak"
+        ],
+        "action": "celebrate",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      {
+        "message": "The copper kettle is singing",
+        "expected": "celebrate",
+        "raw": "celebrate",
+        "approved": "sing",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "sing",
+          "leak"
+        ],
+        "action": "celebrate",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      {
+        "message": "The copper kettle leaks",
+        "expected": "empathise",
+        "raw": "empathise",
+        "approved": "leak",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "leak",
+          "sing"
+        ],
+        "action": "empathise",
+        "text": "I’m listening."
+      },
+      {
+        "message": "The copper kettle is leaking",
+        "expected": "empathise",
+        "raw": "empathise",
+        "approved": "leak",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "leak",
+          "sing"
+        ],
+        "action": "empathise",
+        "text": "I’m listening."
+      },
+      {
+        "message": "The copper kettle is boiling",
+        "expected": null,
+        "raw": "empathise",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing",
+          "leak"
+        ],
+        "action": "acknowledge",
+        "text": "Got it."
+      },
+      {
+        "message": "The copper kettle broke",
+        "expected": null,
+        "raw": "celebrate",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing",
+          "leak"
+        ],
+        "action": "empathise",
+        "text": "That sounds hard. I’m listening."
+      }
+    ]
+  },
+  {
+    "label": "forget leak and restart",
+    "active": 1,
+    "updates": 5,
+    "norm": 0.97560976,
+    "rows": [
+      {
+        "message": "The copper kettle sings",
+        "expected": "celebrate",
+        "raw": "celebrate",
+        "approved": "sing",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "sing"
+        ],
+        "action": "celebrate",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      {
+        "message": "The copper kettle is singing",
+        "expected": "celebrate",
+        "raw": "celebrate",
+        "approved": "sing",
+        "used": true,
+        "method": "weights",
+        "candidateIds": [
+          "sing"
+        ],
+        "action": "celebrate",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      {
+        "message": "The copper kettle leaks",
+        "expected": null,
+        "raw": "celebrate",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing"
+        ],
+        "action": "acknowledge",
+        "text": "Got it."
+      },
+      {
+        "message": "The copper kettle is leaking",
+        "expected": null,
+        "raw": "celebrate",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing"
+        ],
+        "action": "acknowledge",
+        "text": "Got it."
+      },
+      {
+        "message": "The copper kettle is boiling",
+        "expected": null,
+        "raw": "celebrate",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing"
+        ],
+        "action": "acknowledge",
+        "text": "Got it."
+      },
+      {
+        "message": "The copper kettle broke",
+        "expected": null,
+        "raw": "celebrate",
+        "approved": null,
+        "used": false,
+        "method": "none",
+        "candidateIds": [
+          "sing"
+        ],
+        "action": "empathise",
+        "text": "That sounds hard. I’m listening."
+      }
+    ]
+  }
+]

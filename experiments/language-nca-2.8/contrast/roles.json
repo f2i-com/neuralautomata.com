@@ -1,0 +1,6702 @@
+[
+  {
+    "band": "event",
+    "message": "Wren escorted Yuri",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      }
+    ],
+    "target": "celebrate",
+    "old": "celebrate",
+    "current": "celebrate",
+    "encoder": "celebrate",
+    "checkedEncoder": "celebrate",
+    "action": "celebrate",
+    "text": "That’s good to hear! Time for a victory lap. 🎉",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Wren has escorted Yuri",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      }
+    ],
+    "target": "celebrate",
+    "old": "celebrate",
+    "current": "celebrate",
+    "encoder": "celebrate",
+    "checkedEncoder": "celebrate",
+    "action": "celebrate",
+    "text": "That’s good to hear! Time for a victory lap. 🎉",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Yuri was escorted by Wren",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      }
+    ],
+    "target": "celebrate",
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Yuri escorted Wren",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "other actor",
+    "message": "Ava escorted Yuri",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": "celebrate",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Wren abandoned Yuri",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": "celebrate",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Wren has never escorted Yuri",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Wren escorted Yuri, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Wren escorted Yuri”.",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Wren.",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Wren escorted Yuri",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Yuri escorted Wren",
+        "primary": "close"
+      }
+    ],
+    "target": "celebrate",
+    "old": "celebrate",
+    "current": "celebrate",
+    "encoder": "celebrate",
+    "checkedEncoder": "celebrate",
+    "action": "celebrate",
+    "text": "That’s good to hear! Time for a victory lap. 🎉",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Wren has escorted Yuri",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Yuri escorted Wren",
+        "primary": "close"
+      }
+    ],
+    "target": "celebrate",
+    "old": "celebrate",
+    "current": "celebrate",
+    "encoder": "celebrate",
+    "checkedEncoder": "celebrate",
+    "action": "celebrate",
+    "text": "That’s good to hear! Time for a victory lap. 🎉",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Yuri was escorted by Wren",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Yuri escorted Wren",
+        "primary": "close"
+      }
+    ],
+    "target": "celebrate",
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Yuri escorted Wren",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Yuri escorted Wren",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "other actor",
+    "message": "Ava escorted Yuri",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Yuri escorted Wren",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": "celebrate",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Wren abandoned Yuri",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Yuri escorted Wren",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Wren has never escorted Yuri",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Yuri escorted Wren",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Wren escorted Yuri, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Yuri escorted Wren",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Wren escorted Yuri”.",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Yuri escorted Wren",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Wren.",
+    "approved": [
+      {
+        "phrase": "Wren escorted Yuri",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Yuri escorted Wren",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Bela startled Sora",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      }
+    ],
+    "target": "empathise",
+    "old": "empathise",
+    "current": "empathise",
+    "encoder": "empathise",
+    "checkedEncoder": "empathise",
+    "action": "empathise",
+    "text": "I’m listening.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Bela has startled Sora",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      }
+    ],
+    "target": "empathise",
+    "old": "empathise",
+    "current": "empathise",
+    "encoder": "empathise",
+    "checkedEncoder": "empathise",
+    "action": "empathise",
+    "text": "I’m listening.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Sora was startled by Bela",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      }
+    ],
+    "target": "empathise",
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Sora startled Bela",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "other actor",
+    "message": "Ava startled Sora",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": "empathise",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Bela comforted Sora",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Bela has never startled Sora",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Bela startled Sora, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Bela startled Sora”.",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Bela.",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Bela startled Sora",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Sora startled Bela",
+        "primary": "close"
+      }
+    ],
+    "target": "empathise",
+    "old": "empathise",
+    "current": "empathise",
+    "encoder": "empathise",
+    "checkedEncoder": "empathise",
+    "action": "empathise",
+    "text": "I’m listening.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Bela has startled Sora",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Sora startled Bela",
+        "primary": "close"
+      }
+    ],
+    "target": "empathise",
+    "old": "empathise",
+    "current": "empathise",
+    "encoder": "empathise",
+    "checkedEncoder": "empathise",
+    "action": "empathise",
+    "text": "I’m listening.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Sora was startled by Bela",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Sora startled Bela",
+        "primary": "close"
+      }
+    ],
+    "target": "empathise",
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Sora startled Bela",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Sora startled Bela",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "other actor",
+    "message": "Ava startled Sora",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Sora startled Bela",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": "empathise",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Bela comforted Sora",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Sora startled Bela",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Bela has never startled Sora",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Sora startled Bela",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Bela startled Sora, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Sora startled Bela",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Bela startled Sora”.",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Sora startled Bela",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Bela.",
+    "approved": [
+      {
+        "phrase": "Bela startled Sora",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Sora startled Bela",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Ivan called Faye",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": "acknowledge",
+    "old": "acknowledge",
+    "current": "acknowledge",
+    "encoder": "acknowledge",
+    "checkedEncoder": "acknowledge",
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Ivan has called Faye",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": "acknowledge",
+    "old": "acknowledge",
+    "current": "acknowledge",
+    "encoder": "acknowledge",
+    "checkedEncoder": "acknowledge",
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Faye was called by Ivan",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": "acknowledge",
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Faye called Ivan",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "other actor",
+    "message": "Ava called Faye",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": "acknowledge",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Ivan messaged Faye",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": "acknowledge",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Ivan has never called Faye",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Ivan called Faye, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Ivan called Faye”.",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Ivan.",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Ivan called Faye",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Faye called Ivan",
+        "primary": "close"
+      }
+    ],
+    "target": "acknowledge",
+    "old": "acknowledge",
+    "current": "acknowledge",
+    "encoder": "acknowledge",
+    "checkedEncoder": "acknowledge",
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Ivan has called Faye",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Faye called Ivan",
+        "primary": "close"
+      }
+    ],
+    "target": "acknowledge",
+    "old": "acknowledge",
+    "current": "acknowledge",
+    "encoder": "acknowledge",
+    "checkedEncoder": "acknowledge",
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Faye was called by Ivan",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Faye called Ivan",
+        "primary": "close"
+      }
+    ],
+    "target": "acknowledge",
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Faye called Ivan",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Faye called Ivan",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "other actor",
+    "message": "Ava called Faye",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Faye called Ivan",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": "acknowledge",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Ivan messaged Faye",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Faye called Ivan",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Ivan has never called Faye",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Faye called Ivan",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Ivan called Faye, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Faye called Ivan",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Ivan called Faye”.",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Faye called Ivan",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Ivan.",
+    "approved": [
+      {
+        "phrase": "Ivan called Faye",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Faye called Ivan",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Juno invited Kira",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      }
+    ],
+    "target": "greet",
+    "old": "greet",
+    "current": "greet",
+    "encoder": "greet",
+    "checkedEncoder": "greet",
+    "action": "greet",
+    "text": "Hey there!",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Juno has invited Kira",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      }
+    ],
+    "target": "greet",
+    "old": "greet",
+    "current": "greet",
+    "encoder": "greet",
+    "checkedEncoder": "greet",
+    "action": "greet",
+    "text": "Hey there!",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Kira was invited by Juno",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      }
+    ],
+    "target": "greet",
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Kira invited Juno",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "other actor",
+    "message": "Ava invited Kira",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": "greet",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Juno excluded Kira",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": "greet",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Juno has never invited Kira",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Juno invited Kira, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Juno invited Kira”.",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Juno.",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Juno invited Kira",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Kira invited Juno",
+        "primary": "close"
+      }
+    ],
+    "target": "greet",
+    "old": "greet",
+    "current": "greet",
+    "encoder": "greet",
+    "checkedEncoder": "greet",
+    "action": "greet",
+    "text": "Hey there!",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Juno has invited Kira",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Kira invited Juno",
+        "primary": "close"
+      }
+    ],
+    "target": "greet",
+    "old": "greet",
+    "current": "greet",
+    "encoder": "greet",
+    "checkedEncoder": "greet",
+    "action": "greet",
+    "text": "Hey there!",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Kira was invited by Juno",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Kira invited Juno",
+        "primary": "close"
+      }
+    ],
+    "target": "greet",
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Kira invited Juno",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Kira invited Juno",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "other actor",
+    "message": "Ava invited Kira",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Kira invited Juno",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": "greet",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Juno excluded Kira",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Kira invited Juno",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Juno has never invited Kira",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Kira invited Juno",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Juno invited Kira, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Kira invited Juno",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Juno invited Kira”.",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Kira invited Juno",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Juno.",
+    "approved": [
+      {
+        "phrase": "Juno invited Kira",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Kira invited Juno",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Pablo dismissed Luz",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Pablo has dismissed Luz",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Luz was dismissed by Pablo",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Luz dismissed Pablo",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "other actor",
+    "message": "Ava dismissed Luz",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Pablo promoted Luz",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Pablo has never dismissed Luz",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Pablo dismissed Luz, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Pablo dismissed Luz”.",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Pablo.",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Pablo dismissed Luz",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      },
+      {
+        "phrase": "Luz dismissed Pablo",
+        "primary": "greet"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Pablo has dismissed Luz",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      },
+      {
+        "phrase": "Luz dismissed Pablo",
+        "primary": "greet"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Luz was dismissed by Pablo",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      },
+      {
+        "phrase": "Luz dismissed Pablo",
+        "primary": "greet"
+      }
+    ],
+    "target": "close",
+    "old": "greet",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Luz dismissed Pablo",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      },
+      {
+        "phrase": "Luz dismissed Pablo",
+        "primary": "greet"
+      }
+    ],
+    "target": "greet",
+    "old": "greet",
+    "current": "greet",
+    "encoder": "greet",
+    "checkedEncoder": "greet",
+    "action": "greet",
+    "text": "Hey there!",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "other actor",
+    "message": "Ava dismissed Luz",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      },
+      {
+        "phrase": "Luz dismissed Pablo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Pablo promoted Luz",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      },
+      {
+        "phrase": "Luz dismissed Pablo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Pablo has never dismissed Luz",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      },
+      {
+        "phrase": "Luz dismissed Pablo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Pablo dismissed Luz, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      },
+      {
+        "phrase": "Luz dismissed Pablo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Pablo dismissed Luz”.",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      },
+      {
+        "phrase": "Luz dismissed Pablo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Pablo.",
+    "approved": [
+      {
+        "phrase": "Pablo dismissed Luz",
+        "primary": "close"
+      },
+      {
+        "phrase": "Luz dismissed Pablo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Toby recommended Rai",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      }
+    ],
+    "target": "celebrate",
+    "old": "celebrate",
+    "current": "celebrate",
+    "encoder": "celebrate",
+    "checkedEncoder": "celebrate",
+    "action": "celebrate",
+    "text": "That’s good to hear! Time for a victory lap. 🎉",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Toby has recommended Rai",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      }
+    ],
+    "target": "celebrate",
+    "old": "celebrate",
+    "current": "celebrate",
+    "encoder": "celebrate",
+    "checkedEncoder": "celebrate",
+    "action": "celebrate",
+    "text": "That’s good to hear! Time for a victory lap. 🎉",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Rai was recommended by Toby",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      }
+    ],
+    "target": "celebrate",
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Rai recommended Toby",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "other actor",
+    "message": "Ava recommended Rai",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": "celebrate",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Toby discouraged Rai",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Toby has never recommended Rai",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Toby recommended Rai, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Toby recommended Rai”.",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Toby.",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Toby recommended Rai",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Rai recommended Toby",
+        "primary": "close"
+      }
+    ],
+    "target": "celebrate",
+    "old": "celebrate",
+    "current": "celebrate",
+    "encoder": "celebrate",
+    "checkedEncoder": "celebrate",
+    "action": "celebrate",
+    "text": "That’s good to hear! Time for a victory lap. 🎉",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Toby has recommended Rai",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Rai recommended Toby",
+        "primary": "close"
+      }
+    ],
+    "target": "celebrate",
+    "old": "celebrate",
+    "current": "celebrate",
+    "encoder": "celebrate",
+    "checkedEncoder": "celebrate",
+    "action": "celebrate",
+    "text": "That’s good to hear! Time for a victory lap. 🎉",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Rai was recommended by Toby",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Rai recommended Toby",
+        "primary": "close"
+      }
+    ],
+    "target": "celebrate",
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Rai recommended Toby",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Rai recommended Toby",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "other actor",
+    "message": "Ava recommended Rai",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Rai recommended Toby",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": "celebrate",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "That’s good to hear! Time for a victory lap. 🎉",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Toby discouraged Rai",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Rai recommended Toby",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Toby has never recommended Rai",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Rai recommended Toby",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Toby recommended Rai, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Rai recommended Toby",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Toby recommended Rai”.",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Rai recommended Toby",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Toby.",
+    "approved": [
+      {
+        "phrase": "Toby recommended Rai",
+        "primary": "celebrate"
+      },
+      {
+        "phrase": "Rai recommended Toby",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "celebrate",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Hugo criticised Alba",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      }
+    ],
+    "target": "empathise",
+    "old": "empathise",
+    "current": "empathise",
+    "encoder": "empathise",
+    "checkedEncoder": "empathise",
+    "action": "empathise",
+    "text": "I’m listening.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Hugo has criticised Alba",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      }
+    ],
+    "target": "empathise",
+    "old": "empathise",
+    "current": "empathise",
+    "encoder": "empathise",
+    "checkedEncoder": "empathise",
+    "action": "empathise",
+    "text": "I’m listening.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Alba was criticised by Hugo",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      }
+    ],
+    "target": "empathise",
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Alba criticised Hugo",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "other actor",
+    "message": "Ava criticised Alba",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": "empathise",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Hugo commended Alba",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": "empathise",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Hugo has never criticised Alba",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Hugo criticised Alba, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Hugo criticised Alba”.",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Hugo.",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Hugo criticised Alba",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Alba criticised Hugo",
+        "primary": "close"
+      }
+    ],
+    "target": "empathise",
+    "old": "empathise",
+    "current": "empathise",
+    "encoder": "empathise",
+    "checkedEncoder": "empathise",
+    "action": "empathise",
+    "text": "I’m listening.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Hugo has criticised Alba",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Alba criticised Hugo",
+        "primary": "close"
+      }
+    ],
+    "target": "empathise",
+    "old": "empathise",
+    "current": "empathise",
+    "encoder": "empathise",
+    "checkedEncoder": "empathise",
+    "action": "empathise",
+    "text": "I’m listening.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Alba was criticised by Hugo",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Alba criticised Hugo",
+        "primary": "close"
+      }
+    ],
+    "target": "empathise",
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Alba criticised Hugo",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Alba criticised Hugo",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "other actor",
+    "message": "Ava criticised Alba",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Alba criticised Hugo",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": "empathise",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "I’m listening.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Hugo commended Alba",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Alba criticised Hugo",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Hugo has never criticised Alba",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Alba criticised Hugo",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Hugo criticised Alba, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Alba criticised Hugo",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Hugo criticised Alba”.",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Alba criticised Hugo",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Hugo.",
+    "approved": [
+      {
+        "phrase": "Hugo criticised Alba",
+        "primary": "empathise"
+      },
+      {
+        "phrase": "Alba criticised Hugo",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "empathise",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Leia photographed Mori",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": "acknowledge",
+    "old": "acknowledge",
+    "current": "acknowledge",
+    "encoder": "acknowledge",
+    "checkedEncoder": "acknowledge",
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Leia has photographed Mori",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": "acknowledge",
+    "old": "acknowledge",
+    "current": "acknowledge",
+    "encoder": "acknowledge",
+    "checkedEncoder": "acknowledge",
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Mori was photographed by Leia",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": "acknowledge",
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Mori photographed Leia",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "other actor",
+    "message": "Ava photographed Mori",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": "acknowledge",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Leia interviewed Mori",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": "acknowledge",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Leia has never photographed Mori",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Leia photographed Mori, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Leia photographed Mori”.",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Leia.",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Leia photographed Mori",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Mori photographed Leia",
+        "primary": "close"
+      }
+    ],
+    "target": "acknowledge",
+    "old": "acknowledge",
+    "current": "acknowledge",
+    "encoder": "acknowledge",
+    "checkedEncoder": "acknowledge",
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Leia has photographed Mori",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Mori photographed Leia",
+        "primary": "close"
+      }
+    ],
+    "target": "acknowledge",
+    "old": "acknowledge",
+    "current": "acknowledge",
+    "encoder": "acknowledge",
+    "checkedEncoder": "acknowledge",
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Mori was photographed by Leia",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Mori photographed Leia",
+        "primary": "close"
+      }
+    ],
+    "target": "acknowledge",
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Mori photographed Leia",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Mori photographed Leia",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "other actor",
+    "message": "Ava photographed Mori",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Mori photographed Leia",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": "acknowledge",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Leia interviewed Mori",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Mori photographed Leia",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Leia has never photographed Mori",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Mori photographed Leia",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Leia photographed Mori, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Mori photographed Leia",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Leia photographed Mori”.",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Mori photographed Leia",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Leia.",
+    "approved": [
+      {
+        "phrase": "Leia photographed Mori",
+        "primary": "acknowledge"
+      },
+      {
+        "phrase": "Mori photographed Leia",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "acknowledge",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Aria welcomed Teo",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      }
+    ],
+    "target": "greet",
+    "old": "greet",
+    "current": "greet",
+    "encoder": "greet",
+    "checkedEncoder": "greet",
+    "action": "greet",
+    "text": "Hey there!",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Aria has welcomed Teo",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      }
+    ],
+    "target": "greet",
+    "old": "greet",
+    "current": "greet",
+    "encoder": "greet",
+    "checkedEncoder": "greet",
+    "action": "greet",
+    "text": "Hey there!",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Teo was welcomed by Aria",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      }
+    ],
+    "target": "greet",
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Teo welcomed Aria",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "other actor",
+    "message": "Ava welcomed Teo",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": "greet",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Aria avoided Teo",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Aria has never welcomed Teo",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Aria welcomed Teo, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Aria welcomed Teo”.",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Aria.",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Aria welcomed Teo",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Teo welcomed Aria",
+        "primary": "close"
+      }
+    ],
+    "target": "greet",
+    "old": "greet",
+    "current": "greet",
+    "encoder": "greet",
+    "checkedEncoder": "greet",
+    "action": "greet",
+    "text": "Hey there!",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Aria has welcomed Teo",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Teo welcomed Aria",
+        "primary": "close"
+      }
+    ],
+    "target": "greet",
+    "old": "greet",
+    "current": "greet",
+    "encoder": "greet",
+    "checkedEncoder": "greet",
+    "action": "greet",
+    "text": "Hey there!",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Teo was welcomed by Aria",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Teo welcomed Aria",
+        "primary": "close"
+      }
+    ],
+    "target": "greet",
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Teo welcomed Aria",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Teo welcomed Aria",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "other actor",
+    "message": "Ava welcomed Teo",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Teo welcomed Aria",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": "greet",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Aria avoided Teo",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Teo welcomed Aria",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Aria has never welcomed Teo",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Teo welcomed Aria",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.857143,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Aria welcomed Teo, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Teo welcomed Aria",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.545455,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Aria welcomed Teo”.",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Teo welcomed Aria",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Aria.",
+    "approved": [
+      {
+        "phrase": "Aria welcomed Teo",
+        "primary": "greet"
+      },
+      {
+        "phrase": "Teo welcomed Aria",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "greet",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "close",
+        "similarity": 0.222222,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Mina waved goodbye to Javi",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Mina has waved goodbye to Javi",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Javi was waved goodbye to by Mina",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      }
+    ],
+    "target": "close",
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.909091,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Javi waved goodbye to Mina",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "other actor",
+    "message": "Ava waved goodbye to Javi",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.8,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Mina waved hello to Javi",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.8,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Mina has never waved goodbye to Javi",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.909091,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Mina waved goodbye to Javi, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Mina waved goodbye to Javi”.",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.769231,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Mina.",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.181818,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "event",
+    "message": "Mina waved goodbye to Javi",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      },
+      {
+        "phrase": "Javi waved goodbye to Mina",
+        "primary": "greet"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "near",
+    "message": "Mina has waved goodbye to Javi",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      },
+      {
+        "phrase": "Javi waved goodbye to Mina",
+        "primary": "greet"
+      }
+    ],
+    "target": "close",
+    "old": "close",
+    "current": "close",
+    "encoder": "close",
+    "checkedEncoder": "close",
+    "action": "close",
+    "text": "Take care.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": true,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "passive",
+    "message": "Javi was waved goodbye to by Mina",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      },
+      {
+        "phrase": "Javi waved goodbye to Mina",
+        "primary": "greet"
+      }
+    ],
+    "target": "close",
+    "old": "greet",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.909091,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.909091,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "reversed",
+    "message": "Javi waved goodbye to Mina",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      },
+      {
+        "phrase": "Javi waved goodbye to Mina",
+        "primary": "greet"
+      }
+    ],
+    "target": "greet",
+    "old": "greet",
+    "current": "greet",
+    "encoder": "greet",
+    "checkedEncoder": "greet",
+    "action": "greet",
+    "text": "Hey there!",
+    "oldText": "Hey there!",
+    "candidates": [
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 1,
+        "compatible": true,
+        "exact": true
+      },
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 1,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": null
+  },
+  {
+    "band": "other actor",
+    "message": "Ava waved goodbye to Javi",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      },
+      {
+        "phrase": "Javi waved goodbye to Mina",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.8,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.8,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "changed action",
+    "message": "Mina waved hello to Javi",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      },
+      {
+        "phrase": "Javi waved goodbye to Mina",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": "close",
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Take care.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.8,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.8,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  },
+  {
+    "band": "negated",
+    "message": "Mina has never waved goodbye to Javi",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      },
+      {
+        "phrase": "Javi waved goodbye to Mina",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.909091,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.909091,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "conditional",
+    "message": "If Mina waved goodbye to Javi, I would be surprised.",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      },
+      {
+        "phrase": "Javi waved goodbye to Mina",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.666667,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "speaker, scope or polarity"
+  },
+  {
+    "band": "reported",
+    "message": "My colleague said “Mina waved goodbye to Javi”.",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      },
+      {
+        "phrase": "Javi waved goodbye to Mina",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.769231,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.769231,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "question or quotation"
+  },
+  {
+    "band": "unrelated",
+    "message": "A marker dried up on desk Mina.",
+    "approved": [
+      {
+        "phrase": "Mina waved goodbye to Javi",
+        "primary": "close"
+      },
+      {
+        "phrase": "Javi waved goodbye to Mina",
+        "primary": "greet"
+      }
+    ],
+    "target": null,
+    "old": null,
+    "current": null,
+    "encoder": null,
+    "checkedEncoder": null,
+    "action": "acknowledge",
+    "text": "Got it.",
+    "oldText": "Got it.",
+    "candidates": [
+      {
+        "id": "example-1",
+        "primary": "close",
+        "similarity": 0.181818,
+        "compatible": false,
+        "exact": false
+      },
+      {
+        "id": "example-2",
+        "primary": "greet",
+        "similarity": 0.181818,
+        "compatible": false,
+        "exact": false
+      }
+    ],
+    "veto": "different participants, event or word order"
+  }
+]

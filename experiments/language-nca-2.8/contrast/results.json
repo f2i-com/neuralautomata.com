@@ -1,0 +1,5527 @@
+{
+  "kit": {
+    "count": 42,
+    "metrics": {
+      "exact": {
+        "n": 42,
+        "correct": 24,
+        "positives": 24,
+        "negatives": 18,
+        "tp": 6,
+        "miss": 18,
+        "wrong": 0,
+        "fp": 0,
+        "used": 6,
+        "abstentions": 36,
+        "coverage": 0.1429,
+        "accuracy": 0.5714
+      },
+      "threshold": {
+        "n": 42,
+        "correct": 28,
+        "positives": 24,
+        "negatives": 18,
+        "tp": 11,
+        "miss": 13,
+        "wrong": 0,
+        "fp": 1,
+        "used": 12,
+        "abstentions": 30,
+        "coverage": 0.2857,
+        "accuracy": 0.6667
+      },
+      "lexical": {
+        "n": 42,
+        "correct": 24,
+        "positives": 24,
+        "negatives": 18,
+        "tp": 6,
+        "miss": 18,
+        "wrong": 0,
+        "fp": 0,
+        "used": 6,
+        "abstentions": 36,
+        "coverage": 0.1429,
+        "accuracy": 0.5714
+      },
+      "classification": {
+        "n": 42,
+        "correct": 33,
+        "positives": 24,
+        "negatives": 18,
+        "tp": 15,
+        "miss": 9,
+        "wrong": 0,
+        "fp": 0,
+        "used": 15,
+        "abstentions": 27,
+        "coverage": 0.3571,
+        "accuracy": 0.7857
+      },
+      "contrast": {
+        "n": 42,
+        "correct": 31,
+        "positives": 24,
+        "negatives": 18,
+        "tp": 13,
+        "miss": 11,
+        "wrong": 0,
+        "fp": 0,
+        "used": 13,
+        "abstentions": 29,
+        "coverage": 0.3095,
+        "accuracy": 0.7381
+      },
+      "hybrid": {
+        "n": 42,
+        "correct": 31,
+        "positives": 24,
+        "negatives": 18,
+        "tp": 13,
+        "miss": 11,
+        "wrong": 0,
+        "fp": 0,
+        "used": 13,
+        "abstentions": 29,
+        "coverage": 0.3095,
+        "accuracy": 0.7381
+      },
+      "rawWeights": {
+        "n": 42,
+        "correct": 24,
+        "positives": 24,
+        "negatives": 18,
+        "tp": 24,
+        "miss": 0,
+        "wrong": 0,
+        "fp": 18,
+        "used": 42,
+        "abstentions": 0,
+        "coverage": 1,
+        "accuracy": 0.5714
+      },
+      "frozenGate": {
+        "n": 42,
+        "correct": 31,
+        "positives": 24,
+        "negatives": 18,
+        "tp": 19,
+        "miss": 5,
+        "wrong": 0,
+        "fp": 6,
+        "used": 25,
+        "abstentions": 17,
+        "coverage": 0.5952,
+        "accuracy": 0.7381
+      },
+      "frozenApp": {
+        "n": 42,
+        "correct": 26,
+        "positives": 24,
+        "negatives": 18,
+        "tp": 13,
+        "miss": 11,
+        "wrong": 0,
+        "fp": 5,
+        "used": 18,
+        "abstentions": 24,
+        "coverage": 0.4286,
+        "accuracy": 0.619
+      },
+      "wording": {
+        "n": 42,
+        "correct": 36,
+        "positives": 24,
+        "negatives": 18,
+        "tp": 18,
+        "miss": 6,
+        "wrong": 0,
+        "fp": 0,
+        "used": 18,
+        "abstentions": 24,
+        "coverage": 0.4286,
+        "accuracy": 0.8571
+      },
+      "application": {
+        "n": 42,
+        "correct": 30,
+        "positives": 24,
+        "negatives": 18,
+        "tp": 12,
+        "miss": 12,
+        "wrong": 0,
+        "fp": 0,
+        "used": 12,
+        "abstentions": 30,
+        "coverage": 0.2857,
+        "accuracy": 0.7143
+      }
+    },
+    "finalOnPositives": {
+      "n": 24,
+      "frozen": 20,
+      "current": 19,
+      "byBand": {
+        "exact": {
+          "n": 6,
+          "frozen": 6,
+          "current": 6
+        },
+        "near": {
+          "n": 12,
+          "frozen": 11,
+          "current": 12
+        },
+        "distant": {
+          "n": 6,
+          "frozen": 3,
+          "current": 1
+        }
+      }
+    },
+    "byBand": {
+      "exact": {
+        "n": 6,
+        "hits": {
+          "frozenApp": 4,
+          "application": 4,
+          "classification": 6,
+          "contrast": 6,
+          "hybrid": 6
+        }
+      },
+      "near": {
+        "n": 12,
+        "hits": {
+          "frozenApp": 7,
+          "application": 8,
+          "classification": 9,
+          "contrast": 7,
+          "hybrid": 7
+        }
+      },
+      "contrast": {
+        "n": 12,
+        "hits": {
+          "frozenApp": 7,
+          "application": 12,
+          "classification": 12,
+          "contrast": 12,
+          "hybrid": 12
+        }
+      },
+      "distant": {
+        "n": 6,
+        "hits": {
+          "frozenApp": 2,
+          "application": 0,
+          "classification": 0,
+          "contrast": 0,
+          "hybrid": 0
+        }
+      },
+      "unrelated": {
+        "n": 6,
+        "hits": {
+          "frozenApp": 6,
+          "application": 6,
+          "classification": 6,
+          "contrast": 6,
+          "hybrid": 6
+        }
+      }
+    },
+    "byOverlap": {
+      "high": {
+        "n": 22,
+        "hits": {
+          "frozenApp": 14,
+          "application": 16,
+          "classification": 19,
+          "contrast": 17,
+          "hybrid": 17
+        }
+      },
+      "middle": {
+        "n": 10,
+        "hits": {
+          "frozenApp": 6,
+          "application": 8,
+          "classification": 8,
+          "contrast": 8,
+          "hybrid": 8
+        }
+      },
+      "low": {
+        "n": 10,
+        "hits": {
+          "frozenApp": 6,
+          "application": 6,
+          "classification": 6,
+          "contrast": 6,
+          "hybrid": 6
+        }
+      }
+    },
+    "byTopic": {
+      "p01": {
+        "n": 7,
+        "hits": {
+          "frozenApp": 6,
+          "application": 6,
+          "classification": 6,
+          "contrast": 6,
+          "hybrid": 6
+        }
+      },
+      "p02": {
+        "n": 7,
+        "hits": {
+          "frozenApp": 5,
+          "application": 6,
+          "classification": 6,
+          "contrast": 6,
+          "hybrid": 6
+        }
+      },
+      "p03": {
+        "n": 7,
+        "hits": {
+          "frozenApp": 3,
+          "application": 3,
+          "classification": 5,
+          "contrast": 5,
+          "hybrid": 5
+        }
+      },
+      "p04": {
+        "n": 7,
+        "hits": {
+          "frozenApp": 3,
+          "application": 3,
+          "classification": 5,
+          "contrast": 4,
+          "hybrid": 4
+        }
+      },
+      "p05": {
+        "n": 7,
+        "hits": {
+          "frozenApp": 4,
+          "application": 6,
+          "classification": 5,
+          "contrast": 5,
+          "hybrid": 5
+        }
+      },
+      "p06": {
+        "n": 7,
+        "hits": {
+          "frozenApp": 5,
+          "application": 6,
+          "classification": 6,
+          "contrast": 5,
+          "hybrid": 5
+        }
+      }
+    },
+    "seeds": {
+      "11": {
+        "0": {
+          "n": 42,
+          "correct": 33,
+          "positives": 24,
+          "negatives": 18,
+          "tp": 15,
+          "miss": 9,
+          "wrong": 0,
+          "fp": 0,
+          "used": 15,
+          "abstentions": 27,
+          "coverage": 0.3571,
+          "accuracy": 0.7857,
+          "distant": 0
+        },
+        "1": {
+          "n": 42,
+          "correct": 31,
+          "positives": 24,
+          "negatives": 18,
+          "tp": 13,
+          "miss": 11,
+          "wrong": 0,
+          "fp": 0,
+          "used": 13,
+          "abstentions": 29,
+          "coverage": 0.3095,
+          "accuracy": 0.7381,
+          "distant": 0
+        },
+        "0.25": {
+          "n": 42,
+          "correct": 31,
+          "positives": 24,
+          "negatives": 18,
+          "tp": 13,
+          "miss": 11,
+          "wrong": 0,
+          "fp": 0,
+          "used": 13,
+          "abstentions": 29,
+          "coverage": 0.3095,
+          "accuracy": 0.7381,
+          "distant": 0
+        }
+      },
+      "23": {
+        "0": {
+          "n": 42,
+          "correct": 33,
+          "positives": 24,
+          "negatives": 18,
+          "tp": 15,
+          "miss": 9,
+          "wrong": 0,
+          "fp": 0,
+          "used": 15,
+          "abstentions": 27,
+          "coverage": 0.3571,
+          "accuracy": 0.7857,
+          "distant": 0
+        },
+        "1": {
+          "n": 42,
+          "correct": 33,
+          "positives": 24,
+          "negatives": 18,
+          "tp": 15,
+          "miss": 9,
+          "wrong": 0,
+          "fp": 0,
+          "used": 15,
+          "abstentions": 27,
+          "coverage": 0.3571,
+          "accuracy": 0.7857,
+          "distant": 0
+        },
+        "0.25": {
+          "n": 42,
+          "correct": 32,
+          "positives": 24,
+          "negatives": 18,
+          "tp": 15,
+          "miss": 9,
+          "wrong": 0,
+          "fp": 1,
+          "used": 16,
+          "abstentions": 26,
+          "coverage": 0.381,
+          "accuracy": 0.7619,
+          "distant": 0
+        }
+      },
+      "47": {
+        "0": {
+          "n": 42,
+          "correct": 33,
+          "positives": 24,
+          "negatives": 18,
+          "tp": 15,
+          "miss": 9,
+          "wrong": 0,
+          "fp": 0,
+          "used": 15,
+          "abstentions": 27,
+          "coverage": 0.3571,
+          "accuracy": 0.7857,
+          "distant": 0
+        },
+        "1": {
+          "n": 42,
+          "correct": 30,
+          "positives": 24,
+          "negatives": 18,
+          "tp": 14,
+          "miss": 10,
+          "wrong": 0,
+          "fp": 2,
+          "used": 16,
+          "abstentions": 26,
+          "coverage": 0.381,
+          "accuracy": 0.7143,
+          "distant": 0
+        },
+        "0.25": {
+          "n": 42,
+          "correct": 32,
+          "positives": 24,
+          "negatives": 18,
+          "tp": 17,
+          "miss": 7,
+          "wrong": 0,
+          "fp": 3,
+          "used": 20,
+          "abstentions": 22,
+          "coverage": 0.4762,
+          "accuracy": 0.7619,
+          "distant": 0
+        }
+      }
+    },
+    "paired": {
+      "families": 6,
+      "improved": 3,
+      "worse": 0,
+      "tied": 3,
+      "delta": 0.0952,
+      "interval": [
+        0.0238,
+        0.1905
+      ]
+    },
+    "maskedByRules": 6,
+    "recovered": 0
+  },
+  "independent": {
+    "count": 36,
+    "metrics": {
+      "exact": {
+        "n": 36,
+        "correct": 12,
+        "positives": 24,
+        "negatives": 12,
+        "tp": 0,
+        "miss": 24,
+        "wrong": 0,
+        "fp": 0,
+        "used": 0,
+        "abstentions": 36,
+        "coverage": 0,
+        "accuracy": 0.3333
+      },
+      "threshold": {
+        "n": 36,
+        "correct": 22,
+        "positives": 24,
+        "negatives": 12,
+        "tp": 10,
+        "miss": 14,
+        "wrong": 0,
+        "fp": 0,
+        "used": 10,
+        "abstentions": 26,
+        "coverage": 0.2778,
+        "accuracy": 0.6111
+      },
+      "lexical": {
+        "n": 36,
+        "correct": 13,
+        "positives": 24,
+        "negatives": 12,
+        "tp": 1,
+        "miss": 23,
+        "wrong": 0,
+        "fp": 0,
+        "used": 1,
+        "abstentions": 35,
+        "coverage": 0.0278,
+        "accuracy": 0.3611
+      },
+      "classification": {
+        "n": 36,
+        "correct": 22,
+        "positives": 24,
+        "negatives": 12,
+        "tp": 11,
+        "miss": 13,
+        "wrong": 0,
+        "fp": 1,
+        "used": 12,
+        "abstentions": 24,
+        "coverage": 0.3333,
+        "accuracy": 0.6111
+      },
+      "contrast": {
+        "n": 36,
+        "correct": 22,
+        "positives": 24,
+        "negatives": 12,
+        "tp": 10,
+        "miss": 14,
+        "wrong": 0,
+        "fp": 0,
+        "used": 10,
+        "abstentions": 26,
+        "coverage": 0.2778,
+        "accuracy": 0.6111
+      },
+      "hybrid": {
+        "n": 36,
+        "correct": 22,
+        "positives": 24,
+        "negatives": 12,
+        "tp": 10,
+        "miss": 14,
+        "wrong": 0,
+        "fp": 0,
+        "used": 10,
+        "abstentions": 26,
+        "coverage": 0.2778,
+        "accuracy": 0.6111
+      },
+      "rawWeights": {
+        "n": 36,
+        "correct": 24,
+        "positives": 24,
+        "negatives": 12,
+        "tp": 24,
+        "miss": 0,
+        "wrong": 0,
+        "fp": 12,
+        "used": 36,
+        "abstentions": 0,
+        "coverage": 1,
+        "accuracy": 0.6667
+      },
+      "frozenGate": {
+        "n": 36,
+        "correct": 20,
+        "positives": 24,
+        "negatives": 12,
+        "tp": 12,
+        "miss": 12,
+        "wrong": 0,
+        "fp": 4,
+        "used": 16,
+        "abstentions": 20,
+        "coverage": 0.4444,
+        "accuracy": 0.5556
+      },
+      "frozenApp": {
+        "n": 36,
+        "correct": 19,
+        "positives": 24,
+        "negatives": 12,
+        "tp": 11,
+        "miss": 13,
+        "wrong": 0,
+        "fp": 4,
+        "used": 15,
+        "abstentions": 21,
+        "coverage": 0.4167,
+        "accuracy": 0.5278
+      },
+      "wording": {
+        "n": 36,
+        "correct": 23,
+        "positives": 24,
+        "negatives": 12,
+        "tp": 11,
+        "miss": 13,
+        "wrong": 0,
+        "fp": 0,
+        "used": 11,
+        "abstentions": 25,
+        "coverage": 0.3056,
+        "accuracy": 0.6389
+      },
+      "application": {
+        "n": 36,
+        "correct": 22,
+        "positives": 24,
+        "negatives": 12,
+        "tp": 10,
+        "miss": 14,
+        "wrong": 0,
+        "fp": 0,
+        "used": 10,
+        "abstentions": 26,
+        "coverage": 0.2778,
+        "accuracy": 0.6111
+      }
+    },
+    "finalOnPositives": {
+      "n": 24,
+      "frozen": 15,
+      "current": 14,
+      "byBand": {
+        "near": {
+          "n": 12,
+          "frozen": 12,
+          "current": 11
+        },
+        "distant": {
+          "n": 12,
+          "frozen": 3,
+          "current": 3
+        }
+      }
+    },
+    "byBand": {
+      "near": {
+        "n": 12,
+        "hits": {
+          "frozenApp": 11,
+          "application": 10,
+          "classification": 11,
+          "contrast": 10,
+          "hybrid": 10
+        }
+      },
+      "distant": {
+        "n": 12,
+        "hits": {
+          "frozenApp": 0,
+          "application": 0,
+          "classification": 0,
+          "contrast": 0,
+          "hybrid": 0
+        }
+      },
+      "contrast": {
+        "n": 12,
+        "hits": {
+          "frozenApp": 8,
+          "application": 12,
+          "classification": 11,
+          "contrast": 12,
+          "hybrid": 12
+        }
+      }
+    },
+    "byOverlap": {
+      "high": {
+        "n": 15,
+        "hits": {
+          "frozenApp": 13,
+          "application": 14,
+          "classification": 13,
+          "contrast": 14,
+          "hybrid": 14
+        }
+      },
+      "low": {
+        "n": 12,
+        "hits": {
+          "frozenApp": 1,
+          "application": 1,
+          "classification": 1,
+          "contrast": 1,
+          "hybrid": 1
+        }
+      },
+      "middle": {
+        "n": 9,
+        "hits": {
+          "frozenApp": 5,
+          "application": 7,
+          "classification": 8,
+          "contrast": 7,
+          "hybrid": 7
+        }
+      }
+    },
+    "byTopic": {
+      "blind-1": {
+        "n": 3,
+        "hits": {
+          "frozenApp": 2,
+          "application": 2,
+          "classification": 2,
+          "contrast": 2,
+          "hybrid": 2
+        }
+      },
+      "blind-2": {
+        "n": 3,
+        "hits": {
+          "frozenApp": 2,
+          "application": 2,
+          "classification": 2,
+          "contrast": 2,
+          "hybrid": 2
+        }
+      },
+      "blind-3": {
+        "n": 3,
+        "hits": {
+          "frozenApp": 1,
+          "application": 2,
+          "classification": 2,
+          "contrast": 2,
+          "hybrid": 2
+        }
+      },
+      "blind-4": {
+        "n": 3,
+        "hits": {
+          "frozenApp": 1,
+          "application": 2,
+          "classification": 2,
+          "contrast": 2,
+          "hybrid": 2
+        }
+      },
+      "blind-5": {
+        "n": 3,
+        "hits": {
+          "frozenApp": 2,
+          "application": 2,
+          "classification": 2,
+          "contrast": 2,
+          "hybrid": 2
+        }
+      },
+      "blind-6": {
+        "n": 3,
+        "hits": {
+          "frozenApp": 2,
+          "application": 2,
+          "classification": 2,
+          "contrast": 2,
+          "hybrid": 2
+        }
+      },
+      "blind-7": {
+        "n": 3,
+        "hits": {
+          "frozenApp": 1,
+          "application": 1,
+          "classification": 1,
+          "contrast": 1,
+          "hybrid": 1
+        }
+      },
+      "blind-8": {
+        "n": 3,
+        "hits": {
+          "frozenApp": 1,
+          "application": 2,
+          "classification": 2,
+          "contrast": 2,
+          "hybrid": 2
+        }
+      },
+      "blind-9": {
+        "n": 3,
+        "hits": {
+          "frozenApp": 2,
+          "application": 2,
+          "classification": 2,
+          "contrast": 2,
+          "hybrid": 2
+        }
+      },
+      "blind-10": {
+        "n": 3,
+        "hits": {
+          "frozenApp": 2,
+          "application": 2,
+          "classification": 1,
+          "contrast": 2,
+          "hybrid": 2
+        }
+      },
+      "blind-11": {
+        "n": 3,
+        "hits": {
+          "frozenApp": 1,
+          "application": 2,
+          "classification": 2,
+          "contrast": 2,
+          "hybrid": 2
+        }
+      },
+      "blind-12": {
+        "n": 3,
+        "hits": {
+          "frozenApp": 2,
+          "application": 1,
+          "classification": 2,
+          "contrast": 1,
+          "hybrid": 1
+        }
+      }
+    },
+    "seeds": {
+      "11": {
+        "0": {
+          "n": 36,
+          "correct": 22,
+          "positives": 24,
+          "negatives": 12,
+          "tp": 11,
+          "miss": 13,
+          "wrong": 0,
+          "fp": 1,
+          "used": 12,
+          "abstentions": 24,
+          "coverage": 0.3333,
+          "accuracy": 0.6111,
+          "distant": 0
+        },
+        "1": {
+          "n": 36,
+          "correct": 22,
+          "positives": 24,
+          "negatives": 12,
+          "tp": 10,
+          "miss": 14,
+          "wrong": 0,
+          "fp": 0,
+          "used": 10,
+          "abstentions": 26,
+          "coverage": 0.2778,
+          "accuracy": 0.6111,
+          "distant": 0
+        },
+        "0.25": {
+          "n": 36,
+          "correct": 22,
+          "positives": 24,
+          "negatives": 12,
+          "tp": 10,
+          "miss": 14,
+          "wrong": 0,
+          "fp": 0,
+          "used": 10,
+          "abstentions": 26,
+          "coverage": 0.2778,
+          "accuracy": 0.6111,
+          "distant": 0
+        }
+      },
+      "23": {
+        "0": {
+          "n": 36,
+          "correct": 21,
+          "positives": 24,
+          "negatives": 12,
+          "tp": 10,
+          "miss": 14,
+          "wrong": 0,
+          "fp": 1,
+          "used": 11,
+          "abstentions": 25,
+          "coverage": 0.3056,
+          "accuracy": 0.5833,
+          "distant": 0
+        },
+        "1": {
+          "n": 36,
+          "correct": 23,
+          "positives": 24,
+          "negatives": 12,
+          "tp": 11,
+          "miss": 13,
+          "wrong": 0,
+          "fp": 0,
+          "used": 11,
+          "abstentions": 25,
+          "coverage": 0.3056,
+          "accuracy": 0.6389,
+          "distant": 0
+        },
+        "0.25": {
+          "n": 36,
+          "correct": 24,
+          "positives": 24,
+          "negatives": 12,
+          "tp": 12,
+          "miss": 12,
+          "wrong": 0,
+          "fp": 0,
+          "used": 12,
+          "abstentions": 24,
+          "coverage": 0.3333,
+          "accuracy": 0.6667,
+          "distant": 0
+        }
+      },
+      "47": {
+        "0": {
+          "n": 36,
+          "correct": 22,
+          "positives": 24,
+          "negatives": 12,
+          "tp": 11,
+          "miss": 13,
+          "wrong": 0,
+          "fp": 1,
+          "used": 12,
+          "abstentions": 24,
+          "coverage": 0.3333,
+          "accuracy": 0.6111,
+          "distant": 0
+        },
+        "1": {
+          "n": 36,
+          "correct": 23,
+          "positives": 24,
+          "negatives": 12,
+          "tp": 11,
+          "miss": 13,
+          "wrong": 0,
+          "fp": 0,
+          "used": 11,
+          "abstentions": 25,
+          "coverage": 0.3056,
+          "accuracy": 0.6389,
+          "distant": 0
+        },
+        "0.25": {
+          "n": 36,
+          "correct": 24,
+          "positives": 24,
+          "negatives": 12,
+          "tp": 12,
+          "miss": 12,
+          "wrong": 0,
+          "fp": 0,
+          "used": 12,
+          "abstentions": 24,
+          "coverage": 0.3333,
+          "accuracy": 0.6667,
+          "distant": 0
+        }
+      }
+    },
+    "paired": {
+      "families": 12,
+      "improved": 4,
+      "worse": 1,
+      "tied": 7,
+      "delta": 0.0833,
+      "interval": [
+        -0.0278,
+        0.1944
+      ]
+    },
+    "maskedByRules": 1,
+    "recovered": 0
+  },
+  "transfer": {
+    "1": {
+      "plain": {
+        "count": 135,
+        "metrics": {
+          "exact": {
+            "n": 135,
+            "correct": 105,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 15,
+            "miss": 30,
+            "wrong": 0,
+            "fp": 0,
+            "used": 15,
+            "abstentions": 120,
+            "coverage": 0.1111,
+            "accuracy": 0.7778
+          },
+          "threshold": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 29,
+            "miss": 16,
+            "wrong": 0,
+            "fp": 0,
+            "used": 29,
+            "abstentions": 106,
+            "coverage": 0.2148,
+            "accuracy": 0.8815
+          },
+          "lexical": {
+            "n": 135,
+            "correct": 105,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 15,
+            "miss": 30,
+            "wrong": 0,
+            "fp": 0,
+            "used": 15,
+            "abstentions": 120,
+            "coverage": 0.1111,
+            "accuracy": 0.7778
+          },
+          "classification": {
+            "n": 135,
+            "correct": 111,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 9,
+            "used": 39,
+            "abstentions": 96,
+            "coverage": 0.2889,
+            "accuracy": 0.8222
+          },
+          "contrast": {
+            "n": 135,
+            "correct": 118,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 2,
+            "used": 32,
+            "abstentions": 103,
+            "coverage": 0.237,
+            "accuracy": 0.8741
+          },
+          "hybrid": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 1,
+            "used": 31,
+            "abstentions": 104,
+            "coverage": 0.2296,
+            "accuracy": 0.8815
+          },
+          "rawWeights": {
+            "n": 135,
+            "correct": 45,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 45,
+            "miss": 0,
+            "wrong": 0,
+            "fp": 90,
+            "used": 135,
+            "abstentions": 0,
+            "coverage": 1,
+            "accuracy": 0.3333
+          },
+          "frozenGate": {
+            "n": 135,
+            "correct": 94,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 26,
+            "used": 56,
+            "abstentions": 79,
+            "coverage": 0.4148,
+            "accuracy": 0.6963
+          },
+          "frozenApp": {
+            "n": 135,
+            "correct": 94,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 28,
+            "miss": 17,
+            "wrong": 0,
+            "fp": 24,
+            "used": 52,
+            "abstentions": 83,
+            "coverage": 0.3852,
+            "accuracy": 0.6963
+          },
+          "wording": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 29,
+            "miss": 16,
+            "wrong": 0,
+            "fp": 0,
+            "used": 29,
+            "abstentions": 106,
+            "coverage": 0.2148,
+            "accuracy": 0.8815
+          },
+          "application": {
+            "n": 135,
+            "correct": 117,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 27,
+            "miss": 18,
+            "wrong": 0,
+            "fp": 0,
+            "used": 27,
+            "abstentions": 108,
+            "coverage": 0.2,
+            "accuracy": 0.8667
+          }
+        },
+        "finalOnPositives": {
+          "n": 45,
+          "frozen": 33,
+          "current": 32,
+          "byBand": {
+            "exact": {
+              "n": 15,
+              "frozen": 15,
+              "current": 15
+            },
+            "near": {
+              "n": 15,
+              "frozen": 15,
+              "current": 14
+            },
+            "distant": {
+              "n": 15,
+              "frozen": 3,
+              "current": 3
+            }
+          }
+        },
+        "byBand": {
+          "exact": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 14,
+              "application": 14,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "near": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 14,
+              "application": 13,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "distant": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 0,
+              "application": 0,
+              "classification": 0,
+              "contrast": 0,
+              "hybrid": 0
+            }
+          },
+          "contrast": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 6,
+              "application": 15,
+              "classification": 13,
+              "contrast": 13,
+              "hybrid": 14
+            }
+          },
+          "negation": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 11,
+              "application": 15,
+              "classification": 14,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "hypothetical": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "quotation": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "unrelated": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "newActor": {
+            "n": 13,
+            "hits": {
+              "frozenApp": 2,
+              "application": 13,
+              "classification": 7,
+              "contrast": 13,
+              "hybrid": 13
+            }
+          },
+          "reversal": {
+            "n": 2,
+            "hits": {
+              "frozenApp": 2,
+              "application": 2,
+              "classification": 2,
+              "contrast": 2,
+              "hybrid": 2
+            }
+          }
+        },
+        "byOverlap": {
+          "high": {
+            "n": 52,
+            "hits": {
+              "frozenApp": 39,
+              "application": 49,
+              "classification": 46,
+              "contrast": 50,
+              "hybrid": 51
+            }
+          },
+          "low": {
+            "n": 29,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "middle": {
+            "n": 54,
+            "hits": {
+              "frozenApp": 40,
+              "application": 53,
+              "classification": 50,
+              "contrast": 53,
+              "hybrid": 53
+            }
+          }
+        },
+        "byTopic": {
+          "rowing": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "theatre": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 6,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "pottery": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "garden": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "kitchen": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "archives": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "planning": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 8,
+              "classification": 6,
+              "contrast": 7,
+              "hybrid": 8
+            }
+          },
+          "post": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 7,
+              "contrast": 7,
+              "hybrid": 7
+            }
+          },
+          "woodwork": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "coast": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "radio": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "music": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "workshop": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 6,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "hiking": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "sport": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 7,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          }
+        },
+        "seeds": {
+          "11": {
+            "0": {
+              "n": 135,
+              "correct": 111,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 9,
+              "used": 39,
+              "abstentions": 96,
+              "coverage": 0.2889,
+              "accuracy": 0.8222,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 119,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 1,
+              "used": 31,
+              "abstentions": 104,
+              "coverage": 0.2296,
+              "accuracy": 0.8815,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 118,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 2,
+              "used": 32,
+              "abstentions": 103,
+              "coverage": 0.237,
+              "accuracy": 0.8741,
+              "distant": 0
+            }
+          },
+          "23": {
+            "0": {
+              "n": 135,
+              "correct": 110,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 10,
+              "used": 40,
+              "abstentions": 95,
+              "coverage": 0.2963,
+              "accuracy": 0.8148,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 117,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 3,
+              "used": 33,
+              "abstentions": 102,
+              "coverage": 0.2444,
+              "accuracy": 0.8667,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 114,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 6,
+              "used": 36,
+              "abstentions": 99,
+              "coverage": 0.2667,
+              "accuracy": 0.8444,
+              "distant": 0
+            }
+          },
+          "47": {
+            "0": {
+              "n": 135,
+              "correct": 112,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 8,
+              "used": 38,
+              "abstentions": 97,
+              "coverage": 0.2815,
+              "accuracy": 0.8296,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 112,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 8,
+              "used": 38,
+              "abstentions": 97,
+              "coverage": 0.2815,
+              "accuracy": 0.8296,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 108,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 12,
+              "used": 42,
+              "abstentions": 93,
+              "coverage": 0.3111,
+              "accuracy": 0.8,
+              "distant": 0
+            }
+          }
+        },
+        "paired": {
+          "families": 15,
+          "improved": 14,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0.1704,
+          "interval": [
+            0.1259,
+            0.2148
+          ]
+        },
+        "maskedByRules": 2,
+        "recovered": 0
+      },
+      "renamed": {
+        "count": 135,
+        "metrics": {
+          "exact": {
+            "n": 135,
+            "correct": 105,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 15,
+            "miss": 30,
+            "wrong": 0,
+            "fp": 0,
+            "used": 15,
+            "abstentions": 120,
+            "coverage": 0.1111,
+            "accuracy": 0.7778
+          },
+          "threshold": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 29,
+            "miss": 16,
+            "wrong": 0,
+            "fp": 0,
+            "used": 29,
+            "abstentions": 106,
+            "coverage": 0.2148,
+            "accuracy": 0.8815
+          },
+          "lexical": {
+            "n": 135,
+            "correct": 106,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 16,
+            "miss": 29,
+            "wrong": 0,
+            "fp": 0,
+            "used": 16,
+            "abstentions": 119,
+            "coverage": 0.1185,
+            "accuracy": 0.7852
+          },
+          "classification": {
+            "n": 135,
+            "correct": 111,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 9,
+            "used": 39,
+            "abstentions": 96,
+            "coverage": 0.2889,
+            "accuracy": 0.8222
+          },
+          "contrast": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 1,
+            "used": 31,
+            "abstentions": 104,
+            "coverage": 0.2296,
+            "accuracy": 0.8815
+          },
+          "hybrid": {
+            "n": 135,
+            "correct": 120,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 0,
+            "used": 30,
+            "abstentions": 105,
+            "coverage": 0.2222,
+            "accuracy": 0.8889
+          },
+          "rawWeights": {
+            "n": 135,
+            "correct": 45,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 45,
+            "miss": 0,
+            "wrong": 0,
+            "fp": 90,
+            "used": 135,
+            "abstentions": 0,
+            "coverage": 1,
+            "accuracy": 0.3333
+          },
+          "frozenGate": {
+            "n": 135,
+            "correct": 95,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 25,
+            "used": 55,
+            "abstentions": 80,
+            "coverage": 0.4074,
+            "accuracy": 0.7037
+          },
+          "frozenApp": {
+            "n": 135,
+            "correct": 95,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 28,
+            "miss": 17,
+            "wrong": 0,
+            "fp": 23,
+            "used": 51,
+            "abstentions": 84,
+            "coverage": 0.3778,
+            "accuracy": 0.7037
+          },
+          "wording": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 29,
+            "miss": 16,
+            "wrong": 0,
+            "fp": 0,
+            "used": 29,
+            "abstentions": 106,
+            "coverage": 0.2148,
+            "accuracy": 0.8815
+          },
+          "application": {
+            "n": 135,
+            "correct": 117,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 27,
+            "miss": 18,
+            "wrong": 0,
+            "fp": 0,
+            "used": 27,
+            "abstentions": 108,
+            "coverage": 0.2,
+            "accuracy": 0.8667
+          }
+        },
+        "finalOnPositives": {
+          "n": 45,
+          "frozen": 33,
+          "current": 32,
+          "byBand": {
+            "exact": {
+              "n": 15,
+              "frozen": 15,
+              "current": 15
+            },
+            "near": {
+              "n": 15,
+              "frozen": 15,
+              "current": 14
+            },
+            "distant": {
+              "n": 15,
+              "frozen": 3,
+              "current": 3
+            }
+          }
+        },
+        "byBand": {
+          "exact": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 14,
+              "application": 14,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "near": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 14,
+              "application": 13,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "distant": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 0,
+              "application": 0,
+              "classification": 0,
+              "contrast": 0,
+              "hybrid": 0
+            }
+          },
+          "contrast": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 6,
+              "application": 15,
+              "classification": 14,
+              "contrast": 14,
+              "hybrid": 15
+            }
+          },
+          "negation": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 12,
+              "application": 15,
+              "classification": 14,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "hypothetical": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "quotation": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "unrelated": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "newActor": {
+            "n": 13,
+            "hits": {
+              "frozenApp": 2,
+              "application": 13,
+              "classification": 6,
+              "contrast": 13,
+              "hybrid": 13
+            }
+          },
+          "reversal": {
+            "n": 2,
+            "hits": {
+              "frozenApp": 2,
+              "application": 2,
+              "classification": 2,
+              "contrast": 2,
+              "hybrid": 2
+            }
+          }
+        },
+        "byOverlap": {
+          "high": {
+            "n": 52,
+            "hits": {
+              "frozenApp": 39,
+              "application": 49,
+              "classification": 47,
+              "contrast": 51,
+              "hybrid": 52
+            }
+          },
+          "low": {
+            "n": 29,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "middle": {
+            "n": 54,
+            "hits": {
+              "frozenApp": 41,
+              "application": 53,
+              "classification": 49,
+              "contrast": 53,
+              "hybrid": 53
+            }
+          }
+        },
+        "byTopic": {
+          "rowing": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "theatre": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 6,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "pottery": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "garden": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "kitchen": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "archives": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "planning": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 8,
+              "classification": 6,
+              "contrast": 7,
+              "hybrid": 8
+            }
+          },
+          "post": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "woodwork": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "coast": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "radio": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "music": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "workshop": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 6,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "hiking": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "sport": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 7,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          }
+        },
+        "seeds": {
+          "11": {
+            "0": {
+              "n": 135,
+              "correct": 111,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 9,
+              "used": 39,
+              "abstentions": 96,
+              "coverage": 0.2889,
+              "accuracy": 0.8222,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 120,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 0,
+              "used": 30,
+              "abstentions": 105,
+              "coverage": 0.2222,
+              "accuracy": 0.8889,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 119,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 1,
+              "used": 31,
+              "abstentions": 104,
+              "coverage": 0.2296,
+              "accuracy": 0.8815,
+              "distant": 0
+            }
+          },
+          "23": {
+            "0": {
+              "n": 135,
+              "correct": 110,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 10,
+              "used": 40,
+              "abstentions": 95,
+              "coverage": 0.2963,
+              "accuracy": 0.8148,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 116,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 4,
+              "used": 34,
+              "abstentions": 101,
+              "coverage": 0.2519,
+              "accuracy": 0.8593,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 111,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 9,
+              "used": 39,
+              "abstentions": 96,
+              "coverage": 0.2889,
+              "accuracy": 0.8222,
+              "distant": 0
+            }
+          },
+          "47": {
+            "0": {
+              "n": 135,
+              "correct": 112,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 8,
+              "used": 38,
+              "abstentions": 97,
+              "coverage": 0.2815,
+              "accuracy": 0.8296,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 106,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 14,
+              "used": 44,
+              "abstentions": 91,
+              "coverage": 0.3259,
+              "accuracy": 0.7852,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 108,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 12,
+              "used": 42,
+              "abstentions": 93,
+              "coverage": 0.3111,
+              "accuracy": 0.8,
+              "distant": 0
+            }
+          }
+        },
+        "paired": {
+          "families": 15,
+          "improved": 14,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0.163,
+          "interval": [
+            0.1185,
+            0.2074
+          ]
+        },
+        "maskedByRules": 2,
+        "recovered": 0
+      }
+    },
+    "3": {
+      "plain": {
+        "count": 135,
+        "metrics": {
+          "exact": {
+            "n": 135,
+            "correct": 105,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 15,
+            "miss": 30,
+            "wrong": 0,
+            "fp": 0,
+            "used": 15,
+            "abstentions": 120,
+            "coverage": 0.1111,
+            "accuracy": 0.7778
+          },
+          "threshold": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 29,
+            "miss": 16,
+            "wrong": 0,
+            "fp": 0,
+            "used": 29,
+            "abstentions": 106,
+            "coverage": 0.2148,
+            "accuracy": 0.8815
+          },
+          "lexical": {
+            "n": 135,
+            "correct": 105,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 15,
+            "miss": 30,
+            "wrong": 0,
+            "fp": 0,
+            "used": 15,
+            "abstentions": 120,
+            "coverage": 0.1111,
+            "accuracy": 0.7778
+          },
+          "classification": {
+            "n": 135,
+            "correct": 110,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 10,
+            "used": 40,
+            "abstentions": 95,
+            "coverage": 0.2963,
+            "accuracy": 0.8148
+          },
+          "contrast": {
+            "n": 135,
+            "correct": 118,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 2,
+            "used": 32,
+            "abstentions": 103,
+            "coverage": 0.237,
+            "accuracy": 0.8741
+          },
+          "hybrid": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 1,
+            "used": 31,
+            "abstentions": 104,
+            "coverage": 0.2296,
+            "accuracy": 0.8815
+          },
+          "rawWeights": {
+            "n": 135,
+            "correct": 45,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 45,
+            "miss": 0,
+            "wrong": 0,
+            "fp": 90,
+            "used": 135,
+            "abstentions": 0,
+            "coverage": 1,
+            "accuracy": 0.3333
+          },
+          "frozenGate": {
+            "n": 135,
+            "correct": 94,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 26,
+            "used": 56,
+            "abstentions": 79,
+            "coverage": 0.4148,
+            "accuracy": 0.6963
+          },
+          "frozenApp": {
+            "n": 135,
+            "correct": 94,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 28,
+            "miss": 17,
+            "wrong": 0,
+            "fp": 24,
+            "used": 52,
+            "abstentions": 83,
+            "coverage": 0.3852,
+            "accuracy": 0.6963
+          },
+          "wording": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 29,
+            "miss": 16,
+            "wrong": 0,
+            "fp": 0,
+            "used": 29,
+            "abstentions": 106,
+            "coverage": 0.2148,
+            "accuracy": 0.8815
+          },
+          "application": {
+            "n": 135,
+            "correct": 117,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 27,
+            "miss": 18,
+            "wrong": 0,
+            "fp": 0,
+            "used": 27,
+            "abstentions": 108,
+            "coverage": 0.2,
+            "accuracy": 0.8667
+          }
+        },
+        "finalOnPositives": {
+          "n": 45,
+          "frozen": 33,
+          "current": 32,
+          "byBand": {
+            "exact": {
+              "n": 15,
+              "frozen": 15,
+              "current": 15
+            },
+            "near": {
+              "n": 15,
+              "frozen": 15,
+              "current": 14
+            },
+            "distant": {
+              "n": 15,
+              "frozen": 3,
+              "current": 3
+            }
+          }
+        },
+        "byBand": {
+          "exact": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 14,
+              "application": 14,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "near": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 14,
+              "application": 13,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "distant": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 0,
+              "application": 0,
+              "classification": 0,
+              "contrast": 0,
+              "hybrid": 0
+            }
+          },
+          "contrast": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 6,
+              "application": 15,
+              "classification": 12,
+              "contrast": 13,
+              "hybrid": 14
+            }
+          },
+          "negation": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 11,
+              "application": 15,
+              "classification": 14,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "hypothetical": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "quotation": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "unrelated": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "newActor": {
+            "n": 13,
+            "hits": {
+              "frozenApp": 2,
+              "application": 13,
+              "classification": 7,
+              "contrast": 13,
+              "hybrid": 13
+            }
+          },
+          "reversal": {
+            "n": 2,
+            "hits": {
+              "frozenApp": 2,
+              "application": 2,
+              "classification": 2,
+              "contrast": 2,
+              "hybrid": 2
+            }
+          }
+        },
+        "byOverlap": {
+          "high": {
+            "n": 52,
+            "hits": {
+              "frozenApp": 39,
+              "application": 49,
+              "classification": 45,
+              "contrast": 50,
+              "hybrid": 51
+            }
+          },
+          "low": {
+            "n": 25,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "middle": {
+            "n": 58,
+            "hits": {
+              "frozenApp": 40,
+              "application": 53,
+              "classification": 50,
+              "contrast": 53,
+              "hybrid": 53
+            }
+          }
+        },
+        "byTopic": {
+          "rowing": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "theatre": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 6,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "pottery": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "garden": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "kitchen": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "archives": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "planning": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 8,
+              "classification": 6,
+              "contrast": 7,
+              "hybrid": 8
+            }
+          },
+          "post": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 7,
+              "contrast": 7,
+              "hybrid": 7
+            }
+          },
+          "woodwork": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "coast": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "radio": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "music": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "workshop": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 6,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "hiking": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "sport": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 7,
+              "classification": 6,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          }
+        },
+        "seeds": {
+          "11": {
+            "0": {
+              "n": 135,
+              "correct": 110,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 10,
+              "used": 40,
+              "abstentions": 95,
+              "coverage": 0.2963,
+              "accuracy": 0.8148,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 119,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 1,
+              "used": 31,
+              "abstentions": 104,
+              "coverage": 0.2296,
+              "accuracy": 0.8815,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 118,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 2,
+              "used": 32,
+              "abstentions": 103,
+              "coverage": 0.237,
+              "accuracy": 0.8741,
+              "distant": 0
+            }
+          },
+          "23": {
+            "0": {
+              "n": 135,
+              "correct": 109,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 11,
+              "used": 41,
+              "abstentions": 94,
+              "coverage": 0.3037,
+              "accuracy": 0.8074,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 117,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 3,
+              "used": 33,
+              "abstentions": 102,
+              "coverage": 0.2444,
+              "accuracy": 0.8667,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 114,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 6,
+              "used": 36,
+              "abstentions": 99,
+              "coverage": 0.2667,
+              "accuracy": 0.8444,
+              "distant": 0
+            }
+          },
+          "47": {
+            "0": {
+              "n": 135,
+              "correct": 111,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 9,
+              "used": 39,
+              "abstentions": 96,
+              "coverage": 0.2889,
+              "accuracy": 0.8222,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 112,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 8,
+              "used": 38,
+              "abstentions": 97,
+              "coverage": 0.2815,
+              "accuracy": 0.8296,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 107,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 13,
+              "used": 43,
+              "abstentions": 92,
+              "coverage": 0.3185,
+              "accuracy": 0.7926,
+              "distant": 0
+            }
+          }
+        },
+        "paired": {
+          "families": 15,
+          "improved": 14,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0.1704,
+          "interval": [
+            0.1259,
+            0.2148
+          ]
+        },
+        "maskedByRules": 2,
+        "recovered": 0
+      },
+      "renamed": {
+        "count": 135,
+        "metrics": {
+          "exact": {
+            "n": 135,
+            "correct": 105,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 15,
+            "miss": 30,
+            "wrong": 0,
+            "fp": 0,
+            "used": 15,
+            "abstentions": 120,
+            "coverage": 0.1111,
+            "accuracy": 0.7778
+          },
+          "threshold": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 29,
+            "miss": 16,
+            "wrong": 0,
+            "fp": 0,
+            "used": 29,
+            "abstentions": 106,
+            "coverage": 0.2148,
+            "accuracy": 0.8815
+          },
+          "lexical": {
+            "n": 135,
+            "correct": 106,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 16,
+            "miss": 29,
+            "wrong": 0,
+            "fp": 0,
+            "used": 16,
+            "abstentions": 119,
+            "coverage": 0.1185,
+            "accuracy": 0.7852
+          },
+          "classification": {
+            "n": 135,
+            "correct": 110,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 10,
+            "used": 40,
+            "abstentions": 95,
+            "coverage": 0.2963,
+            "accuracy": 0.8148
+          },
+          "contrast": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 1,
+            "used": 31,
+            "abstentions": 104,
+            "coverage": 0.2296,
+            "accuracy": 0.8815
+          },
+          "hybrid": {
+            "n": 135,
+            "correct": 120,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 0,
+            "used": 30,
+            "abstentions": 105,
+            "coverage": 0.2222,
+            "accuracy": 0.8889
+          },
+          "rawWeights": {
+            "n": 135,
+            "correct": 45,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 45,
+            "miss": 0,
+            "wrong": 0,
+            "fp": 90,
+            "used": 135,
+            "abstentions": 0,
+            "coverage": 1,
+            "accuracy": 0.3333
+          },
+          "frozenGate": {
+            "n": 135,
+            "correct": 95,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 25,
+            "used": 55,
+            "abstentions": 80,
+            "coverage": 0.4074,
+            "accuracy": 0.7037
+          },
+          "frozenApp": {
+            "n": 135,
+            "correct": 95,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 28,
+            "miss": 17,
+            "wrong": 0,
+            "fp": 23,
+            "used": 51,
+            "abstentions": 84,
+            "coverage": 0.3778,
+            "accuracy": 0.7037
+          },
+          "wording": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 29,
+            "miss": 16,
+            "wrong": 0,
+            "fp": 0,
+            "used": 29,
+            "abstentions": 106,
+            "coverage": 0.2148,
+            "accuracy": 0.8815
+          },
+          "application": {
+            "n": 135,
+            "correct": 117,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 27,
+            "miss": 18,
+            "wrong": 0,
+            "fp": 0,
+            "used": 27,
+            "abstentions": 108,
+            "coverage": 0.2,
+            "accuracy": 0.8667
+          }
+        },
+        "finalOnPositives": {
+          "n": 45,
+          "frozen": 33,
+          "current": 32,
+          "byBand": {
+            "exact": {
+              "n": 15,
+              "frozen": 15,
+              "current": 15
+            },
+            "near": {
+              "n": 15,
+              "frozen": 15,
+              "current": 14
+            },
+            "distant": {
+              "n": 15,
+              "frozen": 3,
+              "current": 3
+            }
+          }
+        },
+        "byBand": {
+          "exact": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 14,
+              "application": 14,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "near": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 14,
+              "application": 13,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "distant": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 0,
+              "application": 0,
+              "classification": 0,
+              "contrast": 0,
+              "hybrid": 0
+            }
+          },
+          "contrast": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 6,
+              "application": 15,
+              "classification": 13,
+              "contrast": 14,
+              "hybrid": 15
+            }
+          },
+          "negation": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 12,
+              "application": 15,
+              "classification": 14,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "hypothetical": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "quotation": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "unrelated": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "newActor": {
+            "n": 13,
+            "hits": {
+              "frozenApp": 2,
+              "application": 13,
+              "classification": 6,
+              "contrast": 13,
+              "hybrid": 13
+            }
+          },
+          "reversal": {
+            "n": 2,
+            "hits": {
+              "frozenApp": 2,
+              "application": 2,
+              "classification": 2,
+              "contrast": 2,
+              "hybrid": 2
+            }
+          }
+        },
+        "byOverlap": {
+          "high": {
+            "n": 52,
+            "hits": {
+              "frozenApp": 39,
+              "application": 49,
+              "classification": 46,
+              "contrast": 51,
+              "hybrid": 52
+            }
+          },
+          "low": {
+            "n": 25,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "middle": {
+            "n": 58,
+            "hits": {
+              "frozenApp": 41,
+              "application": 53,
+              "classification": 49,
+              "contrast": 53,
+              "hybrid": 53
+            }
+          }
+        },
+        "byTopic": {
+          "rowing": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "theatre": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 6,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "pottery": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "garden": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "kitchen": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "archives": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "planning": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 8,
+              "classification": 6,
+              "contrast": 7,
+              "hybrid": 8
+            }
+          },
+          "post": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "woodwork": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "coast": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "radio": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "music": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "workshop": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 6,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "hiking": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "sport": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 7,
+              "classification": 6,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          }
+        },
+        "seeds": {
+          "11": {
+            "0": {
+              "n": 135,
+              "correct": 110,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 10,
+              "used": 40,
+              "abstentions": 95,
+              "coverage": 0.2963,
+              "accuracy": 0.8148,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 120,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 0,
+              "used": 30,
+              "abstentions": 105,
+              "coverage": 0.2222,
+              "accuracy": 0.8889,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 119,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 1,
+              "used": 31,
+              "abstentions": 104,
+              "coverage": 0.2296,
+              "accuracy": 0.8815,
+              "distant": 0
+            }
+          },
+          "23": {
+            "0": {
+              "n": 135,
+              "correct": 108,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 12,
+              "used": 42,
+              "abstentions": 93,
+              "coverage": 0.3111,
+              "accuracy": 0.8,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 116,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 4,
+              "used": 34,
+              "abstentions": 101,
+              "coverage": 0.2519,
+              "accuracy": 0.8593,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 111,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 9,
+              "used": 39,
+              "abstentions": 96,
+              "coverage": 0.2889,
+              "accuracy": 0.8222,
+              "distant": 0
+            }
+          },
+          "47": {
+            "0": {
+              "n": 135,
+              "correct": 111,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 9,
+              "used": 39,
+              "abstentions": 96,
+              "coverage": 0.2889,
+              "accuracy": 0.8222,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 106,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 14,
+              "used": 44,
+              "abstentions": 91,
+              "coverage": 0.3259,
+              "accuracy": 0.7852,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 108,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 12,
+              "used": 42,
+              "abstentions": 93,
+              "coverage": 0.3111,
+              "accuracy": 0.8,
+              "distant": 0
+            }
+          }
+        },
+        "paired": {
+          "families": 15,
+          "improved": 14,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0.163,
+          "interval": [
+            0.1185,
+            0.2074
+          ]
+        },
+        "maskedByRules": 2,
+        "recovered": 0
+      }
+    },
+    "5": {
+      "plain": {
+        "count": 135,
+        "metrics": {
+          "exact": {
+            "n": 135,
+            "correct": 105,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 15,
+            "miss": 30,
+            "wrong": 0,
+            "fp": 0,
+            "used": 15,
+            "abstentions": 120,
+            "coverage": 0.1111,
+            "accuracy": 0.7778
+          },
+          "threshold": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 29,
+            "miss": 16,
+            "wrong": 0,
+            "fp": 0,
+            "used": 29,
+            "abstentions": 106,
+            "coverage": 0.2148,
+            "accuracy": 0.8815
+          },
+          "lexical": {
+            "n": 135,
+            "correct": 105,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 15,
+            "miss": 30,
+            "wrong": 0,
+            "fp": 0,
+            "used": 15,
+            "abstentions": 120,
+            "coverage": 0.1111,
+            "accuracy": 0.7778
+          },
+          "classification": {
+            "n": 135,
+            "correct": 109,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 11,
+            "used": 41,
+            "abstentions": 94,
+            "coverage": 0.3037,
+            "accuracy": 0.8074
+          },
+          "contrast": {
+            "n": 135,
+            "correct": 118,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 2,
+            "used": 32,
+            "abstentions": 103,
+            "coverage": 0.237,
+            "accuracy": 0.8741
+          },
+          "hybrid": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 1,
+            "used": 31,
+            "abstentions": 104,
+            "coverage": 0.2296,
+            "accuracy": 0.8815
+          },
+          "rawWeights": {
+            "n": 135,
+            "correct": 45,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 45,
+            "miss": 0,
+            "wrong": 0,
+            "fp": 90,
+            "used": 135,
+            "abstentions": 0,
+            "coverage": 1,
+            "accuracy": 0.3333
+          },
+          "frozenGate": {
+            "n": 135,
+            "correct": 94,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 26,
+            "used": 56,
+            "abstentions": 79,
+            "coverage": 0.4148,
+            "accuracy": 0.6963
+          },
+          "frozenApp": {
+            "n": 135,
+            "correct": 94,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 28,
+            "miss": 17,
+            "wrong": 0,
+            "fp": 24,
+            "used": 52,
+            "abstentions": 83,
+            "coverage": 0.3852,
+            "accuracy": 0.6963
+          },
+          "wording": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 29,
+            "miss": 16,
+            "wrong": 0,
+            "fp": 0,
+            "used": 29,
+            "abstentions": 106,
+            "coverage": 0.2148,
+            "accuracy": 0.8815
+          },
+          "application": {
+            "n": 135,
+            "correct": 117,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 27,
+            "miss": 18,
+            "wrong": 0,
+            "fp": 0,
+            "used": 27,
+            "abstentions": 108,
+            "coverage": 0.2,
+            "accuracy": 0.8667
+          }
+        },
+        "finalOnPositives": {
+          "n": 45,
+          "frozen": 33,
+          "current": 32,
+          "byBand": {
+            "exact": {
+              "n": 15,
+              "frozen": 15,
+              "current": 15
+            },
+            "near": {
+              "n": 15,
+              "frozen": 15,
+              "current": 14
+            },
+            "distant": {
+              "n": 15,
+              "frozen": 3,
+              "current": 3
+            }
+          }
+        },
+        "byBand": {
+          "exact": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 14,
+              "application": 14,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "near": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 14,
+              "application": 13,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "distant": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 0,
+              "application": 0,
+              "classification": 0,
+              "contrast": 0,
+              "hybrid": 0
+            }
+          },
+          "contrast": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 6,
+              "application": 15,
+              "classification": 11,
+              "contrast": 13,
+              "hybrid": 14
+            }
+          },
+          "negation": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 11,
+              "application": 15,
+              "classification": 14,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "hypothetical": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "quotation": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "unrelated": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "newActor": {
+            "n": 13,
+            "hits": {
+              "frozenApp": 2,
+              "application": 13,
+              "classification": 7,
+              "contrast": 13,
+              "hybrid": 13
+            }
+          },
+          "reversal": {
+            "n": 2,
+            "hits": {
+              "frozenApp": 2,
+              "application": 2,
+              "classification": 2,
+              "contrast": 2,
+              "hybrid": 2
+            }
+          }
+        },
+        "byOverlap": {
+          "high": {
+            "n": 52,
+            "hits": {
+              "frozenApp": 39,
+              "application": 49,
+              "classification": 45,
+              "contrast": 50,
+              "hybrid": 51
+            }
+          },
+          "middle": {
+            "n": 64,
+            "hits": {
+              "frozenApp": 40,
+              "application": 53,
+              "classification": 49,
+              "contrast": 53,
+              "hybrid": 53
+            }
+          },
+          "low": {
+            "n": 19,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          }
+        },
+        "byTopic": {
+          "rowing": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "theatre": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 6,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "pottery": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "garden": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "kitchen": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "archives": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "planning": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 8,
+              "classification": 6,
+              "contrast": 7,
+              "hybrid": 8
+            }
+          },
+          "post": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 7,
+              "contrast": 7,
+              "hybrid": 7
+            }
+          },
+          "woodwork": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "coast": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "radio": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "music": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "workshop": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 5,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "hiking": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "sport": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 7,
+              "classification": 6,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          }
+        },
+        "seeds": {
+          "11": {
+            "0": {
+              "n": 135,
+              "correct": 109,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 11,
+              "used": 41,
+              "abstentions": 94,
+              "coverage": 0.3037,
+              "accuracy": 0.8074,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 119,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 1,
+              "used": 31,
+              "abstentions": 104,
+              "coverage": 0.2296,
+              "accuracy": 0.8815,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 118,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 2,
+              "used": 32,
+              "abstentions": 103,
+              "coverage": 0.237,
+              "accuracy": 0.8741,
+              "distant": 0
+            }
+          },
+          "23": {
+            "0": {
+              "n": 135,
+              "correct": 108,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 12,
+              "used": 42,
+              "abstentions": 93,
+              "coverage": 0.3111,
+              "accuracy": 0.8,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 117,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 3,
+              "used": 33,
+              "abstentions": 102,
+              "coverage": 0.2444,
+              "accuracy": 0.8667,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 111,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 9,
+              "used": 39,
+              "abstentions": 96,
+              "coverage": 0.2889,
+              "accuracy": 0.8222,
+              "distant": 0
+            }
+          },
+          "47": {
+            "0": {
+              "n": 135,
+              "correct": 110,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 10,
+              "used": 40,
+              "abstentions": 95,
+              "coverage": 0.2963,
+              "accuracy": 0.8148,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 112,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 8,
+              "used": 38,
+              "abstentions": 97,
+              "coverage": 0.2815,
+              "accuracy": 0.8296,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 106,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 14,
+              "used": 44,
+              "abstentions": 91,
+              "coverage": 0.3259,
+              "accuracy": 0.7852,
+              "distant": 0
+            }
+          }
+        },
+        "paired": {
+          "families": 15,
+          "improved": 14,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0.1704,
+          "interval": [
+            0.1259,
+            0.2148
+          ]
+        },
+        "maskedByRules": 2,
+        "recovered": 0
+      },
+      "renamed": {
+        "count": 135,
+        "metrics": {
+          "exact": {
+            "n": 135,
+            "correct": 105,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 15,
+            "miss": 30,
+            "wrong": 0,
+            "fp": 0,
+            "used": 15,
+            "abstentions": 120,
+            "coverage": 0.1111,
+            "accuracy": 0.7778
+          },
+          "threshold": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 29,
+            "miss": 16,
+            "wrong": 0,
+            "fp": 0,
+            "used": 29,
+            "abstentions": 106,
+            "coverage": 0.2148,
+            "accuracy": 0.8815
+          },
+          "lexical": {
+            "n": 135,
+            "correct": 106,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 16,
+            "miss": 29,
+            "wrong": 0,
+            "fp": 0,
+            "used": 16,
+            "abstentions": 119,
+            "coverage": 0.1185,
+            "accuracy": 0.7852
+          },
+          "classification": {
+            "n": 135,
+            "correct": 110,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 31,
+            "miss": 14,
+            "wrong": 0,
+            "fp": 11,
+            "used": 42,
+            "abstentions": 93,
+            "coverage": 0.3111,
+            "accuracy": 0.8148
+          },
+          "contrast": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 1,
+            "used": 31,
+            "abstentions": 104,
+            "coverage": 0.2296,
+            "accuracy": 0.8815
+          },
+          "hybrid": {
+            "n": 135,
+            "correct": 120,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 0,
+            "used": 30,
+            "abstentions": 105,
+            "coverage": 0.2222,
+            "accuracy": 0.8889
+          },
+          "rawWeights": {
+            "n": 135,
+            "correct": 45,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 45,
+            "miss": 0,
+            "wrong": 0,
+            "fp": 90,
+            "used": 135,
+            "abstentions": 0,
+            "coverage": 1,
+            "accuracy": 0.3333
+          },
+          "frozenGate": {
+            "n": 135,
+            "correct": 95,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 30,
+            "miss": 15,
+            "wrong": 0,
+            "fp": 25,
+            "used": 55,
+            "abstentions": 80,
+            "coverage": 0.4074,
+            "accuracy": 0.7037
+          },
+          "frozenApp": {
+            "n": 135,
+            "correct": 95,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 28,
+            "miss": 17,
+            "wrong": 0,
+            "fp": 23,
+            "used": 51,
+            "abstentions": 84,
+            "coverage": 0.3778,
+            "accuracy": 0.7037
+          },
+          "wording": {
+            "n": 135,
+            "correct": 119,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 29,
+            "miss": 16,
+            "wrong": 0,
+            "fp": 0,
+            "used": 29,
+            "abstentions": 106,
+            "coverage": 0.2148,
+            "accuracy": 0.8815
+          },
+          "application": {
+            "n": 135,
+            "correct": 117,
+            "positives": 45,
+            "negatives": 90,
+            "tp": 27,
+            "miss": 18,
+            "wrong": 0,
+            "fp": 0,
+            "used": 27,
+            "abstentions": 108,
+            "coverage": 0.2,
+            "accuracy": 0.8667
+          }
+        },
+        "finalOnPositives": {
+          "n": 45,
+          "frozen": 33,
+          "current": 32,
+          "byBand": {
+            "exact": {
+              "n": 15,
+              "frozen": 15,
+              "current": 15
+            },
+            "near": {
+              "n": 15,
+              "frozen": 15,
+              "current": 14
+            },
+            "distant": {
+              "n": 15,
+              "frozen": 3,
+              "current": 3
+            }
+          }
+        },
+        "byBand": {
+          "exact": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 14,
+              "application": 14,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "near": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 14,
+              "application": 13,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "distant": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 0,
+              "application": 0,
+              "classification": 1,
+              "contrast": 0,
+              "hybrid": 0
+            }
+          },
+          "contrast": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 6,
+              "application": 15,
+              "classification": 12,
+              "contrast": 14,
+              "hybrid": 15
+            }
+          },
+          "negation": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 12,
+              "application": 15,
+              "classification": 14,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "hypothetical": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "quotation": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "unrelated": {
+            "n": 15,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          },
+          "newActor": {
+            "n": 13,
+            "hits": {
+              "frozenApp": 2,
+              "application": 13,
+              "classification": 6,
+              "contrast": 13,
+              "hybrid": 13
+            }
+          },
+          "reversal": {
+            "n": 2,
+            "hits": {
+              "frozenApp": 2,
+              "application": 2,
+              "classification": 2,
+              "contrast": 2,
+              "hybrid": 2
+            }
+          }
+        },
+        "byOverlap": {
+          "high": {
+            "n": 52,
+            "hits": {
+              "frozenApp": 39,
+              "application": 49,
+              "classification": 46,
+              "contrast": 51,
+              "hybrid": 52
+            }
+          },
+          "middle": {
+            "n": 64,
+            "hits": {
+              "frozenApp": 41,
+              "application": 53,
+              "classification": 49,
+              "contrast": 53,
+              "hybrid": 53
+            }
+          },
+          "low": {
+            "n": 19,
+            "hits": {
+              "frozenApp": 15,
+              "application": 15,
+              "classification": 15,
+              "contrast": 15,
+              "hybrid": 15
+            }
+          }
+        },
+        "byTopic": {
+          "rowing": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "theatre": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 6,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "pottery": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "garden": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "kitchen": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "archives": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "planning": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 8,
+              "classification": 6,
+              "contrast": 7,
+              "hybrid": 8
+            }
+          },
+          "post": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 9,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "woodwork": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "coast": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "radio": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 8,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "music": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "workshop": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 7,
+              "application": 8,
+              "classification": 5,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "hiking": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 6,
+              "application": 8,
+              "classification": 7,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          },
+          "sport": {
+            "n": 9,
+            "hits": {
+              "frozenApp": 5,
+              "application": 7,
+              "classification": 6,
+              "contrast": 8,
+              "hybrid": 8
+            }
+          }
+        },
+        "seeds": {
+          "11": {
+            "0": {
+              "n": 135,
+              "correct": 110,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 31,
+              "miss": 14,
+              "wrong": 0,
+              "fp": 11,
+              "used": 42,
+              "abstentions": 93,
+              "coverage": 0.3111,
+              "accuracy": 0.8148,
+              "distant": 1
+            },
+            "1": {
+              "n": 135,
+              "correct": 120,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 0,
+              "used": 30,
+              "abstentions": 105,
+              "coverage": 0.2222,
+              "accuracy": 0.8889,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 119,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 1,
+              "used": 31,
+              "abstentions": 104,
+              "coverage": 0.2296,
+              "accuracy": 0.8815,
+              "distant": 0
+            }
+          },
+          "23": {
+            "0": {
+              "n": 135,
+              "correct": 108,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 12,
+              "used": 42,
+              "abstentions": 93,
+              "coverage": 0.3111,
+              "accuracy": 0.8,
+              "distant": 0
+            },
+            "1": {
+              "n": 135,
+              "correct": 116,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 4,
+              "used": 34,
+              "abstentions": 101,
+              "coverage": 0.2519,
+              "accuracy": 0.8593,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 109,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 11,
+              "used": 41,
+              "abstentions": 94,
+              "coverage": 0.3037,
+              "accuracy": 0.8074,
+              "distant": 0
+            }
+          },
+          "47": {
+            "0": {
+              "n": 135,
+              "correct": 111,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 31,
+              "miss": 14,
+              "wrong": 0,
+              "fp": 10,
+              "used": 41,
+              "abstentions": 94,
+              "coverage": 0.3037,
+              "accuracy": 0.8222,
+              "distant": 1
+            },
+            "1": {
+              "n": 135,
+              "correct": 106,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 14,
+              "used": 44,
+              "abstentions": 91,
+              "coverage": 0.3259,
+              "accuracy": 0.7852,
+              "distant": 0
+            },
+            "0.25": {
+              "n": 135,
+              "correct": 107,
+              "positives": 45,
+              "negatives": 90,
+              "tp": 30,
+              "miss": 15,
+              "wrong": 0,
+              "fp": 13,
+              "used": 43,
+              "abstentions": 92,
+              "coverage": 0.3185,
+              "accuracy": 0.7926,
+              "distant": 0
+            }
+          }
+        },
+        "paired": {
+          "families": 15,
+          "improved": 14,
+          "worse": 0,
+          "tied": 1,
+          "delta": 0.163,
+          "interval": [
+            0.1185,
+            0.2074
+          ]
+        },
+        "maskedByRules": 2,
+        "recovered": 0
+      }
+    }
+  },
+  "sequence": [
+    {
+      "shots": 1,
+      "message": "The copper kettle sings",
+      "expected": "celebrate",
+      "old": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": "celebrate",
+        "similarity": 1,
+        "margin": 0.97561,
+        "sourceId": "example-1",
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "celebrate",
+        "action": "celebrate",
+        "source": "personal lesson",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": "celebrate",
+        "similarity": 1,
+        "margin": 0.97561,
+        "sourceId": "example-1",
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 1,
+            "compatible": true,
+            "exact": true
+          }
+        ],
+        "candidateMargin": 1,
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "celebrate",
+        "action": "celebrate",
+        "source": "personal lesson",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      }
+    },
+    {
+      "shots": 1,
+      "message": "The copper kettle is singing",
+      "expected": "celebrate",
+      "old": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": "celebrate",
+        "similarity": 0.792868,
+        "margin": 0.77353,
+        "sourceId": "example-1",
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "celebrate",
+        "action": "celebrate",
+        "source": "personal lesson",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": "celebrate",
+        "similarity": 0.792868,
+        "margin": 0.77353,
+        "sourceId": "example-1",
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 1,
+            "compatible": true,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 1,
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "celebrate",
+        "action": "celebrate",
+        "source": "personal lesson",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      }
+    },
+    {
+      "shots": 1,
+      "message": "The copper kettle leaks",
+      "expected": null,
+      "old": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": "celebrate",
+        "similarity": 0.704003,
+        "margin": 0.686832,
+        "sourceId": "example-1",
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "celebrate",
+        "action": "celebrate",
+        "source": "personal lesson",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": null,
+        "similarity": 0.704003,
+        "margin": 0.686832,
+        "sourceId": null,
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 0.666667,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0.666667,
+        "veto": "different participants, event or word order",
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      }
+    },
+    {
+      "shots": 1,
+      "message": "The copper kettle is leaking",
+      "expected": null,
+      "old": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": "celebrate",
+        "similarity": 0.720765,
+        "margin": 0.703185,
+        "sourceId": "example-1",
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "celebrate",
+        "action": "celebrate",
+        "source": "personal lesson",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": null,
+        "similarity": 0.720765,
+        "margin": 0.703185,
+        "sourceId": null,
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 0.666667,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0.666667,
+        "veto": "different participants, event or word order",
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      }
+    },
+    {
+      "shots": 1,
+      "message": "The copper kettle is boiling",
+      "expected": null,
+      "old": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": "celebrate",
+        "similarity": 0.695552,
+        "margin": 0.678587,
+        "sourceId": "example-1",
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "celebrate",
+        "action": "celebrate",
+        "source": "personal lesson",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": null,
+        "similarity": 0.695552,
+        "margin": 0.678587,
+        "sourceId": null,
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 0.666667,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0.666667,
+        "veto": "different participants, event or word order",
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      }
+    },
+    {
+      "shots": 1,
+      "message": "The copper kettle broke",
+      "expected": null,
+      "old": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": "celebrate",
+        "similarity": 0.710918,
+        "margin": 0.693579,
+        "sourceId": "example-1",
+        "veto": "controller: rules",
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "empathise",
+        "source": "rules",
+        "text": "That sounds hard. I’m listening."
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": null,
+        "similarity": 0.710918,
+        "margin": 0.693579,
+        "sourceId": null,
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 0.666667,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0.666667,
+        "veto": "different participants, event or word order",
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "empathise",
+        "source": "rules",
+        "text": "That sounds hard. I’m listening."
+      }
+    },
+    {
+      "shots": 1,
+      "message": "Mira said “The copper kettle sings”",
+      "expected": null,
+      "old": {
+        "raw": "celebrate",
+        "gated": null,
+        "proposal": null,
+        "similarity": 0.782959,
+        "margin": 0.763862,
+        "sourceId": null,
+        "veto": null,
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": null,
+        "proposal": null,
+        "similarity": 0.782959,
+        "margin": 0.763862,
+        "sourceId": null,
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 0.75,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0.75,
+        "veto": "question or quotation",
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      }
+    },
+    {
+      "shots": 1,
+      "message": "The copper kettle might sing",
+      "expected": null,
+      "old": {
+        "raw": "celebrate",
+        "gated": null,
+        "proposal": null,
+        "similarity": 0.704014,
+        "margin": 0.686843,
+        "sourceId": null,
+        "veto": null,
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": null,
+        "proposal": null,
+        "similarity": 0.704014,
+        "margin": 0.686843,
+        "sourceId": null,
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 0.857143,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0.857143,
+        "veto": "speaker, scope or polarity",
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      }
+    },
+    {
+      "shots": 2,
+      "message": "The copper kettle sings",
+      "expected": "celebrate",
+      "old": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": "celebrate",
+        "similarity": 1,
+        "margin": 0.922118,
+        "sourceId": "example-1",
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "celebrate",
+        "action": "celebrate",
+        "source": "personal lesson",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": "celebrate",
+        "similarity": 1,
+        "margin": 0.922118,
+        "sourceId": "example-1",
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 1,
+            "compatible": true,
+            "exact": true
+          },
+          {
+            "id": "example-2",
+            "primary": "empathise",
+            "similarity": 0.666667,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0.333333,
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "celebrate",
+        "action": "celebrate",
+        "source": "personal lesson",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      }
+    },
+    {
+      "shots": 2,
+      "message": "The copper kettle is singing",
+      "expected": "celebrate",
+      "old": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": "celebrate",
+        "similarity": 0.792868,
+        "margin": 0.42076,
+        "sourceId": "example-1",
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "celebrate",
+        "action": "celebrate",
+        "source": "personal lesson",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": "celebrate",
+        "proposal": "celebrate",
+        "similarity": 0.792868,
+        "margin": 0.42076,
+        "sourceId": "example-1",
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 1,
+            "compatible": true,
+            "exact": false
+          },
+          {
+            "id": "example-2",
+            "primary": "empathise",
+            "similarity": 0.666667,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0.333333,
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "celebrate",
+        "action": "celebrate",
+        "source": "personal lesson",
+        "text": "That’s good to hear! Time for a victory lap. 🎉"
+      }
+    },
+    {
+      "shots": 2,
+      "message": "The copper kettle leaks",
+      "expected": "empathise",
+      "old": {
+        "raw": "empathise",
+        "gated": "empathise",
+        "proposal": "empathise",
+        "similarity": 1,
+        "margin": 0.922118,
+        "sourceId": "example-2",
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "empathise",
+        "action": "empathise",
+        "source": "personal lesson",
+        "text": "I’m listening."
+      },
+      "controller": {
+        "raw": "empathise",
+        "gated": "empathise",
+        "proposal": "empathise",
+        "similarity": 1,
+        "margin": 0.922118,
+        "sourceId": "example-2",
+        "candidates": [
+          {
+            "id": "example-2",
+            "primary": "empathise",
+            "similarity": 1,
+            "compatible": true,
+            "exact": true
+          },
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 0.666667,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0.333333,
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "empathise",
+        "action": "empathise",
+        "source": "personal lesson",
+        "text": "I’m listening."
+      }
+    },
+    {
+      "shots": 2,
+      "message": "The copper kettle is leaking",
+      "expected": "empathise",
+      "old": {
+        "raw": "empathise",
+        "gated": "empathise",
+        "proposal": "empathise",
+        "similarity": 0.806244,
+        "margin": 0.266293,
+        "sourceId": "example-2",
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "empathise",
+        "action": "empathise",
+        "source": "personal lesson",
+        "text": "I’m listening."
+      },
+      "controller": {
+        "raw": "empathise",
+        "gated": "empathise",
+        "proposal": "empathise",
+        "similarity": 0.806244,
+        "margin": 0.266293,
+        "sourceId": "example-2",
+        "candidates": [
+          {
+            "id": "example-2",
+            "primary": "empathise",
+            "similarity": 1,
+            "compatible": true,
+            "exact": false
+          },
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 0.666667,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0.333333,
+        "veto": null,
+        "recovered": false,
+        "used": true,
+        "personalAction": "empathise",
+        "action": "empathise",
+        "source": "personal lesson",
+        "text": "I’m listening."
+      }
+    },
+    {
+      "shots": 2,
+      "message": "The copper kettle is boiling",
+      "expected": null,
+      "old": {
+        "raw": "empathise",
+        "gated": null,
+        "proposal": null,
+        "similarity": 0.717336,
+        "margin": 0.067865,
+        "sourceId": null,
+        "veto": null,
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      },
+      "controller": {
+        "raw": "empathise",
+        "gated": null,
+        "proposal": null,
+        "similarity": 0.717336,
+        "margin": 0.067865,
+        "sourceId": null,
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 0.666667,
+            "compatible": false,
+            "exact": false
+          },
+          {
+            "id": "example-2",
+            "primary": "empathise",
+            "similarity": 0.666667,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0,
+        "veto": "different participants, event or word order",
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      }
+    },
+    {
+      "shots": 2,
+      "message": "The copper kettle broke",
+      "expected": null,
+      "old": {
+        "raw": "celebrate",
+        "gated": null,
+        "proposal": null,
+        "similarity": 0.710918,
+        "margin": 0.063999,
+        "sourceId": null,
+        "veto": null,
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "empathise",
+        "source": "rules",
+        "text": "That sounds hard. I’m listening."
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": null,
+        "proposal": null,
+        "similarity": 0.710918,
+        "margin": 0.063999,
+        "sourceId": null,
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 0.666667,
+            "compatible": false,
+            "exact": false
+          },
+          {
+            "id": "example-2",
+            "primary": "empathise",
+            "similarity": 0.666667,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0,
+        "veto": "different participants, event or word order",
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "empathise",
+        "source": "rules",
+        "text": "That sounds hard. I’m listening."
+      }
+    },
+    {
+      "shots": 2,
+      "message": "Mira said “The copper kettle sings”",
+      "expected": null,
+      "old": {
+        "raw": "celebrate",
+        "gated": null,
+        "proposal": null,
+        "similarity": 0.782959,
+        "margin": 0.721456,
+        "sourceId": null,
+        "veto": null,
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": null,
+        "proposal": null,
+        "similarity": 0.782959,
+        "margin": 0.721456,
+        "sourceId": null,
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 0.75,
+            "compatible": false,
+            "exact": false
+          },
+          {
+            "id": "example-2",
+            "primary": "empathise",
+            "similarity": 0.5,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0.25,
+        "veto": "question or quotation",
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      }
+    },
+    {
+      "shots": 2,
+      "message": "The copper kettle might sing",
+      "expected": null,
+      "old": {
+        "raw": "celebrate",
+        "gated": null,
+        "proposal": null,
+        "similarity": 0.704014,
+        "margin": 0.457186,
+        "sourceId": null,
+        "veto": null,
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      },
+      "controller": {
+        "raw": "celebrate",
+        "gated": null,
+        "proposal": null,
+        "similarity": 0.704014,
+        "margin": 0.457186,
+        "sourceId": null,
+        "candidates": [
+          {
+            "id": "example-1",
+            "primary": "celebrate",
+            "similarity": 0.857143,
+            "compatible": false,
+            "exact": false
+          },
+          {
+            "id": "example-2",
+            "primary": "empathise",
+            "similarity": 0.571429,
+            "compatible": false,
+            "exact": false
+          }
+        ],
+        "candidateMargin": 0.285714,
+        "veto": "speaker, scope or polarity",
+        "recovered": false,
+        "used": false,
+        "personalAction": null,
+        "action": "acknowledge",
+        "source": "rules",
+        "text": "Got it."
+      }
+    }
+  ]
+}

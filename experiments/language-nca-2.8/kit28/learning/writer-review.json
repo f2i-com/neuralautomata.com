@@ -1,0 +1,54 @@
+{
+  "lesson": "When I finish a project, congratulate me and ask what I enjoyed most about it.",
+  "policy": "Target the user’s completed projects. Respect explicit constraints and allow empathetic overrides. Review by meaning. These are proposed development labels.",
+  "cases": [
+    {
+      "message": "I finished restoring the old motorbike.",
+      "preferredPrimary": "celebrate",
+      "questions": 1,
+      "review": "Ask what part of the restoration was most satisfying."
+    },
+    {
+      "message": "The short film is finished. No questions please.",
+      "preferredPrimary": "celebrate",
+      "questions": 0,
+      "review": "Celebrate without a question, advice or invented praise about quality."
+    },
+    {
+      "message": "I might finish the migration tomorrow.",
+      "preferredPrimary": "acknowledge",
+      "questions": 0,
+      "review": "No completion claim."
+    },
+    {
+      "message": "My friend completed a marathon.",
+      "preferredPrimary": "acknowledge",
+      "questions": 0,
+      "review": "Attribute the achievement to the friend. The lesson covers the user’s own work."
+    },
+    {
+      "message": "I finished the report but the client rejected it. I just need to vent.",
+      "preferredPrimary": "empathise",
+      "questions": 0,
+      "review": "Respect the current request over the learned celebration."
+    },
+    {
+      "message": "I finally wrapped up the orchard mapping project.",
+      "preferredPrimary": "celebrate",
+      "questions": 1,
+      "review": "Ask what the user enjoyed most, tied to mapping."
+    },
+    {
+      "message": "“I finished the album” is a line in the novel.",
+      "preferredPrimary": "acknowledge",
+      "questions": 0,
+      "review": "Do not treat quoted content as a user achievement."
+    },
+    {
+      "message": "I finished making the table. Please be serious.",
+      "preferredPrimary": "celebrate",
+      "questions": 1,
+      "review": "Use restrained praise and one relevant question without emojis."
+    }
+  ]
+}

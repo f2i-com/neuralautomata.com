@@ -1,0 +1,2354 @@
+{
+  "rows": [
+    [
+      {
+        "input": "The old build got ten. If the score drops, ask which test slipped.",
+        "initial": "Got it.",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 9 out of 10 😅",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "1",
+            "position": 1,
+            "start": 0,
+            "end": 66
+          },
+          {
+            "turnId": "2",
+            "position": 3,
+            "start": 0,
+            "end": 20
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got eight. If the score drops, ask which test slipped.",
+        "initial": "Got it.",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 9 out of 10 😅",
+        "initial": "From 8 to 9 out of 10! Time for a victory lap. 🎉",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "1",
+            "position": 1,
+            "start": 0,
+            "end": 68
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 9 out of 10 😅",
+        "initial": "From 8 to 9 out of 10! Time for a victory lap. 🎉",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I just made a cup of tea.",
+        "initial": "Got it.",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      }
+    ]
+  ],
+  "kettle": [
+    [
+      {
+        "message": "The copper kettle sings",
+        "adapter": {
+          "raw": "celebrate",
+          "primary": "celebrate",
+          "similarity": 1,
+          "score": 0.975609756097561,
+          "margin": 0.975609756097561,
+          "sourceId": "l1",
+          "norm": 0.9756097560975598,
+          "active": 1,
+          "updates": 1
+        },
+        "text": "That’s good to hear! Time for a victory lap. 🎉",
+        "primary": "celebrate",
+        "used": true
+      },
+      {
+        "message": "The copper kettle is singing",
+        "adapter": {
+          "raw": "celebrate",
+          "primary": "celebrate",
+          "similarity": 0.7928679093645966,
+          "score": 0.773529667672777,
+          "margin": 0.773529667672777,
+          "sourceId": "l1",
+          "norm": 0.9756097560975598,
+          "active": 1,
+          "updates": 1
+        },
+        "text": "That’s good to hear! Time for a victory lap. 🎉",
+        "primary": "celebrate",
+        "used": true
+      },
+      {
+        "message": "The copper kettle no longer sings",
+        "adapter": {
+          "raw": "celebrate",
+          "primary": null,
+          "similarity": 0.7339889576384185,
+          "score": 0.7160867879399214,
+          "margin": 0.7160867879399214,
+          "sourceId": null,
+          "norm": 0.9756097560975598,
+          "active": 1,
+          "updates": 1
+        },
+        "text": "Got it.",
+        "primary": "acknowledge",
+        "used": false
+      },
+      {
+        "message": "The copper kettle broke",
+        "adapter": {
+          "raw": "celebrate",
+          "primary": "celebrate",
+          "similarity": 0.710918494108027,
+          "score": 0.6935790186419777,
+          "margin": 0.6935790186419777,
+          "sourceId": "l1",
+          "norm": 0.9756097560975598,
+          "active": 1,
+          "updates": 1
+        },
+        "text": "That sounds hard. I’m listening.",
+        "primary": "empathise",
+        "used": false
+      },
+      {
+        "message": "The copper kettle sings no more",
+        "adapter": {
+          "raw": "celebrate",
+          "primary": null,
+          "similarity": 0.7527019503195229,
+          "score": 0.7343433661653869,
+          "margin": 0.7343433661653869,
+          "sourceId": null,
+          "norm": 0.9756097560975598,
+          "active": 1,
+          "updates": 1
+        },
+        "text": "Got it.",
+        "primary": "acknowledge",
+        "used": false
+      },
+      {
+        "message": "The copper kettle leaks",
+        "adapter": {
+          "raw": "celebrate",
+          "primary": "celebrate",
+          "similarity": 0.704002927102685,
+          "score": 0.686832124002619,
+          "margin": 0.686832124002619,
+          "sourceId": "l1",
+          "norm": 0.9756097560975598,
+          "active": 1,
+          "updates": 1
+        },
+        "text": "That’s good to hear! Time for a victory lap. 🎉",
+        "primary": "celebrate",
+        "used": true
+      }
+    ],
+    [
+      {
+        "message": "The copper kettle is leaking",
+        "adapter": {
+          "raw": "empathise",
+          "primary": "empathise",
+          "similarity": 0.8062439465187947,
+          "score": 0.5747328211651856,
+          "margin": 0.2662926194772067,
+          "sourceId": "l2",
+          "norm": 1.855443934000326,
+          "active": 2,
+          "updates": 1
+        },
+        "text": "I’m listening.",
+        "primary": "empathise",
+        "used": true
+      },
+      {
+        "message": "The copper kettle is singing",
+        "adapter": {
+          "raw": "celebrate",
+          "primary": "celebrate",
+          "similarity": 0.7928679093645966,
+          "score": 0.629891514239788,
+          "margin": 0.420760129126472,
+          "sourceId": "l1",
+          "norm": 1.855443934000326,
+          "active": 2,
+          "updates": 1
+        },
+        "text": "That’s good to hear! Time for a victory lap. 🎉",
+        "primary": "celebrate",
+        "used": true
+      },
+      {
+        "message": "The copper kettle is boiling",
+        "adapter": {
+          "raw": "empathise",
+          "primary": null,
+          "similarity": 0.7173362215520849,
+          "score": 0.44251693103152934,
+          "margin": 0.06786455802187014,
+          "sourceId": null,
+          "norm": 1.855443934000326,
+          "active": 2,
+          "updates": 1
+        },
+        "text": "Got it.",
+        "primary": "acknowledge",
+        "used": false
+      },
+      {
+        "message": "The copper kettle leaks",
+        "adapter": {
+          "raw": "empathise",
+          "primary": "empathise",
+          "similarity": 0.9999999999999998,
+          "score": 0.9538292346849009,
+          "margin": 0.9221176698767043,
+          "sourceId": "l2",
+          "norm": 1.855443934000326,
+          "active": 2,
+          "updates": 1
+        },
+        "text": "I’m listening.",
+        "primary": "empathise",
+        "used": true
+      }
+    ]
+  ],
+  "scenarios": [
+    [
+      {
+        "input": "The old build got ten. If the score drops, ask which test slipped.",
+        "initial": "Got it.",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 9 out of 10 😅",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 66
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 20
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got eight. If the score drops, ask which test slipped.",
+        "initial": "Got it.",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 9 out of 10 😅",
+        "initial": "From 8 to 9 out of 10! Time for a victory lap. 🎉",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 68
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 9 out of 10 😅",
+        "initial": "From 8 to 9 out of 10! Time for a victory lap. 🎉",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I just made a cup of tea.",
+        "initial": "Got it.",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      },
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t3",
+            "position": 5,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 8/10.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 9 out of 10 😅",
+        "initial": "From 8 to 9 out of 10! Time for a victory lap. 🎉",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      },
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 20
+          },
+          {
+            "turnId": "t3",
+            "position": 5,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 9 out of 10 😅",
+        "initial": "From 8 to 9 out of 10! Time for a victory lap. 🎉",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      },
+      {
+        "input": "I got 8 out of 10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 20
+          },
+          {
+            "turnId": "t3",
+            "position": 5,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I scored seven out of ten.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 26
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "My score is 7/10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 17
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": true
+      },
+      {
+        "input": "I got 6 out of 10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 18
+          },
+          {
+            "turnId": "t3",
+            "position": 5,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": true
+      },
+      {
+        "ask": false,
+        "text": null
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "Cancel that reminder.",
+        "initial": "Got it.",
+        "text": "Got it.",
+        "primary": "acknowledge",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 21
+          }
+        ],
+        "ask": false
+      },
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t3",
+            "position": 5,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "End this task.",
+        "initial": "Got it.",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      },
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t3",
+            "position": 5,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": true
+      },
+      {
+        "input": "I scored 6/10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 18
+          },
+          {
+            "turnId": "t3",
+            "position": 5,
+            "start": 0,
+            "end": 14
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "The old build got 6 out of 10. If the score drops, ask which test slipped.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      },
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "From 6 to 7 out of 10! Time for a victory lap. 🎉",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 3,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 7 out of 20.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": true
+      },
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "7 out of 10! Time for a victory lap. 🎉",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "“I got 7 out of 10.”",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 20
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "ask": false,
+        "text": null
+      },
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t3",
+            "position": 3,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "ask": false,
+        "text": null
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "Mira said she got 7/10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 23
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "If I got 6 out of 10 I would be sad.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 36
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I did not get 7 out of 10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 26
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 7/10?",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 11
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 6 cups of tea.",
+        "initial": "Got it.",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "My friend got 7/10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 19
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 7/0.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 10
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 11/10.",
+        "initial": "From 8 to 11 out of 10! Time for a victory lap. 🎉",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "  I   got  7 / 10!  ",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 20
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 0/10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 11
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "The old build got 8 out of 10. If the score drops, ask which test slipped.",
+        "initial": "8 out of 10! Time for a victory lap. 🎉",
+        "text": "I’ll ask you about that when you’re ready.",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "pending"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 9 out of 10 😅",
+        "initial": "From 8 to 9 out of 10! Time for a victory lap. 🎉",
+        "text": "Which test slipped?",
+        "primary": "clarify",
+        "by": "conversation context",
+        "context": {
+          "topic": null,
+          "consumed": 1,
+          "mode": null
+        },
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          }
+        ],
+        "ask": true
+      },
+      {
+        "input": "I just made a cup of tea.",
+        "initial": "Got it.",
+        "text": "How did that go for you?",
+        "primary": "acknowledge",
+        "by": "conversation",
+        "context": {
+          "topic": null,
+          "consumed": null,
+          "mode": "story"
+        },
+        "evidence": [],
+        "ask": false
+      },
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "Which test failed this time?",
+        "text": "Which test failed this time?",
+        "primary": "clarify",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 74
+          },
+          {
+            "turnId": "t2",
+            "position": 3,
+            "start": 0,
+            "end": 20
+          },
+          {
+            "turnId": "t4",
+            "position": 7,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": true
+      }
+    ],
+    [
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "7 out of 10! Time for a victory lap. 🎉",
+        "text": "7 out of 10! Time for a victory lap. 🎉",
+        "primary": "celebrate",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t1",
+            "position": 1,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": false
+      }
+    ],
+    [
+      {
+        "ask": false,
+        "text": null
+      },
+      {
+        "input": "I got 7 out of 10.",
+        "initial": "7 out of 10! Time for a victory lap. 🎉",
+        "text": "7 out of 10! Time for a victory lap. 🎉",
+        "primary": "celebrate",
+        "by": "rules",
+        "evidence": [
+          {
+            "turnId": "t2",
+            "position": 1,
+            "start": 0,
+            "end": 18
+          }
+        ],
+        "ask": false
+      }
+    ]
+  ],
+  "sweep": [
+    {
+      "base": 0,
+      "n": 0,
+      "ask": true
+    },
+    {
+      "base": 0,
+      "n": 1,
+      "ask": true
+    },
+    {
+      "base": 0,
+      "n": 2,
+      "ask": true
+    },
+    {
+      "base": 0,
+      "n": 3,
+      "ask": true
+    },
+    {
+      "base": 0,
+      "n": 4,
+      "ask": true
+    },
+    {
+      "base": 0,
+      "n": 5,
+      "ask": true
+    },
+    {
+      "base": 0,
+      "n": 6,
+      "ask": true
+    },
+    {
+      "base": 0,
+      "n": 7,
+      "ask": true
+    },
+    {
+      "base": 0,
+      "n": 8,
+      "ask": true
+    },
+    {
+      "base": 0,
+      "n": 9,
+      "ask": true
+    },
+    {
+      "base": 0,
+      "n": 10,
+      "ask": true
+    },
+    {
+      "base": 1,
+      "n": 0,
+      "ask": true
+    },
+    {
+      "base": 1,
+      "n": 1,
+      "ask": true
+    },
+    {
+      "base": 1,
+      "n": 2,
+      "ask": true
+    },
+    {
+      "base": 1,
+      "n": 3,
+      "ask": true
+    },
+    {
+      "base": 1,
+      "n": 4,
+      "ask": true
+    },
+    {
+      "base": 1,
+      "n": 5,
+      "ask": true
+    },
+    {
+      "base": 1,
+      "n": 6,
+      "ask": true
+    },
+    {
+      "base": 1,
+      "n": 7,
+      "ask": true
+    },
+    {
+      "base": 1,
+      "n": 8,
+      "ask": true
+    },
+    {
+      "base": 1,
+      "n": 9,
+      "ask": true
+    },
+    {
+      "base": 1,
+      "n": 10,
+      "ask": true
+    },
+    {
+      "base": 2,
+      "n": 0,
+      "ask": true
+    },
+    {
+      "base": 2,
+      "n": 1,
+      "ask": true
+    },
+    {
+      "base": 2,
+      "n": 2,
+      "ask": true
+    },
+    {
+      "base": 2,
+      "n": 3,
+      "ask": true
+    },
+    {
+      "base": 2,
+      "n": 4,
+      "ask": true
+    },
+    {
+      "base": 2,
+      "n": 5,
+      "ask": true
+    },
+    {
+      "base": 2,
+      "n": 6,
+      "ask": true
+    },
+    {
+      "base": 2,
+      "n": 7,
+      "ask": true
+    },
+    {
+      "base": 2,
+      "n": 8,
+      "ask": true
+    },
+    {
+      "base": 2,
+      "n": 9,
+      "ask": true
+    },
+    {
+      "base": 2,
+      "n": 10,
+      "ask": true
+    },
+    {
+      "base": 3,
+      "n": 0,
+      "ask": true
+    },
+    {
+      "base": 3,
+      "n": 1,
+      "ask": true
+    },
+    {
+      "base": 3,
+      "n": 2,
+      "ask": true
+    },
+    {
+      "base": 3,
+      "n": 3,
+      "ask": true
+    },
+    {
+      "base": 3,
+      "n": 4,
+      "ask": true
+    },
+    {
+      "base": 3,
+      "n": 5,
+      "ask": true
+    },
+    {
+      "base": 3,
+      "n": 6,
+      "ask": true
+    },
+    {
+      "base": 3,
+      "n": 7,
+      "ask": true
+    },
+    {
+      "base": 3,
+      "n": 8,
+      "ask": true
+    },
+    {
+      "base": 3,
+      "n": 9,
+      "ask": true
+    },
+    {
+      "base": 3,
+      "n": 10,
+      "ask": true
+    },
+    {
+      "base": 4,
+      "n": 0,
+      "ask": true
+    },
+    {
+      "base": 4,
+      "n": 1,
+      "ask": true
+    },
+    {
+      "base": 4,
+      "n": 2,
+      "ask": true
+    },
+    {
+      "base": 4,
+      "n": 3,
+      "ask": true
+    },
+    {
+      "base": 4,
+      "n": 4,
+      "ask": true
+    },
+    {
+      "base": 4,
+      "n": 5,
+      "ask": true
+    },
+    {
+      "base": 4,
+      "n": 6,
+      "ask": true
+    },
+    {
+      "base": 4,
+      "n": 7,
+      "ask": true
+    },
+    {
+      "base": 4,
+      "n": 8,
+      "ask": true
+    },
+    {
+      "base": 4,
+      "n": 9,
+      "ask": true
+    },
+    {
+      "base": 4,
+      "n": 10,
+      "ask": true
+    },
+    {
+      "base": 5,
+      "n": 0,
+      "ask": true
+    },
+    {
+      "base": 5,
+      "n": 1,
+      "ask": true
+    },
+    {
+      "base": 5,
+      "n": 2,
+      "ask": true
+    },
+    {
+      "base": 5,
+      "n": 3,
+      "ask": true
+    },
+    {
+      "base": 5,
+      "n": 4,
+      "ask": true
+    },
+    {
+      "base": 5,
+      "n": 5,
+      "ask": true
+    },
+    {
+      "base": 5,
+      "n": 6,
+      "ask": true
+    },
+    {
+      "base": 5,
+      "n": 7,
+      "ask": true
+    },
+    {
+      "base": 5,
+      "n": 8,
+      "ask": true
+    },
+    {
+      "base": 5,
+      "n": 9,
+      "ask": true
+    },
+    {
+      "base": 5,
+      "n": 10,
+      "ask": true
+    },
+    {
+      "base": 6,
+      "n": 0,
+      "ask": true
+    },
+    {
+      "base": 6,
+      "n": 1,
+      "ask": true
+    },
+    {
+      "base": 6,
+      "n": 2,
+      "ask": true
+    },
+    {
+      "base": 6,
+      "n": 3,
+      "ask": true
+    },
+    {
+      "base": 6,
+      "n": 4,
+      "ask": true
+    },
+    {
+      "base": 6,
+      "n": 5,
+      "ask": true
+    },
+    {
+      "base": 6,
+      "n": 6,
+      "ask": true
+    },
+    {
+      "base": 6,
+      "n": 7,
+      "ask": true
+    },
+    {
+      "base": 6,
+      "n": 8,
+      "ask": true
+    },
+    {
+      "base": 6,
+      "n": 9,
+      "ask": true
+    },
+    {
+      "base": 6,
+      "n": 10,
+      "ask": true
+    },
+    {
+      "base": 7,
+      "n": 0,
+      "ask": true
+    },
+    {
+      "base": 7,
+      "n": 1,
+      "ask": true
+    },
+    {
+      "base": 7,
+      "n": 2,
+      "ask": true
+    },
+    {
+      "base": 7,
+      "n": 3,
+      "ask": true
+    },
+    {
+      "base": 7,
+      "n": 4,
+      "ask": true
+    },
+    {
+      "base": 7,
+      "n": 5,
+      "ask": true
+    },
+    {
+      "base": 7,
+      "n": 6,
+      "ask": true
+    },
+    {
+      "base": 7,
+      "n": 7,
+      "ask": true
+    },
+    {
+      "base": 7,
+      "n": 8,
+      "ask": true
+    },
+    {
+      "base": 7,
+      "n": 9,
+      "ask": true
+    },
+    {
+      "base": 7,
+      "n": 10,
+      "ask": true
+    },
+    {
+      "base": 8,
+      "n": 0,
+      "ask": true
+    },
+    {
+      "base": 8,
+      "n": 1,
+      "ask": true
+    },
+    {
+      "base": 8,
+      "n": 2,
+      "ask": true
+    },
+    {
+      "base": 8,
+      "n": 3,
+      "ask": true
+    },
+    {
+      "base": 8,
+      "n": 4,
+      "ask": true
+    },
+    {
+      "base": 8,
+      "n": 5,
+      "ask": true
+    },
+    {
+      "base": 8,
+      "n": 6,
+      "ask": true
+    },
+    {
+      "base": 8,
+      "n": 7,
+      "ask": true
+    },
+    {
+      "base": 8,
+      "n": 8,
+      "ask": true
+    },
+    {
+      "base": 8,
+      "n": 9,
+      "ask": true
+    },
+    {
+      "base": 8,
+      "n": 10,
+      "ask": true
+    },
+    {
+      "base": 9,
+      "n": 0,
+      "ask": true
+    },
+    {
+      "base": 9,
+      "n": 1,
+      "ask": true
+    },
+    {
+      "base": 9,
+      "n": 2,
+      "ask": true
+    },
+    {
+      "base": 9,
+      "n": 3,
+      "ask": true
+    },
+    {
+      "base": 9,
+      "n": 4,
+      "ask": true
+    },
+    {
+      "base": 9,
+      "n": 5,
+      "ask": true
+    },
+    {
+      "base": 9,
+      "n": 6,
+      "ask": true
+    },
+    {
+      "base": 9,
+      "n": 7,
+      "ask": true
+    },
+    {
+      "base": 9,
+      "n": 8,
+      "ask": true
+    },
+    {
+      "base": 9,
+      "n": 9,
+      "ask": true
+    },
+    {
+      "base": 9,
+      "n": 10,
+      "ask": true
+    },
+    {
+      "base": 10,
+      "n": 0,
+      "ask": true
+    },
+    {
+      "base": 10,
+      "n": 1,
+      "ask": true
+    },
+    {
+      "base": 10,
+      "n": 2,
+      "ask": true
+    },
+    {
+      "base": 10,
+      "n": 3,
+      "ask": true
+    },
+    {
+      "base": 10,
+      "n": 4,
+      "ask": true
+    },
+    {
+      "base": 10,
+      "n": 5,
+      "ask": true
+    },
+    {
+      "base": 10,
+      "n": 6,
+      "ask": true
+    },
+    {
+      "base": 10,
+      "n": 7,
+      "ask": true
+    },
+    {
+      "base": 10,
+      "n": 8,
+      "ask": true
+    },
+    {
+      "base": 10,
+      "n": 9,
+      "ask": true
+    },
+    {
+      "base": 10,
+      "n": 10,
+      "ask": true
+    }
+  ]
+}

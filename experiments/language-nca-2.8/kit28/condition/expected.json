@@ -1,0 +1,689 @@
+[
+  {
+    "id": "s01",
+    "area": "ten to nine",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s02",
+    "area": "eight to nine",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s03",
+    "area": "numeric improvement",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s04",
+    "area": "tea then true drop",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s05",
+    "area": "equality",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s06",
+    "area": "drop after a rise",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s07",
+    "area": "compare to pinned baseline",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s08",
+    "area": "word scores",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s09",
+    "area": "digits",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s10",
+    "area": "once only",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ]
+      },
+      {
+        "decision": "inactive",
+        "status": "fired",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s11",
+    "area": "retry after commit",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ]
+      },
+      {
+        "decision": "duplicate",
+        "status": "fired",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s12",
+    "area": "cancel",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "cancelled",
+        "status": "cancelled",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "inactive",
+        "status": "cancelled",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s13",
+    "area": "expiry",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "expired",
+        "status": "expired",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "inactive",
+        "status": "expired",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s14",
+    "area": "blocked then fresh event",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "blocked",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s15",
+    "area": "new baseline",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s16",
+    "area": "incompatible units",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "clarify",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s17",
+    "area": "quoted",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s18",
+    "area": "assistant cannot trigger",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s19",
+    "area": "book cannot trigger",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s20",
+    "area": "reported",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s21",
+    "area": "hypothetical",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s22",
+    "area": "negative",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s23",
+    "area": "question",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s24",
+    "area": "distractor",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s25",
+    "area": "other subject",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s26",
+    "area": "invalid fraction",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s27",
+    "area": "score over maximum",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s28",
+    "area": "extra whitespace",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s29",
+    "area": "zero is valid",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s30",
+    "area": "unrelated after a miss",
+    "expect": [
+      {
+        "decision": "armed",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "unmet",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ignored",
+        "status": "pending",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "ask",
+        "status": "fired",
+        "ask": true,
+        "evidence": [
+          "t1",
+          "t4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s31",
+    "area": "no instruction",
+    "expect": [
+      {
+        "decision": "inactive",
+        "status": "none",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  },
+  {
+    "id": "s32",
+    "area": "book cannot arm",
+    "expect": [
+      {
+        "decision": "ignored",
+        "status": "none",
+        "ask": false,
+        "evidence": []
+      },
+      {
+        "decision": "inactive",
+        "status": "none",
+        "ask": false,
+        "evidence": []
+      }
+    ]
+  }
+]

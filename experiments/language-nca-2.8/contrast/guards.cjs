@@ -1,0 +1,34 @@
+'use strict';
+const {respond}=require('../chat/runtime.cjs'),assert=require('node:assert/strict');
+const song={id:'A',phrase:'The copper kettle sings',primary:'celebrate'};
+const leak={id:'B',phrase:'The copper kettle leaks',primary:'empathise'};
+const s={history:[],memories:[],lessons:[song],patterns:[],profile:ChatProfiles.presets[0]};
+function used(message,primary){
+ const a=respond(s,{message}),p=a.plan.adapter;
+ assert.equal(p?.used?p.primary:null,primary,message);
+ if(primary)assert.equal(a.primary,primary);
+ return a;
+}
+used('The copper kettle is singing','celebrate');
+for(const t of ['leaks','boils','used to sing','might sing','has stopped singing','sings?'])used('The copper kettle '+t,null);
+assert.equal(used('The copper kettle broke',null).primary,'empathise');
+used('“The copper kettle sings”',null);
+used('I was told the copper kettle sings',null);
+s.lessons.push(leak);
+used('The copper kettle is leaking','empathise');
+used('The copper kettle is singing','celebrate');
+used('The copper kettle is boiling',null);
+s.lessons.push({...song,id:'C',primary:'close'});
+used('The copper kettle is singing','close');
+used('The copper kettle is leaking','empathise');
+s.lessons.pop();
+used('The copper kettle is singing','celebrate');
+s.lessons.pop();
+used('The copper kettle is leaking',null);
+s.lessons=[{id:'a',phrase:'Otis hugs Mara',primary:'celebrate'}];
+used('Mara hugs Otis',null);
+used('Otis hugged Mara','celebrate');
+used('Otis hugged Vera',null);
+s.lessons.push({id:'b',phrase:'Otis hugged Mara',primary:'empathise'});
+used('Otis is hugging Mara',null);
+console.log('Passed guards, live controller, changing one approval, ambiguity and reversing actor roles.');

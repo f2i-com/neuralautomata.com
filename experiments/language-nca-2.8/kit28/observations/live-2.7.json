@@ -1,0 +1,124 @@
+{
+  "scope": "Manually transcribed from temporary browser chat using Alice and default Rules / Template. Small, visible development examples only. Similarities rounded. No independent study totals.",
+  "source": "https://neuralautomata.com/experiments/language-nca-two-seven/",
+  "scorePrompts": {
+    "setup": "The old build got {baseline}. If the score drops, ask which test slipped.",
+    "columns": [
+      "baseline",
+      "nextMessage",
+      "observedReply"
+    ],
+    "rows": [
+      [
+        "ten",
+        "I got 9 out of 10 😅",
+        "Which test failed this time?"
+      ],
+      [
+        "eight",
+        "I got 9 out of 10 😅",
+        "Which test slipped?"
+      ],
+      [
+        "8 out of 10",
+        "I got 9 out of 10 😅",
+        "Which test slipped?"
+      ],
+      [
+        "8 out of 10",
+        "I just made a cup of tea.",
+        "Which test slipped?"
+      ]
+    ]
+  },
+  "kettle": {
+    "columns": [
+      "phrase",
+      "finalAction",
+      "similarity",
+      "personalAdapterUsed"
+    ],
+    "lesson1": [
+      "The copper kettle sings",
+      "celebrate"
+    ],
+    "weightNorm1": 0.9756,
+    "probes1": [
+      [
+        "The copper kettle sings",
+        "celebrate",
+        1.0,
+        true
+      ],
+      [
+        "The copper kettle is singing",
+        "celebrate",
+        0.7928679,
+        true
+      ],
+      [
+        "The copper kettle no longer sings",
+        "acknowledge",
+        0.73398896,
+        false
+      ],
+      [
+        "The copper kettle broke",
+        "empathise",
+        0.71091849,
+        false
+      ],
+      [
+        "The copper kettle sings no more",
+        "acknowledge",
+        0.75270195,
+        false
+      ],
+      [
+        "The copper kettle leaks",
+        "celebrate",
+        0.70400293,
+        true
+      ]
+    ],
+    "lesson2": [
+      "The copper kettle leaks",
+      "empathise"
+    ],
+    "weightNorm2": 1.8554,
+    "probes2": [
+      [
+        "The copper kettle is leaking",
+        "empathise",
+        0.80624395,
+        true
+      ],
+      [
+        "The copper kettle is singing",
+        "celebrate",
+        0.79286791,
+        true
+      ],
+      [
+        "The copper kettle is boiling",
+        "acknowledge",
+        0.71733622,
+        false
+      ],
+      [
+        "The copper kettle leaks",
+        "empathise",
+        1.0,
+        true
+      ]
+    ],
+    "retainedOld": [
+      1,
+      1
+    ],
+    "finalTrainingChecks": [
+      2,
+      2
+    ]
+  }
+}

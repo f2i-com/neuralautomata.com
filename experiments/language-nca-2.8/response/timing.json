@@ -1,0 +1,27 @@
+{
+  "node": "v24.19.0",
+  "device": "CPU",
+  "timing": "one warm pass and eight timed writer-only passes",
+  "result": {
+    "template": {
+      "n": 768,
+      "p50ms": 0.0018,
+      "p95ms": 0.0034
+    },
+    "retrieval": {
+      "n": 768,
+      "p50ms": 0.002,
+      "p95ms": 0.0037
+    },
+    "learned": {
+      "n": 768,
+      "p50ms": 0.0193,
+      "p95ms": 0.0372
+    },
+    "decoder": {
+      "n": 768,
+      "p50ms": 0.0422,
+      "p95ms": 0.0705
+    }
+  }
+}

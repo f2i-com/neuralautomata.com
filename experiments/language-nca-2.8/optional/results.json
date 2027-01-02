@@ -1,0 +1,938 @@
+{
+  "seed": 11,
+  "train": 800,
+  "validation": 60,
+  "epochs": 12,
+  "hashes": {
+    "../controls/first.js": "2179f7608a7d8088f120173c99f87f86bdb213c881d206a381fdd495b666a335",
+    "data.cjs": "3214a4e468aca4f101de6d1d58f49c8f9d96eccca943a8e9e7282cfe6fb69730",
+    "model.cjs": "29ea1abd3491077b4e40d038caf3e0b789cda4a110ed6be3dc2ab62c0c8db292",
+    "adapter.cjs": "350a3a1c8138785a3056b7ed2b4158e3ba9d41757aa3070df75a59fe0d468e70",
+    "run.cjs": "ab94b242b97afda34aa0677b14da7429d11e1cb97a1674ab3dc3c99c81770fcb",
+    "../kit28/condition/inputs.json": "3d00a01a969cb092417b5246b16d0121614ac37bf6453091cb0351a4449718d8",
+    "../kit28/condition/expected.json": "3748798603741c22f6bf8fbc002a4132f8681b765cf4c84c7372b3e2cbf0a8b2",
+    "weights.json": "426f80a8df8544a0c5be80aabd288858cdad9c4ee9d5354378a09ce7938c3753"
+  },
+  "seeds": {
+    "11": {
+      "threshold": 0.65,
+      "curve": [
+        {
+          "t": 0.2,
+          "tp": 12,
+          "fp": 15,
+          "utility": -48
+        },
+        {
+          "t": 0.35,
+          "tp": 9,
+          "fp": 3,
+          "utility": -3
+        },
+        {
+          "t": 0.5,
+          "tp": 9,
+          "fp": 0,
+          "utility": 9
+        },
+        {
+          "t": 0.65,
+          "tp": 9,
+          "fp": 0,
+          "utility": 9
+        },
+        {
+          "t": 0.8,
+          "tp": 6,
+          "fp": 0,
+          "utility": 6
+        },
+        {
+          "t": 0.9,
+          "tp": 3,
+          "fp": 0,
+          "utility": 3
+        },
+        {
+          "t": 0.95,
+          "tp": 0,
+          "fp": 0,
+          "utility": 0
+        },
+        {
+          "t": 0.99,
+          "tp": 0,
+          "fp": 0,
+          "utility": 0
+        }
+      ],
+      "rules": {
+        "events": 72,
+        "correctExtraction": 42,
+        "extractionErrors": 30,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 57,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 0,
+        "missed": 15,
+        "complete": 42,
+        "fiveWay": null
+      },
+      "learned": {
+        "events": 72,
+        "correctExtraction": 44,
+        "extractionErrors": 28,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 58,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 2,
+        "missed": 12,
+        "complete": 44,
+        "fiveWay": 44
+      },
+      "checked": {
+        "events": 72,
+        "correctExtraction": 48,
+        "extractionErrors": 24,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 60,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 0,
+        "missed": 12,
+        "complete": 48,
+        "fiveWay": 44
+      },
+      "extension": {
+        "events": 72,
+        "correctExtraction": 48,
+        "extractionErrors": 24,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 60,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 0,
+        "missed": 12,
+        "complete": 48,
+        "fiveWay": null
+      },
+      "structured": {
+        "events": 72,
+        "correctExtraction": 72,
+        "extractionErrors": 0,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 72,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 0,
+        "missed": 0,
+        "complete": 72,
+        "fiveWay": null
+      }
+    },
+    "23": {
+      "threshold": 0.65,
+      "curve": [
+        {
+          "t": 0.2,
+          "tp": 12,
+          "fp": 15,
+          "utility": -48
+        },
+        {
+          "t": 0.35,
+          "tp": 9,
+          "fp": 3,
+          "utility": -3
+        },
+        {
+          "t": 0.5,
+          "tp": 9,
+          "fp": 0,
+          "utility": 9
+        },
+        {
+          "t": 0.65,
+          "tp": 9,
+          "fp": 0,
+          "utility": 9
+        },
+        {
+          "t": 0.8,
+          "tp": 6,
+          "fp": 0,
+          "utility": 6
+        },
+        {
+          "t": 0.9,
+          "tp": 3,
+          "fp": 0,
+          "utility": 3
+        },
+        {
+          "t": 0.95,
+          "tp": 0,
+          "fp": 0,
+          "utility": 0
+        },
+        {
+          "t": 0.99,
+          "tp": 0,
+          "fp": 0,
+          "utility": 0
+        }
+      ],
+      "rules": {
+        "events": 72,
+        "correctExtraction": 42,
+        "extractionErrors": 30,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 57,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 0,
+        "missed": 15,
+        "complete": 42,
+        "fiveWay": null
+      },
+      "learned": {
+        "events": 72,
+        "correctExtraction": 44,
+        "extractionErrors": 28,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 58,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 2,
+        "missed": 12,
+        "complete": 44,
+        "fiveWay": 44
+      },
+      "checked": {
+        "events": 72,
+        "correctExtraction": 48,
+        "extractionErrors": 24,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 60,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 0,
+        "missed": 12,
+        "complete": 48,
+        "fiveWay": 44
+      },
+      "extension": {
+        "events": 72,
+        "correctExtraction": 48,
+        "extractionErrors": 24,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 60,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 0,
+        "missed": 12,
+        "complete": 48,
+        "fiveWay": null
+      },
+      "structured": {
+        "events": 72,
+        "correctExtraction": 72,
+        "extractionErrors": 0,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 72,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 0,
+        "missed": 0,
+        "complete": 72,
+        "fiveWay": null
+      }
+    },
+    "47": {
+      "threshold": 0.65,
+      "curve": [
+        {
+          "t": 0.2,
+          "tp": 12,
+          "fp": 15,
+          "utility": -48
+        },
+        {
+          "t": 0.35,
+          "tp": 9,
+          "fp": 3,
+          "utility": -3
+        },
+        {
+          "t": 0.5,
+          "tp": 9,
+          "fp": 0,
+          "utility": 9
+        },
+        {
+          "t": 0.65,
+          "tp": 9,
+          "fp": 0,
+          "utility": 9
+        },
+        {
+          "t": 0.8,
+          "tp": 6,
+          "fp": 0,
+          "utility": 6
+        },
+        {
+          "t": 0.9,
+          "tp": 3,
+          "fp": 0,
+          "utility": 3
+        },
+        {
+          "t": 0.95,
+          "tp": 0,
+          "fp": 0,
+          "utility": 0
+        },
+        {
+          "t": 0.99,
+          "tp": 0,
+          "fp": 0,
+          "utility": 0
+        }
+      ],
+      "rules": {
+        "events": 72,
+        "correctExtraction": 42,
+        "extractionErrors": 30,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 57,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 0,
+        "missed": 15,
+        "complete": 42,
+        "fiveWay": null
+      },
+      "learned": {
+        "events": 72,
+        "correctExtraction": 44,
+        "extractionErrors": 28,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 58,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 2,
+        "missed": 12,
+        "complete": 44,
+        "fiveWay": 44
+      },
+      "checked": {
+        "events": 72,
+        "correctExtraction": 48,
+        "extractionErrors": 24,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 60,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 0,
+        "missed": 12,
+        "complete": 48,
+        "fiveWay": 44
+      },
+      "extension": {
+        "events": 72,
+        "correctExtraction": 48,
+        "extractionErrors": 24,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 60,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 0,
+        "missed": 12,
+        "complete": 48,
+        "fiveWay": null
+      },
+      "structured": {
+        "events": 72,
+        "correctExtraction": 72,
+        "extractionErrors": 0,
+        "comparisonErrorsGivenCorrectExtraction": 0,
+        "correctTrigger": 72,
+        "eligible": 18,
+        "ineligible": 54,
+        "falseTriggers": 0,
+        "missed": 0,
+        "complete": 72,
+        "fiveWay": null
+      }
+    }
+  },
+  "kit": {
+    "rules": {
+      "complete": 32,
+      "n": 32,
+      "correct": 76,
+      "events": 76,
+      "eligible": 13,
+      "falseTriggers": 0,
+      "missed": 0
+    },
+    "learned": {
+      "complete": 15,
+      "n": 32,
+      "correct": 52,
+      "events": 76,
+      "eligible": 13,
+      "falseTriggers": 0,
+      "missed": 12
+    },
+    "checked": {
+      "complete": 15,
+      "n": 32,
+      "correct": 52,
+      "events": 76,
+      "eligible": 13,
+      "falseTriggers": 0,
+      "missed": 12
+    },
+    "extension": {
+      "complete": 32,
+      "n": 32,
+      "correct": 76,
+      "events": 76,
+      "eligible": 13,
+      "falseTriggers": 0,
+      "missed": 0
+    }
+  },
+  "challenge": {
+    "rules": {
+      "events": 72,
+      "correctExtraction": 42,
+      "extractionErrors": 30,
+      "comparisonErrorsGivenCorrectExtraction": 0,
+      "correctTrigger": 57,
+      "eligible": 18,
+      "ineligible": 54,
+      "falseTriggers": 0,
+      "missed": 15,
+      "complete": 42,
+      "fiveWay": null,
+      "families": [
+        {
+          "family": "personal",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "subject",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "scope",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "voice",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "archive",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "question",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "intent",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "uncertainty",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "conditional",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "negation",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "correction",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "denial",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "quotation",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "indirect",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "embedded",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "hearsay",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "reference",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "new report",
+          "complete": 4,
+          "n": 4
+        }
+      ]
+    },
+    "learned": {
+      "events": 72,
+      "correctExtraction": 44,
+      "extractionErrors": 28,
+      "comparisonErrorsGivenCorrectExtraction": 0,
+      "correctTrigger": 58,
+      "eligible": 18,
+      "ineligible": 54,
+      "falseTriggers": 2,
+      "missed": 12,
+      "complete": 44,
+      "fiveWay": 44,
+      "families": [
+        {
+          "family": "personal",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "subject",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "scope",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "voice",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "archive",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "question",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "intent",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "uncertainty",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "conditional",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "negation",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "correction",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "denial",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "quotation",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "indirect",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "embedded",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "hearsay",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "reference",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "new report",
+          "complete": 2,
+          "n": 4
+        }
+      ]
+    },
+    "checked": {
+      "events": 72,
+      "correctExtraction": 48,
+      "extractionErrors": 24,
+      "comparisonErrorsGivenCorrectExtraction": 0,
+      "correctTrigger": 60,
+      "eligible": 18,
+      "ineligible": 54,
+      "falseTriggers": 0,
+      "missed": 12,
+      "complete": 48,
+      "fiveWay": 44,
+      "families": [
+        {
+          "family": "personal",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "subject",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "scope",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "voice",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "archive",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "question",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "intent",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "uncertainty",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "conditional",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "negation",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "correction",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "denial",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "quotation",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "indirect",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "embedded",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "hearsay",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "reference",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "new report",
+          "complete": 4,
+          "n": 4
+        }
+      ]
+    },
+    "extension": {
+      "events": 72,
+      "correctExtraction": 48,
+      "extractionErrors": 24,
+      "comparisonErrorsGivenCorrectExtraction": 0,
+      "correctTrigger": 60,
+      "eligible": 18,
+      "ineligible": 54,
+      "falseTriggers": 0,
+      "missed": 12,
+      "complete": 48,
+      "fiveWay": null,
+      "families": [
+        {
+          "family": "personal",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "subject",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "scope",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "voice",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "archive",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "question",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "intent",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "uncertainty",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "conditional",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "negation",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "correction",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "denial",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "quotation",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "indirect",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "embedded",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "hearsay",
+          "complete": 2,
+          "n": 4
+        },
+        {
+          "family": "reference",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "new report",
+          "complete": 4,
+          "n": 4
+        }
+      ]
+    },
+    "structured": {
+      "events": 72,
+      "correctExtraction": 72,
+      "extractionErrors": 0,
+      "comparisonErrorsGivenCorrectExtraction": 0,
+      "correctTrigger": 72,
+      "eligible": 18,
+      "ineligible": 54,
+      "falseTriggers": 0,
+      "missed": 0,
+      "complete": 72,
+      "fiveWay": null,
+      "families": [
+        {
+          "family": "personal",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "subject",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "scope",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "voice",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "archive",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "question",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "intent",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "uncertainty",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "conditional",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "negation",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "correction",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "denial",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "quotation",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "indirect",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "embedded",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "hearsay",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "reference",
+          "complete": 4,
+          "n": 4
+        },
+        {
+          "family": "new report",
+          "complete": 4,
+          "n": 4
+        }
+      ]
+    }
+  },
+  "bytes": 48646
+}

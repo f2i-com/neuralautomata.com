@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Book Mode · Language NCA 2.7</title>
+  <link rel="icon" href="../viewer/assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="wrap line">
+    <div class="brand"><img src="../viewer/assets/mark.svg" alt="" width="30" height="30">Neural Automata <span>Language NCA 2.7</span></div>
+    <div class="local"><i></i><span id="storage">Starting reader…</span></div>
+  </div></header>
+  <main class="wrap">
+    <div class="title line">
+      <div><h1>Book Mode<span>.</span></h1><p>Follow the characters across chapters. Trace names and pronouns back to the text.</p></div>
+      <button class="primary" id="import" disabled>＋ Import book</button>
+    </div>
+    <div id="busy" class="line notice" hidden>
+      <span role="status" id="task"></span><progress id="progress" aria-label="Import progress"></progress>
+      <button id="cancel">Cancel</button>
+    </div>
+    <div id="error" class="notice" role="alert" hidden></div>
+    <div class="layout">
+      <aside>
+        <div class="line"><h2>Bookshelf</h2><small id="count">0 books</small></div>
+        <div id="shelf"></div>
+        <button id="demo" disabled>Try a short story <span>→</span></button>
+        <p class="foot" id="bytes"></p>
+        <div id="characterShelf" hidden>
+          <div class="line"><h2>Characters</h2><small id="castCount"></small></div>
+          <div id="people"></div>
+          <button id="allPeople">View character index →</button>
+        </div>
+      </aside>
+      <div class="card">
+        <section id="empty">
+          <div class="cover" aria-hidden="true"><span>THE<br>LIGHTHOUSE<br>KEEPER</span><i></i><b>III</b></div>
+          <div><small>Sample · 3 chapters</small><h2>The lighthouse keeper</h2>
+            <p>Mira Vale’s friends call her Pip. Can you follow her story when another Vale arrives?</p>
+            <button class="primary" id="sample" disabled>Open sample</button>
+            <button id="paste" disabled>Paste your own text</button>
+          </div>
+        </section>
+        <section id="workspace" hidden>
+          <div class="bookhead line">
+            <div><h2 id="bookName"></h2><div id="meta"></div></div>
+            <label for="limit">Read through<select id="limit"></select></label>
+          </div>
+          <div class="line booktools">
+            <div class="line"><button id="resume">Resume</button><button id="characters">Characters</button><button id="notes">Notes</button><button id="revise">New revision</button></div>
+            <button id="remove">Remove</button>
+          </div>
+          <div id="warnings" hidden></div>
+          <div class="spread">
+            <section class="source">
+              <div class="line"><h3>Source</h3><button id="back" class="mobile">← Back to answers</button></div>
+              <div id="location" class="eyebrow"></div>
+              <button id="traceBack" hidden></button>
+              <div id="passage" tabindex="0" aria-label="Source passage"></div>
+              <div id="annotation" hidden>
+                <label for="note">Private note</label>
+                <textarea id="note" rows="2" placeholder="Add a note to this excerpt"></textarea>
+                <div class="line"><button id="saveNote">Save note</button><button id="clearNote">Remove note</button><small id="saved" role="status"></small></div>
+              </div>
+            </section>
+            <section class="chat">
+              <div class="line"><h3>Conversation</h3><button id="view" class="mobile">Source →</button></div>
+              <div id="thread" role="log" aria-label="Conversation"></div>
+              <form id="ask">
+                <label class="sr" for="question">Ask about the book</label>
+                <textarea id="question" placeholder="Ask about the book…" rows="2"></textarea>
+                <button id="send" class="primary" aria-label="Ask question">↑</button>
+              </form>
+              <div id="scope"></div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="line"><span>Local reading only · Books stay separate from personal XDB.</span><button id="help">Storage &amp; privacy</button></footer>
+  </main>
+  <dialog id="importer" aria-labelledby="importLabel">
+    <div class="line"><h2 id="importLabel">Import book</h2><button class="close" aria-label="Close">×</button></div>
+    <label for="bookTitle">Title</label><input type="text" id="bookTitle" maxlength="200" placeholder="Untitled book">
+    <label for="file">Open a UTF-8 text file</label><input type="file" id="file" accept=".txt,text/plain">
+    <label for="text">Or paste the original text</label><textarea id="text" rows="7"></textarea>
+    <div class="line"><button id="preview">Preview chapters</button><small id="length"></small></div>
+    <div id="boundaries" hidden>
+      <h3>Chapter boundaries</h3><p>Adjust the titles and start offsets, or place the cursor in your text and split there. Positions count UTF-16 units from zero.</p>
+      <p id="detection" hidden></p>
+      <button id="split">Split at cursor</button><div id="chapters"></div>
+    </div>
+    <div id="importError" role="alert"></div>
+    <div class="line"><button class="close">Cancel</button><button id="addBook" class="primary" disabled>Import book</button></div>
+  </dialog>
+  <dialog id="cast" aria-labelledby="castTitle">
+    <div class="line">
+      <button id="profiles" hidden>← All characters</button>
+      <small id="castLimit"></small>
+      <button class="close" aria-label="Close">×</button>
+    </div>
+    <h2 id="castTitle">Characters</h2>
+    <label for="findPerson" class="sr">Find a character</label>
+    <input type="search" autocomplete="off" id="findPerson" placeholder="Find a name, title or nickname">
+    <div id="castList"></div>
+    <div id="profile" hidden></div>
+  </dialog>
+  <dialog id="details" aria-labelledby="detailsTitle">
+    <div class="line"><h2 id="detailsTitle"></h2><button class="close" aria-label="Close">×</button></div>
+    <div id="contents"></div>
+  </dialog>
+  <noscript>Enable JavaScript to use this offline reader.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>
