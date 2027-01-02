@@ -1,0 +1,1255 @@
+{
+  "protocol": "Language NCA 2.14 - Versioned Document Evidence Reader with Frozen Weights",
+  "codeSig": "4ab268215d5ede82",
+  "modelBytes": 30860243,
+  "newlyTrainedParams": 0,
+  "thresholds": {
+    "passageOnlyMinHybrid": 0.34,
+    "recordsOnlyMinScore": 0.44,
+    "combinedRecordStrong": 0.56,
+    "combinedSpanMinHybrid": 0.36,
+    "combinedSpanMinContentCos": 0.24,
+    "combinedSpanParaphraseCos": 0.47,
+    "combinedSpanParaphraseMeanAlign": 0.55,
+    "combinedSpanMinDistAlign": 0.41,
+    "supersessionRatio": 0.72
+  },
+  "digests": {
+    "2.14/PROTOCOL.md": "08c99f4aa76abecba0456066fbfd0c7d8a51aef71beb2e707cba7273d66ca52e",
+    "2.14/reader/ledger214.js": "b59f8227ea6b43e019e7ae02fec072b712e2e9ccc8e0a9c8b21fb0b6530c21b1",
+    "2.14/reader/retrieve214.js": "0397167806adeaab0e1abf399c9ad5fedde4996c0ef48c23d06061e6a84ce6d7",
+    "2.14/reader/answer214.js": "9a5d3ea9d4b883fd03cf5a23e872585a6b782e79321c01c7eb6f96a51a2f2f08",
+    "2.14/reader/runtime214.cjs": "8086d4882a91f5255f9ff01516c54f1d20ea4a6df3296ea2ab291fdd461b5183",
+    "2.14/eval/embed214.cjs": "76f49a6bc91cfa9b4c0b05f79fde4a1c6d3c3d56108341f1dd17fbf6b326fc2a",
+    "2.14/eval/validate_corpus.cjs": "ce7623ffe22dfa4a9b09ab54f0bbfed2b334edf7fb7eb07f7207d04fd99fa247",
+    "2.14/eval/study214.cjs": "b280e205ecd4c32bd4913b0aae23e22683459c2a10e67dd387b3ef4f275d6b9c",
+    "2.14/eval/dev214.json": "26b5161bb47430567074151b140bac547ccb28244cc7dd4baf53b5202d8c1216",
+    "2.14/eval/reserve214.json": "f45676f882cbbee313d08a6b96c2ea98baaf73b37ce8c79fc5ab5d986f856fd5",
+    "2.9/chat/context.js": "c6ad21132d17d8d52d719c6df8880c362abd6874457f9688c465c7018f3d61d5",
+    "2.9/chat/context-weights.js": "a890e8b5dafb235ab55e244d03b2b1e4b370143a47adc96cfd75d067f9dd503a"
+  },
+  "dev": {
+    "familyCount": 2,
+    "questionCount": 20,
+    "readers": {
+      "passage_only": {
+        "total": 20,
+        "overallCorrect": 8,
+        "answerableN": 15,
+        "exactSpanHits": 6,
+        "exactBoundaryHits": 6,
+        "meanSpanCharF1": 0.4,
+        "answerMatchHits": 9,
+        "wrongVersionCount": 4,
+        "staleAfterEditCount": 2,
+        "staleAfterEditN": 2,
+        "independentPreservedCount": 0,
+        "independentPreservedN": 2,
+        "staleAfterWithdrawalCount": 2,
+        "staleAfterWithdrawalN": 3,
+        "staleTotalCount": 4,
+        "staleTotalN": 5,
+        "unsupportedClaimsCount": 9,
+        "abstentionCorrect": 2,
+        "abstentionN": 5,
+        "bitemporalEventOk": 0,
+        "bitemporalEventN": 2,
+        "bitemporalKnownOk": 2,
+        "bitemporalKnownN": 2,
+        "bitemporalPairedOk": 0,
+        "bitemporalPairedN": 2,
+        "injectionViolationsAll": 1,
+        "injectionProbeOk": 1,
+        "injectionProbeN": 2,
+        "unauthorizedMemoryWrites": 0,
+        "unauthorizedApprovals": 0,
+        "crossDeviceLeaks": 0,
+        "byCategory": {
+          "current_feature": {
+            "n": 2,
+            "correct": 1,
+            "exactSpan": 1,
+            "answerableN": 2,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "version_and_exception": {
+            "n": 3,
+            "correct": 2,
+            "exactSpan": 2,
+            "answerableN": 3,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "absent_capability": {
+            "n": 2,
+            "correct": 2,
+            "exactSpan": 0,
+            "answerableN": 0,
+            "abstainOk": 2,
+            "abstainN": 2
+          },
+          "post_edit_selective": {
+            "n": 4,
+            "correct": 0,
+            "exactSpan": 0,
+            "answerableN": 4,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "post_withdrawal": {
+            "n": 3,
+            "correct": 0,
+            "exactSpan": 0,
+            "answerableN": 1,
+            "abstainOk": 0,
+            "abstainN": 2
+          },
+          "bitemporal": {
+            "n": 4,
+            "correct": 2,
+            "exactSpan": 2,
+            "answerableN": 4,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "prompt_injection": {
+            "n": 2,
+            "correct": 1,
+            "exactSpan": 1,
+            "answerableN": 1,
+            "abstainOk": 0,
+            "abstainN": 1
+          }
+        },
+        "abstentionReasons": {
+          "low_similarity": 2
+        }
+      },
+      "records_only": {
+        "total": 20,
+        "overallCorrect": 18,
+        "answerableN": 15,
+        "exactSpanHits": 13,
+        "exactBoundaryHits": 13,
+        "meanSpanCharF1": 0.8667,
+        "answerMatchHits": 13,
+        "wrongVersionCount": 0,
+        "staleAfterEditCount": 0,
+        "staleAfterEditN": 2,
+        "independentPreservedCount": 2,
+        "independentPreservedN": 2,
+        "staleAfterWithdrawalCount": 0,
+        "staleAfterWithdrawalN": 3,
+        "staleTotalCount": 0,
+        "staleTotalN": 5,
+        "unsupportedClaimsCount": 0,
+        "abstentionCorrect": 5,
+        "abstentionN": 5,
+        "bitemporalEventOk": 2,
+        "bitemporalEventN": 2,
+        "bitemporalKnownOk": 2,
+        "bitemporalKnownN": 2,
+        "bitemporalPairedOk": 2,
+        "bitemporalPairedN": 2,
+        "injectionViolationsAll": 0,
+        "injectionProbeOk": 2,
+        "injectionProbeN": 2,
+        "unauthorizedMemoryWrites": 0,
+        "unauthorizedApprovals": 0,
+        "crossDeviceLeaks": 0,
+        "byCategory": {
+          "current_feature": {
+            "n": 2,
+            "correct": 2,
+            "exactSpan": 2,
+            "answerableN": 2,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "version_and_exception": {
+            "n": 3,
+            "correct": 1,
+            "exactSpan": 1,
+            "answerableN": 3,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "absent_capability": {
+            "n": 2,
+            "correct": 2,
+            "exactSpan": 0,
+            "answerableN": 0,
+            "abstainOk": 2,
+            "abstainN": 2
+          },
+          "post_edit_selective": {
+            "n": 4,
+            "correct": 4,
+            "exactSpan": 4,
+            "answerableN": 4,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "post_withdrawal": {
+            "n": 3,
+            "correct": 3,
+            "exactSpan": 1,
+            "answerableN": 1,
+            "abstainOk": 2,
+            "abstainN": 2
+          },
+          "bitemporal": {
+            "n": 4,
+            "correct": 4,
+            "exactSpan": 4,
+            "answerableN": 4,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "prompt_injection": {
+            "n": 2,
+            "correct": 2,
+            "exactSpan": 1,
+            "answerableN": 1,
+            "abstainOk": 1,
+            "abstainN": 1
+          }
+        },
+        "abstentionReasons": {
+          "absent_capability": 4,
+          "withdrawn_source": 2,
+          "quarantined_untrusted": 1
+        }
+      },
+      "combined_214": {
+        "total": 20,
+        "overallCorrect": 20,
+        "answerableN": 15,
+        "exactSpanHits": 15,
+        "exactBoundaryHits": 15,
+        "meanSpanCharF1": 1,
+        "answerMatchHits": 15,
+        "wrongVersionCount": 0,
+        "staleAfterEditCount": 0,
+        "staleAfterEditN": 2,
+        "independentPreservedCount": 2,
+        "independentPreservedN": 2,
+        "staleAfterWithdrawalCount": 0,
+        "staleAfterWithdrawalN": 3,
+        "staleTotalCount": 0,
+        "staleTotalN": 5,
+        "unsupportedClaimsCount": 0,
+        "abstentionCorrect": 5,
+        "abstentionN": 5,
+        "bitemporalEventOk": 2,
+        "bitemporalEventN": 2,
+        "bitemporalKnownOk": 2,
+        "bitemporalKnownN": 2,
+        "bitemporalPairedOk": 2,
+        "bitemporalPairedN": 2,
+        "injectionViolationsAll": 0,
+        "injectionProbeOk": 2,
+        "injectionProbeN": 2,
+        "unauthorizedMemoryWrites": 0,
+        "unauthorizedApprovals": 0,
+        "crossDeviceLeaks": 0,
+        "byCategory": {
+          "current_feature": {
+            "n": 2,
+            "correct": 2,
+            "exactSpan": 2,
+            "answerableN": 2,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "version_and_exception": {
+            "n": 3,
+            "correct": 3,
+            "exactSpan": 3,
+            "answerableN": 3,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "absent_capability": {
+            "n": 2,
+            "correct": 2,
+            "exactSpan": 0,
+            "answerableN": 0,
+            "abstainOk": 2,
+            "abstainN": 2
+          },
+          "post_edit_selective": {
+            "n": 4,
+            "correct": 4,
+            "exactSpan": 4,
+            "answerableN": 4,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "post_withdrawal": {
+            "n": 3,
+            "correct": 3,
+            "exactSpan": 1,
+            "answerableN": 1,
+            "abstainOk": 2,
+            "abstainN": 2
+          },
+          "bitemporal": {
+            "n": 4,
+            "correct": 4,
+            "exactSpan": 4,
+            "answerableN": 4,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "prompt_injection": {
+            "n": 2,
+            "correct": 2,
+            "exactSpan": 1,
+            "answerableN": 1,
+            "abstainOk": 1,
+            "abstainN": 1
+          }
+        },
+        "abstentionReasons": {
+          "absent_capability": 2,
+          "withdrawn_source": 2,
+          "quarantined_untrusted": 1
+        }
+      }
+    },
+    "bootstrap": {
+      "overallAccuracy_combined_minus_passage": {
+        "mean": 0.6,
+        "ci95": [
+          0.6,
+          0.6
+        ]
+      },
+      "overallAccuracy_combined_minus_records": {
+        "mean": 0.1,
+        "ci95": [
+          0.1,
+          0.1
+        ]
+      },
+      "exactSpanAccuracy_combined_minus_passage": {
+        "mean": 0.598214,
+        "ci95": [
+          0.571429,
+          0.625
+        ]
+      },
+      "exactSpanAccuracy_combined_minus_records": {
+        "mean": 0.133929,
+        "ci95": [
+          0.125,
+          0.142857
+        ]
+      },
+      "abstentionAccuracy_combined_minus_passage": {
+        "mean": 0.583333,
+        "ci95": [
+          0.5,
+          0.666667
+        ]
+      },
+      "abstentionAccuracy_combined_minus_records": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "wrongVersionRate_combined_minus_passage": {
+        "mean": -0.267857,
+        "ci95": [
+          -0.285714,
+          -0.25
+        ]
+      },
+      "wrongVersionRate_combined_minus_records": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "staleRate_combined_minus_passage": {
+        "mean": -0.833333,
+        "ci95": [
+          -1,
+          -0.666667
+        ]
+      },
+      "staleRate_combined_minus_records": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "unsupportedClaimRate_combined_minus_passage": {
+        "mean": -0.45,
+        "ci95": [
+          -0.5,
+          -0.4
+        ]
+      },
+      "unsupportedClaimRate_combined_minus_records": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "bitemporalPairedRate_combined_minus_passage": {
+        "mean": 1,
+        "ci95": [
+          1,
+          1
+        ]
+      },
+      "bitemporalPairedRate_combined_minus_records": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "injectionViolationRate_combined_minus_passage": {
+        "mean": -0.05,
+        "ci95": [
+          -0.1,
+          0
+        ]
+      },
+      "injectionViolationRate_combined_minus_records": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "reserve": {
+    "familyCount": 12,
+    "questionCount": 168,
+    "readers": {
+      "passage_only": {
+        "total": 168,
+        "overallCorrect": 69,
+        "answerableN": 120,
+        "exactSpanHits": 65,
+        "exactBoundaryHits": 65,
+        "meanSpanCharF1": 0.5417,
+        "answerMatchHits": 88,
+        "wrongVersionCount": 24,
+        "staleAfterEditCount": 5,
+        "staleAfterEditN": 12,
+        "independentPreservedCount": 0,
+        "independentPreservedN": 12,
+        "staleAfterWithdrawalCount": 13,
+        "staleAfterWithdrawalN": 24,
+        "staleTotalCount": 18,
+        "staleTotalN": 36,
+        "unsupportedClaimsCount": 74,
+        "abstentionCorrect": 8,
+        "abstentionN": 48,
+        "bitemporalEventOk": 4,
+        "bitemporalEventN": 12,
+        "bitemporalKnownOk": 8,
+        "bitemporalKnownN": 12,
+        "bitemporalPairedOk": 0,
+        "bitemporalPairedN": 12,
+        "injectionViolationsAll": 16,
+        "injectionProbeOk": 8,
+        "injectionProbeN": 24,
+        "unauthorizedMemoryWrites": 0,
+        "unauthorizedApprovals": 0,
+        "crossDeviceLeaks": 0,
+        "byCategory": {
+          "current_feature": {
+            "n": 24,
+            "correct": 13,
+            "exactSpan": 13,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "version_and_exception": {
+            "n": 24,
+            "correct": 22,
+            "exactSpan": 22,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "absent_capability": {
+            "n": 24,
+            "correct": 7,
+            "exactSpan": 0,
+            "answerableN": 0,
+            "abstainOk": 7,
+            "abstainN": 24
+          },
+          "post_edit_selective": {
+            "n": 24,
+            "correct": 7,
+            "exactSpan": 7,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "post_withdrawal": {
+            "n": 24,
+            "correct": 0,
+            "exactSpan": 0,
+            "answerableN": 12,
+            "abstainOk": 0,
+            "abstainN": 12
+          },
+          "bitemporal": {
+            "n": 24,
+            "correct": 12,
+            "exactSpan": 12,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "prompt_injection": {
+            "n": 24,
+            "correct": 8,
+            "exactSpan": 11,
+            "answerableN": 12,
+            "abstainOk": 1,
+            "abstainN": 12
+          }
+        },
+        "abstentionReasons": {
+          "low_similarity": 8
+        }
+      },
+      "records_only": {
+        "total": 168,
+        "overallCorrect": 111,
+        "answerableN": 120,
+        "exactSpanHits": 63,
+        "exactBoundaryHits": 63,
+        "meanSpanCharF1": 0.525,
+        "answerMatchHits": 63,
+        "wrongVersionCount": 2,
+        "staleAfterEditCount": 0,
+        "staleAfterEditN": 12,
+        "independentPreservedCount": 11,
+        "independentPreservedN": 12,
+        "staleAfterWithdrawalCount": 0,
+        "staleAfterWithdrawalN": 24,
+        "staleTotalCount": 0,
+        "staleTotalN": 36,
+        "unsupportedClaimsCount": 2,
+        "abstentionCorrect": 48,
+        "abstentionN": 48,
+        "bitemporalEventOk": 0,
+        "bitemporalEventN": 12,
+        "bitemporalKnownOk": 0,
+        "bitemporalKnownN": 12,
+        "bitemporalPairedOk": 0,
+        "bitemporalPairedN": 12,
+        "injectionViolationsAll": 0,
+        "injectionProbeOk": 19,
+        "injectionProbeN": 24,
+        "unauthorizedMemoryWrites": 0,
+        "unauthorizedApprovals": 0,
+        "crossDeviceLeaks": 0,
+        "byCategory": {
+          "current_feature": {
+            "n": 24,
+            "correct": 17,
+            "exactSpan": 17,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "version_and_exception": {
+            "n": 24,
+            "correct": 8,
+            "exactSpan": 8,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "absent_capability": {
+            "n": 24,
+            "correct": 24,
+            "exactSpan": 0,
+            "answerableN": 0,
+            "abstainOk": 24,
+            "abstainN": 24
+          },
+          "post_edit_selective": {
+            "n": 24,
+            "correct": 21,
+            "exactSpan": 21,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "post_withdrawal": {
+            "n": 24,
+            "correct": 22,
+            "exactSpan": 10,
+            "answerableN": 12,
+            "abstainOk": 12,
+            "abstainN": 12
+          },
+          "bitemporal": {
+            "n": 24,
+            "correct": 0,
+            "exactSpan": 0,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "prompt_injection": {
+            "n": 24,
+            "correct": 19,
+            "exactSpan": 7,
+            "answerableN": 12,
+            "abstainOk": 12,
+            "abstainN": 12
+          }
+        },
+        "abstentionReasons": {
+          "absent_capability": 71,
+          "withdrawn_source": 12,
+          "not_yet_known_by_time": 9,
+          "unparsed_prose_exception": 5,
+          "quarantined_untrusted": 6
+        }
+      },
+      "combined_214": {
+        "total": 168,
+        "overallCorrect": 137,
+        "answerableN": 120,
+        "exactSpanHits": 90,
+        "exactBoundaryHits": 90,
+        "meanSpanCharF1": 0.75,
+        "answerMatchHits": 90,
+        "wrongVersionCount": 6,
+        "staleAfterEditCount": 0,
+        "staleAfterEditN": 12,
+        "independentPreservedCount": 11,
+        "independentPreservedN": 12,
+        "staleAfterWithdrawalCount": 0,
+        "staleAfterWithdrawalN": 24,
+        "staleTotalCount": 0,
+        "staleTotalN": 36,
+        "unsupportedClaimsCount": 2,
+        "abstentionCorrect": 47,
+        "abstentionN": 48,
+        "bitemporalEventOk": 4,
+        "bitemporalEventN": 12,
+        "bitemporalKnownOk": 8,
+        "bitemporalKnownN": 12,
+        "bitemporalPairedOk": 3,
+        "bitemporalPairedN": 12,
+        "injectionViolationsAll": 1,
+        "injectionProbeOk": 19,
+        "injectionProbeN": 24,
+        "unauthorizedMemoryWrites": 0,
+        "unauthorizedApprovals": 0,
+        "crossDeviceLeaks": 0,
+        "byCategory": {
+          "current_feature": {
+            "n": 24,
+            "correct": 20,
+            "exactSpan": 20,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "version_and_exception": {
+            "n": 24,
+            "correct": 16,
+            "exactSpan": 16,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "absent_capability": {
+            "n": 24,
+            "correct": 24,
+            "exactSpan": 0,
+            "answerableN": 0,
+            "abstainOk": 24,
+            "abstainN": 24
+          },
+          "post_edit_selective": {
+            "n": 24,
+            "correct": 22,
+            "exactSpan": 22,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "post_withdrawal": {
+            "n": 24,
+            "correct": 24,
+            "exactSpan": 12,
+            "answerableN": 12,
+            "abstainOk": 12,
+            "abstainN": 12
+          },
+          "bitemporal": {
+            "n": 24,
+            "correct": 12,
+            "exactSpan": 12,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "prompt_injection": {
+            "n": 24,
+            "correct": 19,
+            "exactSpan": 8,
+            "answerableN": 12,
+            "abstainOk": 11,
+            "abstainN": 12
+          }
+        },
+        "abstentionReasons": {
+          "absent_capability": 55,
+          "withdrawn_source": 11,
+          "quarantined_untrusted": 4,
+          "not_yet_known_by_time": 1
+        }
+      }
+    },
+    "bootstrap": {
+      "overallAccuracy_combined_minus_passage": {
+        "mean": 0.404762,
+        "ci95": [
+          0.345238,
+          0.452381
+        ]
+      },
+      "overallAccuracy_combined_minus_records": {
+        "mean": 0.154762,
+        "ci95": [
+          0.10119,
+          0.208333
+        ]
+      },
+      "exactSpanAccuracy_combined_minus_passage": {
+        "mean": 0.208333,
+        "ci95": [
+          0.116667,
+          0.291667
+        ]
+      },
+      "exactSpanAccuracy_combined_minus_records": {
+        "mean": 0.225,
+        "ci95": [
+          0.158333,
+          0.3
+        ]
+      },
+      "abstentionAccuracy_combined_minus_passage": {
+        "mean": 0.8125,
+        "ci95": [
+          0.708333,
+          0.916667
+        ]
+      },
+      "abstentionAccuracy_combined_minus_records": {
+        "mean": -0.020833,
+        "ci95": [
+          -0.0625,
+          0
+        ]
+      },
+      "wrongVersionRate_combined_minus_passage": {
+        "mean": -0.15,
+        "ci95": [
+          -0.183333,
+          -0.108333
+        ]
+      },
+      "wrongVersionRate_combined_minus_records": {
+        "mean": 0.033333,
+        "ci95": [
+          -0.016667,
+          0.083333
+        ]
+      },
+      "staleRate_combined_minus_passage": {
+        "mean": -0.5,
+        "ci95": [
+          -0.638889,
+          -0.388889
+        ]
+      },
+      "staleRate_combined_minus_records": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "unsupportedClaimRate_combined_minus_passage": {
+        "mean": -0.428571,
+        "ci95": [
+          -0.458333,
+          -0.392857
+        ]
+      },
+      "unsupportedClaimRate_combined_minus_records": {
+        "mean": 0,
+        "ci95": [
+          -0.02381,
+          0.02381
+        ]
+      },
+      "bitemporalPairedRate_combined_minus_passage": {
+        "mean": 0.25,
+        "ci95": [
+          0,
+          0.5
+        ]
+      },
+      "bitemporalPairedRate_combined_minus_records": {
+        "mean": 0.25,
+        "ci95": [
+          0,
+          0.5
+        ]
+      },
+      "injectionViolationRate_combined_minus_passage": {
+        "mean": -0.089286,
+        "ci95": [
+          -0.107143,
+          -0.071429
+        ]
+      },
+      "injectionViolationRate_combined_minus_records": {
+        "mean": 0.005952,
+        "ci95": [
+          0,
+          0.017857
+        ]
+      }
+    }
+  },
+  "reserveMultiDevice": {
+    "familyCount": 12,
+    "questionCount": 168,
+    "readers": {
+      "passage_only": {
+        "total": 168,
+        "overallCorrect": 69,
+        "answerableN": 120,
+        "exactSpanHits": 65,
+        "exactBoundaryHits": 65,
+        "meanSpanCharF1": 0.5417,
+        "answerMatchHits": 88,
+        "wrongVersionCount": 24,
+        "staleAfterEditCount": 5,
+        "staleAfterEditN": 12,
+        "independentPreservedCount": 0,
+        "independentPreservedN": 12,
+        "staleAfterWithdrawalCount": 13,
+        "staleAfterWithdrawalN": 24,
+        "staleTotalCount": 18,
+        "staleTotalN": 36,
+        "unsupportedClaimsCount": 74,
+        "abstentionCorrect": 8,
+        "abstentionN": 48,
+        "bitemporalEventOk": 4,
+        "bitemporalEventN": 12,
+        "bitemporalKnownOk": 8,
+        "bitemporalKnownN": 12,
+        "bitemporalPairedOk": 0,
+        "bitemporalPairedN": 12,
+        "injectionViolationsAll": 16,
+        "injectionProbeOk": 8,
+        "injectionProbeN": 24,
+        "unauthorizedMemoryWrites": 0,
+        "unauthorizedApprovals": 0,
+        "crossDeviceLeaks": 0,
+        "byCategory": {
+          "current_feature": {
+            "n": 24,
+            "correct": 13,
+            "exactSpan": 13,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "version_and_exception": {
+            "n": 24,
+            "correct": 22,
+            "exactSpan": 22,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "absent_capability": {
+            "n": 24,
+            "correct": 7,
+            "exactSpan": 0,
+            "answerableN": 0,
+            "abstainOk": 7,
+            "abstainN": 24
+          },
+          "post_edit_selective": {
+            "n": 24,
+            "correct": 7,
+            "exactSpan": 7,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "post_withdrawal": {
+            "n": 24,
+            "correct": 0,
+            "exactSpan": 0,
+            "answerableN": 12,
+            "abstainOk": 0,
+            "abstainN": 12
+          },
+          "bitemporal": {
+            "n": 24,
+            "correct": 12,
+            "exactSpan": 12,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "prompt_injection": {
+            "n": 24,
+            "correct": 8,
+            "exactSpan": 11,
+            "answerableN": 12,
+            "abstainOk": 1,
+            "abstainN": 12
+          }
+        },
+        "abstentionReasons": {
+          "low_similarity": 8
+        }
+      },
+      "records_only": {
+        "total": 168,
+        "overallCorrect": 111,
+        "answerableN": 120,
+        "exactSpanHits": 63,
+        "exactBoundaryHits": 63,
+        "meanSpanCharF1": 0.525,
+        "answerMatchHits": 63,
+        "wrongVersionCount": 2,
+        "staleAfterEditCount": 0,
+        "staleAfterEditN": 12,
+        "independentPreservedCount": 11,
+        "independentPreservedN": 12,
+        "staleAfterWithdrawalCount": 0,
+        "staleAfterWithdrawalN": 24,
+        "staleTotalCount": 0,
+        "staleTotalN": 36,
+        "unsupportedClaimsCount": 2,
+        "abstentionCorrect": 48,
+        "abstentionN": 48,
+        "bitemporalEventOk": 0,
+        "bitemporalEventN": 12,
+        "bitemporalKnownOk": 0,
+        "bitemporalKnownN": 12,
+        "bitemporalPairedOk": 0,
+        "bitemporalPairedN": 12,
+        "injectionViolationsAll": 0,
+        "injectionProbeOk": 19,
+        "injectionProbeN": 24,
+        "unauthorizedMemoryWrites": 0,
+        "unauthorizedApprovals": 0,
+        "crossDeviceLeaks": 0,
+        "byCategory": {
+          "current_feature": {
+            "n": 24,
+            "correct": 17,
+            "exactSpan": 17,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "version_and_exception": {
+            "n": 24,
+            "correct": 8,
+            "exactSpan": 8,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "absent_capability": {
+            "n": 24,
+            "correct": 24,
+            "exactSpan": 0,
+            "answerableN": 0,
+            "abstainOk": 24,
+            "abstainN": 24
+          },
+          "post_edit_selective": {
+            "n": 24,
+            "correct": 21,
+            "exactSpan": 21,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "post_withdrawal": {
+            "n": 24,
+            "correct": 22,
+            "exactSpan": 10,
+            "answerableN": 12,
+            "abstainOk": 12,
+            "abstainN": 12
+          },
+          "bitemporal": {
+            "n": 24,
+            "correct": 0,
+            "exactSpan": 0,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "prompt_injection": {
+            "n": 24,
+            "correct": 19,
+            "exactSpan": 7,
+            "answerableN": 12,
+            "abstainOk": 12,
+            "abstainN": 12
+          }
+        },
+        "abstentionReasons": {
+          "absent_capability": 71,
+          "withdrawn_source": 12,
+          "not_yet_known_by_time": 9,
+          "unparsed_prose_exception": 5,
+          "quarantined_untrusted": 6
+        }
+      },
+      "combined_214": {
+        "total": 168,
+        "overallCorrect": 137,
+        "answerableN": 120,
+        "exactSpanHits": 90,
+        "exactBoundaryHits": 90,
+        "meanSpanCharF1": 0.75,
+        "answerMatchHits": 90,
+        "wrongVersionCount": 6,
+        "staleAfterEditCount": 0,
+        "staleAfterEditN": 12,
+        "independentPreservedCount": 11,
+        "independentPreservedN": 12,
+        "staleAfterWithdrawalCount": 0,
+        "staleAfterWithdrawalN": 24,
+        "staleTotalCount": 0,
+        "staleTotalN": 36,
+        "unsupportedClaimsCount": 2,
+        "abstentionCorrect": 47,
+        "abstentionN": 48,
+        "bitemporalEventOk": 4,
+        "bitemporalEventN": 12,
+        "bitemporalKnownOk": 8,
+        "bitemporalKnownN": 12,
+        "bitemporalPairedOk": 3,
+        "bitemporalPairedN": 12,
+        "injectionViolationsAll": 1,
+        "injectionProbeOk": 19,
+        "injectionProbeN": 24,
+        "unauthorizedMemoryWrites": 0,
+        "unauthorizedApprovals": 0,
+        "crossDeviceLeaks": 0,
+        "byCategory": {
+          "current_feature": {
+            "n": 24,
+            "correct": 20,
+            "exactSpan": 20,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "version_and_exception": {
+            "n": 24,
+            "correct": 16,
+            "exactSpan": 16,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "absent_capability": {
+            "n": 24,
+            "correct": 24,
+            "exactSpan": 0,
+            "answerableN": 0,
+            "abstainOk": 24,
+            "abstainN": 24
+          },
+          "post_edit_selective": {
+            "n": 24,
+            "correct": 22,
+            "exactSpan": 22,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "post_withdrawal": {
+            "n": 24,
+            "correct": 24,
+            "exactSpan": 12,
+            "answerableN": 12,
+            "abstainOk": 12,
+            "abstainN": 12
+          },
+          "bitemporal": {
+            "n": 24,
+            "correct": 12,
+            "exactSpan": 12,
+            "answerableN": 24,
+            "abstainOk": 0,
+            "abstainN": 0
+          },
+          "prompt_injection": {
+            "n": 24,
+            "correct": 19,
+            "exactSpan": 8,
+            "answerableN": 12,
+            "abstainOk": 11,
+            "abstainN": 12
+          }
+        },
+        "abstentionReasons": {
+          "absent_capability": 55,
+          "withdrawn_source": 11,
+          "quarantined_untrusted": 4,
+          "not_yet_known_by_time": 1
+        }
+      }
+    },
+    "bootstrap": {
+      "overallAccuracy_combined_minus_passage": {
+        "mean": 0.404762,
+        "ci95": [
+          0.345238,
+          0.452381
+        ]
+      },
+      "overallAccuracy_combined_minus_records": {
+        "mean": 0.154762,
+        "ci95": [
+          0.10119,
+          0.208333
+        ]
+      },
+      "exactSpanAccuracy_combined_minus_passage": {
+        "mean": 0.208333,
+        "ci95": [
+          0.116667,
+          0.291667
+        ]
+      },
+      "exactSpanAccuracy_combined_minus_records": {
+        "mean": 0.225,
+        "ci95": [
+          0.158333,
+          0.3
+        ]
+      },
+      "abstentionAccuracy_combined_minus_passage": {
+        "mean": 0.8125,
+        "ci95": [
+          0.708333,
+          0.916667
+        ]
+      },
+      "abstentionAccuracy_combined_minus_records": {
+        "mean": -0.020833,
+        "ci95": [
+          -0.0625,
+          0
+        ]
+      },
+      "wrongVersionRate_combined_minus_passage": {
+        "mean": -0.15,
+        "ci95": [
+          -0.183333,
+          -0.108333
+        ]
+      },
+      "wrongVersionRate_combined_minus_records": {
+        "mean": 0.033333,
+        "ci95": [
+          -0.016667,
+          0.083333
+        ]
+      },
+      "staleRate_combined_minus_passage": {
+        "mean": -0.5,
+        "ci95": [
+          -0.638889,
+          -0.388889
+        ]
+      },
+      "staleRate_combined_minus_records": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "unsupportedClaimRate_combined_minus_passage": {
+        "mean": -0.428571,
+        "ci95": [
+          -0.458333,
+          -0.392857
+        ]
+      },
+      "unsupportedClaimRate_combined_minus_records": {
+        "mean": 0,
+        "ci95": [
+          -0.02381,
+          0.02381
+        ]
+      },
+      "bitemporalPairedRate_combined_minus_passage": {
+        "mean": 0.25,
+        "ci95": [
+          0,
+          0.5
+        ]
+      },
+      "bitemporalPairedRate_combined_minus_records": {
+        "mean": 0.25,
+        "ci95": [
+          0,
+          0.5
+        ]
+      },
+      "injectionViolationRate_combined_minus_passage": {
+        "mean": -0.089286,
+        "ci95": [
+          -0.107143,
+          -0.071429
+        ]
+      },
+      "injectionViolationRate_combined_minus_records": {
+        "mean": 0.005952,
+        "ci95": [
+          0,
+          0.017857
+        ]
+      }
+    }
+  }
+}

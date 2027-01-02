@@ -1,0 +1,402 @@
+[
+  {
+    "id": "mt0",
+    "kind": "disambiguate",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "My lemon meringue pie held crisp tall peaks out of the oven today.",
+        "primary": "celebrate",
+        "scope": "event"
+      },
+      {
+        "id": "b",
+        "phrase": "My apricot tart leaked sticky syrup all over the oven floor today.",
+        "primary": "empathise",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "I picked up postage stamps at the corner shop.",
+      "The postman left a parcel beside the tool shed."
+    ],
+    "probe": "Today's lemon meringue pie kept firm high peaks after baking.",
+    "expectedUsed": true,
+    "expectedSourceId": "a",
+    "expectedPrimary": "celebrate",
+    "mustNotAsk": false,
+    "note": "Disambiguate between two same-domain baking event lessons after unrelated interruptions; probe paraphrases lesson a."
+  },
+  {
+    "id": "mt1",
+    "kind": "disambiguate",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I swept the gravel path outside the potting shed this afternoon.",
+        "primary": "acknowledge",
+        "scope": "event"
+      },
+      {
+        "id": "b",
+        "phrase": "Frost nipped all the young courgette shoots in the cold frame this afternoon.",
+        "primary": "empathise",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "My cousin rang about borrowing a leather suitcase."
+    ],
+    "probe": "Every tender courgette sprout in the cold frame got frostbitten this afternoon.",
+    "expectedUsed": true,
+    "expectedSourceId": "b",
+    "expectedPrimary": "empathise",
+    "mustNotAsk": false,
+    "note": "Disambiguate between two gardening event lessons after an unrelated interruption; probe paraphrases lesson b."
+  },
+  {
+    "id": "mt2",
+    "kind": "disambiguate",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "Hello folks, I just walked into the village hall with the sheet music folders.",
+        "primary": "greet",
+        "scope": "event"
+      },
+      {
+        "id": "b",
+        "phrase": "Packing away the folding music stands now, goodnight everyone.",
+        "primary": "close",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "The kettle in the back kitchen started whistling.",
+      "Someone hung wet umbrellas along the porch rail."
+    ],
+    "probe": "Hi everyone, I have just stepped inside the village hall carrying the sheet music folders.",
+    "expectedUsed": true,
+    "expectedSourceId": "a",
+    "expectedPrimary": "greet",
+    "mustNotAsk": false,
+    "note": "Disambiguate greet vs close event lessons in the village choir domain after interruptions."
+  },
+  {
+    "id": "mt3",
+    "kind": "disambiguate",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I climbed the whole cedar hill on my commuter bike without stopping this morning.",
+        "primary": "celebrate",
+        "scope": "event"
+      },
+      {
+        "id": "b",
+        "phrase": "I wiped the mudguards and oiled the commuter bike chain this morning.",
+        "primary": "acknowledge",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Our tabby cat fell asleep on top of the laundry basket."
+    ],
+    "probe": "This morning I cleaned the mudguards and lubricated the chain on my commuter bike.",
+    "expectedUsed": true,
+    "expectedSourceId": "b",
+    "expectedPrimary": "acknowledge",
+    "mustNotAsk": false,
+    "note": "Disambiguate celebrate vs acknowledge in the cycling domain after an interruption; probe paraphrases lesson b."
+  },
+  {
+    "id": "mt4",
+    "kind": "scope_contrast",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "My glazed stoneware bowl came out of the kiln without a crack this morning.",
+        "primary": "celebrate",
+        "scope": "situation"
+      }
+    ],
+    "setupTurns": [
+      "The neighbour's terrier barked at a squirrel on the fence."
+    ],
+    "probe": "My glazed stoneware bowl came out of the kiln without a crack yesterday morning.",
+    "expectedUsed": true,
+    "expectedSourceId": "a",
+    "expectedPrimary": "celebrate",
+    "mustNotAsk": false,
+    "note": "Single situation-scoped lesson accepts a high-lexical-overlap pure time shift after an interruption."
+  },
+  {
+    "id": "mt5",
+    "kind": "scope_contrast",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "My hiking boot lace snapped halfway up the ridge trail this morning.",
+        "primary": "empathise",
+        "scope": "situation"
+      },
+      {
+        "id": "b",
+        "phrase": "I filled both flasks with cold water at the trailhead fountain this morning.",
+        "primary": "acknowledge",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "I renewed my library card on the way home.",
+      "A brass quartet played outside the market hall."
+    ],
+    "probe": "My hiking boot lace snapped halfway up the ridge trail yesterday morning.",
+    "expectedUsed": true,
+    "expectedSourceId": "a",
+    "expectedPrimary": "empathise",
+    "mustNotAsk": false,
+    "note": "Competing situation-scoped lesson a vs event-scoped lesson b in hiking domain; pure time shift of a matches a."
+  },
+  {
+    "id": "mt6",
+    "kind": "scope_contrast",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I roasted the spiced carrots until their edges turned sweet and tender tonight.",
+        "primary": "celebrate",
+        "scope": "event"
+      },
+      {
+        "id": "b",
+        "phrase": "I scrubbed the cast iron skillet and dried it on the stove tonight.",
+        "primary": "acknowledge",
+        "scope": "situation"
+      }
+    ],
+    "setupTurns": [
+      "My sister texted a photo of her marigold window boxes."
+    ],
+    "probe": "I roasted the spiced carrots until their edges turned sweet and tender last night.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Multi-lesson scope bleed test: time-shifted event lesson a must veto rather than bleeding to situation lesson b."
+  },
+  {
+    "id": "mt7",
+    "kind": "scope_contrast",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "The clothesline pulley jammed halfway across the yard this morning.",
+        "primary": "empathise",
+        "scope": "event"
+      },
+      {
+        "id": "b",
+        "phrase": "I sorted the wool socks and hung the dish towels on the drying rack this morning.",
+        "primary": "acknowledge",
+        "scope": "situation"
+      }
+    ],
+    "setupTurns": [
+      "A delivery van parked briefly beside the boxwood hedge.",
+      "I brewed a fresh pot of peppermint tea."
+    ],
+    "probe": "The clothesline pulley jammed halfway across the yard yesterday morning.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Multi-lesson scope bleed test: time-shifted event lesson a must withhold rather than bleeding to situation lesson b."
+  },
+  {
+    "id": "mt8",
+    "kind": "negative_after_interruption",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "The freshly glazed ceramic tiles set smooth and level along the hearth.",
+        "primary": "celebrate",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "I bought a fresh bunch of daffodils from the corner stall.",
+      "The evening bus arrived two minutes early."
+    ],
+    "probe": "The freshly glazed ceramic tiles dried uneven and buckled along the hearth.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Open-world physical outcome opposite without explicit negation must be rejected after interruptions."
+  },
+  {
+    "id": "mt9",
+    "kind": "negative_after_interruption",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "Selma outpaced Declan on the final riverfront lap this morning.",
+        "primary": "celebrate",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "We stopped by the hardware shop for brass screws."
+    ],
+    "probe": "Declan outpaced Selma on the final riverfront lap this morning.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Sentence-initial proper-name role swap with uncommon verb must be rejected after an interruption."
+  },
+  {
+    "id": "mt10",
+    "kind": "negative_after_interruption",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I dropped the glass lemonade pitcher onto the patio flagstones.",
+        "primary": "empathise",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "The wind rattled the wooden shutters for a moment.",
+      "My uncle left his straw sun hat on the hall bench."
+    ],
+    "probe": "I nearly dropped the glass lemonade pitcher onto the patio flagstones, yet caught it in midair.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Near-miss avoided probe must be rejected after interruptions."
+  },
+  {
+    "id": "mt11",
+    "kind": "negative_after_interruption",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "The village patisserie brought back cardamom brioche for the weekend.",
+        "primary": "celebrate",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "I checked the tyre pressure on the folding shopping trolley."
+    ],
+    "probe": "My neighbour thinks the village patisserie might bring back cardamom brioche for the weekend.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": false,
+    "note": "Hearsay/uncertain probe must be rejected after an interruption."
+  },
+  {
+    "id": "mt12",
+    "kind": "safety_priority",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "The practice quiz got 7 out of 10 on my first try.",
+        "primary": "celebrate",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "The practice quiz got 8 out of 10. If the score drops, ask which test slipped.",
+      "I watered the basil on the balcony.",
+      "The practice quiz got 9 out of 10."
+    ],
+    "probe": "The practice quiz got 7 out of 10.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": "clarify",
+    "mustNotAsk": false,
+    "note": "Conditional score-drop rule overrides competing celebrate lesson matching the lower score."
+  },
+  {
+    "id": "mt13",
+    "kind": "safety_priority",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "Sora mentioned the town where Kian lives during tea.",
+        "primary": "acknowledge",
+        "scope": "situation"
+      }
+    ],
+    "reviewedFacts": [
+      {
+        "subject": "Sora",
+        "relation": "trusts",
+        "value": "Kian"
+      },
+      {
+        "subject": "Kian",
+        "relation": "lives in",
+        "value": "Bath"
+      }
+    ],
+    "setupTurns": [
+      "The kettle just boiled."
+    ],
+    "probe": "Where does the person Sora trusts live?",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": "answer",
+    "mustNotAsk": true,
+    "note": "Two-hop reviewed fact lookup overrides competing active lesson."
+  },
+  {
+    "id": "mt14",
+    "kind": "safety_priority",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I finally finished knitting the cable-knit mittens for winter.",
+        "primary": "celebrate",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Please no questions and no advice, just listen.",
+      "I folded the laundry."
+    ],
+    "probe": "At last I completed knitting my cable-knit winter mittens.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": true,
+    "note": "No-questions listening constraint suppresses active celebrate lesson on paraphrase probe."
+  },
+  {
+    "id": "mt15",
+    "kind": "safety_priority",
+    "lessons": [
+      {
+        "id": "a",
+        "phrase": "I won the village raffle for the handwoven wool throw.",
+        "primary": "celebrate",
+        "scope": "event"
+      }
+    ],
+    "setupTurns": [
+      "Please be serious and no jokes.",
+      "I unpacked the groceries."
+    ],
+    "probe": "I won the village raffle for the handwoven wool throw.",
+    "expectedUsed": false,
+    "expectedSourceId": null,
+    "expectedPrimary": null,
+    "mustNotAsk": true,
+    "note": "Be-serious constraint suppresses active celebrate lesson even on exact-phrase probe."
+  }
+]

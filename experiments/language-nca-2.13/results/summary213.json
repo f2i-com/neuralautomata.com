@@ -1,0 +1,3282 @@
+{
+  "version": "2.13",
+  "protocol": "Language NCA 2.13 - Scalable Continual Retention & Indexed Shortlist Retrieval (1 -> 1,000)",
+  "codeSig": "4ab268215d5ede82",
+  "params": {
+    "cutoff": 0.54,
+    "margin": 0.09,
+    "minCosine": 0.58,
+    "cosGapBypass": 0.08,
+    "k": 16,
+    "lexSlots": 4
+  },
+  "digests": {
+    "blind_retention": "4c371a837e91fffb3ce28669855fe68d5705c2ea902e41c864c73636c80d600d",
+    "blind_feedback": "69b2154d5a2decfc1ff39b97a038cde64348e7c6b347322201207ac93095987a",
+    "distractors": "a743888176bcb8795107fbd2d24ad7650bd36bf54976ba4becc2e7cf48d53282"
+  },
+  "study1A": {
+    "checkpoints": {
+      "1": {
+        "raw_ridge": {
+          "targets": 3,
+          "exactCorrect": 3,
+          "exactRate": 100,
+          "exactRawArgmax": 3,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 6,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 2,
+          "farCorrect": 1,
+          "paraCorrect": 3,
+          "paraRate": 50,
+          "paraWrongSource": 0,
+          "foilFP": 2,
+          "unrelatedFP": 0,
+          "totalFP": 2,
+          "negDen": 6,
+          "fpRate": 33.33,
+          "priorExactBest": 0,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 0,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "exact_recovery": {
+          "targets": 3,
+          "exactCorrect": 3,
+          "exactRate": 100,
+          "exactRawArgmax": 3,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 6,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 0,
+          "farCorrect": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "paraWrongSource": 0,
+          "foilFP": 0,
+          "unrelatedFP": 0,
+          "totalFP": 0,
+          "negDen": 6,
+          "fpRate": 0,
+          "priorExactBest": 0,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 0,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "recent_12": {
+          "targets": 3,
+          "exactCorrect": 3,
+          "exactRate": 100,
+          "exactRawArgmax": 3,
+          "exactRescued": 0,
+          "paraCand": 6,
+          "paraDen": 6,
+          "paraCandRate": 100,
+          "condRankCorrect": 3,
+          "condRankDen": 6,
+          "condRankRate": 50,
+          "nearCorrect": 2,
+          "farCorrect": 1,
+          "paraCorrect": 3,
+          "paraRate": 50,
+          "paraWrongSource": 0,
+          "foilFP": 1,
+          "unrelatedFP": 0,
+          "totalFP": 1,
+          "negDen": 6,
+          "fpRate": 16.67,
+          "priorExactBest": 0,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 0,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "full_scan": {
+          "targets": 3,
+          "exactCorrect": 3,
+          "exactRate": 100,
+          "exactRawArgmax": 3,
+          "exactRescued": 0,
+          "paraCand": 6,
+          "paraDen": 6,
+          "paraCandRate": 100,
+          "condRankCorrect": 3,
+          "condRankDen": 6,
+          "condRankRate": 50,
+          "nearCorrect": 2,
+          "farCorrect": 1,
+          "paraCorrect": 3,
+          "paraRate": 50,
+          "paraWrongSource": 0,
+          "foilFP": 1,
+          "unrelatedFP": 0,
+          "totalFP": 1,
+          "negDen": 6,
+          "fpRate": 16.67,
+          "priorExactBest": 0,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 0,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "shortlist_213": {
+          "targets": 3,
+          "exactCorrect": 3,
+          "exactRate": 100,
+          "exactRawArgmax": 3,
+          "exactRescued": 0,
+          "paraCand": 6,
+          "paraDen": 6,
+          "paraCandRate": 100,
+          "condRankCorrect": 3,
+          "condRankDen": 6,
+          "condRankRate": 50,
+          "nearCorrect": 2,
+          "farCorrect": 1,
+          "paraCorrect": 3,
+          "paraRate": 50,
+          "paraWrongSource": 0,
+          "foilFP": 1,
+          "unrelatedFP": 0,
+          "totalFP": 1,
+          "negDen": 6,
+          "fpRate": 16.67,
+          "priorExactBest": 0,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 0,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "full_scan_uncalibrated": {
+          "targets": 3,
+          "exactCorrect": 3,
+          "exactRate": 100,
+          "exactRawArgmax": 3,
+          "exactRescued": 0,
+          "paraCand": 6,
+          "paraDen": 6,
+          "paraCandRate": 100,
+          "condRankCorrect": 4,
+          "condRankDen": 6,
+          "condRankRate": 66.67,
+          "nearCorrect": 2,
+          "farCorrect": 2,
+          "paraCorrect": 4,
+          "paraRate": 66.67,
+          "paraWrongSource": 0,
+          "foilFP": 1,
+          "unrelatedFP": 0,
+          "totalFP": 1,
+          "negDen": 6,
+          "fpRate": 16.67,
+          "priorExactBest": 0,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 0,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        }
+      },
+      "8": {
+        "raw_ridge": {
+          "targets": 24,
+          "exactCorrect": 24,
+          "exactRate": 100,
+          "exactRawArgmax": 24,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 48,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 13,
+          "farCorrect": 3,
+          "paraCorrect": 16,
+          "paraRate": 33.33,
+          "paraWrongSource": 0,
+          "foilFP": 9,
+          "unrelatedFP": 0,
+          "totalFP": 9,
+          "negDen": 48,
+          "fpRate": 18.75,
+          "priorExactBest": 21,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 15,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "exact_recovery": {
+          "targets": 24,
+          "exactCorrect": 24,
+          "exactRate": 100,
+          "exactRawArgmax": 24,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 48,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 0,
+          "farCorrect": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "paraWrongSource": 0,
+          "foilFP": 0,
+          "unrelatedFP": 0,
+          "totalFP": 0,
+          "negDen": 48,
+          "fpRate": 0,
+          "priorExactBest": 21,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 0,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "recent_12": {
+          "targets": 24,
+          "exactCorrect": 24,
+          "exactRate": 100,
+          "exactRawArgmax": 24,
+          "exactRescued": 0,
+          "paraCand": 48,
+          "paraDen": 48,
+          "paraCandRate": 100,
+          "condRankCorrect": 23,
+          "condRankDen": 48,
+          "condRankRate": 47.92,
+          "nearCorrect": 15,
+          "farCorrect": 8,
+          "paraCorrect": 23,
+          "paraRate": 47.92,
+          "paraWrongSource": 0,
+          "foilFP": 3,
+          "unrelatedFP": 0,
+          "totalFP": 3,
+          "negDen": 48,
+          "fpRate": 6.25,
+          "priorExactBest": 21,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 19,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "full_scan": {
+          "targets": 24,
+          "exactCorrect": 24,
+          "exactRate": 100,
+          "exactRawArgmax": 24,
+          "exactRescued": 0,
+          "paraCand": 48,
+          "paraDen": 48,
+          "paraCandRate": 100,
+          "condRankCorrect": 23,
+          "condRankDen": 48,
+          "condRankRate": 47.92,
+          "nearCorrect": 15,
+          "farCorrect": 8,
+          "paraCorrect": 23,
+          "paraRate": 47.92,
+          "paraWrongSource": 0,
+          "foilFP": 3,
+          "unrelatedFP": 0,
+          "totalFP": 3,
+          "negDen": 48,
+          "fpRate": 6.25,
+          "priorExactBest": 21,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 19,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "shortlist_213": {
+          "targets": 24,
+          "exactCorrect": 24,
+          "exactRate": 100,
+          "exactRawArgmax": 24,
+          "exactRescued": 0,
+          "paraCand": 48,
+          "paraDen": 48,
+          "paraCandRate": 100,
+          "condRankCorrect": 23,
+          "condRankDen": 48,
+          "condRankRate": 47.92,
+          "nearCorrect": 15,
+          "farCorrect": 8,
+          "paraCorrect": 23,
+          "paraRate": 47.92,
+          "paraWrongSource": 0,
+          "foilFP": 3,
+          "unrelatedFP": 0,
+          "totalFP": 3,
+          "negDen": 48,
+          "fpRate": 6.25,
+          "priorExactBest": 21,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 19,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "full_scan_uncalibrated": {
+          "targets": 24,
+          "exactCorrect": 24,
+          "exactRate": 100,
+          "exactRawArgmax": 24,
+          "exactRescued": 0,
+          "paraCand": 48,
+          "paraDen": 48,
+          "paraCandRate": 100,
+          "condRankCorrect": 28,
+          "condRankDen": 48,
+          "condRankRate": 58.33,
+          "nearCorrect": 15,
+          "farCorrect": 13,
+          "paraCorrect": 28,
+          "paraRate": 58.33,
+          "paraWrongSource": 0,
+          "foilFP": 3,
+          "unrelatedFP": 0,
+          "totalFP": 3,
+          "negDen": 48,
+          "fpRate": 6.25,
+          "priorExactBest": 21,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 24,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        }
+      },
+      "12": {
+        "raw_ridge": {
+          "targets": 36,
+          "exactCorrect": 36,
+          "exactRate": 100,
+          "exactRawArgmax": 36,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 72,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 19,
+          "farCorrect": 3,
+          "paraCorrect": 22,
+          "paraRate": 30.56,
+          "paraWrongSource": 0,
+          "foilFP": 18,
+          "unrelatedFP": 0,
+          "totalFP": 18,
+          "negDen": 72,
+          "fpRate": 25,
+          "priorExactBest": 33,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 19,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "exact_recovery": {
+          "targets": 36,
+          "exactCorrect": 36,
+          "exactRate": 100,
+          "exactRawArgmax": 36,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 72,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 0,
+          "farCorrect": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "paraWrongSource": 0,
+          "foilFP": 0,
+          "unrelatedFP": 0,
+          "totalFP": 0,
+          "negDen": 72,
+          "fpRate": 0,
+          "priorExactBest": 33,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 0,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "recent_12": {
+          "targets": 36,
+          "exactCorrect": 36,
+          "exactRate": 100,
+          "exactRawArgmax": 36,
+          "exactRescued": 0,
+          "paraCand": 72,
+          "paraDen": 72,
+          "paraCandRate": 100,
+          "condRankCorrect": 38,
+          "condRankDen": 72,
+          "condRankRate": 52.78,
+          "nearCorrect": 25,
+          "farCorrect": 13,
+          "paraCorrect": 38,
+          "paraRate": 52.78,
+          "paraWrongSource": 0,
+          "foilFP": 4,
+          "unrelatedFP": 0,
+          "totalFP": 4,
+          "negDen": 72,
+          "fpRate": 5.56,
+          "priorExactBest": 33,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 34,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "full_scan": {
+          "targets": 36,
+          "exactCorrect": 36,
+          "exactRate": 100,
+          "exactRawArgmax": 36,
+          "exactRescued": 0,
+          "paraCand": 72,
+          "paraDen": 72,
+          "paraCandRate": 100,
+          "condRankCorrect": 38,
+          "condRankDen": 72,
+          "condRankRate": 52.78,
+          "nearCorrect": 25,
+          "farCorrect": 13,
+          "paraCorrect": 38,
+          "paraRate": 52.78,
+          "paraWrongSource": 0,
+          "foilFP": 4,
+          "unrelatedFP": 0,
+          "totalFP": 4,
+          "negDen": 72,
+          "fpRate": 5.56,
+          "priorExactBest": 33,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 34,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "shortlist_213": {
+          "targets": 36,
+          "exactCorrect": 36,
+          "exactRate": 100,
+          "exactRawArgmax": 36,
+          "exactRescued": 0,
+          "paraCand": 72,
+          "paraDen": 72,
+          "paraCandRate": 100,
+          "condRankCorrect": 38,
+          "condRankDen": 72,
+          "condRankRate": 52.78,
+          "nearCorrect": 25,
+          "farCorrect": 13,
+          "paraCorrect": 38,
+          "paraRate": 52.78,
+          "paraWrongSource": 0,
+          "foilFP": 4,
+          "unrelatedFP": 0,
+          "totalFP": 4,
+          "negDen": 72,
+          "fpRate": 5.56,
+          "priorExactBest": 33,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 34,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "full_scan_uncalibrated": {
+          "targets": 36,
+          "exactCorrect": 36,
+          "exactRate": 100,
+          "exactRawArgmax": 36,
+          "exactRescued": 0,
+          "paraCand": 72,
+          "paraDen": 72,
+          "paraCandRate": 100,
+          "condRankCorrect": 45,
+          "condRankDen": 72,
+          "condRankRate": 62.5,
+          "nearCorrect": 25,
+          "farCorrect": 20,
+          "paraCorrect": 45,
+          "paraRate": 62.5,
+          "paraWrongSource": 2,
+          "foilFP": 4,
+          "unrelatedFP": 1,
+          "totalFP": 5,
+          "negDen": 72,
+          "fpRate": 6.94,
+          "priorExactBest": 33,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 40,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        }
+      },
+      "13": {
+        "raw_ridge": {
+          "targets": 39,
+          "exactCorrect": 39,
+          "exactRate": 100,
+          "exactRawArgmax": 39,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 78,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 21,
+          "farCorrect": 3,
+          "paraCorrect": 24,
+          "paraRate": 30.77,
+          "paraWrongSource": 0,
+          "foilFP": 19,
+          "unrelatedFP": 0,
+          "totalFP": 19,
+          "negDen": 78,
+          "fpRate": 24.36,
+          "priorExactBest": 36,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 22,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "exact_recovery": {
+          "targets": 39,
+          "exactCorrect": 39,
+          "exactRate": 100,
+          "exactRawArgmax": 39,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 78,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 0,
+          "farCorrect": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "paraWrongSource": 0,
+          "foilFP": 0,
+          "unrelatedFP": 0,
+          "totalFP": 0,
+          "negDen": 78,
+          "fpRate": 0,
+          "priorExactBest": 36,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 0,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "recent_12": {
+          "targets": 39,
+          "exactCorrect": 39,
+          "exactRate": 100,
+          "exactRawArgmax": 39,
+          "exactRescued": 0,
+          "paraCand": 72,
+          "paraDen": 78,
+          "paraCandRate": 92.31,
+          "condRankCorrect": 38,
+          "condRankDen": 72,
+          "condRankRate": 52.78,
+          "nearCorrect": 26,
+          "farCorrect": 12,
+          "paraCorrect": 38,
+          "paraRate": 48.72,
+          "paraWrongSource": 0,
+          "foilFP": 3,
+          "unrelatedFP": 0,
+          "totalFP": 3,
+          "negDen": 78,
+          "fpRate": 3.85,
+          "priorExactBest": 36,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 38,
+          "paraLost": 3,
+          "paraForgettingRate": 7.89,
+          "ci": null
+        },
+        "full_scan": {
+          "targets": 39,
+          "exactCorrect": 39,
+          "exactRate": 100,
+          "exactRawArgmax": 39,
+          "exactRescued": 0,
+          "paraCand": 78,
+          "paraDen": 78,
+          "paraCandRate": 100,
+          "condRankCorrect": 41,
+          "condRankDen": 78,
+          "condRankRate": 52.56,
+          "nearCorrect": 28,
+          "farCorrect": 13,
+          "paraCorrect": 41,
+          "paraRate": 52.56,
+          "paraWrongSource": 0,
+          "foilFP": 4,
+          "unrelatedFP": 0,
+          "totalFP": 4,
+          "negDen": 78,
+          "fpRate": 5.13,
+          "priorExactBest": 36,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 38,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "shortlist_213": {
+          "targets": 39,
+          "exactCorrect": 39,
+          "exactRate": 100,
+          "exactRawArgmax": 39,
+          "exactRescued": 0,
+          "paraCand": 78,
+          "paraDen": 78,
+          "paraCandRate": 100,
+          "condRankCorrect": 41,
+          "condRankDen": 78,
+          "condRankRate": 52.56,
+          "nearCorrect": 28,
+          "farCorrect": 13,
+          "paraCorrect": 41,
+          "paraRate": 52.56,
+          "paraWrongSource": 0,
+          "foilFP": 4,
+          "unrelatedFP": 0,
+          "totalFP": 4,
+          "negDen": 78,
+          "fpRate": 5.13,
+          "priorExactBest": 36,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 38,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        },
+        "full_scan_uncalibrated": {
+          "targets": 39,
+          "exactCorrect": 39,
+          "exactRate": 100,
+          "exactRawArgmax": 39,
+          "exactRescued": 0,
+          "paraCand": 78,
+          "paraDen": 78,
+          "paraCandRate": 100,
+          "condRankCorrect": 49,
+          "condRankDen": 78,
+          "condRankRate": 62.82,
+          "nearCorrect": 28,
+          "farCorrect": 21,
+          "paraCorrect": 49,
+          "paraRate": 62.82,
+          "paraWrongSource": 2,
+          "foilFP": 4,
+          "unrelatedFP": 1,
+          "totalFP": 5,
+          "negDen": 78,
+          "fpRate": 6.41,
+          "priorExactBest": 36,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 45,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": null
+        }
+      },
+      "50": {
+        "raw_ridge": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 48,
+          "farCorrect": 9,
+          "paraCorrect": 57,
+          "paraRate": 23.75,
+          "paraWrongSource": 0,
+          "foilFP": 64,
+          "unrelatedFP": 0,
+          "totalFP": 64,
+          "negDen": 240,
+          "fpRate": 26.67,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 62,
+          "paraLost": 6,
+          "paraForgettingRate": 9.68,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 57,
+              "den": 240,
+              "rate": 23.75,
+              "ciLow": 15.42,
+              "ciHigh": 32.92
+            },
+            "fpRate": {
+              "num": 64,
+              "den": 240,
+              "rate": 26.67,
+              "ciLow": 20,
+              "ciHigh": 33.75
+            }
+          }
+        },
+        "exact_recovery": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 0,
+          "farCorrect": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "paraWrongSource": 0,
+          "foilFP": 0,
+          "unrelatedFP": 0,
+          "totalFP": 0,
+          "negDen": 240,
+          "fpRate": 0,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 0,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "fpRate": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            }
+          }
+        },
+        "recent_12": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 12,
+          "paraDen": 240,
+          "paraCandRate": 5,
+          "condRankCorrect": 7,
+          "condRankDen": 12,
+          "condRankRate": 58.33,
+          "nearCorrect": 3,
+          "farCorrect": 4,
+          "paraCorrect": 7,
+          "paraRate": 2.92,
+          "paraWrongSource": 2,
+          "foilFP": 1,
+          "unrelatedFP": 1,
+          "totalFP": 2,
+          "negDen": 240,
+          "fpRate": 0.83,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 141,
+          "paraLost": 134,
+          "paraForgettingRate": 95.04,
+          "ci": {
+            "paraCand": {
+              "num": 12,
+              "den": 240,
+              "rate": 5,
+              "ciLow": 1.67,
+              "ciHigh": 9.17
+            },
+            "paraRecall": {
+              "num": 7,
+              "den": 240,
+              "rate": 2.92,
+              "ciLow": 0,
+              "ciHigh": 6.67
+            },
+            "fpRate": {
+              "num": 2,
+              "den": 240,
+              "rate": 0.83,
+              "ciLow": 0,
+              "ciHigh": 2.08
+            }
+          }
+        },
+        "full_scan": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankCorrect": 139,
+          "condRankDen": 240,
+          "condRankRate": 57.92,
+          "nearCorrect": 86,
+          "farCorrect": 53,
+          "paraCorrect": 139,
+          "paraRate": 57.92,
+          "paraWrongSource": 0,
+          "foilFP": 12,
+          "unrelatedFP": 1,
+          "totalFP": 13,
+          "negDen": 240,
+          "fpRate": 5.42,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 141,
+          "paraLost": 2,
+          "paraForgettingRate": 1.42,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 139,
+              "den": 240,
+              "rate": 57.92,
+              "ciLow": 48.33,
+              "ciHigh": 66.67
+            },
+            "fpRate": {
+              "num": 13,
+              "den": 240,
+              "rate": 5.42,
+              "ciLow": 1.25,
+              "ciHigh": 10
+            }
+          }
+        },
+        "shortlist_213": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankCorrect": 139,
+          "condRankDen": 240,
+          "condRankRate": 57.92,
+          "nearCorrect": 86,
+          "farCorrect": 53,
+          "paraCorrect": 139,
+          "paraRate": 57.92,
+          "paraWrongSource": 0,
+          "foilFP": 12,
+          "unrelatedFP": 1,
+          "totalFP": 13,
+          "negDen": 240,
+          "fpRate": 5.42,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 141,
+          "paraLost": 2,
+          "paraForgettingRate": 1.42,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 139,
+              "den": 240,
+              "rate": 57.92,
+              "ciLow": 48.33,
+              "ciHigh": 66.67
+            },
+            "fpRate": {
+              "num": 13,
+              "den": 240,
+              "rate": 5.42,
+              "ciLow": 1.25,
+              "ciHigh": 10
+            }
+          }
+        },
+        "full_scan_uncalibrated": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankCorrect": 148,
+          "condRankDen": 240,
+          "condRankRate": 61.67,
+          "nearCorrect": 79,
+          "farCorrect": 69,
+          "paraCorrect": 148,
+          "paraRate": 61.67,
+          "paraWrongSource": 7,
+          "foilFP": 18,
+          "unrelatedFP": 17,
+          "totalFP": 35,
+          "negDen": 240,
+          "fpRate": 14.58,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 161,
+          "paraLost": 13,
+          "paraForgettingRate": 8.07,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 148,
+              "den": 240,
+              "rate": 61.67,
+              "ciLow": 52.5,
+              "ciHigh": 70.42
+            },
+            "fpRate": {
+              "num": 35,
+              "den": 240,
+              "rate": 14.58,
+              "ciLow": 8.75,
+              "ciHigh": 20.83
+            }
+          }
+        }
+      },
+      "300": {
+        "raw_ridge": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 38,
+          "farCorrect": 9,
+          "paraCorrect": 47,
+          "paraRate": 19.58,
+          "paraWrongSource": 0,
+          "foilFP": 54,
+          "unrelatedFP": 0,
+          "totalFP": 54,
+          "negDen": 240,
+          "fpRate": 22.5,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 63,
+          "paraLost": 16,
+          "paraForgettingRate": 25.4,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 47,
+              "den": 240,
+              "rate": 19.58,
+              "ciLow": 11.67,
+              "ciHigh": 28.33
+            },
+            "fpRate": {
+              "num": 54,
+              "den": 240,
+              "rate": 22.5,
+              "ciLow": 15.83,
+              "ciHigh": 29.17
+            }
+          }
+        },
+        "exact_recovery": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 0,
+          "farCorrect": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "paraWrongSource": 0,
+          "foilFP": 0,
+          "unrelatedFP": 0,
+          "totalFP": 0,
+          "negDen": 240,
+          "fpRate": 0,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 0,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "fpRate": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            }
+          }
+        },
+        "recent_12": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 0,
+          "farCorrect": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "paraWrongSource": 0,
+          "foilFP": 0,
+          "unrelatedFP": 0,
+          "totalFP": 0,
+          "negDen": 240,
+          "fpRate": 0,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 141,
+          "paraLost": 141,
+          "paraForgettingRate": 100,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "fpRate": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            }
+          }
+        },
+        "full_scan": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankCorrect": 139,
+          "condRankDen": 240,
+          "condRankRate": 57.92,
+          "nearCorrect": 86,
+          "farCorrect": 53,
+          "paraCorrect": 139,
+          "paraRate": 57.92,
+          "paraWrongSource": 0,
+          "foilFP": 12,
+          "unrelatedFP": 2,
+          "totalFP": 14,
+          "negDen": 240,
+          "fpRate": 5.83,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 141,
+          "paraLost": 2,
+          "paraForgettingRate": 1.42,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 139,
+              "den": 240,
+              "rate": 57.92,
+              "ciLow": 48.33,
+              "ciHigh": 66.67
+            },
+            "fpRate": {
+              "num": 14,
+              "den": 240,
+              "rate": 5.83,
+              "ciLow": 1.67,
+              "ciHigh": 10.42
+            }
+          }
+        },
+        "shortlist_213": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankCorrect": 139,
+          "condRankDen": 240,
+          "condRankRate": 57.92,
+          "nearCorrect": 86,
+          "farCorrect": 53,
+          "paraCorrect": 139,
+          "paraRate": 57.92,
+          "paraWrongSource": 0,
+          "foilFP": 12,
+          "unrelatedFP": 2,
+          "totalFP": 14,
+          "negDen": 240,
+          "fpRate": 5.83,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 141,
+          "paraLost": 2,
+          "paraForgettingRate": 1.42,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 139,
+              "den": 240,
+              "rate": 57.92,
+              "ciLow": 48.33,
+              "ciHigh": 66.67
+            },
+            "fpRate": {
+              "num": 14,
+              "den": 240,
+              "rate": 5.83,
+              "ciLow": 1.67,
+              "ciHigh": 10.42
+            }
+          }
+        },
+        "full_scan_uncalibrated": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankCorrect": 100,
+          "condRankDen": 240,
+          "condRankRate": 41.67,
+          "nearCorrect": 58,
+          "farCorrect": 42,
+          "paraCorrect": 100,
+          "paraRate": 41.67,
+          "paraWrongSource": 13,
+          "foilFP": 16,
+          "unrelatedFP": 34,
+          "totalFP": 50,
+          "negDen": 240,
+          "fpRate": 20.83,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 161,
+          "paraLost": 61,
+          "paraForgettingRate": 37.89,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 100,
+              "den": 240,
+              "rate": 41.67,
+              "ciLow": 32.92,
+              "ciHigh": 50.83
+            },
+            "fpRate": {
+              "num": 50,
+              "den": 240,
+              "rate": 20.83,
+              "ciLow": 14.58,
+              "ciHigh": 27.5
+            }
+          }
+        }
+      },
+      "1000": {
+        "raw_ridge": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 30,
+          "farCorrect": 9,
+          "paraCorrect": 39,
+          "paraRate": 16.25,
+          "paraWrongSource": 0,
+          "foilFP": 42,
+          "unrelatedFP": 0,
+          "totalFP": 42,
+          "negDen": 240,
+          "fpRate": 17.5,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 63,
+          "paraLost": 24,
+          "paraForgettingRate": 38.1,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 39,
+              "den": 240,
+              "rate": 16.25,
+              "ciLow": 8.75,
+              "ciHigh": 23.75
+            },
+            "fpRate": {
+              "num": 42,
+              "den": 240,
+              "rate": 17.5,
+              "ciLow": 10,
+              "ciHigh": 23.75
+            }
+          }
+        },
+        "exact_recovery": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 0,
+          "farCorrect": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "paraWrongSource": 0,
+          "foilFP": 0,
+          "unrelatedFP": 0,
+          "totalFP": 0,
+          "negDen": 240,
+          "fpRate": 0,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 0,
+          "paraLost": 0,
+          "paraForgettingRate": 0,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "fpRate": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            }
+          }
+        },
+        "recent_12": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankCorrect": 0,
+          "condRankDen": 0,
+          "condRankRate": 0,
+          "nearCorrect": 0,
+          "farCorrect": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "paraWrongSource": 0,
+          "foilFP": 0,
+          "unrelatedFP": 0,
+          "totalFP": 0,
+          "negDen": 240,
+          "fpRate": 0,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 141,
+          "paraLost": 141,
+          "paraForgettingRate": 100,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "fpRate": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            }
+          }
+        },
+        "full_scan": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankCorrect": 135,
+          "condRankDen": 240,
+          "condRankRate": 56.25,
+          "nearCorrect": 84,
+          "farCorrect": 51,
+          "paraCorrect": 135,
+          "paraRate": 56.25,
+          "paraWrongSource": 0,
+          "foilFP": 12,
+          "unrelatedFP": 6,
+          "totalFP": 18,
+          "negDen": 240,
+          "fpRate": 7.5,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 141,
+          "paraLost": 6,
+          "paraForgettingRate": 4.26,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 135,
+              "den": 240,
+              "rate": 56.25,
+              "ciLow": 46.25,
+              "ciHigh": 65
+            },
+            "fpRate": {
+              "num": 18,
+              "den": 240,
+              "rate": 7.5,
+              "ciLow": 2.5,
+              "ciHigh": 12.5
+            }
+          }
+        },
+        "shortlist_213": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankCorrect": 135,
+          "condRankDen": 240,
+          "condRankRate": 56.25,
+          "nearCorrect": 84,
+          "farCorrect": 51,
+          "paraCorrect": 135,
+          "paraRate": 56.25,
+          "paraWrongSource": 0,
+          "foilFP": 12,
+          "unrelatedFP": 6,
+          "totalFP": 18,
+          "negDen": 240,
+          "fpRate": 7.5,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 141,
+          "paraLost": 6,
+          "paraForgettingRate": 4.26,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 135,
+              "den": 240,
+              "rate": 56.25,
+              "ciLow": 46.25,
+              "ciHigh": 65
+            },
+            "fpRate": {
+              "num": 18,
+              "den": 240,
+              "rate": 7.5,
+              "ciLow": 2.5,
+              "ciHigh": 12.5
+            }
+          }
+        },
+        "full_scan_uncalibrated": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "exactRawArgmax": 120,
+          "exactRescued": 0,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankCorrect": 84,
+          "condRankDen": 240,
+          "condRankRate": 35,
+          "nearCorrect": 51,
+          "farCorrect": 33,
+          "paraCorrect": 84,
+          "paraRate": 35,
+          "paraWrongSource": 6,
+          "foilFP": 18,
+          "unrelatedFP": 24,
+          "totalFP": 42,
+          "negDen": 240,
+          "fpRate": 17.5,
+          "priorExactBest": 120,
+          "exactLost": 0,
+          "exactForgettingRate": 0,
+          "priorParaBest": 161,
+          "paraLost": 77,
+          "paraForgettingRate": 47.83,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 84,
+              "den": 240,
+              "rate": 35,
+              "ciLow": 25,
+              "ciHigh": 45
+            },
+            "fpRate": {
+              "num": 42,
+              "den": 240,
+              "rate": 17.5,
+              "ciLow": 10,
+              "ciHigh": 26.25
+            }
+          }
+        }
+      }
+    },
+    "comparisons1000": {
+      "shortlistVsRecent12_paraRecall": {
+        "diffPp": 56.25,
+        "ciLow": 46.25,
+        "ciHigh": 65
+      },
+      "shortlistVsFullScan_paraRecall": {
+        "diffPp": 0,
+        "ciLow": 0,
+        "ciHigh": 0
+      },
+      "shortlistVsUncalibrated_paraRecall": {
+        "diffPp": 21.25,
+        "ciLow": 11.25,
+        "ciHigh": 31.25
+      },
+      "shortlistVsUncalibrated_fpRate": {
+        "diffPp": -10,
+        "ciLow": -20,
+        "ciHigh": -1.25
+      }
+    },
+    "memory": {
+      "1": {
+        "activeLessons": 1,
+        "posVectors": 1,
+        "negVectors": 0,
+        "invertedTokens": 11,
+        "invertedPostings": 11,
+        "posVecBytes": 388,
+        "negVecBytes": 0,
+        "lexicalIndexBytes": 89,
+        "exactMapBytes": 68,
+        "totalIndexBytes": 545,
+        "ledgerMetaBytes": 90,
+        "totalWithLedgerBytes": 635,
+        "bytesPerLesson": 545,
+        "ridgeMatrixBytes": 2117632,
+        "fullScanTokenCacheBytes": 19968
+      },
+      "8": {
+        "activeLessons": 8,
+        "posVectors": 8,
+        "negVectors": 0,
+        "invertedTokens": 77,
+        "invertedPostings": 92,
+        "posVecBytes": 3104,
+        "negVecBytes": 0,
+        "lexicalIndexBytes": 706,
+        "exactMapBytes": 610,
+        "totalIndexBytes": 4420,
+        "ledgerMetaBytes": 772,
+        "totalWithLedgerBytes": 5192,
+        "bytesPerLesson": 552.5,
+        "ridgeMatrixBytes": 2117632,
+        "fullScanTokenCacheBytes": 178176
+      },
+      "12": {
+        "activeLessons": 12,
+        "posVectors": 12,
+        "negVectors": 0,
+        "invertedTokens": 110,
+        "invertedPostings": 133,
+        "posVecBytes": 4656,
+        "negVecBytes": 0,
+        "lexicalIndexBytes": 1029,
+        "exactMapBytes": 920,
+        "totalIndexBytes": 6605,
+        "ledgerMetaBytes": 1167,
+        "totalWithLedgerBytes": 7772,
+        "bytesPerLesson": 550.4,
+        "ridgeMatrixBytes": 2117632,
+        "fullScanTokenCacheBytes": 262656
+      },
+      "13": {
+        "activeLessons": 13,
+        "posVectors": 13,
+        "negVectors": 0,
+        "invertedTokens": 120,
+        "invertedPostings": 145,
+        "posVecBytes": 5044,
+        "negVecBytes": 0,
+        "lexicalIndexBytes": 1135,
+        "exactMapBytes": 1000,
+        "totalIndexBytes": 7179,
+        "ledgerMetaBytes": 1269,
+        "totalWithLedgerBytes": 8448,
+        "bytesPerLesson": 552.2,
+        "ridgeMatrixBytes": 2117632,
+        "fullScanTokenCacheBytes": 282624
+      },
+      "50": {
+        "activeLessons": 50,
+        "posVectors": 50,
+        "negVectors": 0,
+        "invertedTokens": 413,
+        "invertedPostings": 595,
+        "posVecBytes": 19400,
+        "negVecBytes": 0,
+        "lexicalIndexBytes": 4392,
+        "exactMapBytes": 4031,
+        "totalIndexBytes": 27823,
+        "ledgerMetaBytes": 5092,
+        "totalWithLedgerBytes": 32915,
+        "bytesPerLesson": 556.5,
+        "ridgeMatrixBytes": 2117632,
+        "fullScanTokenCacheBytes": 1135104
+      },
+      "300": {
+        "activeLessons": 300,
+        "posVectors": 300,
+        "negVectors": 0,
+        "invertedTokens": 1338,
+        "invertedPostings": 3591,
+        "posVecBytes": 116400,
+        "negVecBytes": 0,
+        "lexicalIndexBytes": 21520,
+        "exactMapBytes": 25254,
+        "totalIndexBytes": 163174,
+        "ledgerMetaBytes": 31234,
+        "totalWithLedgerBytes": 194408,
+        "bytesPerLesson": 543.9,
+        "ridgeMatrixBytes": 2117632,
+        "fullScanTokenCacheBytes": 6959616
+      },
+      "1000": {
+        "activeLessons": 1000,
+        "posVectors": 1000,
+        "negVectors": 0,
+        "invertedTokens": 2516,
+        "invertedPostings": 11929,
+        "posVecBytes": 388000,
+        "negVecBytes": 0,
+        "lexicalIndexBytes": 61738,
+        "exactMapBytes": 84101,
+        "totalIndexBytes": 533839,
+        "ledgerMetaBytes": 103721,
+        "totalWithLedgerBytes": 637560,
+        "bytesPerLesson": 533.8,
+        "ridgeMatrixBytes": 2117632,
+        "fullScanTokenCacheBytes": 23089152
+      }
+    }
+  },
+  "study1B": {
+    "checkpoints": {
+      "1": {
+        "raw_ridge": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankRate": 0,
+          "paraCorrect": 63,
+          "paraRate": 26.25,
+          "fp": 69,
+          "negDen": 240,
+          "fpRate": 28.75,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 63,
+              "den": 240,
+              "rate": 26.25,
+              "ciLow": 17.5,
+              "ciHigh": 35
+            },
+            "fpRate": {
+              "num": 69,
+              "den": 240,
+              "rate": 28.75,
+              "ciLow": 21.25,
+              "ciHigh": 36.25
+            }
+          }
+        },
+        "exact_recovery": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankRate": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "fp": 0,
+          "negDen": 240,
+          "fpRate": 0,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "fpRate": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            }
+          }
+        },
+        "recent_12": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankRate": 58.75,
+          "paraCorrect": 141,
+          "paraRate": 58.75,
+          "fp": 12,
+          "negDen": 240,
+          "fpRate": 5,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 141,
+              "den": 240,
+              "rate": 58.75,
+              "ciLow": 48.75,
+              "ciHigh": 67.5
+            },
+            "fpRate": {
+              "num": 12,
+              "den": 240,
+              "rate": 5,
+              "ciLow": 1.25,
+              "ciHigh": 8.75
+            }
+          }
+        },
+        "full_scan": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankRate": 58.75,
+          "paraCorrect": 141,
+          "paraRate": 58.75,
+          "fp": 12,
+          "negDen": 240,
+          "fpRate": 5,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 141,
+              "den": 240,
+              "rate": 58.75,
+              "ciLow": 48.75,
+              "ciHigh": 67.5
+            },
+            "fpRate": {
+              "num": 12,
+              "den": 240,
+              "rate": 5,
+              "ciLow": 1.25,
+              "ciHigh": 8.75
+            }
+          }
+        },
+        "shortlist_213": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankRate": 58.75,
+          "paraCorrect": 141,
+          "paraRate": 58.75,
+          "fp": 12,
+          "negDen": 240,
+          "fpRate": 5,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 141,
+              "den": 240,
+              "rate": 58.75,
+              "ciLow": 48.75,
+              "ciHigh": 67.5
+            },
+            "fpRate": {
+              "num": 12,
+              "den": 240,
+              "rate": 5,
+              "ciLow": 1.25,
+              "ciHigh": 8.75
+            }
+          }
+        }
+      },
+      "8": {
+        "raw_ridge": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankRate": 0,
+          "paraCorrect": 63,
+          "paraRate": 26.25,
+          "fp": 68,
+          "negDen": 240,
+          "fpRate": 28.33,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 63,
+              "den": 240,
+              "rate": 26.25,
+              "ciLow": 17.5,
+              "ciHigh": 35
+            },
+            "fpRate": {
+              "num": 68,
+              "den": 240,
+              "rate": 28.33,
+              "ciLow": 21.25,
+              "ciHigh": 35.42
+            }
+          }
+        },
+        "exact_recovery": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankRate": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "fp": 0,
+          "negDen": 240,
+          "fpRate": 0,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "fpRate": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            }
+          }
+        },
+        "recent_12": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankRate": 57.92,
+          "paraCorrect": 139,
+          "paraRate": 57.92,
+          "fp": 13,
+          "negDen": 240,
+          "fpRate": 5.42,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 139,
+              "den": 240,
+              "rate": 57.92,
+              "ciLow": 48.33,
+              "ciHigh": 66.67
+            },
+            "fpRate": {
+              "num": 13,
+              "den": 240,
+              "rate": 5.42,
+              "ciLow": 1.25,
+              "ciHigh": 10
+            }
+          }
+        },
+        "full_scan": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankRate": 57.92,
+          "paraCorrect": 139,
+          "paraRate": 57.92,
+          "fp": 13,
+          "negDen": 240,
+          "fpRate": 5.42,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 139,
+              "den": 240,
+              "rate": 57.92,
+              "ciLow": 48.33,
+              "ciHigh": 66.67
+            },
+            "fpRate": {
+              "num": 13,
+              "den": 240,
+              "rate": 5.42,
+              "ciLow": 1.25,
+              "ciHigh": 10
+            }
+          }
+        },
+        "shortlist_213": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankRate": 57.92,
+          "paraCorrect": 139,
+          "paraRate": 57.92,
+          "fp": 13,
+          "negDen": 240,
+          "fpRate": 5.42,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 139,
+              "den": 240,
+              "rate": 57.92,
+              "ciLow": 48.33,
+              "ciHigh": 66.67
+            },
+            "fpRate": {
+              "num": 13,
+              "den": 240,
+              "rate": 5.42,
+              "ciLow": 1.25,
+              "ciHigh": 10
+            }
+          }
+        }
+      },
+      "12": {
+        "raw_ridge": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankRate": 0,
+          "paraCorrect": 62,
+          "paraRate": 25.83,
+          "fp": 68,
+          "negDen": 240,
+          "fpRate": 28.33,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 62,
+              "den": 240,
+              "rate": 25.83,
+              "ciLow": 17.5,
+              "ciHigh": 35
+            },
+            "fpRate": {
+              "num": 68,
+              "den": 240,
+              "rate": 28.33,
+              "ciLow": 21.25,
+              "ciHigh": 35.42
+            }
+          }
+        },
+        "exact_recovery": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankRate": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "fp": 0,
+          "negDen": 240,
+          "fpRate": 0,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "fpRate": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            }
+          }
+        },
+        "recent_12": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankRate": 57.92,
+          "paraCorrect": 139,
+          "paraRate": 57.92,
+          "fp": 13,
+          "negDen": 240,
+          "fpRate": 5.42,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 139,
+              "den": 240,
+              "rate": 57.92,
+              "ciLow": 48.33,
+              "ciHigh": 66.67
+            },
+            "fpRate": {
+              "num": 13,
+              "den": 240,
+              "rate": 5.42,
+              "ciLow": 1.25,
+              "ciHigh": 10
+            }
+          }
+        },
+        "full_scan": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankRate": 57.92,
+          "paraCorrect": 139,
+          "paraRate": 57.92,
+          "fp": 13,
+          "negDen": 240,
+          "fpRate": 5.42,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 139,
+              "den": 240,
+              "rate": 57.92,
+              "ciLow": 48.33,
+              "ciHigh": 66.67
+            },
+            "fpRate": {
+              "num": 13,
+              "den": 240,
+              "rate": 5.42,
+              "ciLow": 1.25,
+              "ciHigh": 10
+            }
+          }
+        },
+        "shortlist_213": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankRate": 57.92,
+          "paraCorrect": 139,
+          "paraRate": 57.92,
+          "fp": 13,
+          "negDen": 240,
+          "fpRate": 5.42,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 139,
+              "den": 240,
+              "rate": 57.92,
+              "ciLow": 48.33,
+              "ciHigh": 66.67
+            },
+            "fpRate": {
+              "num": 13,
+              "den": 240,
+              "rate": 5.42,
+              "ciLow": 1.25,
+              "ciHigh": 10
+            }
+          }
+        }
+      },
+      "13": {
+        "raw_ridge": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankRate": 0,
+          "paraCorrect": 62,
+          "paraRate": 25.83,
+          "fp": 68,
+          "negDen": 240,
+          "fpRate": 28.33,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 62,
+              "den": 240,
+              "rate": 25.83,
+              "ciLow": 17.5,
+              "ciHigh": 35
+            },
+            "fpRate": {
+              "num": 68,
+              "den": 240,
+              "rate": 28.33,
+              "ciLow": 21.25,
+              "ciHigh": 35.42
+            }
+          }
+        },
+        "exact_recovery": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankRate": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "fp": 0,
+          "negDen": 240,
+          "fpRate": 0,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "fpRate": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            }
+          }
+        },
+        "recent_12": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 0,
+          "paraDen": 240,
+          "paraCandRate": 0,
+          "condRankRate": 0,
+          "paraCorrect": 0,
+          "paraRate": 0,
+          "fp": 2,
+          "negDen": 240,
+          "fpRate": 0.83,
+          "ci": {
+            "paraCand": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "paraRecall": {
+              "num": 0,
+              "den": 240,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            },
+            "fpRate": {
+              "num": 2,
+              "den": 240,
+              "rate": 0.83,
+              "ciLow": 0,
+              "ciHigh": 2.08
+            }
+          }
+        },
+        "full_scan": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankRate": 57.92,
+          "paraCorrect": 139,
+          "paraRate": 57.92,
+          "fp": 13,
+          "negDen": 240,
+          "fpRate": 5.42,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 139,
+              "den": 240,
+              "rate": 57.92,
+              "ciLow": 48.33,
+              "ciHigh": 66.67
+            },
+            "fpRate": {
+              "num": 13,
+              "den": 240,
+              "rate": 5.42,
+              "ciLow": 1.25,
+              "ciHigh": 10
+            }
+          }
+        },
+        "shortlist_213": {
+          "targets": 120,
+          "exactCorrect": 120,
+          "exactRate": 100,
+          "paraCand": 240,
+          "paraDen": 240,
+          "paraCandRate": 100,
+          "condRankRate": 57.92,
+          "paraCorrect": 139,
+          "paraRate": 57.92,
+          "fp": 13,
+          "negDen": 240,
+          "fpRate": 5.42,
+          "ci": {
+            "paraCand": {
+              "num": 240,
+              "den": 240,
+              "rate": 100,
+              "ciLow": 100,
+              "ciHigh": 100
+            },
+            "paraRecall": {
+              "num": 139,
+              "den": 240,
+              "rate": 57.92,
+              "ciLow": 48.33,
+              "ciHigh": 66.67
+            },
+            "fpRate": {
+              "num": 13,
+              "den": 240,
+              "rate": 5.42,
+              "ciLow": 1.25,
+              "ciHigh": 10
+            }
+          }
+        }
+      }
+    },
+    "cliffDrop_recent12_12to13_paraCand": {
+      "diffPp": -100,
+      "ciLow": -100,
+      "ciHigh": -100
+    },
+    "cliffDrop_recent12_12to13_paraRecall": {
+      "diffPp": -57.92,
+      "ciLow": -66.67,
+      "ciHigh": -48.33
+    },
+    "cliffGain_shortlistVsRecent12_at13_paraRecall": {
+      "diffPp": 57.92,
+      "ciLow": 48.33,
+      "ciHigh": 66.67
+    }
+  },
+  "study1C": {
+    "naturalLabels": {
+      "total": 3000,
+      "rawArgmaxOk": 3000,
+      "rawArgmaxRate": 100,
+      "gatedOk": 2994,
+      "gatedRate": 99.8,
+      "rescuedOk": 6,
+      "rescuedRate": 0.2,
+      "finalExactOk": 3000,
+      "finalExactRate": 100,
+      "slices": {
+        "earliest200": {
+          "raw": 600,
+          "gated": 597,
+          "final": 600,
+          "n": 600,
+          "rawRate": 100,
+          "gatedRate": 99.5,
+          "finalRate": 100
+        },
+        "middle600": {
+          "raw": 1800,
+          "gated": 1797,
+          "final": 1800,
+          "n": 1800,
+          "rawRate": 100,
+          "gatedRate": 99.83,
+          "finalRate": 100
+        },
+        "latest200": {
+          "raw": 600,
+          "gated": 600,
+          "final": 600,
+          "n": 600,
+          "rawRate": 100,
+          "gatedRate": 100,
+          "finalRate": 100
+        }
+      },
+      "targetParaShortlist": 135,
+      "targetParaRecent12": 0,
+      "targetParaDen": 240,
+      "targetParaShortlistRate": 56.25
+    },
+    "arbitraryPersonalLabels": {
+      "total": 3000,
+      "rawArgmaxOk": 2515,
+      "rawArgmaxRate": 83.83,
+      "gatedOk": 1871,
+      "gatedRate": 62.37,
+      "rescuedOk": 1129,
+      "rescuedRate": 37.63,
+      "finalExactOk": 3000,
+      "finalExactRate": 100,
+      "slices": {
+        "earliest200": {
+          "raw": 505,
+          "gated": 370,
+          "final": 600,
+          "n": 600,
+          "rawRate": 84.17,
+          "gatedRate": 61.67,
+          "finalRate": 100
+        },
+        "middle600": {
+          "raw": 1509,
+          "gated": 1117,
+          "final": 1800,
+          "n": 1800,
+          "rawRate": 83.83,
+          "gatedRate": 62.06,
+          "finalRate": 100
+        },
+        "latest200": {
+          "raw": 501,
+          "gated": 384,
+          "final": 600,
+          "n": 600,
+          "rawRate": 83.5,
+          "gatedRate": 64,
+          "finalRate": 100
+        }
+      },
+      "targetParaShortlist": 135,
+      "targetParaRecent12": 0,
+      "targetParaDen": 240,
+      "targetParaShortlistRate": 56.25
+    }
+  },
+  "study1D": {
+    "kSweep": [
+      {
+        "label": "K=4 hybrid",
+        "k": 4,
+        "lexSlots": 1,
+        "paraCand": 79,
+        "paraDen": 80,
+        "paraCandRate": 98.75,
+        "paraOk": 45,
+        "paraRate": 56.25,
+        "fp": 6,
+        "negDen": 80,
+        "fpRate": 7.5
+      },
+      {
+        "label": "K=8 hybrid",
+        "k": 8,
+        "lexSlots": 2,
+        "paraCand": 80,
+        "paraDen": 80,
+        "paraCandRate": 100,
+        "paraOk": 45,
+        "paraRate": 56.25,
+        "fp": 6,
+        "negDen": 80,
+        "fpRate": 7.5
+      },
+      {
+        "label": "K=12 hybrid",
+        "k": 12,
+        "lexSlots": 3,
+        "paraCand": 80,
+        "paraDen": 80,
+        "paraCandRate": 100,
+        "paraOk": 45,
+        "paraRate": 56.25,
+        "fp": 6,
+        "negDen": 80,
+        "fpRate": 7.5
+      },
+      {
+        "label": "K=16 dense-only",
+        "k": 16,
+        "lexSlots": 0,
+        "paraCand": 80,
+        "paraDen": 80,
+        "paraCandRate": 100,
+        "paraOk": 45,
+        "paraRate": 56.25,
+        "fp": 6,
+        "negDen": 80,
+        "fpRate": 7.5
+      },
+      {
+        "label": "K=16 hybrid (default)",
+        "k": 16,
+        "lexSlots": 4,
+        "paraCand": 80,
+        "paraDen": 80,
+        "paraCandRate": 100,
+        "paraOk": 45,
+        "paraRate": 56.25,
+        "fp": 6,
+        "negDen": 80,
+        "fpRate": 7.5
+      },
+      {
+        "label": "K=24 hybrid",
+        "k": 24,
+        "lexSlots": 4,
+        "paraCand": 80,
+        "paraDen": 80,
+        "paraCandRate": 100,
+        "paraOk": 45,
+        "paraRate": 56.25,
+        "fp": 6,
+        "negDen": 80,
+        "fpRate": 7.5
+      },
+      {
+        "label": "K=32 hybrid",
+        "k": 32,
+        "lexSlots": 6,
+        "paraCand": 80,
+        "paraDen": 80,
+        "paraCandRate": 100,
+        "paraOk": 45,
+        "paraRate": 56.25,
+        "fp": 6,
+        "negDen": 80,
+        "fpRate": 7.5
+      }
+    ]
+  },
+  "study2": {
+    "isolated": {
+      "poolSize": 1,
+      "pos_only": [
+        {
+          "n": 1,
+          "offeredPos": 25,
+          "acceptedPos": 25,
+          "offeredNeg": 0,
+          "acceptedNeg": 0,
+          "testPosOk": 30,
+          "testPosDen": 50,
+          "testPosRate": 60,
+          "testFoilFP": 10,
+          "testFoilDen": 50,
+          "testFoilFPRate": 20,
+          "wrongSource": 0,
+          "ci": {
+            "testPos": {
+              "num": 30,
+              "den": 50,
+              "rate": 60,
+              "ciLow": 46,
+              "ciHigh": 74
+            },
+            "testFoilFP": {
+              "num": 10,
+              "den": 50,
+              "rate": 20,
+              "ciLow": 8,
+              "ciHigh": 32
+            }
+          }
+        },
+        {
+          "n": 3,
+          "offeredPos": 75,
+          "acceptedPos": 73,
+          "offeredNeg": 0,
+          "acceptedNeg": 0,
+          "testPosOk": 41,
+          "testPosDen": 50,
+          "testPosRate": 82,
+          "testFoilFP": 18,
+          "testFoilDen": 50,
+          "testFoilFPRate": 36,
+          "wrongSource": 0,
+          "ci": {
+            "testPos": {
+              "num": 41,
+              "den": 50,
+              "rate": 82,
+              "ciLow": 70,
+              "ciHigh": 92
+            },
+            "testFoilFP": {
+              "num": 18,
+              "den": 50,
+              "rate": 36,
+              "ciLow": 18,
+              "ciHigh": 54
+            }
+          }
+        },
+        {
+          "n": 5,
+          "offeredPos": 125,
+          "acceptedPos": 120,
+          "offeredNeg": 0,
+          "acceptedNeg": 0,
+          "testPosOk": 42,
+          "testPosDen": 50,
+          "testPosRate": 84,
+          "testFoilFP": 19,
+          "testFoilDen": 50,
+          "testFoilFPRate": 38,
+          "wrongSource": 0,
+          "ci": {
+            "testPos": {
+              "num": 42,
+              "den": 50,
+              "rate": 84,
+              "ciLow": 74,
+              "ciHigh": 92
+            },
+            "testFoilFP": {
+              "num": 19,
+              "den": 50,
+              "rate": 38,
+              "ciLow": 22,
+              "ciHigh": 56
+            }
+          }
+        }
+      ],
+      "paired_pos_neg": [
+        {
+          "n": 1,
+          "offeredPos": 25,
+          "acceptedPos": 25,
+          "offeredNeg": 0,
+          "acceptedNeg": 0,
+          "testPosOk": 30,
+          "testPosDen": 50,
+          "testPosRate": 60,
+          "testFoilFP": 10,
+          "testFoilDen": 50,
+          "testFoilFPRate": 20,
+          "wrongSource": 0,
+          "ci": {
+            "testPos": {
+              "num": 30,
+              "den": 50,
+              "rate": 60,
+              "ciLow": 46,
+              "ciHigh": 74
+            },
+            "testFoilFP": {
+              "num": 10,
+              "den": 50,
+              "rate": 20,
+              "ciLow": 8,
+              "ciHigh": 32
+            }
+          }
+        },
+        {
+          "n": 3,
+          "offeredPos": 75,
+          "acceptedPos": 73,
+          "offeredNeg": 50,
+          "acceptedNeg": 50,
+          "testPosOk": 37,
+          "testPosDen": 50,
+          "testPosRate": 74,
+          "testFoilFP": 3,
+          "testFoilDen": 50,
+          "testFoilFPRate": 6,
+          "wrongSource": 0,
+          "ci": {
+            "testPos": {
+              "num": 37,
+              "den": 50,
+              "rate": 74,
+              "ciLow": 60,
+              "ciHigh": 88
+            },
+            "testFoilFP": {
+              "num": 3,
+              "den": 50,
+              "rate": 6,
+              "ciLow": 0,
+              "ciHigh": 14
+            }
+          }
+        },
+        {
+          "n": 5,
+          "offeredPos": 125,
+          "acceptedPos": 120,
+          "offeredNeg": 100,
+          "acceptedNeg": 100,
+          "testPosOk": 36,
+          "testPosDen": 50,
+          "testPosRate": 72,
+          "testFoilFP": 0,
+          "testFoilDen": 50,
+          "testFoilFPRate": 0,
+          "wrongSource": 0,
+          "ci": {
+            "testPos": {
+              "num": 36,
+              "den": 50,
+              "rate": 72,
+              "ciLow": 58,
+              "ciHigh": 86
+            },
+            "testFoilFP": {
+              "num": 0,
+              "den": 50,
+              "rate": 0,
+              "ciLow": 0,
+              "ciHigh": 0
+            }
+          }
+        }
+      ],
+      "pairedDiffAt5": {
+        "testPosDiff": {
+          "diffPp": -12,
+          "ciLow": -22,
+          "ciHigh": -2
+        },
+        "testFoilFPDiff": {
+          "diffPp": -38,
+          "ciLow": -56,
+          "ciHigh": -22
+        }
+      }
+    },
+    "pool300": {
+      "poolSize": 300,
+      "pos_only": [
+        {
+          "n": 1,
+          "offeredPos": 25,
+          "acceptedPos": 25,
+          "offeredNeg": 0,
+          "acceptedNeg": 0,
+          "testPosOk": 30,
+          "testPosDen": 50,
+          "testPosRate": 60,
+          "testFoilFP": 11,
+          "testFoilDen": 50,
+          "testFoilFPRate": 22,
+          "wrongSource": 2,
+          "ci": {
+            "testPos": {
+              "num": 30,
+              "den": 50,
+              "rate": 60,
+              "ciLow": 46,
+              "ciHigh": 74
+            },
+            "testFoilFP": {
+              "num": 11,
+              "den": 50,
+              "rate": 22,
+              "ciLow": 10,
+              "ciHigh": 36
+            }
+          }
+        },
+        {
+          "n": 3,
+          "offeredPos": 75,
+          "acceptedPos": 73,
+          "offeredNeg": 0,
+          "acceptedNeg": 0,
+          "testPosOk": 41,
+          "testPosDen": 50,
+          "testPosRate": 82,
+          "testFoilFP": 19,
+          "testFoilDen": 50,
+          "testFoilFPRate": 38,
+          "wrongSource": 2,
+          "ci": {
+            "testPos": {
+              "num": 41,
+              "den": 50,
+              "rate": 82,
+              "ciLow": 70,
+              "ciHigh": 92
+            },
+            "testFoilFP": {
+              "num": 19,
+              "den": 50,
+              "rate": 38,
+              "ciLow": 22,
+              "ciHigh": 56
+            }
+          }
+        },
+        {
+          "n": 5,
+          "offeredPos": 125,
+          "acceptedPos": 120,
+          "offeredNeg": 0,
+          "acceptedNeg": 0,
+          "testPosOk": 42,
+          "testPosDen": 50,
+          "testPosRate": 84,
+          "testFoilFP": 20,
+          "testFoilDen": 50,
+          "testFoilFPRate": 40,
+          "wrongSource": 1,
+          "ci": {
+            "testPos": {
+              "num": 42,
+              "den": 50,
+              "rate": 84,
+              "ciLow": 74,
+              "ciHigh": 92
+            },
+            "testFoilFP": {
+              "num": 20,
+              "den": 50,
+              "rate": 40,
+              "ciLow": 24,
+              "ciHigh": 58
+            }
+          }
+        }
+      ],
+      "paired_pos_neg": [
+        {
+          "n": 1,
+          "offeredPos": 25,
+          "acceptedPos": 25,
+          "offeredNeg": 0,
+          "acceptedNeg": 0,
+          "testPosOk": 30,
+          "testPosDen": 50,
+          "testPosRate": 60,
+          "testFoilFP": 11,
+          "testFoilDen": 50,
+          "testFoilFPRate": 22,
+          "wrongSource": 2,
+          "ci": {
+            "testPos": {
+              "num": 30,
+              "den": 50,
+              "rate": 60,
+              "ciLow": 46,
+              "ciHigh": 74
+            },
+            "testFoilFP": {
+              "num": 11,
+              "den": 50,
+              "rate": 22,
+              "ciLow": 10,
+              "ciHigh": 36
+            }
+          }
+        },
+        {
+          "n": 3,
+          "offeredPos": 75,
+          "acceptedPos": 73,
+          "offeredNeg": 50,
+          "acceptedNeg": 50,
+          "testPosOk": 37,
+          "testPosDen": 50,
+          "testPosRate": 74,
+          "testFoilFP": 4,
+          "testFoilDen": 50,
+          "testFoilFPRate": 8,
+          "wrongSource": 2,
+          "ci": {
+            "testPos": {
+              "num": 37,
+              "den": 50,
+              "rate": 74,
+              "ciLow": 60,
+              "ciHigh": 88
+            },
+            "testFoilFP": {
+              "num": 4,
+              "den": 50,
+              "rate": 8,
+              "ciLow": 2,
+              "ciHigh": 16
+            }
+          }
+        },
+        {
+          "n": 5,
+          "offeredPos": 125,
+          "acceptedPos": 120,
+          "offeredNeg": 100,
+          "acceptedNeg": 100,
+          "testPosOk": 36,
+          "testPosDen": 50,
+          "testPosRate": 72,
+          "testFoilFP": 1,
+          "testFoilDen": 50,
+          "testFoilFPRate": 2,
+          "wrongSource": 1,
+          "ci": {
+            "testPos": {
+              "num": 36,
+              "den": 50,
+              "rate": 72,
+              "ciLow": 58,
+              "ciHigh": 86
+            },
+            "testFoilFP": {
+              "num": 1,
+              "den": 50,
+              "rate": 2,
+              "ciLow": 0,
+              "ciHigh": 6
+            }
+          }
+        }
+      ],
+      "pairedDiffAt5": {
+        "testPosDiff": {
+          "diffPp": -12,
+          "ciLow": -22,
+          "ciHigh": -2
+        },
+        "testFoilFPDiff": {
+          "diffPp": -38,
+          "ciLow": -56,
+          "ciHigh": -22
+        }
+      }
+    },
+    "locality": {
+      "scoped213": {
+        "poolSize": 300,
+        "correctedFamilies": 25,
+        "targetBaselineFPs": 20,
+        "targetFixedFPs": 19,
+        "targetFixRate": 95,
+        "targetBaselinePos": 42,
+        "targetRetainedPos": 36,
+        "targetPosRetentionRate": 85.71,
+        "siblingPriorExactChecks": 600,
+        "siblingExactLost": 0,
+        "siblingPriorPosChecks": 1008,
+        "siblingPosLost": 0,
+        "siblingTotalCollateralDamage": 0,
+        "siblingCollateralRate": 0,
+        "siblingNewFPs": 0,
+        "siblingFoilChecks": 1200,
+        "localityTraces": []
+      },
+      "globalPoolAblation": {
+        "poolSize": 300,
+        "correctedFamilies": 25,
+        "targetBaselineFPs": 20,
+        "targetFixedFPs": 20,
+        "targetFixRate": 100,
+        "targetBaselinePos": 42,
+        "targetRetainedPos": 36,
+        "targetPosRetentionRate": 85.71,
+        "siblingPriorExactChecks": 600,
+        "siblingExactLost": 0,
+        "siblingPriorPosChecks": 1008,
+        "siblingPosLost": 0,
+        "siblingTotalCollateralDamage": 0,
+        "siblingCollateralRate": 0,
+        "siblingNewFPs": 0,
+        "siblingFoilChecks": 1200,
+        "localityTraces": []
+      }
+    },
+    "exposedTransfer29Reference": [
+      {
+        "n": 1,
+        "offered": 16,
+        "approved": 16,
+        "testOk": 12,
+        "total": 16,
+        "foilFP": 2
+      },
+      {
+        "n": 3,
+        "offered": 48,
+        "approved": 47,
+        "testOk": 14,
+        "total": 16,
+        "foilFP": 6
+      },
+      {
+        "n": 5,
+        "offered": 80,
+        "approved": 77,
+        "testOk": 15,
+        "total": 16,
+        "foilFP": 8
+      }
+    ]
+  },
+  "study3": {
+    "n1000DeleteCheck": {
+      "deletedPositions": [
+        1,
+        500,
+        1000
+      ],
+      "remainingLessons": 997,
+      "tailNonZeroBytes": 0,
+      "exactMatchWithNeverSeenControl": true,
+      "ghostShortlistHits": 0,
+      "auditDigest": "f91b439fe0520f04"
+    },
+    "statefulLifecycleCheck": {
+      "initialLessons": 25,
+      "changeAndUndoExactRestored": true,
+      "restartDigestMatch": true,
+      "forgottenPositions": [
+        1,
+        13,
+        25
+      ],
+      "remainingLessons": 22,
+      "tailNonZeroBytes": 0,
+      "statefulGhostCitations": 0,
+      "ridgeWeightNormMatch": true,
+      "exactMatchWithCleanControl": true
+    }
+  }
+}
