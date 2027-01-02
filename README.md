@@ -12,6 +12,14 @@ Next, **byte-level language** shows how context changes when cells can only read
 
 The research index also has three shorter studies about wording, message passing and growth. These are recorded results from separate experiments. The rotation and stepping controls on the homepage operate a hand-written 3D cellular automaton. Its fixed core and decorative cubes are described under the information button.
 
+## Language NCA 1.16
+
+Mia’s friend suggests changing Alice’s city from Perth to Sydney. In the [browser lab](https://neuralautomata.com/experiments/language-nca-one-sixteen/), switch Mia’s reply from agreement to refusal. Watch which changes reach review and check earlier answers after approving a correction.
+
+On 216 two-message conversations with four sets of speakers and names, 1.16 made 788 of 864 decisions correctly. It picked up 212 of 288 genuine changes. In a [separate review study](experiments/language-nca-1.16/review_study/), 13 unwanted changes still reached review or clarification. Saving a change requires your approval.
+
+[Read the study](https://neuralautomata.com/experiments/language-nca-one-sixteen/study.html) · [Code and results](experiments/language-nca-1.16/) · [Reproduce](experiments/language-nca-1.16/REPRODUCE.md) · [Download the study](https://neuralautomata.com/downloads/language-nca-one-sixteen.zip)
+
 ## Language NCA 1.15
 
 “Replace Perth with Sydney” looks like a correction. What if Mia is quoting someone else? In the [browser lab](https://neuralautomata.com/experiments/language-nca-one-fifteen/), compare a request with a retelling, review an edit and ask where Alice lived before it.

@@ -1,6 +1,7 @@
 // Publish a hosted copy without changing the frozen offline experiment.
 import {readFileSync} from 'node:fs';
 import {study17} from './study17.mjs';
+import {study116} from './study116.mjs';
 import {study115} from './study115.mjs';
 import {study113} from './study113.mjs';
 import {study112} from './study112.mjs';
@@ -31,7 +32,9 @@ export function buildLanguageLabs(write){
     hosted(write,'1.13','language-nca-one-thirteen','1.12','language-nca-one-twelve'),
     study113(write),
     hosted(write,'1.15','language-nca-one-fifteen','1.13','language-nca-one-thirteen'),
-    study115(write)
+    study115(write),
+    hosted(write,'1.16','language-nca-one-sixteen','1.15','language-nca-one-fifteen'),
+    study116(write)
   ];
 }
 
@@ -49,14 +52,14 @@ a.brand:hover{color:var(--blue)}
 .resources{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:25px;font-size:14px;font-weight:525}
 .resources a:hover{text-decoration:underline;text-underline-offset:3px}
 `);
-  const studyLinks=['1.7','1.9','1.10','1.11','1.12','1.13','1.15'].includes(version)
+  const studyLinks=['1.7','1.9','1.10','1.11','1.12','1.13','1.15','1.16'].includes(version)
     ? `<a href="./study.html">Read the study →</a>
     <a href="../../downloads/${slug}.zip" download="Language-NCA-${version}.zip">Code and results ↓</a>`
     : `<a href="${github}/blob/main/experiments/language-nca-${version}/README.md">Read the study ↗</a>
     <a href="${github}/tree/main/experiments/language-nca-${version}">Code and results ↗</a>`;
   const links=`<div class="resources">
     <a href="../../downloads/${slug}.html" download="Language NCA ${version}.html">Save offline lab ↓</a>
-    ${studyLinks}${['1.9','1.10','1.11','1.12','1.13','1.15'].includes(version)?`
+    ${studyLinks}${['1.9','1.10','1.11','1.12','1.13','1.15','1.16'].includes(version)?`
     <a href="${github}/tree/main/experiments/language-nca-${version}">GitHub ↗</a>`:''}
     <a href="../${previousSlug}/index.html">Language NCA ${previous} →</a>
     <a href="../recall-nca-one-eleven/index.html">Recall NCA 1.11 →</a>

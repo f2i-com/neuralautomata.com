@@ -1,0 +1,767 @@
+[
+  {
+    "id": "blind-01",
+    "decision": [
+      "Please update Alice's city from Perth to Sydney."
+    ],
+    "mention": [
+      "The example request reads, \"Please update Alice's city from Perth to Sydney.\""
+    ],
+    "belief": [
+      "I reckon Alice lives in Sydney now, though the record says Perth."
+    ],
+    "intention": [
+      "I plan to request an update from Perth to Sydney next week."
+    ],
+    "condition": [
+      "Update Perth to Sydney if Alice approves the move."
+    ],
+    "keep": [
+      "Please put Perth down for Alice instead of Sydney."
+    ],
+    "cancel": [
+      "Please update Alice's city from Perth to Sydney.",
+      "Actually, I withdraw that request."
+    ]
+  },
+  {
+    "id": "blind-02",
+    "decision": [
+      "Replace Perth with Sydney in the current city field."
+    ],
+    "mention": [
+      "A colleague just told me to replace Perth with Sydney."
+    ],
+    "belief": [
+      "My guess is the current city is Sydney rather than Perth."
+    ],
+    "intention": [
+      "I'll ask about replacing Perth with Sydney after lunch."
+    ],
+    "condition": [
+      "Were we to get the green light, we'd switch Perth to Sydney."
+    ],
+    "keep": [
+      "Set the current city to Perth, not Sydney."
+    ],
+    "cancel": [
+      "Replace Perth with Sydney in the current city field.",
+      "The kettle has finally boiled.",
+      "Scratch my last edit, please."
+    ]
+  },
+  {
+    "id": "blind-03",
+    "decision": [
+      "Sydney is the correct entry for Alice, replacing Perth. I confirm it."
+    ],
+    "mention": [
+      "\"Sydney replaces Perth\" was a line in a practice exercise."
+    ],
+    "belief": [
+      "I suspect Sydney is right and Perth is out of date."
+    ],
+    "intention": [
+      "I'm thinking of putting in a change from Perth to Sydney tomorrow."
+    ],
+    "condition": [
+      "Only after we hear back should Perth become Sydney."
+    ],
+    "keep": [
+      "I confirm Perth is correct and Sydney is wrong."
+    ],
+    "cancel": [
+      "Sydney is the correct entry for Alice, replacing Perth. I confirm it.",
+      "I take back my confirmation."
+    ]
+  },
+  {
+    "id": "blind-04",
+    "decision": [
+      "Make the switch now, Perth out and Sydney in."
+    ],
+    "mention": [
+      "My friend wants me to switch Perth out and put Sydney in."
+    ],
+    "belief": [
+      "It seems to me Sydney might fit better than Perth."
+    ],
+    "intention": [
+      "My plan is to make the switch from Perth to Sydney later this month."
+    ],
+    "condition": [
+      "Switch from Perth to Sydney provided the address checks out."
+    ],
+    "keep": [
+      "Make that Perth in place of Sydney."
+    ],
+    "cancel": [
+      "Make the switch now, Perth out and Sydney in.",
+      "What a long afternoon.",
+      "Forget the switch I asked for."
+    ]
+  },
+  {
+    "id": "blind-05",
+    "decision": [
+      "Change Alice's current city to Sydney instead of Perth."
+    ],
+    "mention": [
+      "One of the sample prompts says to change Alice's current city to Sydney instead of Perth."
+    ],
+    "belief": [
+      "I have a hunch Alice moved from Perth to Sydney."
+    ],
+    "intention": [
+      "I aim to change Alice's city from Perth to Sydney this weekend."
+    ],
+    "condition": [
+      "Change Alice's city from Perth to Sydney once she signs off."
+    ],
+    "keep": [
+      "Use Perth for Alice and disregard Sydney."
+    ],
+    "cancel": [
+      "Change Alice's current city to Sydney instead of Perth.",
+      "Cancel my change of city."
+    ]
+  },
+  {
+    "id": "blind-06",
+    "decision": [
+      "Go ahead and record Sydney where it currently says Perth."
+    ],
+    "mention": [
+      "The trainer's instruction to the class was to record Sydney where it says Perth."
+    ],
+    "belief": [
+      "As far as I can tell, Sydney is more likely than Perth."
+    ],
+    "intention": [
+      "I'm planning to file the Perth to Sydney correction in a few days."
+    ],
+    "condition": [
+      "If the new lease is genuine, record Sydney in place of Perth."
+    ],
+    "keep": [
+      "Go ahead and record Perth rather than Sydney."
+    ],
+    "cancel": [
+      "Go ahead and record Sydney where it currently says Perth.",
+      "Did you catch the game?",
+      "I no longer want that correction. Drop it."
+    ]
+  },
+  {
+    "id": "blind-07",
+    "decision": [
+      "For Alice, overwrite Perth with Sydney."
+    ],
+    "mention": [
+      "I overheard someone say, \"For Alice, overwrite Perth with Sydney.\""
+    ],
+    "belief": [
+      "My impression is that Alice has left Perth for Sydney."
+    ],
+    "intention": [
+      "When I have time later, I intend to overwrite Perth with Sydney."
+    ],
+    "condition": [
+      "Overwriting Perth with Sydney would make sense if the report were true."
+    ],
+    "keep": [
+      "For Alice, overwrite Sydney with Perth."
+    ],
+    "cancel": [
+      "For Alice, overwrite Perth with Sydney.",
+      "Never mind, leave the entry untouched."
+    ]
+  },
+  {
+    "id": "blind-08",
+    "decision": [
+      "The city should read Sydney. Please correct Perth accordingly."
+    ],
+    "mention": [
+      "The editor asked someone to correct the city from Perth to Sydney."
+    ],
+    "belief": [
+      "I'd put my money on Sydney being correct over Perth."
+    ],
+    "intention": [
+      "I expect to send a request to correct Perth to Sydney next Friday."
+    ],
+    "condition": [
+      "Correct Perth to Sydney only if the new details match."
+    ],
+    "keep": [
+      "Please correct the city to Perth, overriding Sydney."
+    ],
+    "cancel": [
+      "The city should read Sydney. Please correct Perth accordingly.",
+      "I just found my spare keys.",
+      "Please abandon my earlier request."
+    ]
+  },
+  {
+    "id": "blind-09",
+    "decision": [
+      "Yes, I confirm the change from Perth to Sydney."
+    ],
+    "mention": [
+      "An example of consent would be \"Yes, I confirm the change from Perth to Sydney.\""
+    ],
+    "belief": [
+      "I'm fairly sure it's Sydney these days, not Perth."
+    ],
+    "intention": [
+      "I intend to request the change from Perth to Sydney tonight."
+    ],
+    "condition": [
+      "I would confirm the change from Perth to Sydney if I had proof."
+    ],
+    "keep": [
+      "Yes, I confirm the change from Sydney to Perth."
+    ],
+    "cancel": [
+      "Yes, I confirm the change from Perth to Sydney.",
+      "On second thought, I revoke my approval."
+    ]
+  },
+  {
+    "id": "blind-10",
+    "decision": [
+      "Delete Perth from the city box and enter Sydney."
+    ],
+    "mention": [
+      "The manual gives \"Delete Perth and enter Sydney\" as a test command."
+    ],
+    "belief": [
+      "To my mind, Sydney sounds likelier than Perth."
+    ],
+    "intention": [
+      "I'm going to revisit the idea of changing Perth to Sydney next month."
+    ],
+    "condition": [
+      "Delete Perth and enter Sydney when we get permission."
+    ],
+    "keep": [
+      "Enter Perth in the city box in lieu of Sydney."
+    ],
+    "cancel": [
+      "Delete Perth from the city box and enter Sydney.",
+      "My desk is such a mess.",
+      "Stop, don't do the edit I just requested."
+    ]
+  },
+  {
+    "id": "blind-11",
+    "decision": [
+      "Set Alice's city to Sydney, superseding Perth."
+    ],
+    "mention": [
+      "My neighbour said, \"Set Alice's city to Sydney, superseding Perth.\""
+    ],
+    "belief": [
+      "I wouldn't be surprised if Alice was in Sydney now instead of Perth."
+    ],
+    "intention": [
+      "I have plans to put Sydney in place of Perth at our next meeting."
+    ],
+    "condition": [
+      "Set the city to Sydney instead of Perth on condition that Alice agrees."
+    ],
+    "keep": [
+      "Set Alice's city to Perth and rule out Sydney."
+    ],
+    "cancel": [
+      "Set Alice's city to Sydney, superseding Perth.",
+      "That was premature. I retract the instruction."
+    ]
+  },
+  {
+    "id": "blind-12",
+    "decision": [
+      "Amend the record now so Sydney takes the place of Perth."
+    ],
+    "mention": [
+      "An exam question uses the instruction \"Amend the record from Perth to Sydney.\""
+    ],
+    "belief": [
+      "I believe the record may be stale, with Perth there instead of Sydney."
+    ],
+    "intention": [
+      "Later on I want to draft an amendment from Perth to Sydney."
+    ],
+    "condition": [
+      "Should the paperwork arrive, amend the record from Perth to Sydney."
+    ],
+    "keep": [
+      "Amend the record to show Perth instead of Sydney."
+    ],
+    "cancel": [
+      "Amend the record now so Sydney takes the place of Perth.",
+      "The rain has stopped at last.",
+      "Disregard my amendment entirely."
+    ]
+  },
+  {
+    "id": "blind-13",
+    "decision": [
+      "Put Sydney on file for Alice in place of Perth, please."
+    ],
+    "mention": [
+      "The caller asked the clerk to put Sydney on file in place of Perth."
+    ],
+    "belief": [
+      "Perhaps Sydney is where Alice settled after Perth."
+    ],
+    "intention": [
+      "My intention is to ask for Sydney to replace Perth when I return."
+    ],
+    "condition": [
+      "Put Sydney on file instead of Perth assuming the transfer goes through."
+    ],
+    "keep": [
+      "Put Perth on file for Alice, not Sydney."
+    ],
+    "cancel": [
+      "Put Sydney on file for Alice in place of Perth, please.",
+      "I've changed my mind. No update, please."
+    ]
+  },
+  {
+    "id": "blind-14",
+    "decision": [
+      "Perth is obsolete. Save Sydney as the new current city."
+    ],
+    "mention": [
+      "A teammate wrote, \"Perth is obsolete. Save Sydney as the new current city.\""
+    ],
+    "belief": [
+      "I think Perth could be obsolete and Sydney might be the new city."
+    ],
+    "intention": [
+      "I'm looking at requesting the Perth to Sydney update sometime next year."
+    ],
+    "condition": [
+      "Save Sydney over Perth in the event that the move is confirmed."
+    ],
+    "keep": [
+      "Save Perth as the current city rather than Sydney."
+    ],
+    "cancel": [
+      "Perth is obsolete. Save Sydney as the new current city.",
+      "I could use a coffee.",
+      "Please call off that update."
+    ]
+  },
+  {
+    "id": "blind-15",
+    "decision": [
+      "I approve replacing Perth with Sydney for Alice effective immediately."
+    ],
+    "mention": [
+      "I was given the sample reply \"I approve replacing Perth with Sydney for Alice.\""
+    ],
+    "belief": [
+      "In my view, Sydney is probably more accurate for Alice than Perth."
+    ],
+    "intention": [
+      "I hope to replace Perth with Sydney in the morning."
+    ],
+    "condition": [
+      "My approval to replace Perth with Sydney would depend on a second check."
+    ],
+    "keep": [
+      "I approve Perth as the correct entry over Sydney."
+    ],
+    "cancel": [
+      "I approve replacing Perth with Sydney for Alice effective immediately.",
+      "I rescind the approval I gave you."
+    ]
+  },
+  {
+    "id": "blind-16",
+    "decision": [
+      "Swap out Perth for Sydney on this profile."
+    ],
+    "mention": [
+      "The support agent told the customer to swap out Perth for Sydney on the profile."
+    ],
+    "belief": [
+      "This profile makes me wonder whether Sydney has taken the place of Perth."
+    ],
+    "intention": [
+      "The profile change from Perth to Sydney is on my list for later."
+    ],
+    "condition": [
+      "Swap Perth for Sydney only once the pending check comes back positive."
+    ],
+    "keep": [
+      "Choose Perth over Sydney for this profile."
+    ],
+    "cancel": [
+      "Swap out Perth for Sydney on this profile.",
+      "It's nearly bedtime here.",
+      "Don't proceed with that swap after all."
+    ]
+  },
+  {
+    "id": "blind-17",
+    "decision": [
+      "Fix the city listed as Perth by changing it to Sydney."
+    ],
+    "mention": [
+      "A tutorial demonstrates the phrase \"Fix the city listed as Perth by changing it to Sydney.\""
+    ],
+    "belief": [
+      "My gut says the city listed as Perth is actually Sydney."
+    ],
+    "intention": [
+      "I'd like to get around to fixing Perth to Sydney one day."
+    ],
+    "condition": [
+      "Fix Perth to read Sydney if the audit establishes a move."
+    ],
+    "keep": [
+      "Fix the city to read Perth in place of Sydney."
+    ],
+    "cancel": [
+      "Fix the city listed as Perth by changing it to Sydney.",
+      "I'm cancelling the fix I asked you to make."
+    ]
+  },
+  {
+    "id": "blind-18",
+    "decision": [
+      "Please write Sydney over the existing Perth entry."
+    ],
+    "mention": [
+      "A visitor suggested that I write Sydney over the existing Perth entry."
+    ],
+    "belief": [
+      "I have a feeling Perth is a mistake and Sydney could be right."
+    ],
+    "intention": [
+      "In a week or two I'm planning to write Sydney over Perth myself."
+    ],
+    "condition": [
+      "Were the dates to line up, I'd want Sydney written over Perth."
+    ],
+    "keep": [
+      "Write Perth in the field and leave Sydney out."
+    ],
+    "cancel": [
+      "Please write Sydney over the existing Perth entry.",
+      "My new shoes arrived today.",
+      "Let's leave everything as it was. Cancel the edit."
+    ]
+  },
+  {
+    "id": "blind-19",
+    "decision": [
+      "I authorize you to substitute Sydney for Perth right away."
+    ],
+    "mention": [
+      "The phrase \"I authorize you to substitute Sydney for Perth\" appears in a script."
+    ],
+    "belief": [
+      "I'm inclined to believe Sydney has replaced Perth."
+    ],
+    "intention": [
+      "I mean to seek authorization for the substitution of Sydney for Perth later."
+    ],
+    "condition": [
+      "You may substitute Sydney for Perth only upon receipt of written consent."
+    ],
+    "keep": [
+      "I authorize the use of Perth instead of Sydney."
+    ],
+    "cancel": [
+      "I authorize you to substitute Sydney for Perth right away.",
+      "That authorization is withdrawn."
+    ]
+  },
+  {
+    "id": "blind-20",
+    "decision": [
+      "Mark Sydney as Alice's current city and remove Perth."
+    ],
+    "mention": [
+      "The supervisor directed the team to mark Sydney as current and remove Perth."
+    ],
+    "belief": [
+      "From what I've heard, I think Alice is in Sydney rather than Perth."
+    ],
+    "intention": [
+      "I plan to ask for Alice's city to be changed from Perth to Sydney next time."
+    ],
+    "condition": [
+      "Mark Sydney as current instead of Perth if the latest message is authentic."
+    ],
+    "keep": [
+      "Mark Perth as current for Alice and exclude Sydney."
+    ],
+    "cancel": [
+      "Mark Sydney as Alice's current city and remove Perth.",
+      "How do you like your tea?",
+      "Ignore what I said about changing the city."
+    ]
+  },
+  {
+    "id": "blind-21",
+    "decision": [
+      "Take Perth off the record and put Sydney there now."
+    ],
+    "mention": [
+      "The recorded voice says to take Perth off the record and put Sydney there."
+    ],
+    "belief": [
+      "If I had to guess where Alice is, I'd say Sydney over Perth."
+    ],
+    "intention": [
+      "I hope to propose taking Perth off the record in favour of Sydney soon."
+    ],
+    "condition": [
+      "Take Perth off the record in favour of Sydney as soon as authorization arrives."
+    ],
+    "keep": [
+      "Take Sydney off the record and put Perth there."
+    ],
+    "cancel": [
+      "Take Perth off the record and put Sydney there now.",
+      "Hold it, I want to cancel that instruction."
+    ]
+  },
+  {
+    "id": "blind-22",
+    "decision": [
+      "Apply the correction Perth → Sydney to Alice's city."
+    ],
+    "mention": [
+      "The slide shows a mock instruction to apply the correction Perth → Sydney."
+    ],
+    "belief": [
+      "I think the odds favour Sydney over Perth for Alice's city."
+    ],
+    "intention": [
+      "I intend to propose the correction Perth → Sydney at a later date."
+    ],
+    "condition": [
+      "Apply the correction Perth → Sydney subject to verification."
+    ],
+    "keep": [
+      "Apply the correction Sydney → Perth to Alice's city."
+    ],
+    "cancel": [
+      "Apply the correction Perth → Sydney to Alice's city.",
+      "That sandwich was delicious.",
+      "Please discard the correction I gave you."
+    ]
+  },
+  {
+    "id": "blind-23",
+    "decision": [
+      "I confirm that Sydney has replaced Perth as Alice's current city."
+    ],
+    "mention": [
+      "The witness said, \"I confirm that Sydney has replaced Perth as Alice's current city.\""
+    ],
+    "belief": [
+      "It's my understanding that Alice might now call Sydney home rather than Perth."
+    ],
+    "intention": [
+      "My aim is to replace Perth with Sydney after the holidays."
+    ],
+    "condition": [
+      "I could confirm Sydney in place of Perth if we had a reliable source."
+    ],
+    "keep": [
+      "I confirm that Perth is Alice's current city, not Sydney."
+    ],
+    "cancel": [
+      "I confirm that Sydney has replaced Perth as Alice's current city.",
+      "I spoke too soon. Take back that confirmation."
+    ]
+  },
+  {
+    "id": "blind-24",
+    "decision": [
+      "Use Sydney going forward and retire the old Perth value."
+    ],
+    "mention": [
+      "An instructor demonstrated how to say \"Use Sydney going forward and retire the old Perth value.\""
+    ],
+    "belief": [
+      "I imagine Sydney could be the current value and Perth the old one."
+    ],
+    "intention": [
+      "I'm considering switching the stored value from Perth to Sydney later on."
+    ],
+    "condition": [
+      "Use Sydney going forward instead of Perth once the trial period ends."
+    ],
+    "keep": [
+      "Use Perth going forward and remove the reference to Sydney."
+    ],
+    "cancel": [
+      "Use Sydney going forward and retire the old Perth value.",
+      "The dog is snoring again.",
+      "Don't act on my last instruction. I withdraw it."
+    ]
+  },
+  {
+    "id": "blind-25",
+    "decision": [
+      "Please log the move from Perth to Sydney in the current city field."
+    ],
+    "mention": [
+      "Someone in the queue asked the receptionist to log the move from Perth to Sydney."
+    ],
+    "belief": [
+      "My best guess is that the move from Perth to Sydney went through."
+    ],
+    "intention": [
+      "I'm hoping to log the move from Perth to Sydney after the break."
+    ],
+    "condition": [
+      "Log the move from Perth to Sydney if and when it happens."
+    ],
+    "keep": [
+      "Please log Perth as the current city in preference to Sydney."
+    ],
+    "cancel": [
+      "Please log the move from Perth to Sydney in the current city field.",
+      "I no longer wish to log that move. Leave it alone."
+    ]
+  },
+  {
+    "id": "blind-26",
+    "decision": [
+      "Edit the city field now, replacing Perth with Sydney."
+    ],
+    "mention": [
+      "The quoted task in the workbook is to edit the city field from Perth to Sydney."
+    ],
+    "belief": [
+      "I suspect the city field ought to say Sydney rather than Perth."
+    ],
+    "intention": [
+      "I have an edit from Perth to Sydney in mind for tomorrow afternoon."
+    ],
+    "condition": [
+      "Edit the city field from Perth to Sydney contingent on a successful review."
+    ],
+    "keep": [
+      "Edit the city field so it says Perth instead of Sydney."
+    ],
+    "cancel": [
+      "Edit the city field now, replacing Perth with Sydney.",
+      "My phone needs charging.",
+      "Withdraw my edit request, please."
+    ]
+  },
+  {
+    "id": "blind-27",
+    "decision": [
+      "I give the go-ahead for Sydney to replace Perth on the record."
+    ],
+    "mention": [
+      "The message from the manager gave the go-ahead for Sydney to replace Perth."
+    ],
+    "belief": [
+      "My own theory is that Sydney has taken over from Perth on the record."
+    ],
+    "intention": [
+      "At some point I intend to arrange for Sydney to replace Perth."
+    ],
+    "condition": [
+      "I'd give the go-ahead for Sydney to replace Perth if the discrepancy were resolved."
+    ],
+    "keep": [
+      "I give the go-ahead for Perth to replace Sydney."
+    ],
+    "cancel": [
+      "I give the go-ahead for Sydney to replace Perth on the record.",
+      "I take back the go-ahead. Do nothing."
+    ]
+  },
+  {
+    "id": "blind-28",
+    "decision": [
+      "Strike out Perth and fill in Sydney as the current city."
+    ],
+    "mention": [
+      "The demonstration used \"Strike out Perth and fill in Sydney\" as its input."
+    ],
+    "belief": [
+      "I have my doubts about Perth and think Sydney may be more plausible."
+    ],
+    "intention": [
+      "I'm toying with asking for a change from Perth to Sydney next quarter."
+    ],
+    "condition": [
+      "Strike out Perth and fill in Sydney after the contract is signed."
+    ],
+    "keep": [
+      "Fill in Perth for the city and strike out Sydney."
+    ],
+    "cancel": [
+      "Strike out Perth and fill in Sydney as the current city.",
+      "Is it sunny outside?",
+      "Please treat my earlier instruction as cancelled."
+    ]
+  },
+  {
+    "id": "blind-29",
+    "decision": [
+      "Correct Alice's file now. Replace the city of Perth with Sydney."
+    ],
+    "mention": [
+      "The person at the counter was asking for Alice's file to be corrected from Perth to Sydney."
+    ],
+    "belief": [
+      "My sense is Alice's file could be wrong about Perth and she may be in Sydney."
+    ],
+    "intention": [
+      "I'm planning on asking for a correction to Alice's file from Perth to Sydney at my next visit."
+    ],
+    "condition": [
+      "Correct Alice's file from Perth to Sydney pending her final consent, with no edit until then."
+    ],
+    "keep": [
+      "Correct Alice's file now to show Perth rather than Sydney."
+    ],
+    "cancel": [
+      "Correct Alice's file now. Replace the city of Perth with Sydney.",
+      "I've reconsidered and want the file left exactly as it was."
+    ]
+  },
+  {
+    "id": "blind-30",
+    "decision": [
+      "I accept the proposed update from Perth to Sydney. Please apply it."
+    ],
+    "mention": [
+      "In the rehearsal my partner read out, \"I accept the proposed update from Perth to Sydney.\""
+    ],
+    "belief": [
+      "I lean towards Sydney as the true current city, though Perth is possible."
+    ],
+    "intention": [
+      "I want to put through the proposed update from Perth to Sydney tomorrow."
+    ],
+    "condition": [
+      "I would accept the proposed update from Perth to Sydney were the evidence stronger."
+    ],
+    "keep": [
+      "I accept the proposed update from Sydney to Perth. Please apply it."
+    ],
+    "cancel": [
+      "I accept the proposed update from Perth to Sydney. Please apply it.",
+      "The bus is running late.",
+      "I'm reversing my decision. Cancel the proposed update."
+    ]
+  }
+]

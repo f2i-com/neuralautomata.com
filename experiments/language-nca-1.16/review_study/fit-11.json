@@ -1,0 +1,83 @@
+{
+  "seed": 11,
+  "n": 49152,
+  "counts": {
+    "2 turns label 0": 10473,
+    "1 turns label 1": 9297,
+    "1 turns label 0": 11381,
+    "3 turns label 1": 4175,
+    "3 turns label 0": 8255,
+    "2 turns label 1": 5571
+  },
+  "stream": "db7e0ad0c1fe5445f020b2925e94ccd1634f93cc9f235110c80b922f74be3e65",
+  "epochs": 4,
+  "batch": 192,
+  "curve": [
+    {
+      "epoch": 1,
+      "loss": 0.14753365516662598,
+      "correct": 45644
+    },
+    {
+      "epoch": 2,
+      "loss": 0.022974826395511627,
+      "correct": 48788
+    },
+    {
+      "epoch": 3,
+      "loss": 0.01440577395260334,
+      "correct": 48939
+    },
+    {
+      "epoch": 4,
+      "loss": 0.012281699106097221,
+      "correct": 48969
+    }
+  ],
+  "parameters": 205521,
+  "width": 64,
+  "shapes": {
+    "embed.weight": [
+      4096,
+      40
+    ],
+    "local.0.weight": [
+      64,
+      40,
+      5
+    ],
+    "local.0.bias": [
+      64
+    ],
+    "local.2.weight": [
+      64,
+      64,
+      3
+    ],
+    "local.2.bias": [
+      64
+    ],
+    "history.weight_ih_l0": [
+      144,
+      64
+    ],
+    "history.weight_hh_l0": [
+      144,
+      48
+    ],
+    "history.bias_ih_l0": [
+      144
+    ],
+    "history.bias_hh_l0": [
+      144
+    ],
+    "out.weight": [
+      1,
+      48
+    ],
+    "out.bias": [
+      1
+    ]
+  },
+  "sha": "7923311dcb5de3eb8e5dac04faab41630d8375c1c2a11e6916498012a2d93636"
+}

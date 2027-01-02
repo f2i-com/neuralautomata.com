@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow a proposed correction through a conversation. Check when the speaker decides to change a fact and review it before writing to XDB.">
+  <title>Language NCA 1.16 · Neural Automata</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><img src="assets/mark.svg" alt="" width="32" height="32">Neural Automata</div>
+  <div id="status" class="status">Loading</div>
+  <button id="guide" class="quiet" aria-label="Guide"><span data-icon="info"></span>Guide</button>
+</div></header>
+<main class="wrap">
+  <div class="intro row">
+    <div><h1>Language NCA 1.16<span></span></h1>
+      <p>When does a suggestion become a decision? Change one reply and see what reaches review.</p>
+    </div>
+    <div class="model"><span data-icon="lock"></span><div><strong>Frozen weights</strong><small>Local inference</small></div></div>
+  </div>
+  <nav aria-label="Experiment views">
+    <button data-view="experiment" aria-pressed="true"><span data-icon="branch"></span>Experiment</button>
+    <button data-view="ledger" aria-pressed="false"><span data-icon="store"></span>XDB log <span id="count"></span></button>
+    <button data-view="grid" aria-pressed="false"><span data-icon="grid"></span>Cell grid</button>
+    <button id="reset" class="quiet"><span data-icon="reset"></span>Reset lab</button>
+  </nav>
+  <noscript>Please enable JavaScript to run this model.</noscript>
+  <p id="notice" role="alert" hidden></p>
+  <div id="lab" hidden>
+    <section id="experiment" class="panel workbench" aria-label="Write and read">
+      <section class="editor" aria-labelledby="writerTitle">
+        <div class="row">
+          <h2 id="writerTitle">Conversation</h2>
+          <button id="names" class="link">Names &amp; values<span data-icon="right"></span></button>
+        </div>
+        <div class="choices" role="group" aria-label="Try a conversation">
+          <button data-preset="suggestion">Suggestion</button>
+          <button data-preset="whatIf">What if?</button>
+          <button data-preset="rethink">Changed mind</button>
+          <select id="more" aria-label="More examples">
+            <option value="">More examples</option>
+            <option value="punctuation">Punctuation</option>
+            <option value="cancel">Cancel request</option>
+            <option value="waiting">Still deciding</option>
+            <option value="quoted">Quotes</option>
+            <option value="mixed">Mixed question</option>
+            <option value="direction">Direction</option>
+            <option value="short">Short correction</option>
+            <option value="replace">Replace a value</option>
+            <option value="followup">Follow-up</option>
+            <option value="check">Check a saved fact</option>
+            <option value="trust">Change who is trusted</option>
+            <option value="correction">Full correction</option>
+            <option value="tentative">Tentative correction</option>
+            <option value="prior">Saved fact in doubt</option>
+            <option value="aside">An unrelated aside</option>
+            <option value="person">Two new facts</option>
+            <option value="roles">Linked people</option>
+            <option value="both">Both uncertain</option>
+            <option value="question">Ask mid-chat</option>
+          </select>
+        </div>
+        <div class="dialogue">
+          <div class="controls">
+            <label>Source <select id="source"></select></label>
+            <label>Year <input id="year" type="text" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
+            <button class="link" id="newChat" title="Clear the conversation and keep XDB"><span data-icon="plus"></span>New chat</button>
+          </div>
+          <div id="turns" role="group" aria-label="Conversation messages"></div>
+          <div id="alternative" hidden>
+            <div class="otherReading" aria-live="polite">
+              <span class="compareLabel">Compare</span><span id="otherText"></span><span id="otherResult"></span>
+            </div>
+            <button id="swap" class="link" type="button"><span data-icon="swap"></span><span id="swapText">Switch</span></button>
+          </div>
+          <form id="compose">
+            <textarea id="report" rows="1" aria-label="New message" autocomplete="off" spellcheck="false" placeholder="Add a message or ask a question…"></textarea>
+            <button class="primary" id="send" type="submit"><span data-icon="ask"></span>Send</button>
+          </form>
+          <p id="composeHint" role="status" hidden></p>
+        </div>
+        <div class="row decision">
+          <h3>1.16 prediction</h3>
+          <span id="verdict" role="status"></span>
+        </div>
+        <div id="claims" aria-label="Claim decisions"></div>
+        <div id="clarify"></div>
+        <div class="row commit">
+          <p id="reason" role="status"></p>
+          <button id="commit" aria-haspopup="dialog" class="primary"><span data-icon="store"></span><span id="actionLabel">Review write</span></button>
+        </div>
+        <details id="inspect"><summary>Inspect the model’s decisions</summary>
+          <h3>How the model read each turn</h3><p>Follow the turn numbers to see whether the speaker considers, declines or adopts a change. The score belongs to the model’s initial prediction. Review rules can change the final label. The model can misread a reply even with a high score. Check the values against the conversation before you approve a change.</p>
+          <div id="routeScores"></div>
+          <div class="row baseline"><span>Earlier decision</span><span id="old"></span></div>
+          <div id="scores"></div>
+          <p>A check asks about an existing fact. An update proposes a different value. A tentative change requires confirmation before review. High scores can still be wrong. Check the person, source and year before approving a change.</p>
+          <p>Offsets count Unicode code points from zero in the joined conversation, excluding the end position. Approved changes include the full conversation. A correction that omits a name can also include evidence from the saved record.</p>
+          <div id="guard" hidden>
+            <h3>Before review</h3>
+            <p>The review check blocked this proposal. The original prediction is shown below.</p>
+            <pre id="original"></pre>
+          </div>
+          <h3>1.16 predictions after review checks</h3>
+          <pre id="decision"></pre>
+          <h3>Eligible for review</h3>
+          <pre id="resolved"></pre>
+        </details>
+      </section>
+      <section class="memory" aria-label="Question and memory">
+        <div class="row">
+          <h2><label for="question">Ask memory</label></h2>
+          <small>1.7 reader</small>
+        </div>
+        <div class="choices" role="group" aria-label="Ask the same question at another time">
+          <button data-date="">Latest</button>
+          <button data-date="2017">2017</button>
+          <button data-date="2019">2019</button>
+          <button data-date="2023">2023</button>
+        </div>
+        <form id="ask" class="inputBox">
+          <textarea id="question" required maxlength="560" rows="2" autocomplete="off" spellcheck="false" placeholder="Ask about one registered name"></textarea>
+          <button id="submit" class="primary" title="Ask" aria-label="Ask"><span data-icon="ask"></span></button>
+        </form>
+        <div id="result" role="status">
+          <h3 id="when"></h3>
+          <strong id="answer"></strong>
+          <p id="reply"></p>
+          <ol id="trace" aria-label="Cell grid reads"></ol>
+        </div>
+        <div class="row recordsTitle">
+          <h3>Recent XDB records</h3>
+          <button id="viewLog" class="link">View log<span data-icon="right"></span></button>
+        </div>
+        <ol id="recent"></ol>
+        <p id="rollup"></p>
+      </section>
+    </section>
+    <section id="ledger" class="panel ledger" hidden aria-label="XDB records">
+      <div class="row">
+        <h2>Session XDB</h2>
+        <div class="actions">
+          <button id="save"><span data-icon="save"></span>Export XDB</button>
+          <button id="clear">Clear memory</button>
+        </div>
+      </div>
+      <p id="summary"></p>
+      <p>Replay runs in year order. For the same source, person and field, the last eligible record wins. Select a record number to replay it on the grid.</p>
+      <div id="records"></div>
+      <details id="raw"><summary>Inspect XDB image</summary><pre id="image"></pre></details>
+      <button class="link" id="back"><span data-icon="left"></span>Return to the experiment</button>
+    </section>
+    <section id="grid" class="panel replay" hidden aria-label="Cell grid replay">
+      <div class="board">
+        <div class="row"><h2>Cell grid</h2><small id="clock"></small></div>
+        <p id="cellPrompt">Choose a signal and a cell to see how its value changes across seven ticks.</p>
+        <div id="cellControls">
+        <div class="modes" role="group" aria-label="Signal to inspect">
+          <button data-signal="frames">Stored value</button>
+          <button data-signal="pulses">Travelling pulse</button>
+        </div>
+        <div id="cells" role="group" aria-label="Activation by row and column"></div>
+        <div class="scale"><small>0</small><i></i><small>1</small></div>
+        <div class="clockButtons"><button id="tickPlay" class="primary" aria-label="Replay ticks"><span data-icon="play"></span></button><input aria-label="Replay tick" type="range" id="tick" min="1" step="1" max="7"><button id="tickBack" aria-label="Previous tick"><span data-icon="left"></span></button><button id="tickNext" aria-label="Next tick"><span data-icon="right"></span></button></div>
+        </div>
+      </div>
+      <div class="inspect">
+        <div id="writeInfo">
+        <h2><label for="writeIndex">Follow one write</label></h2>
+        <select id="writeIndex" aria-label="Eligible report to replay"></select>
+        <div class="write" id="probe"></div>
+        <p id="revision"></p>
+        <p>Each source, person and field selects a separate grid. The top-left cell receives the signal on tick one. A read samples the bottom-right cell.</p>
+        <div class="signals">
+          <div><h3>Input</h3><strong id="nw"></strong></div><div><h3>Output</h3><strong id="se"></strong></div>
+        </div>
+        <div class="detail">
+          <h3 id="where"></h3>
+          <strong id="channel"></strong>
+          <div id="history" aria-label="Selected cell signal by tick"></div>
+        </div>
+        <p id="signalHint"></p>
+        </div>
+        <button class="link" id="return"><span data-icon="left"></span>Return to the experiment</button>
+      </div>
+    </section>
+  </div>
+  <!-- resources -->
+  <footer class="row"><span>Neural Automata · Language NCA 1.16</span><span>Tab memory only · Reload to start over</span></footer>
+</main>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="row"><h2 id="helpTitle">Follow a decision</h2><button data-close aria-label="Close guide"><span data-icon="close"></span></button></div>
+  <h3>Who wants to change the record?</h3>
+  <p>In 2012, Mia reported that Alice lived in Perth. In <b>Suggestion</b>, a friend proposes Sydney. Mia agrees on turn 2. Choose <b>Try refusal</b> to change just that reply. Remove turn 2 to see the suggestion alone. Each comparison runs the model on the same saved facts.</p>
+  <h3>Did the move happen?</h3>
+  <p>Choose <b>What if?</b> to see a possible move. Select <b>Try decision</b> to give a direct instruction instead. The inspector shows how the model interpreted the wording.</p>
+  <h3>Which reply counts?</h3>
+  <p>Choose <b>Changed mind</b>. Mia requests a correction and then withdraws it. Choose <b>Try reversal</b> to add one more turn. Look for the turn that brings the proposal back to review. For a reply that leaves the decision open, choose <b>Still deciding</b> under <b>More examples</b>. These examples were chosen during development.</p>
+  <h3>Does the comma matter?</h3>
+  <p>Choose <b>Punctuation</b> under <b>More examples</b> and select <b>Remove comma</b>. Both requests should propose Sydney for review. Edit the message to “If Alice moves, replace Perth with Sydney.” Check whether the model recognises the condition.</p>
+  <h3>Can Mia cancel after a pause?</h3>
+  <p>Choose <b>Cancel request</b> under <b>More examples</b>. Remove turn 2 to skip the pause. In both conversations Mia cancels the request and Perth stays in memory.</p>
+  <h3>What if the destination is already saved?</h3>
+  <p>With the starter records, choose <b>New chat</b>. Send “Replace Sydney with Perth.” and then “Please do that.” The direction check should keep Perth. Read both messages before approving any change.</p>
+  <h3>Can I try the earlier examples?</h3>
+  <p>Under <b>More examples</b>, try <b>Quotes</b> for reported speech, <b>Mixed question</b> for a correction after a question or <b>Direction</b> to reverse a replacement. <b>Swap values</b> appears for some custom edits with two distinct values.</p>
+  <h3>What about names?</h3>
+  <p>Under More examples, choose Change who is trusted. With the starter reports, “Dana, not Alice.” changes who Lance trusts. After approval the reader looks up Dana’s city and answers Darwin.</p>
+  <h3>Can the model recognise a follow-up?</h3>
+  <p>Under More examples choose Follow-up, then Switch topic. The first two facts stay in the draft. Look for a question about Orla’s city only when the speaker doubts it. Under More examples, choose Check a saved fact to try this with an earlier XDB record.</p>
+  <h3>How do I make a correction?</h3>
+  <p>Choose Suggestion. Compare the proposed city with the saved one. Select Review changes, tick the update and choose Write to XDB. The 2018 record changes the latest answer to Sydney. Choose 2017 to see Perth again.</p>
+  <h3>What if I only express doubt?</h3>
+  <p>When the model asks about an existing record, every reply leaves that record unchanged. If you know the correction, start a new chat and state it explicitly. If you are unsure, keep the original evidence.</p>
+  <h3>How do I send messages?</h3>
+  <p>Choose New chat to clear the draft and keep your saved records. Type a message and press Enter or Send. You can edit any earlier message in a draft. Editing the conversation, speaker or year clears previous replies. A saved conversation is locked.</p>
+  <h3>What happens to questions?</h3>
+  <p>When you send a question the reader uses saved memory. A question followed by a correction can be sent to review instead. Select a Question label to ask it again. The reader cannot see pending changes.</p>
+  <h3>When does a fact change memory?</h3>
+  <p>Answer as the speaker. For a proposed change, Yes lets you review it. No and Not sure skip it. Check every proposed change, even if the model seems certain. Only selected items are written. Corrections keep the earlier record in the log.</p>
+  <h3>What was true earlier?</h3>
+  <p>Each date button runs the example question with that cutoff. Edit the question and press Enter to try another. XDB log lists eligible records and Cell grid replays one record in seven ticks.</p>
+  <h3>Can two sources disagree?</h3>
+  <p>Change the source and report another city for Alice. Conflicting sources stop the read. A later update by the same source can revise its earlier report.</p>
+  <h3>What gets stored?</h3>
+  <p>The source and year come from the controls. Nothing leaves the tab unless you export its XDB image. Each saved fact includes the entire conversation, even turns you chose to skip. The evidence can include an earlier record and any positive confirmation. Use fictional reports.</p>
+  <button data-close id="done" class="primary">Try the experiment</button>
+</dialog>
+<dialog id="registry" aria-labelledby="registryTitle">
+  <div class="row"><h2 id="registryTitle">Names &amp; values</h2><button data-close aria-label="Close names"><span data-icon="close"></span></button></div>
+  <h3>Registered people</h3>
+  <div id="people"></div>
+  <h3>Fields</h3>
+  <p>Trusts, helps and follows link two registered people. The other three fields take one of the values below.</p>
+  <dl id="attributes"></dl>
+  <h3>Writing messages</h3>
+  <p>Use up to twelve messages, with up to six short facts. Give each statement its own line. Try “Alice lives in Sydney” or “I am unsure about where Alice lives.” For a short correction, mention the original value and the replacement. If several reports use the same value, spell out the person and field. The model chooses the message type automatically.</p>
+  <h3>Source and year</h3>
+  <p>Use the controls to set the reporter and effective year. Each reporter keeps a separate record. A new report can revise a previous one by the same source.</p>
+</dialog>
+<dialog id="review" aria-labelledby="reviewTitle">
+  <div class="row"><h2 id="reviewTitle">Review write</h2><button data-close aria-label="Close review"><span data-icon="close"></span></button></div>
+  <p id="reviewReport"></p>
+  <div class="row reviewMeta"><strong id="reviewWho"></strong><small id="reviewWhen"></small></div>
+  <p id="reviewStatus"></p>
+  <div id="reviewList"></div>
+  <p id="reviewNote">Each saved fact includes the whole conversation, even skipped turns. Check that the speaker confirms each selected change.</p>
+  <div class="actions"><button data-close autofocus>Cancel</button><button id="approve" class="primary" disabled>Write to XDB</button></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle"></h2>
+  <p id="confirmMessage"></p>
+  <div class="actions"><button data-close>Cancel</button><button id="proceed" class="primary"></button></div>
+</dialog>
+<!-- scripts -->
+<script src="weights.js"></script>
+<script src="expanded.js"></script>
+<script src="cells.js"></script>
+<script src="browser.js"></script>
+<script src="syntax.js"></script>
+<script src="reason.js"></script>
+<script src="learned.js"></script>
+<script src="policy.js"></script>
+<script src="heads15.js"></script>
+<script src="reader15.js"></script>
+<script src="heads16.js"></script>
+<script src="reader16.js"></script>
+<script src="heads17.js"></script>
+<script src="reader17.js"></script>
+<script src="heads18.js"></script>
+<script src="writer18.js"></script>
+<script src="heads19.js"></script>
+<script src="writer19.js"></script>
+<script src="review/heads.js"></script>
+<script src="review/detail.js"></script>
+<script src="heads110.js"></script>
+<script src="writer110.js"></script>
+<script src="heads111.js"></script>
+<script src="writer111.js"></script>
+<script src="automatic/heads112.js"></script>
+<script src="writer112.js"></script>
+<script src="heads113.js"></script>
+<script src="writer113.js"></script>
+<script src="heads114.js"></script>
+<script src="writer114.js"></script>
+<script src="xdb18.js"></script>
+<script src="safety/review113.js"></script>
+<script src="checks/review114.js"></script>
+<script src="context/heads115.js"></script>
+<script src="context/writer115.js"></script>
+<script src="approval/rules.js"></script>
+<script src="approval/review.js"></script>
+<script src="heads116.js"></script>
+<script src="writer116.js"></script>
+<script src="decision/weights.js"></script>
+<script src="decision/refine.js"></script>
+<script src="commitment/review.js"></script>
+<script src="app.js"></script>
+<!-- end scripts -->
+</body>
+</html>

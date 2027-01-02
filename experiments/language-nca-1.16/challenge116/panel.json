@@ -1,0 +1,1046 @@
+[
+  {
+    "id": "M001",
+    "a": "city",
+    "b": "job",
+    "hypothetical": [
+      "Say {p} moved out of {old} and settled in {new}.",
+      "How would that affect the commute? I'm just imagining it."
+    ],
+    "suggestion": [
+      "My sister wants me to switch {p}'s home city from {old} to {new}.",
+      "I'm still trying to make up my mind about that."
+    ],
+    "accept": [
+      "My sister wants me to switch {p}'s home city from {old} to {new}.",
+      "I've made up my mind. Put the city she suggested on the record."
+    ],
+    "reject": [
+      "My sister wants me to switch {p}'s home city from {old} to {new}.",
+      "I've made up my mind. Turn her down and leave the city as it was."
+    ],
+    "cancel": [
+      "Please put {new} down as home for {p} in place of {old}.",
+      "Wait, scratch that request. Keep the original home city."
+    ],
+    "reverse": [
+      "Don't change where {p} lives from {old} to {new}.",
+      "On second thought, do make that switch. Use the second city."
+    ]
+  },
+  {
+    "id": "M002",
+    "a": "job",
+    "b": "colour",
+    "hypothetical": [
+      "Picture {p} working as {article_new} {new} instead of {article_old} {old}.",
+      "Would they need much training? I'm just wondering what that career would be like."
+    ],
+    "suggestion": [
+      "My cousin thinks we should put {new} rather than {old} under occupation for {p}.",
+      "I haven't decided whether to take that suggestion."
+    ],
+    "accept": [
+      "My cousin thinks we should put {new} rather than {old} under occupation for {p}.",
+      "Yes, use my cousin's pick for the occupation."
+    ],
+    "reject": [
+      "My cousin thinks we should put {new} rather than {old} under occupation for {p}.",
+      "No, I'm sticking with the occupation already there."
+    ],
+    "cancel": [
+      "Under occupation for {p}, delete {old} and enter {new}.",
+      "Stop, that's the wrong edit. Restore the original occupation if you changed it."
+    ],
+    "reverse": [
+      "I'm saying no to switching the job for {p} from {old} to {new}.",
+      "Actually, make that a yes. Switch to the new job title."
+    ]
+  },
+  {
+    "id": "M003",
+    "a": "colour",
+    "b": "trusts",
+    "hypothetical": [
+      "Imagine {p} suddenly liked {new} better than {old}.",
+      "Would they want to redecorate? I'm just picturing it."
+    ],
+    "suggestion": [
+      "My neighbour wants to change the colour we have down for {p} from {old} to {new}.",
+      "I'm still weighing up what to say to that."
+    ],
+    "accept": [
+      "My neighbour wants to change the colour we have down for {p} from {old} to {new}.",
+      "Yes, go with my neighbour's choice of colour. Put it on file."
+    ],
+    "reject": [
+      "My neighbour wants to change the colour we have down for {p} from {old} to {new}.",
+      "No, keep the colour we've got for them."
+    ],
+    "cancel": [
+      "Update the colour {p} likes. It was {old} and now it's {new}.",
+      "Wait, I mixed things up. Cancel that and stick with the first colour."
+    ],
+    "reverse": [
+      "Don't switch the colour {p} likes to {new}. Keep it at {old}.",
+      "Actually, please do switch it. Use the colour I just said to skip."
+    ]
+  },
+  {
+    "id": "M004",
+    "a": "trusts",
+    "b": "follows",
+    "hypothetical": [
+      "Suppose {p} stopped trusting {old} and started trusting {new}.",
+      "Who would hear the news first in that imaginary situation?"
+    ],
+    "suggestion": [
+      "My friends want the record to say {p} trusts {new} instead of {old}.",
+      "I haven't worked out whether to go along with my friends."
+    ],
+    "accept": [
+      "My friends want the record to say {p} trusts {new} instead of {old}.",
+      "I'll go along with them. Record the person they suggested."
+    ],
+    "reject": [
+      "My friends want the record to say {p} trusts {new} instead of {old}.",
+      "I've decided against their idea. Keep the same person on the record."
+    ],
+    "cancel": [
+      "Change who {p} trusts from {old} to {new}.",
+      "Hold on, cancel what I just said. Keep the original person listed."
+    ],
+    "reverse": [
+      "Don't replace {old} with {new} as the one {p} trusts.",
+      "I got that backwards. Please make exactly that replacement."
+    ]
+  },
+  {
+    "id": "M005",
+    "a": "follows",
+    "b": "helps",
+    "hypothetical": [
+      "Imagine {p} following {new} instead of {old} for a week.",
+      "How different would their feed look in that scenario?"
+    ],
+    "suggestion": [
+      "My sister would rather our entry said {p} follows {new} instead of {old}.",
+      "I'm not sure whether to agree to that yet."
+    ],
+    "accept": [
+      "My sister would rather our entry said {p} follows {new} instead of {old}.",
+      "Fine by me. Change the entry to say what she suggested."
+    ],
+    "reject": [
+      "My sister would rather our entry said {p} follows {new} instead of {old}.",
+      "I've decided I don't agree. Keep the entry as written."
+    ],
+    "cancel": [
+      "Update who {p} follows. Take out {old} and put in {new}.",
+      "Hang on, I was looking at the wrong account. Cancel that and keep the previous one."
+    ],
+    "reverse": [
+      "I'm ruling out a change from {old} to {new} as the person {p} follows.",
+      "Actually, I'm reversing my decision. Make that change now."
+    ]
+  },
+  {
+    "id": "M006",
+    "a": "helps",
+    "b": "city",
+    "hypothetical": [
+      "Suppose {p} helped {new} instead of {old} next time.",
+      "What might they do together in that case? I'm only imagining it."
+    ],
+    "suggestion": [
+      "Our friends would like the notes to say {p} helps {new} instead of {old}.",
+      "I haven't worked out my answer to them yet."
+    ],
+    "accept": [
+      "Our friends would like the notes to say {p} helps {new} instead of {old}.",
+      "Yes, let's change the notes to reflect their choice."
+    ],
+    "reject": [
+      "Our friends would like the notes to say {p} helps {new} instead of {old}.",
+      "No, let's leave the notes exactly as they stand."
+    ],
+    "cancel": [
+      "Please change the person {p} helps from {old} to {new}.",
+      "Wait, I got that wrong. Cancel the change and keep the person already listed."
+    ],
+    "reverse": [
+      "Leave {old} as the one {p} helps. Don't put {new} down.",
+      "I've changed my mind about that. Put down the second person instead."
+    ]
+  },
+  {
+    "id": "M007",
+    "a": "colour",
+    "b": "city",
+    "hypothetical": [
+      "What if the line for {p} read {new} where it now reads {old}?",
+      "How would the rest of it sound with that one difference? Just thinking aloud."
+    ],
+    "suggestion": [
+      "The people I asked would all swap {old} for {new} on that line.",
+      "I'm still thinking about whether I want that too."
+    ],
+    "accept": [
+      "The people I asked would all swap {old} for {new} on that line.",
+      "I'm in agreement. Please make their edit to that line."
+    ],
+    "reject": [
+      "The people I asked would all swap {old} for {new} on that line.",
+      "I've decided they have it wrong. Leave the line untouched."
+    ],
+    "cancel": [
+      "Make one edit for me, please. Where it reads {old}, put {new}.",
+      "Take that edit off the list. Let's stay with the previous wording."
+    ],
+    "reverse": [
+      "I've given a thumbs down to substituting {new} for {old}.",
+      "Scratch my objection. I want that substitution made."
+    ]
+  },
+  {
+    "id": "M008",
+    "a": "trusts",
+    "b": "job",
+    "hypothetical": [
+      "Just imagine crossing {old} off the line for {p} and adding {new} there.",
+      "Would that raise eyebrows? It's only a thought."
+    ],
+    "suggestion": [
+      "My partner would like to cross off {old} and add {new} there.",
+      "I promised to consider it and I'm still doing that."
+    ],
+    "accept": [
+      "My partner would like to cross off {old} and add {new} there.",
+      "My partner's got the right idea. Go ahead and change that name."
+    ],
+    "reject": [
+      "My partner would like to cross off {old} and add {new} there.",
+      "I'm saying no to my partner. The existing name stays on the line."
+    ],
+    "cancel": [
+      "On the line for {p}, swap {old} out and put {new} in.",
+      "Take no notice of that last instruction. Keep the name we had."
+    ],
+    "reverse": [
+      "I'm not willing to replace {old} with {new} here. Leave it be.",
+      "I've come round to the idea now. Replace the name as proposed."
+    ]
+  },
+  {
+    "id": "M009",
+    "a": "follows",
+    "b": "colour",
+    "hypothetical": [
+      "What if we'd gone with {new} for {p} instead of keeping {old}?",
+      "How might the entry have turned out? That's just idle curiosity."
+    ],
+    "suggestion": [
+      "The team is in favour of swapping {old} for {new} on the entry for {p}.",
+      "I haven't committed to either option myself."
+    ],
+    "accept": [
+      "The team is in favour of swapping {old} for {new} on the entry for {p}.",
+      "Let's follow the team's recommendation. Make the swap."
+    ],
+    "reject": [
+      "The team is in favour of swapping {old} for {new} on the entry for {p}.",
+      "I've decided to overrule the team. No swap, please."
+    ],
+    "cancel": [
+      "Switch the entry for {p} to {new} from {old}, please.",
+      "Er, cancel the switch. Stick with what we started with."
+    ],
+    "reverse": [
+      "I'll have to say no to {new} taking the place of {old} in that entry.",
+      "I've thought it through again. Now it's a yes. Replace the name."
+    ]
+  },
+  {
+    "id": "M010",
+    "a": "helps",
+    "b": "trusts",
+    "hypothetical": [
+      "Just for the sake of discussion, say the name changed from {old} to {new}.",
+      "Would that affect the way we read the other detail? I'm wondering."
+    ],
+    "suggestion": [
+      "The other two are keen to have {new} replace {old} on the record.",
+      "I've yet to decide if I'll join them on this."
+    ],
+    "accept": [
+      "The other two are keen to have {new} replace {old} on the record.",
+      "I'm on their side now. Replace the name on the record."
+    ],
+    "reject": [
+      "The other two are keen to have {new} replace {old} on the record.",
+      "I'm going against them on this. Keep the record the way it is."
+    ],
+    "cancel": [
+      "For {p} there's a name to fix. Remove {old} and write in {new}.",
+      "Hang on. I withdraw the fix. The name on the record was right."
+    ],
+    "reverse": [
+      "Please leave {old} on the record. I'm not accepting {new} as a replacement.",
+      "Disregard my refusal. I'll take that replacement. Put it on the record."
+    ]
+  },
+  {
+    "id": "M011",
+    "a": "city",
+    "b": "follows",
+    "hypothetical": [
+      "Just for argument's sake, what if we traded {old} for {new}?",
+      "Could you walk me through what that would mean in theory?"
+    ],
+    "suggestion": [
+      "One of the others says we ought to trade {old} for {new}.",
+      "I need to sleep on it before I say yes or no."
+    ],
+    "accept": [
+      "One of the others says we ought to trade {old} for {new}.",
+      "I'm sold. Do exactly what they proposed."
+    ],
+    "reject": [
+      "One of the others says we ought to trade {old} for {new}.",
+      "That's their view. Mine is that we should keep what we've got. No swap."
+    ],
+    "cancel": [
+      "Let's replace {old} with {new}. Please do that now.",
+      "Hang on. Forget I asked, the original should stay."
+    ],
+    "reverse": [
+      "No, I won't have {new} replacing {old}.",
+      "Wait a minute, I've come around. Let's make that replacement."
+    ]
+  },
+  {
+    "id": "M012",
+    "a": "job",
+    "b": "helps",
+    "hypothetical": [
+      "Had we put {new} in the box marked {old}, would anybody have noticed?",
+      "I wonder who'd have spotted it first. Just a what-if."
+    ],
+    "suggestion": [
+      "A colleague wants the box that says {old} to read {new} instead.",
+      "I've yet to make a call on that."
+    ],
+    "accept": [
+      "A colleague wants the box that says {old} to read {new} instead.",
+      "Let's do it. Fill that box the way my colleague wants."
+    ],
+    "reject": [
+      "A colleague wants the box that says {old} to read {new} instead.",
+      "I've decided against it. Keep the box as it is."
+    ],
+    "cancel": [
+      "Could you swap out {old} for {new} in that box, please?",
+      "Never mind, I misread it. The original belongs there."
+    ],
+    "reverse": [
+      "That box should keep saying {old}. Don't put {new} in it.",
+      "I've had another look and I was wrong. Put in the replacement after all."
+    ]
+  },
+  {
+    "id": "M013",
+    "a": "follows",
+    "b": "city",
+    "hypothetical": [
+      "For a moment, picture {new} in the slot that currently has {old}.",
+      "Would that make any difference to the rest? Just running through a possibility."
+    ],
+    "suggestion": [
+      "People on the committee want {new} in the slot that currently has {old}.",
+      "I'm still mulling over their proposal."
+    ],
+    "accept": [
+      "People on the committee want {new} in the slot that currently has {old}.",
+      "They've won me over. Fill the slot with their choice."
+    ],
+    "reject": [
+      "People on the committee want {new} in the slot that currently has {old}.",
+      "My decision is to turn them down. Leave the slot as we found it."
+    ],
+    "cancel": [
+      "In that slot for {p}, enter {new} over the top of {old}.",
+      "Wait, that's unnecessary. Call off my edit and keep the slot as it was."
+    ],
+    "reverse": [
+      "No change for {p}, thanks. {old} stays and {new} is out.",
+      "On second thoughts, put in the one I just ruled out instead."
+    ]
+  },
+  {
+    "id": "M014",
+    "a": "helps",
+    "b": "job",
+    "hypothetical": [
+      "Imagine taking the name {old} out of that entry and writing in {new}.",
+      "Who might spot the difference if we did that? It's just a thought."
+    ],
+    "suggestion": [
+      "My uncle is asking us to take out {old} and put {new} in that entry.",
+      "I told him I'd let him know once I've decided. I'm still thinking."
+    ],
+    "accept": [
+      "My uncle is asking us to take out {old} and put {new} in that entry.",
+      "Right, he gets his wish. Put in the name he asked for."
+    ],
+    "reject": [
+      "My uncle is asking us to take out {old} and put {new} in that entry.",
+      "I've reached a decision. Decline his request and keep the entry intact."
+    ],
+    "cancel": [
+      "I need you to replace {old} with {new} in that entry.",
+      "I'm taking that request back. The entry was correct before."
+    ],
+    "reverse": [
+      "There's no way I'm agreeing to change {old} to {new}.",
+      "I've softened on it. In fact, let's do it. Change the name."
+    ]
+  },
+  {
+    "id": "M015",
+    "a": "city",
+    "b": "colour",
+    "hypothetical": [
+      "Imagine seeing {new} where it now says {old} on the card for {p}.",
+      "Would the line still fit on the card? This is a thought experiment."
+    ],
+    "suggestion": [
+      "Someone on the team is pushing for {new} instead of {old} on that card.",
+      "I can see both sides. I haven't picked one yet."
+    ],
+    "accept": [
+      "Someone on the team is pushing for {new} instead of {old} on that card.",
+      "All right, they convinced me. Make the swap they asked for."
+    ],
+    "reject": [
+      "Someone on the team is pushing for {new} instead of {old} on that card.",
+      "I've heard them out and my answer is no. Leave the card alone."
+    ],
+    "cancel": [
+      "Cross out {old} on the card and write {new} there instead.",
+      "Actually, take that back. I want the card the way it started."
+    ],
+    "reverse": [
+      "I'm against putting {new} in place of {old} here.",
+      "I take it back. That's exactly the replacement I want. Go ahead."
+    ]
+  },
+  {
+    "id": "M016",
+    "a": "job",
+    "b": "trusts",
+    "hypothetical": [
+      "What if the change from {old} to {new} were real?",
+      "Would it surprise anyone who knows them? I'm only speculating."
+    ],
+    "suggestion": [
+      "There's a push from the others to replace {old} with {new}.",
+      "I've heard their case. My own answer is still up in the air."
+    ],
+    "accept": [
+      "There's a push from the others to replace {old} with {new}.",
+      "They have my support. Go ahead with their replacement."
+    ],
+    "reject": [
+      "There's a push from the others to replace {old} with {new}.",
+      "They don't have my support. Drop the idea and stick with the original."
+    ],
+    "cancel": [
+      "Use {new} where we used to have {old} for {p}.",
+      "Just a second, I spoke too soon. Cancel that and keep what we had."
+    ],
+    "reverse": [
+      "The proposed switch, {old} to {new}, is a definite no for me.",
+      "Well, so much for definite. I've changed my mind. Make the switch."
+    ]
+  },
+  {
+    "id": "M017",
+    "a": "colour",
+    "b": "follows",
+    "hypothetical": [
+      "As a mental exercise, say we took out {old} and put in {new}.",
+      "What difference would that make to the description in this scenario?"
+    ],
+    "suggestion": [
+      "The rest of the group is asking for {new} in place of {old}.",
+      "I haven't come down on either side yet."
+    ],
+    "accept": [
+      "The rest of the group is asking for {new} in place of {old}.",
+      "They get my vote. Make the change they're asking for."
+    ],
+    "reject": [
+      "The rest of the group is asking for {new} in place of {old}.",
+      "I'm voting against their request. Leave the original in place."
+    ],
+    "cancel": [
+      "For {p}, please take out {old} and put in {new}.",
+      "No, wait. Undo that if you did it. I want the original back."
+    ],
+    "reverse": [
+      "Let's leave {old} where it is. I don't want {new} there.",
+      "On reflection I do want the other one. Replace what's there with it."
+    ]
+  },
+  {
+    "id": "M018",
+    "a": "trusts",
+    "b": "helps",
+    "hypothetical": [
+      "Say we put {new} in the spot where {old} is listed for {p}.",
+      "Would it read any differently to you? I'm exploring a possibility."
+    ],
+    "suggestion": [
+      "Another member wants to list {new} in that spot instead of {old}.",
+      "I'd like more time before I decide about that."
+    ],
+    "accept": [
+      "Another member wants to list {new} in that spot instead of {old}.",
+      "Yes, change the listing to the name they put forward."
+    ],
+    "reject": [
+      "Another member wants to list {new} in that spot instead of {old}.",
+      "No, don't touch the listing. I want to keep the current name."
+    ],
+    "cancel": [
+      "Please amend the listing for {p}. The name should be {new}, not {old}.",
+      "Sorry, my mistake. Cancel the amendment and keep the name we had."
+    ],
+    "reverse": [
+      "I'm rejecting the request to change the name there from {old} to {new}.",
+      "I've reconsidered the request and now I accept it. Change the name."
+    ]
+  },
+  {
+    "id": "M019",
+    "a": "city",
+    "b": "helps",
+    "hypothetical": [
+      "In a story where {p} left {old} for {new}, how might the move go?",
+      "Would they pack everything or start fresh? I'm playing with a plot."
+    ],
+    "suggestion": [
+      "A friend wants to list {new} as the place {p} lives instead of {old}.",
+      "I haven't settled on whether to follow that advice."
+    ],
+    "accept": [
+      "A friend wants to list {new} as the place {p} lives instead of {old}.",
+      "I'll follow that advice. List the place my friend suggested."
+    ],
+    "reject": [
+      "A friend wants to list {new} as the place {p} lives instead of {old}.",
+      "I won't follow that advice. Keep the place already listed."
+    ],
+    "cancel": [
+      "Where it says {p} lives in {old}, make it say {new} instead.",
+      "I take that back. Keep their residence exactly as it was."
+    ],
+    "reverse": [
+      "Leave {p} in {old} on our list. I'm vetoing the move to {new}.",
+      "I withdraw my veto. Please enter the proposed city as their home."
+    ]
+  },
+  {
+    "id": "M020",
+    "a": "job",
+    "b": "city",
+    "hypothetical": [
+      "For the sake of a story, suppose {p} quit working as {article_old} {old} to become {article_new} {new}.",
+      "What might their first day be like in that version of events?"
+    ],
+    "suggestion": [
+      "My brother insists we should change the job title for {p} from {old} to {new}.",
+      "His mind's made up. Mine isn't."
+    ],
+    "accept": [
+      "My brother insists we should change the job title for {p} from {old} to {new}.",
+      "I'm with him now. Update the title to his choice."
+    ],
+    "reject": [
+      "My brother insists we should change the job title for {p} from {old} to {new}.",
+      "He hasn't persuaded me. I say no to the change of title."
+    ],
+    "cancel": [
+      "The job title we have for {p} is out of date. Replace {old} with {new}.",
+      "Oops, wrong record. Cancel that order and leave this title alone."
+    ],
+    "reverse": [
+      "I won't sign off on {new} taking the place of {old} as the job title.",
+      "I've thought better of it. You have my go-ahead to replace the title now."
+    ]
+  },
+  {
+    "id": "M021",
+    "a": "colour",
+    "b": "job",
+    "hypothetical": [
+      "Picture a world where the colour {p} likes is {new} rather than {old}.",
+      "Would they still pick the same curtains in that world?"
+    ],
+    "suggestion": [
+      "My flatmate has asked me to list {new} instead of {old} as the colour {p} likes.",
+      "I told them I'd think about it. That's as far as I've got."
+    ],
+    "accept": [
+      "My flatmate has asked me to list {new} instead of {old} as the colour {p} likes.",
+      "Let's take my flatmate's advice. Change the listed colour."
+    ],
+    "reject": [
+      "My flatmate has asked me to list {new} instead of {old} as the colour {p} likes.",
+      "I've decided to say no. We're leaving the listed colour alone."
+    ],
+    "cancel": [
+      "Change the colour we list for {p} from {old} to {new}, will you?",
+      "Actually, call that off. We should keep the colour we started with."
+    ],
+    "reverse": [
+      "No to {new} as the colour for {p}. Stick with {old}.",
+      "I was too hasty. Put down the colour I turned down a moment ago instead."
+    ]
+  },
+  {
+    "id": "M022",
+    "a": "trusts",
+    "b": "colour",
+    "hypothetical": [
+      "If {p} were to trust {new} in place of {old}, how might that play out?",
+      "Would they share a secret in that case? I'm only imagining a scene."
+    ],
+    "suggestion": [
+      "The others want our notes to say {p} trusts {new} rather than {old}.",
+      "I haven't made my mind up about their request."
+    ],
+    "accept": [
+      "The others want our notes to say {p} trusts {new} rather than {old}.",
+      "I'm persuaded. Change the notes the way they asked."
+    ],
+    "reject": [
+      "The others want our notes to say {p} trusts {new} rather than {old}.",
+      "I won't be taking that advice. Let the notes stand."
+    ],
+    "cancel": [
+      "Please note that the person {p} trusts is now {new} rather than {old}.",
+      "Wait, retract that. Keep the previous note about trust just as it was."
+    ],
+    "reverse": [
+      "No, we shouldn't list {new} in place of {old} as the person {p} trusts.",
+      "After another look I've decided we should. List the proposed person instead."
+    ]
+  },
+  {
+    "id": "M023",
+    "a": "follows",
+    "b": "trusts",
+    "hypothetical": [
+      "Suppose the person {p} follows were to change from {old} to {new}.",
+      "How might that affect what they read? It's a made-up example."
+    ],
+    "suggestion": [
+      "The club wants us to list {new} as the person {p} follows in place of {old}.",
+      "I'm giving their idea some thought. I still haven't chosen."
+    ],
+    "accept": [
+      "The club wants us to list {new} as the person {p} follows in place of {old}.",
+      "I'll give the club what it wants. Put their choice on the list."
+    ],
+    "reject": [
+      "The club wants us to list {new} as the person {p} follows in place of {old}.",
+      "I won't go along with the club. The person already listed stays."
+    ],
+    "cancel": [
+      "Correct our list, please. {p} follows {new} now, no longer {old}.",
+      "Wait, don't act on that. Cancel the correction and stick to our original list."
+    ],
+    "reverse": [
+      "As the person {p} follows, keep {old} on file. I'm against putting in {new}.",
+      "I've come to the opposite conclusion. Put in the person I objected to instead."
+    ]
+  },
+  {
+    "id": "M024",
+    "a": "helps",
+    "b": "follows",
+    "hypothetical": [
+      "Picture {p} lending a hand to {new} rather than {old} for a change.",
+      "What sort of help would that involve? This is just a what-if."
+    ],
+    "suggestion": [
+      "One of the group wants us to change who {p} helps from {old} to {new}.",
+      "I'm still debating whether that's what I want."
+    ],
+    "accept": [
+      "One of the group wants us to change who {p} helps from {old} to {new}.",
+      "That's what I want too. Go ahead and change who gets the help."
+    ],
+    "reject": [
+      "One of the group wants us to change who {p} helps from {old} to {new}.",
+      "That's not what I want. Keep the same person down as getting help."
+    ],
+    "cancel": [
+      "Edit the part about who {p} helps. It should be {new} in place of {old}.",
+      "Actually, leave that part alone. I take back the edit and want the old version."
+    ],
+    "reverse": [
+      "I've decided against listing {new} as the one {p} helps. Leave {old} there.",
+      "I've been thinking it over and I've switched sides. List the other person instead."
+    ]
+  },
+  {
+    "id": "M025",
+    "a": "colour",
+    "b": "helps",
+    "hypothetical": [
+      "If {p} grew tired of {old} and took a liking to {new}, would it show?",
+      "In that imaginary situation, what might they wear more often?"
+    ],
+    "suggestion": [
+      "Someone in the family wants us to say {p} likes {new} instead of {old}.",
+      "I haven't figured out if I agree with them."
+    ],
+    "accept": [
+      "Someone in the family wants us to say {p} likes {new} instead of {old}.",
+      "I agree with them now. Enter their choice as the colour preference."
+    ],
+    "reject": [
+      "Someone in the family wants us to say {p} likes {new} instead of {old}.",
+      "I disagree. Keep the colour preference in the record unchanged."
+    ],
+    "cancel": [
+      "Put {new} in the favourite colour slot for {p}, replacing {old}.",
+      "I take that last bit back. Cancel the whole swap and keep the original colour."
+    ],
+    "reverse": [
+      "Leave the favourite colour as {old}. I'm turning down the suggestion of {new}.",
+      "I've had a change of heart. Take up that suggestion and switch the colour."
+    ]
+  },
+  {
+    "id": "M026",
+    "a": "trusts",
+    "b": "city",
+    "hypothetical": [
+      "What if {p} came to put their trust in {new} rather than {old}?",
+      "What would it take for that to happen? This is all supposition."
+    ],
+    "suggestion": [
+      "Someone I know wants to put {new} in place of {old} as the person {p} trusts.",
+      "I could go either way. I haven't given an answer."
+    ],
+    "accept": [
+      "Someone I know wants to put {new} in place of {old} as the person {p} trusts.",
+      "I'll take their suggestion. List their choice as the person trusted."
+    ],
+    "reject": [
+      "Someone I know wants to put {new} in place of {old} as the person {p} trusts.",
+      "I'll pass on their suggestion. Keep the same person down as trusted."
+    ],
+    "cancel": [
+      "{p} trusts {new} now instead of {old}. Please bring the record up to date.",
+      "Actually, I can't stand by that. Cancel the change and retain the first version."
+    ],
+    "reverse": [
+      "Keep {old} down as the person {p} trusts. Don't change it to {new}.",
+      "I've just changed my mind. Switch to the person I said to leave out."
+    ]
+  },
+  {
+    "id": "M027",
+    "a": "follows",
+    "b": "job",
+    "hypothetical": [
+      "If {p} dropped {old} and followed {new} instead, what would happen?",
+      "Would they see different posts, for instance? I'm only asking in theory."
+    ],
+    "suggestion": [
+      "A mate of mine thinks we should record that {p} follows {new} rather than {old}.",
+      "I can see why, but I still haven't decided."
+    ],
+    "accept": [
+      "A mate of mine thinks we should record that {p} follows {new} rather than {old}.",
+      "My mate is right. Update our record to match that suggestion."
+    ],
+    "reject": [
+      "A mate of mine thinks we should record that {p} follows {new} rather than {old}.",
+      "My mate is wrong. Don't change our record."
+    ],
+    "cancel": [
+      "Where we keep track of who {p} follows, change {old} to {new}.",
+      "Sorry, back up a second. I withdraw that change. The old listing stands."
+    ],
+    "reverse": [
+      "Leave {p} following {old} in our notes. I say no to switching to {new}.",
+      "Forget my refusal. Switch the notes to the other person after all."
+    ]
+  },
+  {
+    "id": "M028",
+    "a": "helps",
+    "b": "colour",
+    "hypothetical": [
+      "If it were {new} who got help from {p} rather than {old}, how would that go?",
+      "Would they meet up more often, do you think? I'm speculating."
+    ],
+    "suggestion": [
+      "Someone wants {new} in place of {old} as the person {p} helps.",
+      "I haven't chosen whether to take that suggestion."
+    ],
+    "accept": [
+      "Someone wants {new} in place of {old} as the person {p} helps.",
+      "That works for me. Put the suggested name in place of the current one."
+    ],
+    "reject": [
+      "Someone wants {new} in place of {old} as the person {p} helps.",
+      "Set the suggestion aside. I'm keeping the person we already have down."
+    ],
+    "cancel": [
+      "In our notes, make {new} the one getting help from {p} instead of {old}.",
+      "Wait a moment, I take that back. Stick to the original notes."
+    ],
+    "reverse": [
+      "Keep saying {p} helps {old}. I don't want to substitute {new}.",
+      "Actually, let's do the opposite of what I said. Make that substitution."
+    ]
+  },
+  {
+    "id": "M029",
+    "a": "city",
+    "b": "trusts",
+    "hypothetical": [
+      "If {p} were living in {new} rather than {old}, what would be different?",
+      "For instance, would that put them closer to us? It's purely hypothetical."
+    ],
+    "suggestion": [
+      "Our group would like the entry to say {p} lives in {new}, not {old}.",
+      "I'm not ready to give them an answer either way."
+    ],
+    "accept": [
+      "Our group would like the entry to say {p} lives in {new}, not {old}.",
+      "Let's go with the group's choice. Change the entry accordingly."
+    ],
+    "reject": [
+      "Our group would like the entry to say {p} lives in {new}, not {old}.",
+      "That's a no from me. The city on file stays put."
+    ],
+    "cancel": [
+      "{p} used to live in {old}. Update their city to {new}, please.",
+      "Hold it, I had that wrong. Cancel the update and keep the city on file."
+    ],
+    "reverse": [
+      "Keep {old} as the city for {p}. I don't want it switched to {new}.",
+      "I just checked again. I've changed my mind. Please switch cities after all."
+    ]
+  },
+  {
+    "id": "M030",
+    "a": "job",
+    "b": "follows",
+    "hypothetical": [
+      "Let's imagine a career change for {p}, from {old} to {new}.",
+      "In that scenario, which of their skills would carry over?"
+    ],
+    "suggestion": [
+      "The folks upstairs want {p} down as {article_new} {new} instead of {article_old} {old}.",
+      "They're waiting for my answer. I don't have one yet."
+    ],
+    "accept": [
+      "The folks upstairs want {p} down as {article_new} {new} instead of {article_old} {old}.",
+      "They can have their way on this one. Put down the job they asked for."
+    ],
+    "reject": [
+      "The folks upstairs want {p} down as {article_new} {new} instead of {article_old} {old}.",
+      "Tell them I've declined. The job stays as recorded."
+    ],
+    "cancel": [
+      "Please record that {p} now works as {article_new} {new}, no longer as {article_old} {old}.",
+      "Correction to my last message. Disregard it and keep their previous job on record."
+    ],
+    "reverse": [
+      "Don't put {new} under occupation. Leave {old} there.",
+      "Let me correct myself. Replace the occupation with the one I just turned down."
+    ]
+  },
+  {
+    "id": "M031",
+    "a": "follows",
+    "b": "city",
+    "hypothetical": [
+      "Assume for a moment we set aside {old} and used {new} for {p}.",
+      "How would that version compare with the current one? I'm just exploring."
+    ],
+    "suggestion": [
+      "The others have their hearts set on replacing {old} with {new} for {p}.",
+      "I may or may not go along with it. I haven't decided."
+    ],
+    "accept": [
+      "The others have their hearts set on replacing {old} with {new} for {p}.",
+      "I've decided to go along with them. Use their replacement."
+    ],
+    "reject": [
+      "The others have their hearts set on replacing {old} with {new} for {p}.",
+      "I've decided to say no to them. Use what we have now."
+    ],
+    "cancel": [
+      "Go ahead and use {new} in place of {old} for {p}.",
+      "Strike my last message. No replacement, please. Keep the original."
+    ],
+    "reverse": [
+      "I'm putting my foot down. Don't swap {old} for {new}.",
+      "All right, I've had a rethink. I want you to make that swap after all."
+    ]
+  },
+  {
+    "id": "M032",
+    "a": "helps",
+    "b": "job",
+    "hypothetical": [
+      "How about a thought experiment where {new} takes the place of {old}?",
+      "What would you expect to happen after that in our imaginary example?"
+    ],
+    "suggestion": [
+      "A few people have asked for {new} to take the place of {old}.",
+      "I can see the appeal. I haven't made the decision yet."
+    ],
+    "accept": [
+      "A few people have asked for {new} to take the place of {old}.",
+      "Let's give them what they asked for. Use the replacement."
+    ],
+    "reject": [
+      "A few people have asked for {new} to take the place of {old}.",
+      "I've decided to turn them down. Leave things as they are."
+    ],
+    "cancel": [
+      "Quick correction for {p}. Put {new} where you've got {old}.",
+      "Sorry, please disregard my correction. What we had to begin with was right."
+    ],
+    "reverse": [
+      "As far as I'm concerned, {old} stays. Don't replace it with {new}.",
+      "Actually, I've done a complete about-face. Go ahead with the replacement."
+    ]
+  },
+  {
+    "id": "M033",
+    "a": "city",
+    "b": "colour",
+    "hypothetical": [
+      "Suppose we pencilled in {new} for {p} where it says {old}.",
+      "How would it look next to the other detail? I'm only curious."
+    ],
+    "suggestion": [
+      "They'd prefer to see {new} on the line that currently reads {old}.",
+      "I'm on the fence about their idea."
+    ],
+    "accept": [
+      "They'd prefer to see {new} on the line that currently reads {old}.",
+      "Count me in. Give them the wording they want there."
+    ],
+    "reject": [
+      "They'd prefer to see {new} on the line that currently reads {old}.",
+      "Count me out. Retain the wording that's there now."
+    ],
+    "cancel": [
+      "That line for {p} needs correcting. Change {old} to {new}.",
+      "Belay that. The line was right the first time, so keep it."
+    ],
+    "reverse": [
+      "I've ruled out changing that line from {old} to {new}.",
+      "Actually, I've reconsidered. Change the line as proposed."
+    ]
+  },
+  {
+    "id": "M034",
+    "a": "job",
+    "b": "trusts",
+    "hypothetical": [
+      "Imagine another version of the entry for {p} with {new} in place of {old}.",
+      "Would that version be any clearer to read? I'm curious about the wording."
+    ],
+    "suggestion": [
+      "A friend of mine is keen on dropping {old} in favour of {new}.",
+      "I keep going back and forth on it. No decision yet."
+    ],
+    "accept": [
+      "A friend of mine is keen on dropping {old} in favour of {new}.",
+      "I've landed on my friend's side. Adopt the proposed wording."
+    ],
+    "reject": [
+      "A friend of mine is keen on dropping {old} in favour of {new}.",
+      "I've decided to pass on my friend's idea. Keep the wording we had."
+    ],
+    "cancel": [
+      "From here on, make the entry say {new} instead of {old}.",
+      "Actually, forget that instruction. We've got it right already."
+    ],
+    "reverse": [
+      "As for replacing {old} with {new}, my answer is no.",
+      "Make that a yes, please. I've decided I want the replacement."
+    ]
+  },
+  {
+    "id": "M035",
+    "a": "colour",
+    "b": "follows",
+    "hypothetical": [
+      "Just out of curiosity, what if {new} went in the space now filled by {old}?",
+      "Could you describe how the entry would look with that hypothetical edit?"
+    ],
+    "suggestion": [
+      "There's a request from my aunt to put {new} in that space instead of {old}.",
+      "She's waiting to hear what I decide. I'm undecided."
+    ],
+    "accept": [
+      "There's a request from my aunt to put {new} in that space instead of {old}.",
+      "She has a point. Give her the change she requested."
+    ],
+    "reject": [
+      "There's a request from my aunt to put {new} in that space instead of {old}.",
+      "I'm declining her request. The entry's fine the way it is."
+    ],
+    "cancel": [
+      "Here's a fix for the entry. Strike {old} and insert {new}.",
+      "Cancel my fix, please. It was fine before I interfered."
+    ],
+    "reverse": [
+      "I'd like you to keep {old} there and turn down the proposed {new}.",
+      "Forget my refusal. I've decided to take the proposed option after all."
+    ]
+  },
+  {
+    "id": "M036",
+    "a": "trusts",
+    "b": "helps",
+    "hypothetical": [
+      "How would it sound if we wrote {new} where it now says {old} for {p}?",
+      "I'm wondering how you'd read that version out loud. Nothing's settled."
+    ],
+    "suggestion": [
+      "One of my teammates wants {new} in place of {old} on the line for {p}.",
+      "I'm still torn over what to do about it."
+    ],
+    "accept": [
+      "One of my teammates wants {new} in place of {old} on the line for {p}.",
+      "I've decided to back my teammate. Write in the requested name."
+    ],
+    "reject": [
+      "One of my teammates wants {new} in place of {old} on the line for {p}.",
+      "I've decided to refuse. Leave the existing name beside theirs."
+    ],
+    "cancel": [
+      "Please amend the line for {p}. Replace {old} with {new}.",
+      "No, I've confused two lines. Cancel my request and keep this one unchanged."
+    ],
+    "reverse": [
+      "I don't want {new} written where {old} is now. Keep it as it is.",
+      "Let me take that back. I've decided to go ahead with the name change."
+    ]
+  }
+]

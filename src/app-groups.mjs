@@ -5,6 +5,7 @@ import {nca,ncaReplay,ncaBinding,ncaCorrections,ncaRelationships,ncaLanguage,nca
 const experiments='https://github.com/f2i-com/neuralautomata.com/tree/main/experiments/';
 const lab=([id,name])=>[name,'@/experiments/'+id+'/index.html'];
 const language=[
+  ['language-nca-one-sixteen','Language NCA 1.16'],
   ['language-nca-one-fifteen','Language NCA 1.15'],
   ['language-nca-one-thirteen','Language NCA 1.13'],
   ['language-nca-one-twelve','Language NCA 1.12'],
@@ -29,8 +30,8 @@ const chat=[...writers,['Recall 4','@/experiments/recall/index.html']];
 
 const families=[
   {id:'language-nca',tag:'Language',versions:language,
-   description:'Compare a correction with a quotation. Decide which changes reach memory.',
-   resources:[['Read the study','@/experiments/language-nca-one-fifteen/study.html']]},
+   description:'Change one reply. Does the model tell a suggestion from a decision?',
+   resources:[['Read the study','@/experiments/language-nca-one-sixteen/study.html']]},
   {id:'recall-nca',tag:'Memory',versions:memory,
    description:'Follow relationships through a grid. Change a clue and trace the new answer.',
    resources:[['Read the study',experiments.replace('/tree/','/blob/')+'recall-nca-1.11/MULTIHOP.md']]},
