@@ -6,6 +6,12 @@ This repository contains the source for [neuralautomata.com](https://neuralautom
 
 ## Experiments
 
+**[Language NCA 2.6](experiments/language-nca-2.6/)**
+
+[Chat](https://neuralautomata.com/experiments/language-nca-two-six/) can learn a response to a phrase and read short notes. Review each fact, correct it and follow the sources. In [Book Mode](https://neuralautomata.com/experiments/language-nca-two-six/book.html), try tracking a character across chapters by name, nickname, title and pronoun.
+
+The [reader study](https://neuralautomata.com/experiments/language-nca-two-six/book-study.html) found 232/320 answers with exact evidence, up from 42/320 in 2.5. The [chat study](https://neuralautomata.com/experiments/language-nca-two-six/study.html) shows where unfamiliar wording still causes trouble. [Read the methods](experiments/language-nca-2.6/METHOD.md) or [download the research package](https://neuralautomata.com/downloads/language-nca-two-six.zip).
+
 **[Language NCA 2.5](experiments/language-nca-2.5/)**
 
 [Try the conversation reader](https://neuralautomata.com/experiments/language-nca-two-five/) to trace who spoke, who heard the message and whose beliefs changed. In [Book Mode](https://neuralautomata.com/experiments/language-nca-two-five/book.html), import a local text file, set a chapter limit and follow answers back to their source.

@@ -13,8 +13,7 @@ export function verifyLanguage25(){
   const read=p=>bytes(p).toString('utf8');
   const rev=p=>createHash('sha256').update(bytes(p)).digest('hex').slice(0,16);
   const archive='downloads/'+slug+'.zip';
-  for(const folder of ['','research/','experiments/'])assert.ok(read(folder+'index.html').includes(path+'index.html'));
-  assert.ok(read('index.html').includes(path+'book.html'));
+  for(const folder of ['research/','experiments/'])assert.ok(read(folder+'index.html').includes(path+'index.html'));
   const all=['index.html','book.html','book-study.html','original.html','paths.html','study.html','paths-study.html'];
   for(const [page,suffix,offline] of [
     ['index.html','','Language NCA 2.5.html'],
