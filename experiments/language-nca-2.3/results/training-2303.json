@@ -1,0 +1,41 @@
+{
+  "torch": "2.11.0+cu128",
+  "run": {
+    "seed": 2303,
+    "steps": 1500,
+    "batch": 160,
+    "parameters": 9528,
+    "train": 61824,
+    "dev": 18610,
+    "correct": 18610,
+    "history": [
+      {
+        "step": 300,
+        "loss": 0.0037385786417871714,
+        "correct": 18591
+      },
+      {
+        "step": 600,
+        "loss": 0.0022082270588725805,
+        "correct": 18610
+      },
+      {
+        "step": 900,
+        "loss": 0.0005259206518530846,
+        "correct": 18610
+      },
+      {
+        "step": 1200,
+        "loss": 0.00045432275510393083,
+        "correct": 18610
+      },
+      {
+        "step": 1500,
+        "loss": 0.0005762552609667182,
+        "correct": 18610
+      }
+    ],
+    "device": "cuda",
+    "sha": "39130fe7ea70eb66042f8b6aedb0d32dc3b5e574b6f3b5ffbec600e4ed59d31b"
+  }
+}

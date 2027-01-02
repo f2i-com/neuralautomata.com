@@ -1,0 +1,354 @@
+[
+  {
+    "id": "S01-a",
+    "family": "S01",
+    "text": "Tess turned down an offer of help from Hugh. She accepted an offer of help from Beth. Hugh came to see Tess.",
+    "turns": [
+      {"question":"Whose offer of help did Tess turn down?","action":"ANSWER","values":["Hugh"],"sentences":[1],"category":"offer"},
+      {"question":"Whose offer of help did Tess accept?","action":"ANSWER","values":["Beth"],"sentences":[1,2],"category":"offer"},
+      {"question":"Who actually gave Tess a hand?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who came to see Tess?","action":"ANSWER","values":["Hugh"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "S01-b",
+    "family": "S01",
+    "text": "Tess accepted an offer of help from Hugh. She turned down an offer of help from Beth. Beth came to see Tess.",
+    "turns": [
+      {"question":"Whose offer of help did Tess turn down?","action":"ANSWER","values":["Beth"],"sentences":[1,2],"category":"offer"},
+      {"question":"Whose offer of help did Tess accept?","action":"ANSWER","values":["Hugh"],"sentences":[1],"category":"offer"},
+      {"question":"Who actually gave Tess a hand?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who came to see Tess?","action":"ANSWER","values":["Beth"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "S01-c",
+    "family": "S01",
+    "text": "Beth gave Tess a hand. Earlier, Tess had declined Hugh's offer to help. Beth came to see Tess.",
+    "turns": [
+      {"question":"Whose offer of help did Tess turn down?","action":"ANSWER","values":["Hugh"],"sentences":[2],"category":"offer"},
+      {"question":"Whose offer of help did Tess accept?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who actually gave Tess a hand?","action":"ANSWER","values":["Beth"],"sentences":[1],"category":"help"},
+      {"question":"Who came to see Tess?","action":"ANSWER","values":["Beth"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "S01-d",
+    "family": "S01",
+    "text": "Hugh gave Tess a hand. Earlier, Tess had accepted Beth's offer to help. Tess went to see Beth.",
+    "turns": [
+      {"question":"Whose offer of help did Tess turn down?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Whose offer of help did Tess accept?","action":"ANSWER","values":["Beth"],"sentences":[2],"category":"offer"},
+      {"question":"Who actually gave Tess a hand?","action":"ANSWER","values":["Hugh"],"sentences":[1],"category":"help"},
+      {"question":"Who came to see Tess?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"}
+    ]
+  },
+  {
+    "id": "S02-a",
+    "family": "S02",
+    "text": "In the end, Pam was visited by Wes. Dale had been planning to help Pam. Wes was going to visit Pam all along.",
+    "turns": [
+      {"question":"Who was going to visit Pam?","action":"ANSWER","values":["Wes"],"sentences":[3],"category":"intent"},
+      {"question":"Who wound up visiting Pam?","action":"ANSWER","values":["Wes"],"sentences":[1],"category":"visit"},
+      {"question":"Who had been planning to help Pam?","action":"ANSWER","values":["Dale"],"sentences":[2],"category":"intent"},
+      {"question":"Who ended up helping Pam?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  },
+  {
+    "id": "S02-b",
+    "family": "S02",
+    "text": "In the end, Pam was helped by Wes. Dale had been planning to visit Pam. Wes was going to help Pam all along.",
+    "turns": [
+      {"question":"Who was going to visit Pam?","action":"ANSWER","values":["Dale"],"sentences":[2],"category":"intent"},
+      {"question":"Who wound up visiting Pam?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who had been planning to help Pam?","action":"ANSWER","values":["Wes"],"sentences":[3],"category":"intent"},
+      {"question":"Who ended up helping Pam?","action":"ANSWER","values":["Wes"],"sentences":[1],"category":"help"}
+    ]
+  },
+  {
+    "id": "S02-c",
+    "family": "S02",
+    "text": "Dale was going to visit Pam, but had to cancel. Wes had been planning to help Pam. Dale helped Pam by phone.",
+    "turns": [
+      {"question":"Who was going to visit Pam?","action":"ANSWER","values":["Dale"],"sentences":[1],"category":"intent"},
+      {"question":"Who wound up visiting Pam?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who had been planning to help Pam?","action":"ANSWER","values":["Wes"],"sentences":[2],"category":"intent"},
+      {"question":"Who ended up helping Pam?","action":"ANSWER","values":["Dale"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "S02-d",
+    "family": "S02",
+    "text": "Wes was going to visit Pam, but had to cancel. Dale had been planning to help Pam. Pam got a visit from Dale instead.",
+    "turns": [
+      {"question":"Who was going to visit Pam?","action":"ANSWER","values":["Wes"],"sentences":[1],"category":"intent"},
+      {"question":"Who wound up visiting Pam?","action":"ANSWER","values":["Dale"],"sentences":[3],"category":"visit"},
+      {"question":"Who had been planning to help Pam?","action":"ANSWER","values":["Dale"],"sentences":[2],"category":"intent"},
+      {"question":"Who ended up helping Pam?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  },
+  {
+    "id": "S03-a",
+    "family": "S03",
+    "text": "Ali has offered to help Vince, and so has Bea. Only Bea has helped Vince so far. Ali intends to visit Vince next week.",
+    "turns": [
+      {"question":"Who has offered to help Vince?","action":"ANSWER","values":["Ali","Bea"],"sentences":[1],"category":"offer"},
+      {"question":"Who has helped Vince so far?","action":"ANSWER","values":["Bea"],"sentences":[2],"category":"help"},
+      {"question":"Who has been to see Vince?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who intends to visit Vince next week?","action":"ANSWER","values":["Ali"],"sentences":[3],"category":"intent"}
+    ]
+  },
+  {
+    "id": "S03-b",
+    "family": "S03",
+    "text": "Ali has helped Vince, and so has Bea. Only Bea has offered to help Vince. Ali has been to see Vince.",
+    "turns": [
+      {"question":"Who has offered to help Vince?","action":"ANSWER","values":["Bea"],"sentences":[2],"category":"offer"},
+      {"question":"Who has helped Vince so far?","action":"ANSWER","values":["Ali","Bea"],"sentences":[1],"category":"help"},
+      {"question":"Who has been to see Vince?","action":"ANSWER","values":["Ali"],"sentences":[3],"category":"visit"},
+      {"question":"Who intends to visit Vince next week?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "S03-c",
+    "family": "S03",
+    "text": "Neither Ali nor Bea has offered to help Vince. Vince has been visited by both Ali and Bea. Bea intends to visit Vince again next week.",
+    "turns": [
+      {"question":"Who has offered to help Vince?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who has helped Vince so far?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who has been to see Vince?","action":"ANSWER","values":["Ali","Bea"],"sentences":[2],"category":"visit"},
+      {"question":"Who intends to visit Vince next week?","action":"ANSWER","values":["Bea"],"sentences":[3],"category":"intent"}
+    ]
+  },
+  {
+    "id": "S03-d",
+    "family": "S03",
+    "text": "Neither Ali nor Bea has helped Vince yet. Ali has offered to help Vince. Ali and Bea both intend to visit Vince next week.",
+    "turns": [
+      {"question":"Who has offered to help Vince?","action":"ANSWER","values":["Ali"],"sentences":[2],"category":"offer"},
+      {"question":"Who has helped Vince so far?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who has been to see Vince?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who intends to visit Vince next week?","action":"ANSWER","values":["Ali","Bea"],"sentences":[3],"category":"intent"}
+    ]
+  },
+  {
+    "id": "S04-a",
+    "family": "S04",
+    "text": "Hank volunteered to help Ella. Hank was planning to visit Mae. It was Mae who got help from Hank.",
+    "turns": [
+      {"question":"Who did Hank volunteer to help?","action":"ANSWER","values":["Ella"],"sentences":[1],"category":"offer"},
+      {"question":"Who was Hank thinking of visiting?","action":"ANSWER","values":["Mae"],"sentences":[2],"category":"intent"},
+      {"question":"Who got help from Hank in the end?","action":"ANSWER","values":["Mae"],"sentences":[3],"category":"help"},
+      {"question":"Who got a visit from Hank in the end?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"}
+    ]
+  },
+  {
+    "id": "S04-b",
+    "family": "S04",
+    "text": "Hank volunteered to help Mae. Hank was planning to visit Ella. It was Mae who got a visit from Hank.",
+    "turns": [
+      {"question":"Who did Hank volunteer to help?","action":"ANSWER","values":["Mae"],"sentences":[1],"category":"offer"},
+      {"question":"Who was Hank thinking of visiting?","action":"ANSWER","values":["Ella"],"sentences":[2],"category":"intent"},
+      {"question":"Who got help from Hank in the end?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who got a visit from Hank in the end?","action":"ANSWER","values":["Mae"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "S04-c",
+    "family": "S04",
+    "text": "Ella volunteered to help Hank. Hank had made plans to visit Mae. In the end Hank paid Ella a visit.",
+    "turns": [
+      {"question":"Who did Hank volunteer to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who was Hank thinking of visiting?","action":"ANSWER","values":["Mae"],"sentences":[2],"category":"intent"},
+      {"question":"Who got help from Hank in the end?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who got a visit from Hank in the end?","action":"ANSWER","values":["Ella"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "S04-d",
+    "family": "S04",
+    "text": "Mae volunteered to help Hank. Ella had made plans to visit Hank. In the end Hank lent Mae a hand.",
+    "turns": [
+      {"question":"Who did Hank volunteer to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who was Hank thinking of visiting?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who got help from Hank in the end?","action":"ANSWER","values":["Mae"],"sentences":[3],"category":"help"},
+      {"question":"Who got a visit from Hank in the end?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"}
+    ]
+  },
+  {
+    "id": "S05-a",
+    "family": "S05",
+    "text": "Last month Gia went to Basel for a visit. Way back in the eighties, Gia moved from Seoul to Quito.",
+    "turns": [
+      {"question":"So where is Gia based now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Where did Gia move to back then?","action":"ANSWER","values":["Quito"],"sentences":[2],"category":"move"},
+      {"question":"Where did Gia move from back then?","action":"ANSWER","values":["Seoul"],"sentences":[2],"category":"move_from"},
+      {"question":"Where did Gia go for a visit last month?","action":"ANSWER","values":["Basel"],"sentences":[1],"category":"visit"}
+    ]
+  },
+  {
+    "id": "S05-b",
+    "family": "S05",
+    "text": "Gia calls Basel home these days. Way back in the eighties, Gia moved to Seoul from Quito. Last month Gia visited Quito.",
+    "turns": [
+      {"question":"So where is Gia based now?","action":"ANSWER","values":["Basel"],"sentences":[1],"category":"current_home"},
+      {"question":"Where did Gia move to back then?","action":"ANSWER","values":["Seoul"],"sentences":[2],"category":"move"},
+      {"question":"Where did Gia move from back then?","action":"ANSWER","values":["Quito"],"sentences":[2],"category":"move_from"},
+      {"question":"Where did Gia go for a visit last month?","action":"ANSWER","values":["Quito"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "S05-c",
+    "family": "S05",
+    "text": "Last month Gia visited Basel. Back in the eighties, Gia moved from Quito to Seoul. Gia still lives in Seoul.",
+    "turns": [
+      {"question":"So where is Gia based now?","action":"ANSWER","values":["Seoul"],"sentences":[3],"category":"current_home"},
+      {"question":"Where did Gia move to back then?","action":"ANSWER","values":["Seoul"],"sentences":[2],"category":"move"},
+      {"question":"Where did Gia move from back then?","action":"ANSWER","values":["Quito"],"sentences":[2],"category":"move_from"},
+      {"question":"Where did Gia go for a visit last month?","action":"ANSWER","values":["Basel"],"sentences":[1],"category":"visit"}
+    ]
+  },
+  {
+    "id": "S05-d",
+    "family": "S05",
+    "text": "These days Gia lives in Quito. Last month Gia went to Seoul for a visit. Back in the eighties, Gia considered moving from Quito to Basel, but stayed put.",
+    "turns": [
+      {"question":"So where is Gia based now?","action":"ANSWER","values":["Quito"],"sentences":[1],"category":"current_home"},
+      {"question":"Where did Gia move to back then?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"},
+      {"question":"Where did Gia move from back then?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_from"},
+      {"question":"Where did Gia go for a visit last month?","action":"ANSWER","values":["Seoul"],"sentences":[2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "S06-a",
+    "family": "S06",
+    "text": "Walt has just moved to Turin. At the start of last year Walt lived in Metz. Walt had been planning to move to Bruges.",
+    "turns": [
+      {"question":"Where's Walt living these days?","action":"ANSWER","values":["Turin"],"sentences":[1],"category":"current_home"},
+      {"question":"Where was Walt living at the start of last year?","action":"ANSWER","values":["Metz"],"sentences":[2],"category":"past_home"},
+      {"question":"Where had Walt been planning to move?","action":"ANSWER","values":["Bruges"],"sentences":[3],"category":"intent"},
+      {"question":"Where did Walt actually move to?","action":"ANSWER","values":["Turin"],"sentences":[1],"category":"move"}
+    ]
+  },
+  {
+    "id": "S06-b",
+    "family": "S06",
+    "text": "Walt has just moved to Bruges. Walt had been planning to move to Turin. At the start of last year Walt lived in Metz.",
+    "turns": [
+      {"question":"Where's Walt living these days?","action":"ANSWER","values":["Bruges"],"sentences":[1],"category":"current_home"},
+      {"question":"Where was Walt living at the start of last year?","action":"ANSWER","values":["Metz"],"sentences":[3],"category":"past_home"},
+      {"question":"Where had Walt been planning to move?","action":"ANSWER","values":["Turin"],"sentences":[2],"category":"intent"},
+      {"question":"Where did Walt actually move to?","action":"ANSWER","values":["Bruges"],"sentences":[1],"category":"move"}
+    ]
+  },
+  {
+    "id": "S06-c",
+    "family": "S06",
+    "text": "At the start of last year Walt lived in Turin. Walt had been planning to move to Bruges but called it off. Walt is still living in Turin.",
+    "turns": [
+      {"question":"Where's Walt living these days?","action":"ANSWER","values":["Turin"],"sentences":[3],"category":"current_home"},
+      {"question":"Where was Walt living at the start of last year?","action":"ANSWER","values":["Turin"],"sentences":[1],"category":"past_home"},
+      {"question":"Where had Walt been planning to move?","action":"ANSWER","values":["Bruges"],"sentences":[2],"category":"intent"},
+      {"question":"Where did Walt actually move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"}
+    ]
+  },
+  {
+    "id": "S06-d",
+    "family": "S06",
+    "text": "Walt had been planning to move to Metz but called it off. At the start of last year Walt lived in Bruges. Walt no longer lives in Bruges.",
+    "turns": [
+      {"question":"Where's Walt living these days?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Where was Walt living at the start of last year?","action":"ANSWER","values":["Bruges"],"sentences":[2],"category":"past_home"},
+      {"question":"Where had Walt been planning to move?","action":"ANSWER","values":["Metz"],"sentences":[1],"category":"intent"},
+      {"question":"Where did Walt actually move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"}
+    ]
+  },
+  {
+    "id": "S07-a",
+    "family": "S07",
+    "text": "Lana now calls Durham home. Sid stopped by to see Lana. He offered Lana a hand, but it was Gus who helped her.",
+    "turns": [
+      {"question":"Who stopped by to see Lana?","action":"ANSWER","values":["Sid"],"sentences":[2],"category":"visit"},
+      {"question":"Who offered Lana a hand?","action":"ANSWER","values":["Sid"],"sentences":[2,3],"category":"offer"},
+      {"question":"Who came through and helped Lana?","action":"ANSWER","values":["Gus"],"sentences":[3],"category":"help"},
+      {"question":"Where does Lana call home these days?","action":"ANSWER","values":["Durham"],"sentences":[1],"category":"current_home"}
+    ]
+  },
+  {
+    "id": "S07-b",
+    "family": "S07",
+    "text": "Lana used to call Durham home. Gus stopped by to see Lana. He offered Lana a hand, but it was Sid who helped her.",
+    "turns": [
+      {"question":"Who stopped by to see Lana?","action":"ANSWER","values":["Gus"],"sentences":[2],"category":"visit"},
+      {"question":"Who offered Lana a hand?","action":"ANSWER","values":["Gus"],"sentences":[2,3],"category":"offer"},
+      {"question":"Who came through and helped Lana?","action":"ANSWER","values":["Sid"],"sentences":[3],"category":"help"},
+      {"question":"Where does Lana call home these days?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"}
+    ]
+  },
+  {
+    "id": "S07-c",
+    "family": "S07",
+    "text": "Lana stopped by to see Sid. Gus offered Lana a hand. He helped her later that day. Lana has just moved to Durham.",
+    "turns": [
+      {"question":"Who stopped by to see Lana?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who offered Lana a hand?","action":"ANSWER","values":["Gus"],"sentences":[2],"category":"offer"},
+      {"question":"Who came through and helped Lana?","action":"ANSWER","values":["Gus"],"sentences":[2,3],"category":"help"},
+      {"question":"Where does Lana call home these days?","action":"ANSWER","values":["Durham"],"sentences":[4],"category":"current_home"}
+    ]
+  },
+  {
+    "id": "S07-d",
+    "family": "S07",
+    "text": "Lana stopped by to see Gus. Sid offered Lana a hand. She turned him down. Lana moved to Durham as a teenager many years ago.",
+    "turns": [
+      {"question":"Who stopped by to see Lana?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who offered Lana a hand?","action":"ANSWER","values":["Sid"],"sentences":[2],"category":"offer"},
+      {"question":"Who came through and helped Lana?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Where does Lana call home these days?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"}
+    ]
+  },
+  {
+    "id": "S08-a",
+    "family": "S08",
+    "text": "Joan has been planning to visit Rob next week. Pat helped Joan last week. This week Joan went to see Pat. Joan has just moved to Hull.",
+    "turns": [
+      {"question":"Which city is home for Joan now?","action":"ANSWER","values":["Hull"],"sentences":[4],"category":"current_home"},
+      {"question":"Who did Joan go and see this week?","action":"ANSWER","values":["Pat"],"sentences":[3],"category":"visit"},
+      {"question":"Who has Joan been planning to see next week?","action":"ANSWER","values":["Rob"],"sentences":[1],"category":"intent"},
+      {"question":"Who helped Joan last week?","action":"ANSWER","values":["Pat"],"sentences":[2],"category":"help"}
+    ]
+  },
+  {
+    "id": "S08-b",
+    "family": "S08",
+    "text": "Joan has been planning to visit Pat next week. Pat helped Joan this week. Last week Joan went to see Rob. Joan almost moved to Hull.",
+    "turns": [
+      {"question":"Which city is home for Joan now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Who did Joan go and see this week?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who has Joan been planning to see next week?","action":"ANSWER","values":["Pat"],"sentences":[1],"category":"intent"},
+      {"question":"Who helped Joan last week?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  },
+  {
+    "id": "S08-c",
+    "family": "S08",
+    "text": "Joan used to live in Hull, but now lives in Tours. Rob went to see Joan this week. Pat has been planning to visit Joan next week. Last week Joan was helped by Rob.",
+    "turns": [
+      {"question":"Which city is home for Joan now?","action":"ANSWER","values":["Tours"],"sentences":[1],"category":"current_home"},
+      {"question":"Who did Joan go and see this week?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who has Joan been planning to see next week?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who helped Joan last week?","action":"ANSWER","values":["Rob"],"sentences":[4],"category":"help"}
+    ]
+  },
+  {
+    "id": "S08-d",
+    "family": "S08",
+    "text": "Joan lives in Hull now, though she once lived in Tours. Joan went to see Rob this week. Joan has been planning to visit Pat next week. Last week Rob was helped by Joan.",
+    "turns": [
+      {"question":"Which city is home for Joan now?","action":"ANSWER","values":["Hull"],"sentences":[1],"category":"current_home"},
+      {"question":"Who did Joan go and see this week?","action":"ANSWER","values":["Rob"],"sentences":[2],"category":"visit"},
+      {"question":"Who has Joan been planning to see next week?","action":"ANSWER","values":["Pat"],"sentences":[3],"category":"intent"},
+      {"question":"Who helped Joan last week?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  }
+]

@@ -1,0 +1,1058 @@
+[
+  {
+    "id": "P01-a",
+    "family": "P01",
+    "text": "Mia offered to help Ben. Leo visited Ben.",
+    "turns": [
+      {"question":"Who offered to help Ben?","action":"ANSWER","values":["Mia"],"sentences":[1],"category":"offer"},
+      {"question":"Who intended to help Ben?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who actually helped Ben?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who visited Ben?","action":"ANSWER","values":["Leo"],"sentences":[2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P01-b",
+    "family": "P01",
+    "text": "Mia intended to help Ben. Leo visited Ben.",
+    "turns": [
+      {"question":"Who offered to help Ben?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who intended to help Ben?","action":"ANSWER","values":["Mia"],"sentences":[1],"category":"intent"},
+      {"question":"Who actually helped Ben?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who visited Ben?","action":"ANSWER","values":["Leo"],"sentences":[2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P01-c",
+    "family": "P01",
+    "text": "Mia helped Ben. Leo visited Ben.",
+    "turns": [
+      {"question":"Who offered to help Ben?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who intended to help Ben?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who actually helped Ben?","action":"ANSWER","values":["Mia"],"sentences":[1],"category":"help"},
+      {"question":"Who visited Ben?","action":"ANSWER","values":["Leo"],"sentences":[2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P01-d",
+    "family": "P01",
+    "text": "Mia did not offer to help Ben. Leo visited Ben and helped him.",
+    "turns": [
+      {"question":"Who offered to help Ben?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who intended to help Ben?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who actually helped Ben?","action":"ANSWER","values":["Leo"],"sentences":[2],"category":"help"},
+      {"question":"Who visited Ben?","action":"ANSWER","values":["Leo"],"sentences":[2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P02-a",
+    "family": "P02",
+    "text": "Evan offered to help Ada. Evan was helped by Jo.",
+    "turns": [
+      {"question":"Who did Evan offer to help?","action":"ANSWER","values":["Ada"],"sentences":[1],"category":"offer"},
+      {"question":"Who did Evan help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who offered to help Evan?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who helped Evan?","action":"ANSWER","values":["Jo"],"sentences":[2],"category":"help"}
+    ]
+  },
+  {
+    "id": "P02-b",
+    "family": "P02",
+    "text": "Ada offered to help Evan. Jo was helped by Evan.",
+    "turns": [
+      {"question":"Who did Evan offer to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who did Evan help?","action":"ANSWER","values":["Jo"],"sentences":[2],"category":"help"},
+      {"question":"Who offered to help Evan?","action":"ANSWER","values":["Ada"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Evan?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  },
+  {
+    "id": "P02-c",
+    "family": "P02",
+    "text": "Evan was offered help by Ada. Jo helped Evan.",
+    "turns": [
+      {"question":"Who did Evan offer to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who did Evan help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who offered to help Evan?","action":"ANSWER","values":["Ada"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Evan?","action":"ANSWER","values":["Jo"],"sentences":[2],"category":"help"}
+    ]
+  },
+  {
+    "id": "P02-d",
+    "family": "P02",
+    "text": "Ada was offered help by Evan. Evan helped Jo.",
+    "turns": [
+      {"question":"Who did Evan offer to help?","action":"ANSWER","values":["Ada"],"sentences":[1],"category":"offer"},
+      {"question":"Who did Evan help?","action":"ANSWER","values":["Jo"],"sentences":[2],"category":"help"},
+      {"question":"Who offered to help Evan?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who helped Evan?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  },
+  {
+    "id": "P03-a",
+    "family": "P03",
+    "text": "Ivy intended to help Owen. Instead she visited Sean.",
+    "turns": [
+      {"question":"Who did Ivy intend to help?","action":"ANSWER","values":["Owen"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Ivy intend to visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who did Ivy end up helping?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who did Ivy end up visiting?","action":"ANSWER","values":["Sean"],"sentences":[1,2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P03-b",
+    "family": "P03",
+    "text": "Ivy intended to visit Owen. Instead she helped Sean.",
+    "turns": [
+      {"question":"Who did Ivy intend to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who did Ivy intend to visit?","action":"ANSWER","values":["Owen"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Ivy end up helping?","action":"ANSWER","values":["Sean"],"sentences":[1,2],"category":"help"},
+      {"question":"Who did Ivy end up visiting?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P03-c",
+    "family": "P03",
+    "text": "Ivy meant to help Sean. In the end she visited Owen.",
+    "turns": [
+      {"question":"Who did Ivy intend to help?","action":"ANSWER","values":["Sean"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Ivy intend to visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who did Ivy end up helping?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who did Ivy end up visiting?","action":"ANSWER","values":["Owen"],"sentences":[1,2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P03-d",
+    "family": "P03",
+    "text": "Ivy meant to visit Sean. In the end she helped Owen.",
+    "turns": [
+      {"question":"Who did Ivy intend to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who did Ivy intend to visit?","action":"ANSWER","values":["Sean"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Ivy end up helping?","action":"ANSWER","values":["Owen"],"sentences":[1,2],"category":"help"},
+      {"question":"Who did Ivy end up visiting?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P04-a",
+    "family": "P04",
+    "text": "Kai offered to visit Ruth. Anne planned to visit Ruth. Kai helped Ruth by phone.",
+    "turns": [
+      {"question":"Who offered to visit Ruth?","action":"ANSWER","values":["Kai"],"sentences":[1],"category":"offer"},
+      {"question":"Who planned to visit Ruth?","action":"ANSWER","values":["Anne"],"sentences":[2],"category":"intent"},
+      {"question":"Who visited Ruth?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who helped Ruth?","action":"ANSWER","values":["Kai"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "P04-b",
+    "family": "P04",
+    "text": "Kai offered to visit Ruth. Anne visited Ruth. Kai helped Ruth by phone.",
+    "turns": [
+      {"question":"Who offered to visit Ruth?","action":"ANSWER","values":["Kai"],"sentences":[1],"category":"offer"},
+      {"question":"Who planned to visit Ruth?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who visited Ruth?","action":"ANSWER","values":["Anne"],"sentences":[2],"category":"visit"},
+      {"question":"Who helped Ruth?","action":"ANSWER","values":["Kai"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "P04-c",
+    "family": "P04",
+    "text": "Kai planned to visit Ruth. Anne offered to visit Ruth. Kai never helped Ruth.",
+    "turns": [
+      {"question":"Who offered to visit Ruth?","action":"ANSWER","values":["Anne"],"sentences":[2],"category":"offer"},
+      {"question":"Who planned to visit Ruth?","action":"ANSWER","values":["Kai"],"sentences":[1],"category":"intent"},
+      {"question":"Who visited Ruth?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who helped Ruth?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  },
+  {
+    "id": "P04-d",
+    "family": "P04",
+    "text": "Kai visited Ruth. Anne planned to visit Ruth. Ruth was helped by Anne over the phone.",
+    "turns": [
+      {"question":"Who offered to visit Ruth?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who planned to visit Ruth?","action":"ANSWER","values":["Anne"],"sentences":[2],"category":"intent"},
+      {"question":"Who visited Ruth?","action":"ANSWER","values":["Kai"],"sentences":[1],"category":"visit"},
+      {"question":"Who helped Ruth?","action":"ANSWER","values":["Anne"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "P05-a",
+    "family": "P05",
+    "text": "Zoe offered to help Theo, but Max did not. Max helped Theo. Theo visited Zoe.",
+    "turns": [
+      {"question":"Who offered to help Theo?","action":"ANSWER","values":["Zoe"],"sentences":[1],"category":"offer"},
+      {"question":"Who actually helped Theo?","action":"ANSWER","values":["Max"],"sentences":[2],"category":"help"},
+      {"question":"Who had intended to help Theo?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who did Theo visit?","action":"ANSWER","values":["Zoe"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P05-b",
+    "family": "P05",
+    "text": "Zoe did not offer to help Theo, but Max did. Zoe helped Theo. Theo visited Max.",
+    "turns": [
+      {"question":"Who offered to help Theo?","action":"ANSWER","values":["Max"],"sentences":[1],"category":"offer"},
+      {"question":"Who actually helped Theo?","action":"ANSWER","values":["Zoe"],"sentences":[2],"category":"help"},
+      {"question":"Who had intended to help Theo?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who did Theo visit?","action":"ANSWER","values":["Max"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P05-c",
+    "family": "P05",
+    "text": "Zoe intended to help Theo, but Max did not. Theo was helped by Max. Theo visited Zoe.",
+    "turns": [
+      {"question":"Who offered to help Theo?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who actually helped Theo?","action":"ANSWER","values":["Max"],"sentences":[2],"category":"help"},
+      {"question":"Who had intended to help Theo?","action":"ANSWER","values":["Zoe"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Theo visit?","action":"ANSWER","values":["Zoe"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P05-d",
+    "family": "P05",
+    "text": "Zoe did not intend to help Theo, but Max did. Theo was helped by Zoe. Theo visited Max.",
+    "turns": [
+      {"question":"Who offered to help Theo?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who actually helped Theo?","action":"ANSWER","values":["Zoe"],"sentences":[2],"category":"help"},
+      {"question":"Who had intended to help Theo?","action":"ANSWER","values":["Max"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Theo visit?","action":"ANSWER","values":["Max"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P06-a",
+    "family": "P06",
+    "text": "Lily and June offered to help Omar. Lily helped Omar. June visited Omar.",
+    "turns": [
+      {"question":"Who offered to help Omar?","action":"ANSWER","values":["Lily","June"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Omar?","action":"ANSWER","values":["Lily"],"sentences":[2],"category":"help"},
+      {"question":"Who visited Omar?","action":"ANSWER","values":["June"],"sentences":[3],"category":"visit"},
+      {"question":"Who intended to visit Omar?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P06-b",
+    "family": "P06",
+    "text": "Lily offered to help Omar. Lily and June helped Omar. June visited Omar.",
+    "turns": [
+      {"question":"Who offered to help Omar?","action":"ANSWER","values":["Lily"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Omar?","action":"ANSWER","values":["Lily","June"],"sentences":[2],"category":"help"},
+      {"question":"Who visited Omar?","action":"ANSWER","values":["June"],"sentences":[3],"category":"visit"},
+      {"question":"Who intended to visit Omar?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P06-c",
+    "family": "P06",
+    "text": "June offered to help Omar. Lily helped Omar. Both Lily and June visited Omar.",
+    "turns": [
+      {"question":"Who offered to help Omar?","action":"ANSWER","values":["June"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Omar?","action":"ANSWER","values":["Lily"],"sentences":[2],"category":"help"},
+      {"question":"Who visited Omar?","action":"ANSWER","values":["Lily","June"],"sentences":[3],"category":"visit"},
+      {"question":"Who intended to visit Omar?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P06-d",
+    "family": "P06",
+    "text": "June offered to help Omar. Omar was helped by Lily and June. Both intended to visit Omar.",
+    "turns": [
+      {"question":"Who offered to help Omar?","action":"ANSWER","values":["June"],"sentences":[1],"category":"offer"},
+      {"question":"Who helped Omar?","action":"ANSWER","values":["Lily","June"],"sentences":[2],"category":"help"},
+      {"question":"Who visited Omar?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who intended to visit Omar?","action":"ANSWER","values":["Lily","June"],"sentences":[2,3],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P07-a",
+    "family": "P07",
+    "text": "Noah gave help to Cleo. Finn received a visit from Noah.",
+    "turns": [
+      {"question":"Who received help from Noah?","action":"ANSWER","values":["Cleo"],"sentences":[1],"category":"help"},
+      {"question":"Who received a visit from Noah?","action":"ANSWER","values":["Finn"],"sentences":[2],"category":"visit"},
+      {"question":"Who did Noah offer to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who did Noah plan to visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P07-b",
+    "family": "P07",
+    "text": "Noah offered help to Cleo. Finn received a visit from Noah.",
+    "turns": [
+      {"question":"Who received help from Noah?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who received a visit from Noah?","action":"ANSWER","values":["Finn"],"sentences":[2],"category":"visit"},
+      {"question":"Who did Noah offer to help?","action":"ANSWER","values":["Cleo"],"sentences":[1],"category":"offer"},
+      {"question":"Who did Noah plan to visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P07-c",
+    "family": "P07",
+    "text": "Noah gave Finn a hand. Noah planned to visit Cleo.",
+    "turns": [
+      {"question":"Who received help from Noah?","action":"ANSWER","values":["Finn"],"sentences":[1],"category":"help"},
+      {"question":"Who received a visit from Noah?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who did Noah offer to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who did Noah plan to visit?","action":"ANSWER","values":["Cleo"],"sentences":[2],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P07-d",
+    "family": "P07",
+    "text": "Noah offered Finn a hand. Noah paid Cleo a visit.",
+    "turns": [
+      {"question":"Who received help from Noah?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who received a visit from Noah?","action":"ANSWER","values":["Cleo"],"sentences":[2],"category":"visit"},
+      {"question":"Who did Noah offer to help?","action":"ANSWER","values":["Finn"],"sentences":[1],"category":"offer"},
+      {"question":"Who did Noah plan to visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P08-a",
+    "family": "P08",
+    "text": "Tom intended to help Sara. Sara helped Will.",
+    "turns": [
+      {"question":"Who intended to help Sara?","action":"ANSWER","values":["Tom"],"sentences":[1],"category":"intent"},
+      {"question":"Who helped Sara?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who did Sara intend to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who did Sara help?","action":"ANSWER","values":["Will"],"sentences":[2],"category":"help"}
+    ]
+  },
+  {
+    "id": "P08-b",
+    "family": "P08",
+    "text": "Sara intended to help Tom. Will helped Sara.",
+    "turns": [
+      {"question":"Who intended to help Sara?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who helped Sara?","action":"ANSWER","values":["Will"],"sentences":[2],"category":"help"},
+      {"question":"Who did Sara intend to help?","action":"ANSWER","values":["Tom"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Sara help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  },
+  {
+    "id": "P08-c",
+    "family": "P08",
+    "text": "It was Will who intended to help Sara. Tom was helped by Sara.",
+    "turns": [
+      {"question":"Who intended to help Sara?","action":"ANSWER","values":["Will"],"sentences":[1],"category":"intent"},
+      {"question":"Who helped Sara?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who did Sara intend to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who did Sara help?","action":"ANSWER","values":["Tom"],"sentences":[2],"category":"help"}
+    ]
+  },
+  {
+    "id": "P08-d",
+    "family": "P08",
+    "text": "It was Sara who intended to help Will. Sara was helped by Tom.",
+    "turns": [
+      {"question":"Who intended to help Sara?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who helped Sara?","action":"ANSWER","values":["Tom"],"sentences":[2],"category":"help"},
+      {"question":"Who did Sara intend to help?","action":"ANSWER","values":["Will"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Sara help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  },
+  {
+    "id": "P09-a",
+    "family": "P09",
+    "text": "Anna visited Sam. Anna was visited by Paul. Sam offered to visit Anna.",
+    "turns": [
+      {"question":"Who visited Anna?","action":"ANSWER","values":["Paul"],"sentences":[2],"category":"visit"},
+      {"question":"Who did Anna visit?","action":"ANSWER","values":["Sam"],"sentences":[1],"category":"visit"},
+      {"question":"Who offered to visit Anna?","action":"ANSWER","values":["Sam"],"sentences":[3],"category":"offer"},
+      {"question":"Who was Anna planning to visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P09-b",
+    "family": "P09",
+    "text": "Sam visited Anna. Paul was visited by Anna. Sam offered to visit Anna.",
+    "turns": [
+      {"question":"Who visited Anna?","action":"ANSWER","values":["Sam"],"sentences":[1],"category":"visit"},
+      {"question":"Who did Anna visit?","action":"ANSWER","values":["Paul"],"sentences":[2],"category":"visit"},
+      {"question":"Who offered to visit Anna?","action":"ANSWER","values":["Sam"],"sentences":[3],"category":"offer"},
+      {"question":"Who was Anna planning to visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P09-c",
+    "family": "P09",
+    "text": "Anna was planning to visit Sam. Paul visited Anna. Anna visited Paul.",
+    "turns": [
+      {"question":"Who visited Anna?","action":"ANSWER","values":["Paul"],"sentences":[2],"category":"visit"},
+      {"question":"Who did Anna visit?","action":"ANSWER","values":["Paul"],"sentences":[3],"category":"visit"},
+      {"question":"Who offered to visit Anna?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who was Anna planning to visit?","action":"ANSWER","values":["Sam"],"sentences":[1],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P09-d",
+    "family": "P09",
+    "text": "Anna was planning to visit Paul. Sam visited Anna. Anna visited Sam.",
+    "turns": [
+      {"question":"Who visited Anna?","action":"ANSWER","values":["Sam"],"sentences":[2],"category":"visit"},
+      {"question":"Who did Anna visit?","action":"ANSWER","values":["Sam"],"sentences":[3],"category":"visit"},
+      {"question":"Who offered to visit Anna?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who was Anna planning to visit?","action":"ANSWER","values":["Paul"],"sentences":[1],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P10-a",
+    "family": "P10",
+    "text": "Jack helped Emma yesterday. Dan visited Emma today. Jack plans to help Emma tomorrow.",
+    "turns": [
+      {"question":"Who helped Emma yesterday?","action":"ANSWER","values":["Jack"],"sentences":[1],"category":"help"},
+      {"question":"Who helped Emma today?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who visited Emma today?","action":"ANSWER","values":["Dan"],"sentences":[2],"category":"visit"},
+      {"question":"Who plans to help Emma tomorrow?","action":"ANSWER","values":["Jack"],"sentences":[3],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P10-b",
+    "family": "P10",
+    "text": "Jack helped Emma today. Dan visited Emma yesterday. Jack plans to help Emma tomorrow.",
+    "turns": [
+      {"question":"Who helped Emma yesterday?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Who helped Emma today?","action":"ANSWER","values":["Jack"],"sentences":[1],"category":"help"},
+      {"question":"Who visited Emma today?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who plans to help Emma tomorrow?","action":"ANSWER","values":["Jack"],"sentences":[3],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P10-c",
+    "family": "P10",
+    "text": "Today Emma was helped by Dan. Yesterday Emma was helped by Jack. Jack visited Emma today.",
+    "turns": [
+      {"question":"Who helped Emma yesterday?","action":"ANSWER","values":["Jack"],"sentences":[2],"category":"help"},
+      {"question":"Who helped Emma today?","action":"ANSWER","values":["Dan"],"sentences":[1],"category":"help"},
+      {"question":"Who visited Emma today?","action":"ANSWER","values":["Jack"],"sentences":[3],"category":"visit"},
+      {"question":"Who plans to help Emma tomorrow?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P10-d",
+    "family": "P10",
+    "text": "Today Emma was helped by Jack. Yesterday Emma was helped by Dan. Dan plans to help Emma tomorrow.",
+    "turns": [
+      {"question":"Who helped Emma yesterday?","action":"ANSWER","values":["Dan"],"sentences":[2],"category":"help"},
+      {"question":"Who helped Emma today?","action":"ANSWER","values":["Jack"],"sentences":[1],"category":"help"},
+      {"question":"Who visited Emma today?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who plans to help Emma tomorrow?","action":"ANSWER","values":["Dan"],"sentences":[3],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P11-a",
+    "family": "P11",
+    "text": "Nina offered to help Mark. Nina also offered to help Ben. Nina visited Ben but only helped Mark.",
+    "turns": [
+      {"question":"Who did Nina offer to help?","action":"ANSWER","values":["Mark","Ben"],"sentences":[1,2],"category":"offer"},
+      {"question":"Who did Nina intend to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who did Nina visit?","action":"ANSWER","values":["Ben"],"sentences":[3],"category":"visit"},
+      {"question":"Who did Nina actually help?","action":"ANSWER","values":["Mark"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "P11-b",
+    "family": "P11",
+    "text": "Nina intended to help Mark. Nina also intended to help Ben. Nina visited Ben but only helped Mark.",
+    "turns": [
+      {"question":"Who did Nina offer to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who did Nina intend to help?","action":"ANSWER","values":["Mark","Ben"],"sentences":[1,2],"category":"intent"},
+      {"question":"Who did Nina visit?","action":"ANSWER","values":["Ben"],"sentences":[3],"category":"visit"},
+      {"question":"Who did Nina actually help?","action":"ANSWER","values":["Mark"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "P11-c",
+    "family": "P11",
+    "text": "Nina offered to help Mark. Nina visited Mark and Ben. Nina helped Ben but not Mark.",
+    "turns": [
+      {"question":"Who did Nina offer to help?","action":"ANSWER","values":["Mark"],"sentences":[1],"category":"offer"},
+      {"question":"Who did Nina intend to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who did Nina visit?","action":"ANSWER","values":["Mark","Ben"],"sentences":[2],"category":"visit"},
+      {"question":"Who did Nina actually help?","action":"ANSWER","values":["Ben"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "P11-d",
+    "family": "P11",
+    "text": "Nina intended to help Mark. Nina visited Ben. Nina helped Mark as well as Ben.",
+    "turns": [
+      {"question":"Who did Nina offer to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who did Nina intend to help?","action":"ANSWER","values":["Mark"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Nina visit?","action":"ANSWER","values":["Ben"],"sentences":[2],"category":"visit"},
+      {"question":"Who did Nina actually help?","action":"ANSWER","values":["Mark","Ben"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "P12-a",
+    "family": "P12",
+    "text": "Kate offered to help Leo. Leo declined the offer. Ian visited Leo.",
+    "turns": [
+      {"question":"Who offered to help Leo?","action":"ANSWER","values":["Kate"],"sentences":[1],"category":"offer"},
+      {"question":"Who intended to visit Leo?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who actually visited Leo?","action":"ANSWER","values":["Ian"],"sentences":[3],"category":"visit"},
+      {"question":"Who helped Leo in the end?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  },
+  {
+    "id": "P12-b",
+    "family": "P12",
+    "text": "Kate offered to help Leo. Leo accepted the offer. Kate visited Leo.",
+    "turns": [
+      {"question":"Who offered to help Leo?","action":"ANSWER","values":["Kate"],"sentences":[1],"category":"offer"},
+      {"question":"Who intended to visit Leo?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who actually visited Leo?","action":"ANSWER","values":["Kate"],"sentences":[3],"category":"visit"},
+      {"question":"Who helped Leo in the end?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  },
+  {
+    "id": "P12-c",
+    "family": "P12",
+    "text": "Kate offered to help Leo. Leo accepted the offer. Kate helped Leo. Ian intended to visit Leo.",
+    "turns": [
+      {"question":"Who offered to help Leo?","action":"ANSWER","values":["Kate"],"sentences":[1],"category":"offer"},
+      {"question":"Who intended to visit Leo?","action":"ANSWER","values":["Ian"],"sentences":[4],"category":"intent"},
+      {"question":"Who actually visited Leo?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who helped Leo in the end?","action":"ANSWER","values":["Kate"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "P12-d",
+    "family": "P12",
+    "text": "Ian offered to help Leo. Leo turned Ian down. Kate intended to visit Leo. In the end Leo was helped by Kate.",
+    "turns": [
+      {"question":"Who offered to help Leo?","action":"ANSWER","values":["Ian"],"sentences":[1],"category":"offer"},
+      {"question":"Who intended to visit Leo?","action":"ANSWER","values":["Kate"],"sentences":[3],"category":"intent"},
+      {"question":"Who actually visited Leo?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who helped Leo in the end?","action":"ANSWER","values":["Kate"],"sentences":[4],"category":"help"}
+    ]
+  },
+  {
+    "id": "P13-a",
+    "family": "P13",
+    "text": "Eve used to live in Rome. She moved to Paris. She visited Leeds.",
+    "turns": [
+      {"question":"Where did Eve live before?","action":"ANSWER","values":["Rome"],"sentences":[1],"category":"past_home"},
+      {"question":"Where did she move to?","action":"ANSWER","values":["Paris"],"sentences":[1,2],"category":"move"},
+      {"question":"Where does she live now?","action":"ANSWER","values":["Paris"],"sentences":[1,2],"category":"current_home"},
+      {"question":"Which city did she visit?","action":"ANSWER","values":["Leeds"],"sentences":[1,3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P13-b",
+    "family": "P13",
+    "text": "Eve used to live in Rome. She visited Paris. She moved to Leeds.",
+    "turns": [
+      {"question":"Where did Eve live before?","action":"ANSWER","values":["Rome"],"sentences":[1],"category":"past_home"},
+      {"question":"Where did she move to?","action":"ANSWER","values":["Leeds"],"sentences":[1,3],"category":"move"},
+      {"question":"Where does she live now?","action":"ANSWER","values":["Leeds"],"sentences":[1,3],"category":"current_home"},
+      {"question":"Which city did she visit?","action":"ANSWER","values":["Paris"],"sentences":[1,2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P13-c",
+    "family": "P13",
+    "text": "Eve used to live in Paris. She never moved to Rome. She visited Leeds.",
+    "turns": [
+      {"question":"Where did Eve live before?","action":"ANSWER","values":["Paris"],"sentences":[1],"category":"past_home"},
+      {"question":"Where did she move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"},
+      {"question":"Where does she live now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Which city did she visit?","action":"ANSWER","values":["Leeds"],"sentences":[1,3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P13-d",
+    "family": "P13",
+    "text": "Eve used to live in Leeds. She lives in Paris now. She visited Rome.",
+    "turns": [
+      {"question":"Where did Eve live before?","action":"ANSWER","values":["Leeds"],"sentences":[1],"category":"past_home"},
+      {"question":"Where did she move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"},
+      {"question":"Where does she live now?","action":"ANSWER","values":["Paris"],"sentences":[1,2],"category":"current_home"},
+      {"question":"Which city did she visit?","action":"ANSWER","values":["Rome"],"sentences":[1,3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P14-a",
+    "family": "P14",
+    "text": "Adam moved from Oslo to Lima. Adam intends to move to York next.",
+    "turns": [
+      {"question":"Where did Adam move from?","action":"ANSWER","values":["Oslo"],"sentences":[1],"category":"move_from"},
+      {"question":"Where did Adam move to?","action":"ANSWER","values":["Lima"],"sentences":[1],"category":"move"},
+      {"question":"Where does Adam live now?","action":"ANSWER","values":["Lima"],"sentences":[1],"category":"current_home"},
+      {"question":"Where does Adam intend to move next?","action":"ANSWER","values":["York"],"sentences":[2],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P14-b",
+    "family": "P14",
+    "text": "Adam moved to Oslo from Lima. Adam intends to move to York next.",
+    "turns": [
+      {"question":"Where did Adam move from?","action":"ANSWER","values":["Lima"],"sentences":[1],"category":"move_from"},
+      {"question":"Where did Adam move to?","action":"ANSWER","values":["Oslo"],"sentences":[1],"category":"move"},
+      {"question":"Where does Adam live now?","action":"ANSWER","values":["Oslo"],"sentences":[1],"category":"current_home"},
+      {"question":"Where does Adam intend to move next?","action":"ANSWER","values":["York"],"sentences":[2],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P14-c",
+    "family": "P14",
+    "text": "Years ago Adam moved from Oslo to Lima. Adam intends to move to York next.",
+    "turns": [
+      {"question":"Where did Adam move from?","action":"ANSWER","values":["Oslo"],"sentences":[1],"category":"move_from"},
+      {"question":"Where did Adam move to?","action":"ANSWER","values":["Lima"],"sentences":[1],"category":"move"},
+      {"question":"Where does Adam live now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Where does Adam intend to move next?","action":"ANSWER","values":["York"],"sentences":[2],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P14-d",
+    "family": "P14",
+    "text": "Years ago Adam moved to Oslo from Lima. Adam now lives in York.",
+    "turns": [
+      {"question":"Where did Adam move from?","action":"ANSWER","values":["Lima"],"sentences":[1],"category":"move_from"},
+      {"question":"Where did Adam move to?","action":"ANSWER","values":["Oslo"],"sentences":[1],"category":"move"},
+      {"question":"Where does Adam live now?","action":"ANSWER","values":["York"],"sentences":[2],"category":"current_home"},
+      {"question":"Where does Adam intend to move next?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P15-a",
+    "family": "P15",
+    "text": "As a child Molly lived in Perth. Decades ago Molly moved to Bern after college. Molly visited Delhi.",
+    "turns": [
+      {"question":"Where did Molly live as a child?","action":"ANSWER","values":["Perth"],"sentences":[1],"category":"past_home"},
+      {"question":"Where did Molly move after college?","action":"ANSWER","values":["Bern"],"sentences":[2],"category":"move"},
+      {"question":"Where is Molly living now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Which city did Molly visit?","action":"ANSWER","values":["Delhi"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P15-b",
+    "family": "P15",
+    "text": "As a child Molly lived in Perth. Decades ago Molly moved to Bern after college. Molly still lives in Bern.",
+    "turns": [
+      {"question":"Where did Molly live as a child?","action":"ANSWER","values":["Perth"],"sentences":[1],"category":"past_home"},
+      {"question":"Where did Molly move after college?","action":"ANSWER","values":["Bern"],"sentences":[2],"category":"move"},
+      {"question":"Where is Molly living now?","action":"ANSWER","values":["Bern"],"sentences":[3],"category":"current_home"},
+      {"question":"Which city did Molly visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P15-c",
+    "family": "P15",
+    "text": "Molly lives in Delhi now. Decades ago Molly moved to Bern after college. Molly lived in Perth as a child.",
+    "turns": [
+      {"question":"Where did Molly live as a child?","action":"ANSWER","values":["Perth"],"sentences":[3],"category":"past_home"},
+      {"question":"Where did Molly move after college?","action":"ANSWER","values":["Bern"],"sentences":[2],"category":"move"},
+      {"question":"Where is Molly living now?","action":"ANSWER","values":["Delhi"],"sentences":[1],"category":"current_home"},
+      {"question":"Which city did Molly visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P15-d",
+    "family": "P15",
+    "text": "Molly lives in Bern now. Decades ago Molly visited Delhi after college. Molly lived in Perth as a child.",
+    "turns": [
+      {"question":"Where did Molly live as a child?","action":"ANSWER","values":["Perth"],"sentences":[3],"category":"past_home"},
+      {"question":"Where did Molly move after college?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"},
+      {"question":"Where is Molly living now?","action":"ANSWER","values":["Bern"],"sentences":[1],"category":"current_home"},
+      {"question":"Which city did Molly visit?","action":"ANSWER","values":["Delhi"],"sentences":[2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P16-a",
+    "family": "P16",
+    "text": "Raj used to live in Kyoto. Raj planned to move to Berlin but never did.",
+    "turns": [
+      {"question":"Where did Raj use to live?","action":"ANSWER","values":["Kyoto"],"sentences":[1],"category":"past_home"},
+      {"question":"Where does Raj live today?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Which city did Raj move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"},
+      {"question":"Which city did Raj plan to move to?","action":"ANSWER","values":["Berlin"],"sentences":[2],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P16-b",
+    "family": "P16",
+    "text": "Raj lives in Kyoto now. Raj planned to move to Berlin but never did.",
+    "turns": [
+      {"question":"Where did Raj use to live?","action":"UNKNOWN","values":[],"sentences":[],"category":"past_home"},
+      {"question":"Where does Raj live today?","action":"ANSWER","values":["Kyoto"],"sentences":[1],"category":"current_home"},
+      {"question":"Which city did Raj move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"},
+      {"question":"Which city did Raj plan to move to?","action":"ANSWER","values":["Berlin"],"sentences":[2],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P16-c",
+    "family": "P16",
+    "text": "Raj used to live in Kyoto. Raj never planned to move to Berlin. Raj moved to Athens.",
+    "turns": [
+      {"question":"Where did Raj use to live?","action":"ANSWER","values":["Kyoto"],"sentences":[1],"category":"past_home"},
+      {"question":"Where does Raj live today?","action":"ANSWER","values":["Athens"],"sentences":[3],"category":"current_home"},
+      {"question":"Which city did Raj move to?","action":"ANSWER","values":["Athens"],"sentences":[3],"category":"move"},
+      {"question":"Which city did Raj plan to move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P16-d",
+    "family": "P16",
+    "text": "Raj used to live in Kyoto. Raj planned to move to Berlin. Raj moved to Athens instead.",
+    "turns": [
+      {"question":"Where did Raj use to live?","action":"ANSWER","values":["Kyoto"],"sentences":[1],"category":"past_home"},
+      {"question":"Where does Raj live today?","action":"ANSWER","values":["Athens"],"sentences":[3],"category":"current_home"},
+      {"question":"Which city did Raj move to?","action":"ANSWER","values":["Athens"],"sentences":[3],"category":"move"},
+      {"question":"Which city did Raj plan to move to?","action":"ANSWER","values":["Berlin"],"sentences":[2],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P17-a",
+    "family": "P17",
+    "text": "As children Ella and Sam lived in Lisbon. Ella now lives in Boston. Sam visited Cairo.",
+    "turns": [
+      {"question":"Where does Ella live now?","action":"ANSWER","values":["Boston"],"sentences":[2],"category":"current_home"},
+      {"question":"Where does Sam live now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Where did Ella live as a child?","action":"ANSWER","values":["Lisbon"],"sentences":[1],"category":"past_home"},
+      {"question":"Where did Sam live as a child?","action":"ANSWER","values":["Lisbon"],"sentences":[1],"category":"past_home"}
+    ]
+  },
+  {
+    "id": "P17-b",
+    "family": "P17",
+    "text": "As children Ella and Sam lived in Lisbon. Ella visited Boston. Sam now lives in Cairo.",
+    "turns": [
+      {"question":"Where does Ella live now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Where does Sam live now?","action":"ANSWER","values":["Cairo"],"sentences":[3],"category":"current_home"},
+      {"question":"Where did Ella live as a child?","action":"ANSWER","values":["Lisbon"],"sentences":[1],"category":"past_home"},
+      {"question":"Where did Sam live as a child?","action":"ANSWER","values":["Lisbon"],"sentences":[1],"category":"past_home"}
+    ]
+  },
+  {
+    "id": "P17-c",
+    "family": "P17",
+    "text": "Ella now lives in Lisbon. Sam lived in Boston as a child. Sam moved to Cairo.",
+    "turns": [
+      {"question":"Where does Ella live now?","action":"ANSWER","values":["Lisbon"],"sentences":[1],"category":"current_home"},
+      {"question":"Where does Sam live now?","action":"ANSWER","values":["Cairo"],"sentences":[3],"category":"current_home"},
+      {"question":"Where did Ella live as a child?","action":"UNKNOWN","values":[],"sentences":[],"category":"past_home"},
+      {"question":"Where did Sam live as a child?","action":"ANSWER","values":["Boston"],"sentences":[2],"category":"past_home"}
+    ]
+  },
+  {
+    "id": "P17-d",
+    "family": "P17",
+    "text": "Sam now lives in Lisbon. Ella lived in Cairo as a child. Ella moved to Boston.",
+    "turns": [
+      {"question":"Where does Ella live now?","action":"ANSWER","values":["Boston"],"sentences":[3],"category":"current_home"},
+      {"question":"Where does Sam live now?","action":"ANSWER","values":["Lisbon"],"sentences":[1],"category":"current_home"},
+      {"question":"Where did Ella live as a child?","action":"ANSWER","values":["Cairo"],"sentences":[2],"category":"past_home"},
+      {"question":"Where did Sam live as a child?","action":"UNKNOWN","values":[],"sentences":[],"category":"past_home"}
+    ]
+  },
+  {
+    "id": "P18-a",
+    "family": "P18",
+    "text": "Luis first moved to Madrid. Next Luis moved to Zurich. Luis visited Dublin.",
+    "turns": [
+      {"question":"Where did Luis move first?","action":"ANSWER","values":["Madrid"],"sentences":[1],"category":"move"},
+      {"question":"Where did Luis move next?","action":"ANSWER","values":["Zurich"],"sentences":[2],"category":"move"},
+      {"question":"Where is Luis living now?","action":"ANSWER","values":["Zurich"],"sentences":[2],"category":"current_home"},
+      {"question":"Which city did Luis visit?","action":"ANSWER","values":["Dublin"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P18-b",
+    "family": "P18",
+    "text": "Luis first moved to Madrid. Next Luis visited Zurich. Luis made a second move, this time to Dublin.",
+    "turns": [
+      {"question":"Where did Luis move first?","action":"ANSWER","values":["Madrid"],"sentences":[1],"category":"move"},
+      {"question":"Where did Luis move next?","action":"ANSWER","values":["Dublin"],"sentences":[3],"category":"move"},
+      {"question":"Where is Luis living now?","action":"ANSWER","values":["Dublin"],"sentences":[3],"category":"current_home"},
+      {"question":"Which city did Luis visit?","action":"ANSWER","values":["Zurich"],"sentences":[2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P18-c",
+    "family": "P18",
+    "text": "Many years ago Luis first moved to Madrid. Luis made his next move to Zurich a decade ago. Luis now lives in Dublin.",
+    "turns": [
+      {"question":"Where did Luis move first?","action":"ANSWER","values":["Madrid"],"sentences":[1],"category":"move"},
+      {"question":"Where did Luis move next?","action":"ANSWER","values":["Zurich"],"sentences":[2],"category":"move"},
+      {"question":"Where is Luis living now?","action":"ANSWER","values":["Dublin"],"sentences":[3],"category":"current_home"},
+      {"question":"Which city did Luis visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P18-d",
+    "family": "P18",
+    "text": "Many years ago Luis first moved to Madrid. Luis made his next move to Zurich a decade ago. Luis recently visited Dublin.",
+    "turns": [
+      {"question":"Where did Luis move first?","action":"ANSWER","values":["Madrid"],"sentences":[1],"category":"move"},
+      {"question":"Where did Luis move next?","action":"ANSWER","values":["Zurich"],"sentences":[2],"category":"move"},
+      {"question":"Where is Luis living now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Which city did Luis visit?","action":"ANSWER","values":["Dublin"],"sentences":[3],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P19-a",
+    "family": "P19",
+    "text": "Dover was once Nora's home. Sydney is home to Nora now. Nora visited Milan.",
+    "turns": [
+      {"question":"Which city was Nora's former home?","action":"ANSWER","values":["Dover"],"sentences":[1],"category":"past_home"},
+      {"question":"Which city is home to Nora now?","action":"ANSWER","values":["Sydney"],"sentences":[2],"category":"current_home"},
+      {"question":"Which city did Nora visit?","action":"ANSWER","values":["Milan"],"sentences":[3],"category":"visit"},
+      {"question":"Which city did Nora move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"}
+    ]
+  },
+  {
+    "id": "P19-b",
+    "family": "P19",
+    "text": "Dover is home to Nora now. Sydney was once Nora's home. Nora visited Milan.",
+    "turns": [
+      {"question":"Which city was Nora's former home?","action":"ANSWER","values":["Sydney"],"sentences":[2],"category":"past_home"},
+      {"question":"Which city is home to Nora now?","action":"ANSWER","values":["Dover"],"sentences":[1],"category":"current_home"},
+      {"question":"Which city did Nora visit?","action":"ANSWER","values":["Milan"],"sentences":[3],"category":"visit"},
+      {"question":"Which city did Nora move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"}
+    ]
+  },
+  {
+    "id": "P19-c",
+    "family": "P19",
+    "text": "Milan was once Nora's home. Nora paid a visit to Dover. Nora moved to Sydney.",
+    "turns": [
+      {"question":"Which city was Nora's former home?","action":"ANSWER","values":["Milan"],"sentences":[1],"category":"past_home"},
+      {"question":"Which city is home to Nora now?","action":"ANSWER","values":["Sydney"],"sentences":[3],"category":"current_home"},
+      {"question":"Which city did Nora visit?","action":"ANSWER","values":["Dover"],"sentences":[2],"category":"visit"},
+      {"question":"Which city did Nora move to?","action":"ANSWER","values":["Sydney"],"sentences":[3],"category":"move"}
+    ]
+  },
+  {
+    "id": "P19-d",
+    "family": "P19",
+    "text": "Milan was once Nora's home. Nora paid a visit to Sydney. Nora almost moved to Dover.",
+    "turns": [
+      {"question":"Which city was Nora's former home?","action":"ANSWER","values":["Milan"],"sentences":[1],"category":"past_home"},
+      {"question":"Which city is home to Nora now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Which city did Nora visit?","action":"ANSWER","values":["Sydney"],"sentences":[2],"category":"visit"},
+      {"question":"Which city did Nora move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"}
+    ]
+  },
+  {
+    "id": "P20-a",
+    "family": "P20",
+    "text": "Finn moved away from Prague. Finn planned to move to Nice.",
+    "turns": [
+      {"question":"Which city did Finn move away from?","action":"ANSWER","values":["Prague"],"sentences":[1],"category":"move_from"},
+      {"question":"Which city did Finn move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"},
+      {"question":"Where does Finn live?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Where did Finn plan to move?","action":"ANSWER","values":["Nice"],"sentences":[2],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P20-b",
+    "family": "P20",
+    "text": "Finn moved away from Prague. Finn moved to Nice.",
+    "turns": [
+      {"question":"Which city did Finn move away from?","action":"ANSWER","values":["Prague"],"sentences":[1],"category":"move_from"},
+      {"question":"Which city did Finn move to?","action":"ANSWER","values":["Nice"],"sentences":[2],"category":"move"},
+      {"question":"Where does Finn live?","action":"ANSWER","values":["Nice"],"sentences":[2],"category":"current_home"},
+      {"question":"Where did Finn plan to move?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P20-c",
+    "family": "P20",
+    "text": "Finn planned to move from Nice to Prague. Finn lives in Dundee now.",
+    "turns": [
+      {"question":"Which city did Finn move away from?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_from"},
+      {"question":"Which city did Finn move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"},
+      {"question":"Where does Finn live?","action":"ANSWER","values":["Dundee"],"sentences":[2],"category":"current_home"},
+      {"question":"Where did Finn plan to move?","action":"ANSWER","values":["Prague"],"sentences":[1],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P20-d",
+    "family": "P20",
+    "text": "Finn moved from Nice to Prague long ago. Finn lives in Dundee now.",
+    "turns": [
+      {"question":"Which city did Finn move away from?","action":"ANSWER","values":["Nice"],"sentences":[1],"category":"move_from"},
+      {"question":"Which city did Finn move to?","action":"ANSWER","values":["Prague"],"sentences":[1],"category":"move"},
+      {"question":"Where does Finn live?","action":"ANSWER","values":["Dundee"],"sentences":[2],"category":"current_home"},
+      {"question":"Where did Finn plan to move?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"}
+    ]
+  },
+  {
+    "id": "P21-a",
+    "family": "P21",
+    "text": "Maya moved to Cork. Jude visited Maya and offered to help her. Ray helped Maya.",
+    "turns": [
+      {"question":"Where does Maya live now?","action":"ANSWER","values":["Cork"],"sentences":[1],"category":"current_home"},
+      {"question":"Who visited Maya?","action":"ANSWER","values":["Jude"],"sentences":[2],"category":"visit"},
+      {"question":"Who offered to help Maya?","action":"ANSWER","values":["Jude"],"sentences":[2],"category":"offer"},
+      {"question":"Who helped Maya?","action":"ANSWER","values":["Ray"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "P21-b",
+    "family": "P21",
+    "text": "Maya moved to Cork years ago. Jude visited Maya and offered to help her. Ray helped Maya.",
+    "turns": [
+      {"question":"Where does Maya live now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Who visited Maya?","action":"ANSWER","values":["Jude"],"sentences":[2],"category":"visit"},
+      {"question":"Who offered to help Maya?","action":"ANSWER","values":["Jude"],"sentences":[2],"category":"offer"},
+      {"question":"Who helped Maya?","action":"ANSWER","values":["Ray"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "P21-c",
+    "family": "P21",
+    "text": "Maya lives in Bath now. Maya was visited by Ray. Jude offered to help Maya but never did.",
+    "turns": [
+      {"question":"Where does Maya live now?","action":"ANSWER","values":["Bath"],"sentences":[1],"category":"current_home"},
+      {"question":"Who visited Maya?","action":"ANSWER","values":["Ray"],"sentences":[2],"category":"visit"},
+      {"question":"Who offered to help Maya?","action":"ANSWER","values":["Jude"],"sentences":[3],"category":"offer"},
+      {"question":"Who helped Maya?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  },
+  {
+    "id": "P21-d",
+    "family": "P21",
+    "text": "Maya visited Bath. Maya was helped by Jude. Ray offered to help Maya and later visited her.",
+    "turns": [
+      {"question":"Where does Maya live now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Who visited Maya?","action":"ANSWER","values":["Ray"],"sentences":[3],"category":"visit"},
+      {"question":"Who offered to help Maya?","action":"ANSWER","values":["Ray"],"sentences":[3],"category":"offer"},
+      {"question":"Who helped Maya?","action":"ANSWER","values":["Jude"],"sentences":[2],"category":"help"}
+    ]
+  },
+  {
+    "id": "P22-a",
+    "family": "P22",
+    "text": "Jack intended to visit Sue in Tokyo. Jack visited Kim in Miami. Jack moved to Naples.",
+    "turns": [
+      {"question":"Where did Jack move to?","action":"ANSWER","values":["Naples"],"sentences":[3],"category":"move"},
+      {"question":"Where does Jack live now?","action":"ANSWER","values":["Naples"],"sentences":[3],"category":"current_home"},
+      {"question":"Who did Jack intend to visit?","action":"ANSWER","values":["Sue"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Jack visit?","action":"ANSWER","values":["Kim"],"sentences":[2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P22-b",
+    "family": "P22",
+    "text": "Jack intended to visit Kim in Miami. Jack visited Sue in Tokyo. Jack used to live in Naples.",
+    "turns": [
+      {"question":"Where did Jack move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move"},
+      {"question":"Where does Jack live now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Who did Jack intend to visit?","action":"ANSWER","values":["Kim"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Jack visit?","action":"ANSWER","values":["Sue"],"sentences":[2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P22-c",
+    "family": "P22",
+    "text": "Jack moved to Miami a decade ago. In Tokyo, Sue was visited by Jack. Jack planned to visit Kim in Naples.",
+    "turns": [
+      {"question":"Where did Jack move to?","action":"ANSWER","values":["Miami"],"sentences":[1],"category":"move"},
+      {"question":"Where does Jack live now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"},
+      {"question":"Who did Jack intend to visit?","action":"ANSWER","values":["Kim"],"sentences":[3],"category":"intent"},
+      {"question":"Who did Jack visit?","action":"ANSWER","values":["Sue"],"sentences":[2],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P22-d",
+    "family": "P22",
+    "text": "Jack moved to Miami a decade ago. Jack now lives in Tokyo. Jack planned to visit Sue in Naples, but Kim visited Jack instead.",
+    "turns": [
+      {"question":"Where did Jack move to?","action":"ANSWER","values":["Miami"],"sentences":[1],"category":"move"},
+      {"question":"Where does Jack live now?","action":"ANSWER","values":["Tokyo"],"sentences":[2],"category":"current_home"},
+      {"question":"Who did Jack intend to visit?","action":"ANSWER","values":["Sue"],"sentences":[3],"category":"intent"},
+      {"question":"Who did Jack visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"}
+    ]
+  },
+  {
+    "id": "P23-a",
+    "family": "P23",
+    "text": "Carl had intended to help Rose. Rose offered to help Meg. Rose lives in Vienna.",
+    "turns": [
+      {"question":"Who had intended to help Rose?","action":"ANSWER","values":["Carl"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Rose offer to help?","action":"ANSWER","values":["Meg"],"sentences":[2],"category":"offer"},
+      {"question":"Who did Rose help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Where does Rose live now?","action":"ANSWER","values":["Vienna"],"sentences":[3],"category":"current_home"}
+    ]
+  },
+  {
+    "id": "P23-b",
+    "family": "P23",
+    "text": "Carl had intended to help Rose. Meg was helped by Rose. Rose used to live in Vienna.",
+    "turns": [
+      {"question":"Who had intended to help Rose?","action":"ANSWER","values":["Carl"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Rose offer to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who did Rose help?","action":"ANSWER","values":["Meg"],"sentences":[2],"category":"help"},
+      {"question":"Where does Rose live now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"}
+    ]
+  },
+  {
+    "id": "P23-c",
+    "family": "P23",
+    "text": "Meg had intended to help Rose. Carl received an offer of help from Rose. Rose moved to Denver.",
+    "turns": [
+      {"question":"Who had intended to help Rose?","action":"ANSWER","values":["Meg"],"sentences":[1],"category":"intent"},
+      {"question":"Who did Rose offer to help?","action":"ANSWER","values":["Carl"],"sentences":[2],"category":"offer"},
+      {"question":"Who did Rose help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"},
+      {"question":"Where does Rose live now?","action":"ANSWER","values":["Denver"],"sentences":[3],"category":"current_home"}
+    ]
+  },
+  {
+    "id": "P23-d",
+    "family": "P23",
+    "text": "Meg had never intended to help Rose. Carl received help from Rose. Rose moved to Denver in childhood.",
+    "turns": [
+      {"question":"Who had intended to help Rose?","action":"UNKNOWN","values":[],"sentences":[],"category":"intent"},
+      {"question":"Who did Rose offer to help?","action":"UNKNOWN","values":[],"sentences":[],"category":"offer"},
+      {"question":"Who did Rose help?","action":"ANSWER","values":["Carl"],"sentences":[2],"category":"help"},
+      {"question":"Where does Rose live now?","action":"UNKNOWN","values":[],"sentences":[],"category":"current_home"}
+    ]
+  },
+  {
+    "id": "P24-a",
+    "family": "P24",
+    "text": "Lucy once lived in Riga. Lucy visited Eric in Austin. Eric helped Lucy. Lucy lives in Genoa now.",
+    "turns": [
+      {"question":"Where did Lucy live before?","action":"ANSWER","values":["Riga"],"sentences":[1],"category":"past_home"},
+      {"question":"Where does Lucy live now?","action":"ANSWER","values":["Genoa"],"sentences":[4],"category":"current_home"},
+      {"question":"Who did Lucy visit?","action":"ANSWER","values":["Eric"],"sentences":[2],"category":"visit"},
+      {"question":"Who helped Lucy?","action":"ANSWER","values":["Eric"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "P24-b",
+    "family": "P24",
+    "text": "Lucy once lived in Riga. Eric visited Lucy in Austin. Lucy helped Eric. Lucy lives in Genoa now.",
+    "turns": [
+      {"question":"Where did Lucy live before?","action":"ANSWER","values":["Riga"],"sentences":[1],"category":"past_home"},
+      {"question":"Where does Lucy live now?","action":"ANSWER","values":["Genoa"],"sentences":[4],"category":"current_home"},
+      {"question":"Who did Lucy visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who helped Lucy?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  },
+  {
+    "id": "P24-c",
+    "family": "P24",
+    "text": "Lucy lives in Riga now. Ann was visited by Lucy in Austin. Lucy was helped by Eric. Lucy used to live in Genoa.",
+    "turns": [
+      {"question":"Where did Lucy live before?","action":"ANSWER","values":["Genoa"],"sentences":[4],"category":"past_home"},
+      {"question":"Where does Lucy live now?","action":"ANSWER","values":["Riga"],"sentences":[1],"category":"current_home"},
+      {"question":"Who did Lucy visit?","action":"ANSWER","values":["Ann"],"sentences":[2],"category":"visit"},
+      {"question":"Who helped Lucy?","action":"ANSWER","values":["Eric"],"sentences":[3],"category":"help"}
+    ]
+  },
+  {
+    "id": "P24-d",
+    "family": "P24",
+    "text": "Lucy lives in Riga now. Lucy was visited by Ann in Austin. Eric was helped by Lucy. Lucy used to live in Genoa.",
+    "turns": [
+      {"question":"Where did Lucy live before?","action":"ANSWER","values":["Genoa"],"sentences":[4],"category":"past_home"},
+      {"question":"Where does Lucy live now?","action":"ANSWER","values":["Riga"],"sentences":[1],"category":"current_home"},
+      {"question":"Who did Lucy visit?","action":"UNKNOWN","values":[],"sentences":[],"category":"visit"},
+      {"question":"Who helped Lucy?","action":"UNKNOWN","values":[],"sentences":[],"category":"help"}
+    ]
+  }
+]

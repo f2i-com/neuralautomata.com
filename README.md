@@ -6,6 +6,12 @@ This repository contains the source for [neuralautomata.com](https://neuralautom
 
 ## Experiments
 
+**[Language NCA 2.3](experiments/language-nca-2.3/)**
+
+[Try the Routed reader](https://neuralautomata.com/experiments/language-nca-two-three/). See who offered to help, who planned to help and who actually did. Test whether a past move changes a current address. Both the [original reader](https://neuralautomata.com/experiments/language-nca-two-three/original.html) and Routed run locally.
+
+On [192 fresh synthetic questions](https://neuralautomata.com/experiments/language-nca-two-three/study.html), Routed returned the exact answer and evidence 124 times, up from 76 for 2.2 Preview. Replacing the learned event classifier with rules scored 129. The benefit of learned status classification remains unclear. [Explore the earlier 512 questions](https://neuralautomata.com/experiments/language-nca-two-three/original-study.html), [read the source](experiments/language-nca-2.3/) or [download the research package](https://neuralautomata.com/downloads/language-nca-two-three.zip).
+
 **[Language NCA 2.2](experiments/language-nca-2.2/)** checks who helped whom in a short passage. [Open Preview](https://neuralautomata.com/experiments/language-nca-two-two/) or compare Mini and Full in the [interactive study](https://neuralautomata.com/experiments/language-nca-two-two/study.html). On 96 synthetic stories the 459 KB Mini reader got 236 of 288 turns right, and Preview got 247. An offer of help can still be mistaken for completed help.
 
 The standalone apps, tests and recorded results are included. Run `python -B -X utf8 verify.py --test` inside the 2.2 directory. Repeating every historical run also needs the earlier local 2.1 research workspace and the original training checkpoints. The public package omits the reviewer mapping.

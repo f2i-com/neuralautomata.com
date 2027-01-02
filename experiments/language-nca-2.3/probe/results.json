@@ -1,0 +1,1294 @@
+{
+  "n": 64,
+  "correct": {
+    "rules": 51,
+    "seed2301": 52,
+    "seed2303": 47,
+    "seed2305": 52
+  },
+  "label": {
+    "offer": {
+      "rules": 7,
+      "seed2301": 7,
+      "seed2303": 5,
+      "seed2305": 8
+    },
+    "intention": {
+      "rules": 6,
+      "seed2301": 5,
+      "seed2303": 6,
+      "seed2305": 7
+    },
+    "completed": {
+      "rules": 8,
+      "seed2301": 5,
+      "seed2303": 4,
+      "seed2305": 7
+    },
+    "historical": {
+      "rules": 8,
+      "seed2301": 8,
+      "seed2303": 8,
+      "seed2305": 8
+    },
+    "current": {
+      "rules": 5,
+      "seed2301": 8,
+      "seed2303": 7,
+      "seed2305": 8
+    },
+    "negated": {
+      "rules": 7,
+      "seed2301": 8,
+      "seed2303": 8,
+      "seed2305": 7
+    },
+    "conditional": {
+      "rules": 8,
+      "seed2301": 8,
+      "seed2303": 7,
+      "seed2305": 6
+    },
+    "reported": {
+      "rules": 2,
+      "seed2301": 3,
+      "seed2303": 2,
+      "seed2305": 1
+    }
+  },
+  "predictions": [
+    {
+      "text": "Mira offered to help Felix.",
+      "subject": "Mira",
+      "value": "Felix",
+      "label": "offer",
+      "tokens": [
+        "cls",
+        "N",
+        "offered",
+        "to",
+        "act",
+        "N"
+      ],
+      "rules": "offer",
+      "seed2301": "offer",
+      "seed2303": "offer",
+      "seed2305": "offer"
+    },
+    {
+      "text": "Jonas made an offer to assist Priya.",
+      "subject": "Jonas",
+      "value": "Priya",
+      "label": "offer",
+      "tokens": [
+        "cls",
+        "N",
+        "made",
+        "an",
+        "offer",
+        "to",
+        "act",
+        "N"
+      ],
+      "rules": "offer",
+      "seed2301": "offer",
+      "seed2303": "offer",
+      "seed2305": "offer"
+    },
+    {
+      "text": "Clara was offered help by Otis.",
+      "subject": "Otis",
+      "value": "Clara",
+      "label": "offer",
+      "tokens": [
+        "cls",
+        "N",
+        "was",
+        "offered",
+        "aid",
+        "by",
+        "N"
+      ],
+      "rules": "offer",
+      "seed2301": "offer",
+      "seed2303": "offer",
+      "seed2305": "offer"
+    },
+    {
+      "text": "Elio has offered Tess a hand.",
+      "subject": "Elio",
+      "value": "Tess",
+      "label": "offer",
+      "tokens": [
+        "cls",
+        "N",
+        "has",
+        "offered",
+        "N",
+        "a",
+        "aid"
+      ],
+      "rules": "offer",
+      "seed2301": "completed",
+      "seed2303": "current",
+      "seed2305": "offer"
+    },
+    {
+      "text": "Nina is offering to lend Hugo a hand.",
+      "subject": "Nina",
+      "value": "Hugo",
+      "label": "offer",
+      "tokens": [
+        "cls",
+        "N",
+        "is",
+        "offering",
+        "to",
+        "x",
+        "N",
+        "a",
+        "act"
+      ],
+      "rules": "completed",
+      "seed2301": "offer",
+      "seed2303": "current",
+      "seed2305": "offer"
+    },
+    {
+      "text": "Sasha extended an offer of help to Bram.",
+      "subject": "Sasha",
+      "value": "Bram",
+      "label": "offer",
+      "tokens": [
+        "cls",
+        "N",
+        "extended",
+        "an",
+        "offer",
+        "of",
+        "aid",
+        "to",
+        "N"
+      ],
+      "rules": "offer",
+      "seed2301": "offer",
+      "seed2303": "offer",
+      "seed2305": "offer"
+    },
+    {
+      "text": "Inez offers to help Rowan with the packing.",
+      "subject": "Inez",
+      "value": "Rowan",
+      "label": "offer",
+      "tokens": [
+        "cls",
+        "N",
+        "offers",
+        "to",
+        "act",
+        "N",
+        "x",
+        "the",
+        "x"
+      ],
+      "rules": "offer",
+      "seed2301": "offer",
+      "seed2303": "historical",
+      "seed2305": "offer"
+    },
+    {
+      "text": "Theo has been offered assistance by Jade.",
+      "subject": "Jade",
+      "value": "Theo",
+      "label": "offer",
+      "tokens": [
+        "cls",
+        "N",
+        "has",
+        "x",
+        "offered",
+        "aid",
+        "by",
+        "N"
+      ],
+      "rules": "offer",
+      "seed2301": "offer",
+      "seed2303": "offer",
+      "seed2305": "offer"
+    },
+    {
+      "text": "Arlo intends to move to Lyon.",
+      "subject": "Arlo",
+      "value": "Lyon",
+      "label": "intention",
+      "tokens": [
+        "cls",
+        "N",
+        "intends",
+        "to",
+        "move",
+        "to",
+        "N"
+      ],
+      "rules": "intention",
+      "seed2301": "intention",
+      "seed2303": "intention",
+      "seed2305": "intention"
+    },
+    {
+      "text": "Vera plans a visit to Noor.",
+      "subject": "Vera",
+      "value": "Noor",
+      "label": "intention",
+      "tokens": [
+        "cls",
+        "N",
+        "plans",
+        "to",
+        "visit",
+        "to",
+        "N"
+      ],
+      "rules": "intention",
+      "seed2301": "intention",
+      "seed2303": "intention",
+      "seed2305": "intention"
+    },
+    {
+      "text": "Leila promised to help Dario.",
+      "subject": "Leila",
+      "value": "Dario",
+      "label": "intention",
+      "tokens": [
+        "cls",
+        "N",
+        "promised",
+        "to",
+        "act",
+        "N"
+      ],
+      "rules": "intention",
+      "seed2301": "intention",
+      "seed2303": "intention",
+      "seed2305": "intention"
+    },
+    {
+      "text": "Remy wants to work in Turin.",
+      "subject": "Remy",
+      "value": "Turin",
+      "label": "intention",
+      "tokens": [
+        "cls",
+        "N",
+        "wants",
+        "to",
+        "work",
+        "in",
+        "N"
+      ],
+      "rules": "intention",
+      "seed2301": "intention",
+      "seed2303": "intention",
+      "seed2305": "intention"
+    },
+    {
+      "text": "Dawn hopes to live in Hobart.",
+      "subject": "Dawn",
+      "value": "Hobart",
+      "label": "intention",
+      "tokens": [
+        "cls",
+        "N",
+        "hopes",
+        "to",
+        "live",
+        "in",
+        "N"
+      ],
+      "rules": "intention",
+      "seed2301": "intention",
+      "seed2303": "intention",
+      "seed2305": "intention"
+    },
+    {
+      "text": "Miles is planning to pay Anya a visit.",
+      "subject": "Miles",
+      "value": "Anya",
+      "label": "intention",
+      "tokens": [
+        "cls",
+        "N",
+        "is",
+        "planning",
+        "to",
+        "x",
+        "N",
+        "a",
+        "visit"
+      ],
+      "rules": "intention",
+      "seed2301": "conditional",
+      "seed2303": "current",
+      "seed2305": "intention"
+    },
+    {
+      "text": "Ada has set her heart on moving to Bristol.",
+      "subject": "Ada",
+      "value": "Bristol",
+      "label": "intention",
+      "tokens": [
+        "cls",
+        "N",
+        "has",
+        "x",
+        "N",
+        "x",
+        "on",
+        "x",
+        "to",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "current",
+      "seed2303": "offer",
+      "seed2305": "completed"
+    },
+    {
+      "text": "Ravi is determined to help Liv.",
+      "subject": "Ravi",
+      "value": "Liv",
+      "label": "intention",
+      "tokens": [
+        "cls",
+        "N",
+        "is",
+        "x",
+        "to",
+        "act",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "current",
+      "seed2303": "intention",
+      "seed2305": "intention"
+    },
+    {
+      "text": "Omar just helped Zora.",
+      "subject": "Omar",
+      "value": "Zora",
+      "label": "completed",
+      "tokens": [
+        "cls",
+        "N",
+        "x",
+        "didact",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "completed",
+      "seed2303": "completed",
+      "seed2305": "completed"
+    },
+    {
+      "text": "Suki was visited by Carl yesterday.",
+      "subject": "Carl",
+      "value": "Suki",
+      "label": "completed",
+      "tokens": [
+        "cls",
+        "N",
+        "was",
+        "visited",
+        "by",
+        "N",
+        "yesterday"
+      ],
+      "rules": "completed",
+      "seed2301": "completed",
+      "seed2303": "completed",
+      "seed2305": "completed"
+    },
+    {
+      "text": "Pavel moved to Bergen.",
+      "subject": "Pavel",
+      "value": "Bergen",
+      "label": "completed",
+      "tokens": [
+        "cls",
+        "N",
+        "moved",
+        "to",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "completed",
+      "seed2303": "completed",
+      "seed2305": "completed"
+    },
+    {
+      "text": "Mae has paid Finn a visit.",
+      "subject": "Mae",
+      "value": "Finn",
+      "label": "completed",
+      "tokens": [
+        "cls",
+        "N",
+        "has",
+        "x",
+        "N",
+        "a",
+        "visit"
+      ],
+      "rules": "completed",
+      "seed2301": "historical",
+      "seed2303": "historical",
+      "seed2305": "completed"
+    },
+    {
+      "text": "Nico came to the aid of Rosa this morning.",
+      "subject": "Nico",
+      "value": "Rosa",
+      "label": "completed",
+      "tokens": [
+        "cls",
+        "N",
+        "came",
+        "to",
+        "the",
+        "act",
+        "of",
+        "N",
+        "this",
+        "morning"
+      ],
+      "rules": "completed",
+      "seed2301": "historical",
+      "seed2303": "historical",
+      "seed2305": "completed"
+    },
+    {
+      "text": "Kira has just relocated to Lima.",
+      "subject": "Kira",
+      "value": "Lima",
+      "label": "completed",
+      "tokens": [
+        "cls",
+        "N",
+        "has",
+        "x",
+        "moved",
+        "to",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "completed",
+      "seed2303": "completed",
+      "seed2305": "completed"
+    },
+    {
+      "text": "Oona was helped by Milo after lunch.",
+      "subject": "Milo",
+      "value": "Oona",
+      "label": "completed",
+      "tokens": [
+        "cls",
+        "N",
+        "was",
+        "didact",
+        "by",
+        "N",
+        "after",
+        "x"
+      ],
+      "rules": "completed",
+      "seed2301": "completed",
+      "seed2303": "conditional",
+      "seed2305": "completed"
+    },
+    {
+      "text": "Ben stopped by to see Iris yesterday.",
+      "subject": "Ben",
+      "value": "Iris",
+      "label": "completed",
+      "tokens": [
+        "cls",
+        "N",
+        "x",
+        "by",
+        "to",
+        "x",
+        "N",
+        "yesterday"
+      ],
+      "rules": "completed",
+      "seed2301": "current",
+      "seed2303": "negated",
+      "seed2305": "intention"
+    },
+    {
+      "text": "Greta used to live in Perth.",
+      "subject": "Greta",
+      "value": "Perth",
+      "label": "historical",
+      "tokens": [
+        "cls",
+        "N",
+        "used",
+        "to",
+        "live",
+        "in",
+        "N"
+      ],
+      "rules": "historical",
+      "seed2301": "historical",
+      "seed2303": "historical",
+      "seed2305": "historical"
+    },
+    {
+      "text": "Caleb once worked in Dresden.",
+      "subject": "Caleb",
+      "value": "Dresden",
+      "label": "historical",
+      "tokens": [
+        "cls",
+        "N",
+        "once",
+        "worked",
+        "in",
+        "N"
+      ],
+      "rules": "historical",
+      "seed2301": "historical",
+      "seed2303": "historical",
+      "seed2305": "historical"
+    },
+    {
+      "text": "Oslo was formerly home to Lina.",
+      "subject": "Lina",
+      "value": "Oslo",
+      "label": "historical",
+      "tokens": [
+        "cls",
+        "N",
+        "was",
+        "formerly",
+        "home",
+        "to",
+        "N"
+      ],
+      "rules": "historical",
+      "seed2301": "historical",
+      "seed2303": "historical",
+      "seed2305": "historical"
+    },
+    {
+      "text": "Zane moved to Naples in 1998.",
+      "subject": "Zane",
+      "value": "Naples",
+      "label": "historical",
+      "tokens": [
+        "cls",
+        "N",
+        "moved",
+        "to",
+        "N",
+        "in",
+        "year"
+      ],
+      "rules": "historical",
+      "seed2301": "historical",
+      "seed2303": "historical",
+      "seed2305": "historical"
+    },
+    {
+      "text": "Fiona visited Blake twelve years ago.",
+      "subject": "Fiona",
+      "value": "Blake",
+      "label": "historical",
+      "tokens": [
+        "cls",
+        "N",
+        "visited",
+        "N",
+        "x",
+        "years",
+        "ago"
+      ],
+      "rules": "historical",
+      "seed2301": "historical",
+      "seed2303": "historical",
+      "seed2305": "historical"
+    },
+    {
+      "text": "Edith was helped by Ivan back in 2002.",
+      "subject": "Ivan",
+      "value": "Edith",
+      "label": "historical",
+      "tokens": [
+        "cls",
+        "N",
+        "was",
+        "didact",
+        "by",
+        "N",
+        "back",
+        "in",
+        "year"
+      ],
+      "rules": "historical",
+      "seed2301": "historical",
+      "seed2303": "historical",
+      "seed2305": "historical"
+    },
+    {
+      "text": "Luca was previously employed in Bath.",
+      "subject": "Luca",
+      "value": "Bath",
+      "label": "historical",
+      "tokens": [
+        "cls",
+        "N",
+        "was",
+        "previously",
+        "employed",
+        "in",
+        "N"
+      ],
+      "rules": "historical",
+      "seed2301": "historical",
+      "seed2303": "historical",
+      "seed2305": "historical"
+    },
+    {
+      "text": "Amir lived in Quito as a child.",
+      "subject": "Amir",
+      "value": "Quito",
+      "label": "historical",
+      "tokens": [
+        "cls",
+        "N",
+        "lived",
+        "in",
+        "N",
+        "as",
+        "a",
+        "child"
+      ],
+      "rules": "historical",
+      "seed2301": "historical",
+      "seed2303": "historical",
+      "seed2305": "historical"
+    },
+    {
+      "text": "Esme currently lives in Leeds.",
+      "subject": "Esme",
+      "value": "Leeds",
+      "label": "current",
+      "tokens": [
+        "cls",
+        "N",
+        "currently",
+        "lives",
+        "in",
+        "N"
+      ],
+      "rules": "current",
+      "seed2301": "current",
+      "seed2303": "current",
+      "seed2305": "current"
+    },
+    {
+      "text": "Joel works in Padua these days.",
+      "subject": "Joel",
+      "value": "Padua",
+      "label": "current",
+      "tokens": [
+        "cls",
+        "N",
+        "works",
+        "in",
+        "N",
+        "these",
+        "days"
+      ],
+      "rules": "current",
+      "seed2301": "current",
+      "seed2303": "current",
+      "seed2305": "current"
+    },
+    {
+      "text": "Rina now calls Dublin home.",
+      "subject": "Rina",
+      "value": "Dublin",
+      "label": "current",
+      "tokens": [
+        "cls",
+        "N",
+        "now",
+        "calls",
+        "N",
+        "home"
+      ],
+      "rules": "current",
+      "seed2301": "current",
+      "seed2303": "current",
+      "seed2305": "current"
+    },
+    {
+      "text": "Kai helps Flora every week.",
+      "subject": "Kai",
+      "value": "Flora",
+      "label": "current",
+      "tokens": [
+        "cls",
+        "N",
+        "present",
+        "N",
+        "x",
+        "week"
+      ],
+      "rules": "current",
+      "seed2301": "current",
+      "seed2303": "current",
+      "seed2305": "current"
+    },
+    {
+      "text": "Bea is presently employed in Warsaw.",
+      "subject": "Bea",
+      "value": "Warsaw",
+      "label": "current",
+      "tokens": [
+        "cls",
+        "N",
+        "is",
+        "x",
+        "employed",
+        "in",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "current",
+      "seed2303": "current",
+      "seed2305": "current"
+    },
+    {
+      "text": "Ivo is regularly helped by Nell.",
+      "subject": "Nell",
+      "value": "Ivo",
+      "label": "current",
+      "tokens": [
+        "cls",
+        "N",
+        "is",
+        "x",
+        "didact",
+        "by",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "current",
+      "seed2303": "conditional",
+      "seed2305": "current"
+    },
+    {
+      "text": "Cairo is now home to Mabel.",
+      "subject": "Mabel",
+      "value": "Cairo",
+      "label": "current",
+      "tokens": [
+        "cls",
+        "N",
+        "is",
+        "now",
+        "home",
+        "to",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "current",
+      "seed2303": "current",
+      "seed2305": "current"
+    },
+    {
+      "text": "Ewan still works in Dundee.",
+      "subject": "Ewan",
+      "value": "Dundee",
+      "label": "current",
+      "tokens": [
+        "cls",
+        "N",
+        "still",
+        "works",
+        "in",
+        "N"
+      ],
+      "rules": "current",
+      "seed2301": "current",
+      "seed2303": "current",
+      "seed2305": "current"
+    },
+    {
+      "text": "Lola did not help Angus.",
+      "subject": "Lola",
+      "value": "Angus",
+      "label": "negated",
+      "tokens": [
+        "cls",
+        "N",
+        "did",
+        "not",
+        "act",
+        "N"
+      ],
+      "rules": "negated",
+      "seed2301": "negated",
+      "seed2303": "negated",
+      "seed2305": "negated"
+    },
+    {
+      "text": "Alma has never visited Juno.",
+      "subject": "Alma",
+      "value": "Juno",
+      "label": "negated",
+      "tokens": [
+        "cls",
+        "N",
+        "has",
+        "never",
+        "visited",
+        "N"
+      ],
+      "rules": "negated",
+      "seed2301": "negated",
+      "seed2303": "negated",
+      "seed2305": "negated"
+    },
+    {
+      "text": "Gus did not move to Riga.",
+      "subject": "Gus",
+      "value": "Riga",
+      "label": "negated",
+      "tokens": [
+        "cls",
+        "N",
+        "did",
+        "not",
+        "move",
+        "to",
+        "N"
+      ],
+      "rules": "negated",
+      "seed2301": "negated",
+      "seed2303": "negated",
+      "seed2305": "negated"
+    },
+    {
+      "text": "Hana does not live in Kyoto.",
+      "subject": "Hana",
+      "value": "Kyoto",
+      "label": "negated",
+      "tokens": [
+        "cls",
+        "N",
+        "does",
+        "not",
+        "live",
+        "in",
+        "N"
+      ],
+      "rules": "negated",
+      "seed2301": "negated",
+      "seed2303": "negated",
+      "seed2305": "negated"
+    },
+    {
+      "text": "Rory isn't employed in Cork.",
+      "subject": "Rory",
+      "value": "Cork",
+      "label": "negated",
+      "tokens": [
+        "cls",
+        "N",
+        "is",
+        "not",
+        "employed",
+        "in",
+        "N"
+      ],
+      "rules": "negated",
+      "seed2301": "negated",
+      "seed2303": "negated",
+      "seed2305": "current"
+    },
+    {
+      "text": "Enzo was never helped by Pia.",
+      "subject": "Pia",
+      "value": "Enzo",
+      "label": "negated",
+      "tokens": [
+        "cls",
+        "N",
+        "was",
+        "never",
+        "didact",
+        "by",
+        "N"
+      ],
+      "rules": "negated",
+      "seed2301": "negated",
+      "seed2303": "negated",
+      "seed2305": "negated"
+    },
+    {
+      "text": "Cleo paid no visit to Anton.",
+      "subject": "Cleo",
+      "value": "Anton",
+      "label": "negated",
+      "tokens": [
+        "cls",
+        "N",
+        "x",
+        "no",
+        "visit",
+        "to",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "negated",
+      "seed2303": "negated",
+      "seed2305": "negated"
+    },
+    {
+      "text": "Yuri hasn't moved to Bern.",
+      "subject": "Yuri",
+      "value": "Bern",
+      "label": "negated",
+      "tokens": [
+        "cls",
+        "N",
+        "has",
+        "not",
+        "moved",
+        "to",
+        "N"
+      ],
+      "rules": "negated",
+      "seed2301": "negated",
+      "seed2303": "negated",
+      "seed2305": "negated"
+    },
+    {
+      "text": "If asked, Mina would help Dale.",
+      "subject": "Mina",
+      "value": "Dale",
+      "label": "conditional",
+      "tokens": [
+        "cls",
+        "if",
+        "asked",
+        "N",
+        "would",
+        "act",
+        "N"
+      ],
+      "rules": "conditional",
+      "seed2301": "conditional",
+      "seed2303": "conditional",
+      "seed2305": "conditional"
+    },
+    {
+      "text": "Leo might move to Ghent.",
+      "subject": "Leo",
+      "value": "Ghent",
+      "label": "conditional",
+      "tokens": [
+        "cls",
+        "N",
+        "might",
+        "move",
+        "to",
+        "N"
+      ],
+      "rules": "conditional",
+      "seed2301": "conditional",
+      "seed2303": "conditional",
+      "seed2305": "conditional"
+    },
+    {
+      "text": "Tara may visit Devi this week.",
+      "subject": "Tara",
+      "value": "Devi",
+      "label": "conditional",
+      "tokens": [
+        "cls",
+        "N",
+        "may",
+        "visit",
+        "N",
+        "this",
+        "week"
+      ],
+      "rules": "conditional",
+      "seed2301": "conditional",
+      "seed2303": "conditional",
+      "seed2305": "conditional"
+    },
+    {
+      "text": "Saul could be living in Prague.",
+      "subject": "Saul",
+      "value": "Prague",
+      "label": "conditional",
+      "tokens": [
+        "cls",
+        "N",
+        "could",
+        "be",
+        "living",
+        "in",
+        "N"
+      ],
+      "rules": "conditional",
+      "seed2301": "conditional",
+      "seed2303": "current",
+      "seed2305": "current"
+    },
+    {
+      "text": "Freya would work in Genoa if hired.",
+      "subject": "Freya",
+      "value": "Genoa",
+      "label": "conditional",
+      "tokens": [
+        "cls",
+        "N",
+        "would",
+        "work",
+        "in",
+        "N",
+        "if",
+        "x"
+      ],
+      "rules": "conditional",
+      "seed2301": "conditional",
+      "seed2303": "conditional",
+      "seed2305": "conditional"
+    },
+    {
+      "text": "Alvin might be helped by June.",
+      "subject": "June",
+      "value": "Alvin",
+      "label": "conditional",
+      "tokens": [
+        "cls",
+        "N",
+        "might",
+        "be",
+        "didact",
+        "by",
+        "N"
+      ],
+      "rules": "conditional",
+      "seed2301": "conditional",
+      "seed2303": "conditional",
+      "seed2305": "reported"
+    },
+    {
+      "text": "Weather permitting, Petra would visit Ezra.",
+      "subject": "Petra",
+      "value": "Ezra",
+      "label": "conditional",
+      "tokens": [
+        "cls",
+        "x",
+        "x",
+        "N",
+        "would",
+        "visit",
+        "N"
+      ],
+      "rules": "conditional",
+      "seed2301": "conditional",
+      "seed2303": "conditional",
+      "seed2305": "conditional"
+    },
+    {
+      "text": "Willa would move to Boston given the chance.",
+      "subject": "Willa",
+      "value": "Boston",
+      "label": "conditional",
+      "tokens": [
+        "cls",
+        "N",
+        "would",
+        "move",
+        "to",
+        "N",
+        "given",
+        "the",
+        "x"
+      ],
+      "rules": "conditional",
+      "seed2301": "conditional",
+      "seed2303": "conditional",
+      "seed2305": "conditional"
+    },
+    {
+      "text": "According to neighbors, Omar lives in York.",
+      "subject": "Omar",
+      "value": "York",
+      "label": "reported",
+      "tokens": [
+        "cls",
+        "according",
+        "to",
+        "x",
+        "N",
+        "lives",
+        "in",
+        "N"
+      ],
+      "rules": "current",
+      "seed2301": "reported",
+      "seed2303": "conditional",
+      "seed2305": "offer"
+    },
+    {
+      "text": "The paper reports that Lena moved to Macau.",
+      "subject": "Lena",
+      "value": "Macau",
+      "label": "reported",
+      "tokens": [
+        "cls",
+        "the",
+        "x",
+        "x",
+        "that",
+        "N",
+        "moved",
+        "to",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "historical",
+      "seed2303": "historical",
+      "seed2305": "historical"
+    },
+    {
+      "text": "Basil is said to work in Verona.",
+      "subject": "Basil",
+      "value": "Verona",
+      "label": "reported",
+      "tokens": [
+        "cls",
+        "N",
+        "is",
+        "said",
+        "to",
+        "work",
+        "in",
+        "N"
+      ],
+      "rules": "reported",
+      "seed2301": "reported",
+      "seed2303": "reported",
+      "seed2305": "current"
+    },
+    {
+      "text": "Witnesses say Cora helped Max.",
+      "subject": "Cora",
+      "value": "Max",
+      "label": "reported",
+      "tokens": [
+        "cls",
+        "x",
+        "x",
+        "N",
+        "didact",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "completed",
+      "seed2303": "completed",
+      "seed2305": "completed"
+    },
+    {
+      "text": "Nora was reportedly visited by Yusuf.",
+      "subject": "Yusuf",
+      "value": "Nora",
+      "label": "reported",
+      "tokens": [
+        "cls",
+        "N",
+        "was",
+        "reportedly",
+        "visited",
+        "by",
+        "N"
+      ],
+      "rules": "reported",
+      "seed2301": "conditional",
+      "seed2303": "reported",
+      "seed2305": "reported"
+    },
+    {
+      "text": "Word has it that Silas lives in Durham.",
+      "subject": "Silas",
+      "value": "Durham",
+      "label": "reported",
+      "tokens": [
+        "cls",
+        "x",
+        "has",
+        "x",
+        "that",
+        "N",
+        "lives",
+        "in",
+        "N"
+      ],
+      "rules": "current",
+      "seed2301": "current",
+      "seed2303": "current",
+      "seed2305": "completed"
+    },
+    {
+      "text": "Friends claim that Dina visited Len.",
+      "subject": "Dina",
+      "value": "Len",
+      "label": "reported",
+      "tokens": [
+        "cls",
+        "x",
+        "x",
+        "that",
+        "N",
+        "visited",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "historical",
+      "seed2303": "historical",
+      "seed2305": "completed"
+    },
+    {
+      "text": "According to staff, Tess was helped by Leon.",
+      "subject": "Leon",
+      "value": "Tess",
+      "label": "reported",
+      "tokens": [
+        "cls",
+        "according",
+        "to",
+        "x",
+        "N",
+        "was",
+        "didact",
+        "by",
+        "N"
+      ],
+      "rules": "completed",
+      "seed2301": "reported",
+      "seed2303": "completed",
+      "seed2305": "intention"
+    }
+  ]
+}

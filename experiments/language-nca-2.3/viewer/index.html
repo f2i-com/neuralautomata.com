@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read a passage with Language NCA, ask follow-up questions and trace answers back to their source.">
+  <title>Language NCA 2.3 · Neural Automata</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img src="assets/mark.svg" alt="" width="32" height="32">Neural Automata</div>
+    <div class="bar tools">
+      <span id="status" role="status">Starting</span>
+      <button class="quiet" id="saved" aria-haspopup="dialog"><span data-icon="store"></span>Saved <span id="savedCount" class="badge">0</span></button>
+      <button class="quiet" id="settings" aria-label="Reader settings" title="Reader settings" aria-haspopup="dialog"><span data-icon="tune"></span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero bar">
+    <div>
+      <h1>Language NCA 2.3<span></span></h1>
+      <p>Explore what people offered, what they planned and what actually happened.</p>
+      <small id="mobileEngine" class="mobile-only"></small>
+    </div>
+    <div class="runtime"><span data-icon="device"></span><div><b id="runtime">Local reader</b><small id="engine">Starting worker</small></div></div>
+  </div>
+  <noscript>Enable JavaScript to run this local reader.</noscript>
+  <div class="notice" id="busy" hidden><progress aria-label="Reading progress"></progress><span id="activity" role="status"></span><button class="quiet" id="cancel">Cancel</button></div>
+  <div class="notice error" id="error" hidden><span id="problem" role="alert"></span><button class="quiet" id="retry">Restart reader</button></div>
+  <div class="notice" id="notification" hidden><span id="message" role="status"></span><button class="quiet" id="dismiss" aria-label="Dismiss"><span data-icon="close"></span></button></div>
+  <nav class="mobile-only" aria-label="Workspace">
+    <button id="showChat" aria-controls="conversation" aria-pressed="true">Conversation</button>
+    <button id="showSource" aria-controls="source" aria-pressed="false">Passage</button>
+  </nav>
+  <div class="board" id="workspace">
+    <section id="source" class="pane" aria-labelledby="sourceTitle">
+      <div class="bar heading">
+        <h2 id="sourceTitle"><span data-icon="book"></span>Passage</h2>
+        <div class="bar">
+          <button id="examples" class="quiet" aria-haspopup="dialog">Examples<span data-icon="down"></span></button>
+          <button id="clear" class="quiet" aria-label="Clear story and start a new passage" title="Clear story"><span data-icon="new"></span>New</button>
+        </div>
+      </div>
+      <div class="paper">
+        <textarea id="passage" rows="7" aria-label="Passage text" spellcheck="false" placeholder="Paste or write a passage here."></textarea>
+        <div id="evidence" hidden tabindex="0" aria-label="Passage with cited text highlighted"></div>
+      </div>
+      <div class="bar actions">
+        <div class="bar">
+          <button id="read" class="primary" disabled><span data-icon="read"></span>Read</button>
+          <button id="edit" class="quiet" hidden><span data-icon="edit"></span>Edit</button>
+          <button id="replay" disabled hidden>Read &amp; replay</button>
+        </div>
+        <small id="revision"></small>
+      </div>
+      <section class="trace" aria-labelledby="proofTitle">
+        <div class="bar">
+          <h3 id="proofTitle">Evidence</h3>
+          <div id="traceViews" role="group" aria-label="Evidence view" hidden>
+            <button id="showTimeline" aria-controls="timeline" aria-pressed="true">Timeline</button>
+            <button id="showPath" aria-controls="path" aria-pressed="false">Evidence</button>
+          </div>
+          <button id="inspect" class="link" aria-haspopup="dialog" disabled>Inspect<span data-icon="arrow"></span></button>
+        </div>
+        <p id="why">Read a passage to begin.</p>
+        <ol id="timeline" aria-label="Events in passage order" hidden></ol>
+        <ol id="path" aria-label="Evidence steps"></ol>
+        <button id="review" disabled><span data-icon="store"></span>Review facts</button>
+      </section>
+    </section>
+    <section id="conversation" class="pane" aria-labelledby="chatTitle">
+      <div class="bar heading">
+        <h2 id="chatTitle"><span data-icon="chat"></span>Conversation</h2>
+        <div class="bar">
+          <button class="quiet" id="compare" hidden aria-haspopup="dialog">Compare</button>
+          <button class="quiet" id="reset" disabled title="Reset conversation"><span data-icon="reset"></span>Reset</button>
+        </div>
+      </div>
+      <div id="scroll">
+        <p id="welcome"></p>
+        <div id="turns" role="log" aria-live="polite" aria-label="Questions and answers"></div>
+        <div id="suggestions" aria-label="Suggested questions"></div>
+      </div>
+      <form id="composer">
+        <label class="sr" for="question">Ask about this passage</label>
+        <textarea id="question" disabled rows="1" placeholder="Ask about the passage…" autocomplete="off"></textarea>
+        <button id="send" disabled class="primary" type="submit" aria-label="Send question"><span data-icon="send"></span></button>
+      </form>
+      <div class="bar chatfoot"><button class="quiet" id="options" aria-haspopup="dialog"><span data-icon="tune"></span><span id="modeLabel">Graph · Conversation</span></button><span>Select a reply for evidence</span></div>
+    </section>
+  </div>
+</main>
+<footer class="wrap bar"><span>Neural Automata · Conversational reading</span><span><span data-icon="lock"></span>On this device</span></footer>
+<dialog id="samples" aria-labelledby="samplesTitle">
+  <div class="bar"><h2 id="samplesTitle">Choose a passage</h2><button class="quiet exit" aria-label="Close"><span data-icon="close"></span></button></div>
+  <p>Starting a passage clears the current conversation. Saved records stay separate.</p>
+  <div id="stories"></div>
+</dialog>
+<dialog id="config" aria-labelledby="settingsTitle">
+  <div class="bar"><h2 id="settingsTitle">Reader settings</h2><button class="quiet exit" aria-label="Close"><span data-icon="close"></span></button></div>
+  <p id="modelInfo"></p>
+  <div class="fields">
+    <label>Reply style<select id="mode"><option value="conversation">Conversation</option><option value="template">Short answer</option><option value="quote">Source quote</option></select></label>
+  </div>
+  <p id="replyNote"></p>
+  <p>The graph follows relationships in either direction. The timeline shows how the reader interpreted each event in passage order. Select an event to see its source and check whether you can save it.</p>
+  <div class="bar dialogActions"><button id="replayConfig">Replay conversation</button><button class="primary exit" id="applyConfig">Done</button></div>
+</dialog>
+<dialog id="drawer" aria-labelledby="drawerTitle">
+  <div class="bar"><h2 id="drawerTitle"></h2><button class="quiet exit" aria-label="Close"><span data-icon="close"></span></button></div>
+  <div id="details"></div>
+</dialog>
+<dialog id="saveReview" aria-labelledby="reviewTitle">
+  <div class="bar"><h2 id="reviewTitle">Review facts</h2><button class="quiet exit" aria-label="Close"><span data-icon="close"></span></button></div>
+  <p>Check the source and timing of each fact. Only selected records go to local XDB. Offers and intentions stay in the passage. Records may contain passage text in plaintext. Use fictional data.</p>
+  <div id="checks"></div>
+  <div class="bar dialogActions"><button class="exit">Cancel</button><button id="approve" class="primary" disabled>Save selected to XDB</button></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
