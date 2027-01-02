@@ -1,0 +1,43 @@
+{
+  "training": {
+    "hidden": 40,
+    "epochs": 14,
+    "examples": 10000,
+    "smoke": false
+  },
+  "device": "cpu",
+  "torch": "2.11.0+cu128",
+  "scores": [
+    {
+      "seed": 11,
+      "seconds": 1.924,
+      "devFrameExact": 1031,
+      "devActionExact": 920,
+      "devN": 1200,
+      "parameters": 8637,
+      "tokensSeen": 386484
+    },
+    {
+      "seed": 23,
+      "seconds": 1.969,
+      "devFrameExact": 1026,
+      "devActionExact": 833,
+      "devN": 1200,
+      "parameters": 8637,
+      "tokensSeen": 386484
+    },
+    {
+      "seed": 47,
+      "seconds": 1.983,
+      "devFrameExact": 1035,
+      "devActionExact": 1035,
+      "devN": 1200,
+      "parameters": 8637,
+      "tokensSeen": 386484
+    }
+  ],
+  "selected": 47,
+  "bytes": 164644,
+  "trainSeed": 1561,
+  "devSeed": 1647
+}

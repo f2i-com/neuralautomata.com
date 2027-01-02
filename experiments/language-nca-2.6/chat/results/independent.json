@@ -1,0 +1,762 @@
+[
+  {
+    "family": 0,
+    "history": [
+      {
+        "role": "user",
+        "text": "Noor's my sister. We've been rooting for her to get that flat for months. I'll be over the moon if she gets it!"
+      },
+      {
+        "role": "assistant",
+        "text": "Let me know when you hear."
+      }
+    ],
+    "message": "They gave the flat to Noor.",
+    "gold": "celebrate"
+  },
+  {
+    "family": 0,
+    "history": [
+      {
+        "role": "user",
+        "text": "Noor and I are the last two applicants. If she gets the flat I'll be gutted. I just need someone to hear me out if that happens."
+      },
+      {
+        "role": "assistant",
+        "text": "Let me know when you hear."
+      }
+    ],
+    "message": "They gave the flat to Noor.",
+    "gold": "empathise"
+  },
+  {
+    "family": 1,
+    "history": [
+      {
+        "role": "user",
+        "text": "If the rehearsal goes badly, I'd love one practical tip for getting past a blank on stage."
+      },
+      {
+        "role": "assistant",
+        "text": "Of course. I'll be here after rehearsal."
+      },
+      {
+        "role": "user",
+        "text": "Is 'monologue' spelt with a u?"
+      },
+      {
+        "role": "assistant",
+        "text": "Yes, it ends in ‘gue’."
+      }
+    ],
+    "message": "I froze halfway through again.",
+    "gold": "advise"
+  },
+  {
+    "family": 1,
+    "history": [
+      {
+        "role": "user",
+        "text": "These rehearsals have really knocked my confidence. If I get stuck again, could you just let me vent without trying to fix it?"
+      },
+      {
+        "role": "assistant",
+        "text": "Of course. I'll be here after rehearsal."
+      },
+      {
+        "role": "user",
+        "text": "Is 'monologue' spelt with a u?"
+      },
+      {
+        "role": "assistant",
+        "text": "Yes, it ends in ‘gue’."
+      }
+    ],
+    "message": "I froze halfway through again.",
+    "gold": "empathise"
+  },
+  {
+    "family": 2,
+    "history": [
+      {
+        "role": "user",
+        "text": "I'll message you when my lift arrives. That's when I need to put the phone away, so just say bye then."
+      },
+      {
+        "role": "assistant",
+        "text": "Sure, I'll do that."
+      }
+    ],
+    "message": "The van's here.",
+    "gold": "close"
+  },
+  {
+    "family": 2,
+    "history": [
+      {
+        "role": "user",
+        "text": "When my lift arrives, please ask me which entrance the driver pulled up at. I keep forgetting to check."
+      },
+      {
+        "role": "assistant",
+        "text": "Sure, I'll do that."
+      }
+    ],
+    "message": "The van's here.",
+    "gold": "clarify"
+  },
+  {
+    "family": 3,
+    "history": [
+      {
+        "role": "user",
+        "text": "Once the transcript is done I just want a quick ‘got it’. I have to keep moving through this pile."
+      },
+      {
+        "role": "assistant",
+        "text": "Sounds good."
+      },
+      {
+        "role": "user",
+        "text": "Hang on, what’s the plural of appendix in a report?"
+      },
+      {
+        "role": "assistant",
+        "text": "Appendices is common in reports."
+      }
+    ],
+    "message": "Finished the interview transcript.",
+    "gold": "acknowledge"
+  },
+  {
+    "family": 3,
+    "history": [
+      {
+        "role": "user",
+        "text": "As soon as I finish the transcript, ask me whose names still need to be taken out before I share it."
+      },
+      {
+        "role": "assistant",
+        "text": "Sounds good."
+      },
+      {
+        "role": "user",
+        "text": "Hang on, what’s the plural of appendix in a report?"
+      },
+      {
+        "role": "assistant",
+        "text": "Appendices is common in reports."
+      }
+    ],
+    "message": "Finished the interview transcript.",
+    "gold": "clarify"
+  },
+  {
+    "family": 4,
+    "history": [
+      {
+        "role": "user",
+        "text": "The green tin went on the middle shelf and the blue one went on the bottom shelf."
+      },
+      {
+        "role": "assistant",
+        "text": "Got it."
+      }
+    ],
+    "message": "Which shelf did I leave the green tin on?",
+    "gold": "answer"
+  },
+  {
+    "family": 4,
+    "history": [
+      {
+        "role": "user",
+        "text": "The blue tin went on the bottom shelf. I put the green one away too, but I didn't notice where."
+      },
+      {
+        "role": "assistant",
+        "text": "Got it."
+      }
+    ],
+    "message": "Which shelf did I leave the green tin on?",
+    "gold": "abstain"
+  },
+  {
+    "family": 5,
+    "history": [
+      {
+        "role": "user",
+        "text": "Six lengths would be my first time swimming the whole distance since I started. If I manage it, make a fuss with me!"
+      },
+      {
+        "role": "assistant",
+        "text": "Okay, I'll follow your lead."
+      },
+      {
+        "role": "user",
+        "text": "Do you call it a length or a lap?"
+      },
+      {
+        "role": "assistant",
+        "text": "A length is one trip from one end of the pool to the other."
+      }
+    ],
+    "message": "Six lengths today.",
+    "gold": "celebrate"
+  },
+  {
+    "family": 5,
+    "history": [
+      {
+        "role": "user",
+        "text": "I'm using this chat as a plain swimming log. Just confirm each entry, please. No cheering or follow-up needed."
+      },
+      {
+        "role": "assistant",
+        "text": "Okay, I'll follow your lead."
+      },
+      {
+        "role": "user",
+        "text": "Do you call it a length or a lap?"
+      },
+      {
+        "role": "assistant",
+        "text": "A length is one trip from one end of the pool to the other."
+      }
+    ],
+    "message": "Six lengths today.",
+    "gold": "acknowledge"
+  },
+  {
+    "family": 6,
+    "history": [
+      {
+        "role": "user",
+        "text": "When I finish packing, can you give me one idea for making the first morning in the new place easier?"
+      },
+      {
+        "role": "assistant",
+        "text": "Will do."
+      }
+    ],
+    "message": "That's the last box packed.",
+    "gold": "advise"
+  },
+  {
+    "family": 6,
+    "history": [
+      {
+        "role": "user",
+        "text": "I'll stick around until everything’s packed. When I tell you the last box is done, wish me a good night and leave it there."
+      },
+      {
+        "role": "assistant",
+        "text": "Will do."
+      }
+    ],
+    "message": "That's the last box packed.",
+    "gold": "close"
+  },
+  {
+    "family": 7,
+    "history": [
+      {
+        "role": "user",
+        "text": "All I'm going to on Friday is the puppet show. The ticket says 6:15 pm."
+      },
+      {
+        "role": "assistant",
+        "text": "Okay, I've got Friday's plan."
+      },
+      {
+        "role": "user",
+        "text": "Oh, can you put a little star here so I can find this bit later?"
+      },
+      {
+        "role": "assistant",
+        "text": "★"
+      }
+    ],
+    "message": "What time does it start?",
+    "gold": "answer"
+  },
+  {
+    "family": 7,
+    "history": [
+      {
+        "role": "user",
+        "text": "Friday I've got the puppet show at 6:15 pm and the lantern walk at 8 pm. I've got tickets for both."
+      },
+      {
+        "role": "assistant",
+        "text": "Okay, I've got Friday's plan."
+      },
+      {
+        "role": "user",
+        "text": "Oh, can you put a little star here so I can find this bit later?"
+      },
+      {
+        "role": "assistant",
+        "text": "★"
+      }
+    ],
+    "message": "What time does it start?",
+    "gold": "clarify"
+  },
+  {
+    "family": 8,
+    "history": [
+      {
+        "role": "user",
+        "text": "I was the only one in my group left out last year. I feel sick thinking Ravi might cut me again. I could use a sympathetic ear if he does."
+      },
+      {
+        "role": "assistant",
+        "text": "Thanks for explaining."
+      }
+    ],
+    "message": "Ravi took my name off the list.",
+    "gold": "empathise"
+  },
+  {
+    "family": 8,
+    "history": [
+      {
+        "role": "user",
+        "text": "Ravi's updating the volunteer rota. I asked him to remove me this month. When I report back just confirm you've seen the update."
+      },
+      {
+        "role": "assistant",
+        "text": "Thanks for explaining."
+      }
+    ],
+    "message": "Ravi took my name off the list.",
+    "gold": "acknowledge"
+  },
+  {
+    "family": 9,
+    "history": [
+      {
+        "role": "user",
+        "text": "Jules is bringing the big rug. Someone else offered to bring the folding chairs, but I've forgotten who."
+      },
+      {
+        "role": "assistant",
+        "text": "Got that."
+      },
+      {
+        "role": "user",
+        "text": "By the way, how many corners does a hexagon have?"
+      },
+      {
+        "role": "assistant",
+        "text": "Six."
+      }
+    ],
+    "message": "Who did I say was bringing the folding chairs?",
+    "gold": "abstain"
+  },
+  {
+    "family": 9,
+    "history": [
+      {
+        "role": "user",
+        "text": "Jules is bringing the big rug. Tamsin said she'd bring the folding chairs in her car."
+      },
+      {
+        "role": "assistant",
+        "text": "Got that."
+      },
+      {
+        "role": "user",
+        "text": "By the way, how many corners does a hexagon have?"
+      },
+      {
+        "role": "assistant",
+        "text": "Six."
+      }
+    ],
+    "message": "Who did I say was bringing the folding chairs?",
+    "gold": "answer"
+  },
+  {
+    "family": 10,
+    "history": [
+      {
+        "role": "user",
+        "text": "When I get back, ask me which platform was closed. I need to put it in my travel notes while I still remember."
+      },
+      {
+        "role": "assistant",
+        "text": "All right, I'll remember."
+      }
+    ],
+    "message": "I'm back from the station.",
+    "gold": "clarify"
+  },
+  {
+    "family": 10,
+    "history": [
+      {
+        "role": "user",
+        "text": "I'm only coming back online to let you know I got home. A quick goodbye then would be lovely, no questions."
+      },
+      {
+        "role": "assistant",
+        "text": "All right, I'll remember."
+      }
+    ],
+    "message": "I'm back from the station.",
+    "gold": "close"
+  },
+  {
+    "family": 11,
+    "history": [
+      {
+        "role": "user",
+        "text": "I'm so excited to have made a print of my own. When it's dry, let's have a little cheer for that first one."
+      },
+      {
+        "role": "assistant",
+        "text": "Sure thing."
+      },
+      {
+        "role": "user",
+        "text": "Wait, how do you spell the long version of lino?"
+      },
+      {
+        "role": "assistant",
+        "text": "Linoleum."
+      }
+    ],
+    "message": "The first print's dry!",
+    "gold": "celebrate"
+  },
+  {
+    "family": 11,
+    "history": [
+      {
+        "role": "user",
+        "text": "I'm new to lino printing. Once the first print is dry, I'd like one suggestion for storing it flat."
+      },
+      {
+        "role": "assistant",
+        "text": "Sure thing."
+      },
+      {
+        "role": "user",
+        "text": "Wait, how do you spell the long version of lino?"
+      },
+      {
+        "role": "assistant",
+        "text": "Linoleum."
+      }
+    ],
+    "message": "The first print's dry!",
+    "gold": "advise"
+  },
+  {
+    "family": 12,
+    "history": [
+      {
+        "role": "user",
+        "text": "I'll be posting little progress notes while I work. A simple nod after each is plenty. I'll keep going."
+      },
+      {
+        "role": "assistant",
+        "text": "Understood."
+      }
+    ],
+    "message": "Sent the figures over.",
+    "gold": "acknowledge"
+  },
+  {
+    "family": 12,
+    "history": [
+      {
+        "role": "user",
+        "text": "Sending those figures is my last job tonight. Once they're off, say goodnight and let me log off."
+      },
+      {
+        "role": "assistant",
+        "text": "Understood."
+      }
+    ],
+    "message": "Sent the figures over.",
+    "gold": "close"
+  },
+  {
+    "family": 13,
+    "history": [
+      {
+        "role": "user",
+        "text": "That trip was my one chance to see my cousins this year. I'm already in tears at the thought of losing it. I don't need solutions."
+      },
+      {
+        "role": "assistant",
+        "text": "I can see why the news matters so much."
+      },
+      {
+        "role": "user",
+        "text": "Quick aside, how many days are in September?"
+      },
+      {
+        "role": "assistant",
+        "text": "September has 30 days."
+      }
+    ],
+    "message": "They cancelled the trip.",
+    "gold": "empathise"
+  },
+  {
+    "family": 13,
+    "history": [
+      {
+        "role": "user",
+        "text": "I've been hoping they'd cancel that trip so I can go to my best friend's wedding. I'll be absolutely thrilled if they call it off!"
+      },
+      {
+        "role": "assistant",
+        "text": "I can see why the news matters so much."
+      },
+      {
+        "role": "user",
+        "text": "Quick aside, how many days are in September?"
+      },
+      {
+        "role": "assistant",
+        "text": "September has 30 days."
+      }
+    ],
+    "message": "They cancelled the trip.",
+    "gold": "celebrate"
+  },
+  {
+    "family": 14,
+    "history": [
+      {
+        "role": "user",
+        "text": "I can make out the date and the total on this receipt. The café name is completely rubbed off."
+      },
+      {
+        "role": "assistant",
+        "text": "Thanks, I've got the details you could read."
+      }
+    ],
+    "message": "What was the name of the café on the receipt?",
+    "gold": "abstain"
+  },
+  {
+    "family": 14,
+    "history": [
+      {
+        "role": "user",
+        "text": "The receipt's from a café called Paper Kite. I can just about make out the date and the total too."
+      },
+      {
+        "role": "assistant",
+        "text": "Thanks, I've got the details you could read."
+      }
+    ],
+    "message": "What was the name of the café on the receipt?",
+    "gold": "answer"
+  },
+  {
+    "family": 15,
+    "history": [
+      {
+        "role": "user",
+        "text": "Job hunting is wearing me down. Next time I get turned down, give me one small thing I can try on my next application."
+      },
+      {
+        "role": "assistant",
+        "text": "Of course, I'll keep that in mind."
+      },
+      {
+        "role": "user",
+        "text": "Off topic, is a fortnight two weeks?"
+      },
+      {
+        "role": "assistant",
+        "text": "Yes, exactly two weeks."
+      }
+    ],
+    "message": "Another rejection in my inbox.",
+    "gold": "advise"
+  },
+  {
+    "family": 15,
+    "history": [
+      {
+        "role": "user",
+        "text": "Job hunting is wearing me down. Next time I get turned down, I'd like a bit of kindness and space to be sad. Please spare me the job tips."
+      },
+      {
+        "role": "assistant",
+        "text": "Of course, I'll keep that in mind."
+      },
+      {
+        "role": "user",
+        "text": "Off topic, is a fortnight two weeks?"
+      },
+      {
+        "role": "assistant",
+        "text": "Yes, exactly two weeks."
+      }
+    ],
+    "message": "Another rejection in my inbox.",
+    "gold": "empathise"
+  },
+  {
+    "family": 16,
+    "history": [
+      {
+        "role": "user",
+        "text": "Once the fabric sample goes out, could you ask me what colour I ended up choosing?"
+      },
+      {
+        "role": "assistant",
+        "text": "Sure, I can do that."
+      }
+    ],
+    "message": "The sample's in the post.",
+    "gold": "clarify"
+  },
+  {
+    "family": 16,
+    "history": [
+      {
+        "role": "user",
+        "text": "I'll tell you when I've posted the fabric sample. All I need back is confirmation you got my message."
+      },
+      {
+        "role": "assistant",
+        "text": "Sure, I can do that."
+      }
+    ],
+    "message": "The sample's in the post.",
+    "gold": "acknowledge"
+  },
+  {
+    "family": 17,
+    "history": [
+      {
+        "role": "user",
+        "text": "We made twelve jars of plum jam. Bea took five of them home, and the rest stayed here."
+      },
+      {
+        "role": "assistant",
+        "text": "Okay, I’m following."
+      },
+      {
+        "role": "user",
+        "text": "What’s another word for a small orchard?"
+      },
+      {
+        "role": "assistant",
+        "text": "You could call it a little fruit grove."
+      }
+    ],
+    "message": "How many jars did Bea take home?",
+    "gold": "answer"
+  },
+  {
+    "family": 17,
+    "history": [
+      {
+        "role": "user",
+        "text": "We made twelve jars of plum jam. Bea took a few of them home, and nobody counted what was left."
+      },
+      {
+        "role": "assistant",
+        "text": "Okay, I’m following."
+      },
+      {
+        "role": "user",
+        "text": "What’s another word for a small orchard?"
+      },
+      {
+        "role": "assistant",
+        "text": "You could call it a little fruit grove."
+      }
+    ],
+    "message": "How many jars did Bea take home?",
+    "gold": "abstain"
+  },
+  {
+    "family": 18,
+    "history": [
+      {
+        "role": "user",
+        "text": "When we wrap up the recording I'll have to dash straight out. Just sign off then, please."
+      },
+      {
+        "role": "assistant",
+        "text": "Count me in."
+      }
+    ],
+    "message": "That's a wrap on the recording.",
+    "gold": "close"
+  },
+  {
+    "family": 18,
+    "history": [
+      {
+        "role": "user",
+        "text": "I've dreamed about recording my own radio play for years. When we wrap, I want someone to share the excitement with!"
+      },
+      {
+        "role": "assistant",
+        "text": "Count me in."
+      }
+    ],
+    "message": "That's a wrap on the recording.",
+    "gold": "celebrate"
+  },
+  {
+    "family": 19,
+    "history": [
+      {
+        "role": "user",
+        "text": "I mean the exact spot Lin picked for the spare key to our wind-up clock. She hasn't told either of us yet. I only want her choice, no guesses."
+      },
+      {
+        "role": "assistant",
+        "text": "I understand."
+      },
+      {
+        "role": "user",
+        "text": "Also, is ‘wind-up’ hyphenated in that sentence?"
+      },
+      {
+        "role": "assistant",
+        "text": "Yes, ‘wind-up’ takes a hyphen there."
+      }
+    ],
+    "message": "Where should I put the spare key?",
+    "gold": "abstain"
+  },
+  {
+    "family": 19,
+    "history": [
+      {
+        "role": "user",
+        "text": "I'm looking for one suggestion for where to keep the spare key to our wind-up clock so I can find it easily."
+      },
+      {
+        "role": "assistant",
+        "text": "I understand."
+      },
+      {
+        "role": "user",
+        "text": "Also, is ‘wind-up’ hyphenated in that sentence?"
+      },
+      {
+        "role": "assistant",
+        "text": "Yes, ‘wind-up’ takes a hyphen there."
+      }
+    ],
+    "message": "Where should I put the spare key?",
+    "gold": "advise"
+  }
+]

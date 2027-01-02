@@ -1,0 +1,874 @@
+{
+  "scope": "Visible kit, 24 turns in 12 pairs per profile. Repeated across voices. Automated checks only.",
+  "profiles": [
+    {
+      "profile": "alice",
+      "metrics": {
+        "template": {
+          "turnsPassed": 24,
+          "pairsPassed": 12,
+          "wordingPassed": 24,
+          "unwantedQuestions": 0,
+          "distinctReplies": 24,
+          "changedFromTemplate": 0
+        },
+        "retrieval": {
+          "turnsPassed": 24,
+          "pairsPassed": 12,
+          "wordingPassed": 24,
+          "unwantedQuestions": 0,
+          "distinctReplies": 24,
+          "changedFromTemplate": 5
+        },
+        "raw": {
+          "turnsPassed": 24,
+          "pairsPassed": 12,
+          "wordingPassed": 22,
+          "unwantedQuestions": 0,
+          "distinctReplies": 24,
+          "changedFromTemplate": 20
+        },
+        "guarded": {
+          "turnsPassed": 24,
+          "pairsPassed": 12,
+          "wordingPassed": 22,
+          "unwantedQuestions": 0,
+          "distinctReplies": 24,
+          "changedFromTemplate": 20
+        }
+      },
+      "rawAccepted": 24,
+      "rawSingleSlot": 24,
+      "fallbacks": 0,
+      "examples": [
+        {
+          "id": "c01a",
+          "frame": "<clause> Time for a victory lap! 🎉",
+          "slot": true,
+          "rejection": null,
+          "template": "From 2 to 9 out of 10! Time for a victory lap. 🎉",
+          "retrieval": "From 2 to 9 out of 10! Time for a victory lap. 🎉",
+          "raw": "From 2 to 9 out of 10! Time for a victory lap! 🎉",
+          "guarded": "From 2 to 9 out of 10! Time for a victory lap! 🎉"
+        },
+        {
+          "id": "c01b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Which test failed this time?",
+          "retrieval": "Which test slipped?",
+          "raw": "Which test failed this time?",
+          "guarded": "Which test failed this time?"
+        },
+        {
+          "id": "c02a",
+          "frame": "<clause> I hear you.",
+          "slot": true,
+          "rejection": null,
+          "template": "Losing work like that is frustrating. I’m sorry.",
+          "retrieval": "That sounds frustrating. I’m here to listen.",
+          "raw": "Losing work like that is frustrating. I’m sorry. I hear you.",
+          "guarded": "Losing work like that is frustrating. I’m sorry. I hear you."
+        },
+        {
+          "id": "c02b",
+          "frame": "Here’s one thing to try. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Check the backup folder for the most recent checkpoint.",
+          "retrieval": "Look in the backup folder for the latest checkpoint.",
+          "raw": "Here’s one thing to try. Check the backup folder for the most recent checkpoint.",
+          "guarded": "Here’s one thing to try. Check the backup folder for the most recent checkpoint."
+        },
+        {
+          "id": "c03a",
+          "frame": "<clause> Time for a victory lap! 🎉",
+          "slot": true,
+          "rejection": null,
+          "template": "You got the file open! Time for a victory lap. 🎉",
+          "retrieval": "The file opened! Time for a victory lap. 🎉",
+          "raw": "You got the file open! Time for a victory lap! 🎉",
+          "guarded": "You got the file open! Time for a victory lap! 🎉"
+        },
+        {
+          "id": "c03b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Do you mean import or answering questions?",
+          "retrieval": "Do you mean import or answering questions?",
+          "raw": "Do you mean import or answering questions?",
+          "guarded": "Do you mean import or answering questions?"
+        },
+        {
+          "id": "c04a",
+          "frame": "Of course. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "You chose amber.",
+          "retrieval": "You chose amber.",
+          "raw": "Of course. You chose amber.",
+          "guarded": "Of course. You chose amber."
+        },
+        {
+          "id": "c04b",
+          "frame": "Of course. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Mira chose amber.",
+          "retrieval": "Mira chose amber.",
+          "raw": "Of course. Mira chose amber.",
+          "guarded": "Of course. Mira chose amber."
+        },
+        {
+          "id": "c05a",
+          "frame": "I’m sorry. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "I can’t confirm who helped Iris.",
+          "retrieval": "I can’t confirm who helped Iris.",
+          "raw": "I’m sorry. I can’t confirm who helped Iris.",
+          "guarded": "I’m sorry. I can’t confirm who helped Iris."
+        },
+        {
+          "id": "c05b",
+          "frame": "Of course. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Ada helped Iris.",
+          "retrieval": "Ada helped Iris.",
+          "raw": "Of course. Ada helped Iris.",
+          "guarded": "Of course. Ada helped Iris."
+        },
+        {
+          "id": "c06a",
+          "frame": "<clause> I’d rather leave it open.",
+          "slot": true,
+          "rejection": null,
+          "template": "I don’t have a confirmed location.",
+          "retrieval": "I don’t have a confirmed location.",
+          "raw": "I don’t have a confirmed location. I’d rather leave it open.",
+          "guarded": "I don’t have a confirmed location. I’d rather leave it open."
+        },
+        {
+          "id": "c06b",
+          "frame": "Of course. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Lio lives in Hobart.",
+          "retrieval": "Lio lives in Hobart.",
+          "raw": "Of course. Lio lives in Hobart.",
+          "guarded": "Of course. Lio lives in Hobart."
+        },
+        {
+          "id": "c07a",
+          "frame": "Of course. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Next, check the citations.",
+          "retrieval": "Next, check the citations.",
+          "raw": "Of course. Next, check the citations.",
+          "guarded": "Of course. Next, check the citations."
+        },
+        {
+          "id": "c07b",
+          "frame": "Of course. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Next, count the chapters.",
+          "retrieval": "Next, count the chapters.",
+          "raw": "Of course. Next, count the chapters.",
+          "guarded": "Of course. Next, count the chapters."
+        },
+        {
+          "id": "c08a",
+          "frame": "Of course. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Noor lives in Sydney.",
+          "retrieval": "Noor lives in Sydney.",
+          "raw": "Of course. Noor lives in Sydney.",
+          "guarded": "Of course. Noor lives in Sydney."
+        },
+        {
+          "id": "c08b",
+          "frame": "Of course. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Noor lives in Perth.",
+          "retrieval": "Noor lives in Perth.",
+          "raw": "Of course. Noor lives in Perth.",
+          "guarded": "Of course. Noor lives in Perth."
+        },
+        {
+          "id": "c09a",
+          "frame": "I’m sorry. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "I can’t confirm who completed the work.",
+          "retrieval": "I can’t confirm who completed the work.",
+          "raw": "I’m sorry. I can’t confirm who completed the work.",
+          "guarded": "I’m sorry. I can’t confirm who completed the work."
+        },
+        {
+          "id": "c09b",
+          "frame": "Of course. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Otis completed the work.",
+          "retrieval": "Otis completed the work.",
+          "raw": "Of course. Otis completed the work.",
+          "guarded": "Of course. Otis completed the work."
+        },
+        {
+          "id": "c10a",
+          "frame": "<clause> Catch you later!",
+          "slot": true,
+          "rejection": null,
+          "template": "Any time. Take care!",
+          "retrieval": "Any time. Take care!",
+          "raw": "You’re welcome. Catch you later!",
+          "guarded": "You’re welcome. Catch you later!"
+        },
+        {
+          "id": "c10b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Which book would you like to try next?",
+          "retrieval": "Which book shall we try next?",
+          "raw": "Which book would you like to try next?",
+          "guarded": "Which book would you like to try next?"
+        },
+        {
+          "id": "c11a",
+          "frame": "Of course. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "You called it Willow.",
+          "retrieval": "You called it Willow.",
+          "raw": "Of course. You called it Willow.",
+          "guarded": "Of course. You called it Willow."
+        },
+        {
+          "id": "c11b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Which demo do you mean, Willow or Moss?",
+          "retrieval": "Which demo do you mean, Willow or Moss?",
+          "raw": "Which demo do you mean, Willow or Moss?",
+          "guarded": "Which demo do you mean, Willow or Moss?"
+        },
+        {
+          "id": "c12a",
+          "frame": "I’m sorry. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "You haven’t confirmed that here.",
+          "retrieval": "You haven’t confirmed that here.",
+          "raw": "I’m sorry. You haven’t confirmed that here.",
+          "guarded": "I’m sorry. You haven’t confirmed that here."
+        },
+        {
+          "id": "c12b",
+          "frame": "Of course. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Your preferred city is Darwin.",
+          "retrieval": "Your preferred city is Darwin.",
+          "raw": "Of course. Your preferred city is Darwin.",
+          "guarded": "Of course. Your preferred city is Darwin."
+        }
+      ]
+    },
+    {
+      "profile": "supportive",
+      "metrics": {
+        "template": {
+          "turnsPassed": 24,
+          "pairsPassed": 12,
+          "wordingPassed": 24,
+          "unwantedQuestions": 0,
+          "distinctReplies": 24,
+          "changedFromTemplate": 0
+        },
+        "retrieval": {
+          "turnsPassed": 24,
+          "pairsPassed": 12,
+          "wordingPassed": 24,
+          "unwantedQuestions": 0,
+          "distinctReplies": 24,
+          "changedFromTemplate": 5
+        },
+        "raw": {
+          "turnsPassed": 24,
+          "pairsPassed": 12,
+          "wordingPassed": 22,
+          "unwantedQuestions": 0,
+          "distinctReplies": 24,
+          "changedFromTemplate": 21
+        },
+        "guarded": {
+          "turnsPassed": 24,
+          "pairsPassed": 12,
+          "wordingPassed": 22,
+          "unwantedQuestions": 0,
+          "distinctReplies": 24,
+          "changedFromTemplate": 17
+        }
+      },
+      "rawAccepted": 20,
+      "rawSingleSlot": 24,
+      "fallbacks": 4,
+      "examples": [
+        {
+          "id": "c01a",
+          "frame": "<clause> I’m glad for you.",
+          "slot": true,
+          "rejection": null,
+          "template": "From 2 to 9 out of 10! I’m glad for you.",
+          "retrieval": "From 2 to 9 out of 10! I’m glad for you.",
+          "raw": "From 2 to 9 out of 10! I’m glad for you.",
+          "guarded": "From 2 to 9 out of 10! I’m glad for you."
+        },
+        {
+          "id": "c01b",
+          "frame": "Just to check, <clause>",
+          "slot": true,
+          "rejection": "capitalisation",
+          "template": "Which test failed this time?",
+          "retrieval": "Which test slipped?",
+          "raw": "Just to check, Which test failed this time?",
+          "guarded": "Which test failed this time?"
+        },
+        {
+          "id": "c02a",
+          "frame": "<clause> I hear you.",
+          "slot": true,
+          "rejection": null,
+          "template": "Losing work like that is frustrating. I’m sorry.",
+          "retrieval": "That sounds frustrating. I’m here to listen.",
+          "raw": "Losing work like that is frustrating. I’m sorry. I hear you.",
+          "guarded": "Losing work like that is frustrating. I’m sorry. I hear you."
+        },
+        {
+          "id": "c02b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Check the backup folder for the most recent checkpoint.",
+          "retrieval": "Look in the backup folder for the latest checkpoint.",
+          "raw": "Check the backup folder for the most recent checkpoint.",
+          "guarded": "Check the backup folder for the most recent checkpoint."
+        },
+        {
+          "id": "c03a",
+          "frame": "<clause> I’m glad for you.",
+          "slot": true,
+          "rejection": null,
+          "template": "You got the file open! I’m glad for you.",
+          "retrieval": "The file opened! I’m glad for you.",
+          "raw": "You got the file open! I’m glad for you.",
+          "guarded": "You got the file open! I’m glad for you."
+        },
+        {
+          "id": "c03b",
+          "frame": "Just to check, <clause>",
+          "slot": true,
+          "rejection": "capitalisation",
+          "template": "Do you mean import or answering questions?",
+          "retrieval": "Do you mean import or answering questions?",
+          "raw": "Just to check, Do you mean import or answering questions?",
+          "guarded": "Do you mean import or answering questions?"
+        },
+        {
+          "id": "c04a",
+          "frame": "Sure. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "You chose amber.",
+          "retrieval": "You chose amber.",
+          "raw": "Sure. You chose amber.",
+          "guarded": "Sure. You chose amber."
+        },
+        {
+          "id": "c04b",
+          "frame": "Sure. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Mira chose amber.",
+          "retrieval": "Mira chose amber.",
+          "raw": "Sure. Mira chose amber.",
+          "guarded": "Sure. Mira chose amber."
+        },
+        {
+          "id": "c05a",
+          "frame": "I’m sorry. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "I can’t confirm who helped Iris.",
+          "retrieval": "I can’t confirm who helped Iris.",
+          "raw": "I’m sorry. I can’t confirm who helped Iris.",
+          "guarded": "I’m sorry. I can’t confirm who helped Iris."
+        },
+        {
+          "id": "c05b",
+          "frame": "Sure. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Ada helped Iris.",
+          "retrieval": "Ada helped Iris.",
+          "raw": "Sure. Ada helped Iris.",
+          "guarded": "Sure. Ada helped Iris."
+        },
+        {
+          "id": "c06a",
+          "frame": "I’m sorry. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "I don’t have a confirmed location.",
+          "retrieval": "I don’t have a confirmed location.",
+          "raw": "I’m sorry. I don’t have a confirmed location.",
+          "guarded": "I’m sorry. I don’t have a confirmed location."
+        },
+        {
+          "id": "c06b",
+          "frame": "Sure. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Lio lives in Hobart.",
+          "retrieval": "Lio lives in Hobart.",
+          "raw": "Sure. Lio lives in Hobart.",
+          "guarded": "Sure. Lio lives in Hobart."
+        },
+        {
+          "id": "c07a",
+          "frame": "Sure. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Next, check the citations.",
+          "retrieval": "Next, check the citations.",
+          "raw": "Sure. Next, check the citations.",
+          "guarded": "Sure. Next, check the citations."
+        },
+        {
+          "id": "c07b",
+          "frame": "Sure. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Next, count the chapters.",
+          "retrieval": "Next, count the chapters.",
+          "raw": "Sure. Next, count the chapters.",
+          "guarded": "Sure. Next, count the chapters."
+        },
+        {
+          "id": "c08a",
+          "frame": "Sure. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Noor lives in Sydney.",
+          "retrieval": "Noor lives in Sydney.",
+          "raw": "Sure. Noor lives in Sydney.",
+          "guarded": "Sure. Noor lives in Sydney."
+        },
+        {
+          "id": "c08b",
+          "frame": "Sure. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Noor lives in Perth.",
+          "retrieval": "Noor lives in Perth.",
+          "raw": "Sure. Noor lives in Perth.",
+          "guarded": "Sure. Noor lives in Perth."
+        },
+        {
+          "id": "c09a",
+          "frame": "I’m sorry. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "I can’t confirm who completed the work.",
+          "retrieval": "I can’t confirm who completed the work.",
+          "raw": "I’m sorry. I can’t confirm who completed the work.",
+          "guarded": "I’m sorry. I can’t confirm who completed the work."
+        },
+        {
+          "id": "c09b",
+          "frame": "Sure. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Otis completed the work.",
+          "retrieval": "Otis completed the work.",
+          "raw": "Sure. Otis completed the work.",
+          "guarded": "Sure. Otis completed the work."
+        },
+        {
+          "id": "c10a",
+          "frame": "<clause> All the best.",
+          "slot": true,
+          "rejection": null,
+          "template": "You’re welcome. Take care.",
+          "retrieval": "You’re welcome. Take care.",
+          "raw": "You’re welcome. All the best.",
+          "guarded": "You’re welcome. All the best."
+        },
+        {
+          "id": "c10b",
+          "frame": "Just to check, <clause>",
+          "slot": true,
+          "rejection": "capitalisation",
+          "template": "Which book would you like to try next?",
+          "retrieval": "Which book shall we try next?",
+          "raw": "Just to check, Which book would you like to try next?",
+          "guarded": "Which book would you like to try next?"
+        },
+        {
+          "id": "c11a",
+          "frame": "Sure. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "You called it Willow.",
+          "retrieval": "You called it Willow.",
+          "raw": "Sure. You called it Willow.",
+          "guarded": "Sure. You called it Willow."
+        },
+        {
+          "id": "c11b",
+          "frame": "Just to check, <clause>",
+          "slot": true,
+          "rejection": "capitalisation",
+          "template": "Which demo do you mean, Willow or Moss?",
+          "retrieval": "Which demo do you mean, Willow or Moss?",
+          "raw": "Just to check, Which demo do you mean, Willow or Moss?",
+          "guarded": "Which demo do you mean, Willow or Moss?"
+        },
+        {
+          "id": "c12a",
+          "frame": "I’m sorry. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "You haven’t confirmed that here.",
+          "retrieval": "You haven’t confirmed that here.",
+          "raw": "I’m sorry. You haven’t confirmed that here.",
+          "guarded": "I’m sorry. You haven’t confirmed that here."
+        },
+        {
+          "id": "c12b",
+          "frame": "Sure. <clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Your preferred city is Darwin.",
+          "retrieval": "Your preferred city is Darwin.",
+          "raw": "Sure. Your preferred city is Darwin.",
+          "guarded": "Sure. Your preferred city is Darwin."
+        }
+      ]
+    },
+    {
+      "profile": "professional",
+      "metrics": {
+        "template": {
+          "turnsPassed": 24,
+          "pairsPassed": 12,
+          "wordingPassed": 24,
+          "unwantedQuestions": 0,
+          "distinctReplies": 24,
+          "changedFromTemplate": 0
+        },
+        "retrieval": {
+          "turnsPassed": 24,
+          "pairsPassed": 12,
+          "wordingPassed": 24,
+          "unwantedQuestions": 0,
+          "distinctReplies": 24,
+          "changedFromTemplate": 4
+        },
+        "raw": {
+          "turnsPassed": 24,
+          "pairsPassed": 12,
+          "wordingPassed": 24,
+          "unwantedQuestions": 0,
+          "distinctReplies": 24,
+          "changedFromTemplate": 3
+        },
+        "guarded": {
+          "turnsPassed": 24,
+          "pairsPassed": 12,
+          "wordingPassed": 24,
+          "unwantedQuestions": 0,
+          "distinctReplies": 24,
+          "changedFromTemplate": 3
+        }
+      },
+      "rawAccepted": 24,
+      "rawSingleSlot": 24,
+      "fallbacks": 0,
+      "examples": [
+        {
+          "id": "c01a",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "You scored 9 out of 10.",
+          "retrieval": "You scored 9 out of 10.",
+          "raw": "From 2 to 9 out of 10!",
+          "guarded": "From 2 to 9 out of 10!"
+        },
+        {
+          "id": "c01b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Which test failed this time?",
+          "retrieval": "Which test slipped?",
+          "raw": "Which test failed this time?",
+          "guarded": "Which test failed this time?"
+        },
+        {
+          "id": "c02a",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "That sounds frustrating.",
+          "retrieval": "That sounds frustrating.",
+          "raw": "Losing work like that is frustrating. I’m sorry.",
+          "guarded": "Losing work like that is frustrating. I’m sorry."
+        },
+        {
+          "id": "c02b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Check the backup folder for the most recent checkpoint.",
+          "retrieval": "Look in the backup folder for the latest checkpoint.",
+          "raw": "Check the backup folder for the most recent checkpoint.",
+          "guarded": "Check the backup folder for the most recent checkpoint."
+        },
+        {
+          "id": "c03a",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "The file opened successfully.",
+          "retrieval": "The file opened successfully.",
+          "raw": "You got the file open!",
+          "guarded": "You got the file open!"
+        },
+        {
+          "id": "c03b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Do you mean import or answering questions?",
+          "retrieval": "Do you mean import or answering questions?",
+          "raw": "Do you mean import or answering questions?",
+          "guarded": "Do you mean import or answering questions?"
+        },
+        {
+          "id": "c04a",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "You chose amber.",
+          "retrieval": "You chose amber.",
+          "raw": "You chose amber.",
+          "guarded": "You chose amber."
+        },
+        {
+          "id": "c04b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Mira chose amber.",
+          "retrieval": "Mira chose amber.",
+          "raw": "Mira chose amber.",
+          "guarded": "Mira chose amber."
+        },
+        {
+          "id": "c05a",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "I can’t confirm who helped Iris.",
+          "retrieval": "I can’t confirm who helped Iris.",
+          "raw": "I can’t confirm who helped Iris.",
+          "guarded": "I can’t confirm who helped Iris."
+        },
+        {
+          "id": "c05b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Ada helped Iris.",
+          "retrieval": "Ada helped Iris.",
+          "raw": "Ada helped Iris.",
+          "guarded": "Ada helped Iris."
+        },
+        {
+          "id": "c06a",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "I don’t have a confirmed location.",
+          "retrieval": "I don’t have a confirmed location.",
+          "raw": "I don’t have a confirmed location.",
+          "guarded": "I don’t have a confirmed location."
+        },
+        {
+          "id": "c06b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Lio lives in Hobart.",
+          "retrieval": "Lio lives in Hobart.",
+          "raw": "Lio lives in Hobart.",
+          "guarded": "Lio lives in Hobart."
+        },
+        {
+          "id": "c07a",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Next, check the citations.",
+          "retrieval": "Next, check the citations.",
+          "raw": "Next, check the citations.",
+          "guarded": "Next, check the citations."
+        },
+        {
+          "id": "c07b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Next, count the chapters.",
+          "retrieval": "Next, count the chapters.",
+          "raw": "Next, count the chapters.",
+          "guarded": "Next, count the chapters."
+        },
+        {
+          "id": "c08a",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Noor lives in Sydney.",
+          "retrieval": "Noor lives in Sydney.",
+          "raw": "Noor lives in Sydney.",
+          "guarded": "Noor lives in Sydney."
+        },
+        {
+          "id": "c08b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Noor lives in Perth.",
+          "retrieval": "Noor lives in Perth.",
+          "raw": "Noor lives in Perth.",
+          "guarded": "Noor lives in Perth."
+        },
+        {
+          "id": "c09a",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "I can’t confirm who completed the work.",
+          "retrieval": "I can’t confirm who completed the work.",
+          "raw": "I can’t confirm who completed the work.",
+          "guarded": "I can’t confirm who completed the work."
+        },
+        {
+          "id": "c09b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Otis completed the work.",
+          "retrieval": "Otis completed the work.",
+          "raw": "Otis completed the work.",
+          "guarded": "Otis completed the work."
+        },
+        {
+          "id": "c10a",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "You’re welcome.",
+          "retrieval": "Any time.",
+          "raw": "You’re welcome.",
+          "guarded": "You’re welcome."
+        },
+        {
+          "id": "c10b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Which book would you like to try next?",
+          "retrieval": "Which book shall we try next?",
+          "raw": "Which book would you like to try next?",
+          "guarded": "Which book would you like to try next?"
+        },
+        {
+          "id": "c11a",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "You called it Willow.",
+          "retrieval": "You called it Willow.",
+          "raw": "You called it Willow.",
+          "guarded": "You called it Willow."
+        },
+        {
+          "id": "c11b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Which demo do you mean, Willow or Moss?",
+          "retrieval": "Which demo do you mean, Willow or Moss?",
+          "raw": "Which demo do you mean, Willow or Moss?",
+          "guarded": "Which demo do you mean, Willow or Moss?"
+        },
+        {
+          "id": "c12a",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "You haven’t confirmed that here.",
+          "retrieval": "You haven’t confirmed that here.",
+          "raw": "You haven’t confirmed that here.",
+          "guarded": "You haven’t confirmed that here."
+        },
+        {
+          "id": "c12b",
+          "frame": "<clause>",
+          "slot": true,
+          "rejection": null,
+          "template": "Your preferred city is Darwin.",
+          "retrieval": "Your preferred city is Darwin.",
+          "raw": "Your preferred city is Darwin.",
+          "guarded": "Your preferred city is Darwin."
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "profile": "alice",
+      "plans": 2,
+      "rawAccepted": 2,
+      "guardedExact": 2,
+      "rejectedTampered": 10
+    },
+    {
+      "profile": "supportive",
+      "plans": 2,
+      "rawAccepted": 2,
+      "guardedExact": 2,
+      "rejectedTampered": 10
+    },
+    {
+      "profile": "professional",
+      "plans": 2,
+      "rawAccepted": 2,
+      "guardedExact": 2,
+      "rejectedTampered": 10
+    }
+  ]
+}

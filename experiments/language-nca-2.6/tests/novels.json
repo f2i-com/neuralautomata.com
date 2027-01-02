@@ -1,0 +1,1386 @@
+{
+  "summary": {
+    "markers": {
+      "exact": 10,
+      "resetExact": 2
+    },
+    "review": {
+      "n": 16,
+      "actionAndValues": 16,
+      "evidence": 16,
+      "text": 16,
+      "rubricActions": 16
+    },
+    "natural": {
+      "n": 18,
+      "actionAndValues": 13,
+      "evidence": 18,
+      "text": 12
+    },
+    "conversation": {
+      "n": 3,
+      "actionAndValues": 3,
+      "evidence": 3,
+      "text": 3
+    }
+  },
+  "alice": {
+    "hash": "ec658cfe8a9ed541c2fa6be4e290184c45b5af389612c2b8ba15600025cb165e",
+    "chapters": 12,
+    "markers": [
+      {
+        "question": "Who does Orla trust?",
+        "values": [
+          "Vera"
+        ],
+        "spans": [
+          [
+            0,
+            17
+          ]
+        ],
+        "reset": "UNKNOWN",
+        "resetValues": [],
+        "resetExact": false
+      },
+      {
+        "question": "Where does Noor live?",
+        "values": [
+          "Hobart"
+        ],
+        "spans": [
+          [
+            18,
+            39
+          ]
+        ],
+        "reset": "UNKNOWN",
+        "resetValues": [],
+        "resetExact": false
+      },
+      {
+        "question": "Where does Iris live?",
+        "values": [
+          "Darwin"
+        ],
+        "spans": [
+          [
+            71708,
+            71729
+          ]
+        ],
+        "reset": "UNKNOWN",
+        "resetValues": [],
+        "resetExact": false
+      },
+      {
+        "question": "Where does Vera live?",
+        "values": [
+          "Perth"
+        ],
+        "spans": [
+          [
+            143292,
+            143312
+          ]
+        ],
+        "reset": "ANSWER",
+        "resetValues": [
+          "Perth"
+        ],
+        "resetExact": true
+      },
+      {
+        "question": "Where does the person Orla trusts live?",
+        "values": [
+          "Perth"
+        ],
+        "spans": [
+          [
+            0,
+            17
+          ],
+          [
+            143292,
+            143312
+          ]
+        ],
+        "reset": "UNKNOWN",
+        "resetValues": [],
+        "resetExact": false
+      }
+    ],
+    "natural": [
+      {
+        "question": "Who does Alice follow?",
+        "limit": 12,
+        "action": "ANSWER",
+        "values": [
+          "White Rabbit"
+        ],
+        "reason": "local_reference",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 3,
+            "start": 337,
+            "end": 626
+          },
+          {
+            "chapter": 1,
+            "paragraph": 4,
+            "start": 628,
+            "end": 1361
+          },
+          {
+            "chapter": 1,
+            "paragraph": 5,
+            "start": 1363,
+            "end": 1472
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "White Rabbit"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "Who owns Dinah?",
+        "limit": 12,
+        "action": "ANSWER",
+        "values": [
+          "Alice"
+        ],
+        "reason": "speaker_context",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 11,
+            "start": 4052,
+            "end": 5032
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Alice"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "What is the name of Alice’s cat?",
+        "limit": 12,
+        "action": "ANSWER",
+        "values": [
+          "Dinah"
+        ],
+        "reason": "speaker_context",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 11,
+            "start": 4052,
+            "end": 5032
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Dinah"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "Who stole the tarts?",
+        "limit": 12,
+        "action": "UNKNOWN",
+        "values": [],
+        "reason": "missing_evidence",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "Why does Alice follow the White Rabbit?",
+        "limit": 12,
+        "action": "ANSWER",
+        "values": [
+          "curiosity"
+        ],
+        "reason": "explicit_reason",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 3,
+            "start": 337,
+            "end": 626
+          },
+          {
+            "chapter": 1,
+            "paragraph": 4,
+            "start": 628,
+            "end": 1361
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "curiosity"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "Who made the tarts?",
+        "limit": 12,
+        "action": "ANSWER",
+        "values": [
+          "Queen of Hearts"
+        ],
+        "reason": "reported",
+        "evidence": [
+          {
+            "chapter": 11,
+            "paragraph": 12,
+            "start": 124370,
+            "end": 124491
+          },
+          {
+            "chapter": 11,
+            "paragraph": 13,
+            "start": 124493,
+            "end": 124626
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Queen of Hearts"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "Where does the Duchess live?",
+        "limit": 12,
+        "action": "UNKNOWN",
+        "values": [],
+        "reason": "candidate_limit",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "How does the story end?",
+        "limit": 12,
+        "action": "UNKNOWN",
+        "values": [],
+        "reason": "missing_evidence",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      }
+    ],
+    "review": [
+      {
+        "id": "A01",
+        "question": "What is the name of Alice’s cat?",
+        "limit": 12,
+        "action": "ANSWER",
+        "values": [
+          "Dinah"
+        ],
+        "reason": "speaker_context",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 11,
+            "start": 4052,
+            "end": 5032
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Dinah"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "ANSWER",
+        "overlap": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "id": "A02",
+        "question": "Who does Alice follow down the rabbit-hole?",
+        "limit": 12,
+        "action": "ANSWER",
+        "values": [
+          "White Rabbit"
+        ],
+        "reason": "local_reference",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 3,
+            "start": 337,
+            "end": 626
+          },
+          {
+            "chapter": 1,
+            "paragraph": 4,
+            "start": 628,
+            "end": 1361
+          },
+          {
+            "chapter": 1,
+            "paragraph": 5,
+            "start": 1363,
+            "end": 1472
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "White Rabbit"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "ANSWER",
+        "overlap": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "A03",
+        "question": "Why does Alice follow the White Rabbit?",
+        "limit": 12,
+        "action": "ANSWER",
+        "values": [
+          "curiosity"
+        ],
+        "reason": "explicit_reason",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 3,
+            "start": 337,
+            "end": 626
+          },
+          {
+            "chapter": 1,
+            "paragraph": 4,
+            "start": 628,
+            "end": 1361
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "curiosity"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "ANSWER",
+        "overlap": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "A04",
+        "question": "Who is accused of stealing the tarts?",
+        "limit": 12,
+        "action": "ANSWER",
+        "values": [
+          "Knave of Hearts"
+        ],
+        "reason": "charge",
+        "evidence": [
+          {
+            "chapter": 11,
+            "paragraph": 12,
+            "start": 124370,
+            "end": 124491
+          },
+          {
+            "chapter": 11,
+            "paragraph": 13,
+            "start": 124493,
+            "end": 124626
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Knave of Hearts"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "ANSWER",
+        "overlap": [
+          true,
+          true
+        ]
+      },
+      {
+        "id": "A05",
+        "question": "Who actually stole the tarts, according to established evidence?",
+        "limit": 11,
+        "action": "UNKNOWN",
+        "values": [],
+        "reason": "missing_evidence",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "UNKNOWN",
+        "overlap": [
+          false,
+          false
+        ]
+      },
+      {
+        "id": "A06",
+        "question": "Who wakes Alice on the bank?",
+        "limit": 12,
+        "action": "ANSWER",
+        "values": [
+          "sister"
+        ],
+        "reason": "direct",
+        "evidence": [
+          {
+            "chapter": 12,
+            "paragraph": 66,
+            "start": 140171,
+            "end": 140247
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "sister"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "ANSWER",
+        "overlap": [
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "A07",
+        "question": "What is the name of Alice’s cat?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Dinah"
+        ],
+        "reason": "speaker_context",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 11,
+            "start": 4052,
+            "end": 5032
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Dinah"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "ANSWER",
+        "overlap": [
+          true
+        ]
+      },
+      {
+        "id": "A08",
+        "question": "What is the serial number of the Rabbit’s watch?",
+        "limit": 12,
+        "action": "UNKNOWN",
+        "values": [],
+        "reason": "missing_evidence",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "UNKNOWN",
+        "overlap": []
+      }
+    ]
+  },
+  "austen": {
+    "hash": "d950328b4e2c517673f13a81d47c5de5fbd5c0daaf43ecd218a53df6953d7ca8",
+    "chapters": 61,
+    "markers": [
+      {
+        "question": "Who does Orla trust?",
+        "values": [
+          "Vera"
+        ],
+        "spans": [
+          [
+            0,
+            17
+          ]
+        ],
+        "reset": "UNKNOWN",
+        "resetValues": [],
+        "resetExact": false
+      },
+      {
+        "question": "Where does Noor live?",
+        "values": [
+          "Hobart"
+        ],
+        "spans": [
+          [
+            18,
+            39
+          ]
+        ],
+        "reset": "UNKNOWN",
+        "resetValues": [],
+        "resetExact": false
+      },
+      {
+        "question": "Where does Iris live?",
+        "values": [
+          "Darwin"
+        ],
+        "spans": [
+          [
+            343288,
+            343309
+          ]
+        ],
+        "reset": "UNKNOWN",
+        "resetValues": [],
+        "resetExact": false
+      },
+      {
+        "question": "Where does Vera live?",
+        "values": [
+          "Perth"
+        ],
+        "spans": [
+          [
+            684458,
+            684478
+          ]
+        ],
+        "reset": "ANSWER",
+        "resetValues": [
+          "Perth"
+        ],
+        "resetExact": true
+      },
+      {
+        "question": "Where does the person Orla trusts live?",
+        "values": [
+          "Perth"
+        ],
+        "spans": [
+          [
+            0,
+            17
+          ],
+          [
+            684458,
+            684478
+          ]
+        ],
+        "reset": "UNKNOWN",
+        "resetValues": [],
+        "resetExact": false
+      }
+    ],
+    "natural": [
+      {
+        "question": "Where does Mr. Darcy live?",
+        "limit": 61,
+        "action": "ANSWER",
+        "values": [
+          "Pemberley"
+        ],
+        "reason": "inference",
+        "evidence": [
+          {
+            "chapter": 8,
+            "paragraph": 30,
+            "start": 59362,
+            "end": 59525
+          },
+          {
+            "chapter": 43,
+            "paragraph": 15,
+            "start": 427905,
+            "end": 427943
+          },
+          {
+            "chapter": 43,
+            "paragraph": 25,
+            "start": 429038,
+            "end": 429099
+          },
+          {
+            "chapter": 43,
+            "paragraph": 26,
+            "start": 429101,
+            "end": 429237
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Pemberley"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "Where does Darcy live?",
+        "limit": 61,
+        "action": "CLARIFY",
+        "values": [],
+        "reason": "ambiguous_reference",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "CLARIFY",
+          "values": []
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": false
+      },
+      {
+        "question": "Who lives at Pemberley?",
+        "limit": 61,
+        "action": "CLARIFY",
+        "values": [],
+        "reason": "ambiguous_reference",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": false,
+        "sameEvidence": true,
+        "sameText": false
+      },
+      {
+        "question": "Who does Elizabeth Bennet marry?",
+        "limit": 61,
+        "action": "ANSWER",
+        "values": [
+          "Mr. Darcy"
+        ],
+        "reason": "inference",
+        "evidence": [
+          {
+            "chapter": 59,
+            "paragraph": 5,
+            "start": 656136,
+            "end": 656261
+          },
+          {
+            "chapter": 59,
+            "paragraph": 6,
+            "start": 656263,
+            "end": 656490
+          },
+          {
+            "chapter": 60,
+            "paragraph": 25,
+            "start": 674468,
+            "end": 674677
+          },
+          {
+            "chapter": 61,
+            "paragraph": 13,
+            "start": 682249,
+            "end": 682547
+          }
+        ],
+        "claimCount": 2,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Mr. Darcy"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "Who does Jane Bennet marry?",
+        "limit": 61,
+        "action": "UNKNOWN",
+        "values": [],
+        "reason": "missing_evidence",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "Who is Elizabeth’s sister?",
+        "limit": 61,
+        "action": "CLARIFY",
+        "values": [],
+        "reason": "ambiguous_reference",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": false,
+        "sameEvidence": true,
+        "sameText": false
+      },
+      {
+        "question": "Who owns Pemberley?",
+        "limit": 61,
+        "action": "CLARIFY",
+        "values": [],
+        "reason": "ambiguous_reference",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": false,
+        "sameEvidence": true,
+        "sameText": false
+      },
+      {
+        "question": "Where does Elizabeth live?",
+        "limit": 61,
+        "action": "CLARIFY",
+        "values": [],
+        "reason": "ambiguous_reference",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": false,
+        "sameEvidence": true,
+        "sameText": false
+      },
+      {
+        "question": "Why does Elizabeth reject Darcy?",
+        "limit": 61,
+        "action": "ANSWER",
+        "values": [
+          "Darcy"
+        ],
+        "reason": "interpretation",
+        "evidence": [
+          {
+            "chapter": 34,
+            "paragraph": 11,
+            "start": 332371,
+            "end": 332957
+          },
+          {
+            "chapter": 34,
+            "paragraph": 16,
+            "start": 333802,
+            "end": 334033
+          },
+          {
+            "chapter": 34,
+            "paragraph": 18,
+            "start": 334175,
+            "end": 334589
+          },
+          {
+            "chapter": 34,
+            "paragraph": 29,
+            "start": 337017,
+            "end": 337496
+          }
+        ],
+        "claimCount": 3,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Darcy"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "Who visited Netherfield?",
+        "limit": 61,
+        "action": "CLARIFY",
+        "values": [],
+        "reason": "ambiguous_reference",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": false,
+        "sameEvidence": true,
+        "sameText": false
+      }
+    ],
+    "review": [
+      {
+        "id": "P01",
+        "question": "Whose home is Pemberley explicitly said to be in the final chapter?",
+        "limit": 61,
+        "action": "ANSWER",
+        "values": [
+          "Georgiana"
+        ],
+        "reason": "direct",
+        "evidence": [
+          {
+            "chapter": 61,
+            "paragraph": 14,
+            "start": 682549,
+            "end": 683312
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Georgiana"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "ANSWER",
+        "overlap": [
+          true
+        ]
+      },
+      {
+        "id": "P02",
+        "question": "Where does Mr. Darcy live?",
+        "limit": 61,
+        "action": "ANSWER",
+        "values": [
+          "Pemberley"
+        ],
+        "reason": "inference",
+        "evidence": [
+          {
+            "chapter": 8,
+            "paragraph": 30,
+            "start": 59362,
+            "end": 59525
+          },
+          {
+            "chapter": 43,
+            "paragraph": 15,
+            "start": 427905,
+            "end": 427943
+          },
+          {
+            "chapter": 43,
+            "paragraph": 25,
+            "start": 429038,
+            "end": 429099
+          },
+          {
+            "chapter": 43,
+            "paragraph": 26,
+            "start": 429101,
+            "end": 429237
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Pemberley"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "ANSWER",
+        "overlap": [
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "P03",
+        "question": "Who does Elizabeth Bennet marry?",
+        "limit": 61,
+        "action": "ANSWER",
+        "values": [
+          "Mr. Darcy"
+        ],
+        "reason": "inference",
+        "evidence": [
+          {
+            "chapter": 59,
+            "paragraph": 5,
+            "start": 656136,
+            "end": 656261
+          },
+          {
+            "chapter": 59,
+            "paragraph": 6,
+            "start": 656263,
+            "end": 656490
+          },
+          {
+            "chapter": 60,
+            "paragraph": 25,
+            "start": 674468,
+            "end": 674677
+          },
+          {
+            "chapter": 61,
+            "paragraph": 13,
+            "start": 682249,
+            "end": 682547
+          }
+        ],
+        "claimCount": 2,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Mr. Darcy"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "ANSWER",
+        "overlap": [
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "id": "P04",
+        "question": "Who does Elizabeth Bennet marry?",
+        "limit": 34,
+        "action": "UNKNOWN",
+        "values": [],
+        "reason": "missing_evidence",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "UNKNOWN",
+        "overlap": []
+      },
+      {
+        "id": "P05",
+        "question": "Why does Elizabeth reject Darcy’s first proposal?",
+        "limit": 61,
+        "action": "ANSWER",
+        "values": [
+          "Darcy"
+        ],
+        "reason": "interpretation",
+        "evidence": [
+          {
+            "chapter": 34,
+            "paragraph": 11,
+            "start": 332371,
+            "end": 332957
+          },
+          {
+            "chapter": 34,
+            "paragraph": 16,
+            "start": 333802,
+            "end": 334033
+          },
+          {
+            "chapter": 34,
+            "paragraph": 18,
+            "start": 334175,
+            "end": 334589
+          },
+          {
+            "chapter": 34,
+            "paragraph": 29,
+            "start": 337017,
+            "end": 337496
+          }
+        ],
+        "claimCount": 3,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Darcy"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "ANSWER",
+        "overlap": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "P06",
+        "question": "How does Elizabeth’s view of Darcy change between the first proposal and the later walk?",
+        "limit": 61,
+        "action": "ANSWER",
+        "values": [
+          "Darcy"
+        ],
+        "reason": "interpretation",
+        "evidence": [
+          {
+            "chapter": 34,
+            "paragraph": 11,
+            "start": 332371,
+            "end": 332957
+          },
+          {
+            "chapter": 34,
+            "paragraph": 16,
+            "start": 333802,
+            "end": 334033
+          },
+          {
+            "chapter": 34,
+            "paragraph": 18,
+            "start": 334175,
+            "end": 334589
+          },
+          {
+            "chapter": 34,
+            "paragraph": 29,
+            "start": 337017,
+            "end": 337496
+          },
+          {
+            "chapter": 36,
+            "paragraph": 3,
+            "start": 357332,
+            "end": 358084
+          },
+          {
+            "chapter": 36,
+            "paragraph": 8,
+            "start": 364490,
+            "end": 364639
+          },
+          {
+            "chapter": 58,
+            "paragraph": 8,
+            "start": 643847,
+            "end": 644160
+          },
+          {
+            "chapter": 58,
+            "paragraph": 9,
+            "start": 644162,
+            "end": 645043
+          }
+        ],
+        "claimCount": 5,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Darcy"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "ANSWER",
+        "overlap": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "P07",
+        "question": "How long do Jane and Mr. Bingley remain at Netherfield after marrying?",
+        "limit": 61,
+        "action": "ANSWER",
+        "values": [
+          "one year"
+        ],
+        "reason": "direct",
+        "evidence": [
+          {
+            "chapter": 61,
+            "paragraph": 4,
+            "start": 678170,
+            "end": 678587
+          }
+        ],
+        "claimCount": 1,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "one year"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "ANSWER",
+        "overlap": [
+          true
+        ]
+      },
+      {
+        "id": "P08",
+        "question": "What is the exact street number of Pemberley?",
+        "limit": 61,
+        "action": "UNKNOWN",
+        "values": [],
+        "reason": "missing_evidence",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true,
+        "expectedAction": "UNKNOWN",
+        "overlap": []
+      }
+    ],
+    "conversation": [
+      {
+        "question": "Who does Elizabeth Bennet marry?",
+        "limit": 34,
+        "action": "UNKNOWN",
+        "values": [],
+        "reason": "missing_evidence",
+        "evidence": [],
+        "claimCount": 0,
+        "previous": {
+          "action": "UNKNOWN",
+          "values": []
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "Who does Elizabeth Bennet marry?",
+        "limit": 61,
+        "action": "ANSWER",
+        "values": [
+          "Mr. Darcy"
+        ],
+        "reason": "inference",
+        "evidence": [
+          {
+            "chapter": 59,
+            "paragraph": 5,
+            "start": 656136,
+            "end": 656261
+          },
+          {
+            "chapter": 59,
+            "paragraph": 6,
+            "start": 656263,
+            "end": 656490
+          },
+          {
+            "chapter": 60,
+            "paragraph": 25,
+            "start": 674468,
+            "end": 674677
+          },
+          {
+            "chapter": 61,
+            "paragraph": 13,
+            "start": 682249,
+            "end": 682547
+          }
+        ],
+        "claimCount": 2,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Mr. Darcy"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      },
+      {
+        "question": "Why did she refuse him the first time?",
+        "limit": 61,
+        "action": "ANSWER",
+        "values": [
+          "Darcy"
+        ],
+        "reason": "interpretation",
+        "evidence": [
+          {
+            "chapter": 34,
+            "paragraph": 11,
+            "start": 332371,
+            "end": 332957
+          },
+          {
+            "chapter": 34,
+            "paragraph": 16,
+            "start": 333802,
+            "end": 334033
+          },
+          {
+            "chapter": 34,
+            "paragraph": 18,
+            "start": 334175,
+            "end": 334589
+          },
+          {
+            "chapter": 34,
+            "paragraph": 29,
+            "start": 337017,
+            "end": 337496
+          }
+        ],
+        "claimCount": 3,
+        "previous": {
+          "action": "ANSWER",
+          "values": [
+            "Darcy"
+          ]
+        },
+        "retained": true,
+        "sameEvidence": true,
+        "sameText": true
+      }
+    ],
+    "guards": {
+      "freshSession": "CLARIFY",
+      "lowerLimit": "CLARIFY",
+      "afterRevision": "CLARIFY",
+      "futureCitationBlocked": true,
+      "staleCitationBlocked": true,
+      "staleQuestionBlocked": true
+    }
+  }
+}

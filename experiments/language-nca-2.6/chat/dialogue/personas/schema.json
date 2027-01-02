@@ -1,0 +1,112 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "name",
+    "traits",
+    "preferences"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48,
+      "pattern": "^[^\\x00-\\x1F\\x7F<>]+$"
+    },
+    "traits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "warmth",
+        "curiosity",
+        "humour",
+        "playfulness",
+        "sarcasm",
+        "empathy",
+        "formality",
+        "verbosity",
+        "emoji_frequency"
+      ],
+      "properties": {
+        "warmth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "curiosity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "humour": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "playfulness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sarcasm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "empathy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "formality": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "verbosity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "emoji_frequency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allow_optional_followups",
+        "challenge_assumptions"
+      ],
+      "properties": {
+        "allow_optional_followups": {
+          "type": "boolean"
+        },
+        "challenge_assumptions": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Language NCA 2.6 portable style profile"
+}
