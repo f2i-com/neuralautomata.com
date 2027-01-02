@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who helped whom? · Language NCA 2.2</title>
+<style>
+@font-face{font-family:Geist;src:url(viewer/assets/geist.woff2)}
+@font-face{font-family:Plex;src:url(viewer/assets/plex.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#f7faff;color:#111b32;font:17px/1.6 Geist,system-ui,sans-serif}
+a{color:#153fde;text-underline-offset:3px}
+header{background:white;border-bottom:1px solid #d4dff2}
+nav,main{margin:auto;width:min(920px,91%)}
+nav,nav a:first-child{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+nav{font-weight:650;padding:1rem 0;flex-wrap:wrap}
+nav a{text-decoration:none;color:#10192d}
+nav img{width:30px}
+nav a+ a{color:white;background:#153ffe;padding:.55rem 1rem;border-radius:9px;font-size:15px}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.12;margin:.5em 0}
+h1{font-size:clamp(2.6rem,6.4vw,4.8rem);margin:.3em 0}
+h2{font-size:clamp(1.7rem,4vw,2.45rem)}
+h3{font-size:1.25rem;margin-top:1.35rem}
+p{max-width:76ch;margin:.8em 0}
+section{padding:2.5rem 0;border-bottom:1px solid #d4dff2}
+.lead{font-size:1.25rem;max-width:65ch}
+small,.label,footer{font:14px/1.6 Plex,monospace;color:#445778}
+.label{color:#1743de;font-size:13px;letter-spacing:.07em;text-transform:uppercase}
+.stats,.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:1.5em 0 0}
+.stats div,.reply,.table{padding:1.05em;background:white;border:1px solid #cddbf4;border-radius:14px}
+.stats b{display:block;letter-spacing:-.05em;font-size:2rem;color:#133be0}
+.stats small{display:block}
+.table{padding:0;margin:1.3em 0;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:.75em 1em;border-bottom:1px solid #e5ebf5}
+th{font-weight:600;background:#edf3ff;font-size:.92em}
+td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0}
+td:last-child{color:#15399a}
+details{padding:.9em 0}summary{color:#173cb4;font-weight:600;cursor:pointer}
+.pair{grid-template-columns:1fr 1fr;margin:.8rem 0}
+.reply p{font-size:1.14rem}
+.reply b{font-size:.91em}
+.good{color:#006850}.bad{color:#a44221}
+.chooser{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin:1em 0}
+button,select{font:inherit;color:#153ba4;background:white;border-radius:9px;padding:.56em .78em;border:1px solid #a9bfe6;max-width:100%}
+button{cursor:pointer}button:hover{background:#e3edff}
+#passage{border-left:3px solid #95b3fb;padding:.2em 1em}
+#question{font-size:1.35em;margin-top:.5em}
+#gold{font-size:.94em}
+#case{min-height:21em}
+footer{padding:2rem 0 4rem}footer a{display:inline-block;margin:0 1em .4em 0}
+@media(max-width:640px){body{font-size:16px}.stats,.pair{grid-template-columns:1fr}.stats div{padding:.55em 1em}.stats b{font-size:1.5rem}td,th{padding:.6em .45em;font-size:14px}section{padding:1.8rem 0}nav{font-size:14px}nav a+ a{font-size:14px;padding:.5em .7em}nav img{width:24px}}
+
+.launch{display:flex;gap:.7em;flex-wrap:wrap;margin:1.6em 0 1em}
+.launch a{padding:.65em 1em;background:white;border-radius:.65em;border:1px solid #bdcef5;font-weight:600;text-decoration:none}
+.launch a:first-child{color:white;background:#173ed6}
+.bar{display:grid;grid-template-columns:5em 1fr 6em;align-items:center;gap:.6em;margin:.5em 0}
+.bar b{text-align:right;font-size:.91em}
+.plot{padding:1em 1.2em;background:white;border:1px solid #cddbf4;border-radius:12px}
+meter{display:block;width:100%;min-width:0;height:1.45em;accent-color:#245aff}
+meter::-webkit-meter-bar{background:#e8eeff;border:0}
+meter::-webkit-meter-optimum-value{background:#245aff}
+.bar:first-child meter::-webkit-meter-optimum-value{background:#7e95be}
+.bar:last-child meter::-webkit-meter-optimum-value{background:#008273}
+#history{white-space:pre-line;font-size:.94em}
+#case,article,.reply{overflow-wrap:anywhere}
+@media(max-width:510px){.bar{grid-template-columns:4em minmax(0,1fr) 5em;font-size:.88em}.plot{padding:.5em}.chooser select{font-size:15px}.launch a{width:100%}}
+</style></head><body>
+<header><nav><a href="#top"><img src="viewer/assets/mark.svg" alt="">Neural Automata</a><a href="Language%20NCA%202.2%20Preview.html">Try the preview ↗</a></nav></header>
+<main id="top">
+<section><div class="label">Language NCA 2.2 &nbsp; / &nbsp; Reading study</div>
+<h1>Who helped whom?</h1>
+<p class="lead">A sentence can contain two names and the right verb while saying the opposite of what the reader thinks. Can a 459 KB reader tell the difference?</p>
+<p>Mini checks claims by marking the two proposed participants in the text. Three small recurrent networks handle roles, travel and question order. Grammar rules, a graph and a reply composer do the rest. No training takes place while you chat.</p>
+<div class="launch"><a href="Language%20NCA%202.2%20Preview.html">Preview · 460 KB</a><a href="viewer/Language%20NCA%202.2%20Mini.html">Mini · 459 KB</a><a href="viewer/Language%20NCA%202.2.html">Full lab · 7.44 MB</a></div>
+<small>Start with Preview for the latest fixes. Full adds the original 5M model, experimental readers and decoder. <a href="#compare">Compare 1,370 recorded turns ↓</a></small>
+</section>
+<section><div class="label">01 / Independent stress test</div>
+<h2>Following the participants</h2>
+<p>Each of 24 families contains four variations on a story. The person, wording or certainty can change while the questions stay fixed. These 96 stories were written separately. We froze the three builds before inspecting this panel.</p>
+<div class="plot">$graphs</div>
+<p>Exact credit requires the action, complete answer set and all supporting sentences. Correct admissions of missing evidence count. Each dialogue has three turns.</p>
+$stress
+<p>The preview gained 48 turns and lost 11 against 2.1. That is an improvement of 12.8 percentage points. The paired 95% interval spans 5.9 to 20.8 points across 10,000 resamples of whole families. These synthetic examples limit what we can infer about everyday conversations.</p>
+<p>Ordinary training and removing the verifier produced the same overall score. Training with swapped arguments added 14 exact turns over either control and introduced one extra wrong factual reply. The preview added 11 further correct turns on movement questions. Those repairs used explicit rules.</p>
+<details><summary>What did the verifier learn?</summary>
+<p>The 7,405-parameter network sees two marked spans and a sequence of grammatical categories. Given “Kit is Bea’s helper,” it scores both possible directions. It can supply a new claim when the parser found none, provided that the source, type, certainty and confidence pass additional checks.</p>
+<p>In the abstract development set the ordinary model rejected 26 of 2,817 wrong pairs. The model trained on swapped pairs rejected 2,816. We also measured a separate candidate check on the older generated passages. Of 21,785 asserted facts, 16,925 had an eligible relation and two distinct aligned named spans. Each was offered in both directions.</p>
+$flips
+<p>Both right means keeping the supported direction and rejecting the reverse at 0.94. The swapped training reduced the number of true facts retained as well. Those figures measure proposals with supplied spans. The app also has to find the spans, resolve context and produce an answer.</p></details>
+</section>
+<section id="compare"><div class="label">02 / Evidence explorer</div>
+<h2>Inspect a turn</h2>
+<p>Switch readers to compare a prediction on the same passage and question. The source sentence numbers start at one. Each reader carries its own dialogue state.</p>
+<div class="chooser"><select id="panel" aria-label="Panel"><option value="stress">Stress test</option><option value="blind">Fresh conversations</option><option value="conversation">2.1 conversations</option><option value="travel">2.1 travel</option><option value="archive">2.0 conversations</option><option value="">All panels</option></select>
+<select id="variant" aria-label="Reader"><option value="12">Preview</option><option value="11">Mini</option><option value="10">Ordinary training</option><option value="9">Without verifier</option></select>
+<select id="filter" aria-label="Outcome"><option value="gain">Gains over 2.1</option><option value="lost">Losses to 2.1</option><option value="wrong">Wrong factual replies</option><option value="learned">Uses a learned pair</option><option value="miss">All misses</option><option value="">All turns</option></select>
+<button id="prev" aria-label="Previous turn">←</button><button id="next" aria-label="Next turn">→</button><small id="count"></small></div>
+<div id="case" aria-live="polite"><small id="story"></small><p id="passage"></p>
+<details id="earlier"><summary>Previous questions in this story</summary><div id="history"></div></details>
+<h3 id="question"></h3><div class="pair">
+<div class="reply"><b id="a1"></b><p id="q1"></p><small id="e1"></small></div>
+<div class="reply"><b id="a2"></b><p id="q2"></p><small id="e2"></small></div>
+</div><div id="gold"></div></div></section>
+<section><div class="label">03 / What changed</div><h2>Some stories are much harder</h2>
+$panels
+<small>¹ Preview repairs were informed by errors on these panels. Treat this column as a regression check. Its independent comparison is the stress test above.</small>
+<p>The fresh conversations contributed 60 stories of five turns each. Mini scored 294/300 against 280/300 for 2.1, but no answer needed a new learned fact. The 2.1 unfamiliar wording set required much more interpretation. There, Mini gained 13 correct turns over the same system with the verifier disabled, and still missed 156 of 300.</p>
+<p>Full and Mini agreed on the structured results, wording, cited facts and dialogue state across all 1,082 turns above in graph conversation mode. The original 5M scores remain available for inspection in Full. This architecture gives them no control over the default answer. The small build still has 24,410 learned parameters.</p>
+<h3>What went wrong?</h3>
+<p>Mini confused a current residence with a completed relocation. It also discarded a person’s move when the pet stayed behind. The preview requires a move premise, handles reverse pet ownership and narrows the scope of “without”. It loses one earlier travel answer by applying its move check too broadly to “Where is Fig after the move?”</p>
+<p>The newer stress stories expose a different problem. “Dev offered to help Anya” caused a claim that Dev helped her. An offer alone leaves the outcome open. The preview also confuses past moves with current homes.</p>
+</section>
+<section><div class="label">04 / Controlled comparisons</div><h2>How much does the reader matter?</h2>
+$grid
+<p>The same base and passages were used across the 300 fresh questions. The four comparison paths retain the older question policy, with single-step lookup for the plain and grid readers. Hybrid ranks graph candidates. The new graph has a different planner, so the gap combines language processing and retrieval effects.</p>
+<details><summary>Five skills across 1,000 generated worlds</summary>
+$skills
+<p>¹ A proxy requiring an exact proof and supported wording. Each world includes a paired edit. Of 32,206 turns, structured exact passes increased from 29,610 to 29,929. The texts were identical. Removing duplicate contextual citations earned every gain. Both readers scored zero complete dialogues under exact ordered evidence and 1,950/2,000 when extra valid citations were permitted.</p>
+<p>In the fresh conversations the two wording modes differed on 53 of 300 turns. Decisions, evidence and subsequent state were unchanged. The optional learned decoder fell back on 135 turns. No human naturalness ratings have been collected.</p></details>
+<details><summary>Capacity, training duration and precision</summary>
+<p>All 12 original 2.0 training runs were rechecked. These are the original three-seed means and original browser costs. Here “False” counts unsupported factual assertions, and “Raw” scores the uncorrected decoder. This table describes the earlier system.</p>
+$reference
+<p>In the separate seed 11 comparison, the first two columns count exact turns on the 300 earlier conversation questions using the frozen 2.0 reader. The longer schedule saw about 33 million tokens. The last two columns show the new 2.2 offline size and the Chromium source-worker latency with each INT8 backbone.</p>
+$costs
+<p>New CPU replays compared FP32, INT8 and INT4 at every size on 50 familiar questions. Every export matched the expected action and value. One raw draft changed. No final replies or source spans changed. Each export required 13 fallbacks.</p></details></section>
+<section><div class="label">05 / Offline</div><h2>What runs in your browser</h2>
+<p>The three apps were exercised with network access blocked. Times are desktop milliseconds, including 100 worker requests after ten warm-ups. Peak resident memory includes browser and automation processes. Mobile widths were simulated on desktop.</p>
+$speed
+<p>Timing resolution limits comparisons, especially in WebKit. Passages stay local. XDB saves require separate selection and approval. Use fictional data since browser storage may retain approved records as plaintext.</p></section>
+<footer><a href="README.md">Reproduce</a><a href="METHOD.md">Methods</a><a href="GENERATED.md">Worlds</a><a href="CAPACITY.md">Capacity</a><a href="results/freeze.json">Frozen inputs</a><a href="review/rubric.md">Review rubric</a></footer>
+</main>
+<script>
+'use strict';
+const turns=$records,el=id=>document.getElementById(id),put=(id,x)=>{el(id).textContent=x};
+let visible=[],at=0,key=12;
+function proof(a){return a.length?'Sentences '+a.join(', '):'No citations'}
+function show(){
+ el('case').hidden=visible.length===0;
+ el('next').disabled=el('prev').disabled=visible.length<2;
+ put('count',visible.length?(at+1)+' / '+visible.length:'No matches');
+ if(!visible.length)return;
+ const t=visible[at],title=el('variant').selectedOptions[0].text;
+ put('story',t[1]+'  ·  Turn '+t[2]+'  ·  '+t[5]);
+ put('passage',t[3]);put('question',t[4]);
+ const past=turns.filter(r=>t[0]===r[0]&&t[1]===r[1]&&r[2]<t[2]);
+ el('earlier').hidden=!past.length;
+ put('history',past.map(p=>p[4]+'  →  '+p[key][0]).join('\n'));
+ [t[8],t[key]].forEach(([text,ids,ok,action,model],j)=>{
+   const i=j+1;
+   put('a'+i,(j?title:'2.1')+'  ·  '+(ok?'Exact':'Miss'));
+   el('a'+i).className=ok?'good':'bad';
+   put('q'+i,text||action);
+   put('e'+i,action+'  ·  '+proof(ids)+(model?'  ·  Learned pair':''));
+ });
+ put('gold','Expected  ·  '+t[6]+'  ·  '+proof(t[7]));
+}
+function filter(){
+ at=0;key=Number(el('variant').value);
+ const panel=el('panel').value,mode=el('filter').value;
+ visible=turns.filter(t=>{
+  if(panel&&t[0]!==panel)return false;
+  const a=t[8][2],b=t[key][2];
+  return !mode||({gain:b&&!a,lost:a&&!b,miss:!b,wrong:t[key][3]==='ANSWER'&&!b,learned:t[key][4]})[mode];
+ });
+ show();
+}
+for(const id of ['panel','variant','filter'])el(id).onchange=filter;
+el('next').onclick=()=>{at=(at+1)%visible.length;show()};
+el('prev').onclick=()=>{at=(at+visible.length-1)%visible.length;show()};
+filter();
+</script></body></html>

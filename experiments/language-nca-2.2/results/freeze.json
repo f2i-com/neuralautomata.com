@@ -1,0 +1,28 @@
+{
+  "at": "2027-01-02T06:41:17.227947+00:00",
+  "files": {
+    "viewer/app.js": "187db27b539cc0ffae317b40da507cac181ceba1e4331f139eb5e0751a28b95a",
+    "viewer/logic.js": "efd3b11d933c7c79573c98021e5f14f68d31a56d38ef81fc9e5048901dade807",
+    "viewer/motion-weights.js": "4c87ea8b72740194733d6395c475333fb46875581ff698f9b0d7bcfe4990afff",
+    "viewer/motion.js": "63821e3364638c1b609d789f2851dc3cb528cd7d89800ee146de19735478e813",
+    "viewer/net.js": "9b8b353808926e0b5c3349dcac3d460fd463599307fe49416d48707a8b863278",
+    "viewer/order.js": "ee8f1e26a3fc0c08696ee3bd582a963d4f0434088ae23b81d78d3ac10d286267",
+    "viewer/reader.js": "7f1b29ec4f079bb3f0d36a6f55a7d619c4b49b65abea13431b9c4e023e9e3197",
+    "viewer/replies.js": "eeb243ccd019e336b39fda142d172c6791def194ffcae8b854cdf97c7f45803c",
+    "viewer/saved.js": "0cea2dc1c2e510496ffbc03cc9669781573c4ea9e962fae2c99e7a648b2b8567",
+    "viewer/semantic-weights.js": "65200f1bf5364c347f46e2cacdb07d6caf940a3433cf2052e6645b5351fef6df",
+    "viewer/semantic.js": "47c278756cf9363546525fae30e491a457df35b55113712d0662c0404f1b4b15",
+    "viewer/walk.js": "f8845343565cac1b05a907d82ad2c0f14e400570dff564afd882cf49652ed08a",
+    "viewer/weights.js": "a5c89067739b0d6710fd9ec9df74e9b43de35dd678820416e195657cb1fd4cf8",
+    "viewer/worker.js": "d83b44cd4188e1463c887521679936934535c7af64042983e7260ba93e77b284",
+    "viewer/runtime.cjs": "4e0e219736cc5dd9279425d990f954cfc5bf6641bea74b799e24a90984df5d41",
+    "viewer/model.bin": "1b7469d5ef4c1e6f16f0b7f79b108ed654de89f06c3d98f6438528ec5a20dd45",
+    "viewer/kernels.wasm": "2f11efafeac1fa1186e529a0912373b538ab2beccd7b1c5b0cbb99029989a7f8",
+    "blind/panel.json": "31df602d7aca20cdf404e2463ec575f37dc6eeb75fbbca457b068e9367d377c9",
+    "fit.py": "240e218250213b9e7faa19b2fb51566494eb42bce257e18fe418f84fb7342af0",
+    "results/supervised.js": "2f789f0b9c025d7569a9f9639bfc510cc385ec766dbc76c5c828a261e25fd473"
+  },
+  "primary": "2.2 graph + matched argument verifier + conversation mode versus 2.1 on 60 newly authored synthetic stories. Every action, answer set and sentence set must match. Random resampling by family. Frozen before inspecting fresh scores. 2.0 and 2.1 panels are regressions.",
+  "selection": "Keep the preselected 5M seed 11 INT8 base for comparisons and the same graph in Mini. No parameter or threshold selection from new test results.",
+  "adapterChange": "Pre-test compatibility fix for XDB after browser smoke. Saved records require a fresh 2.2 parse and participant verification. No inference change."
+}

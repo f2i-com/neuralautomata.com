@@ -1,0 +1,318 @@
+{
+  "script": "07af12f185932587e7e146b27a5c3db8dcc60a69a7c120f65b688d613154ec6b",
+  "data": "386a3a35188a005aa954ab28ab7bb011ae8571585bb00d056a0953376d0cc508",
+  "parity": {
+    "n": 1053,
+    "maxDelta": 0.002521160815753154,
+    "disagreements": 0
+  },
+  "asserted": 21785,
+  "eligible": 17221,
+  "aligned": 16925,
+  "counts": {
+    "overall": {
+      "matched": {
+        "n": 16925,
+        "kept": 13620,
+        "acceptedReverse": 524,
+        "bothCorrect": 13620
+      },
+      "supervised": {
+        "n": 16925,
+        "kept": 15009,
+        "acceptedReverse": 11372,
+        "bothCorrect": 3637
+      }
+    },
+    "panel-familiar": {
+      "matched": {
+        "n": 2883,
+        "kept": 2254,
+        "acceptedReverse": 150,
+        "bothCorrect": 2254
+      },
+      "supervised": {
+        "n": 2883,
+        "kept": 2594,
+        "acceptedReverse": 2269,
+        "bothCorrect": 325
+      }
+    },
+    "relation-trusts": {
+      "matched": {
+        "n": 3378,
+        "kept": 3378,
+        "acceptedReverse": 0,
+        "bothCorrect": 3378
+      },
+      "supervised": {
+        "n": 3378,
+        "kept": 3378,
+        "acceptedReverse": 3378,
+        "bothCorrect": 0
+      }
+    },
+    "relation-lives_in": {
+      "matched": {
+        "n": 5546,
+        "kept": 3809,
+        "acceptedReverse": 524,
+        "bothCorrect": 3809
+      },
+      "supervised": {
+        "n": 5546,
+        "kept": 4421,
+        "acceptedReverse": 4065,
+        "bothCorrect": 356
+      }
+    },
+    "relation-wants_to_visit": {
+      "matched": {
+        "n": 570,
+        "kept": 570,
+        "acceptedReverse": 0,
+        "bothCorrect": 570
+      },
+      "supervised": {
+        "n": 570,
+        "kept": 570,
+        "acceptedReverse": 570,
+        "bothCorrect": 0
+      }
+    },
+    "relation-visited": {
+      "matched": {
+        "n": 2457,
+        "kept": 2457,
+        "acceptedReverse": 0,
+        "bothCorrect": 2457
+      },
+      "supervised": {
+        "n": 2457,
+        "kept": 2457,
+        "acceptedReverse": 0,
+        "bothCorrect": 2457
+      }
+    },
+    "panel-unfamiliar": {
+      "matched": {
+        "n": 2931,
+        "kept": 2498,
+        "acceptedReverse": 0,
+        "bothCorrect": 2498
+      },
+      "supervised": {
+        "n": 2931,
+        "kept": 2701,
+        "acceptedReverse": 2355,
+        "bothCorrect": 346
+      }
+    },
+    "panel-combinations": {
+      "matched": {
+        "n": 3882,
+        "kept": 3144,
+        "acceptedReverse": 166,
+        "bothCorrect": 3144
+      },
+      "supervised": {
+        "n": 3882,
+        "kept": 3555,
+        "acceptedReverse": 3182,
+        "bothCorrect": 373
+      }
+    },
+    "relation-works_in": {
+      "matched": {
+        "n": 1990,
+        "kept": 1990,
+        "acceptedReverse": 0,
+        "bothCorrect": 1990
+      },
+      "supervised": {
+        "n": 1990,
+        "kept": 1990,
+        "acceptedReverse": 1990,
+        "bothCorrect": 0
+      }
+    },
+    "relation-origin": {
+      "matched": {
+        "n": 2168,
+        "kept": 600,
+        "acceptedReverse": 0,
+        "bothCorrect": 600
+      },
+      "supervised": {
+        "n": 2168,
+        "kept": 1377,
+        "acceptedReverse": 553,
+        "bothCorrect": 824
+      }
+    },
+    "panel-long": {
+      "matched": {
+        "n": 7229,
+        "kept": 5724,
+        "acceptedReverse": 208,
+        "bothCorrect": 5724
+      },
+      "supervised": {
+        "n": 7229,
+        "kept": 6159,
+        "acceptedReverse": 3566,
+        "bothCorrect": 2593
+      }
+    },
+    "relation-owns": {
+      "matched": {
+        "n": 716,
+        "kept": 716,
+        "acceptedReverse": 0,
+        "bothCorrect": 716
+      },
+      "supervised": {
+        "n": 716,
+        "kept": 716,
+        "acceptedReverse": 716,
+        "bothCorrect": 0
+      }
+    },
+    "relation-location": {
+      "matched": {
+        "n": 100,
+        "kept": 100,
+        "acceptedReverse": 0,
+        "bothCorrect": 100
+      },
+      "supervised": {
+        "n": 100,
+        "kept": 100,
+        "acceptedReverse": 100,
+        "bothCorrect": 0
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "test-00000",
+      "text": "Opal trusts Ethel.",
+      "subject": "Opal",
+      "relation": "trusts",
+      "value": "Ethel",
+      "trueScore": 0.999166297906536,
+      "swapScore": 0.00003030150179543632,
+      "controlSwapScore": 0.999441991019328
+    },
+    {
+      "id": "test-00000",
+      "text": "Ethel lives in Canberra.",
+      "subject": "Ethel",
+      "relation": "lives_in",
+      "value": "Canberra",
+      "trueScore": 0.9986171696502029,
+      "swapScore": 0.00010536897010165139,
+      "controlSwapScore": 0.9978134515625622
+    },
+    {
+      "id": "test-00000",
+      "text": "Ethel plans to visit Calgary.",
+      "subject": "Ethel",
+      "relation": "wants_to_visit",
+      "value": "Calgary",
+      "trueScore": 0.998585531656173,
+      "swapScore": 0.000058466727793840485,
+      "controlSwapScore": 0.9984428671670083
+    },
+    {
+      "id": "test-00000",
+      "text": "Opal trusts Ethel.",
+      "subject": "Opal",
+      "relation": "trusts",
+      "value": "Ethel",
+      "trueScore": 0.999166297906536,
+      "swapScore": 0.00003030150179543632,
+      "controlSwapScore": 0.999441991019328
+    },
+    {
+      "id": "test-00000",
+      "text": "Ethel lives in Canberra.",
+      "subject": "Ethel",
+      "relation": "lives_in",
+      "value": "Canberra",
+      "trueScore": 0.9986171696502029,
+      "swapScore": 0.00010536897010165139,
+      "controlSwapScore": 0.9978134515625622
+    },
+    {
+      "id": "test-00010",
+      "text": "Last Friday, Senlin moved from Hiroshima to Bathurst because she liked the weather.",
+      "subject": "Senlin",
+      "relation": "origin",
+      "value": "Hiroshima",
+      "trueScore": 0.10167965443463045,
+      "swapScore": 3.344475935835594e-7,
+      "controlSwapScore": 0.9157449057838581
+    },
+    {
+      "id": "test-00010",
+      "text": "Last Friday, Senlin moved from Hiroshima to Bathurst because she liked the weather.",
+      "subject": "Senlin",
+      "relation": "lives_in",
+      "value": "Bathurst",
+      "trueScore": 0.9814937721886828,
+      "swapScore": 0.000002503541269784097,
+      "controlSwapScore": 0.9591662611051466
+    },
+    {
+      "id": "test-00010",
+      "text": "Senlin trusts Luabelle.",
+      "subject": "Senlin",
+      "relation": "trusts",
+      "value": "Luabelle",
+      "trueScore": 0.999166297906536,
+      "swapScore": 0.00003030150179543632,
+      "controlSwapScore": 0.999441991019328
+    },
+    {
+      "id": "test-00010",
+      "text": "Luabelle trusts Zialin.",
+      "subject": "Luabelle",
+      "relation": "trusts",
+      "value": "Zialin",
+      "trueScore": 0.999166297906536,
+      "swapScore": 0.00003030150179543632,
+      "controlSwapScore": 0.999441991019328
+    },
+    {
+      "id": "test-00010",
+      "text": "Zialin lives in Geelong.",
+      "subject": "Zialin",
+      "relation": "lives_in",
+      "value": "Geelong",
+      "trueScore": 0.9986171696502029,
+      "swapScore": 0.00010536897010165139,
+      "controlSwapScore": 0.9978134515625622
+    },
+    {
+      "id": "test-00010",
+      "text": "Luabelle lives in Lyon.",
+      "subject": "Luabelle",
+      "relation": "lives_in",
+      "value": "Lyon",
+      "trueScore": 0.9986171696502029,
+      "swapScore": 0.00010536897010165139,
+      "controlSwapScore": 0.9978134515625622
+    },
+    {
+      "id": "test-00010",
+      "text": "Luabelle works at a cafe in Canberra.",
+      "subject": "Luabelle",
+      "relation": "works_in",
+      "value": "Canberra",
+      "trueScore": 0.998640340046248,
+      "swapScore": 0.00001326933747124953,
+      "controlSwapScore": 0.9958981785294478
+    }
+  ]
+}

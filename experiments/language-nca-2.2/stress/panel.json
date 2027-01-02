@@ -1,0 +1,962 @@
+[
+  {
+    "id": "trail-a",
+    "family": "trail",
+    "text": "Mina follows Otis. Nell helps Rafi.",
+    "turns": [
+      {"question":"Who does Mina follow?","action":"ANSWER","values":["Otis"],"sentences":[1],"category":"follow_object"},
+      {"question":"Who follows Otis?","action":"ANSWER","values":["Mina"],"sentences":[1],"category":"follow_subject"},
+      {"question":"Who helps Rafi?","action":"ANSWER","values":["Nell"],"sentences":[2],"category":"help_subject"}
+    ]
+  },
+  {
+    "id": "trail-b",
+    "family": "trail",
+    "text": "Otis follows Mina. Nell helps Rafi.",
+    "turns": [
+      {"question":"Who does Mina follow?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_object"},
+      {"question":"Who follows Otis?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_subject"},
+      {"question":"Who helps Rafi?","action":"ANSWER","values":["Nell"],"sentences":[2],"category":"help_subject"}
+    ]
+  },
+  {
+    "id": "trail-c",
+    "family": "trail",
+    "text": "Rafi is helped by Nell. Otis is followed by Mina.",
+    "turns": [
+      {"question":"Who does Mina follow?","action":"ANSWER","values":["Otis"],"sentences":[2],"category":"follow_object"},
+      {"question":"Who follows Otis?","action":"ANSWER","values":["Mina"],"sentences":[2],"category":"follow_subject"},
+      {"question":"Who helps Rafi?","action":"ANSWER","values":["Nell"],"sentences":[1],"category":"help_subject"}
+    ]
+  },
+  {
+    "id": "trail-d",
+    "family": "trail",
+    "text": "Mina does not follow Otis. Mina follows Nell. Otis helps Rafi.",
+    "turns": [
+      {"question":"Who does Mina follow?","action":"ANSWER","values":["Nell"],"sentences":[2],"category":"follow_object"},
+      {"question":"Who follows Otis?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_subject"},
+      {"question":"Who helps Rafi?","action":"ANSWER","values":["Otis"],"sentences":[3],"category":"help_subject"}
+    ]
+  },
+  {
+    "id": "march-a",
+    "family": "march",
+    "text": "Leo is Uma's follower. Uma trusts Finn.",
+    "turns": [
+      {"question":"Who is Uma's follower?","action":"ANSWER","values":["Leo"],"sentences":[1],"category":"follow_subject"},
+      {"question":"Who does Leo follow?","action":"ANSWER","values":["Uma"],"sentences":[1],"category":"follow_object"},
+      {"question":"Who does Uma trust?","action":"ANSWER","values":["Finn"],"sentences":[2],"category":"trust_object"}
+    ]
+  },
+  {
+    "id": "march-b",
+    "family": "march",
+    "text": "Uma trusts Leo. Finn is the follower of Uma. Leo follows Finn.",
+    "turns": [
+      {"question":"Who is Uma's follower?","action":"ANSWER","values":["Finn"],"sentences":[2],"category":"follow_subject"},
+      {"question":"Who does Leo follow?","action":"ANSWER","values":["Finn"],"sentences":[3],"category":"follow_object"},
+      {"question":"Who does Uma trust?","action":"ANSWER","values":["Leo"],"sentences":[1],"category":"trust_object"}
+    ]
+  },
+  {
+    "id": "march-c",
+    "family": "march",
+    "text": "Uma is Leo's follower. Uma trusts Finn.",
+    "turns": [
+      {"question":"Who is Uma's follower?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_subject"},
+      {"question":"Who does Leo follow?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_object"},
+      {"question":"Who does Uma trust?","action":"ANSWER","values":["Finn"],"sentences":[2],"category":"trust_object"}
+    ]
+  },
+  {
+    "id": "march-d",
+    "family": "march",
+    "text": "Uma trusts Finn. Leo may become Uma's follower. Finn follows Uma.",
+    "turns": [
+      {"question":"Who is Uma's follower?","action":"ANSWER","values":["Finn"],"sentences":[3],"category":"follow_subject"},
+      {"question":"Who does Leo follow?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_object"},
+      {"question":"Who does Uma trust?","action":"ANSWER","values":["Finn"],"sentences":[1],"category":"trust_object"}
+    ]
+  },
+  {
+    "id": "queue-a",
+    "family": "queue",
+    "text": "Ben followed Zoe. Zoe followed Amir.",
+    "turns": [
+      {"question":"Who did Ben follow?","action":"ANSWER","values":["Zoe"],"sentences":[1],"category":"follow_object"},
+      {"question":"Who followed Zoe?","action":"ANSWER","values":["Ben"],"sentences":[1],"category":"follow_subject"},
+      {"question":"Who did Zoe follow?","action":"ANSWER","values":["Amir"],"sentences":[2],"category":"follow_object"}
+    ]
+  },
+  {
+    "id": "queue-b",
+    "family": "queue",
+    "text": "Zoe followed Ben. Amir followed Zoe.",
+    "turns": [
+      {"question":"Who did Ben follow?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_object"},
+      {"question":"Who followed Zoe?","action":"ANSWER","values":["Amir"],"sentences":[2],"category":"follow_subject"},
+      {"question":"Who did Zoe follow?","action":"ANSWER","values":["Ben"],"sentences":[1],"category":"follow_object"}
+    ]
+  },
+  {
+    "id": "queue-c",
+    "family": "queue",
+    "text": "Ben might have followed Zoe. Zoe followed Amir.",
+    "turns": [
+      {"question":"Who did Ben follow?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_object"},
+      {"question":"Who followed Zoe?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_subject"},
+      {"question":"Who did Zoe follow?","action":"ANSWER","values":["Amir"],"sentences":[2],"category":"follow_object"}
+    ]
+  },
+  {
+    "id": "queue-d",
+    "family": "queue",
+    "text": "Amir followed Zoe. Ben was supposed to follow Zoe. Ben followed Amir instead.",
+    "turns": [
+      {"question":"Who did Ben follow?","action":"ANSWER","values":["Amir"],"sentences":[3],"category":"follow_object"},
+      {"question":"Who followed Zoe?","action":"ANSWER","values":["Amir"],"sentences":[1],"category":"follow_subject"},
+      {"question":"Who did Zoe follow?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_object"}
+    ]
+  },
+  {
+    "id": "detour-a",
+    "family": "detour",
+    "text": "Tara followed Kai. Tara helped Iris.",
+    "turns": [
+      {"question":"Who did Tara follow?","action":"ANSWER","values":["Kai"],"sentences":[1],"category":"follow_object"},
+      {"question":"Who did Tara help?","action":"ANSWER","values":["Iris"],"sentences":[2],"category":"help_object"},
+      {"question":"Who followed Kai?","action":"ANSWER","values":["Tara"],"sentences":[1],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "detour-b",
+    "family": "detour",
+    "text": "Tara helped Iris without following Kai. Iris followed Kai.",
+    "turns": [
+      {"question":"Who did Tara follow?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_object"},
+      {"question":"Who did Tara help?","action":"ANSWER","values":["Iris"],"sentences":[1],"category":"help_object"},
+      {"question":"Who followed Kai?","action":"ANSWER","values":["Iris"],"sentences":[2],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "detour-c",
+    "family": "detour",
+    "text": "Tara followed Kai without helping Iris. Tara helped Noel.",
+    "turns": [
+      {"question":"Who did Tara follow?","action":"ANSWER","values":["Kai"],"sentences":[1],"category":"follow_object"},
+      {"question":"Who did Tara help?","action":"ANSWER","values":["Noel"],"sentences":[2],"category":"help_object"},
+      {"question":"Who followed Kai?","action":"ANSWER","values":["Tara"],"sentences":[1],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "detour-d",
+    "family": "detour",
+    "text": "Noel helped Tara. Tara followed Iris without following Kai.",
+    "turns": [
+      {"question":"Who did Tara follow?","action":"ANSWER","values":["Iris"],"sentences":[2],"category":"follow_object"},
+      {"question":"Who did Tara help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_object"},
+      {"question":"Who followed Kai?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "repair-a",
+    "family": "repair",
+    "text": "Pavel helped Juno. Wren trusted Pavel.",
+    "turns": [
+      {"question":"Who helped Juno?","action":"ANSWER","values":["Pavel"],"sentences":[1],"category":"help_subject"},
+      {"question":"Who did Pavel help?","action":"ANSWER","values":["Juno"],"sentences":[1],"category":"help_object"},
+      {"question":"Who trusted Pavel?","action":"ANSWER","values":["Wren"],"sentences":[2],"category":"trust_subject"}
+    ]
+  },
+  {
+    "id": "repair-b",
+    "family": "repair",
+    "text": "Juno helped Pavel. Juno trusted Pavel.",
+    "turns": [
+      {"question":"Who helped Juno?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_subject"},
+      {"question":"Who did Pavel help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_object"},
+      {"question":"Who trusted Pavel?","action":"ANSWER","values":["Juno"],"sentences":[2],"category":"trust_subject"}
+    ]
+  },
+  {
+    "id": "repair-c",
+    "family": "repair",
+    "text": "Wren trusted Pavel. Juno was helped by Pavel.",
+    "turns": [
+      {"question":"Who helped Juno?","action":"ANSWER","values":["Pavel"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who did Pavel help?","action":"ANSWER","values":["Juno"],"sentences":[2],"category":"help_object"},
+      {"question":"Who trusted Pavel?","action":"ANSWER","values":["Wren"],"sentences":[1],"category":"trust_subject"}
+    ]
+  },
+  {
+    "id": "repair-d",
+    "family": "repair",
+    "text": "Pavel could have helped Juno. Wren helped Juno. Pavel trusted Wren.",
+    "turns": [
+      {"question":"Who helped Juno?","action":"ANSWER","values":["Wren"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who did Pavel help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_object"},
+      {"question":"Who trusted Pavel?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_subject"}
+    ]
+  },
+  {
+    "id": "backstage-a",
+    "family": "backstage",
+    "text": "Kit is Bea's helper. Bea follows Sol.",
+    "turns": [
+      {"question":"Who is Bea's helper?","action":"ANSWER","values":["Kit"],"sentences":[1],"category":"help_subject"},
+      {"question":"Who does Kit help?","action":"ANSWER","values":["Bea"],"sentences":[1],"category":"help_object"},
+      {"question":"Who does Bea follow?","action":"ANSWER","values":["Sol"],"sentences":[2],"category":"follow_object"}
+    ]
+  },
+  {
+    "id": "backstage-b",
+    "family": "backstage",
+    "text": "Bea is Kit's helper. Bea follows Kit.",
+    "turns": [
+      {"question":"Who is Bea's helper?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_subject"},
+      {"question":"Who does Kit help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_object"},
+      {"question":"Who does Bea follow?","action":"ANSWER","values":["Kit"],"sentences":[2],"category":"follow_object"}
+    ]
+  },
+  {
+    "id": "backstage-c",
+    "family": "backstage",
+    "text": "Sol follows Bea. Bea's helper is Sol. Kit helps Sol.",
+    "turns": [
+      {"question":"Who is Bea's helper?","action":"ANSWER","values":["Sol"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who does Kit help?","action":"ANSWER","values":["Sol"],"sentences":[3],"category":"help_object"},
+      {"question":"Who does Bea follow?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_object"}
+    ]
+  },
+  {
+    "id": "backstage-d",
+    "family": "backstage",
+    "text": "Kit is not Bea's helper. Sol helps Bea. Bea follows Kit.",
+    "turns": [
+      {"question":"Who is Bea's helper?","action":"ANSWER","values":["Sol"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who does Kit help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_object"},
+      {"question":"Who does Bea follow?","action":"ANSWER","values":["Kit"],"sentences":[3],"category":"follow_object"}
+    ]
+  },
+  {
+    "id": "harvest-a",
+    "family": "harvest",
+    "text": "Dev gave Anya help. Rosa followed Dev.",
+    "turns": [
+      {"question":"Who gave Anya help?","action":"ANSWER","values":["Dev"],"sentences":[1],"category":"help_subject"},
+      {"question":"Who received help from Dev?","action":"ANSWER","values":["Anya"],"sentences":[1],"category":"help_object"},
+      {"question":"Who followed Dev?","action":"ANSWER","values":["Rosa"],"sentences":[2],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "harvest-b",
+    "family": "harvest",
+    "text": "Anya gave help to Dev. Dev helped Rosa. Anya followed Dev.",
+    "turns": [
+      {"question":"Who gave Anya help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_subject"},
+      {"question":"Who received help from Dev?","action":"ANSWER","values":["Rosa"],"sentences":[2],"category":"help_object"},
+      {"question":"Who followed Dev?","action":"ANSWER","values":["Anya"],"sentences":[3],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "harvest-c",
+    "family": "harvest",
+    "text": "Rosa followed Dev. Anya received help from Dev.",
+    "turns": [
+      {"question":"Who gave Anya help?","action":"ANSWER","values":["Dev"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who received help from Dev?","action":"ANSWER","values":["Anya"],"sentences":[2],"category":"help_object"},
+      {"question":"Who followed Dev?","action":"ANSWER","values":["Rosa"],"sentences":[1],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "harvest-d",
+    "family": "harvest",
+    "text": "Dev offered to help Anya. Rosa gave Anya a hand. Dev followed Rosa.",
+    "turns": [
+      {"question":"Who gave Anya help?","action":"ANSWER","values":["Rosa"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who received help from Dev?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_object"},
+      {"question":"Who followed Dev?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "rehearsal-a",
+    "family": "rehearsal",
+    "text": "Max helped Ruth. Max trusted Hugo.",
+    "turns": [
+      {"question":"Who did Max help?","action":"ANSWER","values":["Ruth"],"sentences":[1],"category":"help_object"},
+      {"question":"Who helped Ruth?","action":"ANSWER","values":["Max"],"sentences":[1],"category":"help_subject"},
+      {"question":"Who did Max trust?","action":"ANSWER","values":["Hugo"],"sentences":[2],"category":"trust_object"}
+    ]
+  },
+  {
+    "id": "rehearsal-b",
+    "family": "rehearsal",
+    "text": "Max trusted Hugo without helping Ruth. Hugo helped Ruth.",
+    "turns": [
+      {"question":"Who did Max help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_object"},
+      {"question":"Who helped Ruth?","action":"ANSWER","values":["Hugo"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who did Max trust?","action":"ANSWER","values":["Hugo"],"sentences":[1],"category":"trust_object"}
+    ]
+  },
+  {
+    "id": "rehearsal-c",
+    "family": "rehearsal",
+    "text": "Hugo trusted Max. Max gave Ruth help without trusting Hugo.",
+    "turns": [
+      {"question":"Who did Max help?","action":"ANSWER","values":["Ruth"],"sentences":[2],"category":"help_object"},
+      {"question":"Who helped Ruth?","action":"ANSWER","values":["Max"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who did Max trust?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_object"}
+    ]
+  },
+  {
+    "id": "rehearsal-d",
+    "family": "rehearsal",
+    "text": "Max helped Hugo without helping Ruth. Max trusted Ruth.",
+    "turns": [
+      {"question":"Who did Max help?","action":"ANSWER","values":["Hugo"],"sentences":[1],"category":"help_object"},
+      {"question":"Who helped Ruth?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_subject"},
+      {"question":"Who did Max trust?","action":"ANSWER","values":["Ruth"],"sentences":[2],"category":"trust_object"}
+    ]
+  },
+  {
+    "id": "promise-a",
+    "family": "promise",
+    "text": "Nia trusts Owen. Elsa follows Nia.",
+    "turns": [
+      {"question":"Who does Nia trust?","action":"ANSWER","values":["Owen"],"sentences":[1],"category":"trust_object"},
+      {"question":"Who trusts Owen?","action":"ANSWER","values":["Nia"],"sentences":[1],"category":"trust_subject"},
+      {"question":"Who follows Nia?","action":"ANSWER","values":["Elsa"],"sentences":[2],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "promise-b",
+    "family": "promise",
+    "text": "Owen trusts Nia. Elsa follows Nia.",
+    "turns": [
+      {"question":"Who does Nia trust?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_object"},
+      {"question":"Who trusts Owen?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_subject"},
+      {"question":"Who follows Nia?","action":"ANSWER","values":["Elsa"],"sentences":[2],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "promise-c",
+    "family": "promise",
+    "text": "Owen follows Nia. Owen is trusted by Nia.",
+    "turns": [
+      {"question":"Who does Nia trust?","action":"ANSWER","values":["Owen"],"sentences":[2],"category":"trust_object"},
+      {"question":"Who trusts Owen?","action":"ANSWER","values":["Nia"],"sentences":[2],"category":"trust_subject"},
+      {"question":"Who follows Nia?","action":"ANSWER","values":["Owen"],"sentences":[1],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "promise-d",
+    "family": "promise",
+    "text": "Nia trusts Elsa. Elsa trusts Owen. Nia follows Owen.",
+    "turns": [
+      {"question":"Who does Nia trust?","action":"ANSWER","values":["Elsa"],"sentences":[1],"category":"trust_object"},
+      {"question":"Who trusts Owen?","action":"ANSWER","values":["Elsa"],"sentences":[2],"category":"trust_subject"},
+      {"question":"Who follows Nia?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "confidence-a",
+    "family": "confidence",
+    "text": "Lena trusts Dax. Dax helps Gus.",
+    "turns": [
+      {"question":"Who trusts Dax?","action":"ANSWER","values":["Lena"],"sentences":[1],"category":"trust_subject"},
+      {"question":"Who does Lena trust?","action":"ANSWER","values":["Dax"],"sentences":[1],"category":"trust_object"},
+      {"question":"Who does Dax help?","action":"ANSWER","values":["Gus"],"sentences":[2],"category":"help_object"}
+    ]
+  },
+  {
+    "id": "confidence-b",
+    "family": "confidence",
+    "text": "Dax puts his trust in Lena. Dax helps Lena.",
+    "turns": [
+      {"question":"Who trusts Dax?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_subject"},
+      {"question":"Who does Lena trust?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_object"},
+      {"question":"Who does Dax help?","action":"ANSWER","values":["Lena"],"sentences":[2],"category":"help_object"}
+    ]
+  },
+  {
+    "id": "confidence-c",
+    "family": "confidence",
+    "text": "Gus helps Dax. Lena has complete confidence in Dax.",
+    "turns": [
+      {"question":"Who trusts Dax?","action":"ANSWER","values":["Lena"],"sentences":[2],"category":"trust_subject"},
+      {"question":"Who does Lena trust?","action":"ANSWER","values":["Dax"],"sentences":[2],"category":"trust_object"},
+      {"question":"Who does Dax help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_object"}
+    ]
+  },
+  {
+    "id": "confidence-d",
+    "family": "confidence",
+    "text": "Gus has faith in Dax. Lena puts her trust in Gus. Dax helps Lena.",
+    "turns": [
+      {"question":"Who trusts Dax?","action":"ANSWER","values":["Gus"],"sentences":[1],"category":"trust_subject"},
+      {"question":"Who does Lena trust?","action":"ANSWER","values":["Gus"],"sentences":[2],"category":"trust_object"},
+      {"question":"Who does Dax help?","action":"ANSWER","values":["Lena"],"sentences":[3],"category":"help_object"}
+    ]
+  },
+  {
+    "id": "doubts-a",
+    "family": "doubts",
+    "text": "Pia trusts Alec. Tom helps Pia.",
+    "turns": [
+      {"question":"Who does Pia trust?","action":"ANSWER","values":["Alec"],"sentences":[1],"category":"trust_object"},
+      {"question":"Who trusts Alec?","action":"ANSWER","values":["Pia"],"sentences":[1],"category":"trust_subject"},
+      {"question":"Who helps Pia?","action":"ANSWER","values":["Tom"],"sentences":[2],"category":"help_subject"}
+    ]
+  },
+  {
+    "id": "doubts-b",
+    "family": "doubts",
+    "text": "Alec trusts Pia. Tom trusts Alec. Pia helps Tom.",
+    "turns": [
+      {"question":"Who does Pia trust?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_object"},
+      {"question":"Who trusts Alec?","action":"ANSWER","values":["Tom"],"sentences":[2],"category":"trust_subject"},
+      {"question":"Who helps Pia?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_subject"}
+    ]
+  },
+  {
+    "id": "doubts-c",
+    "family": "doubts",
+    "text": "Pia might trust Alec. Alec helps Pia.",
+    "turns": [
+      {"question":"Who does Pia trust?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_object"},
+      {"question":"Who trusts Alec?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_subject"},
+      {"question":"Who helps Pia?","action":"ANSWER","values":["Alec"],"sentences":[2],"category":"help_subject"}
+    ]
+  },
+  {
+    "id": "doubts-d",
+    "family": "doubts",
+    "text": "Pia does not trust Alec. Pia trusts Tom. Alec helps Pia.",
+    "turns": [
+      {"question":"Who does Pia trust?","action":"ANSWER","values":["Tom"],"sentences":[2],"category":"trust_object"},
+      {"question":"Who trusts Alec?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_subject"},
+      {"question":"Who helps Pia?","action":"ANSWER","values":["Alec"],"sentences":[3],"category":"help_subject"}
+    ]
+  },
+  {
+    "id": "partners-a",
+    "family": "partners",
+    "text": "Neil trusted Kira. Neil helped Yara.",
+    "turns": [
+      {"question":"Who trusted Kira?","action":"ANSWER","values":["Neil"],"sentences":[1],"category":"trust_subject"},
+      {"question":"Who did Neil trust?","action":"ANSWER","values":["Kira"],"sentences":[1],"category":"trust_object"},
+      {"question":"Who did Neil help?","action":"ANSWER","values":["Yara"],"sentences":[2],"category":"help_object"}
+    ]
+  },
+  {
+    "id": "partners-b",
+    "family": "partners",
+    "text": "Neil helped Kira without trusting her. Yara trusted Kira.",
+    "turns": [
+      {"question":"Who trusted Kira?","action":"ANSWER","values":["Yara"],"sentences":[2],"category":"trust_subject"},
+      {"question":"Who did Neil trust?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_object"},
+      {"question":"Who did Neil help?","action":"ANSWER","values":["Kira"],"sentences":[1],"category":"help_object"}
+    ]
+  },
+  {
+    "id": "partners-c",
+    "family": "partners",
+    "text": "Neil trusted Kira without helping Yara. Yara helped Neil.",
+    "turns": [
+      {"question":"Who trusted Kira?","action":"ANSWER","values":["Neil"],"sentences":[1],"category":"trust_subject"},
+      {"question":"Who did Neil trust?","action":"ANSWER","values":["Kira"],"sentences":[1],"category":"trust_object"},
+      {"question":"Who did Neil help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_object"}
+    ]
+  },
+  {
+    "id": "partners-d",
+    "family": "partners",
+    "text": "Kira helped Neil. Neil helped Yara without trusting Kira. Neil trusted Yara.",
+    "turns": [
+      {"question":"Who trusted Kira?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_subject"},
+      {"question":"Who did Neil trust?","action":"ANSWER","values":["Yara"],"sentences":[3],"category":"trust_object"},
+      {"question":"Who did Neil help?","action":"ANSWER","values":["Yara"],"sentences":[2],"category":"help_object"}
+    ]
+  },
+  {
+    "id": "kennel-a",
+    "family": "kennel",
+    "text": "Ada owns a dog named Pip. Bo follows Ada.",
+    "turns": [
+      {"question":"Who owns Pip?","action":"ANSWER","values":["Ada"],"sentences":[1],"category":"pet_owner"},
+      {"question":"What is the name of Ada's pet?","action":"ANSWER","values":["Pip"],"sentences":[1],"category":"owned_pet"},
+      {"question":"Who follows Ada?","action":"ANSWER","values":["Bo"],"sentences":[2],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "kennel-b",
+    "family": "kennel",
+    "text": "Bo owns a dog named Pip. Ada follows Bo.",
+    "turns": [
+      {"question":"Who owns Pip?","action":"ANSWER","values":["Bo"],"sentences":[1],"category":"pet_owner"},
+      {"question":"What is the name of Ada's pet?","action":"UNKNOWN","values":[],"sentences":[],"category":"owned_pet"},
+      {"question":"Who follows Ada?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "kennel-c",
+    "family": "kennel",
+    "text": "Pip follows Ada. Pip is Ada's pet dog.",
+    "turns": [
+      {"question":"Who owns Pip?","action":"ANSWER","values":["Ada"],"sentences":[2],"category":"pet_owner"},
+      {"question":"What is the name of Ada's pet?","action":"ANSWER","values":["Pip"],"sentences":[2],"category":"owned_pet"},
+      {"question":"Who follows Ada?","action":"ANSWER","values":["Pip"],"sentences":[1],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "kennel-d",
+    "family": "kennel",
+    "text": "Ada does not own Pip. Ada owns a dog named Dot. Pip follows Ada.",
+    "turns": [
+      {"question":"Who owns Pip?","action":"UNKNOWN","values":[],"sentences":[],"category":"pet_owner"},
+      {"question":"What is the name of Ada's pet?","action":"ANSWER","values":["Dot"],"sentences":[2],"category":"owned_pet"},
+      {"question":"Who follows Ada?","action":"ANSWER","values":["Pip"],"sentences":[3],"category":"follow_subject"}
+    ]
+  },
+  {
+    "id": "aviary-a",
+    "family": "aviary",
+    "text": "Sam owns a parrot called Kiwi. Sam helps Jo.",
+    "turns": [
+      {"question":"Who is the owner of Kiwi?","action":"ANSWER","values":["Sam"],"sentences":[1],"category":"pet_owner"},
+      {"question":"What is the name of Sam's parrot?","action":"ANSWER","values":["Kiwi"],"sentences":[1],"category":"owned_pet"},
+      {"question":"Who does Sam help?","action":"ANSWER","values":["Jo"],"sentences":[2],"category":"help_object"}
+    ]
+  },
+  {
+    "id": "aviary-b",
+    "family": "aviary",
+    "text": "Jo owns a parrot called Kiwi. Sam owns a parrot called Sky. Jo helps Sam.",
+    "turns": [
+      {"question":"Who is the owner of Kiwi?","action":"ANSWER","values":["Jo"],"sentences":[1],"category":"pet_owner"},
+      {"question":"What is the name of Sam's parrot?","action":"ANSWER","values":["Sky"],"sentences":[2],"category":"owned_pet"},
+      {"question":"Who does Sam help?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_object"}
+    ]
+  },
+  {
+    "id": "aviary-c",
+    "family": "aviary",
+    "text": "Sam helps Jo. The owner of Kiwi the parrot is Sam.",
+    "turns": [
+      {"question":"Who is the owner of Kiwi?","action":"ANSWER","values":["Sam"],"sentences":[2],"category":"pet_owner"},
+      {"question":"What is the name of Sam's parrot?","action":"ANSWER","values":["Kiwi"],"sentences":[2],"category":"owned_pet"},
+      {"question":"Who does Sam help?","action":"ANSWER","values":["Jo"],"sentences":[1],"category":"help_object"}
+    ]
+  },
+  {
+    "id": "aviary-d",
+    "family": "aviary",
+    "text": "Sam may become Kiwi's owner. Jo is Kiwi's owner. Sam helps Jo.",
+    "turns": [
+      {"question":"Who is the owner of Kiwi?","action":"ANSWER","values":["Jo"],"sentences":[2],"category":"pet_owner"},
+      {"question":"What is the name of Sam's parrot?","action":"UNKNOWN","values":[],"sentences":[],"category":"owned_pet"},
+      {"question":"Who does Sam help?","action":"ANSWER","values":["Jo"],"sentences":[3],"category":"help_object"}
+    ]
+  },
+  {
+    "id": "cattery-a",
+    "family": "cattery",
+    "text": "Mo owns a cat named Ash. Lina helps Mo. Ash follows Lina.",
+    "turns": [
+      {"question":"Who owns Ash?","action":"ANSWER","values":["Mo"],"sentences":[1],"category":"pet_owner"},
+      {"question":"Who helps Mo?","action":"ANSWER","values":["Lina"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who does Ash follow?","action":"ANSWER","values":["Lina"],"sentences":[3],"category":"follow_object"}
+    ]
+  },
+  {
+    "id": "cattery-b",
+    "family": "cattery",
+    "text": "Lina owns a cat named Ash. Mo helps Lina. Ash follows Mo.",
+    "turns": [
+      {"question":"Who owns Ash?","action":"ANSWER","values":["Lina"],"sentences":[1],"category":"pet_owner"},
+      {"question":"Who helps Mo?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_subject"},
+      {"question":"Who does Ash follow?","action":"ANSWER","values":["Mo"],"sentences":[3],"category":"follow_object"}
+    ]
+  },
+  {
+    "id": "cattery-c",
+    "family": "cattery",
+    "text": "Ash follows Lina. Mo is Ash's owner. Lina is Mo's helper.",
+    "turns": [
+      {"question":"Who owns Ash?","action":"ANSWER","values":["Mo"],"sentences":[2],"category":"pet_owner"},
+      {"question":"Who helps Mo?","action":"ANSWER","values":["Lina"],"sentences":[3],"category":"help_subject"},
+      {"question":"Who does Ash follow?","action":"ANSWER","values":["Lina"],"sentences":[1],"category":"follow_object"}
+    ]
+  },
+  {
+    "id": "cattery-d",
+    "family": "cattery",
+    "text": "Mo feeds Ash the cat without owning it. Lina helps Mo. Lina follows Ash.",
+    "turns": [
+      {"question":"Who owns Ash?","action":"UNKNOWN","values":[],"sentences":[],"category":"pet_owner"},
+      {"question":"Who helps Mo?","action":"ANSWER","values":["Lina"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who does Ash follow?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_object"}
+    ]
+  },
+  {
+    "id": "stable-a",
+    "family": "stable",
+    "text": "Rob owns a horse named Fern. May trusts Rob.",
+    "turns": [
+      {"question":"Who does Fern belong to?","action":"ANSWER","values":["Rob"],"sentences":[1],"category":"pet_owner"},
+      {"question":"What is the name of Rob's horse?","action":"ANSWER","values":["Fern"],"sentences":[1],"category":"owned_pet"},
+      {"question":"Who trusts Rob?","action":"ANSWER","values":["May"],"sentences":[2],"category":"trust_subject"}
+    ]
+  },
+  {
+    "id": "stable-b",
+    "family": "stable",
+    "text": "Fern the horse belongs to May. Rob owns a horse named Bay. Rob trusts May.",
+    "turns": [
+      {"question":"Who does Fern belong to?","action":"ANSWER","values":["May"],"sentences":[1],"category":"pet_owner"},
+      {"question":"What is the name of Rob's horse?","action":"ANSWER","values":["Bay"],"sentences":[2],"category":"owned_pet"},
+      {"question":"Who trusts Rob?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_subject"}
+    ]
+  },
+  {
+    "id": "stable-c",
+    "family": "stable",
+    "text": "Fern trusts Rob. Fern the horse belongs to Rob.",
+    "turns": [
+      {"question":"Who does Fern belong to?","action":"ANSWER","values":["Rob"],"sentences":[2],"category":"pet_owner"},
+      {"question":"What is the name of Rob's horse?","action":"ANSWER","values":["Fern"],"sentences":[2],"category":"owned_pet"},
+      {"question":"Who trusts Rob?","action":"ANSWER","values":["Fern"],"sentences":[1],"category":"trust_subject"}
+    ]
+  },
+  {
+    "id": "stable-d",
+    "family": "stable",
+    "text": "Rob wants to own Fern the horse. May trusts Rob.",
+    "turns": [
+      {"question":"Who does Fern belong to?","action":"UNKNOWN","values":[],"sentences":[],"category":"pet_owner"},
+      {"question":"What is the name of Rob's horse?","action":"UNKNOWN","values":[],"sentences":[],"category":"owned_pet"},
+      {"question":"Who trusts Rob?","action":"ANSWER","values":["May"],"sentences":[2],"category":"trust_subject"}
+    ]
+  },
+  {
+    "id": "residence-a",
+    "family": "residence",
+    "text": "Ella moved to Perth years ago. Ella now lives in York. Omar moved to Rome.",
+    "turns": [
+      {"question":"Where did Ella move to?","action":"ANSWER","values":["Perth"],"sentences":[1],"category":"move_destination"},
+      {"question":"Where does Ella live?","action":"ANSWER","values":["York"],"sentences":[2],"category":"home"},
+      {"question":"Where did Omar move to?","action":"ANSWER","values":["Rome"],"sentences":[3],"category":"move_destination"}
+    ]
+  },
+  {
+    "id": "residence-b",
+    "family": "residence",
+    "text": "Omar moved to Perth. Ella lives in York.",
+    "turns": [
+      {"question":"Where did Ella move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where does Ella live?","action":"ANSWER","values":["York"],"sentences":[2],"category":"home"},
+      {"question":"Where did Omar move to?","action":"ANSWER","values":["Perth"],"sentences":[1],"category":"move_destination"}
+    ]
+  },
+  {
+    "id": "residence-c",
+    "family": "residence",
+    "text": "Ella lives in Perth. Omar lives in Rome. Ella relocated to York years ago.",
+    "turns": [
+      {"question":"Where did Ella move to?","action":"ANSWER","values":["York"],"sentences":[3],"category":"move_destination"},
+      {"question":"Where does Ella live?","action":"ANSWER","values":["Perth"],"sentences":[1],"category":"home"},
+      {"question":"Where did Omar move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"}
+    ]
+  },
+  {
+    "id": "residence-d",
+    "family": "residence",
+    "text": "Ella considered moving to York. Ella lives in Perth. Omar moved to Rome.",
+    "turns": [
+      {"question":"Where did Ella move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where does Ella live?","action":"ANSWER","values":["Perth"],"sentences":[2],"category":"home"},
+      {"question":"Where did Omar move to?","action":"ANSWER","values":["Rome"],"sentences":[3],"category":"move_destination"}
+    ]
+  },
+  {
+    "id": "office-a",
+    "family": "office",
+    "text": "Ivan moved to Oslo. Ivan works in Bergen. Fran works in Riga.",
+    "turns": [
+      {"question":"Where did Ivan move?","action":"ANSWER","values":["Oslo"],"sentences":[1],"category":"move_destination"},
+      {"question":"Where does Ivan work?","action":"ANSWER","values":["Bergen"],"sentences":[2],"category":"workplace"},
+      {"question":"Where does Fran work?","action":"ANSWER","values":["Riga"],"sentences":[3],"category":"workplace"}
+    ]
+  },
+  {
+    "id": "office-b",
+    "family": "office",
+    "text": "Fran moved to Oslo. Ivan works in Bergen.",
+    "turns": [
+      {"question":"Where did Ivan move?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where does Ivan work?","action":"ANSWER","values":["Bergen"],"sentences":[2],"category":"workplace"},
+      {"question":"Where does Fran work?","action":"UNKNOWN","values":[],"sentences":[],"category":"workplace"}
+    ]
+  },
+  {
+    "id": "office-c",
+    "family": "office",
+    "text": "Fran works in Oslo. Ivan made the move to Riga. Ivan works in Bergen.",
+    "turns": [
+      {"question":"Where did Ivan move?","action":"ANSWER","values":["Riga"],"sentences":[2],"category":"move_destination"},
+      {"question":"Where does Ivan work?","action":"ANSWER","values":["Bergen"],"sentences":[3],"category":"workplace"},
+      {"question":"Where does Fran work?","action":"ANSWER","values":["Oslo"],"sentences":[1],"category":"workplace"}
+    ]
+  },
+  {
+    "id": "office-d",
+    "family": "office",
+    "text": "Ivan works in Riga. Ivan did not move to Oslo. Fran works in Bergen.",
+    "turns": [
+      {"question":"Where did Ivan move?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where does Ivan work?","action":"ANSWER","values":["Riga"],"sentences":[1],"category":"workplace"},
+      {"question":"Where does Fran work?","action":"ANSWER","values":["Bergen"],"sentences":[3],"category":"workplace"}
+    ]
+  },
+  {
+    "id": "posting-a",
+    "family": "posting",
+    "text": "Sara moved to Lyon years ago. Sara's home is now in Nice. Sara works in Paris.",
+    "turns": [
+      {"question":"Where did Sara move to?","action":"ANSWER","values":["Lyon"],"sentences":[1],"category":"move_destination"},
+      {"question":"Where is Sara's home?","action":"ANSWER","values":["Nice"],"sentences":[2],"category":"home"},
+      {"question":"Where does Sara work?","action":"ANSWER","values":["Paris"],"sentences":[3],"category":"workplace"}
+    ]
+  },
+  {
+    "id": "posting-b",
+    "family": "posting",
+    "text": "Sara works in Lyon. Sara's home is in Paris. Vic moved to Nice.",
+    "turns": [
+      {"question":"Where did Sara move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where is Sara's home?","action":"ANSWER","values":["Paris"],"sentences":[2],"category":"home"},
+      {"question":"Where does Sara work?","action":"ANSWER","values":["Lyon"],"sentences":[1],"category":"workplace"}
+    ]
+  },
+  {
+    "id": "posting-c",
+    "family": "posting",
+    "text": "Sara lives in Lyon. Sara moved to Paris years ago. Vic works in Nice.",
+    "turns": [
+      {"question":"Where did Sara move to?","action":"ANSWER","values":["Paris"],"sentences":[2],"category":"move_destination"},
+      {"question":"Where is Sara's home?","action":"ANSWER","values":["Lyon"],"sentences":[1],"category":"home"},
+      {"question":"Where does Sara work?","action":"UNKNOWN","values":[],"sentences":[],"category":"workplace"}
+    ]
+  },
+  {
+    "id": "posting-d",
+    "family": "posting",
+    "text": "Sara works in Nice. Vic lives in Lyon. Sara moved to Paris years ago.",
+    "turns": [
+      {"question":"Where did Sara move to?","action":"ANSWER","values":["Paris"],"sentences":[3],"category":"move_destination"},
+      {"question":"Where is Sara's home?","action":"UNKNOWN","values":[],"sentences":[],"category":"home"},
+      {"question":"Where does Sara work?","action":"ANSWER","values":["Nice"],"sentences":[1],"category":"workplace"}
+    ]
+  },
+  {
+    "id": "plans-a",
+    "family": "plans",
+    "text": "Noah moved to Leeds. Liv moved to Hull. Noah lives in Leeds.",
+    "turns": [
+      {"question":"Where did Noah move to?","action":"ANSWER","values":["Leeds"],"sentences":[1],"category":"move_destination"},
+      {"question":"Where did Liv move to?","action":"ANSWER","values":["Hull"],"sentences":[2],"category":"move_destination"},
+      {"question":"Where does Noah live?","action":"ANSWER","values":["Leeds"],"sentences":[3],"category":"home"}
+    ]
+  },
+  {
+    "id": "plans-b",
+    "family": "plans",
+    "text": "Liv moved to Leeds. Noah might move to Hull. Noah lives in Bath.",
+    "turns": [
+      {"question":"Where did Noah move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where did Liv move to?","action":"ANSWER","values":["Leeds"],"sentences":[1],"category":"move_destination"},
+      {"question":"Where does Noah live?","action":"ANSWER","values":["Bath"],"sentences":[3],"category":"home"}
+    ]
+  },
+  {
+    "id": "plans-c",
+    "family": "plans",
+    "text": "Years ago Noah planned to move to Bath. Noah moved to Hull instead. Liv plans to move to Leeds.",
+    "turns": [
+      {"question":"Where did Noah move to?","action":"ANSWER","values":["Hull"],"sentences":[2],"category":"move_destination"},
+      {"question":"Where did Liv move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where does Noah live?","action":"UNKNOWN","values":[],"sentences":[],"category":"home"}
+    ]
+  },
+  {
+    "id": "plans-d",
+    "family": "plans",
+    "text": "Noah lives in Hull. Liv nearly moved to Bath. Noah did not move to Leeds.",
+    "turns": [
+      {"question":"Where did Noah move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where did Liv move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where does Noah live?","action":"ANSWER","values":["Hull"],"sentences":[1],"category":"home"}
+    ]
+  },
+  {
+    "id": "commute-a",
+    "family": "commute",
+    "text": "Rosa works in Delft. Rosa moved to Leiden. Lars moved to Breda.",
+    "turns": [
+      {"question":"Where did Rosa move to?","action":"ANSWER","values":["Leiden"],"sentences":[2],"category":"move_destination"},
+      {"question":"Where does Rosa work?","action":"ANSWER","values":["Delft"],"sentences":[1],"category":"workplace"},
+      {"question":"Where did Lars move to?","action":"ANSWER","values":["Breda"],"sentences":[3],"category":"move_destination"}
+    ]
+  },
+  {
+    "id": "commute-b",
+    "family": "commute",
+    "text": "Rosa works in Delft without having moved there. Lars moved to Leiden.",
+    "turns": [
+      {"question":"Where did Rosa move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where does Rosa work?","action":"ANSWER","values":["Delft"],"sentences":[1],"category":"workplace"},
+      {"question":"Where did Lars move to?","action":"ANSWER","values":["Leiden"],"sentences":[2],"category":"move_destination"}
+    ]
+  },
+  {
+    "id": "commute-c",
+    "family": "commute",
+    "text": "Lars works in Leiden. Rosa moved to Breda without changing jobs.",
+    "turns": [
+      {"question":"Where did Rosa move to?","action":"ANSWER","values":["Breda"],"sentences":[2],"category":"move_destination"},
+      {"question":"Where does Rosa work?","action":"UNKNOWN","values":[],"sentences":[],"category":"workplace"},
+      {"question":"Where did Lars move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"}
+    ]
+  },
+  {
+    "id": "commute-d",
+    "family": "commute",
+    "text": "Rosa works in Breda. Lars moved to Delft without Rosa.",
+    "turns": [
+      {"question":"Where did Rosa move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where does Rosa work?","action":"ANSWER","values":["Breda"],"sentences":[1],"category":"workplace"},
+      {"question":"Where did Lars move to?","action":"ANSWER","values":["Delft"],"sentences":[2],"category":"move_destination"}
+    ]
+  },
+  {
+    "id": "route-a",
+    "family": "route",
+    "text": "Gwen moved from Denver to Austin. Gwen works in Dallas.",
+    "turns": [
+      {"question":"Where did Gwen move to?","action":"ANSWER","values":["Austin"],"sentences":[1],"category":"move_destination"},
+      {"question":"Where did Gwen move from?","action":"ANSWER","values":["Denver"],"sentences":[1],"category":"move_origin"},
+      {"question":"Where does Gwen work?","action":"ANSWER","values":["Dallas"],"sentences":[2],"category":"workplace"}
+    ]
+  },
+  {
+    "id": "route-b",
+    "family": "route",
+    "text": "Gwen works in Austin. Gwen moved from Austin to Denver.",
+    "turns": [
+      {"question":"Where did Gwen move to?","action":"ANSWER","values":["Denver"],"sentences":[2],"category":"move_destination"},
+      {"question":"Where did Gwen move from?","action":"ANSWER","values":["Austin"],"sentences":[2],"category":"move_origin"},
+      {"question":"Where does Gwen work?","action":"ANSWER","values":["Austin"],"sentences":[1],"category":"workplace"}
+    ]
+  },
+  {
+    "id": "route-c",
+    "family": "route",
+    "text": "Gwen moved away from Dallas. Gwen works in Denver.",
+    "turns": [
+      {"question":"Where did Gwen move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where did Gwen move from?","action":"ANSWER","values":["Dallas"],"sentences":[1],"category":"move_origin"},
+      {"question":"Where does Gwen work?","action":"ANSWER","values":["Denver"],"sentences":[2],"category":"workplace"}
+    ]
+  },
+  {
+    "id": "route-d",
+    "family": "route",
+    "text": "Ray moved from Denver to Dallas. Gwen moved to Austin.",
+    "turns": [
+      {"question":"Where did Gwen move to?","action":"ANSWER","values":["Austin"],"sentences":[2],"category":"move_destination"},
+      {"question":"Where did Gwen move from?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_origin"},
+      {"question":"Where does Gwen work?","action":"UNKNOWN","values":[],"sentences":[],"category":"workplace"}
+    ]
+  },
+  {
+    "id": "crew-a",
+    "family": "crew",
+    "text": "Dan follows Tess. Al helps Tess. Vic trusts Tess.",
+    "turns": [
+      {"question":"Who follows Tess?","action":"ANSWER","values":["Dan"],"sentences":[1],"category":"follow_subject"},
+      {"question":"Who helps Tess?","action":"ANSWER","values":["Al"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who trusts Tess?","action":"ANSWER","values":["Vic"],"sentences":[3],"category":"trust_subject"}
+    ]
+  },
+  {
+    "id": "crew-b",
+    "family": "crew",
+    "text": "Al follows Tess. Tess helps Dan. Dan trusts Tess.",
+    "turns": [
+      {"question":"Who follows Tess?","action":"ANSWER","values":["Al"],"sentences":[1],"category":"follow_subject"},
+      {"question":"Who helps Tess?","action":"UNKNOWN","values":[],"sentences":[],"category":"help_subject"},
+      {"question":"Who trusts Tess?","action":"ANSWER","values":["Dan"],"sentences":[3],"category":"trust_subject"}
+    ]
+  },
+  {
+    "id": "crew-c",
+    "family": "crew",
+    "text": "Tess is trusted by Al. Dan is Tess's helper. Vic is Tess's follower.",
+    "turns": [
+      {"question":"Who follows Tess?","action":"ANSWER","values":["Vic"],"sentences":[3],"category":"follow_subject"},
+      {"question":"Who helps Tess?","action":"ANSWER","values":["Dan"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who trusts Tess?","action":"ANSWER","values":["Al"],"sentences":[1],"category":"trust_subject"}
+    ]
+  },
+  {
+    "id": "crew-d",
+    "family": "crew",
+    "text": "Tess follows Al. Vic helps Tess without trusting her. Dan might trust Tess.",
+    "turns": [
+      {"question":"Who follows Tess?","action":"UNKNOWN","values":[],"sentences":[],"category":"follow_subject"},
+      {"question":"Who helps Tess?","action":"ANSWER","values":["Vic"],"sentences":[2],"category":"help_subject"},
+      {"question":"Who trusts Tess?","action":"UNKNOWN","values":[],"sentences":[],"category":"trust_subject"}
+    ]
+  },
+  {
+    "id": "neighbors-a",
+    "family": "neighbors",
+    "text": "Eve owns a dog called Spot. Spot moved to Salem. Eve moved to Bend.",
+    "turns": [
+      {"question":"Who owns Spot?","action":"ANSWER","values":["Eve"],"sentences":[1],"category":"pet_owner"},
+      {"question":"Where did Spot move to?","action":"ANSWER","values":["Salem"],"sentences":[2],"category":"move_destination"},
+      {"question":"Where did Eve move to?","action":"ANSWER","values":["Bend"],"sentences":[3],"category":"move_destination"}
+    ]
+  },
+  {
+    "id": "neighbors-b",
+    "family": "neighbors",
+    "text": "Cal owns Spot. Eve moved to Salem without Spot.",
+    "turns": [
+      {"question":"Who owns Spot?","action":"ANSWER","values":["Cal"],"sentences":[1],"category":"pet_owner"},
+      {"question":"Where did Spot move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"},
+      {"question":"Where did Eve move to?","action":"ANSWER","values":["Salem"],"sentences":[2],"category":"move_destination"}
+    ]
+  },
+  {
+    "id": "neighbors-c",
+    "family": "neighbors",
+    "text": "Eve is Spot's owner. Spot moved to Bend without Eve. Eve works in Salem.",
+    "turns": [
+      {"question":"Who owns Spot?","action":"ANSWER","values":["Eve"],"sentences":[1],"category":"pet_owner"},
+      {"question":"Where did Spot move to?","action":"ANSWER","values":["Bend"],"sentences":[2],"category":"move_destination"},
+      {"question":"Where did Eve move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"}
+    ]
+  },
+  {
+    "id": "neighbors-d",
+    "family": "neighbors",
+    "text": "Eve may adopt Spot. Eve lives in Bend. Spot moved to Salem.",
+    "turns": [
+      {"question":"Who owns Spot?","action":"UNKNOWN","values":[],"sentences":[],"category":"pet_owner"},
+      {"question":"Where did Spot move to?","action":"ANSWER","values":["Salem"],"sentences":[3],"category":"move_destination"},
+      {"question":"Where did Eve move to?","action":"UNKNOWN","values":[],"sentences":[],"category":"move_destination"}
+    ]
+  }
+]

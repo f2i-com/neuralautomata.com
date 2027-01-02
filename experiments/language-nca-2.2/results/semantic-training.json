@@ -1,0 +1,115 @@
+{
+  "torch": "2.11.0+cu128",
+  "runs": {
+    "matchedFoils": {
+      "steps": 1300,
+      "batch": 192,
+      "seed": 2211,
+      "parameters": 7405,
+      "train": 27866,
+      "dev": 9986,
+      "history": [
+        {
+          "step": 260,
+          "loss": 0.017107224091887474,
+          "correct": 9952
+        },
+        {
+          "step": 520,
+          "loss": 0.001845537917688489,
+          "correct": 9986
+        },
+        {
+          "step": 780,
+          "loss": 0.0013241369742900133,
+          "correct": 9985
+        },
+        {
+          "step": 1040,
+          "loss": 0.0012198054464533925,
+          "correct": 9985
+        },
+        {
+          "step": 1300,
+          "loss": 0.0007430707919411361,
+          "correct": 9985
+        }
+      ],
+      "byGroup": {
+        "affirmed": {
+          "n": 2436,
+          "correct": 2436
+        },
+        "distractor": {
+          "n": 557,
+          "correct": 557
+        },
+        "foil": {
+          "n": 2817,
+          "correct": 2816
+        },
+        "scope": {
+          "n": 4176,
+          "correct": 4176
+        }
+      },
+      "device": "cuda:0",
+      "sha": "65200f1bf5364c347f46e2cacdb07d6caf940a3433cf2052e6645b5351fef6df"
+    },
+    "supervised": {
+      "steps": 1300,
+      "batch": 192,
+      "seed": 2211,
+      "parameters": 7405,
+      "train": 20511,
+      "dev": 9986,
+      "history": [
+        {
+          "step": 260,
+          "loss": 0.004168003797531128,
+          "correct": 7175
+        },
+        {
+          "step": 520,
+          "loss": 0.0013023643987253308,
+          "correct": 7188
+        },
+        {
+          "step": 780,
+          "loss": 0.0008233292610384524,
+          "correct": 7195
+        },
+        {
+          "step": 1040,
+          "loss": 0.0005409143050201237,
+          "correct": 7195
+        },
+        {
+          "step": 1300,
+          "loss": 0.0006205553654581308,
+          "correct": 7195
+        }
+      ],
+      "byGroup": {
+        "affirmed": {
+          "n": 2436,
+          "correct": 2436
+        },
+        "distractor": {
+          "n": 557,
+          "correct": 557
+        },
+        "foil": {
+          "n": 2817,
+          "correct": 26
+        },
+        "scope": {
+          "n": 4176,
+          "correct": 4176
+        }
+      },
+      "device": "cuda:0",
+      "sha": "2f789f0b9c025d7569a9f9639bfc510cc385ec766dbc76c5c828a261e25fd473"
+    }
+  }
+}

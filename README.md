@@ -6,6 +6,10 @@ This repository contains the source for [neuralautomata.com](https://neuralautom
 
 ## Experiments
 
+**[Language NCA 2.2](experiments/language-nca-2.2/)** checks who helped whom in a short passage. [Open Preview](https://neuralautomata.com/experiments/language-nca-two-two/) or compare Mini and Full in the [interactive study](https://neuralautomata.com/experiments/language-nca-two-two/study.html). On 96 synthetic stories the 459 KB Mini reader got 236 of 288 turns right, and Preview got 247. An offer of help can still be mistaken for completed help.
+
+The standalone apps, tests and recorded results are included. Run `python -B -X utf8 verify.py --test` inside the 2.2 directory. Repeating every historical run also needs the earlier local 2.1 research workspace and the original training checkpoints. The public package omits the reviewer mapping.
+
 **[Language NCA 2.0](experiments/language-nca-2.0/)** reads short passages, answers follow-ups and cites the sentences behind each reply. [Try it online](https://neuralautomata.com/experiments/language-nca-two/) or [open the study](https://neuralautomata.com/experiments/language-nca-two/study.html). The offline lab uses the 5M INT8 model with a typed graph. On separately written synthetic stories it passed 94 of 332 turns under strict scoring. The rules alone passed 128. The historical 1.21 comparison in this research snapshot uses a sibling experiment from the original research checkout. Its results are included here.
 
 Start with **cellular memory**. Write a new byte. Erase the writer and compare the answer. In the underlying study, exact recall on the eight-record task fell from 100% to 0.39% after erasing just that cell. The shared weights stayed fixed. A dictionary also got every intact example right.

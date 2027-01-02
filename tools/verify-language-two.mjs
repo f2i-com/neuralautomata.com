@@ -21,7 +21,7 @@ export function verifyLanguage20(){
     assert.ok(html.includes('github.com/f2i-com/neuralautomata.com/tree/main/experiments/language-nca-2.0'));
     assert.ok(!/<(?:style|script)>| style="/.test(html));
   }
-  for(const folder of ['','experiments/','research/']){
+  for(const folder of ['experiments/','research/']){
     assert.ok(read(folder+'index.html').includes(path+'index.html'));
   }
   for(const result of ['94/332 · 28.3%','128/332 · 38.6%','0/50','12 of 12','79.2%'])assert.ok(study.includes(result),result);

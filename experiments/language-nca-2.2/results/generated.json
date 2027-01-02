@@ -1,0 +1,348 @@
+{
+  "version": "generated-2.2",
+  "node": "v24.19.0",
+  "dataHash": "386a3a35188a005aa954ab28ab7bb011ae8571585bb00d056a0953376d0cc508",
+  "files": {
+    "generated.cjs": "7804122ccdebe1f82add7887b578dd23bc1aeab87dc95e1a372ad16c645a3605",
+    "../language-nca-2.1/viewer/reader.js": "0f10226249a9ff585aaf432481cff756676623961140b4bff49be91f0a768592",
+    "../language-nca-2.1/viewer/weights.js": "a5c89067739b0d6710fd9ec9df74e9b43de35dd678820416e195657cb1fd4cf8",
+    "../language-nca-2.1/viewer/order.js": "ee8f1e26a3fc0c08696ee3bd582a963d4f0434088ae23b81d78d3ac10d286267",
+    "../language-nca-2.1/viewer/motion-weights.js": "4c87ea8b72740194733d6395c475333fb46875581ff698f9b0d7bcfe4990afff",
+    "../language-nca-2.1/viewer/motion.js": "0cb36327fbb21fd04c75c53939a5c951a319731116fe826a7e18a0b7d8c4b404",
+    "../language-nca-2.1/viewer/walk.js": "a5210eaaf86a577e44c1a1629168577694db4a12d94cc5c6609133c9397ccd90",
+    "../language-nca-2.1/viewer/replies.js": "eeb243ccd019e336b39fda142d172c6791def194ffcae8b854cdf97c7f45803c",
+    "viewer/reader.js": "7f1b29ec4f079bb3f0d36a6f55a7d619c4b49b65abea13431b9c4e023e9e3197",
+    "viewer/weights.js": "a5c89067739b0d6710fd9ec9df74e9b43de35dd678820416e195657cb1fd4cf8",
+    "viewer/order.js": "ee8f1e26a3fc0c08696ee3bd582a963d4f0434088ae23b81d78d3ac10d286267",
+    "viewer/motion-weights.js": "4c87ea8b72740194733d6395c475333fb46875581ff698f9b0d7bcfe4990afff",
+    "viewer/motion.js": "63821e3364638c1b609d789f2851dc3cb528cd7d89800ee146de19735478e813",
+    "viewer/walk.js": "f8845343565cac1b05a907d82ad2c0f14e400570dff564afd882cf49652ed08a",
+    "viewer/replies.js": "eeb243ccd019e336b39fda142d172c6791def194ffcae8b854cdf97c7f45803c",
+    "viewer/semantic.js": "47c278756cf9363546525fae30e491a457df35b55113712d0662c0404f1b4b15",
+    "viewer/semantic-weights.js": "65200f1bf5364c347f46e2cacdb07d6caf940a3433cf2052e6645b5351fef6df",
+    "viewer/worker.js": "d83b44cd4188e1463c887521679936934535c7af64042983e7260ba93e77b284",
+    "viewer/logic.js": "efd3b11d933c7c79573c98021e5f14f68d31a56d38ef81fc9e5048901dade807",
+    "viewer/saved.js": "0cea2dc1c2e510496ffbc03cc9669781573c4ea9e962fae2c99e7a648b2b8567",
+    "viewer/runtime.cjs": "4e0e219736cc5dd9279425d990f954cfc5bf6641bea74b799e24a90984df5d41"
+  },
+  "jobs": 4,
+  "worlds": 1000,
+  "seconds": 31.899237499999998,
+  "traceSha256": "8e003e3a1f5393789a769c11b9d22a9af4c8a4abc10c5522075936423ef3496c",
+  "results": {
+    "totals": {
+      "baseline": {
+        "firstFailure": {
+          "passed": 29610,
+          "proof": 2546,
+          "reference": 50
+        },
+        "examples": {
+          "proof": {
+            "turn": "test-00000-base-q2",
+            "question": "And where does she live?",
+            "expected": "Canberra",
+            "actual": "Ethel lives in Canberra.",
+            "expectedProof": [
+              2
+            ],
+            "actualProof": [
+              2,
+              1
+            ]
+          },
+          "reference": {
+            "turn": "test-00026-edit-q7",
+            "question": "Where does the person Ziaeri trusts work?",
+            "expected": "UNKNOWN",
+            "actual": "I can’t trace that whole connection in the passage.",
+            "expectedProof": [],
+            "actualProof": []
+          }
+        },
+        "rejected": 0,
+        "passages": 2000,
+        "exactPassages": 2000,
+        "mentions": {
+          "gold": 39946,
+          "predicted": 39946,
+          "matched": 39946,
+          "f1": 1
+        },
+        "relations": {
+          "gold": 22980,
+          "predicted": 22980,
+          "matched": 22980,
+          "f1": 1
+        },
+        "evidence": {
+          "gold": 22980,
+          "predicted": 22980,
+          "matched": 22980,
+          "f1": 1
+        },
+        "turns": 32206,
+        "exactTurns": 29610,
+        "content": 32156,
+        "exactWithAdditionalCitations": 32156,
+        "raw": 29610,
+        "final": 29610,
+        "fallback": 0,
+        "answered": 18320,
+        "incorrectAnswers": 2546,
+        "incorrectContent": 0,
+        "answerable": 18320,
+        "attemptedAnswerable": 18320,
+        "proofLength1": 13837,
+        "proofLength1Correct": 11837,
+        "context": 4736,
+        "correctContext": 4736,
+        "proofLength2": 3240,
+        "proofLength2Correct": 2959,
+        "abstentions": 13024,
+        "correctAbstentions": 12974,
+        "complete": 0,
+        "stable": 6351,
+        "stableCorrect": 5450,
+        "changed": 1369,
+        "changedCorrect": 1073,
+        "proofLength3": 1243,
+        "proofLength3Correct": 978
+      },
+      "mini": {
+        "firstFailure": {
+          "passed": 29929,
+          "proof": 2227,
+          "reference": 50
+        },
+        "examples": {
+          "proof": {
+            "turn": "test-00000-base-q2",
+            "question": "And where does she live?",
+            "expected": "Canberra",
+            "actual": "Ethel lives in Canberra.",
+            "expectedProof": [
+              2
+            ],
+            "actualProof": [
+              2,
+              1
+            ]
+          },
+          "reference": {
+            "turn": "test-00026-edit-q7",
+            "question": "Where does the person Ziaeri trusts work?",
+            "expected": "UNKNOWN",
+            "actual": "I can’t trace that whole connection in the passage.",
+            "expectedProof": [],
+            "actualProof": []
+          }
+        },
+        "rejected": 0,
+        "passages": 2000,
+        "exactPassages": 2000,
+        "mentions": {
+          "gold": 39946,
+          "predicted": 39946,
+          "matched": 39946,
+          "f1": 1
+        },
+        "relations": {
+          "gold": 22980,
+          "predicted": 22980,
+          "matched": 22980,
+          "f1": 1
+        },
+        "evidence": {
+          "gold": 22980,
+          "predicted": 22980,
+          "matched": 22980,
+          "f1": 1
+        },
+        "turns": 32206,
+        "exactTurns": 29929,
+        "content": 32156,
+        "exactWithAdditionalCitations": 32156,
+        "raw": 29929,
+        "final": 29929,
+        "fallback": 0,
+        "answered": 18320,
+        "incorrectAnswers": 2227,
+        "incorrectContent": 0,
+        "answerable": 18320,
+        "attemptedAnswerable": 18320,
+        "proofLength1": 13837,
+        "proofLength1Correct": 11837,
+        "context": 4736,
+        "correctContext": 4736,
+        "proofLength2": 3240,
+        "proofLength2Correct": 3206,
+        "abstentions": 13024,
+        "correctAbstentions": 12974,
+        "complete": 0,
+        "stable": 6351,
+        "stableCorrect": 5462,
+        "changed": 1369,
+        "changedCorrect": 1117,
+        "proofLength3": 1243,
+        "proofLength3Correct": 1050
+      }
+    },
+    "scores": {
+      "baseline": {
+        "familiar": {
+          "extraction": 1,
+          "context": 1,
+          "semantic": 0.834428571428572,
+          "reasoning": 0.9135663491673516,
+          "response": 0.9135663491673516,
+          "mean": 0.9323122539526542,
+          "dialogue": 0,
+          "withAdditionalCitations": 1
+        },
+        "unfamiliar": {
+          "extraction": 1,
+          "context": 1,
+          "semantic": 0.8393571428571435,
+          "reasoning": 0.9156766855749356,
+          "response": 0.9156766855749356,
+          "mean": 0.9341421028014019,
+          "dialogue": 0,
+          "withAdditionalCitations": 1
+        },
+        "combinations": {
+          "extraction": 1,
+          "context": 1,
+          "semantic": 0.8639841269841267,
+          "reasoning": 0.9205682329127483,
+          "response": 0.9205682329127483,
+          "mean": 0.941024118561923,
+          "dialogue": 0,
+          "withAdditionalCitations": 0.9924316271963336
+        },
+        "long": {
+          "extraction": 1,
+          "context": 1,
+          "semantic": 0.8399285714285719,
+          "reasoning": 0.9206030368754055,
+          "response": 0.9206030368754055,
+          "mean": 0.9362269290358758,
+          "dialogue": 0,
+          "withAdditionalCitations": 1
+        },
+        "overall": {
+          "extraction": 1,
+          "context": 1,
+          "semantic": 0.8444246031746035,
+          "reasoning": 0.9176035761326102,
+          "response": 0.9176035761326102,
+          "mean": 0.9359263510879637,
+          "dialogue": 0,
+          "withAdditionalCitations": 0.9981079067990835
+        }
+      },
+      "mini": {
+        "familiar": {
+          "extraction": 1,
+          "context": 1,
+          "semantic": 0.843928571428572,
+          "reasoning": 0.9254454764952071,
+          "response": 0.9254454764952071,
+          "mean": 0.9389639048837968,
+          "dialogue": 0,
+          "withAdditionalCitations": 1
+        },
+        "unfamiliar": {
+          "extraction": 1,
+          "context": 1,
+          "semantic": 0.8463571428571435,
+          "reasoning": 0.9254310281244457,
+          "response": 0.9254310281244457,
+          "mean": 0.9394438398212058,
+          "dialogue": 0,
+          "withAdditionalCitations": 1
+        },
+        "combinations": {
+          "extraction": 1,
+          "context": 1,
+          "semantic": 0.8742063492063492,
+          "reasoning": 0.9253345869906112,
+          "response": 0.9253345869906112,
+          "mean": 0.9449751046375129,
+          "dialogue": 0,
+          "withAdditionalCitations": 0.9924316271963336
+        },
+        "long": {
+          "extraction": 1,
+          "context": 1,
+          "semantic": 0.8399285714285719,
+          "reasoning": 0.9291396847174003,
+          "response": 0.9291396847174003,
+          "mean": 0.9396415881726736,
+          "dialogue": 0,
+          "withAdditionalCitations": 1
+        },
+        "overall": {
+          "extraction": 1,
+          "context": 1,
+          "semantic": 0.8511051587301591,
+          "reasoning": 0.926337694081916,
+          "response": 0.926337694081916,
+          "mean": 0.9407561093787973,
+          "dialogue": 0,
+          "withAdditionalCitations": 0.9981079067990835
+        }
+      }
+    },
+    "delta": {
+      "extraction": 0,
+      "context": 0,
+      "semantic": 0.0066805555555555785,
+      "reasoning": 0.008734117949305786,
+      "response": 0.008734117949305786,
+      "mean": 0.004829758290833541,
+      "dialogue": 0,
+      "withAdditionalCitations": 0
+    },
+    "intervals": {
+      "seed": 2206021,
+      "draws": 10000,
+      "unit": "family within panel",
+      "delta": "mini minus baseline",
+      "percentile95": {
+        "extraction": [
+          0,
+          0
+        ],
+        "context": [
+          0,
+          0
+        ],
+        "semantic": [
+          0.005055555555555552,
+          0.008402777777777768
+        ],
+        "reasoning": [
+          0.007473578329826641,
+          0.010040856875266777
+        ],
+        "response": [
+          0.007473578329826641,
+          0.010040856875266777
+        ],
+        "mean": [
+          0.004048453597747576,
+          0.005648452004576993
+        ],
+        "dialogue": [
+          0,
+          0
+        ],
+        "withAdditionalCitations": [
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

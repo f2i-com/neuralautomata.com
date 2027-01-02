@@ -1,6 +1,7 @@
 // Publish a hosted copy without changing the frozen offline experiment.
 import {readFileSync} from 'node:fs';
 import {study17} from './study17.mjs';
+import {language22} from './study22.mjs';
 import {language20} from './study20.mjs';
 import {study117} from './study117.mjs';
 import {study116} from './study116.mjs';
@@ -39,7 +40,8 @@ export function buildLanguageLabs(write){
     study116(write),
     hosted(write,'1.17','language-nca-one-seventeen','1.16','language-nca-one-sixteen'),
     study117(write),
-    ...language20(write,'language-nca-one-seventeen','1.17')
+    ...language20(write,'language-nca-one-seventeen','1.17'),
+    ...language22(write)
   ];
 }
 

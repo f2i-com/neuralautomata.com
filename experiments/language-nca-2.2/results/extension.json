@@ -1,0 +1,722 @@
+{
+  "preview": "f0d298aa85f62f033eae098883d9054707a05631d56f401ebe8a987d22451da4",
+  "script": "e5403fb0ddae03a9c0c4ad7d010da2eba3d3e421457616ad3edfd233da6f6263",
+  "panels": {
+    "stress": {
+      "source": "c0f3ddb85c099b7ac5a2bdd274b2dd79b077edb68b0533975af77b27b30e0338",
+      "runs": {
+        "previous": {
+          "turns": 288,
+          "exact": 210,
+          "answered": 167,
+          "wrong": 19,
+          "learned": 0,
+          "complete": 39
+        },
+        "without": {
+          "turns": 288,
+          "exact": 222,
+          "answered": 167,
+          "wrong": 13,
+          "learned": 0,
+          "complete": 47
+        },
+        "supervised": {
+          "turns": 288,
+          "exact": 222,
+          "answered": 167,
+          "wrong": 13,
+          "learned": 0,
+          "complete": 47
+        },
+        "mini": {
+          "turns": 288,
+          "exact": 236,
+          "answered": 183,
+          "wrong": 14,
+          "learned": 16,
+          "complete": 54
+        },
+        "preview": {
+          "turns": 288,
+          "exact": 247,
+          "answered": 178,
+          "wrong": 5,
+          "learned": 16,
+          "complete": 64
+        }
+      },
+      "relativeTo": {
+        "previous": {
+          "both": 199,
+          "baselineOnly": 11,
+          "candidateOnly": 48,
+          "neither": 30,
+          "exactDifference": 0.1284722222222222,
+          "clusterBootstrap": {
+            "units": 24,
+            "draws": 10000,
+            "seed": 210011,
+            "percentile95": [
+              0.059027777777777776,
+              0.20833333333333334
+            ]
+          }
+        },
+        "without": {
+          "both": 221,
+          "baselineOnly": 1,
+          "candidateOnly": 26,
+          "neither": 40,
+          "exactDifference": 0.08680555555555555,
+          "clusterBootstrap": {
+            "units": 24,
+            "draws": 10000,
+            "seed": 210011,
+            "percentile95": [
+              0.04513888888888889,
+              0.13194444444444445
+            ]
+          }
+        },
+        "supervised": {
+          "both": 221,
+          "baselineOnly": 1,
+          "candidateOnly": 26,
+          "neither": 40,
+          "exactDifference": 0.08680555555555555,
+          "clusterBootstrap": {
+            "units": 24,
+            "draws": 10000,
+            "seed": 210011,
+            "percentile95": [
+              0.04513888888888889,
+              0.13194444444444445
+            ]
+          }
+        },
+        "mini": {
+          "both": 236,
+          "baselineOnly": 0,
+          "candidateOnly": 11,
+          "neither": 41,
+          "exactDifference": 0.03819444444444445,
+          "clusterBootstrap": {
+            "units": 24,
+            "draws": 10000,
+            "seed": 210011,
+            "percentile95": [
+              0.010416666666666666,
+              0.07291666666666667
+            ]
+          }
+        }
+      },
+      "categories": {
+        "follow_object": {
+          "previous": {
+            "turns": 28,
+            "exact": 27,
+            "answered": 18,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 23
+          },
+          "without": {
+            "turns": 28,
+            "exact": 25,
+            "answered": 16,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 21
+          },
+          "supervised": {
+            "turns": 28,
+            "exact": 25,
+            "answered": 16,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 21
+          },
+          "mini": {
+            "turns": 28,
+            "exact": 26,
+            "answered": 17,
+            "wrong": 0,
+            "learned": 1,
+            "complete": 22
+          },
+          "preview": {
+            "turns": 28,
+            "exact": 26,
+            "answered": 17,
+            "wrong": 0,
+            "learned": 1,
+            "complete": 22
+          }
+        },
+        "follow_subject": {
+          "previous": {
+            "turns": 32,
+            "exact": 16,
+            "answered": 14,
+            "wrong": 4,
+            "learned": 0,
+            "complete": 16
+          },
+          "without": {
+            "turns": 32,
+            "exact": 28,
+            "answered": 19,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 28
+          },
+          "supervised": {
+            "turns": 32,
+            "exact": 28,
+            "answered": 19,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 28
+          },
+          "mini": {
+            "turns": 32,
+            "exact": 31,
+            "answered": 22,
+            "wrong": 0,
+            "learned": 3,
+            "complete": 31
+          },
+          "preview": {
+            "turns": 32,
+            "exact": 31,
+            "answered": 22,
+            "wrong": 0,
+            "learned": 3,
+            "complete": 31
+          }
+        },
+        "help_subject": {
+          "previous": {
+            "turns": 32,
+            "exact": 16,
+            "answered": 12,
+            "wrong": 1,
+            "learned": 0,
+            "complete": 16
+          },
+          "without": {
+            "turns": 32,
+            "exact": 23,
+            "answered": 16,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 23
+          },
+          "supervised": {
+            "turns": 32,
+            "exact": 23,
+            "answered": 16,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 23
+          },
+          "mini": {
+            "turns": 32,
+            "exact": 27,
+            "answered": 20,
+            "wrong": 0,
+            "learned": 4,
+            "complete": 27
+          },
+          "preview": {
+            "turns": 32,
+            "exact": 27,
+            "answered": 20,
+            "wrong": 0,
+            "learned": 4,
+            "complete": 27
+          }
+        },
+        "trust_object": {
+          "previous": {
+            "turns": 24,
+            "exact": 23,
+            "answered": 17,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 23
+          },
+          "without": {
+            "turns": 24,
+            "exact": 21,
+            "answered": 15,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 21
+          },
+          "supervised": {
+            "turns": 24,
+            "exact": 21,
+            "answered": 15,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 21
+          },
+          "mini": {
+            "turns": 24,
+            "exact": 22,
+            "answered": 16,
+            "wrong": 0,
+            "learned": 1,
+            "complete": 22
+          },
+          "preview": {
+            "turns": 24,
+            "exact": 22,
+            "answered": 16,
+            "wrong": 0,
+            "learned": 1,
+            "complete": 22
+          }
+        },
+        "help_object": {
+          "previous": {
+            "turns": 32,
+            "exact": 28,
+            "answered": 18,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 28
+          },
+          "without": {
+            "turns": 32,
+            "exact": 24,
+            "answered": 14,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 24
+          },
+          "supervised": {
+            "turns": 32,
+            "exact": 24,
+            "answered": 14,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 24
+          },
+          "mini": {
+            "turns": 32,
+            "exact": 25,
+            "answered": 17,
+            "wrong": 1,
+            "learned": 3,
+            "complete": 25
+          },
+          "preview": {
+            "turns": 32,
+            "exact": 25,
+            "answered": 17,
+            "wrong": 1,
+            "learned": 3,
+            "complete": 25
+          }
+        },
+        "trust_subject": {
+          "previous": {
+            "turns": 28,
+            "exact": 20,
+            "answered": 14,
+            "wrong": 1,
+            "learned": 0,
+            "complete": 20
+          },
+          "without": {
+            "turns": 28,
+            "exact": 26,
+            "answered": 18,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 26
+          },
+          "supervised": {
+            "turns": 28,
+            "exact": 26,
+            "answered": 18,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 26
+          },
+          "mini": {
+            "turns": 28,
+            "exact": 27,
+            "answered": 19,
+            "wrong": 0,
+            "learned": 1,
+            "complete": 27
+          },
+          "preview": {
+            "turns": 28,
+            "exact": 27,
+            "answered": 19,
+            "wrong": 0,
+            "learned": 1,
+            "complete": 27
+          }
+        },
+        "pet_owner": {
+          "previous": {
+            "turns": 20,
+            "exact": 13,
+            "answered": 9,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 13
+          },
+          "without": {
+            "turns": 20,
+            "exact": 13,
+            "answered": 9,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 13
+          },
+          "supervised": {
+            "turns": 20,
+            "exact": 13,
+            "answered": 9,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 13
+          },
+          "mini": {
+            "turns": 20,
+            "exact": 16,
+            "answered": 12,
+            "wrong": 0,
+            "learned": 3,
+            "complete": 16
+          },
+          "preview": {
+            "turns": 20,
+            "exact": 16,
+            "answered": 12,
+            "wrong": 0,
+            "learned": 3,
+            "complete": 16
+          }
+        },
+        "owned_pet": {
+          "previous": {
+            "turns": 12,
+            "exact": 3,
+            "answered": 2,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 3
+          },
+          "without": {
+            "turns": 12,
+            "exact": 3,
+            "answered": 2,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 3
+          },
+          "supervised": {
+            "turns": 12,
+            "exact": 3,
+            "answered": 2,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 3
+          },
+          "mini": {
+            "turns": 12,
+            "exact": 3,
+            "answered": 2,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 3
+          },
+          "preview": {
+            "turns": 12,
+            "exact": 3,
+            "answered": 2,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 3
+          }
+        },
+        "move_destination": {
+          "previous": {
+            "turns": 44,
+            "exact": 34,
+            "answered": 33,
+            "wrong": 9,
+            "learned": 0,
+            "complete": 18
+          },
+          "without": {
+            "turns": 44,
+            "exact": 30,
+            "answered": 29,
+            "wrong": 9,
+            "learned": 0,
+            "complete": 14
+          },
+          "supervised": {
+            "turns": 44,
+            "exact": 30,
+            "answered": 29,
+            "wrong": 9,
+            "learned": 0,
+            "complete": 14
+          },
+          "mini": {
+            "turns": 44,
+            "exact": 30,
+            "answered": 29,
+            "wrong": 9,
+            "learned": 0,
+            "complete": 14
+          },
+          "preview": {
+            "turns": 44,
+            "exact": 41,
+            "answered": 24,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 25
+          }
+        },
+        "home": {
+          "previous": {
+            "turns": 12,
+            "exact": 7,
+            "answered": 12,
+            "wrong": 4,
+            "learned": 0,
+            "complete": 7
+          },
+          "without": {
+            "turns": 12,
+            "exact": 7,
+            "answered": 12,
+            "wrong": 4,
+            "learned": 0,
+            "complete": 7
+          },
+          "supervised": {
+            "turns": 12,
+            "exact": 7,
+            "answered": 12,
+            "wrong": 4,
+            "learned": 0,
+            "complete": 7
+          },
+          "mini": {
+            "turns": 12,
+            "exact": 7,
+            "answered": 12,
+            "wrong": 4,
+            "learned": 0,
+            "complete": 7
+          },
+          "preview": {
+            "turns": 12,
+            "exact": 7,
+            "answered": 12,
+            "wrong": 4,
+            "learned": 0,
+            "complete": 7
+          }
+        },
+        "workplace": {
+          "previous": {
+            "turns": 20,
+            "exact": 20,
+            "answered": 16,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 16
+          },
+          "without": {
+            "turns": 20,
+            "exact": 19,
+            "answered": 15,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 15
+          },
+          "supervised": {
+            "turns": 20,
+            "exact": 19,
+            "answered": 15,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 15
+          },
+          "mini": {
+            "turns": 20,
+            "exact": 19,
+            "answered": 15,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 15
+          },
+          "preview": {
+            "turns": 20,
+            "exact": 19,
+            "answered": 15,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 15
+          }
+        },
+        "move_origin": {
+          "previous": {
+            "turns": 4,
+            "exact": 3,
+            "answered": 2,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 3
+          },
+          "without": {
+            "turns": 4,
+            "exact": 3,
+            "answered": 2,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 3
+          },
+          "supervised": {
+            "turns": 4,
+            "exact": 3,
+            "answered": 2,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 3
+          },
+          "mini": {
+            "turns": 4,
+            "exact": 3,
+            "answered": 2,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 3
+          },
+          "preview": {
+            "turns": 4,
+            "exact": 3,
+            "answered": 2,
+            "wrong": 0,
+            "learned": 0,
+            "complete": 3
+          }
+        }
+      },
+      "gained": 11,
+      "lost": 0,
+      "trace": "cde6865a862cc39481b20ce8d478ab0aaff1e8d8ac5de9a4112860c417e6497a"
+    },
+    "blind": {
+      "source": "31df602d7aca20cdf404e2463ec575f37dc6eeb75fbbca457b068e9367d377c9",
+      "runs": {
+        "mini": {
+          "turns": 300,
+          "exact": 294,
+          "answered": 241,
+          "wrong": 2,
+          "learned": 0,
+          "complete": 57
+        },
+        "preview": {
+          "turns": 300,
+          "exact": 300,
+          "answered": 243,
+          "wrong": 0,
+          "learned": 0,
+          "complete": 60
+        }
+      },
+      "gained": 6,
+      "lost": 0,
+      "trace": "89e8f1b9ad78476cae546eed58e5af0c53bd72bb2447b2ecc18c8bc51bdfba9c"
+    },
+    "travel": {
+      "source": "e05ce79cb9a7568b06b9ca47a52d4b84fae01a5dfbce75a4024074133c4c89d8",
+      "runs": {
+        "mini": {
+          "turns": 150,
+          "exact": 141,
+          "answered": 124,
+          "wrong": 0,
+          "learned": 0,
+          "complete": 52
+        },
+        "preview": {
+          "turns": 150,
+          "exact": 142,
+          "answered": 125,
+          "wrong": 0,
+          "learned": 0,
+          "complete": 52
+        }
+      },
+      "gained": 2,
+      "lost": 1,
+      "trace": "1e92523a492a329aa6808b70a6c310bccd15aefa6d9c1de1569ce449b5aaca09"
+    },
+    "conversation": {
+      "source": "0d5440fde170013fe841de6a7c6fab8fd4bb03c2895cab86e464dfde05dce865",
+      "runs": {
+        "mini": {
+          "turns": 300,
+          "exact": 144,
+          "answered": 104,
+          "wrong": 1,
+          "learned": 12,
+          "complete": 9
+        },
+        "preview": {
+          "turns": 300,
+          "exact": 144,
+          "answered": 104,
+          "wrong": 1,
+          "learned": 12,
+          "complete": 9
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "trace": "1f0da08ac40a370da00d77216cb5a1df5cd0240924bcef22f9dd349400606985"
+    },
+    "archive": {
+      "source": "f87ed47e769fbcf28ac30f89d5d7ba0e4d5bb59349aafd42a3dcb9d8991190ce",
+      "runs": {
+        "mini": {
+          "turns": 332,
+          "exact": 167,
+          "answered": 131,
+          "wrong": 2,
+          "learned": 1,
+          "complete": 3
+        },
+        "preview": {
+          "turns": 332,
+          "exact": 167,
+          "answered": 131,
+          "wrong": 2,
+          "learned": 1,
+          "complete": 3
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "trace": "bd6fa4143dd2eb934cab28b5483df148f09dad570d37fbf78b9c5e4caaae771d"
+    }
+  }
+}

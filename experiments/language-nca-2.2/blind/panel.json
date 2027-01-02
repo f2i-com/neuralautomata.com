@@ -1,0 +1,3588 @@
+[
+  {
+    "id": "conversation-001",
+    "family": "design-01",
+    "text": "Ivo trusts Emrys. Nia lives in Brno. Emrys trusts Nia. Gwen lives in Ghent. Nia follows Ivo.",
+    "turns": [
+      {
+        "question": "Who does Emrys trust?",
+        "action": "ANSWER",
+        "values": [
+          "Nia"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "And where does she live?",
+        "action": "ANSWER",
+        "values": [
+          "Brno"
+        ],
+        "sentences": [
+          2,
+          3
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Who trusts Emrys?",
+        "action": "ANSWER",
+        "values": [
+          "Ivo"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who follows the person who trusts Emrys?",
+        "action": "ANSWER",
+        "values": [
+          "Nia"
+        ],
+        "sentences": [
+          1,
+          5
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does Emrys live?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-002",
+    "family": "design-01",
+    "text": "Ivo trusts Emrys. Nia lives in Brno. Nia is trusted by Emrys. Gwen lives in Ghent. Nia follows Ivo.",
+    "turns": [
+      {
+        "question": "Who does Emrys trust?",
+        "action": "ANSWER",
+        "values": [
+          "Nia"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "And where does she live?",
+        "action": "ANSWER",
+        "values": [
+          "Brno"
+        ],
+        "sentences": [
+          2,
+          3
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Who trusts Emrys?",
+        "action": "ANSWER",
+        "values": [
+          "Ivo"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who follows the person who trusts Emrys?",
+        "action": "ANSWER",
+        "values": [
+          "Nia"
+        ],
+        "sentences": [
+          1,
+          5
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does Emrys live?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-003",
+    "family": "design-01",
+    "text": "Ivo trusts Emrys. Nia lives in Brno. Emrys trusts Gwen. Gwen lives in Ghent. Nia follows Ivo.",
+    "turns": [
+      {
+        "question": "Who does Emrys trust?",
+        "action": "ANSWER",
+        "values": [
+          "Gwen"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "And where does she live?",
+        "action": "ANSWER",
+        "values": [
+          "Ghent"
+        ],
+        "sentences": [
+          3,
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Who trusts Emrys?",
+        "action": "ANSWER",
+        "values": [
+          "Ivo"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who follows the person who trusts Emrys?",
+        "action": "ANSWER",
+        "values": [
+          "Nia"
+        ],
+        "sentences": [
+          1,
+          5
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does Emrys live?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-004",
+    "family": "design-02",
+    "text": "Aino follows Kira. Matti follows Kira. Matti is followed by Bo. Bo helps Kira.",
+    "turns": [
+      {
+        "question": "Who follows Kira?",
+        "action": "ANSWER",
+        "values": [
+          "Aino",
+          "Matti"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "category": "multiple"
+      },
+      {
+        "question": "Who does Kira follow?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      },
+      {
+        "question": "Who helps Kira?",
+        "action": "ANSWER",
+        "values": [
+          "Bo"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "multiple"
+      },
+      {
+        "question": "Who follows Matti?",
+        "action": "ANSWER",
+        "values": [
+          "Bo"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who does the person Bo follows follow?",
+        "action": "ANSWER",
+        "values": [
+          "Kira"
+        ],
+        "sentences": [
+          2,
+          3
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-005",
+    "family": "design-02",
+    "text": "Aino helps Kira. Matti follows Kira. Matti is followed by Bo. Bo helps Kira.",
+    "turns": [
+      {
+        "question": "Who follows Kira?",
+        "action": "ANSWER",
+        "values": [
+          "Matti"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "multiple"
+      },
+      {
+        "question": "Who does Kira follow?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      },
+      {
+        "question": "Who helps Kira?",
+        "action": "ANSWER",
+        "values": [
+          "Aino",
+          "Bo"
+        ],
+        "sentences": [
+          1,
+          4
+        ],
+        "category": "multiple"
+      },
+      {
+        "question": "Who follows Matti?",
+        "action": "ANSWER",
+        "values": [
+          "Bo"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who does the person Bo follows follow?",
+        "action": "ANSWER",
+        "values": [
+          "Kira"
+        ],
+        "sentences": [
+          2,
+          3
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-006",
+    "family": "design-02",
+    "text": "Kira follows Aino. Matti follows Kira. Matti is followed by Bo. Bo helps Kira.",
+    "turns": [
+      {
+        "question": "Who follows Kira?",
+        "action": "ANSWER",
+        "values": [
+          "Matti"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "multiple"
+      },
+      {
+        "question": "Who does Kira follow?",
+        "action": "ANSWER",
+        "values": [
+          "Aino"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who helps Kira?",
+        "action": "ANSWER",
+        "values": [
+          "Bo"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "multiple"
+      },
+      {
+        "question": "Who follows Matti?",
+        "action": "ANSWER",
+        "values": [
+          "Bo"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who does the person Bo follows follow?",
+        "action": "ANSWER",
+        "values": [
+          "Kira"
+        ],
+        "sentences": [
+          2,
+          3
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-007",
+    "family": "design-03",
+    "text": "Oona follows Serge. Lucie follows Ren. Serge trusts Zola. Oona helps Pascal. Ren trusts Faye. Pascal helps Faye.",
+    "turns": [
+      {
+        "question": "Who helps Pascal?",
+        "action": "ANSWER",
+        "values": [
+          "Oona"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who does Pascal's helper follow?",
+        "action": "ANSWER",
+        "values": [
+          "Serge"
+        ],
+        "sentences": [
+          1,
+          4
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who do they trust?",
+        "action": "ANSWER",
+        "values": [
+          "Zola"
+        ],
+        "sentences": [
+          1,
+          3,
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Who does Pascal help?",
+        "action": "ANSWER",
+        "values": [
+          "Faye"
+        ],
+        "sentences": [
+          6
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who is trusted by the person followed by the person who helps Pascal?",
+        "action": "ANSWER",
+        "values": [
+          "Zola"
+        ],
+        "sentences": [
+          1,
+          3,
+          4
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-008",
+    "family": "design-03",
+    "text": "Oona follows Serge. Lucie follows Ren. Serge trusts Zola. Pascal is helped by Oona. Ren trusts Faye. Pascal helps Faye.",
+    "turns": [
+      {
+        "question": "Who helps Pascal?",
+        "action": "ANSWER",
+        "values": [
+          "Oona"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who does Pascal's helper follow?",
+        "action": "ANSWER",
+        "values": [
+          "Serge"
+        ],
+        "sentences": [
+          1,
+          4
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who do they trust?",
+        "action": "ANSWER",
+        "values": [
+          "Zola"
+        ],
+        "sentences": [
+          1,
+          3,
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Who does Pascal help?",
+        "action": "ANSWER",
+        "values": [
+          "Faye"
+        ],
+        "sentences": [
+          6
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who is trusted by the person followed by the person who helps Pascal?",
+        "action": "ANSWER",
+        "values": [
+          "Zola"
+        ],
+        "sentences": [
+          1,
+          3,
+          4
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-009",
+    "family": "design-03",
+    "text": "Oona follows Serge. Lucie follows Ren. Serge trusts Zola. Lucie helps Pascal. Ren trusts Faye. Pascal helps Faye.",
+    "turns": [
+      {
+        "question": "Who helps Pascal?",
+        "action": "ANSWER",
+        "values": [
+          "Lucie"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who does Pascal's helper follow?",
+        "action": "ANSWER",
+        "values": [
+          "Ren"
+        ],
+        "sentences": [
+          2,
+          4
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who do they trust?",
+        "action": "ANSWER",
+        "values": [
+          "Faye"
+        ],
+        "sentences": [
+          2,
+          4,
+          5
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Who does Pascal help?",
+        "action": "ANSWER",
+        "values": [
+          "Faye"
+        ],
+        "sentences": [
+          6
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who is trusted by the person followed by the person who helps Pascal?",
+        "action": "ANSWER",
+        "values": [
+          "Faye"
+        ],
+        "sentences": [
+          2,
+          4,
+          5
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-010",
+    "family": "design-04",
+    "text": "Jo lives in Łódź. Jo works in Lublin. Sacha is helped by Jo. Runa helps Jo. Sacha works in Osijek.",
+    "turns": [
+      {
+        "question": "Where does Jo live?",
+        "action": "ANSWER",
+        "values": [
+          "Łódź"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who is Sacha helped by?",
+        "action": "ANSWER",
+        "values": [
+          "Jo"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Where does the person who helps Sacha work?",
+        "action": "ANSWER",
+        "values": [
+          "Lublin"
+        ],
+        "sentences": [
+          2,
+          3
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who helps Jo?",
+        "action": "ANSWER",
+        "values": [
+          "Runa"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "What city does Sacha work in?",
+        "action": "ANSWER",
+        "values": [
+          "Osijek"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-011",
+    "family": "design-04",
+    "text": "Jo lives in Łódź. Jo works in Lublin. Jo helps Sacha. Runa helps Jo. Sacha works in Osijek.",
+    "turns": [
+      {
+        "question": "Where does Jo live?",
+        "action": "ANSWER",
+        "values": [
+          "Łódź"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who is Sacha helped by?",
+        "action": "ANSWER",
+        "values": [
+          "Jo"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Where does the person who helps Sacha work?",
+        "action": "ANSWER",
+        "values": [
+          "Lublin"
+        ],
+        "sentences": [
+          2,
+          3
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who helps Jo?",
+        "action": "ANSWER",
+        "values": [
+          "Runa"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "What city does Sacha work in?",
+        "action": "ANSWER",
+        "values": [
+          "Osijek"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-012",
+    "family": "design-04",
+    "text": "Jo lives in Łódź. Jo works in Lublin. Jo does not help Sacha. Runa helps Jo. Sacha works in Osijek.",
+    "turns": [
+      {
+        "question": "Where does Jo live?",
+        "action": "ANSWER",
+        "values": [
+          "Łódź"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who is Sacha helped by?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "inverse"
+      },
+      {
+        "question": "Where does the person who helps Sacha work?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "nested"
+      },
+      {
+        "question": "Who helps Jo?",
+        "action": "ANSWER",
+        "values": [
+          "Runa"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "What city does Sacha work in?",
+        "action": "ANSWER",
+        "values": [
+          "Osijek"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-013",
+    "family": "design-05",
+    "text": "Ada follows Vik. Mira lives in Sligo. Ada lives in Leeds. Vik helps Isla. Vik follows Isla.",
+    "turns": [
+      {
+        "question": "Who follows Isla’s follower?",
+        "action": "ANSWER",
+        "values": [
+          "Ada"
+        ],
+        "sentences": [
+          1,
+          5
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does the person who follows Vik live?",
+        "action": "ANSWER",
+        "values": [
+          "Leeds"
+        ],
+        "sentences": [
+          1,
+          3
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who does Vik follow?",
+        "action": "ANSWER",
+        "values": [
+          "Isla"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who follows Isla?",
+        "action": "ANSWER",
+        "values": [
+          "Vik"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who does Isla help?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-014",
+    "family": "design-05",
+    "text": "Ada follows Vik. Mira lives in Sligo. Ada lives in Leeds. Vik helps Isla. Isla is followed by Vik.",
+    "turns": [
+      {
+        "question": "Who follows Isla’s follower?",
+        "action": "ANSWER",
+        "values": [
+          "Ada"
+        ],
+        "sentences": [
+          1,
+          5
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does the person who follows Vik live?",
+        "action": "ANSWER",
+        "values": [
+          "Leeds"
+        ],
+        "sentences": [
+          1,
+          3
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who does Vik follow?",
+        "action": "ANSWER",
+        "values": [
+          "Isla"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who follows Isla?",
+        "action": "ANSWER",
+        "values": [
+          "Vik"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who does Isla help?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-015",
+    "family": "design-05",
+    "text": "Ada follows Vik. Mira lives in Sligo. Ada lives in Leeds. Vik helps Isla. Vik follows Mira.",
+    "turns": [
+      {
+        "question": "Who follows Isla’s follower?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "nested"
+      },
+      {
+        "question": "Where does the person who follows Vik live?",
+        "action": "ANSWER",
+        "values": [
+          "Leeds"
+        ],
+        "sentences": [
+          1,
+          3
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who does Vik follow?",
+        "action": "ANSWER",
+        "values": [
+          "Mira"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who follows Isla?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "inverse"
+      },
+      {
+        "question": "Who does Isla help?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-016",
+    "family": "design-06",
+    "text": "Juno trusts Olek. Ciro lives in Faro. Hale trusts Juno. Hale lives in Essen. Olek helps Juno.",
+    "turns": [
+      {
+        "question": "Who trusts Juno?",
+        "action": "ANSWER",
+        "values": [
+          "Hale"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Where does the person who trusts Juno live?",
+        "action": "ANSWER",
+        "values": [
+          "Essen"
+        ],
+        "sentences": [
+          3,
+          4
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who does Juno trust?",
+        "action": "ANSWER",
+        "values": [
+          "Olek"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who does Ciro trust?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      },
+      {
+        "question": "Who does Hale trust?",
+        "action": "ANSWER",
+        "values": [
+          "Juno"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-017",
+    "family": "design-06",
+    "text": "Juno trusts Olek. Ciro lives in Faro. Ciro trusts Juno. Hale lives in Essen. Olek helps Juno.",
+    "turns": [
+      {
+        "question": "Who trusts Juno?",
+        "action": "ANSWER",
+        "values": [
+          "Ciro"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Where does the person who trusts Juno live?",
+        "action": "ANSWER",
+        "values": [
+          "Faro"
+        ],
+        "sentences": [
+          2,
+          3
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who does Juno trust?",
+        "action": "ANSWER",
+        "values": [
+          "Olek"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who does Ciro trust?",
+        "action": "ANSWER",
+        "values": [
+          "Juno"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who does Hale trust?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-018",
+    "family": "design-06",
+    "text": "Juno trusts Olek. Ciro lives in Faro. Neither Hale nor Ciro trusts Juno. Hale lives in Essen. Olek helps Juno.",
+    "turns": [
+      {
+        "question": "Who trusts Juno?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "inverse"
+      },
+      {
+        "question": "Where does the person who trusts Juno live?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "nested"
+      },
+      {
+        "question": "Who does Juno trust?",
+        "action": "ANSWER",
+        "values": [
+          "Olek"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who does Ciro trust?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      },
+      {
+        "question": "Who does Hale trust?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-019",
+    "family": "design-07",
+    "text": "Dara follows Kojo. Kojo helps Leila. Leila lives in Porto. Timo trusts Dara. Leila wants to visit Skien.",
+    "turns": [
+      {
+        "question": "Where does the person helped by the person Dara follows live?",
+        "action": "ANSWER",
+        "values": [
+          "Porto"
+        ],
+        "sentences": [
+          1,
+          2,
+          3
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who trusts Dara?",
+        "action": "ANSWER",
+        "values": [
+          "Timo"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who does the person Dara follows help?",
+        "action": "ANSWER",
+        "values": [
+          "Leila"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Which city does Leila want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Skien"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "intention"
+      },
+      {
+        "question": "Where does Leila live?",
+        "action": "ANSWER",
+        "values": [
+          "Porto"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-020",
+    "family": "design-07",
+    "text": "Dara follows Kojo. Leila is helped by Kojo. Leila lives in Porto. Timo trusts Dara. Leila wants to visit Skien.",
+    "turns": [
+      {
+        "question": "Where does the person helped by the person Dara follows live?",
+        "action": "ANSWER",
+        "values": [
+          "Porto"
+        ],
+        "sentences": [
+          1,
+          2,
+          3
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who trusts Dara?",
+        "action": "ANSWER",
+        "values": [
+          "Timo"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who does the person Dara follows help?",
+        "action": "ANSWER",
+        "values": [
+          "Leila"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Which city does Leila want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Skien"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "intention"
+      },
+      {
+        "question": "Where does Leila live?",
+        "action": "ANSWER",
+        "values": [
+          "Porto"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-021",
+    "family": "design-07",
+    "text": "Dara follows Kojo. Kojo might help Leila. Leila lives in Porto. Timo trusts Dara. Leila wants to visit Skien.",
+    "turns": [
+      {
+        "question": "Where does the person helped by the person Dara follows live?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "nested"
+      },
+      {
+        "question": "Who trusts Dara?",
+        "action": "ANSWER",
+        "values": [
+          "Timo"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who does the person Dara follows help?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "nested"
+      },
+      {
+        "question": "Which city does Leila want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Skien"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "intention"
+      },
+      {
+        "question": "Where does Leila live?",
+        "action": "ANSWER",
+        "values": [
+          "Porto"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-022",
+    "family": "design-08",
+    "text": "Lina lives in Bern. Ezra lives in Lugo. Lina helps Ezra. Lina owns a ginger cat named Caper. Mila follows Lina.",
+    "turns": [
+      {
+        "question": "Who owns Caper?",
+        "action": "ANSWER",
+        "values": [
+          "Lina"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "ownership"
+      },
+      {
+        "question": "Where do they live?",
+        "action": "ANSWER",
+        "values": [
+          "Bern"
+        ],
+        "sentences": [
+          1,
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "What colour is Caper?",
+        "action": "ANSWER",
+        "values": [
+          "ginger"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where is Caper now?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "movement"
+      },
+      {
+        "question": "Where does Caper's owner live?",
+        "action": "ANSWER",
+        "values": [
+          "Bern"
+        ],
+        "sentences": [
+          1,
+          4
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-023",
+    "family": "design-08",
+    "text": "Lina lives in Bern. Ezra lives in Lugo. Lina helps Ezra. Caper is Lina's ginger cat. Mila follows Lina.",
+    "turns": [
+      {
+        "question": "Who owns Caper?",
+        "action": "ANSWER",
+        "values": [
+          "Lina"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "ownership"
+      },
+      {
+        "question": "Where do they live?",
+        "action": "ANSWER",
+        "values": [
+          "Bern"
+        ],
+        "sentences": [
+          1,
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "What colour is Caper?",
+        "action": "ANSWER",
+        "values": [
+          "ginger"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where is Caper now?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "movement"
+      },
+      {
+        "question": "Where does Caper's owner live?",
+        "action": "ANSWER",
+        "values": [
+          "Bern"
+        ],
+        "sentences": [
+          1,
+          4
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-024",
+    "family": "design-08",
+    "text": "Lina lives in Bern. Ezra lives in Lugo. Lina helps Ezra. Ezra owns a ginger cat named Caper. Mila follows Lina.",
+    "turns": [
+      {
+        "question": "Who owns Caper?",
+        "action": "ANSWER",
+        "values": [
+          "Ezra"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "ownership"
+      },
+      {
+        "question": "Where do they live?",
+        "action": "ANSWER",
+        "values": [
+          "Lugo"
+        ],
+        "sentences": [
+          2,
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "What colour is Caper?",
+        "action": "ANSWER",
+        "values": [
+          "ginger"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where is Caper now?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "movement"
+      },
+      {
+        "question": "Where does Caper's owner live?",
+        "action": "ANSWER",
+        "values": [
+          "Lugo"
+        ],
+        "sentences": [
+          2,
+          4
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-025",
+    "family": "design-09",
+    "text": "Arlo follows Etta. Miko follows Téa. Ara follows Seán. Seán trusts Miko. Miko lives in Chiba.",
+    "turns": [
+      {
+        "question": "Who is trusted by Seán?",
+        "action": "ANSWER",
+        "values": [
+          "Miko"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who does the person Seán trusts follow?",
+        "action": "ANSWER",
+        "values": [
+          "Téa"
+        ],
+        "sentences": [
+          2,
+          4
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who trusts Miko?",
+        "action": "ANSWER",
+        "values": [
+          "Seán"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who follows Seán?",
+        "action": "ANSWER",
+        "values": [
+          "Ara"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "How old is Seán?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-026",
+    "family": "design-09",
+    "text": "Arlo follows Etta. Miko follows Téa. Ara follows Seán. Miko is the one Seán trusts. Miko lives in Chiba.",
+    "turns": [
+      {
+        "question": "Who is trusted by Seán?",
+        "action": "ANSWER",
+        "values": [
+          "Miko"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who does the person Seán trusts follow?",
+        "action": "ANSWER",
+        "values": [
+          "Téa"
+        ],
+        "sentences": [
+          2,
+          4
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who trusts Miko?",
+        "action": "ANSWER",
+        "values": [
+          "Seán"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "Who follows Seán?",
+        "action": "ANSWER",
+        "values": [
+          "Ara"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "How old is Seán?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-027",
+    "family": "design-09",
+    "text": "Arlo follows Etta. Miko follows Téa. Ara follows Seán. Seán trusts Arlo. Miko lives in Chiba.",
+    "turns": [
+      {
+        "question": "Who is trusted by Seán?",
+        "action": "ANSWER",
+        "values": [
+          "Arlo"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who does the person Seán trusts follow?",
+        "action": "ANSWER",
+        "values": [
+          "Etta"
+        ],
+        "sentences": [
+          1,
+          4
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who trusts Miko?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "inverse"
+      },
+      {
+        "question": "Who follows Seán?",
+        "action": "ANSWER",
+        "values": [
+          "Ara"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "inverse"
+      },
+      {
+        "question": "How old is Seán?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-028",
+    "family": "design-10",
+    "text": "Solvi works in Pärnu. Ewa follows Ilan. Zuri wants to visit Kotor. Ilan lives in Tartu. Ilan works in Kotor. Oda visited Tartu. Solvi helps Zuri. Nusra trusts Ewa. Zuri lives in Valletta. Nusra works in Turin. Oda lives in Uppsala. Ewa visited Kaunas.",
+    "turns": [
+      {
+        "question": "Where does the person followed by the person Nusra trusts live?",
+        "action": "ANSWER",
+        "values": [
+          "Tartu"
+        ],
+        "sentences": [
+          2,
+          4,
+          8
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does Ilan work?",
+        "action": "ANSWER",
+        "values": [
+          "Kotor"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "What about Nusra?",
+        "action": "ANSWER",
+        "values": [
+          "Turin"
+        ],
+        "sentences": [
+          10
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where did Ewa visit?",
+        "action": "ANSWER",
+        "values": [
+          "Kaunas"
+        ],
+        "sentences": [
+          12
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where does the person Ewa follows live?",
+        "action": "ANSWER",
+        "values": [
+          "Tartu"
+        ],
+        "sentences": [
+          2,
+          4
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-029",
+    "family": "design-10",
+    "text": "Solvi works in Pärnu. Ewa follows Ilan. Zuri wants to visit Kotor. Ilan calls Tartu home. Ilan works in Kotor. Oda visited Tartu. Solvi helps Zuri. Nusra trusts Ewa. Zuri lives in Valletta. Nusra works in Turin. Oda lives in Uppsala. Ewa visited Kaunas.",
+    "turns": [
+      {
+        "question": "Where does the person followed by the person Nusra trusts live?",
+        "action": "ANSWER",
+        "values": [
+          "Tartu"
+        ],
+        "sentences": [
+          2,
+          4,
+          8
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does Ilan work?",
+        "action": "ANSWER",
+        "values": [
+          "Kotor"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "What about Nusra?",
+        "action": "ANSWER",
+        "values": [
+          "Turin"
+        ],
+        "sentences": [
+          10
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where did Ewa visit?",
+        "action": "ANSWER",
+        "values": [
+          "Kaunas"
+        ],
+        "sentences": [
+          12
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where does the person Ewa follows live?",
+        "action": "ANSWER",
+        "values": [
+          "Tartu"
+        ],
+        "sentences": [
+          2,
+          4
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-030",
+    "family": "design-10",
+    "text": "Solvi works in Pärnu. Ewa follows Ilan. Zuri wants to visit Kotor. Ilan lives in Kaunas. Ilan works in Kotor. Oda visited Tartu. Solvi helps Zuri. Nusra trusts Ewa. Zuri lives in Valletta. Nusra works in Turin. Oda lives in Uppsala. Ewa visited Kaunas.",
+    "turns": [
+      {
+        "question": "Where does the person followed by the person Nusra trusts live?",
+        "action": "ANSWER",
+        "values": [
+          "Kaunas"
+        ],
+        "sentences": [
+          2,
+          4,
+          8
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does Ilan work?",
+        "action": "ANSWER",
+        "values": [
+          "Kotor"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "What about Nusra?",
+        "action": "ANSWER",
+        "values": [
+          "Turin"
+        ],
+        "sentences": [
+          10
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where did Ewa visit?",
+        "action": "ANSWER",
+        "values": [
+          "Kaunas"
+        ],
+        "sentences": [
+          12
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where does the person Ewa follows live?",
+        "action": "ANSWER",
+        "values": [
+          "Kaunas"
+        ],
+        "sentences": [
+          2,
+          4
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-031",
+    "family": "design-11",
+    "text": "Binta owns a grey cat named Rook. Binta moved from Arles to Nîmes. Rook went with her. Binta works in Avignon.",
+    "turns": [
+      {
+        "question": "Where does Binta live now?",
+        "action": "ANSWER",
+        "values": [
+          "Nîmes"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "And what about her cat?",
+        "action": "ANSWER",
+        "values": [
+          "Nîmes"
+        ],
+        "sentences": [
+          1,
+          2,
+          3
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where does Binta work?",
+        "action": "ANSWER",
+        "values": [
+          "Avignon"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where is Rook now?",
+        "action": "ANSWER",
+        "values": [
+          "Nîmes"
+        ],
+        "sentences": [
+          2,
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "How old is Rook?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-032",
+    "family": "design-11",
+    "text": "Binta owns a grey cat named Rook. Binta moved from Arles to Nîmes. Binta took Rook along. Binta works in Avignon.",
+    "turns": [
+      {
+        "question": "Where does Binta live now?",
+        "action": "ANSWER",
+        "values": [
+          "Nîmes"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "And what about her cat?",
+        "action": "ANSWER",
+        "values": [
+          "Nîmes"
+        ],
+        "sentences": [
+          1,
+          2,
+          3
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where does Binta work?",
+        "action": "ANSWER",
+        "values": [
+          "Avignon"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where is Rook now?",
+        "action": "ANSWER",
+        "values": [
+          "Nîmes"
+        ],
+        "sentences": [
+          2,
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "How old is Rook?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-033",
+    "family": "design-11",
+    "text": "Binta owns a grey cat named Rook. Binta moved from Arles to Nîmes. Rook stayed behind in Arles. Binta works in Avignon.",
+    "turns": [
+      {
+        "question": "Where does Binta live now?",
+        "action": "ANSWER",
+        "values": [
+          "Nîmes"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "And what about her cat?",
+        "action": "ANSWER",
+        "values": [
+          "Arles"
+        ],
+        "sentences": [
+          1,
+          3
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where does Binta work?",
+        "action": "ANSWER",
+        "values": [
+          "Avignon"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where is Rook now?",
+        "action": "ANSWER",
+        "values": [
+          "Arles"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "How old is Rook?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-034",
+    "family": "design-12",
+    "text": "Tobin owns a white cat named Fig. Tobin moved from Lincoln to Bath. Kesia moved from Derby to York. Tobin took Fig along.",
+    "turns": [
+      {
+        "question": "Where is Fig now?",
+        "action": "ANSWER",
+        "values": [
+          "Bath"
+        ],
+        "sentences": [
+          2,
+          4
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Who owns Fig?",
+        "action": "ANSWER",
+        "values": [
+          "Tobin"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "ownership"
+      },
+      {
+        "question": "Where did Tobin move from?",
+        "action": "ANSWER",
+        "values": [
+          "Lincoln"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Which city did Kesia move to?",
+        "action": "ANSWER",
+        "values": [
+          "York"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "What colour is Fig?",
+        "action": "ANSWER",
+        "values": [
+          "white"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-035",
+    "family": "design-12",
+    "text": "Tobin owns a white cat named Fig. Tobin moved from Lincoln to Bath. Kesia moved from Derby to York. Kesia took Fig along.",
+    "turns": [
+      {
+        "question": "Where is Fig now?",
+        "action": "ANSWER",
+        "values": [
+          "York"
+        ],
+        "sentences": [
+          3,
+          4
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Who owns Fig?",
+        "action": "ANSWER",
+        "values": [
+          "Tobin"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "ownership"
+      },
+      {
+        "question": "Where did Tobin move from?",
+        "action": "ANSWER",
+        "values": [
+          "Lincoln"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Which city did Kesia move to?",
+        "action": "ANSWER",
+        "values": [
+          "York"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "What colour is Fig?",
+        "action": "ANSWER",
+        "values": [
+          "white"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-036",
+    "family": "design-12",
+    "text": "Tobin owns a white cat named Fig. Tobin moved from Lincoln to Bath. Kesia moved from Derby to York. Neither Tobin nor Kesia took Fig along.",
+    "turns": [
+      {
+        "question": "Where is Fig now?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "movement"
+      },
+      {
+        "question": "Who owns Fig?",
+        "action": "ANSWER",
+        "values": [
+          "Tobin"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "ownership"
+      },
+      {
+        "question": "Where did Tobin move from?",
+        "action": "ANSWER",
+        "values": [
+          "Lincoln"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Which city did Kesia move to?",
+        "action": "ANSWER",
+        "values": [
+          "York"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "What colour is Fig?",
+        "action": "ANSWER",
+        "values": [
+          "white"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-037",
+    "family": "design-13",
+    "text": "Safi works in Thiès. Last Thursday, Safi moved from Bamako to Dakar. Safi hopes to visit Rabat. Malik visited Dakar.",
+    "turns": [
+      {
+        "question": "Where did Safi live before the move?",
+        "action": "ANSWER",
+        "values": [
+          "Bamako"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where does Safi live now?",
+        "action": "ANSWER",
+        "values": [
+          "Dakar"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "When did Safi move?",
+        "action": "ANSWER",
+        "values": [
+          "Last Thursday"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Which city does Safi want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Rabat"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "intention"
+      },
+      {
+        "question": "Why did Safi move?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "reason"
+      }
+    ]
+  },
+  {
+    "id": "conversation-038",
+    "family": "design-13",
+    "text": "Safi works in Thiès. Last Thursday, Safi moved from Dakar to Bamako. Safi hopes to visit Rabat. Malik visited Dakar.",
+    "turns": [
+      {
+        "question": "Where did Safi live before the move?",
+        "action": "ANSWER",
+        "values": [
+          "Dakar"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where does Safi live now?",
+        "action": "ANSWER",
+        "values": [
+          "Bamako"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "When did Safi move?",
+        "action": "ANSWER",
+        "values": [
+          "Last Thursday"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Which city does Safi want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Rabat"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "intention"
+      },
+      {
+        "question": "Why did Safi move?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "reason"
+      }
+    ]
+  },
+  {
+    "id": "conversation-039",
+    "family": "design-13",
+    "text": "Safi works in Thiès. Last Thursday, Safi moved from Bamako to Banjul. Safi hopes to visit Rabat. Malik visited Dakar.",
+    "turns": [
+      {
+        "question": "Where did Safi live before the move?",
+        "action": "ANSWER",
+        "values": [
+          "Bamako"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where does Safi live now?",
+        "action": "ANSWER",
+        "values": [
+          "Banjul"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "When did Safi move?",
+        "action": "ANSWER",
+        "values": [
+          "Last Thursday"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Which city does Safi want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Rabat"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "intention"
+      },
+      {
+        "question": "Why did Safi move?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "reason"
+      }
+    ]
+  },
+  {
+    "id": "conversation-040",
+    "family": "design-14",
+    "text": "Maren owns a brown cat named Klee. Maren works in Mainz. Maren moved from Bonn to Kassel. Klee moved with Maren's sister to Ulm.",
+    "turns": [
+      {
+        "question": "Where does Klee live now?",
+        "action": "ANSWER",
+        "values": [
+          "Ulm"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where did Maren move to?",
+        "action": "ANSWER",
+        "values": [
+          "Kassel"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where did Maren live before?",
+        "action": "ANSWER",
+        "values": [
+          "Bonn"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Who owns Klee?",
+        "action": "ANSWER",
+        "values": [
+          "Maren"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "ownership"
+      },
+      {
+        "question": "Where does the person who owns Klee work?",
+        "action": "ANSWER",
+        "values": [
+          "Mainz"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-041",
+    "family": "design-14",
+    "text": "Maren owns a brown cat named Klee. Maren works in Mainz. Maren moved from Bonn to Kassel. Klee moved with her sister to Ulm.",
+    "turns": [
+      {
+        "question": "Where does Klee live now?",
+        "action": "ANSWER",
+        "values": [
+          "Ulm"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where did Maren move to?",
+        "action": "ANSWER",
+        "values": [
+          "Kassel"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where did Maren live before?",
+        "action": "ANSWER",
+        "values": [
+          "Bonn"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Who owns Klee?",
+        "action": "ANSWER",
+        "values": [
+          "Maren"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "ownership"
+      },
+      {
+        "question": "Where does the person who owns Klee work?",
+        "action": "ANSWER",
+        "values": [
+          "Mainz"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-042",
+    "family": "design-14",
+    "text": "Maren owns a brown cat named Klee. Maren works in Mainz. Maren moved from Bonn to Kassel. Klee moved with Maren's sister.",
+    "turns": [
+      {
+        "question": "Where does Klee live now?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "movement"
+      },
+      {
+        "question": "Where did Maren move to?",
+        "action": "ANSWER",
+        "values": [
+          "Kassel"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where did Maren live before?",
+        "action": "ANSWER",
+        "values": [
+          "Bonn"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Who owns Klee?",
+        "action": "ANSWER",
+        "values": [
+          "Maren"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "ownership"
+      },
+      {
+        "question": "Where does the person who owns Klee work?",
+        "action": "ANSWER",
+        "values": [
+          "Mainz"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "category": "nested"
+      }
+    ]
+  },
+  {
+    "id": "conversation-043",
+    "family": "design-15",
+    "text": "Tarik trusts Clio. Last Monday, Clio moved from Graz to Linz because she started a new job. Clio visited Brno. Tarik moved from Essen to Bremen.",
+    "turns": [
+      {
+        "question": "Why did Clio move?",
+        "action": "ANSWER",
+        "values": [
+          "she started a new job"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "reason"
+      },
+      {
+        "question": "When did Clio move?",
+        "action": "ANSWER",
+        "values": [
+          "Last Monday"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Where does the person Tarik trusts live?",
+        "action": "ANSWER",
+        "values": [
+          "Linz"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Why did Tarik move?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "reason"
+      },
+      {
+        "question": "Where did Tarik live before?",
+        "action": "ANSWER",
+        "values": [
+          "Essen"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "movement"
+      }
+    ]
+  },
+  {
+    "id": "conversation-044",
+    "family": "design-15",
+    "text": "Tarik trusts Clio. Last Monday, Clio moved from Graz to Linz because she needed more space. Clio visited Brno. Tarik moved from Essen to Bremen.",
+    "turns": [
+      {
+        "question": "Why did Clio move?",
+        "action": "ANSWER",
+        "values": [
+          "she needed more space"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "reason"
+      },
+      {
+        "question": "When did Clio move?",
+        "action": "ANSWER",
+        "values": [
+          "Last Monday"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Where does the person Tarik trusts live?",
+        "action": "ANSWER",
+        "values": [
+          "Linz"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Why did Tarik move?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "reason"
+      },
+      {
+        "question": "Where did Tarik live before?",
+        "action": "ANSWER",
+        "values": [
+          "Essen"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "movement"
+      }
+    ]
+  },
+  {
+    "id": "conversation-045",
+    "family": "design-15",
+    "text": "Tarik trusts Clio. Last Monday, Clio moved from Graz to Linz. Clio visited Brno. Tarik moved from Essen to Bremen.",
+    "turns": [
+      {
+        "question": "Why did Clio move?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "reason"
+      },
+      {
+        "question": "When did Clio move?",
+        "action": "ANSWER",
+        "values": [
+          "Last Monday"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Where does the person Tarik trusts live?",
+        "action": "ANSWER",
+        "values": [
+          "Linz"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Why did Tarik move?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "reason"
+      },
+      {
+        "question": "Where did Tarik live before?",
+        "action": "ANSWER",
+        "values": [
+          "Essen"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "movement"
+      }
+    ]
+  },
+  {
+    "id": "conversation-046",
+    "family": "design-16",
+    "text": "Sora lives in Kobe. Sora works in Kyoto. Sora moved from Kobe to Sendai. Renji visited Sendai.",
+    "turns": [
+      {
+        "question": "Where does Sora live now?",
+        "action": "ANSWER",
+        "values": [
+          "Sendai"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where does Sora work?",
+        "action": "ANSWER",
+        "values": [
+          "Kyoto"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where did Sora move to?",
+        "action": "ANSWER",
+        "values": [
+          "Sendai"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where does Sora want to visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "intention"
+      },
+      {
+        "question": "Where did Renji visit?",
+        "action": "ANSWER",
+        "values": [
+          "Sendai"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-047",
+    "family": "design-16",
+    "text": "Sora lives in Kobe. Sora works in Kyoto. Sora might move to Sendai. Renji visited Sendai.",
+    "turns": [
+      {
+        "question": "Where does Sora live now?",
+        "action": "ANSWER",
+        "values": [
+          "Kobe"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where does Sora work?",
+        "action": "ANSWER",
+        "values": [
+          "Kyoto"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where did Sora move to?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "movement"
+      },
+      {
+        "question": "Where does Sora want to visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "intention"
+      },
+      {
+        "question": "Where did Renji visit?",
+        "action": "ANSWER",
+        "values": [
+          "Sendai"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-048",
+    "family": "design-16",
+    "text": "Sora lives in Kobe. Sora works in Kyoto. Sora did not move to Sendai. Renji visited Sendai.",
+    "turns": [
+      {
+        "question": "Where does Sora live now?",
+        "action": "ANSWER",
+        "values": [
+          "Kobe"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where does Sora work?",
+        "action": "ANSWER",
+        "values": [
+          "Kyoto"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where did Sora move to?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "movement"
+      },
+      {
+        "question": "Where does Sora want to visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "intention"
+      },
+      {
+        "question": "Where did Renji visit?",
+        "action": "ANSWER",
+        "values": [
+          "Sendai"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-049",
+    "family": "design-17",
+    "text": "Amira lives in Tunis. Amira hopes to visit Cadiz. Amira works in Bizerte. Leo lives in Cadiz.",
+    "turns": [
+      {
+        "question": "Where does Amira want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Cadiz"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "intention"
+      },
+      {
+        "question": "Which city did Amira visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      },
+      {
+        "question": "Where might Amira move?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "intention"
+      },
+      {
+        "question": "Where does Amira live?",
+        "action": "ANSWER",
+        "values": [
+          "Tunis"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where does Leo live?",
+        "action": "ANSWER",
+        "values": [
+          "Cadiz"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-050",
+    "family": "design-17",
+    "text": "Amira lives in Tunis. Amira visited Cadiz. Amira works in Bizerte. Leo lives in Cadiz.",
+    "turns": [
+      {
+        "question": "Where does Amira want to visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "intention"
+      },
+      {
+        "question": "Which city did Amira visit?",
+        "action": "ANSWER",
+        "values": [
+          "Cadiz"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where might Amira move?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "intention"
+      },
+      {
+        "question": "Where does Amira live?",
+        "action": "ANSWER",
+        "values": [
+          "Tunis"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where does Leo live?",
+        "action": "ANSWER",
+        "values": [
+          "Cadiz"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-051",
+    "family": "design-17",
+    "text": "Amira lives in Tunis. Amira might move to Cadiz. Amira works in Bizerte. Leo lives in Cadiz.",
+    "turns": [
+      {
+        "question": "Where does Amira want to visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "intention"
+      },
+      {
+        "question": "Which city did Amira visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      },
+      {
+        "question": "Where might Amira move?",
+        "action": "ANSWER",
+        "values": [
+          "Cadiz"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "intention"
+      },
+      {
+        "question": "Where does Amira live?",
+        "action": "ANSWER",
+        "values": [
+          "Tunis"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where does Leo live?",
+        "action": "ANSWER",
+        "values": [
+          "Cadiz"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "conversation-052",
+    "family": "design-18",
+    "text": "Pavel lives in Split. Alya lives in Mostar. Pavel works in Dubrovnik. Correction, Pavel lives in Zadar. Alya trusts Pavel.",
+    "turns": [
+      {
+        "question": "Where does Pavel live?",
+        "action": "ANSWER",
+        "values": [
+          "Zadar"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "temporal"
+      },
+      {
+        "question": "And what about Alya?",
+        "action": "ANSWER",
+        "values": [
+          "Mostar"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where does the person Alya trusts work?",
+        "action": "ANSWER",
+        "values": [
+          "Dubrovnik"
+        ],
+        "sentences": [
+          3,
+          5
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Which city did Pavel visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      },
+      {
+        "question": "Who trusts Pavel?",
+        "action": "ANSWER",
+        "values": [
+          "Alya"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "inverse"
+      }
+    ]
+  },
+  {
+    "id": "conversation-053",
+    "family": "design-18",
+    "text": "Pavel lives in Split. Alya lives in Mostar. Pavel works in Dubrovnik. Correction, Alya lives in Zadar. Alya trusts Pavel.",
+    "turns": [
+      {
+        "question": "Where does Pavel live?",
+        "action": "ANSWER",
+        "values": [
+          "Split"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "temporal"
+      },
+      {
+        "question": "And what about Alya?",
+        "action": "ANSWER",
+        "values": [
+          "Zadar"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where does the person Alya trusts work?",
+        "action": "ANSWER",
+        "values": [
+          "Dubrovnik"
+        ],
+        "sentences": [
+          3,
+          5
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Which city did Pavel visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "direct"
+      },
+      {
+        "question": "Who trusts Pavel?",
+        "action": "ANSWER",
+        "values": [
+          "Alya"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "inverse"
+      }
+    ]
+  },
+  {
+    "id": "conversation-054",
+    "family": "design-18",
+    "text": "Pavel lives in Split. Alya lives in Mostar. Pavel works in Dubrovnik. Pavel visited Zadar. Alya trusts Pavel.",
+    "turns": [
+      {
+        "question": "Where does Pavel live?",
+        "action": "ANSWER",
+        "values": [
+          "Split"
+        ],
+        "sentences": [
+          1
+        ],
+        "category": "temporal"
+      },
+      {
+        "question": "And what about Alya?",
+        "action": "ANSWER",
+        "values": [
+          "Mostar"
+        ],
+        "sentences": [
+          2
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where does the person Alya trusts work?",
+        "action": "ANSWER",
+        "values": [
+          "Dubrovnik"
+        ],
+        "sentences": [
+          3,
+          5
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Which city did Pavel visit?",
+        "action": "ANSWER",
+        "values": [
+          "Zadar"
+        ],
+        "sentences": [
+          4
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who trusts Pavel?",
+        "action": "ANSWER",
+        "values": [
+          "Alya"
+        ],
+        "sentences": [
+          5
+        ],
+        "category": "inverse"
+      }
+    ]
+  },
+  {
+    "id": "conversation-055",
+    "family": "design-19",
+    "text": "Moa follows Idris. Idris lives in Mérida. Idris helps Bari. Bari wants to visit Arequipa. Idris wants to visit Cusco. Moa works in Callao.",
+    "turns": [
+      {
+        "question": "What city does the person Moa follows want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Cusco"
+        ],
+        "sentences": [
+          1,
+          5
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does the person Moa follows live?",
+        "action": "ANSWER",
+        "values": [
+          "Mérida"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who does Idris help?",
+        "action": "ANSWER",
+        "values": [
+          "Bari"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "And where do they want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Arequipa"
+        ],
+        "sentences": [
+          3,
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where does Moa want to visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "intention"
+      }
+    ]
+  },
+  {
+    "id": "conversation-056",
+    "family": "design-19",
+    "text": "Moa follows Idris. Idris lives in Mérida. Idris helps Bari. Bari wants to visit Arequipa. Idris hopes to visit Cusco. Moa works in Callao.",
+    "turns": [
+      {
+        "question": "What city does the person Moa follows want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Cusco"
+        ],
+        "sentences": [
+          1,
+          5
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does the person Moa follows live?",
+        "action": "ANSWER",
+        "values": [
+          "Mérida"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who does Idris help?",
+        "action": "ANSWER",
+        "values": [
+          "Bari"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "And where do they want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Arequipa"
+        ],
+        "sentences": [
+          3,
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where does Moa want to visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "intention"
+      }
+    ]
+  },
+  {
+    "id": "conversation-057",
+    "family": "design-19",
+    "text": "Moa follows Idris. Idris lives in Mérida. Idris helps Bari. Bari wants to visit Arequipa. Idris visited Cusco. Moa works in Callao.",
+    "turns": [
+      {
+        "question": "What city does the person Moa follows want to visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "nested"
+      },
+      {
+        "question": "Where does the person Moa follows live?",
+        "action": "ANSWER",
+        "values": [
+          "Mérida"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Who does Idris help?",
+        "action": "ANSWER",
+        "values": [
+          "Bari"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "And where do they want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Arequipa"
+        ],
+        "sentences": [
+          3,
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where does Moa want to visit?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "intention"
+      }
+    ]
+  },
+  {
+    "id": "conversation-058",
+    "family": "design-20",
+    "text": "Zelda owns a black cat named Lumen. Zelda works in Bruges. Kato trusts Zelda. Zelda moved from Leuven to Namur because she needed a garden. Kato works in Antwerp. Omar lives in Liège. Kato follows Omar. Omar visited Namur. Lumen accompanied Zelda. Kato hopes to visit Leuven. Omar helps Kato.",
+    "turns": [
+      {
+        "question": "Who does Kato trust?",
+        "action": "ANSWER",
+        "values": [
+          "Zelda"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Why did she move?",
+        "action": "ANSWER",
+        "values": [
+          "she needed a garden"
+        ],
+        "sentences": [
+          3,
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where is Lumen now?",
+        "action": "ANSWER",
+        "values": [
+          "Namur"
+        ],
+        "sentences": [
+          4,
+          9
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where does the person Kato follows live?",
+        "action": "ANSWER",
+        "values": [
+          "Liège"
+        ],
+        "sentences": [
+          6,
+          7
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does Kato want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Leuven"
+        ],
+        "sentences": [
+          10
+        ],
+        "category": "intention"
+      }
+    ]
+  },
+  {
+    "id": "conversation-059",
+    "family": "design-20",
+    "text": "Zelda owns a black cat named Lumen. Zelda works in Bruges. Kato trusts Zelda. Zelda moved from Leuven to Namur because she needed a garden. Kato works in Antwerp. Omar lives in Liège. Kato follows Omar. Omar visited Namur. Lumen stayed in Leuven. Kato hopes to visit Leuven. Omar helps Kato.",
+    "turns": [
+      {
+        "question": "Who does Kato trust?",
+        "action": "ANSWER",
+        "values": [
+          "Zelda"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Why did she move?",
+        "action": "ANSWER",
+        "values": [
+          "she needed a garden"
+        ],
+        "sentences": [
+          3,
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where is Lumen now?",
+        "action": "ANSWER",
+        "values": [
+          "Leuven"
+        ],
+        "sentences": [
+          9
+        ],
+        "category": "movement"
+      },
+      {
+        "question": "Where does the person Kato follows live?",
+        "action": "ANSWER",
+        "values": [
+          "Liège"
+        ],
+        "sentences": [
+          6,
+          7
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does Kato want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Leuven"
+        ],
+        "sentences": [
+          10
+        ],
+        "category": "intention"
+      }
+    ]
+  },
+  {
+    "id": "conversation-060",
+    "family": "design-20",
+    "text": "Zelda owns a black cat named Lumen. Zelda works in Bruges. Kato trusts Zelda. Zelda moved from Leuven to Namur because she needed a garden. Kato works in Antwerp. Omar lives in Liège. Kato follows Omar. Omar visited Namur. Lumen did not travel with Zelda. Kato hopes to visit Leuven. Omar helps Kato.",
+    "turns": [
+      {
+        "question": "Who does Kato trust?",
+        "action": "ANSWER",
+        "values": [
+          "Zelda"
+        ],
+        "sentences": [
+          3
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Why did she move?",
+        "action": "ANSWER",
+        "values": [
+          "she needed a garden"
+        ],
+        "sentences": [
+          3,
+          4
+        ],
+        "category": "followup"
+      },
+      {
+        "question": "Where is Lumen now?",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "category": "movement"
+      },
+      {
+        "question": "Where does the person Kato follows live?",
+        "action": "ANSWER",
+        "values": [
+          "Liège"
+        ],
+        "sentences": [
+          6,
+          7
+        ],
+        "category": "nested"
+      },
+      {
+        "question": "Where does Kato want to visit?",
+        "action": "ANSWER",
+        "values": [
+          "Leuven"
+        ],
+        "sentences": [
+          10
+        ],
+        "category": "intention"
+      }
+    ]
+  }
+]

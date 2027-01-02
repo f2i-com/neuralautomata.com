@@ -1,0 +1,50 @@
+{
+  "schema": "prior-release-2.2",
+  "commit": "fbafbcf0ee68bdd1c32a1fffb561b4c9dd1d8534",
+  "node": "v24.19.0",
+  "python": "3.11.6",
+  "method": "git archive --format=tar fbafbcf in a disposable directory with the local esbuild package. No deployment.",
+  "checks": [
+    {
+      "directory": "experiments/language-nca-2.1",
+      "command": "python -B -X utf8 verify.py",
+      "exit": 0,
+      "summary": "Verified frozen inputs, exports, browser results, component checks, 15 traces, offline reader and study."
+    },
+    {
+      "directory": "experiments/language-nca-2.0",
+      "command": "python -B -X utf8 -m reading.verify --saved",
+      "exit": 0,
+      "summary": "Verified 12 runs, 12 exports, independent replay, grid controls, paired scores, browser captures and study."
+    },
+    {
+      "directory": ".",
+      "command": "node tools/build.mjs",
+      "exit": 0,
+      "pages": 99,
+      "summary": "Built 99 pages in site/."
+    },
+    {
+      "directory": ".",
+      "command": "node tools/verify.mjs --site-only",
+      "exit": 0,
+      "summary": "Checked 134 HTML files and 5873 local links.",
+      "html": 134,
+      "links": 5873
+    }
+  ],
+  "esbuild": "0.28.2",
+  "site": {
+    "index.html": "d935070cc398e066748cd0d557e52cc3854b6b41bc2566dade82ffc745c351a9",
+    "experiments/language-nca-two/index.html": "3deaa16bda0743832638d23c2c788aac9b1a4865920d2ccc455e4fab0f3e988c",
+    "experiments/language-nca-two/study.html": "eab5b866cc26583498bf781410c5b758e21d70845e244fb2effa32f63ccc86dd",
+    "downloads/language-nca-two.zip": "f0d0bff5f94d812244280457b1a1a4aa2a74006e639f62a5a862df793e7e790e"
+  },
+  "matchingReleaseHashes": {
+    "index.html": false,
+    "experiments/language-nca-two/index.html": true,
+    "experiments/language-nca-two/study.html": true,
+    "downloads/language-nca-two.zip": true
+  },
+  "homepageNote": "The archive homepage matches the original local build byte for byte. The earlier public release merged an additional Recall memory study. Its homepage hash therefore differs."
+}
