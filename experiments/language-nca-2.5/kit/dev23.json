@@ -1,0 +1,642 @@
+{
+  "version": "2.3-dev-1",
+  "cases": [
+    {
+      "id": "help-direct",
+      "area": "completion",
+      "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor helped Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor",
+            "Otis"
+          ],
+          "mustCite": [
+            4,
+            5
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "help-offered",
+      "area": "completion",
+      "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor offered to help Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Otis"
+          ],
+          "mustCite": [
+            5
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "help-managed",
+      "area": "completion",
+      "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor managed to help Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor",
+            "Otis"
+          ],
+          "mustCite": [
+            4,
+            5
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "help-failed",
+      "area": "completion",
+      "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor failed to help Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Otis"
+          ],
+          "mustCite": [
+            5
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "help-promised",
+      "area": "completion",
+      "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor promised to help Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Otis"
+          ],
+          "mustCite": [
+            5
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "help-refused",
+      "area": "completion",
+      "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor refused to help Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Otis"
+          ],
+          "mustCite": [
+            5
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "help-forgot",
+      "area": "completion",
+      "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor forgot to help Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Otis"
+          ],
+          "mustCite": [
+            5
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "help-tried",
+      "area": "completion",
+      "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor tried to help Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Otis"
+          ],
+          "mustCite": [
+            5
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "help-not-managed",
+      "area": "completion",
+      "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor did not manage to help Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Otis"
+          ],
+          "mustCite": [
+            5
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "help-not-helped",
+      "area": "completion",
+      "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor did not help Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Otis"
+          ],
+          "mustCite": [
+            5
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "help-intended",
+      "area": "completion",
+      "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart. Noor intended to help Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Otis"
+          ],
+          "mustCite": [
+            5
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "offer-only",
+      "area": "completion",
+      "text": "Noor offered to help Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "UNKNOWN",
+          "values": [],
+          "mustCite": [],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "managed-only",
+      "area": "completion",
+      "text": "Noor managed to help Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "offer-then-help",
+      "area": "completion",
+      "text": "Noor offered to help Vera. Later, Noor helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "reported",
+      "area": "completion",
+      "text": "Noor said that Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "UNKNOWN",
+          "values": [],
+          "mustCite": [],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "hypothetical",
+      "area": "completion",
+      "text": "If Noor helped Vera, Otis would be happy. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Otis"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "time-chrono",
+      "area": "time",
+      "text": "In 2018, Vera moved to Perth. In 2024, Vera moved to Sydney.",
+      "turns": [
+        {
+          "question": "Where does Vera live now?",
+          "action": "ANSWER",
+          "values": [
+            "Sydney"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Where did Vera live in 2019?",
+          "action": "ANSWER",
+          "values": [
+            "Perth"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-flashback",
+      "area": "time",
+      "text": "In 2024, Vera moved to Sydney. In 2018, Vera moved to Perth.",
+      "turns": [
+        {
+          "question": "Where does Vera live now?",
+          "action": "ANSWER",
+          "values": [
+            "Sydney"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Where did Vera live in 2019?",
+          "action": "ANSWER",
+          "values": [
+            "Perth"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time-plan",
+      "area": "time",
+      "text": "Vera lives in Perth. Vera plans to move to Sydney.",
+      "turns": [
+        {
+          "question": "Where does Vera live now?",
+          "action": "ANSWER",
+          "values": [
+            "Perth"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "time-visit",
+      "area": "time",
+      "text": "Vera lives in Perth. Vera visited Sydney.",
+      "turns": [
+        {
+          "question": "Where does Vera live now?",
+          "action": "ANSWER",
+          "values": [
+            "Perth"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "time-cancel",
+      "area": "time",
+      "text": "Vera lives in Perth. Vera planned to move to Sydney. The move was cancelled.",
+      "turns": [
+        {
+          "question": "Where does Vera live now?",
+          "action": "ANSWER",
+          "values": [
+            "Perth"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "lex-move",
+      "area": "wording",
+      "text": "Vera moved from Perth to Hobart.",
+      "turns": [
+        {
+          "question": "Where does Vera live now?",
+          "action": "ANSWER",
+          "values": [
+            "Hobart"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "lex-relocate",
+      "area": "wording",
+      "text": "Vera relocated from Perth to Hobart.",
+      "turns": [
+        {
+          "question": "Where does Vera live now?",
+          "action": "ANSWER",
+          "values": [
+            "Hobart"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "lex-passive",
+      "area": "wording",
+      "text": "Vera was helped by Noor.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "lex-success",
+      "area": "wording",
+      "text": "Noor succeeded in helping Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "lex-avoid",
+      "area": "wording",
+      "text": "Noor avoided helping Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "UNKNOWN",
+          "values": [],
+          "mustCite": [],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "lex-trust",
+      "area": "wording",
+      "text": "Orla relies on Vera. Vera lives in Hobart.",
+      "turns": [
+        {
+          "question": "Where does the person Orla trusts live?",
+          "action": "ANSWER",
+          "values": [
+            "Hobart"
+          ],
+          "mustCite": [
+            1,
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "context-travel",
+      "area": "dialogue",
+      "text": "Orla trusts Vera. Vera lives in Sydney. Vera wants to visit Hobart.",
+      "turns": [
+        {
+          "question": "Who does Orla trust?",
+          "action": "ANSWER",
+          "values": [
+            "Vera"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "And where does she live?",
+          "action": "ANSWER",
+          "values": [
+            "Sydney"
+          ],
+          "mustCite": [
+            1,
+            2
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Which city does the person Orla trusts want to visit?",
+          "action": "ANSWER",
+          "values": [
+            "Hobart"
+          ],
+          "mustCite": [
+            1,
+            3
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Where does the person Orla trusts live?",
+          "action": "ANSWER",
+          "values": [
+            "Sydney"
+          ],
+          "mustCite": [
+            1,
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "context-edit",
+      "area": "dialogue",
+      "text": "Orla trusts Vera. Vera lives in Sydney.",
+      "turns": [
+        {
+          "question": "Which city does the person Orla trusts want to visit?",
+          "action": "UNKNOWN",
+          "values": [],
+          "mustCite": [],
+          "mayCite": []
+        },
+        {
+          "question": "Where does the person Orla trusts live?",
+          "action": "ANSWER",
+          "values": [
+            "Sydney"
+          ],
+          "mustCite": [
+            1,
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "graph-distractor",
+      "area": "evidence",
+      "text": "Orla trusts Vera. Noor lives in Sydney. Vera lives in Perth.",
+      "turns": [
+        {
+          "question": "Where does the person Orla trusts live?",
+          "action": "ANSWER",
+          "values": [
+            "Perth"
+          ],
+          "mustCite": [
+            1,
+            3
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "graph-swap",
+      "area": "evidence",
+      "text": "Orla trusts Noor. Noor lives in Sydney. Vera lives in Perth.",
+      "turns": [
+        {
+          "question": "Where does the person Orla trusts live?",
+          "action": "ANSWER",
+          "values": [
+            "Sydney"
+          ],
+          "mustCite": [
+            1,
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "graph-mask",
+      "area": "evidence",
+      "text": "Orla trusts Vera. Noor lives in Sydney.",
+      "turns": [
+        {
+          "question": "Where does the person Orla trusts live?",
+          "action": "UNKNOWN",
+          "values": [],
+          "mustCite": [],
+          "mayCite": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {language25} from './study25.mjs';
 import {language24} from './study24.mjs';
 import {language23} from './study23.mjs';
 // Publish a hosted copy without changing the frozen offline experiment.
@@ -45,7 +46,8 @@ export function buildLanguageLabs(write){
     ...language20(write,'language-nca-one-seventeen','1.17'),
     ...language22(write),
     ...language23(write),
-    ...language24(write)
+    ...language24(write),
+    ...language25(write)
   ];
 }
 

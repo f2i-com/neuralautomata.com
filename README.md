@@ -6,6 +6,12 @@ This repository contains the source for [neuralautomata.com](https://neuralautom
 
 ## Experiments
 
+**[Language NCA 2.5](experiments/language-nca-2.5/)**
+
+[Try the conversation reader](https://neuralautomata.com/experiments/language-nca-two-five/) to trace who spoke, who heard the message and whose beliefs changed. In [Book Mode](https://neuralautomata.com/experiments/language-nca-two-five/book.html), import a local text file, set a chapter limit and follow answers back to their source.
+
+The [first study](https://neuralautomata.com/experiments/language-nca-two-five/study.html) found 337/384 answers with the right evidence, up from 100/384 in 2.4. [Nested reports](https://neuralautomata.com/experiments/language-nca-two-five/paths-study.html) and [character identity](https://neuralautomata.com/experiments/language-nca-two-five/book-study.html) remain difficult. [Read the methods](experiments/language-nca-2.5/METHOD.md) or [download the research package](https://neuralautomata.com/downloads/language-nca-two-five.zip).
+
 **[Language NCA 2.4](experiments/language-nca-2.4/)**
 
 [Try the main reader](https://neuralautomata.com/experiments/language-nca-two-four/). Separate shared actions from reports and offers, check a past address, or teach a new verb for this session. Edit the story and replay your questions to compare citations.

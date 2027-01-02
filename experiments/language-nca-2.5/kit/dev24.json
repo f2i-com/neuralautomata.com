@@ -1,0 +1,435 @@
+{
+  "version": "2.4-dev-actors-time-1",
+  "cases": [
+    {
+      "id": "active",
+      "area": "actors",
+      "text": "Noor and Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor",
+            "Otis"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "active-swapped",
+      "area": "actors",
+      "text": "Otis and Noor helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor",
+            "Otis"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "passive",
+      "area": "actors",
+      "text": "Vera was helped by Noor and Otis.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor",
+            "Otis"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "passive-swapped",
+      "area": "actors",
+      "text": "Vera was helped by Otis and Noor.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor",
+            "Otis"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "area": "actors",
+      "text": "Noor helped Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor",
+            "Otis"
+          ],
+          "mustCite": [
+            1,
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "mixed",
+      "area": "actors",
+      "text": "Noor and Otis helped Vera. Bea offered to help Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor",
+            "Otis"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Who offered to help Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Bea"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "reported",
+      "area": "scope",
+      "text": "Noor said that Otis helped Vera. Bea helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Bea"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "reported-pair",
+      "area": "scope",
+      "text": "Noor said that Otis and Bea helped Vera. Iris helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Iris"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "confirmed",
+      "area": "scope",
+      "text": "Noor said Otis helped Vera. Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Otis"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "offer-managed",
+      "area": "scope",
+      "text": "Noor offered to help Vera. Noor managed to help Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Who offered to help Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "managed-offer",
+      "area": "scope",
+      "text": "Noor managed to help Vera. Noor offered to help Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Who offered to help Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "but",
+      "area": "scope",
+      "text": "Noor offered to help Vera, but Otis helped Vera.",
+      "turns": [
+        {
+          "question": "Who helped Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Otis"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Who offered to help Vera?",
+          "action": "ANSWER",
+          "values": [
+            "Noor"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "area": "interval",
+      "text": "Vera lived in Perth from 2018 to 2023. Vera lives in Sydney.",
+      "turns": [
+        {
+          "question": "Where did Vera live in 2019?",
+          "action": "ANSWER",
+          "values": [
+            "Perth"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Where did Vera live in 2022?",
+          "action": "ANSWER",
+          "values": [
+            "Perth"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Where did Vera live in 2017?",
+          "action": "UNKNOWN",
+          "values": [],
+          "mustCite": [],
+          "mayCite": []
+        },
+        {
+          "question": "Where does Vera live now?",
+          "action": "ANSWER",
+          "values": [
+            "Sydney"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "before",
+      "area": "interval",
+      "text": "From 2018 to 2023, Vera lived in Perth. Vera lives in Sydney.",
+      "turns": [
+        {
+          "question": "Where did Vera live in 2019?",
+          "action": "ANSWER",
+          "values": [
+            "Perth"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Where did Vera live in 2022?",
+          "action": "ANSWER",
+          "values": [
+            "Perth"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Where did Vera live in 2017?",
+          "action": "UNKNOWN",
+          "values": [],
+          "mustCite": [],
+          "mayCite": []
+        },
+        {
+          "question": "Where does Vera live now?",
+          "action": "ANSWER",
+          "values": [
+            "Sydney"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "explicit-year",
+      "area": "interval",
+      "text": "Vera lived in Perth in 2019. Vera lives in Sydney.",
+      "turns": [
+        {
+          "question": "Where did Vera live in 2019?",
+          "action": "ANSWER",
+          "values": [
+            "Perth"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Where does Vera live now?",
+          "action": "ANSWER",
+          "values": [
+            "Sydney"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        }
+      ]
+    },
+    {
+      "id": "two-intervals",
+      "area": "interval",
+      "text": "Vera lived in Perth from 2018 to 2020. Vera lived in Hobart from 2021 to 2023. Vera lives in Sydney.",
+      "turns": [
+        {
+          "question": "Where did Vera live in 2019?",
+          "action": "ANSWER",
+          "values": [
+            "Perth"
+          ],
+          "mustCite": [
+            1
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Where did Vera live in 2022?",
+          "action": "ANSWER",
+          "values": [
+            "Hobart"
+          ],
+          "mustCite": [
+            2
+          ],
+          "mayCite": []
+        },
+        {
+          "question": "Where does Vera live now?",
+          "action": "ANSWER",
+          "values": [
+            "Sydney"
+          ],
+          "mustCite": [
+            3
+          ],
+          "mayCite": []
+        }
+      ]
+    }
+  ]
+}

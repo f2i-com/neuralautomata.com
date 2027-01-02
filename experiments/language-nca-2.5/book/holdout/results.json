@@ -1,0 +1,6873 @@
+{
+  "scores": {
+    "combined": {
+      "n": 60,
+      "exact": 11,
+      "content": 11,
+      "answered": 2,
+      "unsupported": 0,
+      "missing": 10,
+      "wrongAssertions": 1,
+      "fullyCorrect": 0,
+      "recall": [
+        13,
+        13,
+        13
+      ],
+      "supported": 46,
+      "categories": {
+        "identity": [
+          0,
+          6
+        ],
+        "direct": [
+          0,
+          8
+        ],
+        "multi": [
+          0,
+          16
+        ],
+        "causal": [
+          0,
+          8
+        ],
+        "missing": [
+          10,
+          14
+        ],
+        "time": [
+          1,
+          8
+        ]
+      },
+      "gained": 0,
+      "lost": 0
+    },
+    "graph": {
+      "n": 60,
+      "exact": 11,
+      "content": 11,
+      "answered": 2,
+      "unsupported": 0,
+      "missing": 10,
+      "wrongAssertions": 1,
+      "fullyCorrect": 0,
+      "recall": [
+        13,
+        13,
+        13
+      ],
+      "supported": 46,
+      "categories": {
+        "identity": [
+          0,
+          6
+        ],
+        "direct": [
+          0,
+          8
+        ],
+        "multi": [
+          0,
+          16
+        ],
+        "causal": [
+          0,
+          8
+        ],
+        "missing": [
+          10,
+          14
+        ],
+        "time": [
+          1,
+          8
+        ]
+      },
+      "gained": 0,
+      "lost": 0
+    },
+    "reset": {
+      "n": 60,
+      "exact": 11,
+      "content": 11,
+      "answered": 2,
+      "unsupported": 0,
+      "missing": 10,
+      "wrongAssertions": 1,
+      "fullyCorrect": 0,
+      "recall": [
+        13,
+        13,
+        13
+      ],
+      "supported": 46,
+      "categories": {
+        "identity": [
+          0,
+          6
+        ],
+        "direct": [
+          0,
+          8
+        ],
+        "multi": [
+          0,
+          16
+        ],
+        "causal": [
+          0,
+          8
+        ],
+        "missing": [
+          10,
+          14
+        ],
+        "time": [
+          1,
+          8
+        ]
+      },
+      "gained": 0,
+      "lost": 0
+    },
+    "search": {
+      "n": 60,
+      "exact": 10,
+      "content": 10,
+      "answered": 0,
+      "unsupported": 0,
+      "missing": 10,
+      "wrongAssertions": 0,
+      "fullyCorrect": 0,
+      "recall": [
+        13,
+        13,
+        13
+      ],
+      "supported": 46,
+      "categories": {
+        "identity": [
+          0,
+          6
+        ],
+        "direct": [
+          0,
+          8
+        ],
+        "multi": [
+          0,
+          16
+        ],
+        "causal": [
+          0,
+          8
+        ],
+        "missing": [
+          10,
+          14
+        ],
+        "time": [
+          0,
+          8
+        ]
+      },
+      "gained": 1,
+      "lost": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "B01",
+      "question": "Which captain does the crew call Nell?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Helen Ward"
+      ],
+      "quotes": [
+        "Captain Helen Ward owns the ferry.",
+        "The crew calls Helen Ward Nell."
+      ],
+      "category": "identity",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 2.479621435095407
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 2.479621435095407
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 2.479621435095407
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 2.479621435095407
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B01",
+      "question": "Who owns the ferry?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Helen Ward"
+      ],
+      "quotes": [
+        "Captain Helen Ward owns the ferry."
+      ],
+      "category": "direct",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 2.2168743819813006
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 2.2168743819813006
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 2.2168743819813006
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 2.2168743819813006
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B01",
+      "question": "Who does Nell trust?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Owen"
+      ],
+      "quotes": [
+        "The crew calls Helen Ward Nell.",
+        "Helen Ward trusts Owen."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 0.51806864603151
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 0.51806864603151
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 0.51806864603151
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 0.51806864603151
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B01",
+      "question": "Why does Owen help Iris?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "her fishing net is torn"
+      ],
+      "quotes": [
+        "Owen helps Iris because her fishing net is torn."
+      ],
+      "category": "causal",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 0.51806864603151
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 0.51806864603151
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 0.51806864603151
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 0.51806864603151
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B01",
+      "question": "Where does the person Helen Ward trusts live?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Dover"
+      ],
+      "quotes": [
+        "Helen Ward trusts Owen.",
+        "Owen lives in Dover."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 3.2943151370341406
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 3.2943151370341406
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 3.2943151370341406
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 131,
+            "score": 3.2943151370341406
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B01",
+      "question": "Where does Iris live?",
+      "limit": 1,
+      "action": "UNKNOWN",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B02",
+      "question": "Where did Miles live before moving to Leeds?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "York"
+      ],
+      "quotes": [
+        "In June, Miles moves from York to Leeds."
+      ],
+      "category": "time",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 0.7843783525852331
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 0.7843783525852331
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 0.7843783525852331
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 0.7843783525852331
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B02",
+      "question": "Which city did Miles move to in June?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Leeds"
+      ],
+      "quotes": [
+        "In June, Miles moves from York to Leeds."
+      ],
+      "category": "time",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 1.5687567051704663
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 1.5687567051704663
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 1.5687567051704663
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 1.5687567051704663
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B02",
+      "question": "Who does Ruth trust?",
+      "limit": 1,
+      "action": "UNKNOWN",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B02",
+      "question": "Who does Miles help in Leeds?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Ruth"
+      ],
+      "quotes": [
+        "In Leeds, Miles helps Ruth."
+      ],
+      "category": "direct",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 1.5687567051704663
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 1.5687567051704663
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 1.5687567051704663
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 1.5687567051704663
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B02",
+      "question": "Which city does the cello owner move to in October?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Durham"
+      ],
+      "quotes": [
+        "Miles owns a cello.",
+        "In October, Miles moves from Leeds to Durham because his orchestra needs him there."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 1.8403337315238057
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 1.8403337315238057
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 1.8403337315238057
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 1.8403337315238057
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B02",
+      "question": "Why does Miles move to Durham?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "his orchestra needs him there"
+      ],
+      "quotes": [
+        "In October, Miles moves from Leeds to Durham because his orchestra needs him there."
+      ],
+      "category": "causal",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 0.7843783525852331
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 0.7843783525852331
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 0.7843783525852331
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 92,
+            "score": 0.7843783525852331
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "question": "Who owns the night market?",
+      "limit": 1,
+      "action": "UNKNOWN",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 2.7145508896442827
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 2.7145508896442827
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 2.7145508896442827
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 2.7145508896442827
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "question": "Who does Bell trust?",
+      "limit": 1,
+      "action": "CLARIFY",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 1.0936953463753236
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 1.0936953463753236
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 1.0936953463753236
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 1.0936953463753236
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "question": "Who does Grace Bell trust?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Joan"
+      ],
+      "quotes": [
+        "Grace Bell trusts Joan."
+      ],
+      "category": "direct",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 1.861642582391378
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 1.861642582391378
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 1.861642582391378
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 1.861642582391378
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "question": "Where does the person Grace Bell trusts live?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Bath"
+      ],
+      "quotes": [
+        "Grace Bell trusts Joan.",
+        "Joan lives in Bath."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 3.295050727335801
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 3.295050727335801
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 3.295050727335801
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 3.295050727335801
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "question": "Who does the owner of the lantern stall trust?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Peter"
+      ],
+      "quotes": [
+        "Alice Bell owns the lantern stall.",
+        "Alice Bell trusts Peter."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 2.2013553809604773
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 2.2013553809604773
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 2.2013553809604773
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 2.2013553809604773
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "question": "In which city does Peter live?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Wells"
+      ],
+      "quotes": [
+        "Peter lives in Wells."
+      ],
+      "category": "direct",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 0.5131955086838056
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 0.5131955086838056
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 0.5131955086838056
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 158,
+            "score": 0.5131955086838056
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "question": "What nickname do the students use for David Moss?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Finch"
+      ],
+      "quotes": [
+        "His students call David Moss Finch."
+      ],
+      "category": "identity",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 2.3871849771706444
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 2.3871849771706444
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 2.3871849771706444
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 2.3871849771706444
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "question": "What does Finch own?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "telescope"
+      ],
+      "quotes": [
+        "His students call David Moss Finch.",
+        "David Moss owns a telescope."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "question": "Who helps David Moss?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Lucy"
+      ],
+      "quotes": [
+        "Lucy helps David Moss because the telescope needs repairs."
+      ],
+      "category": "direct",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 1.8632509419553513
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 1.8632509419553513
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 1.8632509419553513
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 1.8632509419553513
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "question": "Why does Lucy help David Moss?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "the telescope needs repairs"
+      ],
+      "quotes": [
+        "Lucy helps David Moss because the telescope needs repairs."
+      ],
+      "category": "causal",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 1.8632509419553513
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 1.8632509419553513
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 1.8632509419553513
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 114,
+            "score": 1.8632509419553513
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "question": "Where does the person Lucy trusts live?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Cardiff"
+      ],
+      "quotes": [
+        "Lucy trusts Aaron.",
+        "Aaron lives in Cardiff."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "question": "Where does Lucy live?",
+      "limit": 1,
+      "action": "UNKNOWN",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "question": "Who does Colin trust?",
+      "limit": 1,
+      "action": "UNKNOWN",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 0.5258357921489241
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 0.5258357921489241
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 0.5258357921489241
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 0.5258357921489241
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "question": "Where does Beth live at the start of winter?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Derby"
+      ],
+      "quotes": [
+        "At the start of winter, Beth lives in Derby."
+      ],
+      "category": "time",
+      "combined": {
+        "action": "ANSWER",
+        "values": [
+          "Derby"
+        ],
+        "text": "Beth lives in Derby.",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 55
+          }
+        ],
+        "reason": "graph",
+        "claims": [
+          {
+            "text": "Beth lives in Derby.",
+            "evidence": [
+              {
+                "chapter": 1,
+                "paragraph": 2,
+                "start": 11,
+                "end": 55
+              }
+            ]
+          }
+        ],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 3.562805775376383
+          }
+        ],
+        "quotes": [
+          "At the start of winter, Beth lives in Derby."
+        ],
+        "exact": true,
+        "content": true,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "ANSWER",
+        "values": [
+          "Derby"
+        ],
+        "text": "Beth lives in Derby.",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 55
+          }
+        ],
+        "reason": "graph",
+        "claims": [
+          {
+            "text": "Beth lives in Derby.",
+            "evidence": [
+              {
+                "chapter": 1,
+                "paragraph": 2,
+                "start": 11,
+                "end": 55
+              }
+            ]
+          }
+        ],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 3.562805775376383
+          }
+        ],
+        "quotes": [
+          "At the start of winter, Beth lives in Derby."
+        ],
+        "exact": true,
+        "content": true,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "ANSWER",
+        "values": [
+          "Derby"
+        ],
+        "text": "Beth lives in Derby.",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 55
+          }
+        ],
+        "reason": "graph",
+        "claims": [
+          {
+            "text": "Beth lives in Derby.",
+            "evidence": [
+              {
+                "chapter": 1,
+                "paragraph": 2,
+                "start": 11,
+                "end": 55
+              }
+            ]
+          }
+        ],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 3.562805775376383
+          }
+        ],
+        "quotes": [
+          "At the start of winter, Beth lives in Derby."
+        ],
+        "exact": true,
+        "content": true,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 3.562805775376383
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "question": "Where does Beth move in January?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Lincoln"
+      ],
+      "quotes": [
+        "In January, Beth moves from Derby to Lincoln because the rent is lower there."
+      ],
+      "category": "time",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 1.4594626067806868
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 1.4594626067806868
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 1.4594626067806868
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 1.4594626067806868
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "question": "Why does Beth move to Lincoln?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "the rent is lower there"
+      ],
+      "quotes": [
+        "In January, Beth moves from Derby to Lincoln because the rent is lower there."
+      ],
+      "category": "causal",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 0.9336268146317629
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 0.9336268146317629
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 0.9336268146317629
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 0.9336268146317629
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "question": "Where does the person Beth trusts move in February?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Hull"
+      ],
+      "quotes": [
+        "Beth trusts Colin.",
+        "In February, Colin moves from Derby to Hull."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 2.511134191078535
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 2.511134191078535
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 2.511134191078535
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 2.511134191078535
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "question": "Who helps Beth unpack the ovens?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Colin"
+      ],
+      "quotes": [
+        "Colin helps Beth unpack the ovens."
+      ],
+      "category": "direct",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 1.4594626067806868
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 1.4594626067806868
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 1.4594626067806868
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 94,
+            "score": 1.4594626067806868
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "question": "Who does Reed help?",
+      "limit": 1,
+      "action": "CLARIFY",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 0.922046947163462
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 0.922046947163462
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 0.922046947163462
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 0.922046947163462
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "question": "What is Hank's full name?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Henry Reed"
+      ],
+      "quotes": [
+        "The neighbors call Henry Reed Hank."
+      ],
+      "category": "identity",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 0.5149093341302451
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 0.5149093341302451
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 0.5149093341302451
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 0.5149093341302451
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "question": "Which tool does Hank own?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "drill"
+      ],
+      "quotes": [
+        "Henry Reed owns the drill.",
+        "The neighbors call Henry Reed Hank."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 0.5149093341302451
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 0.5149093341302451
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 0.5149093341302451
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 0.5149093341302451
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "question": "Which city is the workshop in?",
+      "limit": 1,
+      "action": "UNKNOWN",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 1.538084010982603
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 1.538084010982603
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 1.538084010982603
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 1.538084010982603
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "question": "Why does James Reed help Edith?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "her gate is broken"
+      ],
+      "quotes": [
+        "James Reed helps Edith because her gate is broken."
+      ],
+      "category": "causal",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 1.4369562812937071
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 1.4369562812937071
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 1.4369562812937071
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 1.4369562812937071
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "question": "Where does the person Henry Reed helps live?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Norwich"
+      ],
+      "quotes": [
+        "Henry Reed helps Will.",
+        "Will lives in Norwich."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 2.715086065336769
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 2.715086065336769
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 2.715086065336769
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 144,
+            "score": 2.715086065336769
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "question": "Which mayor goes by Red?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Rose King"
+      ],
+      "quotes": [
+        "Mayor Rose King opens the garden show.",
+        "The gardeners call Rose King Red."
+      ],
+      "category": "identity",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 1.0478680704305865
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 1.0478680704305865
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 1.0478680704305865
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 1.0478680704305865
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "question": "Who does Red trust?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Martin"
+      ],
+      "quotes": [
+        "The gardeners call Rose King Red.",
+        "Rose King trusts Martin."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "question": "What does Martin own?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "greenhouse"
+      ],
+      "quotes": [
+        "Martin owns a greenhouse."
+      ],
+      "category": "direct",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "question": "Why does Martin help Sally?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "her seedlings need shelter"
+      ],
+      "quotes": [
+        "Martin helps Sally because her seedlings need shelter."
+      ],
+      "category": "causal",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 0.5239340352152932
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "question": "Where does the person Martin helps live?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Oxford"
+      ],
+      "quotes": [
+        "Martin helps Sally because her seedlings need shelter.",
+        "Sally lives in Oxford."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 1.3038412262625534
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 1.3038412262625534
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 1.3038412262625534
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 1.3038412262625534
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "question": "Who owns the garden show grounds?",
+      "limit": 1,
+      "action": "UNKNOWN",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 1.8277752614778466
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 1.8277752614778466
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 1.8277752614778466
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 108,
+            "score": 1.8277752614778466
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B08",
+      "question": "Which city does Tom leave in April?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Exeter"
+      ],
+      "quotes": [
+        "In April, Tom moves from Exeter to Plymouth."
+      ],
+      "category": "time",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 1.3233060960072294
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 1.3233060960072294
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 1.3233060960072294
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 1.3233060960072294
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B08",
+      "question": "Where does Tom live just before the August move?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Plymouth"
+      ],
+      "quotes": [
+        "In August, Tom moves from Plymouth to Truro."
+      ],
+      "category": "time",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 0.7901159571149636
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 0.7901159571149636
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 0.7901159571149636
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 0.7901159571149636
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B08",
+      "question": "Where does Tom move in August?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Truro"
+      ],
+      "quotes": [
+        "In August, Tom moves from Plymouth to Truro."
+      ],
+      "category": "time",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 1.3233060960072294
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 1.3233060960072294
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 1.3233060960072294
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 1.3233060960072294
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B08",
+      "question": "Why does Tom move to Truro?",
+      "limit": 1,
+      "action": "UNKNOWN",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 0.7901159571149636
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 0.7901159571149636
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 0.7901159571149636
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 0.7901159571149636
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B08",
+      "question": "Who helps Tom carry the boxes?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Megan"
+      ],
+      "quotes": [
+        "Megan helps Tom carry the boxes."
+      ],
+      "category": "direct",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 0.7901159571149636
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 0.7901159571149636
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 0.7901159571149636
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 0.7901159571149636
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B08",
+      "question": "Where does the person Tom trusts live?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Brighton"
+      ],
+      "quotes": [
+        "Tom trusts Megan.",
+        "Megan lives in Brighton."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 1.3233060960072294
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 1.3233060960072294
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 1.3233060960072294
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 79,
+            "score": 1.3233060960072294
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "question": "Who does Captain Hill trust?",
+      "limit": 1,
+      "action": "CLARIFY",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 1.6864836213803156
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 1.6864836213803156
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 1.6864836213803156
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 1.6864836213803156
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "question": "What is Fox's full name?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Frank Hill"
+      ],
+      "quotes": [
+        "Frank Hill is also known as Fox."
+      ],
+      "category": "identity",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 1.4318236659554313
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 1.4318236659554313
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 1.4318236659554313
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 1.4318236659554313
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "question": "Who does Fox trust?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Molly"
+      ],
+      "quotes": [
+        "Frank Hill is also known as Fox.",
+        "Frank Hill trusts Molly because she checks every flight plan."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 0.9193927259817986
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 0.9193927259817986
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 0.9193927259817986
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 0.9193927259817986
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "question": "Why does Frank Hill trust Molly?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "she checks every flight plan"
+      ],
+      "quotes": [
+        "Frank Hill trusts Molly because she checks every flight plan."
+      ],
+      "category": "causal",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 1.6864836213803156
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 1.6864836213803156
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 1.6864836213803156
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 1.6864836213803156
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "question": "Where does the person Frank Hill trusts live?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Chester"
+      ],
+      "quotes": [
+        "Frank Hill trusts Molly because she checks every flight plan.",
+        "Molly lives in Chester."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 2.707205839954453
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 2.707205839954453
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 2.707205839954453
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 155,
+            "score": 2.707205839954453
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "question": "Where does Eric live?",
+      "limit": 1,
+      "action": "UNKNOWN",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B10",
+      "question": "Who owns the newspaper?",
+      "limit": 1,
+      "action": "UNKNOWN",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 1.6940196226138013
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 1.6940196226138013
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 1.6940196226138013
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 1.6940196226138013
+          }
+        ],
+        "quotes": [],
+        "exact": true,
+        "content": true,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B10",
+      "question": "Where does Green live?",
+      "limit": 1,
+      "action": "CLARIFY",
+      "values": [],
+      "quotes": [],
+      "category": "missing",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 0.9230773590992009
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 0.9230773590992009
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 0.9230773590992009
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 0.9230773590992009
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "B10",
+      "question": "Who writes under the name Robin?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Emma Green"
+      ],
+      "quotes": [
+        "Emma Green writes under the name Robin."
+      ],
+      "category": "identity",
+      "combined": {
+        "action": "ANSWER",
+        "values": [
+          "Emma",
+          "Green"
+        ],
+        "text": "Emma and Green made the report.",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 106,
+            "end": 145
+          }
+        ],
+        "reason": "graph",
+        "claims": [
+          {
+            "text": "Emma and Green made the report.",
+            "evidence": [
+              {
+                "chapter": 1,
+                "paragraph": 2,
+                "start": 106,
+                "end": 145
+              }
+            ]
+          }
+        ],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 2.9865737017675094
+          }
+        ],
+        "quotes": [
+          "Emma Green writes under the name Robin."
+        ],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "graph": {
+        "action": "ANSWER",
+        "values": [
+          "Emma",
+          "Green"
+        ],
+        "text": "Emma and Green made the report.",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 106,
+            "end": 145
+          }
+        ],
+        "reason": "graph",
+        "claims": [
+          {
+            "text": "Emma and Green made the report.",
+            "evidence": [
+              {
+                "chapter": 1,
+                "paragraph": 2,
+                "start": 106,
+                "end": 145
+              }
+            ]
+          }
+        ],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 2.9865737017675094
+          }
+        ],
+        "quotes": [
+          "Emma Green writes under the name Robin."
+        ],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "reset": {
+        "action": "ANSWER",
+        "values": [
+          "Emma",
+          "Green"
+        ],
+        "text": "Emma and Green made the report.",
+        "evidence": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 106,
+            "end": 145
+          }
+        ],
+        "reason": "graph",
+        "claims": [
+          {
+            "text": "Emma and Green made the report.",
+            "evidence": [
+              {
+                "chapter": 1,
+                "paragraph": 2,
+                "start": 106,
+                "end": 145
+              }
+            ]
+          }
+        ],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 2.9865737017675094
+          }
+        ],
+        "quotes": [
+          "Emma Green writes under the name Robin."
+        ],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 2.9865737017675094
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "id": "B10",
+      "question": "Who does Robin help?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Paul"
+      ],
+      "quotes": [
+        "Emma Green writes under the name Robin.",
+        "Emma Green helps Paul because his article needs photographs."
+      ],
+      "category": "multi",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 0.515874085667077
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 0.515874085667077
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 0.515874085667077
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 0.515874085667077
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B10",
+      "question": "Why does Emma Green help Paul?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "his article needs photographs"
+      ],
+      "quotes": [
+        "Emma Green helps Paul because his article needs photographs."
+      ],
+      "category": "causal",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 1.6940196226138013
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 1.6940196226138013
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 1.6940196226138013
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [
+          {
+            "chapter": 1,
+            "paragraph": 2,
+            "start": 11,
+            "end": 145,
+            "score": 1.6940196226138013
+          }
+        ],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "id": "B10",
+      "question": "Which city does Paul move to in September?",
+      "limit": 1,
+      "action": "ANSWER",
+      "values": [
+        "Reading"
+      ],
+      "quotes": [
+        "In September, Paul moves from London to Reading."
+      ],
+      "category": "time",
+      "combined": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "graph": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "reset": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "The visible chapters don’t establish that.",
+        "evidence": [],
+        "reason": "missing_evidence",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      },
+      "search": {
+        "action": "UNKNOWN",
+        "values": [],
+        "text": "Search results are leads only.",
+        "evidence": [],
+        "reason": "retrieval_only",
+        "claims": [],
+        "top": [],
+        "quotes": [],
+        "exact": false,
+        "content": false,
+        "recall": [
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  ]
+}

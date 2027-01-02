@@ -1,0 +1,4583 @@
+{
+  "source": "../results/regression.json",
+  "archiveSha256": "56916650c17adcc010715f4619e2fb8c9b6f83a819389974950aa95f37865fb8",
+  "candidate": "2.5 Main",
+  "controls": {
+    "reader25": "2.5 viewer",
+    "main24": "2.4 main"
+  },
+  "predictionsSha256": "522dcc89a39f7b20abb81fbda7c5877d9a75572ef00f2b069110bd645dd83dcd",
+  "summary": {
+    "events24": {
+      "total": {
+        "passages": 176,
+        "turns": 704,
+        "main24": {
+          "action": 547,
+          "values": 525,
+          "evidence": 537,
+          "content": 522,
+          "exact": 520,
+          "complete": 93,
+          "wrongAnswers": 32,
+          "falseAssertions": 7,
+          "misses": 147,
+          "evidenceOnly": 2
+        },
+        "reader25": {
+          "action": 598,
+          "values": 574,
+          "evidence": 588,
+          "content": 574,
+          "exact": 571,
+          "complete": 106,
+          "wrongAnswers": 27,
+          "falseAssertions": 3,
+          "misses": 103,
+          "evidenceOnly": 3
+        },
+        "main25": {
+          "action": 600,
+          "values": 576,
+          "evidence": 590,
+          "content": 576,
+          "exact": 573,
+          "complete": 108,
+          "wrongAnswers": 27,
+          "falseAssertions": 3,
+          "misses": 101,
+          "evidenceOnly": 3
+        },
+        "vs25": {
+          "gained": 2,
+          "lost": 0,
+          "net": 2,
+          "changed": {
+            "action": 2,
+            "values": 2,
+            "evidence": 2,
+            "any": 2
+          }
+        },
+        "vs24": {
+          "gained": 54,
+          "lost": 1,
+          "net": 53,
+          "changed": {
+            "action": 74,
+            "values": 70,
+            "evidence": 67,
+            "any": 80
+          }
+        }
+      },
+      "sets": {
+        "panel": {
+          "passages": 96,
+          "turns": 384,
+          "main24": {
+            "action": 368,
+            "values": 367,
+            "evidence": 367,
+            "content": 367,
+            "exact": 367,
+            "complete": 87,
+            "wrongAnswers": 1,
+            "falseAssertions": 0,
+            "misses": 16,
+            "evidenceOnly": 0
+          },
+          "reader25": {
+            "action": 377,
+            "values": 377,
+            "evidence": 377,
+            "content": 377,
+            "exact": 377,
+            "complete": 90,
+            "wrongAnswers": 0,
+            "falseAssertions": 0,
+            "misses": 7,
+            "evidenceOnly": 0
+          },
+          "main25": {
+            "action": 379,
+            "values": 379,
+            "evidence": 379,
+            "content": 379,
+            "exact": 379,
+            "complete": 92,
+            "wrongAnswers": 0,
+            "falseAssertions": 0,
+            "misses": 5,
+            "evidenceOnly": 0
+          },
+          "vs25": {
+            "gained": 2,
+            "lost": 0,
+            "net": 2,
+            "changed": {
+              "action": 2,
+              "values": 2,
+              "evidence": 2,
+              "any": 2
+            }
+          },
+          "vs24": {
+            "gained": 12,
+            "lost": 0,
+            "net": 12,
+            "changed": {
+              "action": 11,
+              "values": 12,
+              "evidence": 12,
+              "any": 12
+            }
+          }
+        },
+        "stress": {
+          "passages": 32,
+          "turns": 128,
+          "main24": {
+            "action": 98,
+            "values": 83,
+            "evidence": 92,
+            "content": 83,
+            "exact": 82,
+            "complete": 6,
+            "wrongAnswers": 19,
+            "falseAssertions": 4,
+            "misses": 26,
+            "evidenceOnly": 1
+          },
+          "reader25": {
+            "action": 104,
+            "values": 93,
+            "evidence": 99,
+            "content": 93,
+            "exact": 91,
+            "complete": 12,
+            "wrongAnswers": 11,
+            "falseAssertions": 0,
+            "misses": 24,
+            "evidenceOnly": 2
+          },
+          "main25": {
+            "action": 104,
+            "values": 93,
+            "evidence": 99,
+            "content": 93,
+            "exact": 91,
+            "complete": 12,
+            "wrongAnswers": 11,
+            "falseAssertions": 0,
+            "misses": 24,
+            "evidenceOnly": 2
+          },
+          "vs25": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          },
+          "vs24": {
+            "gained": 9,
+            "lost": 0,
+            "net": 9,
+            "changed": {
+              "action": 12,
+              "values": 13,
+              "evidence": 13,
+              "any": 13
+            }
+          }
+        },
+        "reserve": {
+          "passages": 48,
+          "turns": 192,
+          "main24": {
+            "action": 81,
+            "values": 75,
+            "evidence": 78,
+            "content": 72,
+            "exact": 71,
+            "complete": 0,
+            "wrongAnswers": 12,
+            "falseAssertions": 3,
+            "misses": 105,
+            "evidenceOnly": 1
+          },
+          "reader25": {
+            "action": 117,
+            "values": 104,
+            "evidence": 112,
+            "content": 104,
+            "exact": 103,
+            "complete": 4,
+            "wrongAnswers": 16,
+            "falseAssertions": 3,
+            "misses": 72,
+            "evidenceOnly": 1
+          },
+          "main25": {
+            "action": 117,
+            "values": 104,
+            "evidence": 112,
+            "content": 104,
+            "exact": 103,
+            "complete": 4,
+            "wrongAnswers": 16,
+            "falseAssertions": 3,
+            "misses": 72,
+            "evidenceOnly": 1
+          },
+          "vs25": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          },
+          "vs24": {
+            "gained": 33,
+            "lost": 1,
+            "net": 32,
+            "changed": {
+              "action": 51,
+              "values": 45,
+              "evidence": 42,
+              "any": 55
+            }
+          }
+        }
+      }
+    },
+    "examples": {
+      "total": {
+        "passages": 23,
+        "turns": 73,
+        "main24": {
+          "action": 73,
+          "values": 73,
+          "evidence": 73,
+          "content": 73,
+          "exact": 73,
+          "complete": 23,
+          "wrongAnswers": 0,
+          "falseAssertions": 0,
+          "misses": 0,
+          "evidenceOnly": 0
+        },
+        "reader25": {
+          "action": 73,
+          "values": 73,
+          "evidence": 73,
+          "content": 73,
+          "exact": 73,
+          "complete": 23,
+          "wrongAnswers": 0,
+          "falseAssertions": 0,
+          "misses": 0,
+          "evidenceOnly": 0
+        },
+        "main25": {
+          "action": 73,
+          "values": 73,
+          "evidence": 73,
+          "content": 73,
+          "exact": 73,
+          "complete": 23,
+          "wrongAnswers": 0,
+          "falseAssertions": 0,
+          "misses": 0,
+          "evidenceOnly": 0
+        },
+        "vs25": {
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "changed": {
+            "action": 0,
+            "values": 0,
+            "evidence": 0,
+            "any": 0
+          }
+        },
+        "vs24": {
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "changed": {
+            "action": 0,
+            "values": 0,
+            "evidence": 0,
+            "any": 0
+          }
+        }
+      },
+      "sets": {
+        "examples": {
+          "passages": 23,
+          "turns": 73,
+          "main24": {
+            "action": 73,
+            "values": 73,
+            "evidence": 73,
+            "content": 73,
+            "exact": 73,
+            "complete": 23,
+            "wrongAnswers": 0,
+            "falseAssertions": 0,
+            "misses": 0,
+            "evidenceOnly": 0
+          },
+          "reader25": {
+            "action": 73,
+            "values": 73,
+            "evidence": 73,
+            "content": 73,
+            "exact": 73,
+            "complete": 23,
+            "wrongAnswers": 0,
+            "falseAssertions": 0,
+            "misses": 0,
+            "evidenceOnly": 0
+          },
+          "main25": {
+            "action": 73,
+            "values": 73,
+            "evidence": 73,
+            "content": 73,
+            "exact": 73,
+            "complete": 23,
+            "wrongAnswers": 0,
+            "falseAssertions": 0,
+            "misses": 0,
+            "evidenceOnly": 0
+          },
+          "vs25": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          },
+          "vs24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          }
+        }
+      }
+    },
+    "events23": {
+      "total": {
+        "passages": 176,
+        "turns": 704,
+        "main24": {
+          "action": 582,
+          "values": 555,
+          "evidence": 566,
+          "content": 555,
+          "exact": 551,
+          "complete": 87,
+          "wrongAnswers": 46,
+          "falseAssertions": 19,
+          "misses": 103,
+          "evidenceOnly": 4
+        },
+        "reader25": {
+          "action": 582,
+          "values": 555,
+          "evidence": 566,
+          "content": 555,
+          "exact": 551,
+          "complete": 87,
+          "wrongAnswers": 46,
+          "falseAssertions": 19,
+          "misses": 103,
+          "evidenceOnly": 4
+        },
+        "main25": {
+          "action": 582,
+          "values": 555,
+          "evidence": 566,
+          "content": 555,
+          "exact": 551,
+          "complete": 87,
+          "wrongAnswers": 46,
+          "falseAssertions": 19,
+          "misses": 103,
+          "evidenceOnly": 4
+        },
+        "vs25": {
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "changed": {
+            "action": 0,
+            "values": 0,
+            "evidence": 0,
+            "any": 0
+          }
+        },
+        "vs24": {
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "changed": {
+            "action": 0,
+            "values": 0,
+            "evidence": 0,
+            "any": 0
+          }
+        }
+      },
+      "sets": {
+        "panel": {
+          "passages": 96,
+          "turns": 384,
+          "main24": {
+            "action": 341,
+            "values": 327,
+            "evidence": 334,
+            "content": 327,
+            "exact": 327,
+            "complete": 57,
+            "wrongAnswers": 21,
+            "falseAssertions": 7,
+            "misses": 36,
+            "evidenceOnly": 0
+          },
+          "reader25": {
+            "action": 341,
+            "values": 327,
+            "evidence": 334,
+            "content": 327,
+            "exact": 327,
+            "complete": 57,
+            "wrongAnswers": 21,
+            "falseAssertions": 7,
+            "misses": 36,
+            "evidenceOnly": 0
+          },
+          "main25": {
+            "action": 341,
+            "values": 327,
+            "evidence": 334,
+            "content": 327,
+            "exact": 327,
+            "complete": 57,
+            "wrongAnswers": 21,
+            "falseAssertions": 7,
+            "misses": 36,
+            "evidenceOnly": 0
+          },
+          "vs25": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          },
+          "vs24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          }
+        },
+        "stress": {
+          "passages": 32,
+          "turns": 128,
+          "main24": {
+            "action": 93,
+            "values": 89,
+            "evidence": 91,
+            "content": 89,
+            "exact": 88,
+            "complete": 13,
+            "wrongAnswers": 9,
+            "falseAssertions": 5,
+            "misses": 30,
+            "evidenceOnly": 1
+          },
+          "reader25": {
+            "action": 93,
+            "values": 89,
+            "evidence": 91,
+            "content": 89,
+            "exact": 88,
+            "complete": 13,
+            "wrongAnswers": 9,
+            "falseAssertions": 5,
+            "misses": 30,
+            "evidenceOnly": 1
+          },
+          "main25": {
+            "action": 93,
+            "values": 89,
+            "evidence": 91,
+            "content": 89,
+            "exact": 88,
+            "complete": 13,
+            "wrongAnswers": 9,
+            "falseAssertions": 5,
+            "misses": 30,
+            "evidenceOnly": 1
+          },
+          "vs25": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          },
+          "vs24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          }
+        },
+        "reserve": {
+          "passages": 48,
+          "turns": 192,
+          "main24": {
+            "action": 148,
+            "values": 139,
+            "evidence": 141,
+            "content": 139,
+            "exact": 136,
+            "complete": 17,
+            "wrongAnswers": 16,
+            "falseAssertions": 7,
+            "misses": 37,
+            "evidenceOnly": 3
+          },
+          "reader25": {
+            "action": 148,
+            "values": 139,
+            "evidence": 141,
+            "content": 139,
+            "exact": 136,
+            "complete": 17,
+            "wrongAnswers": 16,
+            "falseAssertions": 7,
+            "misses": 37,
+            "evidenceOnly": 3
+          },
+          "main25": {
+            "action": 148,
+            "values": 139,
+            "evidence": 141,
+            "content": 139,
+            "exact": 136,
+            "complete": 17,
+            "wrongAnswers": 16,
+            "falseAssertions": 7,
+            "misses": 37,
+            "evidenceOnly": 3
+          },
+          "vs25": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          },
+          "vs24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          }
+        }
+      }
+    },
+    "legacy": {
+      "total": {
+        "passages": 326,
+        "turns": 1370,
+        "main24": {
+          "action": 1045,
+          "values": 1060,
+          "evidence": 1049,
+          "content": 1004,
+          "exact": 994,
+          "complete": 188,
+          "wrongAnswers": 10,
+          "falseAssertions": 3,
+          "misses": 304,
+          "evidenceOnly": 10
+        },
+        "reader25": {
+          "action": 1045,
+          "values": 1060,
+          "evidence": 1049,
+          "content": 1004,
+          "exact": 994,
+          "complete": 188,
+          "wrongAnswers": 10,
+          "falseAssertions": 3,
+          "misses": 304,
+          "evidenceOnly": 10
+        },
+        "main25": {
+          "action": 1045,
+          "values": 1060,
+          "evidence": 1049,
+          "content": 1004,
+          "exact": 994,
+          "complete": 188,
+          "wrongAnswers": 10,
+          "falseAssertions": 3,
+          "misses": 304,
+          "evidenceOnly": 10
+        },
+        "vs25": {
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "changed": {
+            "action": 1,
+            "values": 0,
+            "evidence": 0,
+            "any": 1
+          }
+        },
+        "vs24": {
+          "gained": 0,
+          "lost": 0,
+          "net": 0,
+          "changed": {
+            "action": 0,
+            "values": 0,
+            "evidence": 0,
+            "any": 0
+          }
+        }
+      },
+      "sets": {
+        "blind": {
+          "passages": 60,
+          "turns": 300,
+          "main24": {
+            "action": 300,
+            "values": 300,
+            "evidence": 300,
+            "content": 300,
+            "exact": 300,
+            "complete": 60,
+            "wrongAnswers": 0,
+            "falseAssertions": 0,
+            "misses": 0,
+            "evidenceOnly": 0
+          },
+          "reader25": {
+            "action": 300,
+            "values": 300,
+            "evidence": 300,
+            "content": 300,
+            "exact": 300,
+            "complete": 60,
+            "wrongAnswers": 0,
+            "falseAssertions": 0,
+            "misses": 0,
+            "evidenceOnly": 0
+          },
+          "main25": {
+            "action": 300,
+            "values": 300,
+            "evidence": 300,
+            "content": 300,
+            "exact": 300,
+            "complete": 60,
+            "wrongAnswers": 0,
+            "falseAssertions": 0,
+            "misses": 0,
+            "evidenceOnly": 0
+          },
+          "vs25": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          },
+          "vs24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          }
+        },
+        "stress": {
+          "passages": 96,
+          "turns": 288,
+          "main24": {
+            "action": 248,
+            "values": 250,
+            "evidence": 249,
+            "content": 248,
+            "exact": 247,
+            "complete": 63,
+            "wrongAnswers": 3,
+            "falseAssertions": 3,
+            "misses": 35,
+            "evidenceOnly": 1
+          },
+          "reader25": {
+            "action": 248,
+            "values": 250,
+            "evidence": 249,
+            "content": 248,
+            "exact": 247,
+            "complete": 63,
+            "wrongAnswers": 3,
+            "falseAssertions": 3,
+            "misses": 35,
+            "evidenceOnly": 1
+          },
+          "main25": {
+            "action": 248,
+            "values": 250,
+            "evidence": 249,
+            "content": 248,
+            "exact": 247,
+            "complete": 63,
+            "wrongAnswers": 3,
+            "falseAssertions": 3,
+            "misses": 35,
+            "evidenceOnly": 1
+          },
+          "vs25": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          },
+          "vs24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          }
+        },
+        "conversation": {
+          "passages": 60,
+          "turns": 300,
+          "main24": {
+            "action": 152,
+            "values": 162,
+            "evidence": 161,
+            "content": 151,
+            "exact": 150,
+            "complete": 11,
+            "wrongAnswers": 1,
+            "falseAssertions": 0,
+            "misses": 137,
+            "evidenceOnly": 1
+          },
+          "reader25": {
+            "action": 152,
+            "values": 162,
+            "evidence": 161,
+            "content": 151,
+            "exact": 150,
+            "complete": 11,
+            "wrongAnswers": 1,
+            "falseAssertions": 0,
+            "misses": 137,
+            "evidenceOnly": 1
+          },
+          "main25": {
+            "action": 152,
+            "values": 162,
+            "evidence": 161,
+            "content": 151,
+            "exact": 150,
+            "complete": 11,
+            "wrongAnswers": 1,
+            "falseAssertions": 0,
+            "misses": 137,
+            "evidenceOnly": 1
+          },
+          "vs25": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 1,
+              "values": 0,
+              "evidence": 0,
+              "any": 1
+            }
+          },
+          "vs24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          }
+        },
+        "travel": {
+          "passages": 60,
+          "turns": 150,
+          "main24": {
+            "action": 140,
+            "values": 140,
+            "evidence": 140,
+            "content": 140,
+            "exact": 140,
+            "complete": 51,
+            "wrongAnswers": 0,
+            "falseAssertions": 0,
+            "misses": 10,
+            "evidenceOnly": 0
+          },
+          "reader25": {
+            "action": 140,
+            "values": 140,
+            "evidence": 140,
+            "content": 140,
+            "exact": 140,
+            "complete": 51,
+            "wrongAnswers": 0,
+            "falseAssertions": 0,
+            "misses": 10,
+            "evidenceOnly": 0
+          },
+          "main25": {
+            "action": 140,
+            "values": 140,
+            "evidence": 140,
+            "content": 140,
+            "exact": 140,
+            "complete": 51,
+            "wrongAnswers": 0,
+            "falseAssertions": 0,
+            "misses": 10,
+            "evidenceOnly": 0
+          },
+          "vs25": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          },
+          "vs24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          }
+        },
+        "archive": {
+          "passages": 50,
+          "turns": 332,
+          "main24": {
+            "action": 205,
+            "values": 208,
+            "evidence": 199,
+            "content": 165,
+            "exact": 157,
+            "complete": 3,
+            "wrongAnswers": 6,
+            "falseAssertions": 0,
+            "misses": 122,
+            "evidenceOnly": 8
+          },
+          "reader25": {
+            "action": 205,
+            "values": 208,
+            "evidence": 199,
+            "content": 165,
+            "exact": 157,
+            "complete": 3,
+            "wrongAnswers": 6,
+            "falseAssertions": 0,
+            "misses": 122,
+            "evidenceOnly": 8
+          },
+          "main25": {
+            "action": 205,
+            "values": 208,
+            "evidence": 199,
+            "content": 165,
+            "exact": 157,
+            "complete": 3,
+            "wrongAnswers": 6,
+            "falseAssertions": 0,
+            "misses": 122,
+            "evidenceOnly": 8
+          },
+          "vs25": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          },
+          "vs24": {
+            "gained": 0,
+            "lost": 0,
+            "net": 0,
+            "changed": {
+              "action": 0,
+              "values": 0,
+              "evidence": 0,
+              "any": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "changes": [
+    {
+      "group": "events24",
+      "set": "panel",
+      "id": "P07-c",
+      "turn": 3,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said that Paul and Fran helped Hugo?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Nick"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "June",
+          "Nick"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Nick"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Nick"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "panel",
+      "id": "P09-a",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "In Mira’s account, who helped Hope?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "panel",
+      "id": "P09-a",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "In Len’s account, who helped Hope?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Carl"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Carl"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Carl"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "panel",
+      "id": "P09-a",
+      "turn": 3,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said that Dean helped Hope?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Mira"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Mira"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Mira"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "panel",
+      "id": "P09-b",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "In Mira’s account, who helped Hope?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Carl"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Carl"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Carl"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "panel",
+      "id": "P09-b",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "In Len’s account, who helped Hope?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "panel",
+      "id": "P09-b",
+      "turn": 3,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said that Dean helped Hope?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Len"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Len"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Len"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "panel",
+      "id": "P09-c",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "In Mira’s account, who helped Hope?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "panel",
+      "id": "P09-c",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "In Len’s account, who helped Hope?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "panel",
+      "id": "P09-c",
+      "turn": 3,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said that Dean helped Hope?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Len",
+          "Mira"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Len",
+          "Mira"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Len",
+          "Mira"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "panel",
+      "id": "P09-c",
+      "turn": 4,
+      "vs25": "gain",
+      "vs24": "gain",
+      "question": "Who helped Hope?",
+      "category": "actual",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Carl"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Carl"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "panel",
+      "id": "P09-d",
+      "turn": 4,
+      "vs25": "gain",
+      "vs24": "gain",
+      "question": "Who helped Hope?",
+      "category": "actual",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Dean"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S01-a",
+      "turn": 4,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said that Joe had reported that Cara helped Bev?",
+      "category": "speaker",
+      "gold": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Alma"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S01-b",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said that Cara had reported that Joe helped Bev?",
+      "category": "speaker",
+      "gold": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Alma"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S01-b",
+      "turn": 4,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said that Joe had reported that Cara helped Bev?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Alma"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Alma",
+          "Cara"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Alma"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Alma"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S01-c",
+      "turn": 4,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said that Joe had reported that Cara helped Bev?",
+      "category": "speaker",
+      "gold": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Alma",
+          "Ike"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S01-d",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said that Cara had reported that Joe helped Bev?",
+      "category": "speaker",
+      "gold": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Ike"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S04-c",
+      "turn": 4,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "According to Lily, who helped Megan?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Will"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Will"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Will"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S07-a",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who said that Andy helped Shane?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Kelly"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Vic"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S07-b",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said that Andy helped Shane?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Vic"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Vic"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Vic"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S08-a",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said that Jude had claimed that Tara helped Ollie?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Bea"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Bea"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Bea"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S08-a",
+      "turn": 3,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who did Bea say helped Ollie in her final statement?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Bea"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Bea"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Bea"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S08-b",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said that Jude had claimed that Tara helped Ollie?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Hugh"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Hugh"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Hugh"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S08-b",
+      "turn": 3,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who did Bea say helped Ollie in her final statement?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Tara",
+          "Bea"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Tara"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "stress",
+      "id": "S08-d",
+      "turn": 3,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who did Bea say helped Ollie in her final statement?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Jude"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Jude",
+          "Tara"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R01-a",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke about the crates?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Ada"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Ada"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Ada"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R01-b",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke about the crates?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Ben"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Ben"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Ben"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R01-b",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who did the speaker say had helped Rina carry the crates?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Ada",
+          "Ben"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Ben"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Ada"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Ada"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R01-c",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke about the crates?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Cole"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Cole"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Cole"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R01-c",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who did the speaker say had helped Rina carry the crates?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Ben"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Cole"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Ben"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Ben"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R01-d",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke about the crates?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Ada"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Ada"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Ada"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R02-a",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who made the joint statement?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Mina",
+          "Ravi"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Mina",
+          "Ravi"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Mina",
+          "Ravi"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R02-a",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "According to the joint statement, who helped with the costumes?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Jo"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Mina",
+          "Ravi"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Mina",
+          "Ravi"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R02-b",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who made the joint statement?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Jo",
+          "Tess"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Jo",
+          "Tess"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Jo",
+          "Tess"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R02-b",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "According to the joint statement, who helped with the costumes?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Mina",
+          "Tess"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Jo",
+          "Tess"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Jo",
+          "Tess"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R02-c",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who made the joint statement?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Ravi",
+          "Tess",
+          "Jo"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Jo",
+          "Ravi",
+          "Tess"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Jo",
+          "Ravi",
+          "Tess"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R02-c",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "According to the joint statement, who helped with the costumes?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Mina"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Jo",
+          "Ravi",
+          "Tess"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Jo",
+          "Ravi",
+          "Tess"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R02-d",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who made the joint statement?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Mina",
+          "Jo"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R03-a",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke directly to Bram?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Levi"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Levi"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Levi"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R03-b",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke directly to Bram?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Jaya"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Jaya"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Jaya"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R03-c",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke directly to Bram?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Nina"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Nina"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Nina"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R03-d",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke directly to Bram?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Owen"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Owen"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Owen"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R04-a",
+      "turn": 4,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said the shelves were too heavy?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Dax"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Dax"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Dax"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R04-b",
+      "turn": 4,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who said the shelves were too heavy?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Dax",
+          "Eli"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R04-c",
+      "turn": 4,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said the shelves were too heavy?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Eli",
+          "Zoe"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Eli",
+          "Zoe"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Eli",
+          "Zoe"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R04-d",
+      "turn": 4,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who said the shelves were too heavy?",
+      "category": "speaker",
+      "gold": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R05-a",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who gave the account of the rescue?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Uma"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R05-b",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who gave the account of the rescue?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Kit"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Kit"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Kit"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R05-c",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who gave the account of the rescue?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Sol"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R05-d",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who gave the account of the rescue?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Gem"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R07-a",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke first?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Finn"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Finn"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Finn"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R07-a",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who did the first speaker say had helped Maya pack?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Finn"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Finn",
+          "Rory"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Finn"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Finn"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R07-a",
+      "turn": 3,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who did the person replying say had helped Maya pack?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Skye",
+          "Rory"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Finn",
+          "Rory"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Finn",
+          "Rory"
+        ],
+        "sentences": [
+          1,
+          2
+        ],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R07-b",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke first?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Skye"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Skye"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Skye"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R07-b",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who did the first speaker say had helped Maya pack?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Rory"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Skye"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Rory"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Rory"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R07-b",
+      "turn": 3,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who did the person replying say had helped Maya pack?",
+      "category": "actor_report",
+      "gold": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Skye"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Skye"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R07-c",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke first?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Skye"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Skye"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Skye"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R07-c",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who did the first speaker say had helped Maya pack?",
+      "category": "actor_report",
+      "gold": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Gail"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R07-c",
+      "turn": 3,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who did the person replying say had helped Maya pack?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Finn",
+          "Rory"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Gail"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Gail"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R07-d",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke first?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Gail"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Gail"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Gail"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R07-d",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who did the first speaker say had helped Maya pack?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Finn",
+          "Gail"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Rory"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R07-d",
+      "turn": 3,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who did the person replying say had helped Maya pack?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Skye"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Rory"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Rory"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R08-a",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke to the coach?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Leah"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Leah"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Leah"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R08-a",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who did the coach hear had helped Ivo train?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Bea",
+          "Leah"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Leah"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R08-b",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who spoke to the coach?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Bea"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Bea",
+          "Nico"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Bea",
+          "Nico"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R08-b",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "loss",
+      "question": "Who did the coach hear had helped Ivo train?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Bea"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      "main24": {
+        "action": "ANSWER",
+        "values": [
+          "Bea"
+        ],
+        "sentences": [
+          2
+        ],
+        "exact": true
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R08-c",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who spoke to the coach?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Bea",
+          "Leah"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R08-d",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke to the coach?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Otis"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Otis"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Otis"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R10-a",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke to the librarian?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Uma"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Uma"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Uma"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R10-a",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who did the speaker say had helped with the books?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Zoe"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Uma"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Uma"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R10-b",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke to the librarian?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Zoe"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Zoe"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Zoe"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R10-b",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who did the speaker say had helped with the books?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Zoe"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Hugo",
+          "Uma"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Hugo",
+          "Uma"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R10-c",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who spoke to the librarian?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Hugo"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R10-c",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "changed",
+      "question": "Who did the speaker say had helped with the books?",
+      "category": "actor_report",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Uma",
+          "Hugo"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R10-d",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who spoke to the librarian?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Ash"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Ash"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Ash"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R10-d",
+      "turn": 2,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who did the speaker say had helped with the books?",
+      "category": "actor_report",
+      "gold": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      },
+      "main25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R12-a",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who briefed the captain?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Tara"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Tara"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Tara"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R12-b",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who briefed the captain?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Vic",
+          "Saul"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Saul",
+          "Vic"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Saul",
+          "Vic"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R12-c",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who briefed the captain?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Noel"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Noel"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Noel"
+        ],
+        "sentences": [
+          1
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "events24",
+      "set": "reserve",
+      "id": "R12-d",
+      "turn": 1,
+      "vs25": "same",
+      "vs24": "gain",
+      "question": "Who briefed the captain?",
+      "category": "speaker",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Saul"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      "main24": {
+        "action": "UNSUPPORTED",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "ANSWER",
+        "values": [
+          "Saul"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": true
+      },
+      "main25": {
+        "action": "ANSWER",
+        "values": [
+          "Saul"
+        ],
+        "sentences": [
+          3
+        ],
+        "exact": true
+      }
+    },
+    {
+      "group": "legacy",
+      "set": "conversation",
+      "id": "independent-034",
+      "turn": 3,
+      "vs25": "changed",
+      "vs24": "same",
+      "question": "And who helps the person you just mentioned?",
+      "category": "followup",
+      "gold": {
+        "action": "ANSWER",
+        "values": [
+          "Grant"
+        ],
+        "sentences": [
+          1,
+          3,
+          5
+        ]
+      },
+      "main24": {
+        "action": "CLARIFY",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "reader25": {
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      },
+      "main25": {
+        "action": "CLARIFY",
+        "values": [],
+        "sentences": [],
+        "exact": false
+      }
+    }
+  ]
+}

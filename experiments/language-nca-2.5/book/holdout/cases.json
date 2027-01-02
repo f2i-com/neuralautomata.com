@@ -1,0 +1,744 @@
+[
+  {
+    "id": "B01",
+    "text": "Chapter 1\n\nThe ferry leaves before dawn. Captain Helen Ward owns the ferry. The crew calls Helen Ward Nell. Helen Ward trusts Owen.\n\nChapter 2\n\nOwen lives in Dover. Owen helps Iris because her fishing net is torn. By noon the net is back in the water.",
+    "turns": [
+      {
+        "question": "Which captain does the crew call Nell?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Helen Ward"
+        ],
+        "quotes": [
+          "Captain Helen Ward owns the ferry.",
+          "The crew calls Helen Ward Nell."
+        ],
+        "category": "identity"
+      },
+      {
+        "question": "Who owns the ferry?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Helen Ward"
+        ],
+        "quotes": [
+          "Captain Helen Ward owns the ferry."
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Who does Nell trust?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Owen"
+        ],
+        "quotes": [
+          "The crew calls Helen Ward Nell.",
+          "Helen Ward trusts Owen."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "Why does Owen help Iris?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "her fishing net is torn"
+        ],
+        "quotes": [
+          "Owen helps Iris because her fishing net is torn."
+        ],
+        "category": "causal"
+      },
+      {
+        "question": "Where does the person Helen Ward trusts live?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Dover"
+        ],
+        "quotes": [
+          "Helen Ward trusts Owen.",
+          "Owen lives in Dover."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "Where does Iris live?",
+        "limit": 1,
+        "action": "UNKNOWN",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      }
+    ]
+  },
+  {
+    "id": "B02",
+    "text": "Chapter 1\n\nIn March, Miles lives in York. Miles owns a cello. The spring concerts end early.\n\nChapter 2\n\nIn June, Miles moves from York to Leeds. In Leeds, Miles helps Ruth.\n\nChapter 3\n\nIn October, Miles moves from Leeds to Durham because his orchestra needs him there. Ruth stays in Leeds.",
+    "turns": [
+      {
+        "question": "Where did Miles live before moving to Leeds?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "York"
+        ],
+        "quotes": [
+          "In June, Miles moves from York to Leeds."
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Which city did Miles move to in June?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Leeds"
+        ],
+        "quotes": [
+          "In June, Miles moves from York to Leeds."
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Who does Ruth trust?",
+        "limit": 1,
+        "action": "UNKNOWN",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      },
+      {
+        "question": "Who does Miles help in Leeds?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Ruth"
+        ],
+        "quotes": [
+          "In Leeds, Miles helps Ruth."
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Which city does the cello owner move to in October?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Durham"
+        ],
+        "quotes": [
+          "Miles owns a cello.",
+          "In October, Miles moves from Leeds to Durham because his orchestra needs him there."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "Why does Miles move to Durham?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "his orchestra needs him there"
+        ],
+        "quotes": [
+          "In October, Miles moves from Leeds to Durham because his orchestra needs him there."
+        ],
+        "category": "causal"
+      }
+    ]
+  },
+  {
+    "id": "B03",
+    "text": "Chapter 1\n\nAlice Bell and Grace Bell run the night market together. Alice Bell owns the lantern stall. Grace Bell owns the tea stall. Alice Bell trusts Peter.\n\nChapter 2\n\nGrace Bell trusts Joan. Joan lives in Bath. Peter lives in Wells. The market closes at midnight.",
+    "turns": [
+      {
+        "question": "Who owns the night market?",
+        "limit": 1,
+        "action": "UNKNOWN",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      },
+      {
+        "question": "Who does Bell trust?",
+        "limit": 1,
+        "action": "CLARIFY",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      },
+      {
+        "question": "Who does Grace Bell trust?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Joan"
+        ],
+        "quotes": [
+          "Grace Bell trusts Joan."
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where does the person Grace Bell trusts live?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Bath"
+        ],
+        "quotes": [
+          "Grace Bell trusts Joan.",
+          "Joan lives in Bath."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "Who does the owner of the lantern stall trust?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Peter"
+        ],
+        "quotes": [
+          "Alice Bell owns the lantern stall.",
+          "Alice Bell trusts Peter."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "In which city does Peter live?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Wells"
+        ],
+        "quotes": [
+          "Peter lives in Wells."
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "B04",
+    "text": "Chapter 1\n\nProfessor David Moss lives in Bristol. His students call David Moss Finch. David Moss owns a telescope.\n\nChapter 2\n\nA winter storm shakes the observatory. Lucy helps David Moss because the telescope needs repairs. Lucy trusts Aaron.\n\nChapter 3\n\nAaron lives in Cardiff. The stars are clear again by Friday.",
+    "turns": [
+      {
+        "question": "What nickname do the students use for David Moss?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Finch"
+        ],
+        "quotes": [
+          "His students call David Moss Finch."
+        ],
+        "category": "identity"
+      },
+      {
+        "question": "What does Finch own?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "telescope"
+        ],
+        "quotes": [
+          "His students call David Moss Finch.",
+          "David Moss owns a telescope."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "Who helps David Moss?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Lucy"
+        ],
+        "quotes": [
+          "Lucy helps David Moss because the telescope needs repairs."
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Why does Lucy help David Moss?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "the telescope needs repairs"
+        ],
+        "quotes": [
+          "Lucy helps David Moss because the telescope needs repairs."
+        ],
+        "category": "causal"
+      },
+      {
+        "question": "Where does the person Lucy trusts live?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Cardiff"
+        ],
+        "quotes": [
+          "Lucy trusts Aaron.",
+          "Aaron lives in Cardiff."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "Where does Lucy live?",
+        "limit": 1,
+        "action": "UNKNOWN",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      }
+    ]
+  },
+  {
+    "id": "B05",
+    "text": "Chapter 1\n\nAt the start of winter, Beth lives in Derby. Beth owns a bakery. Beth trusts Colin.\n\nChapter 2\n\nIn January, Beth moves from Derby to Lincoln because the rent is lower there. Colin helps Beth unpack the ovens. In February, Colin moves from Derby to Hull.",
+    "turns": [
+      {
+        "question": "Who does Colin trust?",
+        "limit": 1,
+        "action": "UNKNOWN",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      },
+      {
+        "question": "Where does Beth live at the start of winter?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Derby"
+        ],
+        "quotes": [
+          "At the start of winter, Beth lives in Derby."
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Where does Beth move in January?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Lincoln"
+        ],
+        "quotes": [
+          "In January, Beth moves from Derby to Lincoln because the rent is lower there."
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Why does Beth move to Lincoln?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "the rent is lower there"
+        ],
+        "quotes": [
+          "In January, Beth moves from Derby to Lincoln because the rent is lower there."
+        ],
+        "category": "causal"
+      },
+      {
+        "question": "Where does the person Beth trusts move in February?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Hull"
+        ],
+        "quotes": [
+          "Beth trusts Colin.",
+          "In February, Colin moves from Derby to Hull."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "Who helps Beth unpack the ovens?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Colin"
+        ],
+        "quotes": [
+          "Colin helps Beth unpack the ovens."
+        ],
+        "category": "direct"
+      }
+    ]
+  },
+  {
+    "id": "B06",
+    "text": "Chapter 1\n\nTwo brothers share a workshop by the canal. James Reed owns the lathe. Henry Reed owns the drill. The neighbors call Henry Reed Hank.\n\nChapter 2\n\nJames Reed helps Edith because her gate is broken. Henry Reed helps Will. Will lives in Norwich.",
+    "turns": [
+      {
+        "question": "Who does Reed help?",
+        "limit": 1,
+        "action": "CLARIFY",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      },
+      {
+        "question": "What is Hank's full name?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Henry Reed"
+        ],
+        "quotes": [
+          "The neighbors call Henry Reed Hank."
+        ],
+        "category": "identity"
+      },
+      {
+        "question": "Which tool does Hank own?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "drill"
+        ],
+        "quotes": [
+          "Henry Reed owns the drill.",
+          "The neighbors call Henry Reed Hank."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "Which city is the workshop in?",
+        "limit": 1,
+        "action": "UNKNOWN",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      },
+      {
+        "question": "Why does James Reed help Edith?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "her gate is broken"
+        ],
+        "quotes": [
+          "James Reed helps Edith because her gate is broken."
+        ],
+        "category": "causal"
+      },
+      {
+        "question": "Where does the person Henry Reed helps live?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Norwich"
+        ],
+        "quotes": [
+          "Henry Reed helps Will.",
+          "Will lives in Norwich."
+        ],
+        "category": "multi"
+      }
+    ]
+  },
+  {
+    "id": "B07",
+    "text": "Chapter 1\n\nMayor Rose King opens the garden show. The gardeners call Rose King Red. Rose King trusts Martin.\n\nChapter 2\n\nMartin owns a greenhouse. Martin helps Sally because her seedlings need shelter.\n\nChapter 3\n\nSally lives in Oxford. Sally trusts June. The first flowers appear in May.",
+    "turns": [
+      {
+        "question": "Which mayor goes by Red?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Rose King"
+        ],
+        "quotes": [
+          "Mayor Rose King opens the garden show.",
+          "The gardeners call Rose King Red."
+        ],
+        "category": "identity"
+      },
+      {
+        "question": "Who does Red trust?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Martin"
+        ],
+        "quotes": [
+          "The gardeners call Rose King Red.",
+          "Rose King trusts Martin."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "What does Martin own?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "greenhouse"
+        ],
+        "quotes": [
+          "Martin owns a greenhouse."
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Why does Martin help Sally?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "her seedlings need shelter"
+        ],
+        "quotes": [
+          "Martin helps Sally because her seedlings need shelter."
+        ],
+        "category": "causal"
+      },
+      {
+        "question": "Where does the person Martin helps live?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Oxford"
+        ],
+        "quotes": [
+          "Martin helps Sally because her seedlings need shelter.",
+          "Sally lives in Oxford."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "Who owns the garden show grounds?",
+        "limit": 1,
+        "action": "UNKNOWN",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      }
+    ]
+  },
+  {
+    "id": "B08",
+    "text": "Chapter 1\n\nAt first, Tom lives in Exeter. Tom trusts Megan. Megan owns a piano.\n\nChapter 2\n\nIn April, Tom moves from Exeter to Plymouth. Megan helps Tom carry the boxes.\n\nChapter 3\n\nIn August, Tom moves from Plymouth to Truro. Megan lives in Brighton. The piano is still in tune.",
+    "turns": [
+      {
+        "question": "Which city does Tom leave in April?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Exeter"
+        ],
+        "quotes": [
+          "In April, Tom moves from Exeter to Plymouth."
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Where does Tom live just before the August move?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Plymouth"
+        ],
+        "quotes": [
+          "In August, Tom moves from Plymouth to Truro."
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Where does Tom move in August?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Truro"
+        ],
+        "quotes": [
+          "In August, Tom moves from Plymouth to Truro."
+        ],
+        "category": "time"
+      },
+      {
+        "question": "Why does Tom move to Truro?",
+        "limit": 1,
+        "action": "UNKNOWN",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      },
+      {
+        "question": "Who helps Tom carry the boxes?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Megan"
+        ],
+        "quotes": [
+          "Megan helps Tom carry the boxes."
+        ],
+        "category": "direct"
+      },
+      {
+        "question": "Where does the person Tom trusts live?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Brighton"
+        ],
+        "quotes": [
+          "Tom trusts Megan.",
+          "Megan lives in Brighton."
+        ],
+        "category": "multi"
+      }
+    ]
+  },
+  {
+    "id": "B09",
+    "text": "Chapter 1\n\nThe two pilots sign the log at sunrise. Captain Jane Hill owns the glider. Captain Frank Hill owns the biplane. Frank Hill is also known as Fox.\n\nChapter 2\n\nJane Hill trusts Eric. Frank Hill trusts Molly because she checks every flight plan. Molly lives in Chester.",
+    "turns": [
+      {
+        "question": "Who does Captain Hill trust?",
+        "limit": 1,
+        "action": "CLARIFY",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      },
+      {
+        "question": "What is Fox's full name?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Frank Hill"
+        ],
+        "quotes": [
+          "Frank Hill is also known as Fox."
+        ],
+        "category": "identity"
+      },
+      {
+        "question": "Who does Fox trust?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Molly"
+        ],
+        "quotes": [
+          "Frank Hill is also known as Fox.",
+          "Frank Hill trusts Molly because she checks every flight plan."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "Why does Frank Hill trust Molly?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "she checks every flight plan"
+        ],
+        "quotes": [
+          "Frank Hill trusts Molly because she checks every flight plan."
+        ],
+        "category": "causal"
+      },
+      {
+        "question": "Where does the person Frank Hill trusts live?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Chester"
+        ],
+        "quotes": [
+          "Frank Hill trusts Molly because she checks every flight plan.",
+          "Molly lives in Chester."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "Where does Eric live?",
+        "limit": 1,
+        "action": "UNKNOWN",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      }
+    ]
+  },
+  {
+    "id": "B10",
+    "text": "Chapter 1\n\nTwo sisters print a neighborhood paper. Kate Green owns the press. Emma Green owns the camera. Emma Green writes under the name Robin.\n\nChapter 2\n\nKate Green lives in London. Emma Green lives in Cambridge. Emma Green helps Paul because his article needs photographs.\n\nChapter 3\n\nIn September, Paul moves from London to Reading. Paul trusts Kate Green. The autumn issue sells out.",
+    "turns": [
+      {
+        "question": "Who owns the newspaper?",
+        "limit": 1,
+        "action": "UNKNOWN",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      },
+      {
+        "question": "Where does Green live?",
+        "limit": 1,
+        "action": "CLARIFY",
+        "values": [],
+        "quotes": [],
+        "category": "missing"
+      },
+      {
+        "question": "Who writes under the name Robin?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Emma Green"
+        ],
+        "quotes": [
+          "Emma Green writes under the name Robin."
+        ],
+        "category": "identity"
+      },
+      {
+        "question": "Who does Robin help?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Paul"
+        ],
+        "quotes": [
+          "Emma Green writes under the name Robin.",
+          "Emma Green helps Paul because his article needs photographs."
+        ],
+        "category": "multi"
+      },
+      {
+        "question": "Why does Emma Green help Paul?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "his article needs photographs"
+        ],
+        "quotes": [
+          "Emma Green helps Paul because his article needs photographs."
+        ],
+        "category": "causal"
+      },
+      {
+        "question": "Which city does Paul move to in September?",
+        "limit": 1,
+        "action": "ANSWER",
+        "values": [
+          "Reading"
+        ],
+        "quotes": [
+          "In September, Paul moves from London to Reading."
+        ],
+        "category": "time"
+      }
+    ]
+  }
+]

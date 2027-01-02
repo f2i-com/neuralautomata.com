@@ -1,0 +1,3751 @@
+{
+  "startedUtc": "2027-01-02T08:15:39.275Z",
+  "device": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "logicalCpus": 32,
+    "ramBytes": 203629244416,
+    "node": "v24.19.0",
+    "v8": "13.6.233.17-node.51"
+  },
+  "method": {
+    "fixture": "Generated texts use ten chapters and exact whitespace word targets. One in twenty six-word filler paragraphs (low) or every such paragraph (high) contains a relation with distinct distractor names. Both novels use the verified local editions with the four kit markers inserted.",
+    "cold": "Three sequential fresh Node processes per configuration. performance.now times awaited importBook dispatch in milliseconds. Excludes source construction, process startup, module loading and session creation. One GC before the timer. In-memory store, no browser, disk persistence or worker messaging.",
+    "warm": "In each process ask one direct and one two-hop Orla question as priming, then alternate the same pair five times. Time entire combined askBook dispatch through the final chapter. First ask includes lazy preparation. No priming observations enter the 30 warm measurements.",
+    "scoring": "Values require ANSWER and the exact expected values. Exact also requires every expected UTF-16 citation span in order, with no extras. Repeated marker questions measure latency and retention, not independent novel comprehension.",
+    "distribution": "Median averages the two central values for even sample sizes. p95 uses nearest rank and is the maximum for three observations.",
+    "memory": "Bytes for process RSS, heap used and external memory sampled before import, after import and after the measured queries. Peak RSS is process.resourceUsage().maxRSS through the last query, converted from KiB. It includes the Node process and fixture preparation. Index size estimates the V8 serialization of committed chapter records and metadata excluding source text, query cache and model. No on-disk database size measured."
+  },
+  "results": [
+    {
+      "size": 1000,
+      "density": "low",
+      "corpus": {
+        "sha256": "aed311e3c857ec47f9ef9de206a4a189a3caaabb3ced723139bb2c886b34eeaa",
+        "whitespaceWords": 1000,
+        "indexedWords": 1000,
+        "utf8Bytes": 6607,
+        "chapters": 10,
+        "paragraphs": 180,
+        "distractors": 8,
+        "indexV8Bytes": 26408
+      },
+      "coldImportMs": {
+        "n": 3,
+        "median": 126.386,
+        "p95": 131.901
+      },
+      "firstAsk": {
+        "ms": {
+          "n": 3,
+          "median": 239.014,
+          "p95": 243.629
+        },
+        "values": 3,
+        "exact": 3
+      },
+      "warm": {
+        "ms": {
+          "n": 30,
+          "median": 6.281,
+          "p95": 7.094
+        },
+        "values": 30,
+        "exact": 30
+      },
+      "direct": {
+        "ms": {
+          "n": 15,
+          "median": 6.274,
+          "p95": 7.146
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "twoHop": {
+        "ms": {
+          "n": 15,
+          "median": 6.291,
+          "p95": 6.733
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "peakRssBytes": {
+        "n": 3,
+        "median": 86360064,
+        "p95": 87355392
+      },
+      "samples": [
+        {
+          "coldMs": 131.901,
+          "priming": [
+            {
+              "ms": 239.014,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.004,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.146,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.453,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.094,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.733,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.135,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.458,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.229,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.171,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.288,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.039,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 65687552,
+            "heapUsed": 4828200,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 67174400,
+            "heapUsed": 5998520,
+            "external": 2360689
+          },
+          "warm": {
+            "rss": 84561920,
+            "heapUsed": 13630088,
+            "external": 2736522
+          },
+          "peakRssBytes": 86151168
+        },
+        {
+          "coldMs": 113.149,
+          "priming": [
+            {
+              "ms": 243.629,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.379,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.004,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.359,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.442,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.442,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.992,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.085,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.771,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.291,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.009,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.912,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 65724416,
+            "heapUsed": 4828200,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 67252224,
+            "heapUsed": 5961096,
+            "external": 2360689
+          },
+          "warm": {
+            "rss": 84713472,
+            "heapUsed": 13510336,
+            "external": 2731722
+          },
+          "peakRssBytes": 86360064
+        },
+        {
+          "coldMs": 126.386,
+          "priming": [
+            {
+              "ms": 237.319,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.994,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 6.914,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.534,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.49,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.531,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.27,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.136,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.168,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.084,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.274,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.021,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 65646592,
+            "heapUsed": 4828200,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 67137536,
+            "heapUsed": 5960216,
+            "external": 2360689
+          },
+          "warm": {
+            "rss": 85712896,
+            "heapUsed": 16380128,
+            "external": 2740138
+          },
+          "peakRssBytes": 87355392
+        }
+      ]
+    },
+    {
+      "size": 1000,
+      "density": "high",
+      "corpus": {
+        "sha256": "c3f4460ebd09f70ec460b0404810aa9c4a087f7604539f39dc43ad50ac966ed8",
+        "whitespaceWords": 1000,
+        "indexedWords": 1000,
+        "utf8Bytes": 6517,
+        "chapters": 10,
+        "paragraphs": 180,
+        "distractors": 158,
+        "indexV8Bytes": 30073
+      },
+      "coldImportMs": {
+        "n": 3,
+        "median": 108.605,
+        "p95": 124.175
+      },
+      "firstAsk": {
+        "ms": {
+          "n": 3,
+          "median": 243.393,
+          "p95": 247.331
+        },
+        "values": 3,
+        "exact": 3
+      },
+      "warm": {
+        "ms": {
+          "n": 30,
+          "median": 6.233,
+          "p95": 7.097
+        },
+        "values": 30,
+        "exact": 30
+      },
+      "direct": {
+        "ms": {
+          "n": 15,
+          "median": 6.37,
+          "p95": 7.464
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "twoHop": {
+        "ms": {
+          "n": 15,
+          "median": 6.13,
+          "p95": 6.87
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "peakRssBytes": {
+        "n": 3,
+        "median": 86663168,
+        "p95": 87846912
+      },
+      "samples": [
+        {
+          "coldMs": 95.807,
+          "priming": [
+            {
+              "ms": 243.393,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.295,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.097,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.478,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.464,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.768,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.078,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.593,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.948,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.271,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.821,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.894,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 65757184,
+            "heapUsed": 4828912,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 67317760,
+            "heapUsed": 6053776,
+            "external": 2360599
+          },
+          "warm": {
+            "rss": 86245376,
+            "heapUsed": 14251248,
+            "external": 2676618
+          },
+          "peakRssBytes": 87846912
+        },
+        {
+          "coldMs": 124.175,
+          "priming": [
+            {
+              "ms": 247.331,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.285,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 6.745,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.87,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.37,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.069,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.825,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.792,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.481,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.002,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.724,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.82,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 65794048,
+            "heapUsed": 4828912,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 67403776,
+            "heapUsed": 6069008,
+            "external": 2360599
+          },
+          "warm": {
+            "rss": 85008384,
+            "heapUsed": 17664792,
+            "external": 2723658
+          },
+          "peakRssBytes": 86614016
+        },
+        {
+          "coldMs": 108.605,
+          "priming": [
+            {
+              "ms": 232.267,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.156,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 6.798,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.565,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.215,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.13,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.858,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.17,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.251,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.826,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.657,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.658,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 65863680,
+            "heapUsed": 4828912,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 67461120,
+            "heapUsed": 6053472,
+            "external": 2360599
+          },
+          "warm": {
+            "rss": 85049344,
+            "heapUsed": 17510312,
+            "external": 2717898
+          },
+          "peakRssBytes": 86663168
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "density": "low",
+      "corpus": {
+        "sha256": "4745a94f7b7144169ce2dc0666140f0a216fe13f700b44d612877b6e3af913df",
+        "whitespaceWords": 10000,
+        "indexedWords": 10000,
+        "utf8Bytes": 66562,
+        "chapters": 10,
+        "paragraphs": 1680,
+        "distractors": 83,
+        "indexV8Bytes": 254655
+      },
+      "coldImportMs": {
+        "n": 3,
+        "median": 100.657,
+        "p95": 120.857
+      },
+      "firstAsk": {
+        "ms": {
+          "n": 3,
+          "median": 241.766,
+          "p95": 242.998
+        },
+        "values": 3,
+        "exact": 3
+      },
+      "warm": {
+        "ms": {
+          "n": 30,
+          "median": 6.553,
+          "p95": 8.001
+        },
+        "values": 30,
+        "exact": 30
+      },
+      "direct": {
+        "ms": {
+          "n": 15,
+          "median": 6.532,
+          "p95": 8.209
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "twoHop": {
+        "ms": {
+          "n": 15,
+          "median": 6.65,
+          "p95": 8.001
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "peakRssBytes": {
+        "n": 3,
+        "median": 97595392,
+        "p95": 97771520
+      },
+      "samples": [
+        {
+          "coldMs": 100.657,
+          "priming": [
+            {
+              "ms": 236.39,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.946,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.047,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.406,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.18,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.65,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.767,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.87,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.911,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.914,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.605,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.983,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 67162112,
+            "heapUsed": 4887328,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 72536064,
+            "heapUsed": 10166336,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 96010240,
+            "heapUsed": 16645424,
+            "external": 2600074
+          },
+          "peakRssBytes": 97771520
+        },
+        {
+          "coldMs": 120.857,
+          "priming": [
+            {
+              "ms": 242.998,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.264,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 8.209,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.001,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.06,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.693,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.955,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.745,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.872,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.553,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.004,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.553,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 67084288,
+            "heapUsed": 4887328,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 72597504,
+            "heapUsed": 10166336,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 95481856,
+            "heapUsed": 16809520,
+            "external": 2603146
+          },
+          "peakRssBytes": 97210368
+        },
+        {
+          "coldMs": 97.715,
+          "priming": [
+            {
+              "ms": 241.766,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.567,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.49,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.975,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.527,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.347,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.534,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.328,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.532,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.651,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.183,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.007,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 67248128,
+            "heapUsed": 4887328,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 72515584,
+            "heapUsed": 10199072,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 95801344,
+            "heapUsed": 16628376,
+            "external": 2600074
+          },
+          "peakRssBytes": 97595392
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "density": "high",
+      "corpus": {
+        "sha256": "e17e42c01e7d5bfb84f586e1d31a2c9e367a34cc1f19c38c1fc0c1bbaa4417b5",
+        "whitespaceWords": 10000,
+        "indexedWords": 10000,
+        "utf8Bytes": 65617,
+        "chapters": 10,
+        "paragraphs": 1680,
+        "distractors": 1658,
+        "indexV8Bytes": 291855
+      },
+      "coldImportMs": {
+        "n": 3,
+        "median": 112.094,
+        "p95": 121.647
+      },
+      "firstAsk": {
+        "ms": {
+          "n": 3,
+          "median": 236.145,
+          "p95": 238.495
+        },
+        "values": 3,
+        "exact": 3
+      },
+      "warm": {
+        "ms": {
+          "n": 30,
+          "median": 6.425,
+          "p95": 7.117
+        },
+        "values": 30,
+        "exact": 30
+      },
+      "direct": {
+        "ms": {
+          "n": 15,
+          "median": 6.369,
+          "p95": 7.117
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "twoHop": {
+        "ms": {
+          "n": 15,
+          "median": 6.521,
+          "p95": 7.122
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "peakRssBytes": {
+        "n": 3,
+        "median": 98922496,
+        "p95": 99205120
+      },
+      "samples": [
+        {
+          "coldMs": 100.144,
+          "priming": [
+            {
+              "ms": 238.495,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.039,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.117,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.117,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.837,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.817,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.369,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.58,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.199,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.521,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.896,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.37,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 67227648,
+            "heapUsed": 4889928,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 73678848,
+            "heapUsed": 9132160,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 97554432,
+            "heapUsed": 20501320,
+            "external": 2682122
+          },
+          "peakRssBytes": 99205120
+        },
+        {
+          "coldMs": 121.647,
+          "priming": [
+            {
+              "ms": 236.145,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.72,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 6.906,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.029,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.431,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.418,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.031,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.317,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.936,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.179,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.507,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.268,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 67203072,
+            "heapUsed": 4890104,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 73412608,
+            "heapUsed": 9148240,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 97021952,
+            "heapUsed": 20376136,
+            "external": 2709330
+          },
+          "peakRssBytes": 98639872
+        },
+        {
+          "coldMs": 112.094,
+          "priming": [
+            {
+              "ms": 233.519,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.175,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.016,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.696,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.448,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.722,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.839,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.122,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.038,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.919,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.622,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.954,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 67559424,
+            "heapUsed": 4888736,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 73543680,
+            "heapUsed": 9133328,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 97038336,
+            "heapUsed": 20510536,
+            "external": 2696850
+          },
+          "peakRssBytes": 98922496
+        }
+      ]
+    },
+    {
+      "size": 25000,
+      "density": "low",
+      "corpus": {
+        "sha256": "afc4c189e27d262c99f2ab0c1f6d9c4537505a77e5b14c44d0e827271c4fc0e0",
+        "whitespaceWords": 25000,
+        "indexedWords": 25000,
+        "utf8Bytes": 166487,
+        "chapters": 10,
+        "paragraphs": 4180,
+        "distractors": 208,
+        "indexV8Bytes": 640165
+      },
+      "coldImportMs": {
+        "n": 3,
+        "median": 97.704,
+        "p95": 118.671
+      },
+      "firstAsk": {
+        "ms": {
+          "n": 3,
+          "median": 235.969,
+          "p95": 237.61
+        },
+        "values": 3,
+        "exact": 3
+      },
+      "warm": {
+        "ms": {
+          "n": 30,
+          "median": 6.383,
+          "p95": 7.76
+        },
+        "values": 30,
+        "exact": 30
+      },
+      "direct": {
+        "ms": {
+          "n": 15,
+          "median": 6.277,
+          "p95": 7.925
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "twoHop": {
+        "ms": {
+          "n": 15,
+          "median": 6.51,
+          "p95": 7.568
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "peakRssBytes": {
+        "n": 3,
+        "median": 120193024,
+        "p95": 120246272
+      },
+      "samples": [
+        {
+          "coldMs": 97.704,
+          "priming": [
+            {
+              "ms": 234.903,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.761,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.76,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.306,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.287,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.568,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.368,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.678,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.133,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.389,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.944,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.51,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 67682304,
+            "heapUsed": 4988328,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 80101376,
+            "heapUsed": 12829224,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 118136832,
+            "heapUsed": 25599240,
+            "external": 2701983
+          },
+          "peakRssBytes": 120246272
+        },
+        {
+          "coldMs": 118.671,
+          "priming": [
+            {
+              "ms": 235.969,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.546,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.925,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.477,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.493,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.859,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.799,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.445,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.844,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.251,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.787,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.377,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 67633152,
+            "heapUsed": 4988328,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 79568896,
+            "heapUsed": 12829448,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 118190080,
+            "heapUsed": 23637752,
+            "external": 2640287
+          },
+          "peakRssBytes": 120193024
+        },
+        {
+          "coldMs": 86.934,
+          "priming": [
+            {
+              "ms": 237.61,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.928,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.578,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.47,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.277,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.894,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.831,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.399,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.062,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.146,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.325,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.233,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 67657728,
+            "heapUsed": 4988328,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 79765504,
+            "heapUsed": 12829608,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 117854208,
+            "heapUsed": 25311592,
+            "external": 2688159
+          },
+          "peakRssBytes": 119992320
+        }
+      ]
+    },
+    {
+      "size": 25000,
+      "density": "high",
+      "corpus": {
+        "sha256": "1e7431ff9d745b76dfb79f86bbf46e534dc7bdad45b33b73caf82c8a093921ac",
+        "whitespaceWords": 25000,
+        "indexedWords": 25000,
+        "utf8Bytes": 164117,
+        "chapters": 10,
+        "paragraphs": 4180,
+        "distractors": 4158,
+        "indexV8Bytes": 734361
+      },
+      "coldImportMs": {
+        "n": 3,
+        "median": 110.16,
+        "p95": 119.414
+      },
+      "firstAsk": {
+        "ms": {
+          "n": 3,
+          "median": 239.203,
+          "p95": 243.497
+        },
+        "values": 3,
+        "exact": 3
+      },
+      "warm": {
+        "ms": {
+          "n": 30,
+          "median": 6.594,
+          "p95": 7.34
+        },
+        "values": 30,
+        "exact": 30
+      },
+      "direct": {
+        "ms": {
+          "n": 15,
+          "median": 6.16,
+          "p95": 7.295
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "twoHop": {
+        "ms": {
+          "n": 15,
+          "median": 6.717,
+          "p95": 7.431
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "peakRssBytes": {
+        "n": 3,
+        "median": 124289024,
+        "p95": 124456960
+      },
+      "samples": [
+        {
+          "coldMs": 110.16,
+          "priming": [
+            {
+              "ms": 234.647,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 12.106,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.295,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.273,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.378,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.594,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.886,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.593,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.673,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.153,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.846,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.34,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 69828608,
+            "heapUsed": 4986320,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 81547264,
+            "heapUsed": 15776056,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 122339328,
+            "heapUsed": 27541528,
+            "external": 2627743
+          },
+          "peakRssBytes": 124166144
+        },
+        {
+          "coldMs": 119.414,
+          "priming": [
+            {
+              "ms": 239.203,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.779,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.014,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.018,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.31,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.717,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.039,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.659,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.679,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.816,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.09,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.509,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 69877760,
+            "heapUsed": 4986320,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 81666048,
+            "heapUsed": 15776056,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 122421248,
+            "heapUsed": 27493944,
+            "external": 2627743
+          },
+          "peakRssBytes": 124456960
+        },
+        {
+          "coldMs": 99.325,
+          "priming": [
+            {
+              "ms": 243.497,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 12.744,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 6.649,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.431,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.286,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.633,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.095,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.641,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.461,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.34,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.16,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.831,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 69464064,
+            "heapUsed": 4986144,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 81682432,
+            "heapUsed": 15776216,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 122331136,
+            "heapUsed": 27433464,
+            "external": 2626207
+          },
+          "peakRssBytes": 124289024
+        }
+      ]
+    },
+    {
+      "size": 50000,
+      "density": "low",
+      "corpus": {
+        "sha256": "3d7587d5e9e7d8f5fd85d4795e88a03385716bfab9212a347a87546596056c78",
+        "whitespaceWords": 50000,
+        "indexedWords": 50000,
+        "utf8Bytes": 333052,
+        "chapters": 10,
+        "paragraphs": 8342,
+        "distractors": 417,
+        "indexV8Bytes": 1282322
+      },
+      "coldImportMs": {
+        "n": 3,
+        "median": 221.319,
+        "p95": 225.135
+      },
+      "firstAsk": {
+        "ms": {
+          "n": 3,
+          "median": 252.788,
+          "p95": 255.437
+        },
+        "values": 3,
+        "exact": 3
+      },
+      "warm": {
+        "ms": {
+          "n": 30,
+          "median": 7.258,
+          "p95": 9.719
+        },
+        "values": 30,
+        "exact": 30
+      },
+      "direct": {
+        "ms": {
+          "n": 15,
+          "median": 6.521,
+          "p95": 8.511
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "twoHop": {
+        "ms": {
+          "n": 15,
+          "median": 8.51,
+          "p95": 9.836
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "peakRssBytes": {
+        "n": 3,
+        "median": 162091008,
+        "p95": 165507072
+      },
+      "samples": [
+        {
+          "coldMs": 221.319,
+          "priming": [
+            {
+              "ms": 252.788,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.608,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.458,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.86,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.521,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.835,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.202,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.924,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.178,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.232,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.49,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.564,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 69525504,
+            "heapUsed": 5154680,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 92581888,
+            "heapUsed": 20542360,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 157077504,
+            "heapUsed": 58383312,
+            "external": 3339711
+          },
+          "peakRssBytes": 157085696
+        },
+        {
+          "coldMs": 163.187,
+          "priming": [
+            {
+              "ms": 255.437,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 12.446,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.245,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.719,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.511,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.836,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.977,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.507,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.901,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.081,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.829,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.194,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 69373952,
+            "heapUsed": 5154680,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 91090944,
+            "heapUsed": 21958944,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 165126144,
+            "heapUsed": 47203216,
+            "external": 2971503
+          },
+          "peakRssBytes": 165507072
+        },
+        {
+          "coldMs": 225.135,
+          "priming": [
+            {
+              "ms": 244.262,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.008,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 6.964,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.51,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.679,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.033,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.949,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.218,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.697,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.018,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.838,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.27,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 69054464,
+            "heapUsed": 5154504,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 90759168,
+            "heapUsed": 22011024,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 161058816,
+            "heapUsed": 43568136,
+            "external": 2971503
+          },
+          "peakRssBytes": 162091008
+        }
+      ]
+    },
+    {
+      "size": 50000,
+      "density": "high",
+      "corpus": {
+        "sha256": "2b3f916fa8eadeb58c2fb864b5f282f365b34f9c2c565c0b2edced010312847d",
+        "whitespaceWords": 50000,
+        "indexedWords": 50000,
+        "utf8Bytes": 328307,
+        "chapters": 10,
+        "paragraphs": 8342,
+        "distractors": 8328,
+        "indexV8Bytes": 1471674
+      },
+      "coldImportMs": {
+        "n": 3,
+        "median": 205.208,
+        "p95": 222.134
+      },
+      "firstAsk": {
+        "ms": {
+          "n": 3,
+          "median": 250.458,
+          "p95": 269.897
+        },
+        "values": 3,
+        "exact": 3
+      },
+      "warm": {
+        "ms": {
+          "n": 30,
+          "median": 7.466,
+          "p95": 10.534
+        },
+        "values": 30,
+        "exact": 30
+      },
+      "direct": {
+        "ms": {
+          "n": 15,
+          "median": 6.628,
+          "p95": 9.719
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "twoHop": {
+        "ms": {
+          "n": 15,
+          "median": 7.983,
+          "p95": 11.254
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "peakRssBytes": {
+        "n": 3,
+        "median": 173166592,
+        "p95": 173314048
+      },
+      "samples": [
+        {
+          "coldMs": 144.265,
+          "priming": [
+            {
+              "ms": 240.155,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 14.225,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 6.942,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.254,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.458,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.784,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.728,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.705,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.042,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.077,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.744,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.117,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 73183232,
+            "heapUsed": 5152368,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 99606528,
+            "heapUsed": 22192744,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 171151360,
+            "heapUsed": 71105888,
+            "external": 3656975
+          },
+          "peakRssBytes": 172920832
+        },
+        {
+          "coldMs": 222.134,
+          "priming": [
+            {
+              "ms": 250.458,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 14.201,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 9.209,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.067,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.628,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.345,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.958,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.467,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.423,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.983,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.668,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.465,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 73191424,
+            "heapUsed": 5152440,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 98824192,
+            "heapUsed": 22410120,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 170680320,
+            "heapUsed": 53418440,
+            "external": 2989423
+          },
+          "peakRssBytes": 173314048
+        },
+        {
+          "coldMs": 205.208,
+          "priming": [
+            {
+              "ms": 269.897,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 13.617,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 9.719,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.534,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.911,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.545,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.521,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.623,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.554,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.814,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.122,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.94,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 72863744,
+            "heapUsed": 5152448,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 99213312,
+            "heapUsed": 22444848,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 170110976,
+            "heapUsed": 53178072,
+            "external": 2971503
+          },
+          "peakRssBytes": 173166592
+        }
+      ]
+    },
+    {
+      "size": 100000,
+      "density": "low",
+      "corpus": {
+        "sha256": "acf6bfa276acefd327fb91c20a43f6b17f9803c83c958008037962c58d1a9faa",
+        "whitespaceWords": 100000,
+        "indexedWords": 100000,
+        "utf8Bytes": 666112,
+        "chapters": 10,
+        "paragraphs": 16680,
+        "distractors": 833,
+        "indexV8Bytes": 2567784
+      },
+      "coldImportMs": {
+        "n": 3,
+        "median": 336.17,
+        "p95": 349.012
+      },
+      "firstAsk": {
+        "ms": {
+          "n": 3,
+          "median": 275.98,
+          "p95": 279.917
+        },
+        "values": 3,
+        "exact": 3
+      },
+      "warm": {
+        "ms": {
+          "n": 30,
+          "median": 8.442,
+          "p95": 11.28
+        },
+        "values": 30,
+        "exact": 30
+      },
+      "direct": {
+        "ms": {
+          "n": 15,
+          "median": 6.668,
+          "p95": 9.604
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "twoHop": {
+        "ms": {
+          "n": 15,
+          "median": 9.555,
+          "p95": 11.523
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "peakRssBytes": {
+        "n": 3,
+        "median": 208011264,
+        "p95": 211820544
+      },
+      "samples": [
+        {
+          "coldMs": 349.012,
+          "priming": [
+            {
+              "ms": 272.879,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 14.49,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 8.871,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.478,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.65,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.717,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.668,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.901,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.592,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.576,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.143,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.482,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 72708096,
+            "heapUsed": 5489640,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 119472128,
+            "heapUsed": 33444168,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 185716736,
+            "heapUsed": 60951824,
+            "external": 2871631
+          },
+          "peakRssBytes": 188608512
+        },
+        {
+          "coldMs": 336.17,
+          "priming": [
+            {
+              "ms": 275.98,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 15.395,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 6.789,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.555,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.708,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.817,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.743,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.238,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.048,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.646,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.98,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.552,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 73187328,
+            "heapUsed": 5489640,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 119308288,
+            "heapUsed": 33351160,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 204783616,
+            "heapUsed": 72509224,
+            "external": 2971503
+          },
+          "peakRssBytes": 208011264
+        },
+        {
+          "coldMs": 328.244,
+          "priming": [
+            {
+              "ms": 279.917,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 18.437,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 9.604,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.523,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.137,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.254,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.587,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.176,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.03,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.318,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 5.923,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.28,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 72613888,
+            "heapUsed": 5489640,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 118767616,
+            "heapUsed": 33953240,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 211812352,
+            "heapUsed": 80564880,
+            "external": 2971503
+          },
+          "peakRssBytes": 211820544
+        }
+      ]
+    },
+    {
+      "size": 100000,
+      "density": "high",
+      "corpus": {
+        "sha256": "78a3309ba504be60d568e12bdaf2fab7c6fa701a1ec4824e09d5add638268a3d",
+        "whitespaceWords": 100000,
+        "indexedWords": 100000,
+        "utf8Bytes": 656617,
+        "chapters": 10,
+        "paragraphs": 16680,
+        "distractors": 16658,
+        "indexV8Bytes": 2947072
+      },
+      "coldImportMs": {
+        "n": 3,
+        "median": 315.259,
+        "p95": 360.791
+      },
+      "firstAsk": {
+        "ms": {
+          "n": 3,
+          "median": 270.293,
+          "p95": 270.435
+        },
+        "values": 3,
+        "exact": 3
+      },
+      "warm": {
+        "ms": {
+          "n": 30,
+          "median": 8.972,
+          "p95": 15.703
+        },
+        "values": 30,
+        "exact": 30
+      },
+      "direct": {
+        "ms": {
+          "n": 15,
+          "median": 7.183,
+          "p95": 10.085
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "twoHop": {
+        "ms": {
+          "n": 15,
+          "median": 11.393,
+          "p95": 16.028
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "peakRssBytes": {
+        "n": 3,
+        "median": 269373440,
+        "p95": 283729920
+      },
+      "samples": [
+        {
+          "coldMs": 314.666,
+          "priming": [
+            {
+              "ms": 270.293,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 17.349,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 7.183,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 14.81,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.085,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 13.751,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.002,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 12.449,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 7.964,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 16.028,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.101,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.257,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 78217216,
+            "heapUsed": 5480144,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 123686912,
+            "heapUsed": 47461528,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 280350720,
+            "heapUsed": 111905160,
+            "external": 3455807
+          },
+          "peakRssBytes": 283729920
+        },
+        {
+          "coldMs": 360.791,
+          "priming": [
+            {
+              "ms": 269.382,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 13.927,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 8.803,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 13.676,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.078,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.733,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.797,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 12.284,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.161,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.789,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.298,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.866,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 78303232,
+            "heapUsed": 5480144,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 128901120,
+            "heapUsed": 51040120,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 267931648,
+            "heapUsed": 111310360,
+            "external": 3768591
+          },
+          "peakRssBytes": 269373440
+        },
+        {
+          "coldMs": 315.259,
+          "priming": [
+            {
+              "ms": 270.435,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 14.634,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 8.521,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 15.703,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.598,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.428,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.115,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.661,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.226,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.701,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 6.343,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.393,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 78225408,
+            "heapUsed": 5480144,
+            "external": 2163038
+          },
+          "imported": {
+            "rss": 136466432,
+            "heapUsed": 39782496,
+            "external": 2354050
+          },
+          "warm": {
+            "rss": 247910400,
+            "heapUsed": 107870144,
+            "external": 4103618
+          },
+          "peakRssBytes": 247922688
+        }
+      ]
+    },
+    {
+      "book": "alice",
+      "corpus": {
+        "sha256": "59e4911224ca7e93edef1f67f6e79a536323d82c69be0259ce7ac3b780f91e76",
+        "whitespaceWords": 26453,
+        "indexedWords": 27345,
+        "utf8Bytes": 143312,
+        "chapters": 12,
+        "paragraphs": 819,
+        "indexV8Bytes": 508406
+      },
+      "coldImportMs": {
+        "n": 3,
+        "median": 150.593,
+        "p95": 151.946
+      },
+      "firstAsk": {
+        "ms": {
+          "n": 3,
+          "median": 248.631,
+          "p95": 250.332
+        },
+        "values": 3,
+        "exact": 3
+      },
+      "warm": {
+        "ms": {
+          "n": 30,
+          "median": 8.872,
+          "p95": 12.299
+        },
+        "values": 30,
+        "exact": 30
+      },
+      "direct": {
+        "ms": {
+          "n": 15,
+          "median": 8.712,
+          "p95": 16.913
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "twoHop": {
+        "ms": {
+          "n": 15,
+          "median": 9.033,
+          "p95": 12.299
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "peakRssBytes": {
+        "n": 3,
+        "median": 120197120,
+        "p95": 120864768
+      },
+      "samples": [
+        {
+          "coldMs": 131.198,
+          "priming": [
+            {
+              "ms": 237.548,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.69,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 16.913,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 12.299,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.526,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.68,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.288,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.409,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.121,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.505,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.288,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.054,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 72830976,
+            "heapUsed": 5650800,
+            "external": 2387681
+          },
+          "imported": {
+            "rss": 83582976,
+            "heapUsed": 13771008,
+            "external": 2468593
+          },
+          "warm": {
+            "rss": 118280192,
+            "heapUsed": 22849032,
+            "external": 2671537
+          },
+          "peakRssBytes": 120197120
+        },
+        {
+          "coldMs": 150.593,
+          "priming": [
+            {
+              "ms": 248.631,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 12.26,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 9.35,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.272,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.712,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.616,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.364,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.279,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.258,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.499,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.372,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.418,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 72863744,
+            "heapUsed": 5650800,
+            "external": 2387681
+          },
+          "imported": {
+            "rss": 83730432,
+            "heapUsed": 13800496,
+            "external": 2468593
+          },
+          "warm": {
+            "rss": 119193600,
+            "heapUsed": 30949464,
+            "external": 2931670
+          },
+          "peakRssBytes": 120864768
+        },
+        {
+          "coldMs": 151.946,
+          "priming": [
+            {
+              "ms": 250.332,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.727,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 11.132,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.126,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.541,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.033,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.28,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.473,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.668,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.527,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.305,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.522,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 72638464,
+            "heapUsed": 5650800,
+            "external": 2387681
+          },
+          "imported": {
+            "rss": 83402752,
+            "heapUsed": 13803912,
+            "external": 2468593
+          },
+          "warm": {
+            "rss": 118067200,
+            "heapUsed": 26458680,
+            "external": 2865465
+          },
+          "peakRssBytes": 119730176
+        }
+      ]
+    },
+    {
+      "book": "austen",
+      "corpus": {
+        "sha256": "04cf2ca7c7b0185e0815a01c4f0892c75c160d83bd24a7d9865709a12807664d",
+        "whitespaceWords": 121576,
+        "indexedWords": 122889,
+        "utf8Bytes": 691540,
+        "chapters": 61,
+        "paragraphs": 2127,
+        "indexV8Bytes": 2270560
+      },
+      "coldImportMs": {
+        "n": 3,
+        "median": 743.331,
+        "p95": 791.502
+      },
+      "firstAsk": {
+        "ms": {
+          "n": 3,
+          "median": 289.762,
+          "p95": 290.205
+        },
+        "values": 3,
+        "exact": 3
+      },
+      "warm": {
+        "ms": {
+          "n": 30,
+          "median": 9.788,
+          "p95": 13.551
+        },
+        "values": 30,
+        "exact": 30
+      },
+      "direct": {
+        "ms": {
+          "n": 15,
+          "median": 8.987,
+          "p95": 13.551
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "twoHop": {
+        "ms": {
+          "n": 15,
+          "median": 10.223,
+          "p95": 15.636
+        },
+        "values": 15,
+        "exact": 15
+      },
+      "peakRssBytes": {
+        "n": 3,
+        "median": 254029824,
+        "p95": 254779392
+      },
+      "samples": [
+        {
+          "coldMs": 716.653,
+          "priming": [
+            {
+              "ms": 289.762,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 12.465,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 11.792,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 15.636,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 13.551,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.354,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.717,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.704,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.355,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.223,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.788,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.042,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 88367104,
+            "heapUsed": 8104448,
+            "external": 2387681
+          },
+          "imported": {
+            "rss": 126906368,
+            "heapUsed": 52351808,
+            "external": 2468593
+          },
+          "warm": {
+            "rss": 253530112,
+            "heapUsed": 92252128,
+            "external": 4199398
+          },
+          "peakRssBytes": 254779392
+        },
+        {
+          "coldMs": 743.331,
+          "priming": [
+            {
+              "ms": 290.205,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 12.833,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 9.839,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.642,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.872,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.736,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.657,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.511,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.829,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.27,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.848,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.187,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 88399872,
+            "heapUsed": 8104448,
+            "external": 2387681
+          },
+          "imported": {
+            "rss": 121180160,
+            "heapUsed": 46806360,
+            "external": 2468593
+          },
+          "warm": {
+            "rss": 183930880,
+            "heapUsed": 78531680,
+            "external": 3680038
+          },
+          "peakRssBytes": 184688640
+        },
+        {
+          "coldMs": 791.502,
+          "priming": [
+            {
+              "ms": 279.47,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.935,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "turns": [
+            {
+              "ms": 11.167,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 12.592,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.706,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.748,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.987,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 12.363,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 11.526,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 10.674,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 8.979,
+              "values": true,
+              "exact": true
+            },
+            {
+              "ms": 9.335,
+              "values": true,
+              "exact": true
+            }
+          ],
+          "before": {
+            "rss": 88506368,
+            "heapUsed": 8104448,
+            "external": 2387681
+          },
+          "imported": {
+            "rss": 127320064,
+            "heapUsed": 52927792,
+            "external": 2468593
+          },
+          "warm": {
+            "rss": 252973056,
+            "heapUsed": 92921968,
+            "external": 4230726
+          },
+          "peakRssBytes": 254029824
+        }
+      ]
+    }
+  ]
+}

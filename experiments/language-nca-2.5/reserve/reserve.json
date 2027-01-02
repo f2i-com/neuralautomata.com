@@ -1,0 +1,2315 @@
+[
+  {
+    "id": "R01-a",
+    "family": "R01",
+    "text": "Nina told Leon that Tia told Otto that June helped Paul.",
+    "turns": [
+      {
+        "question": "Who did Nina say had passed on a message?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Tia"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was the listener inside Nina's account?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Otto"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who helped Paul in the message Nina relayed?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "June"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was Nina speaking to?",
+        "category": "listener",
+        "action": "ANSWER",
+        "values": [
+          "Leon"
+        ],
+        "sentences": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R01-b",
+    "family": "R01",
+    "text": "Nina told Otto that June told Leon that Tia helped Paul.",
+    "turns": [
+      {
+        "question": "Who did Nina say had passed on a message?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "June"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was the listener inside Nina's account?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Leon"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who helped Paul in the message Nina relayed?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Tia"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was Nina speaking to?",
+        "category": "listener",
+        "action": "ANSWER",
+        "values": [
+          "Otto"
+        ],
+        "sentences": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R01-c",
+    "family": "R01",
+    "text": "Nina told Leon that Otto said that June helped Paul.",
+    "turns": [
+      {
+        "question": "Who did Nina say had passed on a message?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Otto"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was the listener inside Nina's account?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who helped Paul in the message Nina relayed?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "June"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was Nina speaking to?",
+        "category": "listener",
+        "action": "ANSWER",
+        "values": [
+          "Leon"
+        ],
+        "sentences": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R01-d",
+    "family": "R01",
+    "text": "Nina told Tia that Leon told June that Otto helped Seth.",
+    "turns": [
+      {
+        "question": "Who did Nina say had passed on a message?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Leon"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was the listener inside Nina's account?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "June"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who helped Paul in the message Nina relayed?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who was Nina speaking to?",
+        "category": "listener",
+        "action": "ANSWER",
+        "values": [
+          "Tia"
+        ],
+        "sentences": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R02-a",
+    "family": "R02",
+    "text": "Milo told Ann that Tess told Iris that Omar helped Ken. Tess herself told Lou that Bea helped Gil.",
+    "turns": [
+      {
+        "question": "In Milo's account, who did Tess speak to?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Iris"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In Milo's account, who did Tess name as the helper?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Omar"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In Milo's account, who received the help Tess described?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Ken"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Outside Milo's account, who did Tess address?",
+        "category": "listener",
+        "action": "ANSWER",
+        "values": [
+          "Lou"
+        ],
+        "sentences": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R02-b",
+    "family": "R02",
+    "text": "Milo told Ann that Tess told Lou that Gil helped Omar. Tess herself told Iris that Bea helped Ken.",
+    "turns": [
+      {
+        "question": "In Milo's account, who did Tess speak to?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Lou"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In Milo's account, who did Tess name as the helper?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Gil"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In Milo's account, who received the help Tess described?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Omar"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Outside Milo's account, who did Tess address?",
+        "category": "listener",
+        "action": "ANSWER",
+        "values": [
+          "Iris"
+        ],
+        "sentences": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R02-c",
+    "family": "R02",
+    "text": "Milo told Lou that Tess said that Ken helped Bea. Tess herself told Ann that Gil helped Omar.",
+    "turns": [
+      {
+        "question": "In Milo's account, who did Tess speak to?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "In Milo's account, who did Tess name as the helper?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Ken"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In Milo's account, who received the help Tess described?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Bea"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Outside Milo's account, who did Tess address?",
+        "category": "listener",
+        "action": "ANSWER",
+        "values": [
+          "Ann"
+        ],
+        "sentences": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R02-d",
+    "family": "R02",
+    "text": "Milo told Iris that Tess told Ann that Bea helped Gil. Tess herself said that Omar helped Ken.",
+    "turns": [
+      {
+        "question": "In Milo's account, who did Tess speak to?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Ann"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In Milo's account, who did Tess name as the helper?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Bea"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In Milo's account, who received the help Tess described?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Gil"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Outside Milo's account, who did Tess address?",
+        "category": "listener",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      }
+    ]
+  },
+  {
+    "id": "R03-a",
+    "family": "R03",
+    "text": "Ada told Fran that Liv told Rex that Neil told Gus that Dot helped Ned.",
+    "turns": [
+      {
+        "question": "Who did Ada say had spoken to Rex?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Liv"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was the innermost speaker in Ada's story?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Neil"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who did the innermost speaker address in Ada's story?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Gus"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who helped Ned in the innermost report Ada relayed?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Dot"
+        ],
+        "sentences": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R03-b",
+    "family": "R03",
+    "text": "Ada told Fran that Gus told Rex that Dot said that Neil helped Ned.",
+    "turns": [
+      {
+        "question": "Who did Ada say had spoken to Rex?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Gus"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was the innermost speaker in Ada's story?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Dot"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who did the innermost speaker address in Ada's story?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who helped Ned in the innermost report Ada relayed?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Neil"
+        ],
+        "sentences": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R03-c",
+    "family": "R03",
+    "text": "Ada told Fran that Dot told Gail that Gus told Neil that Liv helped Ned.",
+    "turns": [
+      {
+        "question": "Who did Ada say had spoken to Rex?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who was the innermost speaker in Ada's story?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Gus"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who did the innermost speaker address in Ada's story?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Neil"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who helped Ned in the innermost report Ada relayed?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Liv"
+        ],
+        "sentences": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R03-d",
+    "family": "R03",
+    "text": "Ada told Fran that Neil told Rex that Liv told Dot that Gus helped Gail.",
+    "turns": [
+      {
+        "question": "Who did Ada say had spoken to Rex?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Neil"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was the innermost speaker in Ada's story?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Liv"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who did the innermost speaker address in Ada's story?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Dot"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who helped Ned in the innermost report Ada relayed?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      }
+    ]
+  },
+  {
+    "id": "R04-a",
+    "family": "R04",
+    "text": "Joy told Lee that Sid had told Vera that Max helped Dan. Harper told Cal that Mel had told Hugh that Kim helped Dan.",
+    "turns": [
+      {
+        "question": "Whose words did Joy relay?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Sid"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In Harper's version, who was the original speaker talking to?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Hugh"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      {
+        "question": "In the message Joy relayed, who helped Dan?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Max"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In the message Harper relayed, who helped Dan?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Kim"
+        ],
+        "sentences": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R04-b",
+    "family": "R04",
+    "text": "Joy told Cal that Mel had told Hugh that Kim helped Dan. Harper told Lee that Sid had said that Max helped Dan.",
+    "turns": [
+      {
+        "question": "Whose words did Joy relay?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Mel"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In Harper's version, who was the original speaker talking to?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "In the message Joy relayed, who helped Dan?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Kim"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In the message Harper relayed, who helped Dan?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Max"
+        ],
+        "sentences": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R04-c",
+    "family": "R04",
+    "text": "Harper told Lee that Max had told Vera that Sid helped Dan. Joy told Cal that Kim had told Hugh that Mel helped Pat.",
+    "turns": [
+      {
+        "question": "Whose words did Joy relay?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Kim"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      {
+        "question": "In Harper's version, who was the original speaker talking to?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Vera"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In the message Joy relayed, who helped Dan?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "In the message Harper relayed, who helped Dan?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Sid"
+        ],
+        "sentences": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R04-d",
+    "family": "R04",
+    "text": "Harper told Cal that Hugh had told Mel that Vera helped Pat. Joy told Lee that Max had told Sid that Kim helped Dan.",
+    "turns": [
+      {
+        "question": "Whose words did Joy relay?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Max"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      {
+        "question": "In Harper's version, who was the original speaker talking to?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Mel"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "In the message Joy relayed, who helped Dan?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Kim"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      {
+        "question": "In the message Harper relayed, who helped Dan?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      }
+    ]
+  },
+  {
+    "id": "R05-a",
+    "family": "R05",
+    "text": "At noon, Ollie told Beth that Hal told Ed that Rose helped Sue. At dawn, Pam told Jo that Will told Eva that Cam helped Sue.",
+    "turns": [
+      {
+        "question": "Which of the two people giving reports spoke first?",
+        "category": "order",
+        "action": "ANSWER",
+        "values": [
+          "Pam"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Whose words did the first speaker relay?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Will"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Who was addressed inside the first speaker's account?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Eva"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Who helped Sue in the account relayed by the second speaker?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Rose"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R05-b",
+    "family": "R05",
+    "text": "At dawn, Ollie told Beth that Hal said that Rose helped Sue. At noon, Pam told Jo that Will told Eva that Cam helped Sue.",
+    "turns": [
+      {
+        "question": "Which of the two people giving reports spoke first?",
+        "category": "order",
+        "action": "ANSWER",
+        "values": [
+          "Ollie"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Whose words did the first speaker relay?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Hal"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Who was addressed inside the first speaker's account?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who helped Sue in the account relayed by the second speaker?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Cam"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R05-c",
+    "family": "R05",
+    "text": "At dawn, Beth told Jo that Cam told Will that Eva helped Sue. At noon, Pam told Ollie that Ed told Rose that Hal helped Pat.",
+    "turns": [
+      {
+        "question": "Which of the two people giving reports spoke first?",
+        "category": "order",
+        "action": "ANSWER",
+        "values": [
+          "Beth"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Whose words did the first speaker relay?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Cam"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Who was addressed inside the first speaker's account?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Will"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Who helped Sue in the account relayed by the second speaker?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      }
+    ]
+  },
+  {
+    "id": "R05-d",
+    "family": "R05",
+    "text": "At noon, Beth told Jo that Rose told Cam that Will helped Sue. At dawn, Pam told Ollie that Eva said that Hal helped Sue.",
+    "turns": [
+      {
+        "question": "Which of the two people giving reports spoke first?",
+        "category": "order",
+        "action": "ANSWER",
+        "values": [
+          "Pam"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Whose words did the first speaker relay?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Eva"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Who was addressed inside the first speaker's account?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who helped Sue in the account relayed by the second speaker?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Will"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R06-a",
+    "family": "R06",
+    "text": "Speaking to Jake, Noel said that Flo had told Zack that Rae helped Bea. In fact, Mae helped Bea.",
+    "turns": [
+      {
+        "question": "Whose statement did Noel pass along?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Flo"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was the original listener in Noel's retelling?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Zack"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who helped Bea according to the statement Noel repeated?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Rae"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who actually helped Bea?",
+        "category": "actual",
+        "action": "ANSWER",
+        "values": [
+          "Mae"
+        ],
+        "sentences": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R06-b",
+    "family": "R06",
+    "text": "Speaking to Jake, Noel said that Rae had said that Mae helped Bea. In fact, Flo helped Bea.",
+    "turns": [
+      {
+        "question": "Whose statement did Noel pass along?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Rae"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was the original listener in Noel's retelling?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who helped Bea according to the statement Noel repeated?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Mae"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who actually helped Bea?",
+        "category": "actual",
+        "action": "ANSWER",
+        "values": [
+          "Flo"
+        ],
+        "sentences": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R06-c",
+    "family": "R06",
+    "text": "Speaking to Jake, Noel said that Zack had told Mae that Flo helped Bea. Jake said that Rae helped Bea.",
+    "turns": [
+      {
+        "question": "Whose statement did Noel pass along?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Zack"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was the original listener in Noel's retelling?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Mae"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who helped Bea according to the statement Noel repeated?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Flo"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who actually helped Bea?",
+        "category": "actual",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      }
+    ]
+  },
+  {
+    "id": "R06-d",
+    "family": "R06",
+    "text": "Speaking to Jake, Noel said that Mae had told Flo that Zack helped Kit. Jake said that Rae helped Bea.",
+    "turns": [
+      {
+        "question": "Whose statement did Noel pass along?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Mae"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who was the original listener in Noel's retelling?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Flo"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who helped Bea according to the statement Noel repeated?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who actually helped Bea?",
+        "category": "actual",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      }
+    ]
+  },
+  {
+    "id": "R07-a",
+    "family": "R07",
+    "text": "Cora told Pip that Eli helped Vic. Sam overheard Cora. Finn told Uma that Meg helped Jay.",
+    "turns": [
+      {
+        "question": "Who did Cora address?",
+        "category": "listener",
+        "action": "ANSWER",
+        "values": [
+          "Pip"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who heard Cora speak, including anyone who overheard?",
+        "category": "heard",
+        "action": "ANSWER",
+        "values": [
+          "Pip",
+          "Sam"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Who said that Eli helped Vic?",
+        "category": "speaker",
+        "action": "ANSWER",
+        "values": [
+          "Cora"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who spoke last?",
+        "category": "order",
+        "action": "ANSWER",
+        "values": [
+          "Finn"
+        ],
+        "sentences": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R07-b",
+    "family": "R07",
+    "text": "Finn told Uma that Eli helped Vic. Cora told Sam that Meg helped Jay. Pip overheard Cora.",
+    "turns": [
+      {
+        "question": "Who did Cora address?",
+        "category": "listener",
+        "action": "ANSWER",
+        "values": [
+          "Sam"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      {
+        "question": "Who heard Cora speak, including anyone who overheard?",
+        "category": "heard",
+        "action": "ANSWER",
+        "values": [
+          "Sam",
+          "Pip"
+        ],
+        "sentences": [
+          2,
+          3
+        ]
+      },
+      {
+        "question": "Who said that Eli helped Vic?",
+        "category": "speaker",
+        "action": "ANSWER",
+        "values": [
+          "Finn"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who spoke last?",
+        "category": "order",
+        "action": "ANSWER",
+        "values": [
+          "Cora"
+        ],
+        "sentences": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R07-c",
+    "family": "R07",
+    "text": "Cora said that Meg helped Jay. Uma overheard Cora. Sam told Finn that Vic helped Eli.",
+    "turns": [
+      {
+        "question": "Who did Cora address?",
+        "category": "listener",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who heard Cora speak, including anyone who overheard?",
+        "category": "heard",
+        "action": "ANSWER",
+        "values": [
+          "Uma"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      {
+        "question": "Who said that Eli helped Vic?",
+        "category": "speaker",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who spoke last?",
+        "category": "order",
+        "action": "ANSWER",
+        "values": [
+          "Sam"
+        ],
+        "sentences": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R07-d",
+    "family": "R07",
+    "text": "Uma told Sam that Vic helped Eli. Cora said that Eli helped Vic.",
+    "turns": [
+      {
+        "question": "Who did Cora address?",
+        "category": "listener",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who heard Cora speak, including anyone who overheard?",
+        "category": "heard",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who said that Eli helped Vic?",
+        "category": "speaker",
+        "action": "ANSWER",
+        "values": [
+          "Cora"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      {
+        "question": "Who spoke last?",
+        "category": "order",
+        "action": "ANSWER",
+        "values": [
+          "Cora"
+        ],
+        "sentences": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R08-a",
+    "family": "R08",
+    "text": "After lunch, Rita told Sol that Lulu helped Mel. Ivy overheard Rita. Before lunch, Bo told Kay that Mo helped Jim.",
+    "turns": [
+      {
+        "question": "Who was the first person to speak?",
+        "category": "order",
+        "action": "ANSWER",
+        "values": [
+          "Bo"
+        ],
+        "sentences": [
+          1,
+          3
+        ]
+      },
+      {
+        "question": "Who got the message about Lulu helping Mel directly from the speaker?",
+        "category": "listener",
+        "action": "ANSWER",
+        "values": [
+          "Sol"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who overheard the news that Lulu helped Mel?",
+        "category": "heard",
+        "action": "ANSWER",
+        "values": [
+          "Ivy"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Who said that Mo helped Jim?",
+        "category": "speaker",
+        "action": "ANSWER",
+        "values": [
+          "Bo"
+        ],
+        "sentences": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R08-b",
+    "family": "R08",
+    "text": "Before lunch, Rita told Ivy that Lulu helped Mel. Sol overheard Rita. After lunch, Kay told Bo that Mo helped Jim.",
+    "turns": [
+      {
+        "question": "Who was the first person to speak?",
+        "category": "order",
+        "action": "ANSWER",
+        "values": [
+          "Rita"
+        ],
+        "sentences": [
+          1,
+          3
+        ]
+      },
+      {
+        "question": "Who got the message about Lulu helping Mel directly from the speaker?",
+        "category": "listener",
+        "action": "ANSWER",
+        "values": [
+          "Ivy"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who overheard the news that Lulu helped Mel?",
+        "category": "heard",
+        "action": "ANSWER",
+        "values": [
+          "Sol"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Who said that Mo helped Jim?",
+        "category": "speaker",
+        "action": "ANSWER",
+        "values": [
+          "Kay"
+        ],
+        "sentences": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R08-c",
+    "family": "R08",
+    "text": "After lunch, Kay said that Lulu helped Mel. Bo overheard Kay. Before lunch, Ivy told Rita that Jim helped Mo.",
+    "turns": [
+      {
+        "question": "Who was the first person to speak?",
+        "category": "order",
+        "action": "ANSWER",
+        "values": [
+          "Ivy"
+        ],
+        "sentences": [
+          1,
+          3
+        ]
+      },
+      {
+        "question": "Who got the message about Lulu helping Mel directly from the speaker?",
+        "category": "listener",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who overheard the news that Lulu helped Mel?",
+        "category": "heard",
+        "action": "ANSWER",
+        "values": [
+          "Bo"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      },
+      {
+        "question": "Who said that Mo helped Jim?",
+        "category": "speaker",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      }
+    ]
+  },
+  {
+    "id": "R08-d",
+    "family": "R08",
+    "text": "Before lunch, Bo told Rita that Mel helped Lulu. Kay overheard Bo. After lunch, Sol told Ivy that Mo helped Jim.",
+    "turns": [
+      {
+        "question": "Who was the first person to speak?",
+        "category": "order",
+        "action": "ANSWER",
+        "values": [
+          "Bo"
+        ],
+        "sentences": [
+          1,
+          3
+        ]
+      },
+      {
+        "question": "Who got the message about Lulu helping Mel directly from the speaker?",
+        "category": "listener",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who overheard the news that Lulu helped Mel?",
+        "category": "heard",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who said that Mo helped Jim?",
+        "category": "speaker",
+        "action": "ANSWER",
+        "values": [
+          "Sol"
+        ],
+        "sentences": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R09-a",
+    "family": "R09",
+    "text": "Faye believed that Alan helped Ruth. Now Faye doubts that Alan helped Ruth. Ian believes that Alan helped Ruth. Ben believes that Ruth helped Alan. In fact, Len helped Ruth.",
+    "turns": [
+      {
+        "question": "Who now believes that Alan helped Ruth?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Ian"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      {
+        "question": "Who now doubts that Alan helped Ruth?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Faye"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      {
+        "question": "Who believes that Ruth helped Alan?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Ben"
+        ],
+        "sentences": [
+          4
+        ]
+      },
+      {
+        "question": "Who really helped Ruth?",
+        "category": "actual",
+        "action": "ANSWER",
+        "values": [
+          "Len"
+        ],
+        "sentences": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R09-b",
+    "family": "R09",
+    "text": "Ian doubted that Alan helped Ruth. Now Ian believes that Alan helped Ruth. Faye believes that Alan helped Ruth. Ben doubts that Ruth helped Alan. In fact, Alan helped Ruth.",
+    "turns": [
+      {
+        "question": "Who now believes that Alan helped Ruth?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Ian",
+          "Faye"
+        ],
+        "sentences": [
+          2,
+          3
+        ]
+      },
+      {
+        "question": "Who now doubts that Alan helped Ruth?",
+        "category": "doubt",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who believes that Ruth helped Alan?",
+        "category": "belief",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who really helped Ruth?",
+        "category": "actual",
+        "action": "ANSWER",
+        "values": [
+          "Alan"
+        ],
+        "sentences": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R09-c",
+    "family": "R09",
+    "text": "Faye doubted that Alan helped Ruth. Now Faye believes that Alan helped Ruth. Ben doubts that Alan helped Ruth. Ian believes that Ruth helped Alan. Len said that Alan helped Ruth.",
+    "turns": [
+      {
+        "question": "Who now believes that Alan helped Ruth?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Faye"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      {
+        "question": "Who now doubts that Alan helped Ruth?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Ben"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      {
+        "question": "Who believes that Ruth helped Alan?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Ian"
+        ],
+        "sentences": [
+          4
+        ]
+      },
+      {
+        "question": "Who really helped Ruth?",
+        "category": "actual",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      }
+    ]
+  },
+  {
+    "id": "R09-d",
+    "family": "R09",
+    "text": "Ian believed that Alan helped Ruth. Now Ian doubts that Alan helped Ruth. Ben said that Alan helped Ruth. Faye believes that Ruth helped Alan. In fact, Ben helped Ruth.",
+    "turns": [
+      {
+        "question": "Who now believes that Alan helped Ruth?",
+        "category": "belief",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who now doubts that Alan helped Ruth?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Ian"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      {
+        "question": "Who believes that Ruth helped Alan?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Faye"
+        ],
+        "sentences": [
+          4
+        ]
+      },
+      {
+        "question": "Who really helped Ruth?",
+        "category": "actual",
+        "action": "ANSWER",
+        "values": [
+          "Ben"
+        ],
+        "sentences": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R10-a",
+    "family": "R10",
+    "text": "Sid believes that Gia helped Walt. Sid doubts that Gia helped Dean. Tess believes that Gia helped Dean. Amy doubts that Gia helped Walt.",
+    "turns": [
+      {
+        "question": "Who believes that Gia helped Walt?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Sid"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who doubts that Gia helped Walt?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Amy"
+        ],
+        "sentences": [
+          4
+        ]
+      },
+      {
+        "question": "Who believes that Gia helped Dean?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Tess"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      {
+        "question": "Who doubts that Gia helped Dean?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Sid"
+        ],
+        "sentences": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R10-b",
+    "family": "R10",
+    "text": "Tess believes that Gia helped Walt. Amy doubts that Gia helped Dean. Tess now doubts that Gia helped Walt. Sid believes that Gia helped Dean.",
+    "turns": [
+      {
+        "question": "Who believes that Gia helped Walt?",
+        "category": "belief",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who doubts that Gia helped Walt?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Tess"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      {
+        "question": "Who believes that Gia helped Dean?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Sid"
+        ],
+        "sentences": [
+          4
+        ]
+      },
+      {
+        "question": "Who doubts that Gia helped Dean?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Amy"
+        ],
+        "sentences": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R10-c",
+    "family": "R10",
+    "text": "Amy doubts that Gia helped Walt. Tess believes that Gia helped Dean. Amy now believes that Gia helped Walt. Sid said that Gia helped Dean.",
+    "turns": [
+      {
+        "question": "Who believes that Gia helped Walt?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Amy"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      {
+        "question": "Who doubts that Gia helped Walt?",
+        "category": "doubt",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who believes that Gia helped Dean?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Tess"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      {
+        "question": "Who doubts that Gia helped Dean?",
+        "category": "doubt",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      }
+    ]
+  },
+  {
+    "id": "R10-d",
+    "family": "R10",
+    "text": "Sid doubts that Gia helped Walt. Amy believes that Gia helped Dean. Amy now doubts that Gia helped Dean. Tess and Amy both believe that Gia helped Walt.",
+    "turns": [
+      {
+        "question": "Who believes that Gia helped Walt?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Tess",
+          "Amy"
+        ],
+        "sentences": [
+          4
+        ]
+      },
+      {
+        "question": "Who doubts that Gia helped Walt?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Sid"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who believes that Gia helped Dean?",
+        "category": "belief",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who doubts that Gia helped Dean?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Amy"
+        ],
+        "sentences": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R11-a",
+    "family": "R11",
+    "text": "Owen told Nell that Tess helped Jon. Pat overheard Owen. Nell doubts that Tess helped Jon. Pat believes that Tess helped Jon.",
+    "turns": [
+      {
+        "question": "Who said that Tess helped Jon?",
+        "category": "speaker",
+        "action": "ANSWER",
+        "values": [
+          "Owen"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who believes that Tess helped Jon?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Pat"
+        ],
+        "sentences": [
+          4
+        ]
+      },
+      {
+        "question": "Who doubts that Tess helped Jon?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Nell"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      {
+        "question": "Who heard the claim that Tess helped Jon?",
+        "category": "heard",
+        "action": "ANSWER",
+        "values": [
+          "Nell",
+          "Pat"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R11-b",
+    "family": "R11",
+    "text": "Pat told Owen that Tess helped Jon. Nell overheard Pat. Nell believes that Tess helped Jon. Pat doubts that Tess helped Jon.",
+    "turns": [
+      {
+        "question": "Who said that Tess helped Jon?",
+        "category": "speaker",
+        "action": "ANSWER",
+        "values": [
+          "Pat"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who believes that Tess helped Jon?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Nell"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      {
+        "question": "Who doubts that Tess helped Jon?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Pat"
+        ],
+        "sentences": [
+          4
+        ]
+      },
+      {
+        "question": "Who heard the claim that Tess helped Jon?",
+        "category": "heard",
+        "action": "ANSWER",
+        "values": [
+          "Owen",
+          "Nell"
+        ],
+        "sentences": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R11-c",
+    "family": "R11",
+    "text": "Nell told Pat that Tess helped Jon. Owen believes that Tess helped Jon. Pat doubts that Jon helped Tess.",
+    "turns": [
+      {
+        "question": "Who said that Tess helped Jon?",
+        "category": "speaker",
+        "action": "ANSWER",
+        "values": [
+          "Nell"
+        ],
+        "sentences": [
+          1
+        ]
+      },
+      {
+        "question": "Who believes that Tess helped Jon?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Owen"
+        ],
+        "sentences": [
+          2
+        ]
+      },
+      {
+        "question": "Who doubts that Tess helped Jon?",
+        "category": "doubt",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who heard the claim that Tess helped Jon?",
+        "category": "heard",
+        "action": "ANSWER",
+        "values": [
+          "Pat"
+        ],
+        "sentences": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R11-d",
+    "family": "R11",
+    "text": "Owen told Nell that Jon helped Tess. Pat overheard Owen. Nell doubts that Tess helped Jon.",
+    "turns": [
+      {
+        "question": "Who said that Tess helped Jon?",
+        "category": "speaker",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who believes that Tess helped Jon?",
+        "category": "belief",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who doubts that Tess helped Jon?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Nell"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      {
+        "question": "Who heard the claim that Tess helped Jon?",
+        "category": "heard",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      }
+    ]
+  },
+  {
+    "id": "R12-a",
+    "family": "R12",
+    "text": "Mina told Jo that Ava told Seth that Guy helped Fay. Jo believed that Guy helped Fay. Jo now doubts that Guy helped Fay. Seth believes that Guy helped Fay. In fact, Rob helped Fay.",
+    "turns": [
+      {
+        "question": "Who actually helped Fay?",
+        "category": "actual",
+        "action": "ANSWER",
+        "values": [
+          "Rob"
+        ],
+        "sentences": [
+          5
+        ]
+      },
+      {
+        "question": "Who believes that Guy helped Fay?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Seth"
+        ],
+        "sentences": [
+          4
+        ]
+      },
+      {
+        "question": "Who doubts that Guy helped Fay?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Jo"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      {
+        "question": "Who did Mina say had told Seth that Guy helped Fay?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Ava"
+        ],
+        "sentences": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R12-b",
+    "family": "R12",
+    "text": "Mina told Jo that Rob told Seth that Guy helped Fay. Seth doubted that Guy helped Fay. Seth now believes that Guy helped Fay. Jo believes that Guy helped Fay. In fact, Guy helped Fay.",
+    "turns": [
+      {
+        "question": "Who actually helped Fay?",
+        "category": "actual",
+        "action": "ANSWER",
+        "values": [
+          "Guy"
+        ],
+        "sentences": [
+          5
+        ]
+      },
+      {
+        "question": "Who believes that Guy helped Fay?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Seth",
+          "Jo"
+        ],
+        "sentences": [
+          3,
+          4
+        ]
+      },
+      {
+        "question": "Who doubts that Guy helped Fay?",
+        "category": "doubt",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who did Mina say had told Seth that Guy helped Fay?",
+        "category": "nested",
+        "action": "ANSWER",
+        "values": [
+          "Rob"
+        ],
+        "sentences": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R12-c",
+    "family": "R12",
+    "text": "Mina told Jo that Seth told Ava that Guy helped Fay. Ava believed that Guy helped Fay. Ava now doubts that Guy helped Fay. Rob said that Guy helped Fay.",
+    "turns": [
+      {
+        "question": "Who actually helped Fay?",
+        "category": "actual",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who believes that Guy helped Fay?",
+        "category": "belief",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      },
+      {
+        "question": "Who doubts that Guy helped Fay?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Ava"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      {
+        "question": "Who did Mina say had told Seth that Guy helped Fay?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      }
+    ]
+  },
+  {
+    "id": "R12-d",
+    "family": "R12",
+    "text": "Mina told Jo that Eli told Seth that Rob helped Fay. Ava doubts that Rob helped Fay. Ava believes that Guy helped Fay. Seth doubts that Guy helped Fay. In fact, Ava helped Fay.",
+    "turns": [
+      {
+        "question": "Who actually helped Fay?",
+        "category": "actual",
+        "action": "ANSWER",
+        "values": [
+          "Ava"
+        ],
+        "sentences": [
+          5
+        ]
+      },
+      {
+        "question": "Who believes that Guy helped Fay?",
+        "category": "belief",
+        "action": "ANSWER",
+        "values": [
+          "Ava"
+        ],
+        "sentences": [
+          3
+        ]
+      },
+      {
+        "question": "Who doubts that Guy helped Fay?",
+        "category": "doubt",
+        "action": "ANSWER",
+        "values": [
+          "Seth"
+        ],
+        "sentences": [
+          4
+        ]
+      },
+      {
+        "question": "Who did Mina say had told Seth that Guy helped Fay?",
+        "category": "nested",
+        "action": "UNKNOWN",
+        "values": [],
+        "sentences": []
+      }
+    ]
+  }
+]
