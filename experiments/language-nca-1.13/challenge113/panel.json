@@ -1,0 +1,482 @@
+[
+  {
+    "id": "U001",
+    "a": "city",
+    "b": "helps",
+    "doubt": "I could have mixed up the cities when I told you where {p} lives.",
+    "other": "I could have mixed up the times for the two trains home.",
+    "correction": "I mixed up work and home. {p} lives in {new}.",
+    "tentative": "My best guess for {p}'s home city now is {new}.",
+    "short": "I misspoke when I said {old}. It's {new}."
+  },
+  {
+    "id": "U002",
+    "a": "colour",
+    "b": "follows",
+    "doubt": "I could have sworn that was the colour {p} likes, but I'm wavering.",
+    "other": "I don't know if Jo ordered the right colour for the team shirts.",
+    "correction": "It's {new} that {p} likes. I was mistaken earlier.",
+    "tentative": "As for colours, my hunch is that {p} likes {new}.",
+    "short": "{new} is right. {old} was a typo."
+  },
+  {
+    "id": "U003",
+    "a": "helps",
+    "b": "colour",
+    "doubt": "I might have the wrong person on the receiving end of {p}'s help.",
+    "other": "I might have the wrong number for the help desk.",
+    "correction": "I misspoke earlier. {p} helps {new}, not {old}.",
+    "tentative": "My memory's patchy. It may be {new} that {p} helps.",
+    "short": "{new} is correct. I misread it as {old}."
+  },
+  {
+    "id": "U004",
+    "a": "colour",
+    "b": "trusts",
+    "doubt": "I can't say for sure that {p} likes {old} after all.",
+    "other": "I can't say for sure that the car was {old} after all.",
+    "correction": "I've checked. {p} actually likes {new} instead of {old}.",
+    "tentative": "Maybe {new} is the colour {p} likes. I'm only guessing.",
+    "short": "{new} is what I meant to say in place of {old}."
+  },
+  {
+    "id": "U005",
+    "a": "trusts",
+    "b": "colour",
+    "doubt": "I'm having doubts about who I said {p} trusts.",
+    "other": "I'm having doubts about how much trust to put in the forecast.",
+    "correction": "I was wrong about who {p} trusts. It's {new}.",
+    "tentative": "I have a hunch that {p} puts trust in {new}.",
+    "short": "It should have read {new} where I wrote {old}."
+  },
+  {
+    "id": "U006",
+    "a": "helps",
+    "b": "job",
+    "doubt": "I forget whether {p} really helps {old}.",
+    "other": "I forget whether Eden asked for help with the luggage.",
+    "correction": "I went back to check. The person {p} helps is actually {new}.",
+    "tentative": "There's a chance {p} helps {new}. I wish I remembered better.",
+    "short": "The one I meant was {new}, not {old}."
+  },
+  {
+    "id": "U007",
+    "a": "helps",
+    "b": "city",
+    "doubt": "I'm starting to doubt that {p} helps {old} like I said.",
+    "other": "I'm starting to doubt that the extra salt helps the flavour.",
+    "correction": "I had the two names mixed up. {p} helps {new} instead of {old}.",
+    "tentative": "{new} is the one I think {p} might help.",
+    "short": "I let {old} slip out when I should have said {new}."
+  },
+  {
+    "id": "U008",
+    "a": "colour",
+    "b": "follows",
+    "doubt": "I don't fully trust my recollection of {p}'s colour preference.",
+    "other": "I don't fully trust the colour on this printout.",
+    "correction": "I was wrong about {p}'s colour preference. It's {new}.",
+    "tentative": "I'm torn, but {p} may well like {new}.",
+    "short": "Actually it's {new}. I wrote {old} by mistake."
+  },
+  {
+    "id": "U009",
+    "a": "city",
+    "b": "job",
+    "doubt": "I could be wrong about the city {p} lives in.",
+    "other": "I may have given you the wrong address for the concert hall.",
+    "correction": "It's {new} where {p} lives. I got the city wrong earlier.",
+    "tentative": "It could be {new} that {p} lives in. My memory's a bit fuzzy.",
+    "short": "I got {old} mixed up with the right answer, {new}."
+  },
+  {
+    "id": "U010",
+    "a": "city",
+    "b": "follows",
+    "doubt": "I'm no longer confident I got {p}'s city of residence right.",
+    "other": "I can't quite remember how long the bus takes from the city centre.",
+    "correction": "I was going off an old address. {p} now lives in {new}.",
+    "tentative": "{new} might be where {p} is living these days.",
+    "short": "{old} was the old entry. The right one is {new}."
+  },
+  {
+    "id": "U011",
+    "a": "follows",
+    "b": "trusts",
+    "doubt": "I could be mistaken about {p} following {old}.",
+    "other": "I could be mistaken about the river following the county line.",
+    "correction": "I got mixed up. It's {new} who {p} follows.",
+    "tentative": "I have a vague memory of {p} following {new}.",
+    "short": "It isn't {old} after all. It's {new}."
+  },
+  {
+    "id": "U012",
+    "a": "follows",
+    "b": "job",
+    "doubt": "That part about the person {p} follows might be inaccurate.",
+    "other": "I could be wrong about which song follows the title track.",
+    "correction": "I was mistaken about who {p} follows. It's {new}.",
+    "tentative": "I'm half convinced that {p} follows {new}.",
+    "short": "I meant to say {new}. I got it mixed up with {old}."
+  },
+  {
+    "id": "U013",
+    "a": "job",
+    "b": "trusts",
+    "doubt": "I may have been mistaken about what {p} does for a living.",
+    "other": "I may have been mistaken about how long the repair job will take.",
+    "correction": "I mixed up the jobs. {p} works as {article_new} {new}.",
+    "tentative": "I could be wrong here, but {p} might work as {article_new} {new}.",
+    "short": "The job title should be {new} instead of {old}."
+  },
+  {
+    "id": "U014",
+    "a": "trusts",
+    "b": "follows",
+    "doubt": "I'm not so sure {p} trusts {old} after all.",
+    "other": "I'm not so sure I trust the clock in the station.",
+    "correction": "It's {new} who {p} trusts. I was wrong before.",
+    "tentative": "It could be {new} who {p} trusts. That's a guess.",
+    "short": "{new} was the name I was after, not {old}."
+  },
+  {
+    "id": "U015",
+    "a": "job",
+    "b": "helps",
+    "doubt": "I'm beginning to doubt what I told you about {p}'s line of work.",
+    "other": "I'm beginning to doubt that the printer at work is fixed.",
+    "correction": "I gave you the wrong job title for {p}. The right one is {new}.",
+    "tentative": "{new} might be the right job title for {p}.",
+    "short": "I had {old} in my notes by mistake. It's {new}."
+  },
+  {
+    "id": "U016",
+    "a": "follows",
+    "b": "city",
+    "doubt": "I think I may have said the wrong name for who {p} follows.",
+    "other": "I think I may have said the wrong name for the follow-up film.",
+    "correction": "I had the wrong name. {p} follows {new}.",
+    "tentative": "I'm guessing {p} follows {new}, though I'm unsure.",
+    "short": "It's {new}. I said {old} without thinking."
+  },
+  {
+    "id": "U017",
+    "a": "job",
+    "b": "colour",
+    "doubt": "I wouldn't swear to the job title I gave for {p}.",
+    "other": "I wouldn't swear to the title of that book Robin lent me.",
+    "correction": "I got {p}'s occupation wrong. {p} works as {article_new} {new}.",
+    "tentative": "My guess for {p}'s occupation would be {new}, but that's all it is.",
+    "short": "The right title is {new}, not {old}."
+  },
+  {
+    "id": "U018",
+    "a": "job",
+    "b": "follows",
+    "doubt": "I can't quite remember if {p} works as {article_old} {old} like I said.",
+    "other": "I can't quite remember if the new lift at work goes to the roof.",
+    "correction": "I've got the right job for {p} now. It's {new}.",
+    "tentative": "I seem to recall {p} working as {article_new} {new}. I could be mistaken.",
+    "short": "It was {new} I meant to say. {old} slipped out."
+  },
+  {
+    "id": "U019",
+    "a": "follows",
+    "b": "colour",
+    "doubt": "I'm wondering if I got the direction wrong when I said {p} follows {old}.",
+    "other": "I'm wondering if I followed the directions for this cake properly.",
+    "correction": "I got that last bit wrong. {p} follows {new}, not {old}.",
+    "tentative": "It might be {new} that {p} follows. The name rings a bell.",
+    "short": "That was meant to be {new} instead of {old}."
+  },
+  {
+    "id": "U020",
+    "a": "helps",
+    "b": "job",
+    "doubt": "I may be way off about the person {p} lends a hand to.",
+    "other": "I may be way off about how many helpers we'll need for the move.",
+    "correction": "I had that wrong. {p} helps {new}.",
+    "tentative": "As best I can recall, the one {p} helps might be {new}.",
+    "short": "I gave you {old} by mistake. The name's {new}."
+  },
+  {
+    "id": "U021",
+    "a": "city",
+    "b": "colour",
+    "doubt": "I'm having second thoughts about where I said {p} lives.",
+    "other": "I'm hazy on which city hosted the final last year.",
+    "correction": "I had the wrong place. {p} lives in {new}.",
+    "tentative": "Something tells me {p} lives in {new}, but I could be mixing people up.",
+    "short": "{new}, I meant, instead of {old}."
+  },
+  {
+    "id": "U022",
+    "a": "trusts",
+    "b": "job",
+    "doubt": "I sounded more certain than I am about {p} trusting {old}.",
+    "other": "I sounded more certain than I am about the battery life of this phone.",
+    "correction": "I checked again and I was mistaken. {p} trusts {new}.",
+    "tentative": "I'm fairly sure {p} trusts {new}, though I might be off.",
+    "short": "{old} was an error on my part. The correct name is {new}."
+  },
+  {
+    "id": "U023",
+    "a": "follows",
+    "b": "colour",
+    "doubt": "I'm having trouble remembering if {p} follows {old} like I told you.",
+    "other": "I'm having trouble remembering if Lee booked a follow-up visit.",
+    "correction": "I copied the name wrong. {p} actually follows {new}.",
+    "tentative": "I may have this wrong, but {new} could be the one {p} follows.",
+    "short": "I copied {old} by mistake. The entry is {new}."
+  },
+  {
+    "id": "U024",
+    "a": "trusts",
+    "b": "colour",
+    "doubt": "I'm questioning what I said about {p} trusting {old}.",
+    "other": "I'm questioning whether to trust this recipe's cooking time.",
+    "correction": "I had the wrong person down for {p}. It's {new} that {p} trusts.",
+    "tentative": "If I had to guess again, I'd say {p} trusts {new}.",
+    "short": "The name is {new}. I said {old} in error."
+  },
+  {
+    "id": "U025",
+    "a": "follows",
+    "b": "helps",
+    "doubt": "I wouldn't count on my memory of who {p} follows.",
+    "other": "I wouldn't count on the train following the printed timetable.",
+    "correction": "My earlier answer was out of date. {p} now follows {new}.",
+    "tentative": "I heard {p} may follow {new} now, but I haven't checked.",
+    "short": "I gave the old name, {old}. It's {new} now."
+  },
+  {
+    "id": "U026",
+    "a": "colour",
+    "b": "helps",
+    "doubt": "I may have got {p}'s taste in colours mixed up with my own.",
+    "other": "I may have got the paint samples for the hall mixed up.",
+    "correction": "I confused our tastes. {p} likes {new}, not {old}.",
+    "tentative": "I might be thinking of someone else, but I think {p} likes {new}.",
+    "short": "{old} was my slip. The answer is {new}."
+  },
+  {
+    "id": "U027",
+    "a": "city",
+    "b": "helps",
+    "doubt": "Where {p} lives is the one part I'm shaky on.",
+    "other": "I'm a little shaky on which street Morgan's café is on.",
+    "correction": "Actually, {p}'s home is in {new}. I had that wrong.",
+    "tentative": "I dimly remember {p} saying that home might be in {new}.",
+    "short": "Actually, {new}. I had {old} down by mistake."
+  },
+  {
+    "id": "U028",
+    "a": "colour",
+    "b": "helps",
+    "doubt": "I'm a bit uncertain about the colour I put down for {p}.",
+    "other": "I'm a bit uncertain about the size I put down for Sam's jacket.",
+    "correction": "I marked the wrong box. The colour {p} likes is {new}.",
+    "tentative": "I seem to remember {p} liking {new}, though I'm far from certain.",
+    "short": "I put down {old} in error. It's {new}."
+  },
+  {
+    "id": "U029",
+    "a": "colour",
+    "b": "job",
+    "doubt": "I might be wrong about {p} liking {old}.",
+    "other": "I might be wrong about the curtains being {old}.",
+    "correction": "I got the colour wrong. {p} likes {new}.",
+    "tentative": "I have a feeling the colour {p} likes might be {new}.",
+    "short": "I meant {new} when I said {old}."
+  },
+  {
+    "id": "U030",
+    "a": "helps",
+    "b": "trusts",
+    "doubt": "I have a feeling I was off about who gets help from {p}.",
+    "other": "I have a feeling I was off about when the helpline opens.",
+    "correction": "I made a mistake. {new} is the person who gets help from {p}.",
+    "tentative": "I vaguely remember {new} getting help from {p}. I could be wrong.",
+    "short": "I made a mistake with {old}. It should be {new}."
+  },
+  {
+    "id": "U031",
+    "a": "colour",
+    "b": "trusts",
+    "doubt": "I'm doubting my memory of which colour {p} likes.",
+    "other": "I'm doubting my memory of which colour the guest room was.",
+    "correction": "The colour {p} likes is {new}. My first answer was off.",
+    "tentative": "{new} could be the colour {p} likes, if I remember rightly.",
+    "short": "It came out as {old}. What I meant was {new}."
+  },
+  {
+    "id": "U032",
+    "a": "city",
+    "b": "trusts",
+    "doubt": "I'm less sure now about {p} living in {old}.",
+    "other": "I'm less sure now about the cost of living in {old}.",
+    "correction": "I checked with {p}. My mistake, {p} lives in {new}.",
+    "tentative": "I think {p} might actually live in {new}.",
+    "short": "It was {new} I had in mind, not {old}."
+  },
+  {
+    "id": "U033",
+    "a": "job",
+    "b": "city",
+    "doubt": "The detail I'm unsure of is what {p} does for work.",
+    "other": "The detail I'm unsure of is how much work the roof needs.",
+    "correction": "I need to correct the bit about work. {p} is {article_new} {new}.",
+    "tentative": "If my memory serves, {p} might be {article_new} {new}.",
+    "short": "My mistake on the occupation. It's {new}, not {old}."
+  },
+  {
+    "id": "U034",
+    "a": "trusts",
+    "b": "helps",
+    "doubt": "I may have got it wrong about who {p} trusts.",
+    "other": "I may have got it wrong about who runs the local wildlife trust.",
+    "correction": "I got the name wrong. {p} trusts {new}.",
+    "tentative": "I think {p} might actually trust {new}.",
+    "short": "I was wrong to say {old}. I meant {new}."
+  },
+  {
+    "id": "U035",
+    "a": "job",
+    "b": "helps",
+    "doubt": "Now that I think of it, I could be off about {p}'s profession.",
+    "other": "Now that I think of it, I could be off about the date of the job fair.",
+    "correction": "I was thinking of a different person. {p} is {article_new} {new}.",
+    "tentative": "It's possible {p} is actually {article_new} {new}.",
+    "short": "I was off with {old}. It's {new}."
+  },
+  {
+    "id": "U036",
+    "a": "trusts",
+    "b": "city",
+    "doubt": "I can't tell if I remembered the right name when I said who {p} trusts.",
+    "other": "I can't tell if I remembered the right name for Pat's dog.",
+    "correction": "I confused the two names. {p} trusts {new}, not {old}.",
+    "tentative": "I'm starting to think the person {p} trusts is {new}.",
+    "short": "That name came out wrong. {old} should be {new}."
+  },
+  {
+    "id": "U037",
+    "a": "city",
+    "b": "trusts",
+    "doubt": "I'm starting to wonder if I remembered {p}'s home city correctly.",
+    "other": "I'm starting to wonder if I left my keys at home.",
+    "correction": "That was my mistake about {p}. The city {p} lives in is {new}.",
+    "tentative": "Unless I've got it backwards, {p} may live in {new}.",
+    "short": "I said {old} by mistake. I meant {new}."
+  },
+  {
+    "id": "U038",
+    "a": "trusts",
+    "b": "city",
+    "doubt": "I could be confusing who {p} trusts with who I trust.",
+    "other": "I could be confusing the name of the bank with the name of the trust.",
+    "correction": "I mixed that up with my own answer. {p} trusts {new}.",
+    "tentative": "I'm not certain, but my money's on {new} as the one {p} trusts.",
+    "short": "I take back {old}. It's {new}."
+  },
+  {
+    "id": "U039",
+    "a": "job",
+    "b": "city",
+    "doubt": "I'm wondering whether {p} really is {article_old} {old}.",
+    "other": "I'm wondering whether the shop is really hiring this month.",
+    "correction": "I misread my notes. {p} is {article_new} {new}, not {article_old} {old}.",
+    "tentative": "I vaguely recall that {p} is {article_new} {new}.",
+    "short": "I said {old}. That should have been {new}."
+  },
+  {
+    "id": "U040",
+    "a": "follows",
+    "b": "trusts",
+    "doubt": "I said {p} follows {old}, though now I have my doubts.",
+    "other": "I said the footpath follows the coast, though now I have my doubts.",
+    "correction": "I need to correct myself. {new} is the one {p} follows.",
+    "tentative": "I'm a bit torn, but I suspect {p} follows {new}.",
+    "short": "I was thinking {new} and somehow said {old}."
+  },
+  {
+    "id": "U041",
+    "a": "helps",
+    "b": "follows",
+    "doubt": "I'm a little unsure who {p} helps.",
+    "other": "I'm a little unsure how much the new glasses help.",
+    "correction": "I gave the wrong name for who {p} helps. It's {new}.",
+    "tentative": "I think {p} helps {new}, but I wouldn't swear to it.",
+    "short": "My slip. I meant {new} rather than {old}."
+  },
+  {
+    "id": "U042",
+    "a": "helps",
+    "b": "colour",
+    "doubt": "I'm less certain about {p} helping {old} than I was a minute ago.",
+    "other": "I'm less certain than I was about whether a nap will help.",
+    "correction": "I was wrong earlier about {p} helping {old}. It's {new} that {p} helps.",
+    "tentative": "I could be mistaken, but I seem to recall {p} helping {new}.",
+    "short": "I mixed up the names. {new}, not {old}."
+  },
+  {
+    "id": "U043",
+    "a": "city",
+    "b": "job",
+    "doubt": "I said {p} lives in {old}, but that may just be a guess.",
+    "other": "I said the library in {old} opens early, but that may just be a guess.",
+    "correction": "I stand corrected. {p} lives in {new}, not {old}.",
+    "tentative": "A friend thinks {p} lives in {new}. I can't say for sure.",
+    "short": "It should be {new} in place of {old}."
+  },
+  {
+    "id": "U044",
+    "a": "follows",
+    "b": "job",
+    "doubt": "I don't quite recall who it is that {p} follows.",
+    "other": "I don't quite recall which path we followed back to the car.",
+    "correction": "I checked the list. The person {p} follows is {new}, so my answer was wrong.",
+    "tentative": "My best recollection is that {p} might follow {new}.",
+    "short": "I was looking at the wrong line. It's {new}, not {old}."
+  },
+  {
+    "id": "U045",
+    "a": "helps",
+    "b": "city",
+    "doubt": "I'm not confident about the name I gave you for who {p} helps.",
+    "other": "I'm not confident that a second coat of paint will help.",
+    "correction": "I skipped a line in my notes. {p} actually helps {new}.",
+    "tentative": "If I'm reading this right, {p} might help {new}.",
+    "short": "I read it wrong. It's {new} in place of {old}."
+  },
+  {
+    "id": "U046",
+    "a": "colour",
+    "b": "city",
+    "doubt": "That colour I said {p} likes may be off.",
+    "other": "That colour on the screen may be off.",
+    "correction": "I just found my note. It says {p} likes {new}, so I had the colour wrong.",
+    "tentative": "I'm leaning towards {new} as the colour {p} likes.",
+    "short": "It was a mix-up. I said {old} and meant {new}."
+  },
+  {
+    "id": "U047",
+    "a": "trusts",
+    "b": "follows",
+    "doubt": "My memory of who {p} trusts is a little fuzzy.",
+    "other": "My memory of the family trust paperwork is a little fuzzy.",
+    "correction": "I need to fix a name. The person {p} trusts is {new}.",
+    "tentative": "I'm beginning to think it might be {new} that {p} trusts.",
+    "short": "Actually {new}. Saying {old} was a slip."
+  },
+  {
+    "id": "U048",
+    "a": "job",
+    "b": "follows",
+    "doubt": "I might have an outdated idea of {p}'s job.",
+    "other": "I might have an outdated copy of the staff rota.",
+    "correction": "That was an old listing. {p} is now {article_new} {new}.",
+    "tentative": "I heard {p} may be working as {article_new} {new} now.",
+    "short": "{new} is current. My answer of {old} was out of date."
+  }
+]

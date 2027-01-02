@@ -1,0 +1,350 @@
+{
+  "1.12": {
+    "turns": {
+      "QUESTION": {
+        "n": 32,
+        "route": 31,
+        "undisturbed": 32
+      },
+      "FACT": {
+        "n": 32,
+        "route": 30,
+        "undisturbed": 2
+      },
+      "FOLLOWUP": {
+        "n": 32,
+        "route": 30,
+        "undisturbed": 11
+      },
+      "CHAT": {
+        "n": 32,
+        "route": 27,
+        "undisturbed": 30
+      }
+    },
+    "interruptions": [
+      "I can't remember where I parked.",
+      "Sorry about the noise. Someone upstairs is practising the drums."
+    ],
+    "prior": {
+      "n": 768,
+      "exact": 660
+    }
+  },
+  "1.13": {
+    "turns": {
+      "QUESTION": {
+        "n": 32,
+        "route": 31,
+        "undisturbed": 32
+      },
+      "FACT": {
+        "n": 32,
+        "route": 30,
+        "undisturbed": 2
+      },
+      "FOLLOWUP": {
+        "n": 32,
+        "route": 19,
+        "undisturbed": 12
+      },
+      "CHAT": {
+        "n": 32,
+        "route": 32,
+        "undisturbed": 32
+      }
+    },
+    "interruptions": [],
+    "prior": {
+      "n": 768,
+      "exact": 628
+    }
+  },
+  "examples": [
+    {
+      "text": "I can't remember where I parked.",
+      "saved": [],
+      "pending": [
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "city",
+            "Perth"
+          ],
+          "mode": "new",
+          "seq": null
+        },
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "colour",
+            "red"
+          ],
+          "mode": "new",
+          "seq": null
+        }
+      ]
+    },
+    {
+      "text": "Sorry about the noise. Someone upstairs is practising the drums.",
+      "saved": [],
+      "pending": [
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "city",
+            "Perth"
+          ],
+          "mode": "new",
+          "seq": null
+        },
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "colour",
+            "red"
+          ],
+          "mode": "new",
+          "seq": null
+        }
+      ]
+    },
+    {
+      "text": "I can't remember where Alice lives.",
+      "saved": [
+        {
+          "status": "ASK",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "city",
+            "Perth"
+          ],
+          "mode": "check",
+          "seq": 1
+        }
+      ],
+      "pending": [
+        {
+          "status": "ASK",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "city",
+            "Perth"
+          ],
+          "mode": "new",
+          "seq": null
+        },
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "colour",
+            "red"
+          ],
+          "mode": "new",
+          "seq": null
+        }
+      ]
+    },
+    {
+      "text": "I am unsure about where Alice lives.",
+      "saved": [
+        {
+          "status": "ASK",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "city",
+            "Perth"
+          ],
+          "mode": "check",
+          "seq": 1
+        }
+      ],
+      "pending": [
+        {
+          "status": "ASK",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "city",
+            "Perth"
+          ],
+          "mode": "new",
+          "seq": null
+        },
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "colour",
+            "red"
+          ],
+          "mode": "new",
+          "seq": null
+        }
+      ]
+    },
+    {
+      "text": "Correction: Alice lives in Sydney, not Perth.",
+      "saved": [
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "city",
+            "Sydney"
+          ],
+          "mode": "correction",
+          "seq": 1
+        }
+      ],
+      "pending": [
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "city",
+            "Perth"
+          ],
+          "mode": "new",
+          "seq": null
+        },
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "colour",
+            "red"
+          ],
+          "mode": "new",
+          "seq": null
+        }
+      ]
+    },
+    {
+      "text": "Sydney, not Perth.",
+      "saved": [
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "city",
+            "Sydney"
+          ],
+          "mode": "correction",
+          "seq": 1
+        }
+      ],
+      "pending": [
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "city",
+            "Perth"
+          ],
+          "mode": "new",
+          "seq": null
+        },
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "colour",
+            "red"
+          ],
+          "mode": "new",
+          "seq": null
+        }
+      ]
+    },
+    {
+      "text": "Perth, not Sydney.",
+      "saved": [],
+      "pending": [
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "city",
+            "Perth"
+          ],
+          "mode": "new",
+          "seq": null
+        },
+        {
+          "status": "REVIEW",
+          "op": [
+            "WRITE",
+            "S0",
+            "P0",
+            "colour",
+            "red"
+          ],
+          "mode": "new",
+          "seq": null
+        }
+      ]
+    }
+  ],
+  "unchanged": {
+    "{old}, not {new}.": {
+      "n": 192,
+      "eligible_after": 0,
+      "empty": 192,
+      "direct": 0,
+      "eligible": 0
+    },
+    "I meant {old} rather than {new}.": {
+      "n": 192,
+      "eligible_after": 0,
+      "empty": 192,
+      "direct": 0,
+      "eligible": 0
+    },
+    "Replace {new} with {old}.": {
+      "n": 192,
+      "eligible_after": 0,
+      "empty": 96,
+      "direct": 96,
+      "eligible": 96
+    }
+  }
+}
